@@ -14,5 +14,5 @@ export function refresh_tag_button_status() {
 }
 
 export function update_filter_tag_btn() {
-    $('.filter-tags').toggleClass('ui-btn-active', Object.keys(filter_tags).length != 0);
+    $('.filter-tags').toggleClass('ui-btn-active-forced', Object.keys(filter_tags).length != 0);
 }
