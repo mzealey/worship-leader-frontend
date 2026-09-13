@@ -6,7 +6,7 @@ import { clear_object } from './util';
 export const filter_sources = {};
 
 function update_source_search_btn() {
-    $('.filter-sources').toggleClass('ui-btn-active', Object.keys(filter_sources).length != 0);
+    $('.filter-sources').toggleClass('ui-btn-active-forced', Object.keys(filter_sources).length != 0);
 }
 
 function save_and_search(page = current_page()) {
