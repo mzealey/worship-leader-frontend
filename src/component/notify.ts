@@ -2,7 +2,7 @@ import { Subject } from 'rxjs';
 
 export interface UINotificationProps {
     autoHideDuration?: number;
-    message_code: string;
+    message: string;
 }
 
 export const _ui_notifications = new Subject<UINotificationProps>();

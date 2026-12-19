@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "مەدھىيە يېتەكچىدىن بىر توپلانما"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "ھۆججەت مۇۋەپپەقىيەتلىك چۈشۈرۈلدى"
 
@@ -24,7 +24,7 @@ msgstr "سىمسىز ئېكرانلارنى قايتا ئىزدەش"
 msgid "Sheet Music"
 msgstr "نوتىلار"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "ئۇلانمىنى كۆچۈرگىلى بولمىدى - ھازىر كۆچۈرۈش ئۈچۈن Ctrl+C نى بېسىڭ"
 
@@ -52,7 +52,7 @@ msgstr "Whatsapp"
 msgid "Title, Backwards"
 msgstr "نامى، ئارقىغا"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تىلنى ئۆزگەرتكىلى بولمىدى - ئىنتېرنېتقا ئۇلانمىغانمۇ؟"
 
@@ -64,7 +64,7 @@ msgstr "تورسىز: تورسىز ئىشلىتىش ئۈچۈن تىل بوغچى
 msgid "Do side-by-side display of translated songs"
 msgstr "تەرجىمە ناخشىلارنى يانمۇ-يان كۆرسىتىش"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "ساندان يېڭىلاندى"
 
@@ -277,7 +277,7 @@ msgstr "تېكىستنى تازىلاش"
 msgid "None"
 msgstr "يوق"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "ئۇلانما كۆچۈرۈلدى"
 
@@ -538,7 +538,6 @@ msgstr "ئېلخەت"
 msgid "Include Translation Source Title"
 msgstr "تەرجىمە مەنبىسى نامىنى قوشۇش"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "ناخشىنى يېڭىلاش"
 msgid "Include song IDs"
 msgstr "ناخشا ID لىرىنى قوشۇش"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "بۇ ھۆججەتنى چۈشۈرۈشتە خاتالىق كۆرۈلدى"
 
@@ -627,7 +626,7 @@ msgstr "سۆزلەر ۋە ئاككوردلارنى كۆرسىتىش"
 msgid "Videos"
 msgstr "سىنلار"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "ناخشا ساندانلىرىڭىز مۇۋەپپەقىيەتلىك چۈشۈرۈلدى ۋە قاچىلاندى."
 
@@ -711,7 +710,7 @@ msgstr "سۆزلەر مەۋجۇت ئەمەس"
 msgid "Do"
 msgstr "دو"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "بۇ ناخشا بۇ توپلانمىدا ئاللىقاچان بار، ئىككىنچى قېتىم قوشقىلى بولمايدۇ."
 
@@ -762,7 +761,7 @@ msgstr "تىل"
 msgid "Create and add song to set"
 msgstr "قۇرۇش ۋە ناخشىنى توپلانمىغا قوشۇش"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "رەھمەت! ناخشىڭىز يوللاندى، ساندانغا قوشۇلۇشى ئۈچۈن بىر ياكى ئىككى كۈن ساقلىنىڭ."
 

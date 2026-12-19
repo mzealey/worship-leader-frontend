@@ -105,7 +105,7 @@ describe('DialogDbLangs', () => {
         await waitFor(() => {
             expect(refreshLanguagesMock).toHaveBeenCalledTimes(2);
             expect(populateDbMock).toHaveBeenCalled();
-            expect(sendUiNotificationMock).toHaveBeenCalledWith({ message_code: 'db-langs-update-succeeded' });
+            expect(sendUiNotificationMock).toHaveBeenCalledWith({ message: 'Successfully downloaded and installed your song databases' });
         });
     });
 

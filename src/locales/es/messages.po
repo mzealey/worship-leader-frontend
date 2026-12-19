@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Una colección de Worship Leader"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Archivo descargado con éxito"
 
@@ -24,7 +24,7 @@ msgstr "Volver a escanear pantallas inalámbricas"
 msgid "Sheet Music"
 msgstr "Partitura"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "El enlace no se pudo copiar - pulsa ahora Ctrl+C para copiarlo"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Título en orden inverso"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "No se pudo cambiar el idioma - ¿Tal vez no estés conectado a internet?"
 
@@ -64,7 +64,7 @@ msgstr "Desconectado: Selecciona idiomas para descargar y trabajar desconectado"
 msgid "Do side-by-side display of translated songs"
 msgstr "Mostrar las canciones traducidas lado a lado"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Actualizada la base de datos"
 
@@ -277,7 +277,7 @@ msgstr "Borrar texto"
 msgid "None"
 msgstr "Ninguno"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Enlace copiado"
 
@@ -538,7 +538,6 @@ msgstr "Correo electrónico"
 msgid "Include Translation Source Title"
 msgstr "Incluir Título de la Canción de Origen"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Actualizar la Canción"
 msgid "Include song IDs"
 msgstr "Incluir IDs de canciones"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Ocurrió un error descargando este archivo"
 
@@ -627,7 +626,7 @@ msgstr "Mostrar Letra y Acordes"
 msgid "Videos"
 msgstr "Vídeos"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Tus bases de datos de canciones se han descargado e instalado con éxito"
 
@@ -711,7 +710,7 @@ msgstr "No hay Letra"
 msgid "Do"
 msgstr "Do"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Esta canción ya está en esta Colección. No se puede añadir de nuevo."
 
@@ -762,7 +761,7 @@ msgstr "Idioma"
 msgid "Create and add song to set"
 msgstr "Crear y añadir canción a la Colección"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "¡Gracias! Tu canción ha sido enviada, por favor espera un día o dos para que sea añadida a la base de datos."
 

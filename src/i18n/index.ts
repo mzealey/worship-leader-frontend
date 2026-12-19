@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { create } from 'zustand';
 import { send_ui_notification } from '../component/notify';
 import type { DBLangCode } from '../lang-types';
@@ -22,7 +23,7 @@ export async function lang_setup(lang: string = DEFAULT_LOCALE): Promise<Locale>
     const requested = lang || DEFAULT_LOCALE;
     const resolved = is_locale(requested) ? requested : DEFAULT_LOCALE;
     if (resolved !== requested) {
-        send_ui_notification({ message_code: 'langpack-not-loaded' });
+        send_ui_notification({ message: t`Could not change the language - perhaps you are not connected to the internet?` });
     }
     activate_locale(resolved);
     set_document_lang(resolved);
@@ -51,8 +52,8 @@ export function lang_name(lang_id: string) {
 
     if (app_lang && langs?.[lang_id as DBLangCode]?.name?.[app_lang]) return langs[lang_id as DBLangCode]!.name![app_lang]!;
 
-    // UI languages fall back to the server-generated langpack index; otherwise
-    // show the code until the server language data has loaded.
+    // Fall back to the local UI locale names; otherwise show the code until
+    // the server language data has loaded.
     return (LOCALE_NAMES as Record<string, string>)[lang_id] ?? lang_id;
 }
 

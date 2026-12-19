@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router';
 import { Navigate, Outlet, useParams, useSearchParams } from 'react-router';
 import { GATracker } from './component/analytics';
 import { PagesContainer } from './component/container';
+import { withLocale } from './i18n/with-locale';
 import { PageList } from './page/list';
 import { PageSetList } from './page/set-list';
 import { PageSetView } from './page/set-view';
@@ -69,25 +70,25 @@ function OldSetList() {
 
 export const routes: RouteObject[] = [
     {
-        Component: AppShell,
+        Component: withLocale(AppShell),
         children: [
-            { index: true, Component: PageList },
-            { path: 'page-list', Component: PageList },
-            { path: 'song/:song_id', Component: PageSongInfoWrapper },
-            { path: 'song/:song_id/:set_id', Component: PageSongInfoWrapper },
-            { path: 'settings', Component: PageSettings },
-            { path: 'set-list', Component: PageSetList },
-            { path: 'set-view/:set_id', Component: PageSetViewWrapper },
+            { index: true, Component: withLocale(PageList) },
+            { path: 'page-list', Component: withLocale(PageList) },
+            { path: 'song/:song_id', Component: withLocale(PageSongInfoWrapper) },
+            { path: 'song/:song_id/:set_id', Component: withLocale(PageSongInfoWrapper) },
+            { path: 'settings', Component: withLocale(PageSettings) },
+            { path: 'set-list', Component: withLocale(PageSetList) },
+            { path: 'set-view/:set_id', Component: withLocale(PageSetViewWrapper) },
             {
                 path: 'print-songbook/:set_id',
                 lazy: async () => {
                     const m = await import('./page/page-print-songbook');
                     const P = m.PagePrintSongbook;
                     return {
-                        Component: () => {
+                        Component: withLocale(function PagePrintSongbookRoute() {
                             const { set_id: sid } = useParams();
                             return <P set_id={sid ? parseInt(sid) : 0} />;
-                        },
+                        }),
                     };
                 },
             },
@@ -95,14 +96,18 @@ export const routes: RouteObject[] = [
                 path: 'add-song',
                 lazy: async () => {
                     const m = await import('./page/edit');
-                    return { Component: () => <m.PageEditTextarea type="new" /> };
+                    return {
+                        Component: withLocale(function PageNewSongRoute() {
+                            return <m.PageEditTextarea type="new" />;
+                        }),
+                    };
                 },
             },
             {
                 path: 'edit-song/:song_id',
                 lazy: async () => {
                     const m = await import('./page/edit');
-                    return { Component: m.PageEditSong };
+                    return { Component: withLocale(m.PageEditSong) };
                 },
             },
             { path: 'songinfo', Component: OldSongInfo },

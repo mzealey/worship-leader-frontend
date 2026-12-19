@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Ցանկ Worship Leader-ից"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Ֆայլը հաջողությամբ ներբեռնվեց"
 
@@ -24,7 +24,7 @@ msgstr "Կրկին որոնել անլար էկրանները"
 msgid "Sheet Music"
 msgstr "Նոտագրություն"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Հղումը չհաջողվեց պատճենել։ Սեղմեք Ctrl+C՝ այն պատճենելու համար"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Վերնագիր, հակառակ կարգով"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետին միացած չե՞ք։"
 
@@ -64,7 +64,7 @@ msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթներն ա
 msgid "Do side-by-side display of translated songs"
 msgstr "Ցուցադրել թարգմանված երգերը կողք-կողքի"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Տվյալների բազան թարմացվել է"
 
@@ -277,7 +277,7 @@ msgstr "Մաքրել տեքստը"
 msgid "None"
 msgstr "Չկա"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Հղումը պատճենվեց"
 
@@ -538,7 +538,6 @@ msgstr "Էլ. փոստ"
 msgid "Include Translation Source Title"
 msgstr "Ներառել թարգմանության աղբյուրի վերնագիրը"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Թարմացնել երգը"
 msgid "Include song IDs"
 msgstr "Ներառել երգերի ID-ները"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Ֆայլը ներբեռնելիս սխալ առաջացավ"
 
@@ -627,7 +626,7 @@ msgstr "Ցույց տալ երգի բառերը և ակորդները"
 msgid "Videos"
 msgstr "Տեսանյութեր"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ձեր երգերի տվյալների բազաները հաջողությամբ ներբեռնվեցին և տեղադրվեցին"
 
@@ -711,7 +710,7 @@ msgstr "Բառեր չկան"
 msgid "Do"
 msgstr "Դո"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Այս երգն արդեն այս ցանկում է։ Հնարավոր չէ ավելացնել երկրորդ անգամ։"
 
@@ -762,7 +761,7 @@ msgstr "Լեզու"
 msgid "Create and add song to set"
 msgstr "Ստեղծել ցանկ և ավելացնել երգը"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Շնորհակալություն։ Ձեր երգն ուղարկվել է, խնդրում ենք սպասել մեկ-երկու օր, որպեսզի այն ավելացվի տվյալների բազայում։"
 

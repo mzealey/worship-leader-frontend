@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "تابىنۇۇ لئدەرىنەن جىيناق"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "فايل ىيگىلىكتۉۉ جۉكتۅلۉپ الىندى"
 
@@ -24,7 +24,7 @@ msgstr "زىمسىز ەكراندار ۉچۉن قايرادان سكاندەرل
 msgid "Sheet Music"
 msgstr "نوتالار"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "شئلتەمە كۅچۉرۉلگۅن جوق — كۅچۉرۉش ۉچۉن Ctrl+C باسىڭىز"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "اتى، تەسكەرى"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تىلدى ۅزگۅرتۉۉگۅ مۉمكۉن ەمەس. ىنتەرنەت بايلانىشىڭىز ىشتەپ جاتابى؟"
 
@@ -64,7 +64,7 @@ msgstr "جۉكتۅپ الۇۇ جانا وففلاين ىشتۅۅ ۉچۉن تىل
 msgid "Do side-by-side display of translated songs"
 msgstr "قوتورۇلعان ىرلار قاتار تۉردۅ كۅرسۅتۉلسۉن"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "بازا جاڭىلاندى"
 
@@ -277,7 +277,7 @@ msgstr "تەكستتى تازالوو"
 msgid "None"
 msgstr "جوق"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "شئلتەمە كۅچۉرۉلدى"
 
@@ -538,7 +538,6 @@ msgstr "ەلەكتروندۇق دارەك"
 msgid "Include Translation Source Title"
 msgstr "قوتورمو جاسالاعان بۇلاقتىن اتىن قوشۇۇ"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "ىردى جاڭىلوو"
 msgid "Include song IDs"
 msgstr "ىرلاردىن idلەرىن قوشۇۇ"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "بۇل فايلدى جۉكتۅپ الۇۇ ۇچۇرۇندا قاتا پايدا بولدۇ"
 
@@ -627,7 +626,7 @@ msgstr "ىردىن سۅزدۅرۉن جانا اققورددورۇن كۅرسۅت
 msgid "Videos"
 msgstr "ۆيدېولور"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "ىر بازالارىڭىز ىيگىلىكتۉۉ جۉكتۅلۉپ، ورنوتۇلدۇ."
 
@@ -711,7 +710,7 @@ msgstr "ىردىن سۅزدۅرۉ جوق"
 msgid "Do"
 msgstr "دو"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "بۇل ىر جىيناققا قوشۇلعان. قايرا قوشۇۇعا بولبويت."
 
@@ -762,7 +761,7 @@ msgstr "تىل"
 msgid "Create and add song to set"
 msgstr "جىيناق جاراتۇۇ جانا اعا ىر قوشۇۇ"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "راحمات! ىرىڭىز تاپشىرىلدى، بازاعا بئر ەكى كۉندۅن كىيىن قوشۇلات."
 

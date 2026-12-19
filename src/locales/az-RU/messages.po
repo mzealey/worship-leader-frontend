@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Илаһи маһнылар програмындан маһнылар сијаһысы"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Фајл уғурла јүклəнди"
 
@@ -24,7 +24,7 @@ msgstr "Симсиз екранларын тəкрар сканланмасы"
 msgid "Sheet Music"
 msgstr "Нотлар"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Линк копјаланмады - копјаламаг үчүн инди Ctrl+C басын"
 
@@ -52,7 +52,7 @@ msgstr "Ватсап"
 msgid "Title, Backwards"
 msgstr "Башлыглара əсасəн, əксинə"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Дили дəјишмəк олмур - Интернет бағлантынызы јохлајын"
 
@@ -64,7 +64,7 @@ msgstr "Интернет олмадан: интернетсиз јүклəнмə
 msgid "Do side-by-side display of translated songs"
 msgstr "Маһныларын тəрҹүмəсини бир екранда ҝөстəр"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Мəлумат базасы јенилəнди"
 
@@ -277,7 +277,7 @@ msgstr "Мəтни тəмизлə"
 msgid "None"
 msgstr "Һеч нə"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Линк копјаланды"
 
@@ -538,7 +538,6 @@ msgstr "Електрон үнван"
 msgid "Include Translation Source Title"
 msgstr "Тəрҹүмə мəнбəји маһнынын башлығыны гош"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Маһныны јенилə"
 msgid "Include song IDs"
 msgstr "Маһныларын ЫД'сини гош"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Фајл јүклəнмəсиндə хəта баш верди"
 
@@ -627,7 +626,7 @@ msgstr "Мəтн вə аккордлары ҝөстəр"
 msgid "Videos"
 msgstr "Видео"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Маһны мəлумат базаларыныз уғурла јүклəнди вə гурашдырылды"
 
@@ -711,7 +710,7 @@ msgstr "Мəтн јохдур"
 msgid "Do"
 msgstr "До"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Бу мусиги сијаһыда артыг вар. Икинҹи дəфə əлавə етмəк мүмкүн дејил"
 
@@ -762,7 +761,7 @@ msgstr "Дил"
 msgid "Create and add song to set"
 msgstr "Маһны јарат вə сијаһыја əлавə ет"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Миннəтдарыг, сизин мусигиниз уғурла јүклəнди. Модераторларын мəлумат базасына əлавə етмəсини бир-ики ҝүн ҝөзлəјин"
 

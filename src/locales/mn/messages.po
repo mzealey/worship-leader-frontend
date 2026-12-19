@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Worship Leader-ийн багц"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Файл амжилттай татагдлаа"
 
@@ -24,7 +24,7 @@ msgstr "Утасгүй дэлгэцийг дахин хайх"
 msgid "Sheet Music"
 msgstr "Хөгжмийн нот"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Холбоос хуулагдсангүй - одоо хуулахын тулд Ctrl+C дарна уу."
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Нэр, гэдрэг"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Хэлийг солих боломжгүй - интернэтэд холбогдоогүй байж магадгүй?"
 
@@ -64,7 +64,7 @@ msgstr "Офлайн: Офлайнаар ашиглахын тулд хэлни�
 msgid "Do side-by-side display of translated songs"
 msgstr "Орчуулсан дуунуудыг дэлгэцэнд зэрэгцүүлэн харуулах"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Өгөгдлийн сан шинэчлэгдсэн."
 
@@ -277,7 +277,7 @@ msgstr "Тэкст цэвэрлэх"
 msgid "None"
 msgstr "Байхгүй"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Холбоос хуулагдлаа"
 
@@ -538,7 +538,6 @@ msgstr "Цахим хаяг"
 msgid "Include Translation Source Title"
 msgstr "Орчуулгын эх дууны нэрийг оруулах"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Дууг сэргээх"
 msgid "Include song IDs"
 msgstr "Дууны ID оруулах"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Энэ файлыг татахад алдаа гарлаа"
 
@@ -627,7 +626,7 @@ msgstr "Үг, аккорд харуулах"
 msgid "Videos"
 msgstr "Видео"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Дууны санг амжилттай татаж суулгалаа"
 
@@ -711,7 +710,7 @@ msgstr "Үг байхгүй"
 msgid "Do"
 msgstr "До"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Энэ дуу энэ багцад аль хэдийн байна. Дахин нэмэх боломжгүй."
 
@@ -762,7 +761,7 @@ msgstr "Хэл"
 msgid "Create and add song to set"
 msgstr "Багц үүсгэж, дуу нэмэх"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Баярлалаа! Таны оруулсан дуу, өгөгдлийн санд нэмэгдэхэд нэгээс хоёр өдөр хүлээгээрэй."
 

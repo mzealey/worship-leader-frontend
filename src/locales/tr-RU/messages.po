@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Тапънма ЬОндери тарафъндан ьонерилен бир листе"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Дося башаръйла индирилди"
 
@@ -24,7 +24,7 @@ msgstr "Каблосуз екранъ тара"
 msgid "Sheet Music"
 msgstr "Ноталар"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Балантъ копяланамадъ - лютфен копяламак ичин шимди Джтрл+Дж басън"
 
@@ -52,7 +52,7 @@ msgstr "Вхатсапп"
 msgid "Title, Backwards"
 msgstr "Терс Башлък"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Дил деиштирилемеди. Белки интернете балъ деилсиниз?"
 
@@ -64,7 +64,7 @@ msgstr "Чевримдъшъ: Истедииниз диллери сечип и�
 msgid "Do side-by-side display of translated songs"
 msgstr "Терджюме едилмиш илахилери ян яна гьостер"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Веритабанъ гюнджелленди"
 
@@ -277,7 +277,7 @@ msgstr "Метни темизле"
 msgid "None"
 msgstr "Йок"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Балантъ копяландъ"
 
@@ -538,7 +538,6 @@ msgstr "Е-поста"
 msgid "Include Translation Source Title"
 msgstr "Орижинал илахи башлък дахил ет"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Илахийи Гюнджелле"
 msgid "Include song IDs"
 msgstr "Илахи ИДлер дахил ет"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Дося индирилмесинде бир хата олушту"
 
@@ -627,7 +626,7 @@ msgstr "Сьоз ве Акорларъ Гьостер"
 msgid "Videos"
 msgstr "Видеолар"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Илахи веритабанларънъз башаръйла индирилди ве курулду."
 
@@ -711,7 +710,7 @@ msgstr "Илахинин Сьозлери йок"
 msgid "Do"
 msgstr "До"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Бу илахи затен листеде мевджуттур. Икинджи бир дефа екленемез."
 
@@ -762,7 +761,7 @@ msgstr "Дил"
 msgid "Create and add song to set"
 msgstr "Олуштур ве Илахийи листейе екле"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Тешеккюрлер! Илахиниз башаръйла йюкленди ве мюмкюн олан ен къса сюреде веритабанъна екленеджектир."
 

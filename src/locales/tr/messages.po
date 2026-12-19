@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Tapınma Önderi tarafından önerilen bir liste"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Dosya başarıyla indirildi"
 
@@ -24,7 +24,7 @@ msgstr "Kablosuz ekranları yeniden tara"
 msgid "Sheet Music"
 msgstr "Notalar"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Bağlantı kopyalanamadı - kopyalamak için şimdi Ctrl+C tuşlarına basın"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Ters Başlık"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Dil değiştirilemedi. Belki internete bağlı değilsiniz?"
 
@@ -64,7 +64,7 @@ msgstr "Çevrimdışı: Çevrimdışı kullanım için dil paketlerini indirin"
 msgid "Do side-by-side display of translated songs"
 msgstr "Tercüme edilmiş ilahileri yan yana göster"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Veritabanı güncellendi"
 
@@ -277,7 +277,7 @@ msgstr "Metni temizle"
 msgid "None"
 msgstr "Yok"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Bağlantı kopyalandı"
 
@@ -538,7 +538,6 @@ msgstr "E-posta"
 msgid "Include Translation Source Title"
 msgstr "Çeviri kaynağı ilahinin başlığını dahil et"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "İlahiyi Yenile"
 msgid "Include song IDs"
 msgstr "İlahi ID'lerini dahil et"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Dosya indirilirken bir hata oluştu"
 
@@ -627,7 +626,7 @@ msgstr "Söz ve Akorları Göster"
 msgid "Videos"
 msgstr "Videolar"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "İlahi veritabanlarınız başarıyla indirildi ve kuruldu"
 
@@ -711,7 +710,7 @@ msgstr "İlahinin Sözleri yok"
 msgid "Do"
 msgstr "Do"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Bu ilahi zaten listede mevcuttur. İkinci bir defa eklenemez."
 
@@ -762,7 +761,7 @@ msgstr "Dil"
 msgid "Create and add song to set"
 msgstr "Oluştur ve İlahiyi listeye ekle"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Teşekkürler! İlahiniz gönderildi, lütfen veritabanına eklenmesi için bir veya iki gün bekleyin."
 

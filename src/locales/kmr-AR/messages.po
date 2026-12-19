@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "كومَكِه ژْه رِڤَبَرا پَرَستْنِه"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "دوسیَه سَركَتي هاتَه داخْستْن"
 
@@ -24,7 +24,7 @@ msgstr "ژْه نوو ڤَه لْه أكرانِن بِتِل بْگَرَه"
 msgid "Sheet Music"
 msgstr "پَلا مووزیكِه"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "لینک نایِه كوپي كْرْن - نْها Ctrl+C بْتَپْسینَه ژْه بو كۇ كوپي بَه"
 
@@ -52,7 +52,7 @@ msgstr "وهاتساپپ"
 msgid "Title, Backwards"
 msgstr "سَرناڤ، بَرَڤاژكي"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "زْمان نایِه گۇهَرتْن - بَلكي تۇ بْه اْنتَرنَتِه ڤَه گرِدایي ني؟"
 
@@ -64,7 +64,7 @@ msgstr "بێ‌سَرهێل: پاكێتێن زْمانان ژْه بو بْكا�
 msgid "Do side-by-side display of translated songs"
 msgstr "سترانِن وَرگَراندي لْه كِلَكا هَڤ نیشان بْدَه"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "آگاهیدانك سَروَخت هَ"
 
@@ -277,7 +277,7 @@ msgstr "پَیڤان پاقژ بْكَه"
 msgid "None"
 msgstr "نَه تْشت"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "لینک هات كوپي كْرْن"
 
@@ -538,7 +538,6 @@ msgstr "أماْل"
 msgid "Include Translation Source Title"
 msgstr "سَرناڤا چاڤكانیا وَرگَرِه زِدَه بْكَه"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "لاڤْژِه سَروَخت بْكَه"
 msgid "Include song IDs"
 msgstr "ئایدیێن لاڤْژان زِدَه بْكَه"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "خَلَتَكَه دْه داخْستْنا أڤ دوسیَه دَه هَبوو"
 
@@ -627,7 +626,7 @@ msgstr "پَیڤ أوو كورد خۇیا بْكَه"
 msgid "Videos"
 msgstr "ڤیدیو"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "داتاباسِن سترانا تَه سَركَفتي داخْست أوو ساز كْر"
 
@@ -711,7 +710,7 @@ msgstr "پَیڤ تۇنَه نَه"
 msgid "Do"
 msgstr "دو"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "أڤ لاڤْژ بَرِه دْه ڤِه كومِه دَه یَه. جارَكَه دْن نایِه لِزِدَكْرْن."
 
@@ -762,7 +761,7 @@ msgstr "زْمان"
 msgid "Create and add song to set"
 msgstr "لاڤْژَكِه بْافْرینَه أوو لْه كومِه زِدَه بْكَه"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "سپاس! لاڤْژا تَه هاتَه شاندْن، ژْه كَرَما خوَه رۆژَك آن دوو رۆژان بْسَكینَه دا كۇ وَرَه زِدَه‌كْرْن لْه آگاهیدانكِه."
 

@@ -26,7 +26,7 @@ describe('notification', () => {
         });
 
         it('does not throw when called', () => {
-            expect(() => send_ui_notification({ message_code: 'test_message' })).not.toThrow();
+            expect(() => send_ui_notification({ message: 'test_message' })).not.toThrow();
         });
     });
 
@@ -40,18 +40,18 @@ describe('notification', () => {
             renderWithProviders(<NotificationWidget />);
 
             act(() => {
-                send_ui_notification({ message_code: 'hello_world', autoHideDuration: 2000 });
+                send_ui_notification({ message: 'hello_world', autoHideDuration: 2000 });
             });
 
             const snackbarRoot = document.body.querySelector('.MuiSnackbar-root');
             expect(snackbarRoot).toBeInTheDocument();
         });
 
-        it('displays the translated message text', () => {
+        it('displays the message text', () => {
             renderWithProviders(<NotificationWidget />);
 
             act(() => {
-                send_ui_notification({ message_code: 'greeting', autoHideDuration: 2000 });
+                send_ui_notification({ message: 'greeting', autoHideDuration: 2000 });
             });
 
             const snackbarRoot = document.body.querySelector('.MuiSnackbar-root');
@@ -63,7 +63,7 @@ describe('notification', () => {
             renderWithProviders(<NotificationWidget />);
 
             act(() => {
-                send_ui_notification({ message_code: 'default_duration' });
+                send_ui_notification({ message: 'default_duration' });
             });
 
             const snackbarRoot = document.body.querySelector('.MuiSnackbar-root');
@@ -74,8 +74,8 @@ describe('notification', () => {
             renderWithProviders(<NotificationWidget />);
 
             act(() => {
-                send_ui_notification({ message_code: 'first' });
-                send_ui_notification({ message_code: 'second' });
+                send_ui_notification({ message: 'first' });
+                send_ui_notification({ message: 'second' });
             });
 
             const snackbars = document.body.querySelectorAll('.MuiSnackbar-root');
@@ -86,7 +86,7 @@ describe('notification', () => {
             renderWithProviders(<NotificationWidget />);
 
             act(() => {
-                send_ui_notification({ message_code: 'closable' });
+                send_ui_notification({ message: 'closable' });
             });
 
             const snackbarRoot = document.body.querySelector('.MuiSnackbar-root');
@@ -98,7 +98,7 @@ describe('notification', () => {
             unmount();
 
             act(() => {
-                send_ui_notification({ message_code: 'after_unmount' });
+                send_ui_notification({ message: 'after_unmount' });
             });
         });
     });

@@ -94,32 +94,7 @@ const SettingsPageVersion = () => {
     );
 };
 
-function setting_label(setting: string): string {
-    switch (setting) {
-        case 'display-lyrics':
-            return t`Display Lyrics? (security measure for people in countries where phones may be searched)`;
-        case 'display-chords':
-            return t`Display Chords?`;
-        case 'show-fingering':
-            return t`Show chord fingering for guitar?`;
-        case 'use-solfege':
-            return t`Chords in Solfège (do re mi)?`;
-        case 'chord-color':
-            return t`Chord colour`;
-        case 'show-key-in-list':
-            return t`Show key, time signature and tempo in song list`;
-        case 'hide-toolbar-btn':
-            return t`Hide top button text to make titles wider`;
-        case 'sidebyside':
-            return t`Do side-by-side display of translated songs`;
-        case 'poweron':
-            return t`Don't allow screen to turn off while using program`;
-        default:
-            return setting;
-    }
-}
-
-const SettingCheckbox = ({ setting }: { setting: keyof Settings }) => {
+const SettingCheckbox = ({ setting, label }: { setting: keyof Settings; label: string }) => {
     const [isSet, setSetting] = useSetting(setting) as [boolean, (_isSet: boolean) => void];
 
     const toggle = () => setSetting(!isSet);
@@ -130,7 +105,7 @@ const SettingCheckbox = ({ setting }: { setting: keyof Settings }) => {
                 <ListItemIcon>
                     <Checkbox checked={isSet} edge="start" disableRipple readOnly />
                 </ListItemIcon>
-                <ListItemText primary={setting_label(setting)} />
+                <ListItemText primary={label} />
             </ListItemButton>
         </ListItem>
     );
@@ -191,17 +166,17 @@ const ReloadDBBtn = (props: ReloadDBBtnProps) => {
         setInProgress(true);
         setProgressPerc(0);
 
-        const finished = (message_code: string) => {
+        const finished = (message: string) => {
             setInProgress(false);
-            send_ui_notification({ message_code });
+            send_ui_notification({ message });
         };
 
         try {
             const db = await dbModule.DB;
             await db.refresh_languages(false, true, (perc: number) => setProgressPerc(perc));
-            finished('dbreload_success');
+            finished(t`Database updated`);
         } catch (e) {
-            finished('dbreload_failed');
+            finished(t`Database update failed, please check your internet connection`);
         }
     };
 
@@ -315,20 +290,25 @@ export const PageSettings = () => {
 
                 <Grid>
                     <List>
-                        <SettingCheckbox setting="display-lyrics" />
+                        <SettingCheckbox
+                            setting="display-lyrics"
+                            label={t`Display Lyrics? (security measure for people in countries where phones may be searched)`}
+                        />
 
-                        {display_lyrics ? <SettingCheckbox setting="display-chords" /> : null}
+                        {display_lyrics ? <SettingCheckbox setting="display-chords" label={t`Display Chords?`} /> : null}
 
-                        {display_chords ? <SettingCheckbox setting="show-fingering" /> : null}
-                        {display_chords ? <SettingCheckbox setting="use-solfege" /> : null}
+                        {display_chords ? <SettingCheckbox setting="show-fingering" label={t`Show chord fingering for guitar?`} /> : null}
+                        {display_chords ? <SettingCheckbox setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} /> : null}
                         {display_chords ? <ChordColorGroup /> : null}
 
-                        <SettingCheckbox setting="show-key-in-list" />
-                        <SettingCheckbox setting="hide-toolbar-btn" />
+                        <SettingCheckbox setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
+                        <SettingCheckbox setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
 
-                        {display_lyrics ? <SettingCheckbox setting="sidebyside" /> : null}
+                        {display_lyrics ? <SettingCheckbox setting="sidebyside" label={t`Do side-by-side display of translated songs`} /> : null}
 
-                        {is_cordova() && window.plugins && window.plugins.insomnia ? <SettingCheckbox setting="poweron" /> : null}
+                        {is_cordova() && window.plugins && window.plugins.insomnia ? (
+                            <SettingCheckbox setting="poweron" label={t`Don't allow screen to turn off while using program`} />
+                        ) : null}
                     </List>
                 </Grid>
 

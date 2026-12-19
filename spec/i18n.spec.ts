@@ -62,7 +62,9 @@ describe('i18n', () => {
 
             expect(loaded).toBe('en');
             expect(i18nMod.useAppLang.getState().appLang).toBeUndefined();
-            expect(notifyMod.send_ui_notification).toHaveBeenCalledWith({ message_code: 'langpack-not-loaded' });
+            expect(notifyMod.send_ui_notification).toHaveBeenCalledWith({
+                message: 'Could not change the language - perhaps you are not connected to the internet?',
+            });
         });
     });
 

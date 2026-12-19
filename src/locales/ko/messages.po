@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Worship Leader의 세트"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "파일이 성공적으로 다운로드되었습니다"
 
@@ -24,7 +24,7 @@ msgstr "무선 화면 다시 검색"
 msgid "Sheet Music"
 msgstr "악보"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "링크를 복사할 수 없습니다 - 지금 Ctrl+C를 눌러 복사하세요"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "제목, 역순"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "언어를 변경할 수 없습니다 - 인터넷에 연결되어 있지 않은 것 같습니다."
 
@@ -64,7 +64,7 @@ msgstr "오프라인: 오프라인 사용을 위해 언어 팩 다운로드"
 msgid "Do side-by-side display of translated songs"
 msgstr "번역된 찬양 나란히 표시"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "데이터베이스가 업데이트되었습니다"
 
@@ -277,7 +277,7 @@ msgstr "텍스트 지우기"
 msgid "None"
 msgstr "없음"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "링크가 복사되었습니다"
 
@@ -538,7 +538,6 @@ msgstr "이메일"
 msgid "Include Translation Source Title"
 msgstr "번역 원곡 제목 포함"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "찬양 새로고침"
 msgid "Include song IDs"
 msgstr "찬양 ID 포함"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "이 파일을 다운로드하는 중 오류가 발생했습니다"
 
@@ -627,7 +626,7 @@ msgstr "가사와 코드 보기"
 msgid "Videos"
 msgstr "영상"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "찬양 데이터베이스를 성공적으로 다운로드하고 설치했습니다"
 
@@ -711,7 +710,7 @@ msgstr "가사 없음"
 msgid "Do"
 msgstr "도"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "이 찬양은 이미 이 세트에 있습니다. 두 번 추가할 수 없습니다."
 
@@ -762,7 +761,7 @@ msgstr "언어"
 msgid "Create and add song to set"
 msgstr "찬양을 만들어 세트에 추가"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "감사합니다! 찬양이 제출되었습니다. 데이터베이스에 추가될 때까지 하루 이틀 정도 기다려 주세요."
 

@@ -141,8 +141,8 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
 
     const handleCopyLink = () => {
         navigator.clipboard.writeText(displayUrl).then(
-            () => send_ui_notification({ message_code: 'copy-success' }),
-            () => send_ui_notification({ message_code: 'copy-error' }),
+            () => send_ui_notification({ message: t`Link copied` }),
+            () => send_ui_notification({ message: t`Link could not be copied - press Ctrl+C now to copy it` }),
         );
         closeWithShare();
     };

@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshalarynyń jınaǵy"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Faıl sátti júkteldi"
 
@@ -24,7 +24,7 @@ msgstr "Symsyz krandardy qaıta skanerleý"
 msgid "Sheet Music"
 msgstr "Notalar"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Silteme kóshirilmedi - kóshirý úshin qazir Ctrl+C basyńyz"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Ataýy, keri baǵytta"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmkin."
 
@@ -64,7 +64,7 @@ msgstr "Oflaın: oflaında jumys isteý úshin jáne júkteý úshin tildi tańd
 msgid "Do side-by-side display of translated songs"
 msgstr "Aýdarmalar qatar kórsetilsin be?"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Derekqor jańartyldy"
 
@@ -277,7 +277,7 @@ msgstr "Mátindi tazalaý"
 msgid "None"
 msgstr "Joq"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Silteme kóshirildi"
 
@@ -538,7 +538,6 @@ msgstr "Elektrondyq poşta"
 msgid "Include Translation Source Title"
 msgstr "Aýdarma derekkóziniń ataýyn qosý"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Ándi jańartý"
 msgid "Include song IDs"
 msgstr "Ánniń ID qosý"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Faıldy júkteý kezinde qatelik boldy."
 
@@ -627,7 +626,7 @@ msgstr "Sózder men akkordtardy kórsetý"
 msgid "Videos"
 msgstr "Beıne jazba"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ánderdiń derekqory sátti júkteldi jáne ornatyldy"
 
@@ -711,7 +710,7 @@ msgstr "Sózderi joq"
 msgid "Do"
 msgstr "do"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Bul án osy jınaqta bar. Ándi ekinshi ret qosý múmkin emes."
 
@@ -762,7 +761,7 @@ msgstr "Til"
 msgid "Create and add song to set"
 msgstr "Án qurý jáne jınaqqa qosý"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Alǵys bildiremiz, sizdiń ániniz sátti júkteldi. Ótinemiz kúte turyńyz, moderatorymyz bir nemese eki kúnde derekke qosady."
 

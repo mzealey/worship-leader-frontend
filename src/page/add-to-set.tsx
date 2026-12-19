@@ -100,7 +100,13 @@ export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetPr
                 </Button>
             </DialogActions>
 
-            <AddToSetList add_to_set={(set_id) => addSongToSet(set_id).then(handleClose, () => send_ui_notification({ message_code: 'already_in_set' }))} />
+            <AddToSetList
+                add_to_set={(set_id) =>
+                    addSongToSet(set_id).then(handleClose, () =>
+                        send_ui_notification({ message: t`This song is already in this set. Can't add a second time.` }),
+                    )
+                }
+            />
         </Dialog>
     );
 };

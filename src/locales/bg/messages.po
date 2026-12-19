@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Списък от Водач на поклонение"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Файлът е свален успешно."
 
@@ -24,7 +24,7 @@ msgstr "Сканирай отново за безжични екрани"
 msgid "Sheet Music"
 msgstr "Ноти"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Връзката не можа да бъде копирана – натиснете Ctrl+C сега, за да я копирате"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Заглавие, обратен ред"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Не може да се промени езика - може би не сте свързани с Интернет?"
 
@@ -64,7 +64,7 @@ msgstr "Офлайн: Свалете езикови пакети за изпол
 msgid "Do side-by-side display of translated songs"
 msgstr "Показвай преведените песни една до друга"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Базата данни е обновена"
 
@@ -277,7 +277,7 @@ msgstr "Изчисти текста"
 msgid "None"
 msgstr "Без"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Връзката е копирана"
 
@@ -538,7 +538,6 @@ msgstr "Електронна поща"
 msgid "Include Translation Source Title"
 msgstr "Включи заглавието на източника на превода"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Зареди отново песента"
 msgid "Include song IDs"
 msgstr "Включи ID на песните"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Възникна грешка при свалянето на този файл."
 
@@ -627,7 +626,7 @@ msgstr "Покажи текста и акордите"
 msgid "Videos"
 msgstr "Видеа"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Успешно са свалени и инсталирани базите данни с песни."
 
@@ -711,7 +710,7 @@ msgstr "Няма текст"
 msgid "Do"
 msgstr "До"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Тази песен вече е в списъка. Не може да бъде добавена втори път."
 
@@ -762,7 +761,7 @@ msgstr "Език"
 msgid "Create and add song to set"
 msgstr "Създай Списък и добави песен в него"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Благодаря! Песента ви е изпратена. Моля, изчакайте ден или два, за да бъде добавена в базата данни."
 

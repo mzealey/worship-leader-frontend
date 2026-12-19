@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Egy Set a Worship Leader alkalmazásból"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "A fájl sikeresen letöltve"
 
@@ -24,7 +24,7 @@ msgstr "Vezeték nélküli képernyők újrakeresése"
 msgid "Sheet Music"
 msgstr "Kotta"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "A hivatkozás nem másolható – nyomd meg most a Ctrl+C-t a másoláshoz"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Dal címe szerint Z-A"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs internetkapcsolatod?"
 
@@ -64,7 +64,7 @@ msgstr "Offline: nyelvi csomagok letöltése offline használathoz"
 msgid "Do side-by-side display of translated songs"
 msgstr "A lefordított dalok egymás melletti, két hasábos megjelenítése"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Adatbázis sikeresen frissítve"
 
@@ -277,7 +277,7 @@ msgstr "Szöveg törlése"
 msgid "None"
 msgstr "nincs"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Hivatkozás másolva"
 
@@ -538,7 +538,6 @@ msgstr "E-mail"
 msgid "Include Translation Source Title"
 msgstr "A fordítás forrásának címének megjelenítése"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Dal újratöltése"
 msgid "Include song IDs"
 msgstr "A dalok azonosítóinak megjelenítése"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Hiba történt a fájl letöltése közben."
 
@@ -627,7 +626,7 @@ msgstr "Váltás dalszöveg és akkord nézetre"
 msgid "Videos"
 msgstr "Videók"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "A kiválasztott dal adatbázisok letöltése és telepítése sikeres volt."
 
@@ -711,7 +710,7 @@ msgstr "Nincs dalszöveg"
 msgid "Do"
 msgstr "Dó"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Ez a dal már a Set tagja. Nem tudod még egyszer hozzáadni."
 
@@ -762,7 +761,7 @@ msgstr "Nyelv"
 msgid "Create and add song to set"
 msgstr "Dal létrehozása és hozzáadása Set-hez"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Köszönjük! A dalt sikeresen beküldted, kérünk várj egy-két napot hogy bekerüljön az adatbázisba."
 

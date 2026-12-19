@@ -92,7 +92,7 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
             e.preventDefault();
 
             const success = () => {
-                send_ui_notification({ message_code: 'edit_submit_success' });
+                send_ui_notification({ message: t`Thanks! Your song has been submitted, please wait a day or two for it to be added to the database.` });
                 handleClose();
             };
 

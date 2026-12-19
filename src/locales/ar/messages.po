@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "مجموعة من تطبيق قائد التسبيح"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "تم تنزيل الملف بنجاح"
 
@@ -24,7 +24,7 @@ msgstr "إعادة البحث عن شاشات لاسلكية"
 msgid "Sheet Music"
 msgstr "النوتات الموسيقية"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "تعذر نسخ الرابط - اضغط Ctrl+C الآن لنسخه"
 
@@ -52,7 +52,7 @@ msgstr "واتساب"
 msgid "Title, Backwards"
 msgstr "العنوان، عكسياً"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بالإنترنت؟"
 
@@ -64,7 +64,7 @@ msgstr "دون اتصال: تنزيل حزم اللغات للاستخدام د�
 msgid "Do side-by-side display of translated songs"
 msgstr "عرض الترانيم المترجمة جنباً إلى جنب"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "تم تحديث قاعدة البيانات"
 
@@ -277,7 +277,7 @@ msgstr "مسح النص"
 msgid "None"
 msgstr "لا شيء"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "تم نسخ الرابط"
 
@@ -538,7 +538,6 @@ msgstr "البريد الإلكتروني"
 msgid "Include Translation Source Title"
 msgstr "تضمين عنوان ترنيمة المصدر"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "تحديث الترنيمة"
 msgid "Include song IDs"
 msgstr "تضمين معرّفات الترانيم"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "حدث خطأ أثناء تنزيل هذا الملف"
 
@@ -627,7 +626,7 @@ msgstr "إظهار الكلمات والكوردات"
 msgid "Videos"
 msgstr "فيديوهات"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "تم تنزيل قواعد بيانات الترانيم وتثبيتها بنجاح"
 
@@ -711,7 +710,7 @@ msgstr "لا كلمات"
 msgid "Do"
 msgstr "دو"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "هذه الترنيمة موجودة مسبقاً في هذه المجموعة. لا يمكن الإضافة مرة ثانية."
 
@@ -762,7 +761,7 @@ msgstr "لغة"
 msgid "Create and add song to set"
 msgstr "إنشاء ترنيمة وإضافتها إلى المجموعة"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "شكراً! تم إرسال ترنيمتك، يرجى الانتظار يوماً أو يومين لإضافتها إلى قاعدة البيانات."
 

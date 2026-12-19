@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "mjmwʿẗ mn tṭbyq qạỷd ạltsbyḥ"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "tm tnzyl ạlmlf bnjạḥ"
 
@@ -24,7 +24,7 @@ msgstr "ạ̹ʿạdẗ ạlbḥtẖ ʿn sẖạsẖạt lạslkyẗ"
 msgid "Sheet Music"
 msgstr "ạlnwtạt ạlmwsyqyẗ"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "tʿdẖr nskẖ ạlrạbṭ - ạḍgẖṭ Ctrl+C ạlạn lnskẖh"
 
@@ -52,7 +52,7 @@ msgstr "wạtsạb"
 msgid "Title, Backwards"
 msgstr "ạlʿnwạn, ʿksyạaⁿ"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "tʿdẖr tgẖyyr ạllgẖẗ - rbmạ ạ̉nt gẖyr mtṣl bạlạ̹ntrnt?"
 
@@ -64,7 +64,7 @@ msgstr "dwn ạtṣạl: tnzyl ḥzm ạllgẖạt llạstkẖdạm dwn ạtṣ�
 msgid "Do side-by-side display of translated songs"
 msgstr "ʿrḍ ạltrạnym ạlmtrjmẗ jnbạaⁿ ạ̹ly̱ jnb"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "tm tḥdytẖ qạʿdẗ ạlbyạnạt"
 
@@ -277,7 +277,7 @@ msgstr "msḥ ạlnṣ"
 msgid "None"
 msgstr "lạ sẖyʾ"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "tm nskẖ ạlrạbṭ"
 
@@ -538,7 +538,6 @@ msgstr "ạlbryd ạlạlktrwny"
 msgid "Include Translation Source Title"
 msgstr "tḍmyn ʿnwạn trnymẗ ạlmṣdr"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "tḥdytẖ ạltrạnym"
 msgid "Include song IDs"
 msgstr "tḍmyn mʿrfạt ạltrạnym"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "ḥdtẖ kẖṭạ̉ ạ̉tẖnạʾ tnzyl hdẖạ ạlmlf"
 
@@ -627,7 +626,7 @@ msgstr "ạẓhr ạlklmạt wạlkwrdạt"
 msgid "Videos"
 msgstr "fydywhạt"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "tm tnzyl qwạʿd byạnạt ạltrạnym wttẖbythạ bnjạḥ"
 
@@ -711,7 +710,7 @@ msgstr "lạ klmạt"
 msgid "Do"
 msgstr "dw"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "hdẖh ạltrnymẗ mwjwdẗ msbqạaⁿ fy hdẖh ạlmjmwʿẗ. lạ ymkn ạlạ̹ḍạfẗ mrẗ tẖạnyẗ."
 
@@ -762,7 +761,7 @@ msgstr "lgẖẗ"
 msgid "Create and add song to set"
 msgstr "ạ̹nsẖạʾ wạ̹ḍạfẗ trnymẗ ạ̹ly̱ ạlmjmwʿẗ"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "sẖkrạaⁿ! tm ạ̹rsạl trnymtk, yrjạ ạlạntẓạr ywmạaⁿ ạ̉w ywmyn lạ̹ḍạfthạ ạ̹ly̱ qạʿdẗ ạlbyạnạt."
 

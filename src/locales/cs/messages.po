@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Sestava z aplikace Worship Leader"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Soubor byl úspěšně stažen."
 
@@ -24,7 +24,7 @@ msgstr "Znovu vyhledat bezdrátové obrazovky"
 msgid "Sheet Music"
 msgstr "Notový zápis"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Odkaz se nepodařilo zkopírovat – stiskněte nyní Ctrl+C pro jeho zkopírování"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Název (od konce)"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Nepodařilo se změnit jazyk – možná nejste připojeni k internetu?"
 
@@ -64,7 +64,7 @@ msgstr "Offline: Stáhněte si jazykové balíčky pro offline použití"
 msgid "Do side-by-side display of translated songs"
 msgstr "Zobrazovat překlady písní vedle sebe"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Databáze aktualizována"
 
@@ -277,7 +277,7 @@ msgstr "Vymazat text"
 msgid "None"
 msgstr "Žádné"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Odkaz byl zkopírován"
 
@@ -538,7 +538,6 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Zahrnout název zdrojové písně překladu"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Obnovit píseň"
 msgid "Include song IDs"
 msgstr "Zahrnout ID písní"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Při stahování tohoto souboru došlo k chybě"
 
@@ -627,7 +626,7 @@ msgstr "Ukázat texty a akordy"
 msgid "Videos"
 msgstr "Videa"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Vaše databáze písní byly úspěšně staženy a nainstalovány."
 
@@ -711,7 +710,7 @@ msgstr "Žádný text"
 msgid "Do"
 msgstr "Do"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Tato píseň je už v této sestavě. Nelze ji přidat podruhé."
 
@@ -762,7 +761,7 @@ msgstr "Jazyk"
 msgid "Create and add song to set"
 msgstr "Vytvořit sestavu a přidat píseň"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Děkujeme! Vaše píseň byla odeslána, počkejte prosím den nebo dva, než ji přidáme do databáze."
 

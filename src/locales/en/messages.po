@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "A set from Worship Leader"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "File successfully downloaded"
 
@@ -24,7 +24,7 @@ msgstr "Rescan for wireless screens"
 msgid "Sheet Music"
 msgstr "Sheet Music"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Link could not be copied - press Ctrl+C now to copy it"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Title, Backwards"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Could not change the language - perhaps you are not connected to the internet?"
 
@@ -64,7 +64,7 @@ msgstr "Offline: Download language packs for offline usage"
 msgid "Do side-by-side display of translated songs"
 msgstr "Do side-by-side display of translated songs"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Database updated"
 
@@ -277,7 +277,7 @@ msgstr "Clear text"
 msgid "None"
 msgstr "None"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Link copied"
 
@@ -538,7 +538,6 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Include Translation Source Title"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Refresh Song"
 msgid "Include song IDs"
 msgstr "Include song IDs"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "There was an error downloading this file"
 
@@ -627,7 +626,7 @@ msgstr "Show Lyrics and Chords"
 msgid "Videos"
 msgstr "Videos"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Successfully downloaded and installed your song databases"
 
@@ -711,7 +710,7 @@ msgstr "No Lyrics"
 msgid "Do"
 msgstr "Do"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "This song is already in this set. Can't add a second time."
 
@@ -762,7 +761,7 @@ msgstr "Language"
 msgid "Create and add song to set"
 msgstr "Create and add song to set"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 

@@ -2,7 +2,8 @@
 /**
  * Translation gate.
  *
- * 1. Every locale declared in src/i18n/locales.ts must have a catalog.
+ * 1. Every locale declared in src/i18n/locales.ts must have a catalog, and
+ *    every catalog must be declared there.
  * 2. Every message in the English source catalog must have a non-empty
  *    translation in every other locale, with matching ICU placeholders.
  * 3. Source files must use the Lingui `t` macro, not the legacy
@@ -26,12 +27,12 @@ if (process.argv.includes('--create')) {
 
 function declaredLocales() {
     const registry = readFileSync(LOCALES_FILE, 'utf8');
-    const match = registry.match(/export const LOCALES = \[(.*?)\] as const;/s);
-    if (!match) {
-        console.error('Could not read LOCALES from src/i18n/locales.ts');
+    const codes = [...registry.matchAll(/\{\s*code:\s*'([^']+)'/g)].map((m) => m[1]);
+    if (codes.length === 0) {
+        console.error(`Could not read UI locales from ${LOCALES_FILE}`);
         process.exit(1);
     }
-    return [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    return codes;
 }
 
 const po = formatter({ lineNumbers: false });
@@ -60,6 +61,16 @@ function sourceFiles(directory) {
 
 const locales = declaredLocales();
 let failed = false;
+
+const catalogDirs = readdirSync(CATALOG_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && existsSync(join(CATALOG_DIR, entry.name, 'messages.po')))
+    .map((entry) => entry.name);
+for (const locale of catalogDirs) {
+    if (!locales.includes(locale)) {
+        console.error(`${locale}: catalog exists but locale is not declared in src/i18n/locales.ts`);
+        failed = true;
+    }
+}
 
 const source = await readCatalog(SOURCE_LOCALE);
 if (!source) {

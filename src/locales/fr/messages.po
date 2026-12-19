@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Un agenda de Worship Leader"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Le fichier a été téléchargé avec succès"
 
@@ -24,7 +24,7 @@ msgstr "Rechercher les écrans sans fil"
 msgid "Sheet Music"
 msgstr "Partition"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Impossible de copier le lien. Appuyez sur Ctrl+C pour le copier."
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Titre, à l'envers"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Impossible de changer la langue - vous n'êtes peut-être pas connecté à Internet ?"
 
@@ -64,7 +64,7 @@ msgstr "Hors ligne : téléchargez les packs de langues pour une utilisation hor
 msgid "Do side-by-side display of translated songs"
 msgstr "Afficher côte à côte les chants traduits"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "La base de données a été mise à jour"
 
@@ -277,7 +277,7 @@ msgstr "Effacer le texte"
 msgid "None"
 msgstr "Aucun"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Lien copié"
 
@@ -538,7 +538,6 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Inclure le titre du chant source de la traduction"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Actualiser le chant"
 msgid "Include song IDs"
 msgstr "Inclure l'identifiant des chants"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Une erreur s'est produite pendant le téléchargement de ce fichier"
 
@@ -627,7 +626,7 @@ msgstr "Afficher les paroles et les accords"
 msgid "Videos"
 msgstr "Vidéos"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Les bases de données de chants ont été téléchargées et installées avec succès"
 
@@ -711,7 +710,7 @@ msgstr "Absence de paroles"
 msgid "Do"
 msgstr "Do"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Ce chant se trouve déjà dans l'agenda. Il est impossible de l'ajouter une seconde fois."
 
@@ -762,7 +761,7 @@ msgstr "Langue"
 msgid "Create and add song to set"
 msgstr "Créer un agenda et y ajouter le chant"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Merci ! Nous avons bien reçu votre chant et il sera intégré à la base d'ici un jour ou deux."
 

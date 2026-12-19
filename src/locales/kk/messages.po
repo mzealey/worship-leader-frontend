@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Мадақтау жетекшісі қосымшасының жинағы"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Файл сәтті жүктелді"
 
@@ -24,7 +24,7 @@ msgstr "Сымсыз экрандарды қайта сканерлеу"
 msgid "Sheet Music"
 msgstr "Ноталар"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Сілтемені көшіру мүмкін болмады — қазір көшіру үшін Ctrl+C басыңыз"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Атауы бойынша кері ретпен"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Тілді өзгерту мүмкін болмады — ғаламторға қосылмаған боларсыз?"
 
@@ -64,7 +64,7 @@ msgstr "Офлайн: офлайнда пайдалану үшін тіл жин
 msgid "Do side-by-side display of translated songs"
 msgstr "Әндердің аудармасы бір экранда көрсетілсін бе?"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Дерекқор жаңартылды"
 
@@ -277,7 +277,7 @@ msgstr "Мәтінді тазалау"
 msgid "None"
 msgstr "Жоқ"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Сілтеме көшірілді"
 
@@ -538,7 +538,6 @@ msgstr "Электрондық пошта"
 msgid "Include Translation Source Title"
 msgstr "Аударма көзінің атауын қосу"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Әнді жаңарту"
 msgid "Include song IDs"
 msgstr "Ән идентификаторларын қосу"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Файлды жүктеу кезінде қателік болды."
 
@@ -627,7 +626,7 @@ msgstr "Сөздер мен аккордтарды көрсету"
 msgid "Videos"
 msgstr "Бейне жазбалар"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Әндердің дерекқоры сәтті жүктелді және орнатылды"
 
@@ -711,7 +710,7 @@ msgstr "Мәтіні жоқ"
 msgid "Do"
 msgstr "до"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Бұл ән осы жинақта бар. Әнді екінші рет қосу мүмкін емес."
 
@@ -762,7 +761,7 @@ msgstr "Тіл"
 msgid "Create and add song to set"
 msgstr "Ән құрып, жинаққа қосу"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Рақмет! Сіздің әніңіз жіберілді. Дерекқорға қосылуы үшін бір-екі күн күте тұрыңыз."
 

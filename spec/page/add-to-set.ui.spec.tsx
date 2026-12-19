@@ -112,7 +112,9 @@ describe('DialogAddToSet', () => {
         await user.click(mySetBtn);
 
         await vi.waitFor(() => {
-            expect(mockNotify.send_ui_notification).toHaveBeenCalledWith({ message_code: 'already_in_set' });
+            expect(mockNotify.send_ui_notification).toHaveBeenCalledWith({
+                message: "This song is already in this set. Can't add a second time.",
+            });
         });
     });
 

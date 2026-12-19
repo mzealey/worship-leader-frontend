@@ -315,7 +315,7 @@ export function download_file(song_id: number, file: DownloadableFile, song_titl
             .then(
                 (local_allowed) => {
                     if (local_allowed) set_src(local_url);
-                    send_ui_notification({ message_code: 'download_file_finished' });
+                    send_ui_notification({ message: t`File successfully downloaded` });
                 },
                 (msg) => {
                     // Fallback to window.open method if proper methods failed, or if it was a link that should have been opened...
@@ -331,7 +331,7 @@ export function download_file(song_id: number, file: DownloadableFile, song_titl
 
     file_promise.catch((err) => {
         console.log('error thrown', err);
-        send_ui_notification({ message_code: 'download_file_error' });
+        send_ui_notification({ message: t`There was an error downloading this file` });
     });
 }
 

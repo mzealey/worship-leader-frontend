@@ -260,7 +260,7 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
 
             if (onClose) onClose();
 
-            send_ui_notification({ message_code: 'db-langs-update-succeeded' });
+            send_ui_notification({ message: t`Successfully downloaded and installed your song databases` });
         } catch (e) {
             console.error('Failed to download song databases', e);
             setDownloadError(true);

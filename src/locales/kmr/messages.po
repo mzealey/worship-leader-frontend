@@ -11,7 +11,7 @@ msgstr ""
 msgid "A set from Worship Leader"
 msgstr "Komek ji Rêvebera Perestinê"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Dosye bi serkeftî hate daxistin"
 
@@ -24,7 +24,7 @@ msgstr "Ji nû ve li ekranên bêtêl bigere"
 msgid "Sheet Music"
 msgstr "Pela Mûzîkê"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Girêdan nayê kopî kirin - niha Ctrl+C bitepisîne ji bo ku were kopîkirin"
 
@@ -52,7 +52,7 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Sernav, Berevajkî"
 
-#: src/component/notification.tsx
+#: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Ziman nayê guhertin - belkî tu bi înternetê ve girêdayî nînî?"
 
@@ -64,7 +64,7 @@ msgstr "Bêserhêl: Pakêtên zimanan ji bo bikaranîna bêserhêl daxe"
 msgid "Do side-by-side display of translated songs"
 msgstr "Stranên wergerandî li kêleka hev nîşan bide"
 
-#: src/component/notification.tsx
+#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Agahîdank hate nûjenkirin"
 
@@ -277,7 +277,7 @@ msgstr "Nivîsê paqij bike"
 msgid "None"
 msgstr "Tune"
 
-#: src/component/notification.tsx
+#: src/page/sharer.tsx
 msgid "Link copied"
 msgstr "Girêdan hate kopî kirin"
 
@@ -538,7 +538,6 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Sernavê Çavkaniya Wergerê Zêde Bike"
 
-#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -572,7 +571,7 @@ msgstr "Lavijê Nûjen Bike"
 msgid "Include song IDs"
 msgstr "ID'yên lavijan zêde bike"
 
-#: src/component/notification.tsx
+#: src/file-download-utils.ts
 msgid "There was an error downloading this file"
 msgstr "Di daxistina vê dosyeyê de xeletiyek çêbû"
 
@@ -627,7 +626,7 @@ msgstr "Peyv û Kord Xuya Bike"
 msgid "Videos"
 msgstr "Vîdyo"
 
-#: src/component/notification.tsx
+#: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Databasên te yên stranan bi serkeftî hatin daxistin û sazkirin"
 
@@ -711,7 +710,7 @@ msgstr "Peyv tune"
 msgid "Do"
 msgstr "Do"
 
-#: src/component/notification.tsx
+#: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Ev lavij berê di vê komê de ye. Careke din nayê lêzêdekirin."
 
@@ -762,7 +761,7 @@ msgstr "Ziman"
 msgid "Create and add song to set"
 msgstr "Lavijekê biafirîne û li komê zêde bike"
 
-#: src/component/notification.tsx
+#: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Sipas! Lavija te hate şandin, ji kerema xwe rojek an du rojan bisekine da ku li agahîdankê were zêdekirin."
 
