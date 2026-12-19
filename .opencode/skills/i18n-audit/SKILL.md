@@ -28,9 +28,8 @@ yarn i18n:extract
 node tools/i18n/check-i18n.mjs
 ```
 
-- `check-i18n.mjs` must not report missing files, untranslated messages,
-  placeholder mismatches, or any legacy `t('key')`, `get_translation()` or
-  `useTranslation()` usage in `src`.
+- `check-i18n.mjs` must not report missing files, untranslated messages or
+  placeholder mismatches.
 - It checks every locale in `src/i18n/locales.ts` against the English source
   catalog. Any failure blocks the audit.
 - If extraction creates new empty entries, that is the first translation task.

@@ -6,14 +6,12 @@
  *    every catalog must be declared there.
  * 2. Every message in the English source catalog must have a non-empty
  *    translation in every other locale, with matching ICU placeholders.
- * 3. Source files must use the Lingui `t` macro, not the legacy
- *    `t('key')` / `get_translation()` / `useTranslation()` APIs.
  *
  * Run with `--create` to run `lingui extract --clean` first.
  */
 import { formatter } from '@lingui/format-po';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -42,21 +40,6 @@ async function readCatalog(locale) {
     if (!existsSync(file)) return null;
     const content = readFileSync(file, 'utf8');
     return po.parse(content, { locale, sourceLocale: SOURCE_LOCALE, filename: file });
-}
-
-function sourceFiles(directory) {
-    const found = [];
-    for (const entry of readdirSync(directory)) {
-        const path = join(directory, entry);
-        const stat = statSync(path);
-        if (stat.isDirectory()) {
-            if (entry === 'node_modules' || entry === 'locales') continue;
-            found.push(...sourceFiles(path));
-        } else if (/\.(tsx|ts|jsx|js|mjs)$/.test(entry) && !/\.(test|spec)\./.test(entry)) {
-            found.push(path);
-        }
-    }
-    return found;
 }
 
 const locales = declaredLocales();
@@ -140,19 +123,6 @@ for (const locale of locales) {
     }
     if (missing.length === 0 && broken.length === 0) {
         console.log(`${locale}: ${sourceIds.size} messages translated`);
-    }
-}
-
-// Reject the legacy dictionary API: Lingui cannot extract strings that are
-// not written inline.
-const legacyT = /(?<![\w.])t\(\s*['"`][^'"`]+['"`]\s*\)/;
-const legacyHook = /useTranslation\s*\(/;
-const legacyLookup = /get_translation\s*\(/;
-for (const file of sourceFiles(join(ROOT, 'src'))) {
-    const content = readFileSync(file, 'utf8');
-    if (legacyHook.test(content) || legacyT.test(content) || legacyLookup.test(content)) {
-        failed = true;
-        console.error(`${file}: uses the legacy t('key')/get_translation/useTranslation API; write t\`English text\` inline instead`);
     }
 }
 

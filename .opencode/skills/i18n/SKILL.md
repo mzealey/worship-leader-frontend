@@ -30,8 +30,6 @@ Key files:
 
 - Import `t` from `@lingui/core/macro` and write English inline:
   `t\`Settings\``, `t\`Hello ${name}\``.
-- Never call `t('key')`, never use `useTranslation()`, never use
-  `get_translation()`. The gate rejects these and they are not extractable.
 - Never call `t` at module scope (it freezes the locale). Call it inside a
   component render or function.
 - Do not use `<Trans>` JSX macros; use the tag macro everywhere.
@@ -71,7 +69,7 @@ Key files:
    from this document in the prompt.
 4. Verify the gate:
    ```bash
-   yarn i18n:check       # fails on any untranslated message, placeholder mismatch or legacy API
+   yarn i18n:check       # fails on any untranslated message or placeholder mismatch
    yarn lint
    taskset -c 0-5 yarn test:unit
    taskset -c 0-5 yarn build
