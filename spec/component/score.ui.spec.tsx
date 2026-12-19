@@ -1,9 +1,13 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 
 let SheetMusicDisplay: typeof import('../../src/component/score').SheetMusicDisplay;
+let abcInstance: any;
+let allowInstrumentLoading: ((loading: boolean) => void) | undefined;
+let setNoteCallback: ((noteId: string, isStart: boolean) => void) | undefined;
 const abcRenderMock = vi.fn(() => Promise.resolve({ svg: '<svg></svg>', audio: { to: vi.fn() } }));
+const ensureVisible = vi.fn();
 
 const baseSong = {
     id: 1,
@@ -38,6 +42,12 @@ describe('SheetMusicDisplay', () => {
                 render = vi.fn((_abc: string, _el: HTMLElement, _opts: any, cb?: () => void) => {
                     if (cb) cb();
                 });
+                constructor(setNote: any, loading: any) {
+                    setNoteCallback = setNote;
+                    allowInstrumentLoading = loading;
+                    // eslint-disable-next-line @typescript-eslint/no-this-alias
+                    abcInstance = this;
+                }
             },
         }));
         vi.doMock('../../src/feedback', () => ({
@@ -48,7 +58,7 @@ describe('SheetMusicDisplay', () => {
             on_resize: vi.fn(() => ({ unsubscribe: vi.fn() })),
         }));
         vi.doMock('../../src/util', () => ({
-            ensure_visible: vi.fn(),
+            ensure_visible: ensureVisible,
         }));
         vi.doMock('../../src/component/songxml', () => ({
             SongXMLDisplay: () => <div data-testid="songxml-display" />,
@@ -57,6 +67,7 @@ describe('SheetMusicDisplay', () => {
             SymbolPlaySong: () => <svg data-testid="icon-play" />,
             PauseSong: () => <svg data-testid="icon-pause" />,
             Play: () => <svg data-testid="icon-play" />,
+            Pause: () => <svg data-testid="icon-pause" />,
         }));
 
         const mod = await import('../../src/component/score');
@@ -147,5 +158,91 @@ describe('SheetMusicDisplay', () => {
         resolveFirst({ svg: '<svg data-testid="first"></svg>', audio: { to: vi.fn() } });
         await Promise.resolve();
         expect(container.innerHTML).not.toContain('data-testid="first"');
+    });
+
+    it('clicks the play button and reports loading/note callbacks', async () => {
+        abcRenderMock.mockResolvedValueOnce({ svg: '<svg><g><rect id="i7" /></g></svg>', audio: { to: vi.fn() } });
+        const { container } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+        await waitFor(() => expect(abcRenderMock).toHaveBeenCalled());
+        await waitFor(() => expect(container.querySelector('#i7')).not.toBeNull());
+
+        fireEvent.click(screen.getByTestId('icon-play'));
+        expect(abcInstance.toggle_playing).toHaveBeenCalledWith(true);
+        expect(screen.getByTestId('icon-pause')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('icon-pause'));
+        expect(abcInstance.toggle_playing).toHaveBeenCalledWith(false);
+
+        act(() => {
+            allowInstrumentLoading?.(true);
+        });
+        expect(container.querySelector('.MuiCircularProgress-root')).not.toBeNull();
+        act(() => {
+            allowInstrumentLoading?.(false);
+        });
+        await waitFor(() => expect(container.querySelector('.MuiCircularProgress-root')).toBeNull());
+
+        act(() => {
+            setNoteCallback?.('7', true);
+        });
+        expect((container.querySelector('#i7') as HTMLElement).style.fillOpacity).toBe('0.4');
+        expect(ensureVisible).toHaveBeenCalled();
+        act(() => {
+            setNoteCallback?.('7', false);
+        });
+        expect((container.querySelector('#i7') as HTMLElement).style.fillOpacity).toBe('0');
+    });
+
+    it('handles touch long-press controls and transpose subscriptions', async () => {
+        vi.useFakeTimers();
+        let transposeCallback: (() => void) | undefined;
+        const unsubscribe = vi.fn();
+        let delta = 0;
+        const transpose = {
+            is_minor: false,
+            get_total_delta: () => delta,
+            subscribe: vi.fn((cb: () => void) => {
+                transposeCallback = cb;
+                return { unsubscribe };
+            }),
+        };
+        const { container, unmount } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} transpose={transpose as any} />);
+        await act(async () => {
+            await Promise.resolve();
+        });
+        const sheetBox = container.querySelectorAll('.MuiBox-root')[container.querySelectorAll('.MuiBox-root').length - 1];
+        const touchStart = new Event('touchstart', { bubbles: true, cancelable: true });
+        act(() => {
+            sheetBox.dispatchEvent(touchStart);
+        });
+        await act(async () => {
+            vi.advanceTimersByTime(1000);
+        });
+        expect(abcInstance.toggle_playing).toHaveBeenCalledWith(false);
+        expect(abcInstance.toggle_playing).toHaveBeenCalledWith(true);
+        expect(abcInstance.reset_play_position).toHaveBeenCalled();
+
+        const secondTouchStart = new Event('touchstart', { bubbles: true, cancelable: true });
+        act(() => {
+            sheetBox.dispatchEvent(secondTouchStart);
+            vi.advanceTimersByTime(1000);
+        });
+        const touchEnd = new Event('touchend', { bubbles: true, cancelable: true });
+        act(() => {
+            sheetBox.dispatchEvent(touchEnd);
+        });
+
+        const callsBefore = abcRenderMock.mock.calls.length;
+        delta = 2;
+        act(() => {
+            transposeCallback?.();
+        });
+        await act(async () => {
+            await Promise.resolve();
+        });
+        expect(abcRenderMock.mock.calls.length).toBeGreaterThan(callsBefore);
+        expect(transpose.subscribe).toHaveBeenCalled();
+        unmount();
+        expect(unsubscribe).toHaveBeenCalled();
+        vi.useRealTimers();
     });
 });

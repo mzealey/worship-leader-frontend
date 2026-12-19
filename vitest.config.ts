@@ -17,6 +17,12 @@ export default defineConfig(
                 exclude: ['src/**/*.d.ts', 'src/**/*.scss'],
                 provider: 'v8',
                 reporter: ['text', 'lcov'],
+                thresholds: {
+                    lines: 80,
+                    statements: 80,
+                    branches: 69,
+                    functions: 76,
+                },
             },
             pool: 'threads',
         },
