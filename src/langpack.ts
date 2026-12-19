@@ -2,8 +2,9 @@ import LANGPACK_INDEX from '../langpack/index.json';
 import { BUILD_TYPE, DEBUG } from './globals';
 import { refresh_selectmenu } from './jqm-util';
 import { JQueryPage } from './song';
-import { song_language_translations } from './song-languages';
+import { load_song_languages, song_language_translations } from './song-languages';
 import { LOCALE_SORT } from './sort-helpers';
+import { set_ui_lang } from './ui-lang';
 import { deferred_promise, fetch_json, is_rtl } from './util';
 
 // Currently active language translation pack
@@ -20,6 +21,7 @@ _langpack_loaded_promise.then(() => (_langpack_loaded_resolved = 1));
 // Load a language pack
 export async function _lang_setup(lang = 'en') {
     _app_lang = lang || 'en';
+    set_ui_lang(_app_lang);
 
     // If we are in a live build then see if we previously had the correct langpack injected
     let new_translation: Record<string, unknown> | undefined;
@@ -65,6 +67,11 @@ export async function _lang_setup(lang = 'en') {
         // We should have the en language pack always available - if not, major issues.
         if (lang != 'en') await _lang_setup('en');
     }
+
+    // Load the per-locale song language metadata in the background now that
+    // we know which UI language is active.
+    const pending_languages = load_song_languages();
+    if (pending_languages instanceof Promise) pending_languages.catch(() => {});
 }
 
 export async function lang_setup(lang = 'en') {

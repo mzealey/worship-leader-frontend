@@ -11,8 +11,7 @@ vi.mock('../src/component/spinner', () => ({
     spinner: vi.fn((p) => p),
 }));
 vi.mock('../src/globals', () => ({
-    DB_PATH: 'db/',
-    BUILD_TYPE: 'www',
+    DB_INDEX_PATH: '/test/index',
 }));
 
 describe('song-languages', () => {
@@ -22,6 +21,8 @@ describe('song-languages', () => {
 
     beforeEach(async () => {
         vi.resetModules();
+        const uiLang = await import('../src/ui-lang');
+        uiLang.set_ui_lang('en');
 
         // Clear real persistent storage
         persistentStorage.clear();
@@ -50,11 +51,12 @@ describe('song-languages', () => {
 
             const result = await songLanguagesMod.refresh_song_languages();
 
-            expect(fetchMock).toHaveBeenCalledWith('db/.index.json', expect.anything());
+            expect(fetchMock).toHaveBeenCalledWith('/test/index/base.json', expect.anything());
+            expect(fetchMock).toHaveBeenCalledWith('/test/index/en.json', expect.anything());
             expect(result).toEqual(mockData);
 
             // Verify cache using real persistent storage
-            expect(persistentStorage.getObj('song-languages')).toEqual(mockData);
+            expect(persistentStorage.getObj('song-languages-v2-en')).toEqual(mockData);
         });
 
         it('uses spinner if requested', async () => {
@@ -71,7 +73,7 @@ describe('song-languages', () => {
     describe('load_song_languages', () => {
         it('loads from persistentStorage on first call', async () => {
             const mockData = { fr: { count: 5 } };
-            persistentStorage.setObj('song-languages', mockData);
+            persistentStorage.setObj('song-languages-v2-en', mockData);
 
             // We use no_wait=true to get sync result
             const result = songLanguagesMod.load_song_languages(true);
@@ -82,7 +84,7 @@ describe('song-languages', () => {
 
         it('returns promise if no_wait is false (or undefined)', async () => {
             const mockData = { fr: { count: 5 } };
-            persistentStorage.setObj('song-languages', mockData);
+            persistentStorage.setObj('song-languages-v2-en', mockData);
 
             const result = await songLanguagesMod.load_song_languages();
             expect(result).toEqual(mockData);
@@ -102,10 +104,29 @@ describe('song-languages', () => {
         });
     });
 
+    describe('locale handling', () => {
+        it('fetches and caches per-locale names separately', async () => {
+            fetchMock.mockImplementation((url: string) => {
+                if (url.endsWith('/base.json')) return Promise.resolve({ json: () => Promise.resolve({ en: { count: 10 } }), ok: true });
+                const data = url.endsWith('/tr.json') ? { en: { name: { tr: 'İngilizce' } } } : { en: { name: { en: 'English' } } };
+                return Promise.resolve({ json: () => Promise.resolve(data), ok: true });
+            });
+
+            await songLanguagesMod.refresh_song_languages();
+            const uiLang = await import('../src/ui-lang');
+            uiLang.set_ui_lang('tr');
+            const tr = await songLanguagesMod.refresh_song_languages();
+
+            expect(tr).toEqual({ en: { count: 10, name: { tr: 'İngilizce' } } });
+            expect(fetchMock).toHaveBeenCalledWith('/test/index/tr.json', expect.anything());
+            expect(persistentStorage.getObj('song-languages-v2-tr')).toEqual(tr);
+        });
+    });
+
     describe('get_default_db_languages', () => {
         it('filters available languages', async () => {
             // Setup available DB languages
-            persistentStorage.setObj('song-languages', {
+            persistentStorage.setObj('song-languages-v2-en', {
                 en: { count: 1 },
                 fr: { count: 1 },
             });

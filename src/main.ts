@@ -49,7 +49,6 @@ import { init_sharer } from './page/sharer';
 import { init_songinfo, setup_track_prints } from './page/songinfo';
 import { init_source_select } from './page/source-select';
 import { init_tag_select } from './page/tag_select';
-import { load_song_languages } from './song-languages';
 import { jqm_startup } from './startup';
 import { is_touch_device } from './util';
 
@@ -66,8 +65,6 @@ function main_setup() {
         update_usage_counter,
         jqm_startup,
         init_db,
-
-        load_song_languages,
 
         // Set up some other services
         setup_tristate_fns,

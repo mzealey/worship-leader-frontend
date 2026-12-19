@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // We keep song-languages and jqm-util mocks
 vi.mock('../src/song-languages', () => ({
     song_language_translations: vi.fn(),
+    load_song_languages: vi.fn(),
 }));
 
 vi.mock('../src/jqm-util', () => ({

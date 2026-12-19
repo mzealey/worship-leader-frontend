@@ -82,4 +82,7 @@ export const DUMP_VERSION = 2;
 // Local testing
 //export const DB_PATH = = `/static/offline/db${DUMP_VERSION}/db`;
 
-export const DB_PATH = `${API_HOST}/db${DUMP_VERSION}/db`;
+export const DB_BASE_PATH = `${API_HOST}/db${DUMP_VERSION}`;
+export const DB_PATH = `${DB_BASE_PATH}/db`;
+export const DB_SMETA_PATH = `${DB_BASE_PATH}/smeta`;
+export const DB_INDEX_PATH = `${DB_BASE_PATH}/index`;
