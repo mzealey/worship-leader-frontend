@@ -42,6 +42,15 @@ export class TransposeDetails {
         return (this.delta || 0) - (this.capo || 0) + (this.song_capo || 0);
     }
 
+    // Chord spelling should follow the sounding key after applying the capo,
+    // not just the selected key before the capo shift.
+    get_display_key(): ReturnType<typeof trans.getKeyByName> | undefined {
+        if (!this.key) return undefined;
+        const capo_delta = -(this.capo || 0) + (this.song_capo || 0);
+        if (!capo_delta) return this.key;
+        return trans.getKeyByValue(this.key.value + capo_delta, this.is_minor) || this.key;
+    }
+
     update_key(key: string | number, save?: boolean) {
         // key can be the name of the key (eg 'D') or how much to transpose by (eg +5)
         this.keyName = key;

@@ -51,6 +51,19 @@ describe('common function', function () {
             expect(t.getNewChord('G#', 2, t.getKeyByName('Gb'))).toBe('Bb');
             expect(t.getNewChord('G#', 2, t.getKeyByName('Gb'), true)).toBe('Bb');
         });
+        it('Transposes Cb chords', function () {
+            expect(t.getNewChord('Cb', 1)).toBe('C');
+            expect(t.getNewChord('Cb', 2, t.getKeyByName('Db'))).toBe('Db');
+            expect(t.getNewChord('Cb/Eb', 2, t.getKeyByName('Gb'))).toBe('Db/F');
+        });
+        it('Uses capo-shifted key for spelling', function () {
+            const originalKey = t.getKeyByName('A');
+            const capoDelta = -4; // capo 4 from A major means shapes in F major
+            const targetKey = t.getKeyByValue(originalKey.value + capoDelta, false);
+            expect(targetKey?.name).toBe('F');
+            expect(t.getNewChord('A', capoDelta, targetKey)).toBe('F');
+            expect(t.getNewChord('D', capoDelta, targetKey)).toBe('Bb');
+        });
 
         it('handles empty string', function () {
             expect(t.getNewChord('', 2)).toBe('');
@@ -87,8 +100,18 @@ describe('common function', function () {
         it('converts special characters to standard notation', function () {
             expect(t.getKeyByName('D&').value).toBe(5); // & -> b (Db)
             expect(t.getKeyByName('F♯').value).toBe(10); // ♯ -> # (F#)
-            // Note: C♭ would be B, but there's no Cb in the keys array
-            expect(() => t.getKeyByName('C♭')).toThrow('Could not find key for Cb');
+            expect(t.getKeyByName('C♭').value).toBe(3); // C♭ -> B
+        });
+
+        it('handles enharmonic input spellings', function () {
+            expect(t.getKeyByName('Cb').name).toBe('B');
+            expect(t.getKeyByName('Cb').value).toBe(3);
+            expect(t.getKeyByName('Fb').name).toBe('E');
+            expect(t.getKeyByName('Fb').value).toBe(8);
+            expect(t.getKeyByName('E#').name).toBe('F');
+            expect(t.getKeyByName('E#').value).toBe(9);
+            expect(t.getKeyByName('B#').name).toBe('C');
+            expect(t.getKeyByName('B#').value).toBe(4);
         });
 
         it('handles minor key notation', function () {
@@ -186,6 +209,28 @@ describe('common function', function () {
             // Results may differ based on the target key's major/minor preferences
             expect(result1.value).toBe(2); // Both should be value 2 (Bb/A#)
             expect(result2.value).toBe(2);
+        });
+    });
+
+    describe('getKeyByValue', function () {
+        it('chooses the canonical spelling for major keys', function () {
+            expect(t.getKeyByValue(0, false)?.name).toBe('Ab');
+            expect(t.getKeyByValue(2, false)?.name).toBe('Bb');
+            expect(t.getKeyByValue(5, false)?.name).toBe('Db');
+            expect(t.getKeyByValue(7, false)?.name).toBe('Eb');
+            expect(t.getKeyByValue(10, false)?.name).toBe('F#');
+        });
+
+        it('chooses the canonical spelling for minor keys', function () {
+            expect(t.getKeyByValue(0, true)?.name).toBe('G#');
+            expect(t.getKeyByValue(2, true)?.name).toBe('Bb');
+            expect(t.getKeyByValue(5, true)?.name).toBe('C#');
+            expect(t.getKeyByValue(10, true)?.name).toBe('F#');
+        });
+
+        it('wraps values outside 0..11', function () {
+            expect(t.getKeyByValue(-4, false)?.name).toBe('E');
+            expect(t.getKeyByValue(14, false)?.name).toBe('Bb');
         });
     });
 

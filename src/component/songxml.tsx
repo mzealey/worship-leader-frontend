@@ -149,7 +149,8 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
         const transposeObj = transpose || { get_total_delta: () => 0, key: undefined, is_minor: undefined };
 
         Array.prototype.map.call(songxmlRef.current.querySelectorAll('.chord'), (el) => {
-            const chord = transRef.current.getNewChord(el.dataset.chord, transposeObj.get_total_delta(), transposeObj.key, transposeObj.is_minor);
+            const targetKey = transpose ? transpose.get_display_key() : undefined;
+            const chord = transRef.current.getNewChord(el.dataset.chord, transposeObj.get_total_delta(), targetKey, transposeObj.is_minor);
             el.dataset.cur_chord = chord; // for fingering to use
 
             // Ensure each chord has 1 and 1 only utf8 ltr forcer

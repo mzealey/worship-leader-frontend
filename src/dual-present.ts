@@ -261,7 +261,7 @@ class PresentationWindow extends PresentationCommon {
         this._connection = window.open('presentor.html', 'presentor', 'scrollbars=no,status=no,location=no,toolbar=no,menubar=no');
         if (this._connection) {
             // popup may be blocked or something
-            //this._connection.state = 'connected'; // Window doesn't have state
+            (this._connection as unknown as { state: string }).state = 'connected';
             this.handle_connect();
         }
     }

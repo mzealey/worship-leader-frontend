@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { Song } from '../src/song';
+import { Transpose } from '../src/transpose';
 import { TransposeDetails } from '../src/transpose-details';
 
 describe('TransposeDetails', function () {
@@ -232,6 +233,38 @@ describe('TransposeDetails', function () {
 
             expect(details.is_minor).toBe(true);
             expect(details.delta).toBe(5); // A to D is +5 semitones
+        });
+
+        it('spells chords using the capo-shifted key', function () {
+            const trans = new Transpose();
+            mockSong.songkey = 'A';
+            const details = new TransposeDetails(mockSong);
+            details.update_capo(4, false);
+
+            expect(details.get_display_key()?.name).toBe('F');
+            expect(trans.getNewChord('D', details.get_total_delta(), details.get_display_key(), details.is_minor)).toBe('Bb');
+        });
+
+        it('spells chords using the transposed key after applying capo', function () {
+            const trans = new Transpose();
+            mockSong.songkey = 'A';
+            const details = new TransposeDetails(mockSong);
+            details.update_key('F');
+            details.update_capo(4, false);
+
+            expect(details.get_display_key()?.name).toBe('Db');
+            expect(trans.getNewChord('D', details.get_total_delta(), details.get_display_key(), details.is_minor)).toBe('Gb');
+        });
+
+        it('accounts for the original song capo when changing capo', function () {
+            const trans = new Transpose();
+            mockSong.songkey = 'E';
+            mockSong.capo = 2;
+            const details = new TransposeDetails(mockSong);
+            details.update_capo(0, false);
+
+            expect(details.get_total_delta()).toBe(2);
+            expect(trans.getNewChord('E', details.get_total_delta(), details.get_display_key(), details.is_minor)).toBe('F#');
         });
     });
 });
