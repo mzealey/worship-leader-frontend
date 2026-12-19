@@ -219,7 +219,9 @@ export const PageSettings = () => {
     }, []);
 
     const switch_db_type = (newDbType: string) => {
-        switch_db_api(newDbType === 'offline', true);
+        switch_db_api(newDbType === 'offline', true).catch((e) => {
+            console.error('Failed to switch database:', e);
+        });
     };
 
     return (

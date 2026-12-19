@@ -1,11 +1,13 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { renderWithRouter } from '../helpers/render';
 
 const setFilterSourceMock = vi.fn();
 const setSearchTextMock = vi.fn();
+const runSearchMock = vi.fn();
 let mockItems: any[] = [];
+let dbLangsUpdateCallback: (() => void) | undefined;
 
 let SongList: typeof import('../../src/component/song-list').SongList;
 let SongListLink: typeof import('../../src/component/song-list').SongListLink;
@@ -16,6 +18,8 @@ describe('song-list', () => {
         vi.resetModules();
         vi.clearAllMocks();
         mockItems = [];
+        dbLangsUpdateCallback = undefined;
+        runSearchMock.mockClear();
 
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/db', () => ({
@@ -25,7 +29,12 @@ describe('song-list', () => {
                 run_search: vi.fn(),
             }),
             DB_AVAILABLE: Promise.resolve({}),
-            on_db_languages_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+            on_db_languages_update: {
+                subscribe: vi.fn((fn: () => void) => {
+                    dbLangsUpdateCallback = fn;
+                    return { unsubscribe: vi.fn() };
+                }),
+            },
             on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
         }));
         vi.doMock('../../src/db-search', () => {
@@ -65,7 +74,7 @@ describe('song-list', () => {
                     },
                 ),
                 DBSearch: class {
-                    run = vi.fn();
+                    run = runSearchMock;
                     subscribe = vi.fn(() => ({ unsubscribe: vi.fn() }));
                 },
             };
@@ -170,5 +179,16 @@ describe('song-list', () => {
 
             expect(setSearchTextMock).toHaveBeenCalledWith('album_id=9');
         });
+    });
+
+    it('reruns the search when the database languages update', async () => {
+        renderWithRouter(<SongList container={document} />);
+        await waitFor(() => expect(runSearchMock).toHaveBeenCalledTimes(1));
+
+        act(() => {
+            dbLangsUpdateCallback?.();
+        });
+
+        await waitFor(() => expect(runSearchMock).toHaveBeenCalledTimes(2));
     });
 });

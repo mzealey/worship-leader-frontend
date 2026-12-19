@@ -1,4 +1,4 @@
-import { render, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
@@ -7,6 +7,7 @@ let App: typeof import('../../src/component/app').App;
 let isBot = false;
 let chosenLangs: string[] = ['en'];
 let gupResult: string | null = null;
+let dbloadFailedSubscriber: (() => void) | undefined;
 const populateDb = vi.fn().mockResolvedValue(undefined);
 const saveChosenLangs = vi.fn();
 
@@ -17,8 +18,10 @@ describe('App', () => {
         isBot = false;
         chosenLangs = ['en'];
         gupResult = null;
+        dbloadFailedSubscriber = undefined;
         window.history.replaceState({}, '', '/');
-        populateDb.mockClear();
+        populateDb.mockReset();
+        populateDb.mockResolvedValue(undefined);
         saveChosenLangs.mockClear();
 
         vi.doMock('../../src/langpack', createLangpackMock);
@@ -40,7 +43,12 @@ describe('App', () => {
             }),
             on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
             on_db_languages_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
-            on_dbload_failed: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+            on_dbload_failed: {
+                subscribe: vi.fn((fn: () => void) => {
+                    dbloadFailedSubscriber = fn;
+                    return { unsubscribe: vi.fn() };
+                }),
+            },
         }));
         vi.doMock('../../src/db/common', () => ({
             get_db_chosen_langs: vi.fn(() => chosenLangs),
@@ -168,5 +176,22 @@ describe('App', () => {
         await waitFor(() => {
             expect(window.location.hash).toBe('#/song/123');
         });
+    });
+
+    it('shows the database load failed page when db initialization reports failure', async () => {
+        render(<App />);
+
+        await waitFor(() => expect(dbloadFailedSubscriber).toBeDefined());
+        act(() => dbloadFailedSubscriber!());
+
+        expect(await screen.findByTestId('db-load-failed')).toBeInTheDocument();
+    });
+
+    it('shows the database load failed page when population fails', async () => {
+        populateDb.mockRejectedValueOnce(new Error('populate failed'));
+
+        render(<App />);
+
+        expect(await screen.findByTestId('db-load-failed')).toBeInTheDocument();
     });
 });

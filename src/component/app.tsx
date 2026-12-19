@@ -97,7 +97,11 @@ export const App = () => {
             setAppState(AppState.DbInitialized);
             if (get_db_chosen_langs().length) {
                 // Run a background check to ensure the database items are up-to-date, but without blocking the UI
-                db.populate_db(true);
+                db.populate_db(true).catch((e) => {
+                    console.error('Failed to populate database:', e);
+                    failedRef.current = true;
+                    setAppState(AppState.DbLoadFailed);
+                });
             } else {
                 // If we were called from a bot or direct from the web, then don't prompt the user for language selection;
                 // rather pull a default list from the browser and set it to that, and assume that we will fall-through to
@@ -117,7 +121,11 @@ export const App = () => {
             if (failedRef.current) return;
             setAppState(AppState.Running);
             hide_splash();
-        })();
+        })().catch((e) => {
+            console.error('Failed to initialise app:', e);
+            failedRef.current = true;
+            setAppState(AppState.DbLoadFailed);
+        });
 
         return () => {
             dbload_failed_sub.unsubscribe();

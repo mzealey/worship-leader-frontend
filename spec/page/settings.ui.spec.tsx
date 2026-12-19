@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
 import { createGlobalsMock } from '../helpers/mocks/globals';
@@ -7,11 +7,19 @@ import { createSettingsStoreMock } from '../helpers/mocks/settings-store';
 import { renderWithRouter } from '../helpers/render';
 
 let PageSettings: typeof import('../../src/page/settings').PageSettings;
+let currentDbType = 'offline';
+let currentVersion = '1.0';
+let dbChangeSubscribers: (() => void)[] = [];
+let switchDbApiMock: ReturnType<typeof vi.fn>;
 
 describe('PageSettings', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        currentDbType = 'offline';
+        currentVersion = '1.0';
+        dbChangeSubscribers = [];
+        switchDbApiMock = vi.fn().mockResolvedValue({});
 
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/globals', () => createGlobalsMock());
@@ -26,8 +34,8 @@ describe('PageSettings', () => {
         }));
         vi.doMock('../../src/db', () => ({
             DB_AVAILABLE: Promise.resolve({
-                type: () => 'offline',
-                get_version_string: () => '1.0',
+                type: () => currentDbType,
+                get_version_string: () => currentVersion,
                 refresh_languages: vi.fn((_force, _sync, cb) => {
                     cb(1);
                     return Promise.resolve();
@@ -40,13 +48,18 @@ describe('PageSettings', () => {
                     return Promise.resolve();
                 }),
             }),
-            on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+            on_db_change: {
+                subscribe: vi.fn((fn: () => void) => {
+                    dbChangeSubscribers.push(fn);
+                    return { unsubscribe: vi.fn() };
+                }),
+            },
             on_db_languages_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
             on_dbload_failed: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
         }));
         vi.doMock('../../src/db-init', () => ({
-            may_support_offline: () => false,
-            switch_db_api: vi.fn(),
+            may_support_offline: () => true,
+            switch_db_api: switchDbApiMock,
         }));
         vi.doMock('../../src/dual-present', () => ({
             useCast: vi.fn(() => ({ supported: false, available: false })),
@@ -119,5 +132,37 @@ describe('PageSettings', () => {
         renderWithRouter(<PageSettings />);
         const topbar = screen.getByTestId('topbar');
         expect(topbar).toBeInTheDocument();
+    });
+
+    const getDbSelect = () => {
+        const label = screen.getByText('Song Database').closest('label');
+        return label!.querySelector('select') as HTMLSelectElement;
+    };
+
+    it('updates database type and version info when the database changes', async () => {
+        renderWithRouter(<PageSettings />);
+
+        expect(await screen.findByText(/db: 1.0/)).toBeInTheDocument();
+        await waitFor(() => expect(getDbSelect().value).toBe('offline'));
+
+        currentDbType = 'online';
+        currentVersion = '2.0';
+        act(() => {
+            dbChangeSubscribers.forEach((fn) => fn());
+        });
+
+        expect(await screen.findByText(/db: 2.0/)).toBeInTheDocument();
+        await waitFor(() => expect(getDbSelect().value).toBe('online'));
+        await waitFor(() => expect(screen.queryByText('Update Songs')).toBeNull());
+    });
+
+    it('switches database type through db-init', async () => {
+        renderWithRouter(<PageSettings />);
+        await waitFor(() => expect(getDbSelect().value).toBe('offline'));
+        const select = getDbSelect();
+
+        fireEvent.change(select, { target: { value: 'online' } });
+
+        expect(switchDbApiMock).toHaveBeenCalledWith(false, true);
     });
 });

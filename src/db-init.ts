@@ -1,4 +1,4 @@
-import { db_available_deferred, db_deferred, on_db_change, on_db_languages_update, reset_db_fns } from './db';
+import { db_available_deferred, db_deferred, on_db_change, on_db_languages_update, on_dbload_failed, reset_db_fns } from './db';
 import { get_db_chosen_langs, save_db_chosen_langs, type CommonDB } from './db/common';
 import { OfflineDBCommon } from './db/offline-common';
 import { OnlineDB } from './db/online';
@@ -82,18 +82,9 @@ export async function switch_db_api(try_offline_db?: boolean, save_setting?: boo
     // Generally we want to auto-try, only save the setting if we are being explicitly switched
     if (save_setting) persistentStorage.set(SETTING_DB_KEY, DB_API.type());
 
-    await DB_API.initialize_db();
-
-    // If we are on an older version of the app where the chosen languages were only stored in the database,
-    // attempt to migrate that over to the new format.
-    // Remove after Jul 2026
-    const existingLangSelection = get_db_chosen_langs();
-    if (!existingLangSelection.length && DB_API instanceof OfflineDBCommon) {
-        const langs = await DB_API.list_loaded_langs();
-        if (langs.length) save_db_chosen_langs(langs);
-    }
-
-    // Database interface is now available, but not yet initialized
+    // Database interface is now available, but not yet initialized. Resolve
+    // this before running schema initialization in the background so the UI
+    // can show the language chooser / first paint sooner.
     db_available_deferred.resolve(DB_API);
 
     if (DEBUG) window.DB_API = DB_API;
@@ -104,27 +95,50 @@ export async function switch_db_api(try_offline_db?: boolean, save_setting?: boo
         persistentStorage.clear();
     };
 
-    // Wait until the new database has loaded and initialized - this is triggered from the app initialization code if
-    // it doesn't prompt the user for language selection
-    await DB_API.db_populated;
+    try {
+        await DB_API.initialize_db();
 
-    // Fully loaded database is now available and you can do whatever you want with it
-    db_deferred.resolve(DB_API);
+        // If we are on an older version of the app where the chosen languages were only stored in the database,
+        // attempt to migrate that over to the new format.
+        // Remove after Jul 2026
+        const existingLangSelection = get_db_chosen_langs();
+        if (!existingLangSelection.length && DB_API instanceof OfflineDBCommon) {
+            const langs = await DB_API.list_loaded_langs();
+            if (langs.length) save_db_chosen_langs(langs);
+        }
 
-    on_db_languages_update.next();
-    on_db_change.next();
+        // Wait until the new database has loaded and initialized - this is triggered from the app initialization code if
+        // it doesn't prompt the user for language selection
+        await DB_API.db_populated;
 
-    return DB_API;
+        // Fully loaded database is now available and you can do whatever you want with it
+        db_deferred.resolve(DB_API);
+
+        on_db_languages_update.next();
+        on_db_change.next();
+
+        return DB_API;
+    } catch (e) {
+        console.error('Database initialization failed:', e);
+        on_dbload_failed.next();
+        throw e;
+    }
+}
+
+function handle_init_db_error(e: unknown) {
+    console.error('Database init failed:', e);
 }
 
 export function init_db() {
     if (BUILD_TYPE == 'phonegap') {
         // The cordova sqlite plugin has to be executed after cordova has been set up
-        document.addEventListener('deviceready', _init_db);
+        document.addEventListener('deviceready', () => {
+            _init_db().catch(handle_init_db_error);
+        });
     } else {
         // Fake it for testing purposes if you want...
         //setTimeout(_setup_db_api, 2000);
-        _init_db();
+        _init_db().catch(handle_init_db_error);
     }
 }
 
