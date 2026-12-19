@@ -56,7 +56,11 @@ function OldSetList() {
         const search = '?' + searchParams.toString();
         const details = parse_search(search) as unknown as CreateSetOptions;
         if ((details.new_set && details.song_ids) || details.set_uuid) {
-            create_set_from_url(details).then((set_id: number) => setRedirect(`/set-view/${set_id}`));
+            create_set_from_url(details)
+                .then((set_id: number) => setRedirect(`/set-view/${set_id}`))
+                .catch((err) => {
+                    if (err?.message !== 'Debounced') console.error('Failed to create set from URL', err);
+                });
         }
     }, [searchParams]);
 

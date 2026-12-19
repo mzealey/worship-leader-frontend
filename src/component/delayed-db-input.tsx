@@ -7,7 +7,7 @@ import { useTranslation } from '../langpack';
 import * as Icon from './icons';
 
 interface SearchInputProps extends Omit<InputProps, 'onChange'> {
-    onChange: (_e: ChangeEvent<HTMLInputElement> | { target: { value: string } }) => void;
+    onChange: (_e: ChangeEvent<HTMLInputElement> | { target: { value: string } }) => void | boolean;
     endAdornment?: ReactNode;
     value?: string;
 }
@@ -33,8 +33,14 @@ export const SearchInput = ({ onChange, endAdornment, value, ...props }: SearchI
     };
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-        onChange(e);
-        setCurValue(e.target.value);
+        const handled = onChange(e);
+        if (handled === true) {
+            // The immediate handler consumed the input. Reset to the parent value
+            // (which may have changed, e.g. to i123, and will sync via the effect).
+            setCurValue(value ?? '');
+        } else {
+            setCurValue(e.target.value);
+        }
     };
 
     return (
@@ -80,13 +86,13 @@ export const DelayedDBInput = ({ immediateOnChange, onChange, inputRef, input: _
         };
     }, []);
 
-    const updated = (inputValue = '', immediate?: boolean) => {
+    const updated = (inputValue = '', immediate?: boolean): boolean => {
         if (timerRef.current) {
             clearTimeout(timerRef.current);
         }
 
         if (immediateOnChange && immediateOnChange(inputValue)) {
-            return;
+            return true;
         }
 
         if (immediate || inputValue === '') {
@@ -105,6 +111,7 @@ export const DelayedDBInput = ({ immediateOnChange, onChange, inputRef, input: _
 
             timerRef.current = window.setTimeout(() => onChange(inputValue), search_timeout);
         }
+        return false;
     };
 
     const InputComponent = _input || SearchInput;

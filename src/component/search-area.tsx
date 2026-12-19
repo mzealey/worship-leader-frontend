@@ -54,15 +54,19 @@ function SearchAreaBase(props: SearchAreaProps) {
         if (/^nocopyright$/i.test(input)) {
             updateSetting('observe-copyright', false);
             setCurValue('');
+            useSearchStore.getState().setFilters({ search: '' });
             return true;
         } else if (DEBUG && /^forcecopyright$/i.test(input)) {
             updateSetting('observe-copyright', true);
             setCurValue('');
+            useSearchStore.getState().setFilters({ search: '' });
             return true;
         } else if (/\bsong_id=\d+/i.test(input)) {
             // someone pasted a url of a single song
             const [, song_id] = input.match(/song_id=(\d+)/i) || [];
-            setCurValue(`i${song_id}`);
+            const songSearch = `i${song_id}`;
+            setCurValue(songSearch);
+            useSearchStore.getState().setFilters({ search: songSearch });
             return true;
         } else if (/^\s*http.*#page-set-list.*/i.test(input)) {
             // Someone pasted set url in to the search box...
@@ -72,7 +76,12 @@ function SearchAreaBase(props: SearchAreaProps) {
             // TODO: Merge this code with OldSetList component
             if ((details.new_set && details.song_ids) || details.set_uuid) {
                 setCurValue('');
-                create_set_from_url(details).then((set_id) => setRedirect({ to: `/set-view/${set_id}` }));
+                useSearchStore.getState().setFilters({ search: '' });
+                create_set_from_url(details)
+                    .then((set_id) => setRedirect({ to: `/set-view/${set_id}` }))
+                    .catch((err) => {
+                        if (err?.message !== 'Debounced') console.error('Failed to create set from URL', err);
+                    });
                 return true;
             }
         }
