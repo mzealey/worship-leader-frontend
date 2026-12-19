@@ -1,4 +1,5 @@
 import {
+    Alert,
     Box,
     Button,
     Checkbox,
@@ -207,6 +208,8 @@ export const PageSettings = () => {
     const [zoom, setZoom] = useSetting('song-zoom');
     const [dbType, setDbType] = useState<string>('');
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
+    const [switchingDb, setSwitchingDb] = useState<boolean>(false);
+    const [failedDbSwitch, setFailedDbSwitch] = useState<string | undefined>(undefined);
 
     useEffect(() => {
         dbModule.DB_AVAILABLE.then((db) => setDbType(db.type()));
@@ -218,11 +221,18 @@ export const PageSettings = () => {
         return () => subscription.unsubscribe();
     }, []);
 
-    const switch_db_type = (newDbType: string) => {
-        switch_db_api(newDbType === 'offline', true).catch((e) => {
+    const switch_db_type = useCallback(async (newDbType: string) => {
+        setSwitchingDb(true);
+        setFailedDbSwitch(undefined);
+        try {
+            await switch_db_api(newDbType === 'offline', true);
+        } catch (e) {
             console.error('Failed to switch database:', e);
-        });
-    };
+            setFailedDbSwitch(newDbType);
+        } finally {
+            setSwitchingDb(false);
+        }
+    }, []);
 
     return (
         <ThinPage>
@@ -307,12 +317,26 @@ export const PageSettings = () => {
                             label={t('setting-db')}
                             labelPlacement="start"
                             control={
-                                <NativeSelect onChange={(e) => switch_db_type(e.target.value)} value={dbType} style={{ flexGrow: 1 }}>
+                                <NativeSelect onChange={(e) => switch_db_type(e.target.value)} value={dbType} disabled={switchingDb} style={{ flexGrow: 1 }}>
                                     <option value="online">{t('db-type-online')}</option>
                                     <option value="offline">{t('db-type-offline')}</option>
                                 </NativeSelect>
                             }
                         />
+                        {switchingDb ? <LinearProgress sx={{ mt: 1 }} /> : null}
+                        {failedDbSwitch ? (
+                            <Alert
+                                severity="error"
+                                sx={{ mt: 1 }}
+                                action={
+                                    <Button color="inherit" size="small" disabled={switchingDb} onClick={() => switch_db_type(failedDbSwitch)}>
+                                        {t('retry')}
+                                    </Button>
+                                }
+                            >
+                                {t('dbreload_failed')}
+                            </Alert>
+                        ) : null}
                     </Grid>
                 )}
 

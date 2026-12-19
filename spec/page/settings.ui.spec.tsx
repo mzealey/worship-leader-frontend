@@ -165,4 +165,21 @@ describe('PageSettings', () => {
 
         expect(switchDbApiMock).toHaveBeenCalledWith(false, true);
     });
+
+    it('shows an error and retries when switching database type fails', async () => {
+        switchDbApiMock.mockRejectedValueOnce(new Error('switch failed')).mockResolvedValueOnce({});
+        renderWithRouter(<PageSettings />);
+        await waitFor(() => expect(getDbSelect().value).toBe('offline'));
+
+        fireEvent.change(getDbSelect(), { target: { value: 'online' } });
+
+        expect(await screen.findByText('Database update failed, please check your internet connection')).toBeInTheDocument();
+        fireEvent.click(screen.getByText('Retry'));
+
+        await waitFor(() => {
+            expect(switchDbApiMock).toHaveBeenCalledTimes(2);
+            expect(screen.queryByText('Database update failed, please check your internet connection')).toBeNull();
+        });
+        expect(switchDbApiMock).toHaveBeenLastCalledWith(false, true);
+    });
 });
