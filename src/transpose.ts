@@ -162,6 +162,16 @@ const KEYS: KeyInfo[] = [
 ];
 KEYS.sort((a, b) => (a.hidden || 0) - (b.hidden || 0));
 
+// Theoretical note spellings that may appear in songs but are not part of the
+// preferred output spellings in KEYS. Map them to their enharmonic equivalent
+// on input.
+const ENHARMONIC_ALIASES: Record<string, string> = {
+    Cb: 'B',
+    Fb: 'E',
+    'E#': 'F',
+    'B#': 'C',
+};
+
 export class Transpose {
     /* List the keys and chords that we want to use/display
      * - type: The type of the NOTE/CHORD (Flat/Sharp/Neutral)
@@ -181,10 +191,18 @@ export class Transpose {
 
         if (normalized.charAt(normalized.length - 1) == 'm') normalized = normalized.substring(0, normalized.length - 1);
 
+        normalized = ENHARMONIC_ALIASES[normalized] || normalized;
+
         const found = KEYS.find((key) => normalized === key.name);
         if (!found) throw new Error('Could not find key for ' + normalized);
 
         return found;
+    }
+    getKeyByValue(value: number, is_minor?: boolean): KeyInfo | undefined {
+        const normalized = ((value % 12) + 12) % 12;
+        const scale: 'major' | 'minor' = is_minor ? 'minor' : 'major';
+        const possibilities = KEYS.filter((note) => note.value === normalized);
+        return possibilities.find((note) => !note.hidden && note[scale]) || possibilities.find((note) => !note.hidden) || possibilities[0];
     }
     getChordRoot(input: string): string {
         return input.substring(0, input.length > 1 && input.charAt(1).match(/[b#&\u266F\u266D]/) ? 2 : 1);

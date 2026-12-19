@@ -56,9 +56,16 @@ export function render_chords(elem) {
     const songxml = elem.find('.songxml');
     const details = $('#primary-song').data('keychange') || {};
 
+    const capo_delta = -(details.capo || 0) + (details.song_capo || 0);
+    const delta = (details.delta || 0) + capo_delta;
+    let targetKey = details.key;
+    if (targetKey && capo_delta) {
+        targetKey = trans.getKeyByValue(targetKey.value + capo_delta, details.is_minor) || targetKey;
+    }
+
     songxml.find('.chord').each((i, el) => {
         el = $(el);
-        const chord = trans.getNewChord(el.data('chord'), (details.delta || 0) - (details.capo || 0) + (details.song_capo || 0), details.key, details.is_minor);
+        const chord = trans.getNewChord(el.data('chord'), delta, targetKey, details.is_minor);
         el.data('cur_chord', chord); // for fingering to use
 
         el.text(render_chord(chord));
