@@ -1,17 +1,12 @@
 import { db_available_deferred, db_deferred, on_db_change, on_db_languages_update, on_dbload_failed, reset_db_fns } from './db';
 import { get_db_chosen_langs, save_db_chosen_langs, type CommonDB } from './db/common';
-import { OfflineDBCommon } from './db/offline-common';
+import type { OfflineDBCommon } from './db/offline-common';
+import { supports_browser_sqlite } from './db/offline-support';
 import { OnlineDB } from './db/online';
 import { BUILD_TYPE, DEBUG } from './globals';
 import { persistentStorage } from './persistent-storage.es5';
 import { detect_bot, is_bot } from './splash-util.es5';
 import { is_cordova, timeout } from './util';
-
-// TODO: Only include in phonegap builds
-import { OfflineWebSQLDB } from './db/offline-sqlite-websql';
-
-// TODO: Only include in browser builds
-import { OfflineWASMDB, supports_browser_sqlite, try_load_sqlite_wasm } from './db/offline-sqlite-wasm';
 
 import { FAVOURITE_DB } from './favourite-db';
 
@@ -56,6 +51,8 @@ export async function switch_db_api(
     if (try_offline_db) {
         if (!DB_API && supports_cordova_sqlite) {
             try {
+                // TODO: Only include in phonegap builds
+                const { OfflineWebSQLDB } = await import('./db/offline-sqlite-websql');
                 const db = window.sqlitePlugin.openDatabase({ name: 'songs', location: 'default' });
                 if (db) DB_API = new OfflineWebSQLDB(FAVOURITE_DB, db);
             } catch (e) {
@@ -68,6 +65,8 @@ export async function switch_db_api(
         // fix this generally
         if (!DB_API && supports_browser_sqlite) {
             try {
+                // TODO: Only include in browser builds
+                const { OfflineWASMDB, try_load_sqlite_wasm } = await import('./db/offline-sqlite-wasm');
                 const db = await timeout(try_load_sqlite_wasm(), 5000);
                 if (db) DB_API = new OfflineWASMDB(FAVOURITE_DB, db);
             } catch (e) {
@@ -106,8 +105,8 @@ export async function switch_db_api(
         // attempt to migrate that over to the new format.
         // Remove after Jul 2026
         const existingLangSelection = get_db_chosen_langs();
-        if (!existingLangSelection.length && DB_API instanceof OfflineDBCommon) {
-            const langs = await DB_API.list_loaded_langs();
+        if (!existingLangSelection.length && DB_API.type() === 'offline') {
+            const langs = await (DB_API as OfflineDBCommon<unknown>).list_loaded_langs();
             if (langs.length) save_db_chosen_langs(langs);
         }
 

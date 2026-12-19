@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Button, ButtonGroup, FormControl, InputBase, NativeSelect } from '@mui/material';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { DelayedDBInput } from '../component/delayed-db-input';
 import { TristateCheckbox } from '../component/tristate-checkbox';
 import * as DBFns from '../db';
@@ -11,9 +11,10 @@ import { get_db_chosen_langs } from '../db/common';
 import { lang_name, sorted_language_codes, useAppLang } from '../i18n';
 
 import { get_meta_db, type MetaDb } from '../meta-db';
-import { PageSourceSelect } from '../page/source-select';
-import { PageTagSelect } from '../page/tag_select';
 import * as Icon from './icons';
+
+const LazyPageSourceSelect = lazy(() => import('../page/source-select').then((m) => ({ default: m.PageSourceSelect })));
+const LazyPageTagSelect = lazy(() => import('../page/tag_select').then((m) => ({ default: m.PageTagSelect })));
 
 type SourceInfo = {
     id: number;
@@ -179,7 +180,9 @@ export function SearchFilters(props: SearchFiltersProps) {
                     dialog={
                         show_tag_selector ? (
                             <div className="theme-base-dialog">
-                                <PageTagSelect onClose={() => setShowTagSelector(false)} />
+                                <Suspense fallback={null}>
+                                    <LazyPageTagSelect onClose={() => setShowTagSelector(false)} />
+                                </Suspense>
                             </div>
                         ) : null
                     }
@@ -199,7 +202,9 @@ export function SearchFilters(props: SearchFiltersProps) {
                     dialog={
                         show_source_selector ? (
                             <div>
-                                <PageSourceSelect onClose={() => setShowSourceSelector(false)} />
+                                <Suspense fallback={null}>
+                                    <LazyPageSourceSelect onClose={() => setShowSourceSelector(false)} />
+                                </Suspense>
                             </div>
                         ) : null
                     }

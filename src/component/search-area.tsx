@@ -1,12 +1,11 @@
 import { t } from '@lingui/core/macro';
 import { IconButton, InputAdornment } from '@mui/material';
 import clsx from 'clsx';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate } from 'react-router';
 import { create } from 'zustand';
 import { DropDownIcon } from '../component/basic';
 import { DelayedDBInput } from '../component/delayed-db-input';
-import { SearchFilters } from '../component/search-filters';
 import { useSearchStore } from '../db-search';
 import { DEBUG } from '../globals';
 
@@ -16,6 +15,8 @@ import { updateSetting } from '../settings-store';
 import { parse_search } from '../splash-util.es5';
 import * as Icon from './icons';
 import { Theme } from './theme';
+
+const LazySearchFilters = lazy(() => import('../component/search-filters').then((m) => ({ default: m.SearchFilters })));
 
 // Zustand store survives HMR reloads during development but resets on full page reload
 const useSearchDropdownStore = create<{ open: boolean; toggle: () => void }>((set) => ({
@@ -123,7 +124,11 @@ function SearchAreaBase(props: SearchAreaProps) {
                 }
             />
 
-            {show_dropdown ? <SearchFilters thin={thin} /> : null}
+            {show_dropdown ? (
+                <Suspense fallback={null}>
+                    <LazySearchFilters thin={thin} />
+                </Suspense>
+            ) : null}
         </div>
     );
 }

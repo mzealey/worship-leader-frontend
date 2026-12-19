@@ -3,33 +3,13 @@
 
 import * as Comlink from 'comlink';
 import type { AbcRenderRequest, AbcRenderResult, AbcRenderer } from './abc2svg-renderer';
-import { BUILD_TYPE } from './globals';
+import { play_fake_audio, setup_fake_audio } from './fake-audio';
 import { timeout } from './util';
 
 // The worker is now emitted as a separate chunk so abc2svg is not part of the main bundle.
 // Note: Cordova builds need a proper http(s) origin (e.g. <content src="https://localhost/index.html" />)
 // for workers to load; the old inline worker was a workaround for file:// origins.
 import AbcWorker from './abc2svg.worker?worker';
-
-// Safari needs horrible hacks to make sound play. The standard AudioContext
-// play-on-click sets it to running but no sound comes unless you have already
-// played an mp3...
-let fake_audio_elem: HTMLAudioElement | null | undefined;
-let setup_fake_audio_elem: () => boolean = () => false;
-if (BUILD_TYPE != 'chrome' && BUILD_TYPE != 'edge' && navigator.userAgent.indexOf('Safari') != -1 && navigator.userAgent.indexOf('Chrome') == -1) {
-    setup_fake_audio_elem = () => {
-        if (!fake_audio_elem) {
-            try {
-                fake_audio_elem = document.createElement('audio');
-                document.body.appendChild(fake_audio_elem);
-                fake_audio_elem.src = 'silence.mp3';
-            } catch (e) {
-                // ignore errors such as 'Not Implemented' on some browsers'
-            }
-        }
-        return true;
-    };
-}
 
 export function setup_abc2svg() {
     // Fake abc2svg... loadjs not needed at present but perhaps will be in future
@@ -49,7 +29,7 @@ export function setup_abc2svg() {
     */
 
     // Needs doing here to precache the mp3 audio or something
-    setup_fake_audio_elem();
+    setup_fake_audio();
 }
 
 let abcWorker: Comlink.Remote<AbcRenderer> | false | undefined;
@@ -190,20 +170,7 @@ export class ABC {
 
         // TODO: Capture plays/pauses as a stat
         if (play) {
-            if (setup_fake_audio_elem()) {
-                fake_audio_elem?.play();
-
-                // Try to remove it to stop it from displaying on the iphone lock
-                // screen (unless audiocontext is running)
-                setTimeout(() => {
-                    if (!fake_audio_elem)
-                        // may have been called multiple times
-                        return;
-                    fake_audio_elem!.pause();
-                    fake_audio_elem!.remove();
-                    fake_audio_elem = null;
-                }, 50);
-            }
+            play_fake_audio();
 
             // Cancel active any notes from the pause
             for (const note_id in this._active_notes) this.abc_set_note(note_id, false);

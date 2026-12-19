@@ -3,18 +3,12 @@
 import * as Comlink from 'comlink';
 import * as wa_sqlite_package from '../../wa-sqlite/package.json';
 import { type FavouriteDB } from '../favourite-db';
-import { get_client_type } from '../globals';
 import { type LangPackResponse } from './offline-common';
 import { OfflineSQLiteDB, type BindParams, type ExecFunction } from './offline-sqlite';
 import { SQL } from './offline-sqlite-sql';
 import type { SQLiteWorker } from './offline-sqlite-wasm.worker';
 
-export let supports_browser_sqlite: boolean =
-    !!(get_client_type() == 'www' || get_client_type() == 'chr') &&
-    /* iOS 14 doesn't have this key capability for sqlite wasm */
-    !!window.BigInt64Array &&
-    /* Some androids dont seem to have this required for the OPFSCoopSyncVFS worker */
-    !!window.FinalizationRegistry;
+import { disable_browser_sqlite } from './offline-support';
 
 // Try loading and opening via worker process the sqlite database. This should
 // only ever happen once in the app. If there was a load error then it may
@@ -36,7 +30,7 @@ export const try_load_sqlite_wasm = async (): Promise<SQLiteRemoteWorker> => {
             await db;
             console.log('startup for wasm completed after', Date.now() - start, 'ms');
         } catch (e) {
-            supports_browser_sqlite = false;
+            disable_browser_sqlite();
         }
     }
 

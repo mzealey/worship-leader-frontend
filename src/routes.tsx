@@ -3,20 +3,30 @@ import type { RouteObject } from 'react-router';
 import { Navigate, Outlet, useParams, useSearchParams } from 'react-router';
 import { GATracker } from './component/analytics';
 import { PagesContainer } from './component/container';
+import { BUILD_TYPE, get_client_type } from './globals';
 import { withLocale } from './i18n/with-locale';
 import { PageList } from './page/list';
 import type { CreateSetOptions } from './set';
 import { create_set_from_url } from './set';
-import { parse_search } from './splash-util.es5';
+import { is_bot, parse_search } from './splash-util.es5';
 
 const LazyPageNativePrompter = lazy(() => import('./page/native-prompter').then((m) => ({ default: m.PageNativePrompter })));
+
+function NativePrompterGate() {
+    // The prompter is a no-op outside the web app and for bots, so avoid
+    // fetching its chunk at all in those cases.
+    if (BUILD_TYPE !== 'www' || get_client_type() !== 'www' || is_bot()) return null;
+    return (
+        <Suspense fallback={null}>
+            <LazyPageNativePrompter />
+        </Suspense>
+    );
+}
 
 function AppShell() {
     return (
         <GATracker>
-            <Suspense fallback={null}>
-                <LazyPageNativePrompter />
-            </Suspense>
+            <NativePrompterGate />
             <PagesContainer>
                 <Suspense fallback={null}>
                     <Outlet />

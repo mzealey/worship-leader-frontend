@@ -1,5 +1,5 @@
 import { setupI18n, type I18n } from '@lingui/core';
-import { catalog_for } from './catalogs';
+import { catalog_for, load_catalog } from './catalogs';
 import { DEFAULT_LOCALE, is_locale, type Locale } from './locales';
 
 /**
@@ -11,11 +11,12 @@ import { DEFAULT_LOCALE, is_locale, type Locale } from './locales';
  */
 export const i18n: I18n = setupI18n();
 
-export function activate_locale(locale: string): Locale {
+export async function activate_locale(locale: string): Promise<Locale> {
     const resolved: Locale = is_locale(locale) ? locale : DEFAULT_LOCALE;
-    i18n.loadAndActivate({ locale: resolved, messages: catalog_for(resolved) ?? {} });
+    const messages = await load_catalog(resolved);
+    i18n.loadAndActivate({ locale: resolved, messages: messages ?? {} });
     return resolved;
 }
 
-// English is always available as the initial/source locale.
-activate_locale(DEFAULT_LOCALE);
+// English is always bundled eagerly and available as the initial/source locale.
+i18n.loadAndActivate({ locale: DEFAULT_LOCALE, messages: catalog_for(DEFAULT_LOCALE) ?? {} });
