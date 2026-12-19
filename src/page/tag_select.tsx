@@ -10,7 +10,7 @@ import {
     ListItemSecondaryAction,
     ListItemText,
 } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { DialogTitleWithClose, DropDownIcon, ListCheckbox } from '../component/basic';
 import { DB, on_db_languages_update } from '../db';
 import { useSearchStore, type TagFilterMap } from '../db-search';
@@ -35,19 +35,14 @@ interface TagGroupData {
 interface TagFilterItemProps {
     tag: TagWithName;
     tag_counts?: TagCountMap;
-    filter_tags: TagFilterMap;
+    value: number | undefined;
+    onToggle: (tag_id: number, value: 1 | 0 | undefined) => void;
 }
 
-const TagFilterItem = ({ tag, tag_counts, filter_tags }: TagFilterItemProps) => {
-    const [value, setValue] = useState<number | undefined>(filter_tags[tag.id]);
-
-    useEffect(() => {
-        setValue(filter_tags[tag.id]);
-    }, [filter_tags, tag.id]);
-
+const TagFilterItem = ({ tag, tag_counts, value, onToggle }: TagFilterItemProps) => {
     const toggleTag = () => {
-        filter_tags[tag.id] = value === 0 ? undefined : value ? 0 : 1; // tristate toggling
-        setValue(filter_tags[tag.id]);
+        const nextValue = value === 0 ? undefined : value ? 0 : 1; // tristate toggling
+        onToggle(tag.id, nextValue);
     };
 
     return (
@@ -67,10 +62,11 @@ interface TagFilterSectionProps {
     tag_group: TagGroupData;
     tag_counts?: TagCountMap;
     filter_tags: TagFilterMap;
+    onTagToggle: (tag_id: number, value: 1 | 0 | undefined) => void;
     title: string;
 }
 
-const TagFilterSection = ({ tag_group, tag_counts, filter_tags, title }: TagFilterSectionProps) => {
+const TagFilterSection = ({ tag_group, tag_counts, filter_tags, onTagToggle, title }: TagFilterSectionProps) => {
     const { appLang } = useAppLang();
     const [metaDb, setMetaDb] = useState<MetaDb | null>(null);
     const [showing, setShowing] = useState(false);
@@ -105,7 +101,7 @@ const TagFilterSection = ({ tag_group, tag_counts, filter_tags, title }: TagFilt
                 </ListItemButton>
             </ListItem>
             {items.map((tag) => (
-                <TagFilterItem key={tag.id} tag={tag} tag_counts={tag_counts} filter_tags={filter_tags} />
+                <TagFilterItem key={tag.id} tag={tag} tag_counts={tag_counts} value={filter_tags[tag.id]} onToggle={onTagToggle} />
             ))}
         </List>
     );
@@ -156,6 +152,15 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
         setFilterTags({ ...storedFilterTags });
     }, [storedFilterTags]);
 
+    const toggleTagFilter = useCallback((tag_id: number, value: 1 | 0 | undefined) => {
+        setFilterTags((prev) => {
+            const next = { ...prev };
+            if (value === undefined) delete next[tag_id];
+            else next[tag_id] = value;
+            return next;
+        });
+    }, []);
+
     useEffect(() => {
         get_meta_db().then((meta_db: MetaDb) => {
             const tag_groups: Record<string, TagGroupData> = {};
@@ -187,7 +192,14 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
             <DialogTitleWithClose handleClose={handleClose}>{t('tag_str')}</DialogTitleWithClose>
             <DialogContent dividers>
                 {sortedGroups.map((tag_group) => (
-                    <TagFilterSection key={tag_group.code} title={tag_group.title} tag_group={tag_group} tag_counts={tagCounts} filter_tags={filterTags} />
+                    <TagFilterSection
+                        key={tag_group.code}
+                        title={tag_group.title}
+                        tag_group={tag_group}
+                        tag_counts={tagCounts}
+                        filter_tags={filterTags}
+                        onTagToggle={toggleTagFilter}
+                    />
                 ))}
             </DialogContent>
             <DialogActions>

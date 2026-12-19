@@ -1,0 +1,107 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createLangpackMock } from '../helpers/mocks/langpack';
+import { renderWithProviders } from '../helpers/render';
+
+const updateTagFilterMock = vi.fn();
+let storedTags: Record<number, 0 | 1> = {};
+
+let PageTagSelect: typeof import('../../src/page/tag_select').PageTagSelect;
+
+describe('PageTagSelect', () => {
+    beforeEach(async () => {
+        vi.resetModules();
+        vi.clearAllMocks();
+        storedTags = {};
+
+        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/db', () => ({
+            DB: Promise.resolve({
+                get_tag_counts: vi.fn().mockResolvedValue({ 1: 5, 2: 3, 3: 4 }),
+            }),
+            on_db_languages_update: {
+                subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })),
+            },
+        }));
+        vi.doMock('../../src/db-search', () => ({
+            useSearchStore: Object.assign(
+                vi.fn((selector: (state: any) => any) => selector({ tags: storedTags })),
+                {
+                    getState: () => ({
+                        tags: storedTags,
+                        updateTagFilter: updateTagFilterMock,
+                    }),
+                },
+            ),
+        }));
+        vi.doMock('../../src/meta-db', () => ({
+            get_meta_db: vi.fn().mockResolvedValue({
+                tag_mappings: {
+                    1: { id: 1, tag_group: 'theme', tag_code: 'worship' },
+                    2: { id: 2, tag_group: 'theme', tag_code: 'praise' },
+                    3: { id: 3, tag_group: 'season', tag_code: 'easter' },
+                },
+                tag_groups: {
+                    theme: { en: 'Theme' },
+                    season: { en: 'Season' },
+                },
+                tags: {
+                    worship: { en: 'Worship' },
+                    praise: { en: 'Praise' },
+                    easter: { en: 'Easter' },
+                },
+            }),
+        }));
+
+        const mod = await import('../../src/page/tag_select');
+        PageTagSelect = mod.PageTagSelect;
+    });
+
+    it('shows selected tags and expands groups to reveal the others', async () => {
+        storedTags = { 2: 1 };
+        renderWithProviders(<PageTagSelect />);
+
+        expect(await screen.findByText('Theme')).toBeInTheDocument();
+        expect(screen.getByText('Praise')).toBeInTheDocument();
+        expect(screen.queryByText('Worship')).toBeNull();
+
+        fireEvent.click(screen.getByText('Theme'));
+        expect(screen.getByText('Worship')).toBeInTheDocument();
+    });
+
+    it('toggles tags without mutating stored filters until close', async () => {
+        storedTags = { 2: 1 };
+        renderWithProviders(<PageTagSelect />);
+
+        await screen.findByText('Theme');
+        fireEvent.click(screen.getByText('Theme'));
+
+        fireEvent.click(screen.getByText('Worship'));
+        fireEvent.click(screen.getByText('Praise'));
+
+        expect(storedTags).toEqual({ 2: 1 });
+        expect(updateTagFilterMock).not.toHaveBeenCalled();
+
+        fireEvent.click(screen.getByText('Continue'));
+
+        await waitFor(() => {
+            expect(updateTagFilterMock).toHaveBeenCalledWith({ 2: 0, 1: 1 });
+        });
+        expect(storedTags).toEqual({ 2: 1 });
+    });
+
+    it('cycles through positive, negative and unset states', async () => {
+        storedTags = { 1: 1 };
+        renderWithProviders(<PageTagSelect />);
+
+        await screen.findByText('Worship');
+        fireEvent.click(screen.getByText('Worship'));
+        fireEvent.click(screen.getByText('Worship'));
+
+        fireEvent.click(screen.getByText('Continue'));
+
+        await waitFor(() => {
+            expect(updateTagFilterMock).toHaveBeenCalledWith({});
+        });
+    });
+});
