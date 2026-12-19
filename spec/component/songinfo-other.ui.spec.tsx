@@ -383,7 +383,7 @@ describe('SongsDisplay', () => {
         expect(screen.getByTestId('songxml')).toBeInTheDocument();
     });
 
-    it('renders with related songs in side-by-side mode', async () => {
+    it('renders related songs side-by-side in set view too', async () => {
         vi.resetModules();
         vi.clearAllMocks();
         setupStandardMocks();
@@ -396,7 +396,9 @@ describe('SongsDisplay', () => {
         }));
         await importModule();
 
-        renderWithProviders(<SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} update_item_refs={vi.fn()} />);
+        renderWithProviders(<SongsDisplay song={mockSong} set_id={1} related_songs={[{ id: 2, lang: 'tr' } as any]} update_item_refs={vi.fn()} />);
+
+        await waitFor(() => expect(screen.getAllByTestId('songxml').length).toBe(2));
     });
 
     it('renders copyright restricted message', async () => {

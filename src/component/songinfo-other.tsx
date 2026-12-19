@@ -365,7 +365,7 @@ export const SongsDisplay = ({
     transpose,
     is_printing,
     set_switcher,
-    set_id,
+    set_id: _set_id,
     update_item_refs,
     exit_single_presentor_mode,
     set_presentation_area,
@@ -386,7 +386,7 @@ export const SongsDisplay = ({
         const abc = (song ? song.files || [] : []).find((file) => file.type == 'abccache');
         return !!abc && !!prefer_score && can_do_worker();
     }, [song, prefer_score]);
-    const use_sidebyside = useCallback(() => setting_sidebyside && !is_show_score() && !set_id, [setting_sidebyside, is_show_score, set_id]);
+    const use_sidebyside = useCallback(() => setting_sidebyside && !is_show_score(), [setting_sidebyside, is_show_score]);
 
     const update_sec_display = useCallback((newSecId: number) => {
         console.log('showing sec', newSecId);
