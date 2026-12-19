@@ -78,6 +78,7 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
 
     const [progress, setProgress] = useState<number>(0);
     const [duration, setDuration] = useState<number>(0);
+    const [bufferedEnd, setBufferedEnd] = useState<number>(0);
     const [buffering, setBuffering] = useState<number>(0);
     const [playing, setPlaying] = useState<boolean>(false);
     const [shareLink, setShareLink] = useState<string | boolean>(false);
@@ -86,12 +87,14 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
 
     const audioRef = useRef<ExtendedHTMLAudioElement>(null);
     const trackRef = useRef<HTMLDivElement>(null);
+    const playingRef = useRef<boolean>(false);
+    const hideTimerRef = useRef<number | undefined>(undefined);
 
     const finalDuration = duration || file?.duration || 0;
 
-    const largestLoadTimestamp = () => {
-        if (!audioRef.current) return 0;
-        const b = audioRef.current.buffered;
+    const getLargestLoadTimestamp = (audioElem: HTMLAudioElement | null) => {
+        if (!audioElem) return 0;
+        const b = audioElem.buffered;
         let max = 0;
         // Don't bother about the range intracies just get the furthest along that was buffered
         for (let i = 0; i < b.length; i++) {
@@ -105,7 +108,7 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
     };
 
     const maybeShowBuffering = () => {
-        if (playing && audioRef.current && largestLoadTimestamp() <= audioRef.current.currentTime) setBuffering(1);
+        if (playingRef.current && audioRef.current && getLargestLoadTimestamp(audioRef.current) <= audioRef.current.currentTime) setBuffering(1);
     };
 
     const progressUpdate = () => {
@@ -118,6 +121,7 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
         }
 
         setDuration(audioElem.duration || finalDuration);
+        setBufferedEnd(getLargestLoadTimestamp(audioElem));
     };
 
     const trackTouch = (e: React.MouseEvent | React.TouchEvent) => {
@@ -141,34 +145,45 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
     };
 
     const _togglePlay = (newPlaying: boolean) => {
+        playingRef.current = newPlaying;
         setPlaying(newPlaying);
 
         try {
-            if (newPlaying) audioRef.current!.play();
-            else audioRef.current!.pause();
+            if (newPlaying) {
+                const playResult = audioRef.current?.play();
+                if (playResult && typeof playResult.catch === 'function') playResult.catch(() => {});
+            } else {
+                audioRef.current?.pause();
+            }
         } catch (e) {
             // sometimes ie10 server edition throws a 'Not implemented' issue here
         }
     };
 
-    const togglePlay = (newPlaying: boolean = !playing, sendFeedback: boolean = true) => {
-        _togglePlay(newPlaying ?? !playing);
+    const togglePlay = (newPlaying: boolean = !playingRef.current, sendFeedback: boolean = true) => {
+        _togglePlay(newPlaying);
 
         if (sendFeedback) file_feedback(newPlaying ? 'play' : 'pause', song.id, file.id);
+
+        if (hideTimerRef.current) {
+            clearTimeout(hideTimerRef.current);
+            hideTimerRef.current = undefined;
+        }
 
         if (newPlaying)
             // Pause all other audio elements if need be
             activePlayer.setActiveFileId(file.id);
         else if (isActivePlayer)
             // Hide player after X ms of being paused
-            setTimeout(() => {
-                if (isActivePlayer && !playing) activePlayer.setActiveFileId(undefined);
+            hideTimerRef.current = window.setTimeout(() => {
+                hideTimerRef.current = undefined;
+                if (useActivePlayer.getState().activeFileId === file.id && !playingRef.current) useActivePlayer.getState().setActiveFileId(undefined);
             }, 2000);
     };
 
     // Pause players when they become inactive - because activeFileId changed
     useEffect(() => {
-        if (!isActivePlayer) togglePlay(false);
+        if (!isActivePlayer && playingRef.current) togglePlay(false, false);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isActivePlayer]);
 
@@ -184,6 +199,7 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
         togglePlay(false, false);
         setProgress(0);
         setDuration(0);
+        setBufferedEnd(0);
         setBuffering(0);
     };
 
@@ -206,13 +222,15 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
     const closeSharer = () => setShareLink(false);
 
     const onTimeUpdate = () => {
-        if (!audioRef.current) return;
+        const audioElem = audioRef.current;
+        if (!audioElem) return;
 
         setBuffering(0);
-        setProgress(audioRef.current.currentTime);
-        setDuration(audioRef.current.duration);
+        setProgress(audioElem.currentTime);
+        setDuration(audioElem.duration || finalDuration);
+        setBufferedEnd(getLargestLoadTimestamp(audioElem));
 
-        if (progress && duration && progress >= duration) {
+        if (Number.isFinite(audioElem.duration) && audioElem.duration > 0 && audioElem.currentTime >= audioElem.duration) {
             togglePlay(false, false);
             setProgress(0);
         }
@@ -220,9 +238,10 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
 
     useEffect(() => {
         return () => {
-            if (activePlayer.activeFileId === file.id) activePlayer.setActiveFileId(undefined);
+            if (hideTimerRef.current) clearTimeout(hideTimerRef.current);
+            if (useActivePlayer.getState().activeFileId === file.id) useActivePlayer.getState().setActiveFileId(undefined);
         };
-    }, [activePlayer, file.id]);
+    }, [file.id]);
 
     if (!supportsAudio) return null;
 
@@ -317,7 +336,7 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
                 <div className={clsx('track', 'trackBg', buffering && 'trackBuffering')} />
                 <div
                     className={clsx('track', 'trackBuffered')}
-                    style={audioRef.current && finalDuration ? { width: ((largestLoadTimestamp() / finalDuration) * 100).toFixed(2) + '%' } : {}}
+                    style={finalDuration ? { width: ((bufferedEnd / finalDuration) * 100).toFixed(2) + '%' } : {}}
                 />
                 <div
                     className={clsx('track', 'trackIndicator')}

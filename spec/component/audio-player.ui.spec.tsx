@@ -1,16 +1,22 @@
-import { screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { renderWithProviders } from '../helpers/render';
 
 vi.doMock('../../src/langpack', createLangpackMock);
 
 let AudioPlayer: typeof import('../../src/component/audio-player').AudioPlayer;
+const playMock = vi.fn().mockResolvedValue(undefined);
+const pauseMock = vi.fn();
 
 describe('AudioPlayer', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        playMock.mockClear();
+        pauseMock.mockClear();
+        vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(playMock);
+        vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(pauseMock);
 
         vi.doMock('../../src/feedback', () => ({
             file_feedback: vi.fn(),
@@ -36,11 +42,17 @@ describe('AudioPlayer', () => {
             Sharer: () => <svg data-testid="icon-share" />,
             Share: () => <svg data-testid="icon-share" />,
             Play: () => <svg data-testid="icon-play" />,
+            Pause: () => <svg data-testid="icon-pause" />,
             ReloadSong: () => <svg data-testid="icon-reload" />,
         }));
 
         const mod = await import('../../src/component/audio-player');
         AudioPlayer = mod.AudioPlayer;
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.restoreAllMocks();
     });
 
     it('renders an audio player element', () => {
@@ -65,5 +77,36 @@ describe('AudioPlayer', () => {
 
         renderWithProviders(<AudioPlayer song={song} file={file} />);
         expect(screen.getByTestId('download-btn')).toBeInTheDocument();
+    });
+
+    it('clears the active player after pausing for two seconds', () => {
+        vi.useFakeTimers();
+        const song = { id: 1, title: 'Test', lang: 'en' } as any;
+        const file = { id: 10, type: 'mp3', path: '/test.mp3', name: 'Test' } as any;
+        const { container } = renderWithProviders(<AudioPlayer song={song} file={file} />);
+
+        const playButton = container.querySelector('.playBtn')!;
+        fireEvent.click(playButton);
+        expect(container.querySelector('.sticky')).toBeInTheDocument();
+
+        fireEvent.click(playButton);
+        act(() => {
+            vi.advanceTimersByTime(2000);
+        });
+        expect(container.querySelector('.sticky')).toBeNull();
+    });
+
+    it('updates the buffered bar on progress events', () => {
+        const song = { id: 1, title: 'Test', lang: 'en' } as any;
+        const file = { id: 10, type: 'mp3', path: '/test.mp3', name: 'Test', duration: 100 } as any;
+        const { container } = renderWithProviders(<AudioPlayer song={song} file={file} />);
+        const audio = container.querySelector('audio')!;
+        Object.defineProperty(audio, 'duration', { configurable: true, value: 100 });
+        Object.defineProperty(audio, 'buffered', { configurable: true, value: { length: 1, end: () => 50 } });
+
+        fireEvent.progress(audio);
+
+        const buffered = container.querySelector('.trackBuffered') as HTMLElement;
+        expect(buffered.style.width).toBe('50%');
     });
 });
