@@ -70,6 +70,18 @@ describe('PageNativePrompter', () => {
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 
+    it('closes the prompt and calls onClose when Continue is clicked', async () => {
+        const onClose = vi.fn();
+        initInstallPrompt();
+        window.dispatchEvent(createInstallEvent(vi.fn()));
+        renderWithRouter(<PageNativePrompter onClose={onClose} />);
+
+        await screen.findByText('Native App Available');
+        fireEvent.click(screen.getByText('Continue'));
+
+        expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
     it('shows the PWA prompt for an install event fired after mount', async () => {
         const promptMock = vi.fn().mockResolvedValue(undefined);
         initInstallPrompt();

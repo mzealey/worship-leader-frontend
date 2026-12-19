@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { DBLangCode } from '../src/lang-types';
+import { updateSetting } from '../src/settings-store';
 
 vi.mock('../src/song-languages', () => ({
     song_language_translations: vi.fn(),
@@ -92,6 +93,35 @@ describe('langpack', () => {
             expect(fetchMock).toHaveBeenCalledTimes(2);
             expect(fetchMock).toHaveBeenNthCalledWith(1, 'langpack/es.json', expect.anything());
             expect(fetchMock).toHaveBeenNthCalledWith(2, 'langpack/en.json', expect.anything());
+            expect(updateSetting).toHaveBeenCalledWith('lang', 'en');
+            expect(updateSetting).not.toHaveBeenCalledWith('lang', 'es');
+        });
+
+        it('uses the embedded English fallback if English itself fails to load', async () => {
+            fetchMock.mockResolvedValue({
+                ok: false,
+                status: 404,
+                statusText: 'Not Found',
+            });
+
+            await langpackMod.useAppLang.getState().setLanguage('en');
+
+            expect(langpackMod.useAppLang.getState().appLang).toBe('en');
+            expect(langpackMod.get_translation('back')).toBe('Back');
+            expect(document.documentElement.getAttribute('lang')).toBe('en');
+            expect(updateSetting).toHaveBeenCalledWith('lang', 'en');
+        });
+
+        it('persists the requested language when it loads successfully', async () => {
+            fetchMock.mockResolvedValue({
+                json: () => Promise.resolve({ langpack_direction: 'ltr', welcome: 'Bienvenue' }),
+                ok: true,
+            });
+
+            await langpackMod.useAppLang.getState().setLanguage('fr');
+
+            expect(langpackMod.useAppLang.getState().appLang).toBe('fr');
+            expect(updateSetting).toHaveBeenCalledWith('lang', 'fr');
         });
     });
 
@@ -108,6 +138,25 @@ describe('langpack', () => {
 
         it('returns empty string if not found', () => {
             expect(langpackMod.get_translation('non_existent')).toBe('XXX NO TRANSLATION (non_existent) XXX');
+        });
+
+        it('falls back to English for keys missing from a non-English pack', async () => {
+            fetchMock
+                .mockResolvedValueOnce({
+                    json: () => Promise.resolve({ langpack_direction: 'ltr', back: 'Retour' }),
+                    ok: true,
+                })
+                .mockResolvedValueOnce({
+                    json: () => Promise.resolve({ langpack_direction: 'ltr' }),
+                    ok: true,
+                });
+
+            await langpackMod.useAppLang.getState().setLanguage('fr');
+            expect(langpackMod.get_translation('back')).toBe('Retour');
+            expect(langpackMod.get_translation('clear_text')).toBe('Clear text');
+
+            await langpackMod.useAppLang.getState().setLanguage('de');
+            expect(langpackMod.get_translation('back')).toBe('Back');
         });
 
         it('handles dotted key lookup', async () => {

@@ -1,26 +1,23 @@
+import { fireEvent } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { renderWithProviders } from '../helpers/render';
 
 let UILanguageChooser: typeof import('../../src/component/uilanguagechooser').UILanguageChooser;
+let setLanguageMock: ReturnType<typeof vi.fn>;
 
 describe('UILanguageChooser', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        setLanguageMock = vi.fn().mockResolvedValue(undefined);
 
         vi.doMock('../../src/langpack', () => ({
             ...createLangpackMock(),
-            useAppLang: () => {
-                const store = {
-                    appLang: 'en',
-                    setLanguage: vi.fn().mockImplementation(async (lang: string) => {
-                        store.appLang = lang;
-                        return lang;
-                    }),
-                };
-                return store;
-            },
+            useAppLang: () => ({
+                appLang: 'en',
+                setLanguage: setLanguageMock,
+            }),
         }));
 
         vi.doMock('../../src/sort-helpers', () => ({
@@ -54,5 +51,14 @@ describe('UILanguageChooser', () => {
 
         const select = document.querySelector('select');
         expect(select?.value).toBe('en');
+    });
+
+    it('calls setLanguage when the language changes', () => {
+        renderWithProviders(<UILanguageChooser />);
+
+        const select = document.querySelector('select')!;
+        fireEvent.change(select, { target: { value: 'tr' } });
+
+        expect(setLanguageMock).toHaveBeenCalledWith('tr');
     });
 });
