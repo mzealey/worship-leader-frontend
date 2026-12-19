@@ -101,7 +101,7 @@ function render(history) {
         marker,
         '## Lighthouse scores',
         '',
-        'Mobile preset. Latest run per commit:',
+        'Mobile preset (CI gate profile). Latest run per commit:',
         '',
         '| When (UTC) | Commit | Perf | A11y | Best Practices | SEO | FCP | LCP | TBT | CLS |',
         '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',

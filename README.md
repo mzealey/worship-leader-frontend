@@ -56,9 +56,26 @@ The following basic commands are available (see package.json for more):
     yarn lint           # Reformat and lint all code for errors
     yarn test:unit      # Run the unit tests
     yarn test:browser   # Run the browser tests in playwright
+    yarn test:lighthouse # Build www and run the local Lighthouse performance gate
     yarn test           # Run all tests
     yarn test:unit:watch # Run the unit tests in watch mode
     yarn build:test     # Do a test build of everything into build/
+
+## Lighthouse performance gate
+
+`yarn test:lighthouse` builds the www bundle, serves it locally with gzip compression (matching production), runs Lighthouse 12.8.2 in mobile mode, writes the JSON report to `build/lighthouse-report.json`, and fails if the performance requirements are missed.
+
+| Requirement | Local `yarn test:lighthouse` | CI (`--ci`) |
+| --- | ---: | ---: |
+| Performance score | >= 75 | >= 65 |
+| First Contentful Paint | <= 3000 ms | <= 3500 ms |
+| Largest Contentful Paint | <= 4500 ms | <= 5000 ms |
+| Total Blocking Time | <= 500 ms | <= 800 ms |
+| Cumulative Layout Shift | <= 0.1 | <= 0.1 |
+
+CI uses the slightly more lenient profile because shared GitHub runners are slower and more variable. Set `LIGHTHOUSE_PROFILE=ci` to run the CI thresholds locally. Individual thresholds can be overridden with `LIGHTHOUSE_MIN_SCORE`, `LIGHTHOUSE_MAX_FCP`, `LIGHTHOUSE_MAX_LCP`, `LIGHTHOUSE_MAX_TBT`, and `LIGHTHOUSE_MAX_CLS`.
+
+The CI workflow runs the same Lighthouse runner and updates a single comment on the open pull request with one row per commit, linked to each workflow run, so score changes can be tracked over time. On failure the JSON report is uploaded as a workflow artifact.
 
 ## Upgrading dependencies
 

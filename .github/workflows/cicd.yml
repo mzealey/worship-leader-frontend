@@ -81,21 +81,7 @@ jobs:
                   key: ${{ runner.os }}-lighthouse-12.8.2
 
             - name: Lighthouse performance gate
-              run: |
-                  node tools/lighthouse-server.mjs build/www 4173 &
-                  SERVER_PID=$!
-                  trap 'kill $SERVER_PID' EXIT
-                  for i in {1..20}; do
-                    curl -sf http://127.0.0.1:4173/ >/dev/null && break
-                    sleep 0.5
-                  done
-                  npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/ \
-                    --output=json \
-                    --output-path=lighthouse-report.json \
-                    --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
-                    --only-categories=performance,accessibility,best-practices,seo \
-                    --quiet
-                  node tools/check-lighthouse.mjs lighthouse-report.json
+              run: node tools/run-lighthouse.mjs --ci --output lighthouse-report.json
 
             - name: Update Lighthouse PR comment
               if: always() && hashFiles('lighthouse-report.json') != ''

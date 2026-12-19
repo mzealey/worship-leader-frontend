@@ -32,6 +32,7 @@
     "test:browser": "playwright test",
     "test:browser:ui": "playwright test --ui",
     "test:browser:headed": "playwright test --headed",
+    "test:lighthouse": "yarn build:test:www && node tools/run-lighthouse.mjs",
     "build": "concurrently yarn:build:test:*",
     "build:prod": "concurrently yarn:build:prod:*",
     "build:test:www": "yarn i18n:check && vite build --mode www --outDir build/www",
