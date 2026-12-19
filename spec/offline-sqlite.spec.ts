@@ -61,8 +61,25 @@ function createFetchMock() {
         if (!match) {
             throw new Error(`Invalid URL: ${url}`);
         }
-        const filename = match[1];
-        const data = await loadFixture(filename);
+        let data: any;
+        if (url.endsWith('/index/base.json') || url.endsWith('/index/en.json')) {
+            const index = await loadFixture('db.index.json');
+            if (url.endsWith('/base.json')) {
+                data = Object.fromEntries(
+                    Object.entries(index).map(([lang, info]: [string, any]) => [
+                        lang,
+                        info.size === undefined ? { count: info.count } : { count: info.count, size: info.size },
+                    ]),
+                );
+            } else {
+                data = Object.fromEntries(
+                    Object.entries(index).map(([lang, info]: [string, any]) => [lang, { name: { en: info.name?.en || info.name || '' } }]),
+                );
+            }
+        } else {
+            const filename = match[1];
+            data = await loadFixture(filename);
+        }
         return {
             json: () => Promise.resolve(data),
             ok: true,

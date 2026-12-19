@@ -85,17 +85,9 @@
             </div>
         </div>
 
-        <% if( htmlWebpackPlugin.options.build == 'live' ) { %> [%# to speed up loading embed various json details in the page %] [% IF langpack_code %]
+        <% if( htmlWebpackPlugin.options.build == 'live' ) { %> [%# to speed up loading embed the active language pack in the page %] [% IF langpack_code %]
         <script id="json-langpack-[% langpack_code %]" type="application/json">
             [% langpack_raw %]
-        </script>
-        [% END %] [% IF metadb_raw %]
-        <script id="json-metadb" type="application/json">
-            [% metadb_raw %]
-        </script>
-        [% END %] [% IF song_lang_db_raw %]
-        <script id="json-song_lang_db" type="application/json">
-            [% song_lang_db_raw %]
         </script>
         [% END %] [% FILTER parse_localize(langpack) %] <% } %>
         <div data-role="page" id="page-list" data-localize-title="songsearch">

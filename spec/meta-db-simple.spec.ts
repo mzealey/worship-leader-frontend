@@ -18,7 +18,7 @@ describe('meta-db module', function () {
         };
 
         mockGlobals = {
-            DB_PATH: '/test/path',
+            DB_SMETA_PATH: '/test/smeta',
             BUILD_TYPE: 'www',
         };
 
@@ -72,24 +72,28 @@ describe('meta-db module', function () {
         expect(result).toBe(12345);
     });
 
-    it('refresh_meta_db calls fetch_json with correct URL', async function () {
-        const testData = { test: 'data' };
-        mockUtil.fetch_json.mockResolvedValue(testData);
+    it('refresh_meta_db loads neutral and localized metadata files', async function () {
+        const tag_mappings = { 3: { id: 3, tag_group: 'theme', tag_code: 'worship' } };
+        const localized = { tag_groups: { theme: { en: 'Theme' } }, tags: { worship: { en: 'Worship' } } };
+        mockUtil.fetch_json.mockImplementation((url: string) => Promise.resolve(url.endsWith('tag_mappings.json') ? tag_mappings : localized));
 
         const module = await import('../src/meta-db');
-        await module.refresh_meta_db();
+        const result = await module.refresh_meta_db();
 
-        expect(mockUtil.fetch_json).toHaveBeenCalledWith('/test/path.smeta.json', { cache: 'no-store' });
+        expect(mockUtil.fetch_json).toHaveBeenCalledWith('/test/smeta/tag_mappings.json', { cache: 'no-store' });
+        expect(mockUtil.fetch_json).toHaveBeenCalledWith('/test/smeta/en.json', { cache: 'no-store' });
+        expect(result).toEqual({ tag_mappings, ...localized });
+        expect(mockPersistentStorage.setObj).toHaveBeenCalledWith('meta-db-v2-en', { tag_mappings, ...localized });
     });
 
     it('get_meta_db loads from persistent storage when available', async function () {
         const storedData = { stored: 'data' };
-        mockPersistentStorage.getObj.mockReturnValue(storedData);
+        mockPersistentStorage.getObj.mockImplementation((key: string, fallback?: unknown) => (key === 'meta-db-v2-en' ? storedData : fallback));
 
         const module = await import('../src/meta-db');
         const result = await module.get_meta_db();
 
-        expect(mockPersistentStorage.getObj).toHaveBeenCalledWith('meta-db');
+        expect(mockPersistentStorage.getObj).toHaveBeenCalledWith('meta-db-v2-en');
         expect(result).toEqual(storedData);
     });
 });
