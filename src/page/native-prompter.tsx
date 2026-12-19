@@ -2,15 +2,11 @@ import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from 
 import { useCallback, useEffect, useState } from 'react';
 import { DialogTitleWithClose } from '../component/basic';
 import { BUILD_TYPE, get_client_type } from '../globals';
+import { get_deferred_install_prompt, subscribe_install_prompt, type BeforeInstallPromptEvent } from '../install-prompt';
 import { useTranslation } from '../langpack';
 import { get_app_dl_link, should_show_prompt } from '../platform-utils';
 import { is_bot } from '../splash-util.es5';
 import { useDialog } from '../use-dialog';
-
-interface BeforeInstallPromptEvent extends Event {
-    prompt: () => Promise<void>;
-    userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
-}
 
 interface PromptConfig {
     href?: string;
@@ -32,45 +28,44 @@ export const PageNativePrompter = ({ onClose }: { onClose?: () => void }) => {
         if (
             BUILD_TYPE !== 'www' ||
             get_client_type() !== 'www' || // only on web version (not app etc)
-            is_bot() ||
-            !should_show_prompt()
+            is_bot()
         ) {
-            // showed prompt too recently
             return;
         }
 
         const link = get_app_dl_link();
 
-        // Can be installed as a PWA. Usually fires some time after we are all set
-        // up though.
         if (link) {
             // native app available for this platform
-            setPrompt({ ...link, component: 'a', onClick: handleClose });
-        } else {
-            // No native app available - prompt the PWA install
-            const handleBeforeInstallPrompt = (e: Event) => {
-                const pwa_prompt = e as BeforeInstallPromptEvent;
-                // Prevent Chrome 67 and earlier from automatically showing the prompt
-                pwa_prompt.preventDefault();
-
-                setPrompt({
-                    onClick: () => {
-                        if (pwa_prompt.prompt) pwa_prompt.prompt();
-                        handleClose();
-                    },
-                });
-
-                // TODO: May want to watch for deferredPrompt.userChoice
-                // promise to see what the result was and stop prompting after
-                // that?
-            };
-
-            window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-
-            return () => {
-                window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
-            };
+            if (should_show_prompt()) setPrompt({ ...link, component: 'a', onClick: handleClose });
+            return;
         }
+
+        // No native app available - prompt the PWA install once the browser
+        // provides an install prompt (cached early at startup in case it fires
+        // before the app has finished initializing).
+        let shown = false;
+        const showPrompt = (pwa_prompt?: BeforeInstallPromptEvent) => {
+            if (shown || !pwa_prompt) return;
+            if (!should_show_prompt()) {
+                shown = true;
+                return;
+            }
+            shown = true;
+            setPrompt({
+                onClick: () => {
+                    if (pwa_prompt.prompt) void pwa_prompt.prompt();
+                    handleClose();
+                },
+            });
+        };
+
+        showPrompt(get_deferred_install_prompt());
+        const unsubscribe = subscribe_install_prompt(() => showPrompt(get_deferred_install_prompt()));
+
+        return () => {
+            unsubscribe();
+        };
     }, [handleClose]);
 
     if (!prompt) {

@@ -14,6 +14,7 @@ import { cordova_setup } from './cordova-setup';
 import { init_db } from './db-init';
 import { get_presentation } from './dual-present';
 import { setup_feedback_sender } from './feedback-sender';
+import { init_install_prompt } from './install-prompt';
 import { persistentStorage } from './persistent-storage.es5';
 import { load_song_languages } from './song-languages';
 
@@ -33,6 +34,7 @@ function main_setup() {
     // context or Zustand stores where possible.
     const setup_fns: (() => void)[] = [
         // Key init functions
+        init_install_prompt,
         cordova_setup,
         init_db,
 
