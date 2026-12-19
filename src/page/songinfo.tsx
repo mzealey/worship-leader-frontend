@@ -84,6 +84,17 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
     const sidebar_watcher_ref = useRef<MatchMediaSubscription>(undefined);
     const scroller_watcher_ref = useRef<MatchMediaSubscription>(undefined);
     const update_item_refs_ref = useRef<((name: string, element: HTMLElement | null) => void) | undefined>(undefined);
+    const load_request_id_ref = useRef(0);
+    const in_presentation_ref = useRef(in_presentation);
+    const lang_name_ref = useRef(lang_name);
+
+    useEffect(() => {
+        in_presentation_ref.current = in_presentation;
+    }, [in_presentation]);
+
+    useEffect(() => {
+        lang_name_ref.current = lang_name;
+    }, [lang_name]);
 
     const transposePayload = useMemo(() => {
         if (!transpose) return undefined;
@@ -256,35 +267,45 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
         [set_id, update_set_switcher],
     );
 
-    const load_song = useCallback(
-        async (song_id: number) => {
-            console.log('loading song', song_id);
-            setSongLoading(true);
-            try {
-                const db = await DB;
-                const song = await db.get_song(song_id, true);
-                song_feedback('view', song_id);
-                if (in_presentation) song_feedback('present', song_id);
-                if (song) setSong(song);
-                else setSong(undefined);
+    const load_song = useCallback(async (song_id: number) => {
+        const request_id = ++load_request_id_ref.current;
+        console.log('loading song', song_id);
+        setSongLoading(true);
+        try {
+            const db = await DB;
+            const song = await db.get_song(song_id, true);
+            if (request_id !== load_request_id_ref.current) return;
 
-                scroll_to(document.documentElement, 0, 500);
-                if (presentation_area_ref.current) scroll_to(presentation_area_ref.current, 0, 500); // for presentation mode
+            song_feedback('view', song_id);
+            if (in_presentation_ref.current) song_feedback('present', song_id);
+            setSong(song || undefined);
 
-                const _songs = await db.get_songs(song!.related_songs.map((s) => s.id));
-                const songs: (SongShortData & { _lang_txt?: string })[] = _songs;
+            scroll_to(document.documentElement, 0, 500);
+            if (presentation_area_ref.current) scroll_to(presentation_area_ref.current, 0, 500); // for presentation mode
 
-                // Sort according to language names but with original at the top
-                songs.forEach((res) => (res._lang_txt = lang_name(res.lang)));
-                songs.sort((a, b) => (b.is_original || 0) - (a.is_original || 0) || LOCALE_SORT(a._lang_txt!, b._lang_txt!));
-
-                setRelatedSongs(songs);
-            } finally {
-                setSongLoading(false);
+            if (!song) {
+                setRelatedSongs([]);
+                return;
             }
-        },
-        [in_presentation, lang_name],
-    );
+
+            const _songs = await db.get_songs((song.related_songs || []).map((s) => s.id));
+            if (request_id !== load_request_id_ref.current) return;
+            const songs: (SongShortData & { _lang_txt?: string })[] = _songs;
+
+            // Sort according to language names but with original at the top
+            songs.forEach((res) => (res._lang_txt = lang_name_ref.current(res.lang)));
+            songs.sort((a, b) => (b.is_original || 0) - (a.is_original || 0) || LOCALE_SORT(a._lang_txt!, b._lang_txt!));
+
+            setRelatedSongs(songs);
+        } catch (e) {
+            if (request_id !== load_request_id_ref.current) return;
+            console.error('Failed to load song', song_id, e);
+            setSong(undefined);
+            setRelatedSongs([]);
+        } finally {
+            if (request_id === load_request_id_ref.current) setSongLoading(false);
+        }
+    }, []);
 
     const refresh_song = useCallback(async () => {
         if (requested_song_id) {
@@ -317,8 +338,6 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
         FULL_SCREEN_EVENTS.map((e) => document.addEventListener(e, handle_fullscreen_change));
         document.body.addEventListener('keydown', presentor_key_event);
 
-        if (requested_song_id) load_song(requested_song_id);
-
         set_watcher_ref.current = on_set_db_update.subscribe(() => {
             // TODO: is there some way of identifying if there was a change to the one we are displaying?
             update_set_switcher();
@@ -349,9 +368,13 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
     }, [set_id, new_song, song]);
 
     useEffect(() => {
-        if (requested_song_id) {
-            load_song(requested_song_id);
-        }
+        if (!requested_song_id) return;
+        load_song(requested_song_id);
+        const request_ref = load_request_id_ref;
+        return () => {
+            // Invalidate any in-flight request when the song changes or the page unmounts.
+            request_ref.current++;
+        };
     }, [requested_song_id, load_song]);
 
     const set_presentation_area = (e: HTMLDivElement | null) => {

@@ -1,20 +1,27 @@
-import { screen } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { renderWithRouter } from '../helpers/render';
 
 let PageSongInfo: typeof import('../../src/page/songinfo').PageSongInfo;
+const getSongMock = vi.fn();
+const getSongsMock = vi.fn();
 
 describe('PageSongInfo', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        getSongMock.mockReset();
+        getSongsMock.mockReset();
+        getSongMock.mockResolvedValue({ id: 1, title: 'Test Song', lang: 'en', songxml: '<song/>', related_songs: [] });
+        getSongsMock.mockResolvedValue([]);
 
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
-                get_song: vi.fn().mockResolvedValue({ id: 1, title: 'Test Song', lang: 'en', songxml: '<song/>', related_songs: [] }),
-                get_songs: vi.fn().mockResolvedValue([]),
+                get_song: getSongMock,
+                get_songs: getSongsMock,
             }),
             DB_AVAILABLE: Promise.resolve({}),
         }));
@@ -58,7 +65,7 @@ describe('PageSongInfo', () => {
             useCanPrint: () => ({ canPrint: true }),
         }));
         vi.doMock('../../src/cordova-utils', () => ({
-            statusbar: { hide: vi.fn(), show: vi.fn() },
+            statusbar: vi.fn(),
         }));
         vi.doMock('../../src/util', () => ({
             is_cordova: () => false,
@@ -81,9 +88,18 @@ describe('PageSongInfo', () => {
             usePagePadding: vi.fn((sel: (s: any) => any) => sel({ top: 0, bottom: 0 })),
         }));
         vi.doMock('../../src/component/songinfo-other', () => ({
-            SongsDisplay: ({ children }: any) => <div data-testid="songs-display">{children}</div>,
+            SongsDisplay: ({ children, song, in_presentation, song_loading }: any) => (
+                <div
+                    data-testid="songs-display"
+                    data-song-id={song?.id ?? ''}
+                    data-in-presentation={in_presentation ? 'true' : 'false'}
+                    data-song-loading={song_loading ? 'true' : 'false'}
+                >
+                    {children}
+                </div>
+            ),
             SongPageSidebar: () => <div data-testid="song-page-sidebar" />,
-            SongPresentBtn: () => <div data-testid="present-btn" />,
+            SongPresentBtn: ({ enter_single_presentor_mode }: any) => <button data-testid="present-btn" onClick={enter_single_presentor_mode} />,
             SongRefreshBtn: () => <div data-testid="refresh-btn" />,
             SetPrevNext: () => <div data-testid="set-prev-next" />,
             MobileScroller: () => <div data-testid="mobile-scroller" />,
@@ -161,5 +177,49 @@ describe('PageSongInfo', () => {
         renderWithRouter(<PageSongInfo requested_song_id={1} />);
 
         await screen.findByText('Share');
+    });
+
+    it('handles missing songs without crashing', async () => {
+        getSongMock.mockResolvedValue(null);
+        renderWithRouter(<PageSongInfo requested_song_id={999} />);
+
+        expect((await screen.findAllByText(/Song not available/)).length).toBeGreaterThan(0);
+        expect(getSongsMock).not.toHaveBeenCalled();
+    });
+
+    it('ignores stale responses after the song changes', async () => {
+        let resolveFirst!: (value: any) => void;
+        let resolveSecond!: (value: any) => void;
+        getSongMock.mockImplementation((id: number) => new Promise((resolve) => (id === 1 ? (resolveFirst = resolve) : (resolveSecond = resolve))));
+
+        const { rerender } = renderWithRouter(<PageSongInfo requested_song_id={1} />);
+        await waitFor(() => expect(getSongMock).toHaveBeenCalledWith(1, true));
+        rerender(
+            <MemoryRouter>
+                <PageSongInfo requested_song_id={2} />
+            </MemoryRouter>,
+        );
+        await waitFor(() => expect(getSongMock).toHaveBeenCalledWith(2, true));
+
+        await act(async () => {
+            resolveSecond({ id: 2, title: 'Second', lang: 'en', songxml: '<song/>', related_songs: [] });
+        });
+        await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-song-id', '2'));
+
+        await act(async () => {
+            resolveFirst({ id: 1, title: 'First', lang: 'en', songxml: '<song/>', related_songs: [] });
+        });
+        expect(screen.getByTestId('songs-display')).toHaveAttribute('data-song-id', '2');
+    });
+
+    it('does not refetch the song when toggling presentation mode', async () => {
+        renderWithRouter(<PageSongInfo requested_song_id={1} />);
+        await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-song-id', '1'));
+        expect(getSongMock).toHaveBeenCalledTimes(1);
+
+        fireEvent.click(screen.getByTestId('present-btn'));
+
+        await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-in-presentation', 'true'));
+        expect(getSongMock).toHaveBeenCalledTimes(1);
     });
 });
