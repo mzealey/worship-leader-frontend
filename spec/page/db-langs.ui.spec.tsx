@@ -1,30 +1,48 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { createUseDialogMock } from '../helpers/mocks/use-dialog';
 import { renderWithRouter } from '../helpers/render';
 
+const sendUiNotificationMock = vi.fn();
+let mockGetDbLangs: ReturnType<typeof vi.fn>;
+let refreshLanguagesMock: ReturnType<typeof vi.fn>;
+let populateDbMock: ReturnType<typeof vi.fn>;
+
 let DialogDbLangs: typeof import('../../src/page/db-langs').DialogDbLangs;
 let PageDbLangs: typeof import('../../src/page/db-langs').PageDbLangs;
+
+const defaultLangs = [
+    { code: 'en', position: 'top', selected: true, count: 100, unidecoded: 'english' },
+    { code: 'fr', position: 'bottom', selected: false, count: 50, unidecoded: 'french' },
+];
 
 describe('DialogDbLangs', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
 
+        mockGetDbLangs = vi.fn().mockResolvedValue(defaultLangs);
+        refreshLanguagesMock = vi.fn().mockResolvedValue(undefined);
+        populateDbMock = vi.fn().mockResolvedValue(undefined);
+
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/use-dialog', createUseDialogMock);
+        vi.doMock('../../src/db-language-utils', () => ({
+            getDbLangs: mockGetDbLangs,
+        }));
         vi.doMock('../../src/db', () => ({
             DB_AVAILABLE: Promise.resolve({
-                get_chosen_langs: vi.fn().mockResolvedValue(['en', 'tr']),
-                get_available_langs: vi.fn().mockResolvedValue({ en: 'English', tr: 'Turkish', fr: 'French' }),
-                update_db_languages: vi.fn().mockResolvedValue(undefined),
-                language_counts: vi.fn().mockResolvedValue({ en: 100, tr: 50 }),
+                refresh_languages: refreshLanguagesMock,
+                populate_db: populateDbMock,
             }),
             on_db_languages_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })), next: vi.fn() },
         }));
+        vi.doMock('../../src/db/common', () => ({
+            save_db_chosen_langs: vi.fn(),
+        }));
         vi.doMock('../../src/component/notify', () => ({
-            send_ui_notification: vi.fn(),
+            send_ui_notification: sendUiNotificationMock,
         }));
         vi.doMock('../../src/component/top-bar', () => ({
             TopBar: ({ title }: any) => <div data-testid="topbar">{title}</div>,
@@ -40,12 +58,62 @@ describe('DialogDbLangs', () => {
 
         await screen.findByText('Choose Song Languages');
         expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
+        expect(await screen.findByText('en')).toBeInTheDocument();
+        expect(screen.getByText('fr')).toBeInTheDocument();
+    });
+
+    it('shows an error and retries when language loading resolves empty', async () => {
+        mockGetDbLangs.mockResolvedValueOnce(undefined).mockResolvedValueOnce(defaultLangs);
+        renderWithRouter(<DialogDbLangs />);
+
+        expect(
+            await screen.findByText(
+                'There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again.',
+            ),
+        ).toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('Retry'));
+
+        expect(await screen.findByText('en')).toBeInTheDocument();
+        expect(mockGetDbLangs).toHaveBeenCalledTimes(2);
+    });
+
+    it('handles rejected language loading and allows retry', async () => {
+        mockGetDbLangs.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(defaultLangs);
+        renderWithRouter(<DialogDbLangs />);
+
+        expect(await screen.findByText('Retry')).toBeInTheDocument();
+        fireEvent.click(screen.getByText('Retry'));
+
+        expect(await screen.findByText('en')).toBeInTheDocument();
+        expect(mockGetDbLangs).toHaveBeenCalledTimes(2);
+    });
+
+    it('shows a download error with retry when update fails', async () => {
+        refreshLanguagesMock.mockRejectedValueOnce(new Error('network error'));
+        renderWithRouter(<DialogDbLangs />);
+
+        await screen.findByText('en');
+        await waitFor(() => expect(screen.getByText('Update Song Languages')).not.toBeDisabled());
+        fireEvent.click(screen.getByText('Update Song Languages'));
+
+        expect(await screen.findByText('Retry')).toBeInTheDocument();
+        expect(screen.getByText(/There was an error downloading/)).toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('Retry'));
+
+        await waitFor(() => {
+            expect(refreshLanguagesMock).toHaveBeenCalledTimes(2);
+            expect(populateDbMock).toHaveBeenCalled();
+            expect(sendUiNotificationMock).toHaveBeenCalledWith({ message_code: 'db-langs-update-succeeded' });
+        });
     });
 
     describe('PageDbLangs', () => {
-        it('renders top-level page', () => {
+        it('renders top-level page and loads languages', async () => {
             renderWithRouter(<PageDbLangs />);
             expect(screen.getByTestId('topbar')).toBeInTheDocument();
+            expect(await screen.findByText('en')).toBeInTheDocument();
         });
     });
 });

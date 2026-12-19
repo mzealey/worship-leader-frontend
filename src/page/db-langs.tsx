@@ -1,4 +1,5 @@
 import {
+    Alert,
     Box,
     Button,
     CircularProgress,
@@ -16,7 +17,7 @@ import {
     TextField,
     Typography,
 } from '@mui/material';
-import { Suspense, use, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { DialogTitleWithClose, ListCheckbox, ThinPage } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
 import { TopBar } from '../component/top-bar';
@@ -25,7 +26,7 @@ import type { DbLangEntry } from '../db-language-utils';
 import { getDbLangs } from '../db-language-utils';
 import { save_db_chosen_langs } from '../db/common';
 import type { DBLangCode } from '../lang-types';
-import { useTranslation } from '../langpack';
+import { useAppLang, useTranslation } from '../langpack';
 import { LOCALE_SORT } from '../sort-helpers';
 import { unidecode } from '../unidecode';
 import { useDialog } from '../use-dialog';
@@ -90,11 +91,11 @@ function LanguageSelectorGroup({
 }
 
 const DbLanguageSelectorInner = ({
-    dbLangPromise,
+    all_langs,
     selectedLangs,
     setSelectedLangs,
 }: {
-    dbLangPromise: Promise<DbLangEntry[] | undefined>;
+    all_langs: DbLangEntry[];
     selectedLangs: Set<DBLangCode>;
     setSelectedLangs: (selectedLangs: Set<DBLangCode>) => void;
 }) => {
@@ -103,8 +104,6 @@ const DbLanguageSelectorInner = ({
     const [filterText, setFilterText] = useState('');
     // Use deferred value to debounce the filter and avoid blocking typing
     const deferredFilterText = useDeferredValue(filterText);
-
-    const all_langs = use(dbLangPromise);
 
     useEffect(() => {
         if (all_langs?.length) {
@@ -137,12 +136,6 @@ const DbLanguageSelectorInner = ({
         if (!deferredFilterText) return bottomLangs;
         return bottomLangs.filter((e) => e.unidecoded.includes(deferredFilterText) || selectedLangs.has(e.code));
     }, [bottomLangs, deferredFilterText, selectedLangs]);
-
-    if (!all_langs || !all_langs.length) {
-        // TODO: If error returned then show the retry button
-        // <Alert message={t('db-langs-download-error')} onClose={() => setDownloadError(false)} />
-        return null;
-    }
 
     return (
         <Box sx={{ width: '100%' }}>
@@ -182,37 +175,89 @@ function DbLanguageSelector({
     selectedLangs: Set<DBLangCode>;
     setSelectedLangs: (selectedLangs: Set<DBLangCode>) => void;
 }) {
-    const { lang_name } = useTranslation();
-    const [dbLangPromise] = useState(getDbLangs({ alreadySetup, lang_name }));
+    const { t, lang_name } = useTranslation();
+    const { appLang } = useAppLang();
+    const lang_name_ref = useRef(lang_name);
+    const [attempt, setAttempt] = useState(0);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+    const [all_langs, setAllLangs] = useState<DbLangEntry[] | undefined>(undefined);
 
-    return (
-        <Suspense
-            fallback={
-                <Grid
-                    container
-                    spacing={0}
-                    sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}
-                    style={{ minHeight: '50vh', flexGrow: 1 }}
-                >
-                    <CircularProgress />
-                </Grid>
-            }
-        >
-            <DbLanguageSelectorInner dbLangPromise={dbLangPromise} selectedLangs={selectedLangs} setSelectedLangs={setSelectedLangs} />
-        </Suspense>
-    );
+    useEffect(() => {
+        lang_name_ref.current = lang_name;
+    }, [lang_name]);
+
+    useEffect(() => {
+        let cancelled = false;
+        setLoading(true);
+        setError(false);
+
+        getDbLangs({ alreadySetup, lang_name: (code) => lang_name_ref.current(code) })
+            .then((langs) => {
+                if (cancelled) return;
+                if (!langs || !langs.length) {
+                    setAllLangs(undefined);
+                    setError(true);
+                } else {
+                    setAllLangs(langs);
+                }
+            })
+            .catch((e) => {
+                console.error('Failed to load database languages', e);
+                if (!cancelled) {
+                    setAllLangs(undefined);
+                    setError(true);
+                }
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [alreadySetup, attempt, appLang]);
+
+    if (loading) {
+        return (
+            <Grid
+                container
+                spacing={0}
+                sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}
+                style={{ minHeight: '50vh', flexGrow: 1 }}
+            >
+                <CircularProgress />
+            </Grid>
+        );
+    }
+
+    if (error || !all_langs?.length) {
+        return (
+            <Box sx={{ p: 2, textAlign: 'center' }}>
+                <Alert severity="error" sx={{ mb: 2, textAlign: 'left' }}>
+                    {t('db-langs-download-error')}
+                </Alert>
+                <Button variant="contained" color="primary" onClick={() => setAttempt((a) => a + 1)}>
+                    {t('retry')}
+                </Button>
+            </Box>
+        );
+    }
+
+    return <DbLanguageSelectorInner all_langs={all_langs} selectedLangs={selectedLangs} setSelectedLangs={setSelectedLangs} />;
 }
 
 function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; selectedLangs: Set<DBLangCode> }) {
     const { t } = useTranslation();
     const [inProgress, setInProgress] = useState(false);
     const [progressPerc, setProgressPerc] = useState(0);
-    const [_downloadError, setDownloadError] = useState(false);
+    const [downloadError, setDownloadError] = useState(false);
 
     const updateDbLangs = async () => {
         if (!selectedLangs.size) return;
 
         setInProgress(true);
+        setDownloadError(false);
         setProgressPerc(0);
         save_db_chosen_langs(Array.from(selectedLangs));
 
@@ -225,6 +270,7 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
 
             send_ui_notification({ message_code: 'db-langs-update-succeeded' });
         } catch (e) {
+            console.error('Failed to download song databases', e);
             setDownloadError(true);
             setInProgress(false);
         }
@@ -238,14 +284,19 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
             </div>
         );
     }
-    /* TODO: Handle retries
-    if (needRetry)
+
+    if (downloadError) {
         return (
-            <Button color="primary" variant="contained" fullWidth size="large" onClick={langsTryLoad}>
-                {t('retry')}
-            </Button>
+            <Box sx={{ width: '100%' }}>
+                <Alert severity="error" sx={{ mb: 1, textAlign: 'left' }}>
+                    {t('db-langs-download-error')}
+                </Alert>
+                <Button color="primary" variant="contained" fullWidth size="large" disabled={selectedLangs.size == 0} onClick={updateDbLangs}>
+                    {t('retry')}
+                </Button>
+            </Box>
         );
-        */
+    }
 
     return (
         <Button color="primary" variant="contained" fullWidth size="large" disabled={selectedLangs.size == 0} onClick={updateDbLangs}>
