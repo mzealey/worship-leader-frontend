@@ -1,7 +1,9 @@
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createLangpackMock } from '../helpers/mocks/langpack';
 
 let SheetMusicDisplay: typeof import('../../src/component/score').SheetMusicDisplay;
+const abcRenderMock = vi.fn(() => Promise.resolve({ svg: '<svg></svg>', audio: { to: vi.fn() } }));
 
 const baseSong = {
     id: 1,
@@ -22,6 +24,9 @@ describe('SheetMusicDisplay', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        abcRenderMock.mockReset();
+        abcRenderMock.mockResolvedValue({ svg: '<svg></svg>', audio: { to: vi.fn() } });
+        vi.doMock('../../src/langpack', createLangpackMock);
 
         vi.doMock('../../src/abc2svg', () => ({
             ABC: class {
@@ -29,7 +34,7 @@ describe('SheetMusicDisplay', () => {
                 toggle_playing = vi.fn();
                 set_instrument = vi.fn();
                 reset_play_position = vi.fn();
-                abc_render = vi.fn(() => Promise.resolve({ svg: '<svg></svg>', audio: { to: vi.fn() } }));
+                abc_render = abcRenderMock;
                 render = vi.fn((_abc: string, _el: HTMLElement, _opts: any, cb?: () => void) => {
                     if (cb) cb();
                 });
@@ -107,5 +112,40 @@ describe('SheetMusicDisplay', () => {
         render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
         const container = document.querySelector('div');
         if (container) fireEvent.contextMenu(container);
+    });
+
+    it('shows an error and retries when rendering fails', async () => {
+        abcRenderMock.mockRejectedValueOnce(new Error('abc failed'));
+        const { container } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+
+        expect(await screen.findByText('Something went wrong. Please try again, or reload the app if the problem persists.')).toBeInTheDocument();
+        expect(container.querySelector('.MuiCircularProgress-root')).toBeNull();
+
+        fireEvent.click(screen.getByText('Retry'));
+
+        await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(2));
+        expect(container.querySelector('.MuiCircularProgress-root')).toBeNull();
+        expect(screen.queryByText('Something went wrong. Please try again, or reload the app if the problem persists.')).toBeNull();
+    });
+
+    it('ignores stale render results and clears loading for the latest request', async () => {
+        let resolveFirst!: (value: any) => void;
+        let resolveSecond!: (value: any) => void;
+        abcRenderMock
+            .mockImplementationOnce(() => new Promise((resolve) => (resolveFirst = resolve)))
+            .mockImplementationOnce(() => new Promise((resolve) => (resolveSecond = resolve)));
+
+        const { rerender, container } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+        const firstFile = { ...abcFile, abc: 'X:1\nT:First\nK:C\nC\n' };
+        rerender(<SheetMusicDisplay song={baseSong} abc_file={firstFile} />);
+
+        await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(2));
+        resolveSecond({ svg: '<svg data-testid="second"></svg>', audio: { to: vi.fn() } });
+        await waitFor(() => expect(container.innerHTML).toContain('data-testid="second"'));
+        expect(container.querySelector('.MuiCircularProgress-root')).toBeNull();
+
+        resolveFirst({ svg: '<svg data-testid="first"></svg>', audio: { to: vi.fn() } });
+        await Promise.resolve();
+        expect(container.innerHTML).not.toContain('data-testid="first"');
     });
 });

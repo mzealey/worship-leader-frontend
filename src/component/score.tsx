@@ -1,9 +1,10 @@
-import { Box, CircularProgress, IconButton } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, IconButton } from '@mui/material';
 import isEqual from 'lodash/isEqual';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
 import type { AbcRenderRequest } from '../abc2svg-renderer';
 import { file_feedback, song_feedback } from '../feedback';
+import { useTranslation } from '../langpack';
 import { on_resize } from '../resize-watcher';
 import type { Song, SongFile } from '../song';
 import type { TransposeDetails } from '../transpose-details';
@@ -20,15 +21,18 @@ interface SheetMusicDisplayProps {
 }
 
 export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_presentation }: SheetMusicDisplayProps) => {
+    const { t } = useTranslation();
     const [playing, setPlaying] = useState<boolean>(false);
     const [instrumentLoading, setInstrumentLoading] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [renderError, setRenderError] = useState<boolean>(false);
     const [needsSongxml, setNeedsSongxml] = useState<boolean>(false);
 
     const sheetMusicRef = useRef<HTMLDivElement>(null);
     const longpressTimerRef = useRef<number | null>(null);
     const longpressTimerRanRef = useRef<boolean>(false);
     const lastRequestRef = useRef<AbcRenderRequest | null>(null);
+    const renderRequestIdRef = useRef<number>(0);
     const abcRef = useRef<ABC | null>(null);
 
     const abcSetNote = (noteId: string, isStart: boolean) => {
@@ -95,7 +99,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
     };
 
     const rerender = useCallback(() => {
-        if (!sheetMusicRef.current || !abc_file) return;
+        if (!sheetMusicRef.current || !abc_file || !abcRef.current) return;
 
         const abc = abc_file.abc as string;
 
@@ -112,14 +116,16 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         // Avoid lots of unnecessary work
         if (isEqual(lastRequestRef.current, renderParams)) return;
         lastRequestRef.current = renderParams;
+        const request_id = ++renderRequestIdRef.current;
 
+        setRenderError(false);
         setIsLoading(true);
-        abcRef
-            .current!.abc_render(renderParams)
-            .finally(() => setIsLoading(false))
+        abcRef.current
+            .abc_render(renderParams)
             .then((render) => {
+                if (request_id !== renderRequestIdRef.current) return;
                 console.log('abc_render', render);
-                abcRef.current!.set_audio(render.audio);
+                abcRef.current?.set_audio(render.audio);
 
                 if (!sheetMusicRef.current) return;
 
@@ -128,10 +134,16 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
 
                 // Restore the songxml after if we don't have any words (eg for translated ones)
                 if (!/\n[wW]:/.test(abc)) setNeedsSongxml(true);
-
-                if (is_printing) {
-                    // Trigger print dialog or whatever mechanism is used
-                }
+            })
+            .catch((e) => {
+                console.error('Failed to render sheet music', e);
+                if (request_id !== renderRequestIdRef.current) return;
+                // Allow retrying the same render parameters
+                lastRequestRef.current = null;
+                setRenderError(true);
+            })
+            .finally(() => {
+                if (request_id === renderRequestIdRef.current) setIsLoading(false);
             });
     }, [abc_file, transpose, is_printing]);
 
@@ -188,6 +200,25 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
             {isLoading || instrumentLoading ? (
                 <Box sx={{ displayPrint: 'none', display: 'flex', justifyContent: 'center', p: 5 }}>
                     <CircularProgress />
+                </Box>
+            ) : null}
+
+            {renderError ? (
+                <Box sx={{ displayPrint: 'none', p: 2, textAlign: 'center' }}>
+                    <Alert severity="error" sx={{ mb: 1, display: 'inline-flex', textAlign: 'left' }}>
+                        {t('error-boundary-body')}
+                    </Alert>
+                    <Box>
+                        <Button
+                            variant="contained"
+                            onClick={() => {
+                                lastRequestRef.current = null;
+                                rerender();
+                            }}
+                        >
+                            {t('retry')}
+                        </Button>
+                    </Box>
                 </Box>
             ) : null}
 
