@@ -4,10 +4,11 @@ import { is_cordova } from './util';
  * Shared print utility that works across both song and songbook printing.
  * Handles both standard window.print() and Cordova plugin-based printing.
  *
- * @param onAfterPrint Optional callback to execute after printing completes
+ * @param onAfterPrint Optional callback to execute after printing succeeds
  * @param prepareForPrint Optional function that returns true if layout changes were made (requiring setTimeout)
+ * @param onPrintComplete Optional callback executed after printing completes (successfully or not)
  */
-export function handlePrint(onAfterPrint?: () => void, prepareForPrint?: () => boolean): void {
+export function handlePrint(onAfterPrint?: () => void, prepareForPrint?: () => boolean, onPrintComplete?: (success: boolean) => void): void {
     const actualPrint = () => {
         if (is_cordova() && window.cordova?.plugins?.printer) {
             // Cordova webviews don't support printing natively so we need to use a plugin
@@ -15,16 +16,17 @@ export function handlePrint(onAfterPrint?: () => void, prepareForPrint?: () => b
                 if (res && onAfterPrint) {
                     onAfterPrint();
                 }
+                onPrintComplete?.(!!res);
             });
         } else {
             // Desktop browsers, safari (mobile) all support the standard window.print
             try {
                 window.print(); // note this is synchronous
-                if (onAfterPrint) {
-                    onAfterPrint();
-                }
+                onAfterPrint?.();
+                onPrintComplete?.(true);
             } catch (e) {
                 // Rarely browsers (edge, perhaps IE with no printer drivers) do an err if print was cancelled
+                onPrintComplete?.(false);
             }
         }
     };

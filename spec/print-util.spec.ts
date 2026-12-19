@@ -31,14 +31,25 @@ describe('handlePrint', function () {
             expect(onAfterPrint).toHaveBeenCalled();
         });
 
+        it('calls onPrintComplete after a successful print', function () {
+            vi.spyOn(window, 'print').mockImplementation(vi.fn());
+            const onPrintComplete = vi.fn();
+
+            handlePrint(undefined, undefined, onPrintComplete);
+
+            expect(onPrintComplete).toHaveBeenCalledWith(true);
+        });
+
         it('handles print throwing an error gracefully', function () {
             vi.spyOn(window, 'print').mockImplementation(() => {
                 throw new Error('print error');
             });
             const onAfterPrint = vi.fn();
+            const onPrintComplete = vi.fn();
 
-            expect(() => handlePrint(onAfterPrint)).not.toThrow();
+            expect(() => handlePrint(onAfterPrint, undefined, onPrintComplete)).not.toThrow();
             expect(onAfterPrint).not.toHaveBeenCalled();
+            expect(onPrintComplete).toHaveBeenCalledWith(false);
         });
 
         it('uses setTimeout when prepareForPrint returns true', function () {
@@ -119,14 +130,16 @@ describe('handlePrint', function () {
 
             const { handlePrint: hp } = await import('../src/print-util');
             const onAfterPrint = vi.fn();
+            const onPrintComplete = vi.fn();
 
-            hp(onAfterPrint);
+            hp(onAfterPrint, undefined, onPrintComplete);
 
             printCallback(true);
             expect(onAfterPrint).toHaveBeenCalled();
+            expect(onPrintComplete).toHaveBeenCalledWith(true);
         });
 
-        it('does not call onAfterPrint when cordova print fails', async function () {
+        it('does not call onAfterPrint when cordova print fails but still completes', async function () {
             let printCallback: (res: boolean) => void = () => {};
             const printerPrint = vi.fn().mockImplementation((_a: any, _b: any, cb: (res: boolean) => void) => {
                 printCallback = cb;
@@ -141,11 +154,13 @@ describe('handlePrint', function () {
 
             const { handlePrint: hp } = await import('../src/print-util');
             const onAfterPrint = vi.fn();
+            const onPrintComplete = vi.fn();
 
-            hp(onAfterPrint);
+            hp(onAfterPrint, undefined, onPrintComplete);
 
             printCallback(false);
             expect(onAfterPrint).not.toHaveBeenCalled();
+            expect(onPrintComplete).toHaveBeenCalledWith(false);
         });
     });
 });

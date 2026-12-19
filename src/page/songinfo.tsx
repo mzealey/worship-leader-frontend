@@ -29,6 +29,7 @@ import { match_media_watcher } from '../globals';
 import { useAppLang, useTranslation } from '../langpack';
 import { usePagePadding } from '../page-padding';
 import { persistentStorage } from '../persistent-storage.es5';
+import { handlePrint } from '../print-util';
 import { send_fake_resize } from '../resize-watcher';
 import { on_set_db_update } from '../set-db';
 import { SetSwitcher } from '../set-switcher';
@@ -36,7 +37,7 @@ import { useSetting } from '../settings-store';
 import type { Song, SongShortData } from '../song';
 import { LOCALE_SORT } from '../sort-helpers';
 import { TransposeDetails } from '../transpose-details';
-import { is_cordova, scroll_to, try_to_run_fn } from '../util';
+import { scroll_to, try_to_run_fn } from '../util';
 import { DialogAddToSet } from './add-to-set';
 import { PageCopyTextarea } from './copy';
 import { PageSharer } from './sharer';
@@ -155,22 +156,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
 
     // Trigger a print from the button on the page
     const _do_print = useCallback(() => {
-        if (is_cordova() && cordova.plugins && cordova.plugins.printer) {
-            // Cordova webviews doesn't support printing natively so we need to use a plugin
-            cordova.plugins.printer.print('', {}, (res: boolean) => {
-                if (res) onprinthandler();
-            });
-        } else {
-            // Desktop browsers, safari (mobile) all support the standard
-            // window.print. These days even android chrome seems to support it
-            // well - woohoo!
-            try {
-                window.print(); // note this is synchronus
-                onprinthandler();
-            } catch (e) {
-                // Rarely browsers (edge, perhaps IE with no printer drivers) do an err if print was cancelled
-            }
-        }
+        handlePrint(onprinthandler, undefined, () => setIsPrinting(false));
     }, [onprinthandler]);
 
     const do_print = useCallback(() => {
