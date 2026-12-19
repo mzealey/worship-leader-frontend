@@ -45,13 +45,13 @@ jobs:
               uses: actions/cache@v4
               with:
                   path: ~/.cache/ms-playwright
-                  key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
+                  key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}-chromium-firefox
                   restore-keys: |
-                      ${{ runner.os }}-playwright-
+                      ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}-chromium-firefox
 
             - name: Install Playwright Browsers
               if: steps.playwright-cache.outputs.cache-hit != 'true'
-              run: npx playwright install firefox
+              run: npx playwright install chromium firefox
 
             - name: Install Playwright dependencies (if cache hit)
               if: steps.playwright-cache.outputs.cache-hit == 'true'
