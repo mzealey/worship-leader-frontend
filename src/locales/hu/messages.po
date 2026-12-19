@@ -7,27 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
-#: src/i18n/messages.ts
-msgid "Choctaw"
-msgstr "csaktó"
-
-#: src/i18n/messages.ts
-msgid "Latvian"
-msgstr "lett"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Arabic script)"
-msgstr "ujgur (arab írás)"
-
-#: src/i18n/messages.ts
-msgid "Azerbaijani"
-msgstr "azerbajdzsáni"
-
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Egy Set a Worship Leader alkalmazásból"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "File successfully downloaded"
 msgstr "A fájl sikeresen letöltve"
 
@@ -36,45 +20,25 @@ msgid "Rescan for wireless screens"
 msgstr "Vezeték nélküli képernyők újrakeresése"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Kotta"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "A hivatkozás nem másolható – nyomd meg most a Ctrl+C-t a másoláshoz"
-
-#: src/i18n/messages.ts
-msgid "Croatian"
-msgstr "horvát"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Szentírási hivatkozások megjelenítése"
 
-#: src/i18n/messages.ts
-msgid "Macedonian"
-msgstr "macedón"
-
-#: src/i18n/messages.ts
-msgid "Georgian"
-msgstr "grúz"
-
 #: src/page/settings.tsx
 msgid "XXLarge"
 msgstr "XXL"
 
-#: src/i18n/messages.ts
-msgid "Afrikaans"
-msgstr "afrikaans"
-
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Online: az összes nyelv elérhető, de internet kapcsolat szükséges és így általában lassabb is"
-
-#: src/i18n/messages.ts
-msgid "Norwegian"
-msgstr "norvég"
 
 #: src/page/edit.tsx
 msgid "Format: "
@@ -84,39 +48,23 @@ msgstr "Formátum:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: src/i18n/messages.ts
-msgid "Kalmyk"
-msgstr "kalmük"
-
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Dal címe szerint Z-A"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs internetkapcsolatod?"
-
-#: src/i18n/messages.ts
-msgid "Tunisian Arabic (Tounsi)"
-msgstr "tunéziai arab (tunézi)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: nyelvi csomagok letöltése offline használathoz"
 
-#: src/i18n/messages.ts
-msgid "Telugu"
-msgstr "telugu"
-
-#: src/i18n/messages.ts
-msgid "Gangte"
-msgstr "gangte"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "A lefordított dalok egymás melletti, két hasábos megjelenítése"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Database updated"
 msgstr "Adatbázis sikeresen frissítve"
 
@@ -138,10 +86,6 @@ msgstr "A dal nem elérhető – csatlakozz az internethez az újrapróbálásho
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Sajnos szerzői jogi okok miatt a dal nem jeleníthető meg"
 
-#: src/i18n/messages.ts
-msgid "Hebrew"
-msgstr "héber"
-
 #: src/songbook-viewer.ts
 msgid "Translation of"
 msgstr "Fordítás:"
@@ -156,10 +100,6 @@ msgid "Copyright"
 msgstr "Szerzői jog"
 
 #: src/i18n/messages.ts
-msgid "Tatar"
-msgstr "tatár"
-
-#: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Ütemjelzés"
 
@@ -167,21 +107,13 @@ msgstr "Ütemjelzés"
 msgid "Set List"
 msgstr "Set lista"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Akkord ujjrendjének mutatása (gitárra)"
 
 #: src/i18n/messages.ts
 msgid "Words"
 msgstr "Szöveg"
-
-#: src/i18n/messages.ts
-msgid "Spanish"
-msgstr "spanyol"
-
-#: src/i18n/messages.ts
-msgid "Arabic (Latin script)"
-msgstr "arab (latin írás)"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -228,26 +160,10 @@ msgstr "XL"
 msgid "Key"
 msgstr "Hangnem"
 
-#: src/i18n/messages.ts
-msgid "Urdu (Script: Latin)"
-msgstr "urdu (latin írás)"
-
-#: src/i18n/messages.ts
-msgid "Song Info"
-msgstr "Dal adatai"
-
-#: src/i18n/messages.ts
-msgid "Arabic"
-msgstr "arab"
-
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Dalos könyvek kiválasztása"
-
-#: src/i18n/messages.ts
-msgid "Serbian"
-msgstr "szerb"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -256,13 +172,9 @@ msgstr "szerb"
 msgid "How do you want to share this?"
 msgstr "Hogyan szeretnéd megosztani?"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
 msgstr "Képernyő kikapcsolásának megakadályozása, amíg a program fut"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Cyrillic script)"
-msgstr "ujgur (cirill írás)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -273,37 +185,9 @@ msgstr "Közepes"
 msgid "Switch Songs"
 msgstr "Dalok váltása"
 
-#: src/i18n/messages.ts
-msgid "Armenian"
-msgstr "örmény"
-
-#: src/i18n/messages.ts
-msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "krími tatár (cirill írás)"
-
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Nincs találat"
-
-#: src/i18n/messages.ts
-msgid "Southern Altai"
-msgstr "dél-altaji"
-
-#: src/i18n/messages.ts
-msgid "Udi"
-msgstr "udi"
-
-#: src/i18n/messages.ts
-msgid "Udmurt"
-msgstr "udmurt"
-
-#: src/i18n/messages.ts
-msgid "Kyrgyz"
-msgstr "kirgiz"
-
-#: src/i18n/messages.ts
-msgid "Indonesian"
-msgstr "indonéz"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -313,10 +197,6 @@ msgstr "Valami hiba történt. Kérlek, próbáld újra, vagy töltsd újra az a
 #: src/i18n/messages.ts
 msgid "Ti"
 msgstr "Ti"
-
-#: src/i18n/messages.ts
-msgid "Tabasaran"
-msgstr "tabaszarán"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -348,17 +228,9 @@ msgstr "Nyomtatva innen: https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Összes nyelv"
 
-#: src/i18n/messages.ts
-msgid "Greek"
-msgstr "görög"
-
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
 msgstr "Válassz ki egy vagy több dal adatbázist, amit le szeretnél tölteni."
-
-#: src/i18n/messages.ts
-msgid "German"
-msgstr "német"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -383,18 +255,6 @@ msgstr "Legnépszerűbb"
 msgid "Previous"
 msgstr "Előző"
 
-#: src/i18n/messages.ts
-msgid "Shughni"
-msgstr "sugni"
-
-#: src/i18n/messages.ts
-msgid "Dari"
-msgstr "dari"
-
-#: src/i18n/messages.ts
-msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "kurd (kurmandzsi, arab írás)"
-
 #: src/page/sharer.tsx
 msgid "Facebook"
 msgstr "Facebook"
@@ -412,16 +272,12 @@ msgstr "Összes {count} fordítás megjelenítése"
 msgid "Clear text"
 msgstr "Szöveg törlése"
 
-#: src/i18n/messages.ts
-msgid "Berom"
-msgstr "berom"
-
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
 msgstr "nincs"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link copied"
 msgstr "Hivatkozás másolva"
 
@@ -433,14 +289,6 @@ msgstr "Csak a kedvenceim"
 msgid "Index"
 msgstr "Tartalomjegyzék"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Latin Script)"
-msgstr "kazah (latin írás)"
-
-#: src/i18n/messages.ts
-msgid "Azeri (Cyrillic script)"
-msgstr "azerbajdzsáni (cirill írás)"
-
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Dalszöveg és akkordok"
@@ -449,28 +297,11 @@ msgstr "Dalszöveg és akkordok"
 msgid "Present"
 msgstr "Vetítés"
 
-#: src/i18n/messages.ts
-msgid "Kazakh"
-msgstr "kazah"
-
-#: src/i18n/messages.ts
-msgid "Zaza"
-msgstr "zaza"
-
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Rendezés"
 
-#: src/i18n/messages.ts
-msgid "Tamil"
-msgstr "tamil"
-
-#: src/i18n/messages.ts
-msgid "Yoruba"
-msgstr "yoruba"
-
 #: src/component/container.tsx
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -505,14 +336,11 @@ msgstr "App elérhető a készülékedre"
 msgid "Most Viewed By Me"
 msgstr "Általam legtöbbször megtekintett"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Arabic script)"
-msgstr "kazah (arab írás)"
-
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Dal címe"
 
+#: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
 msgid "Music"
 msgstr "Zene"
@@ -529,31 +357,10 @@ msgstr "Megosztod a Set másolatát, vagy egy \"élő\" Set-et? A Set-et csak te
 msgid "Mi"
 msgstr "Mi"
 
-#: src/i18n/messages.ts
-msgid "Kokborok"
-msgstr "kokborok"
-
-#: src/i18n/messages.ts
-msgid "Balkan Romani"
-msgstr "balkáni romani"
-
-#: src/i18n/messages.ts
-msgid "Turkish (Cyrillic script)"
-msgstr "török (cirill írás)"
-
-#: src/i18n/messages.ts
-msgid "Chinese"
-msgstr "kínai"
-
-#: src/i18n/messages.ts
-msgid "Korean"
-msgstr "koreai"
-
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "A hangnemek jegyzékének megjelenítése"
 
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -562,10 +369,6 @@ msgstr "Dal szerkesztése"
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
 msgstr "Dalok nyelveinek frissítése"
-
-#: src/i18n/messages.ts
-msgid "Komi"
-msgstr "komi"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -580,18 +383,6 @@ msgstr "Szöveg és zene"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Kérlek, javítsd az alábbi dalt, vagy adj hozzá egy olyat, amit te magad írtál, és nyomd meg a \"Dal feltöltése\" gombot. Ha van MP3 hanganyagod hozzá, kérlek, küldd el emailben a <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> címre."
 
-#: src/i18n/messages.ts
-msgid "Cebuano"
-msgstr "szebuano"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Cyrillic script)"
-msgstr "üzbég (cirill írás)"
-
-#: src/i18n/messages.ts
-msgid "Kurdish"
-msgstr "kurd"
-
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Dal hozzáadása Set-hez"
@@ -604,19 +395,11 @@ msgstr "Másolat megosztása"
 msgid "Live Set"
 msgstr "Élő Set"
 
-#: src/i18n/messages.ts
-msgid "Ganda"
-msgstr "ganda"
-
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Vissza"
-
-#: src/i18n/messages.ts
-msgid "Mwaghavuul"
-msgstr "mwaghavuul"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -634,15 +417,11 @@ msgstr "Oszlopok"
 msgid "Contact"
 msgstr "Kapcsolat"
 
-#: src/i18n/messages.ts
-msgid "Persian"
-msgstr "perzsa"
-
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Az eszköz alapértelmezett módja"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Felső gomb szövegének elrejtése, hogy a címek szélesebbek legyenek"
 
@@ -660,11 +439,7 @@ msgstr "Dalos könyv nyomtatása"
 msgid "Large"
 msgstr "Nagy"
 
-#: src/i18n/messages.ts
-msgid "Bashkir"
-msgstr "baskír"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Translations"
 msgstr "Fordítások"
 
@@ -672,25 +447,9 @@ msgstr "Fordítások"
 msgid "Sort Order: Default"
 msgstr "Rendezés sorrendje: Alapértelmezett"
 
-#: src/i18n/messages.ts
-msgid "Bulgarian"
-msgstr "bolgár"
-
-#: src/i18n/messages.ts
-msgid "Dutch"
-msgstr "holland"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "Hangnem, ütemjelzés és tempó megjelenítése a dallistában"
-
-#: src/i18n/messages.ts
-msgid "Turkish"
-msgstr "török"
-
-#: src/i18n/messages.ts
-msgid "Estonian"
-msgstr "észt"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
@@ -701,37 +460,17 @@ msgstr "Üdvözöl a Worship Leader. Minden oldal alján egy kis segítség pane
 msgid "Year written"
 msgstr "Dal szerzésének éve"
 
-#: src/i18n/messages.ts
-msgid "Malagasy"
-msgstr "malgas"
-
-#: src/i18n/messages.ts
-msgid "Italian"
-msgstr "olasz"
-
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Válassz megjelenítő eszközt"
 
-#: src/i18n/messages.ts
-msgid "English"
-msgstr "angol"
-
-#: src/i18n/messages.ts
+#: src/component/lock-screen.tsx
 msgid "Initializing..."
 msgstr "Inicializálás..."
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Cyrillic script)"
-msgstr "türkmén (cirill írás)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Dal címe szerint A-Z"
-
-#: src/i18n/messages.ts
-msgid "Hungarian"
-msgstr "magyar"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -742,16 +481,8 @@ msgid "Add in song translations?"
 msgstr "Dalok fordításainak hozzáadása?"
 
 #: src/i18n/messages.ts
-msgid "Portuguese"
-msgstr "portugál"
-
-#: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Hangszerelte"
-
-#: src/i18n/messages.ts
-msgid "Hausa"
-msgstr "hausza"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -765,7 +496,7 @@ msgid "Download"
 msgstr "Letöltés"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Select Key"
 msgstr "Hangnem kiválasztása"
 
@@ -779,18 +510,6 @@ msgstr "Set"
 msgid "Include Chords?"
 msgstr "Akkordok megjelenítése?"
 
-#: src/i18n/messages.ts
-msgid "Russian"
-msgstr "orosz"
-
-#: src/i18n/messages.ts
-msgid "Mongolian (Traditional)"
-msgstr "mongol (hagyományos írás)"
-
-#: src/i18n/messages.ts
-msgid "French"
-msgstr "francia"
-
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Dal adatbázis"
@@ -800,7 +519,6 @@ msgid "Below, you can choose the language you would like to use the app in."
 msgstr "Kiválaszthatod, hogy az alkalmazás milyen nyelven jelenjen meg."
 
 #: src/component/songinfo-sidebar.tsx
-#: src/i18n/messages.ts
 msgid "Albums"
 msgstr "Albumok"
 
@@ -808,7 +526,7 @@ msgstr "Albumok"
 msgid "Include Albums"
 msgstr "Albumok megjelenítése"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
 msgid "Song"
 msgstr "Dal"
 
@@ -820,42 +538,26 @@ msgstr "E-mail"
 msgid "Include Translation Source Title"
 msgstr "A fordítás forrásának címének megjelenítése"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Az adatbázis frissítése nem sikerült, kérlek ellenőrizd az internetkapcsolatodat."
 
-#: src/i18n/messages.ts
-msgid "Tajik"
-msgstr "tadzsik"
-
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Egyéb nyelvek"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Címkék"
 
-#: src/i18n/messages.ts
-msgid "Belarusian"
-msgstr "belarusz"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Hangszeres felvételek"
-
-#: src/i18n/messages.ts
-msgid "Slovak"
-msgstr "szlovák"
-
-#: src/i18n/messages.ts
-msgid "Chinese (Pinyin)"
-msgstr "kínai (pinyin)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -870,19 +572,7 @@ msgstr "Dal újratöltése"
 msgid "Include song IDs"
 msgstr "A dalok azonosítóinak megjelenítése"
 
-#: src/i18n/messages.ts
-msgid "Tajik (Script: Arabic)"
-msgstr "tadzsik (arab írás)"
-
-#: src/i18n/messages.ts
-msgid "Dungan"
-msgstr "dungan"
-
-#: src/i18n/messages.ts
-msgid "Albanian"
-msgstr "albán"
-
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "There was an error downloading this file"
 msgstr "Hiba történt a fájl letöltése közben."
 
@@ -898,10 +588,6 @@ msgstr "Dal másolása"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Betűméret"
-
-#: src/i18n/messages.ts
-msgid "Kayan"
-msgstr "kajan"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -919,7 +605,7 @@ msgstr "Eredeti nyelvű (nem fordítás)"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Jelenleg nincs dal a könyvben. Kérlek, húzz ide egy dalt a listából a hozzáadáshoz."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 
@@ -928,11 +614,7 @@ msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 msgid "A song from Worship Leader"
 msgstr "Egy dal a Worship Leader alkalmazásból"
 
-#: src/i18n/messages.ts
-msgid "Turkmen (Arabic script)"
-msgstr "türkmén (arab írás)"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordok megjelenítése?"
 
@@ -940,23 +622,16 @@ msgstr "Akkordok megjelenítése?"
 msgid "Show Lyrics and Chords"
 msgstr "Váltás dalszöveg és akkord nézetre"
 
-#: src/i18n/messages.ts
-msgid "Kyrgyz (Arabic script)"
-msgstr "kirgiz (arab írás)"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Videos"
 msgstr "Videók"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "A kiválasztott dal adatbázisok letöltése és telepítése sikeres volt."
 
-#: src/i18n/messages.ts
-msgid "Kara-Kalpak (Script: Latin)"
-msgstr "kara-kalpak (latin írás)"
-
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Oldalsáv elrejtése"
 
@@ -964,7 +639,7 @@ msgstr "Oldalsáv elrejtése"
 msgid "Light mode"
 msgstr "Világos mód"
 
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Show Sidebar"
 msgstr "Oldalsáv megjelenítése"
 
@@ -976,18 +651,10 @@ msgstr "ID"
 msgid "Do you really want to delete this set?"
 msgstr "Biztos törölni akarod ezt a Set-et?"
 
-#: src/i18n/messages.ts
-msgid "Mongolian"
-msgstr "mongol"
-
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Song Recordings"
 msgstr "Hanganyagok, felvételek"
-
-#: src/i18n/messages.ts
-msgid "Carpathian Romani"
-msgstr "kárpáti romani"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1001,17 +668,9 @@ msgstr "Alkalmazás újratöltése"
 msgid "VK"
 msgstr "VK"
 
-#: src/i18n/messages.ts
-msgid "Thai"
-msgstr "thai"
-
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "E-mail-címed"
-
-#: src/i18n/messages.ts
-msgid "Karachay-Balkar"
-msgstr "karacsáj-balkár"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1022,25 +681,13 @@ msgstr "SMS"
 msgid "Tempo"
 msgstr "Tempó"
 
-#: src/i18n/messages.ts
-msgid "Russian (Central Asia)"
-msgstr "orosz (Közép-Ázsia)"
-
 #: src/component/container.tsx
 msgid "Song list"
 msgstr "Dalok listája"
 
-#: src/i18n/messages.ts
-msgid "Urdu"
-msgstr "urdu"
-
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
-
-#: src/i18n/messages.ts
-msgid "Polish"
-msgstr "lengyel"
 
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
@@ -1064,21 +711,9 @@ msgstr "Nincs dalszöveg"
 msgid "Do"
 msgstr "Dó"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Ez a dal már a Set tagja. Nem tudod még egyszer hozzáadni."
-
-#: src/i18n/messages.ts
-msgid "Swedish"
-msgstr "svéd"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Latin script)"
-msgstr "üzbég (latin írás)"
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Latin script)"
-msgstr "türkmén (latin írás)"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1087,10 +722,6 @@ msgstr "Hálózati hiba"
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
 msgstr "Másodlagos megjelenítő vagy vezeték nélküli képernyő"
-
-#: src/i18n/messages.ts
-msgid "Romanian"
-msgstr "román"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
@@ -1102,25 +733,14 @@ msgstr "Hiba történt az inicializálási adatok lekérdezésekor. Kérlek, kap
 msgid "Choose Song Languages"
 msgstr "Válassz nyelvet a dalokhoz"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Részletek"
 
-#: src/i18n/messages.ts
-msgid "Finnish"
-msgstr "finn"
-
-#: src/i18n/messages.ts
-msgid "Irigwe"
-msgstr "irigwe"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Transzponálás (félhangonként)"
-
-#: src/i18n/messages.ts
-msgid "Talysh"
-msgstr "talys"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1129,10 +749,6 @@ msgstr "Dalszöveg betűmérete"
 #: src/page/native-prompter.tsx
 msgid "Download App"
 msgstr "App letöltése"
-
-#: src/i18n/messages.ts
-msgid "Ukrainian"
-msgstr "ukrán"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1146,17 +762,13 @@ msgstr "Nyelv"
 msgid "Create and add song to set"
 msgstr "Dal létrehozása és hozzáadása Set-hez"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Köszönjük! A dalt sikeresen beküldted, kérünk várj egy-két napot hogy bekerüljön az adatbázisba."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Dalszöveg elrejtése/megjelenítése (biztonsági beállítás azoknak, akik olyan országban vannak ahol a telefonokat ellenőrizhetik és büntetés járhat ilyen tartalom birtoklásáért)"
-
-#: src/i18n/messages.ts
-msgid "Czech"
-msgstr "cseh"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
@@ -1166,10 +778,6 @@ msgstr "{first}–{last} megjelenítése a {total} találatból"
 msgid "Source"
 msgstr "Forrás"
 
-#: src/i18n/messages.ts
-msgid "Purvanchali (Bhojpuri)"
-msgstr "purvancsali (bhodzsapuri)"
-
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
 msgid "Chords"
@@ -1178,10 +786,6 @@ msgstr "Akkordok"
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Ez a megjelenítő"
-
-#: src/i18n/messages.ts
-msgid "Avaric"
-msgstr "avar"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1195,20 +799,12 @@ msgstr "Nem sikerült a dalt beküldeni – csatlakoztál az internethez?"
 msgid "Most Recently Updated"
 msgstr "Legutoljára frissült"
 
-#: src/i18n/messages.ts
-msgid "Gagauz"
-msgstr "gagauz"
-
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
 msgstr "Tovább"
-
-#: src/i18n/messages.ts
-msgid "Hakha Chin"
-msgstr "hakha csin"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1218,11 +814,6 @@ msgstr "Set megosztása"
 msgid "Show Sheet Music"
 msgstr "Kotta megjelenítése"
 
-#: src/i18n/messages.ts
-msgid "Pashto"
-msgstr "pastu"
-
-#: src/i18n/messages.ts
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Kilépés a Set-ből"
@@ -1251,10 +842,6 @@ msgstr "További keresési lehetőségek megjelenítése"
 msgid "Very Small"
 msgstr "Nagyon kicsi"
 
-#: src/i18n/messages.ts
-msgid "Ishkashimi"
-msgstr "iskasimi"
-
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Sötét mód"
@@ -1263,14 +850,9 @@ msgstr "Sötét mód"
 msgid "Index of Song Keys"
 msgstr "Hangnemek jegyzéke"
 
-#: src/i18n/messages.ts
 #: src/page/settings.tsx
 msgid "Chord colour"
 msgstr "Akkord színe"
-
-#: src/i18n/messages.ts
-msgid "Buriat"
-msgstr "burját"
 
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
@@ -1281,21 +863,9 @@ msgstr "Szentírási hivatkozás"
 msgid "Share Live Set"
 msgstr "Élő Set megosztása"
 
-#: src/i18n/messages.ts
-msgid "Kabardian"
-msgstr "kabardi"
-
-#: src/i18n/messages.ts
-msgid "Swahili"
-msgstr "szuahéli"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
 msgstr "Értékelés"
-
-#: src/i18n/messages.ts
-msgid "Tuvinian"
-msgstr "tuvai"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -1303,10 +873,6 @@ msgstr "tuvai"
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Megosztás"
-
-#: src/i18n/messages.ts
-msgid "Georgian (Script: Latin)"
-msgstr "grúz (latin írás)"
 
 #: src/component/alert.tsx
 msgid "OK"
@@ -1325,17 +891,9 @@ msgid "Search by title, phrase or song number"
 msgstr "Keresés cím, kifejezés vagy dalszám alapján"
 
 #: src/i18n/messages.ts
-msgid "Kara-Kalpak"
-msgstr "kara-kalpak"
-
-#: src/i18n/messages.ts
 msgid "La"
 msgstr "Lá"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Szerzők megjelenítése"
-
-#: src/i18n/messages.ts
-msgid "Igbo"
-msgstr "igbo"

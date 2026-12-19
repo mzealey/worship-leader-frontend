@@ -84,7 +84,10 @@ taskset -c 0-5 yarn build
 Also confirm:
 
 - `src/langpack.ts` / legacy runtime are not imported by app code (only
-  `langpack/worship-leader.json` is allowed for the pre-React splash).
+  `langpack/worship-leader.json` for the pre-React splash and
+  `langpack/index.json` for server-generated UI language endonyms are allowed).
+- No song/database language names are stored or translated in Lingui catalogs;
+  they come from the server-loaded song language index.
 - Every locale in `LOCALES` has a catalog and zero empty translations.
 - The build includes catalogs offline: switching language in the UI changes
   UI text without a network fetch; `songbook-viewer.html` uses the catalog for

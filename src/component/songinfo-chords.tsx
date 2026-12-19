@@ -2,7 +2,6 @@ import { t } from '@lingui/core/macro';
 import { FormControlLabel, NativeSelect } from '@mui/material';
 import type { ReactElement } from 'react';
 import { useCallback, useEffect, useState } from 'react';
-import { chord_selector_title } from '../i18n';
 
 import { SET_DB } from '../set-db';
 import type { SetSwitcher } from '../set-switcher';
@@ -16,7 +15,7 @@ const trans = new Transpose();
 export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; transpose: TransposeDetails; set_switcher?: SetSwitcher }) => {
     const [key, setKey] = useState<string | number>('');
     const [options, setOptions] = useState<ReactElement[]>([]);
-    const [title, setTitle] = useState<string>('');
+    const [hasKey, setHasKey] = useState(false);
 
     const update_key_changer = useCallback(
         (newKey: string | number, save?: boolean) => {
@@ -58,7 +57,7 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
         }
 
         setOptions(newOptions);
-        setTitle(startKey ? 'key_text' : 'semitone_text');
+        setHasKey(!!startKey);
         update_key_changer(newKey);
     }, [transpose, update_key_changer]);
 
@@ -76,13 +75,14 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
     }, [song, transpose, set_switcher, refresh_key_changer, refresh_from_set]);
 
     const update_save_key = (e: React.ChangeEvent<HTMLSelectElement>) => update_key_changer(e.target.value, true);
+    const title = hasKey ? t`Select Key` : t`Transpose by Semitones`;
 
     return (
         <FormControlLabel
-            label={chord_selector_title(title)}
+            label={title}
             labelPlacement="start"
             control={
-                <NativeSelect title={chord_selector_title(title)} value={key} onChange={update_save_key}>
+                <NativeSelect title={title} value={key} onChange={update_save_key}>
                     {options}
                 </NativeSelect>
             }

@@ -1,8 +1,17 @@
+import { t } from '@lingui/core/macro';
 import { Box, CircularProgress, Grid, Modal } from '@mui/material';
-import { spinner_message } from '../i18n';
 
 interface SpinnerProps {
     message_code?: string;
+}
+
+function spinner_message(code: string): string {
+    switch (code) {
+        case 'initializing':
+            return t`Initializing...`;
+        default:
+            return code;
+    }
 }
 
 export function Spinner({ message_code }: SpinnerProps) {

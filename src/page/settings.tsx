@@ -27,7 +27,6 @@ import { may_support_offline, switch_db_api } from '../db-init';
 import { get_presentation, useCast } from '../dual-present';
 import { eventSocket } from '../event-socket';
 import { APP_VERSION, BUILD_DATE, BUILD_TYPE, get_client_type, get_uuid, GIT_SHA } from '../globals';
-import { setting_label } from '../i18n';
 
 import { get_meta_db_update_ts } from '../meta-db';
 import { persistentStorage } from '../persistent-storage.es5';
@@ -94,6 +93,31 @@ const SettingsPageVersion = () => {
         </Box>
     );
 };
+
+function setting_label(setting: string): string {
+    switch (setting) {
+        case 'display-lyrics':
+            return t`Display Lyrics? (security measure for people in countries where phones may be searched)`;
+        case 'display-chords':
+            return t`Display Chords?`;
+        case 'show-fingering':
+            return t`Show chord fingering for guitar?`;
+        case 'use-solfege':
+            return t`Chords in Solfège (do re mi)?`;
+        case 'chord-color':
+            return t`Chord colour`;
+        case 'show-key-in-list':
+            return t`Show key, time signature and tempo in song list`;
+        case 'hide-toolbar-btn':
+            return t`Hide top button text to make titles wider`;
+        case 'sidebyside':
+            return t`Do side-by-side display of translated songs`;
+        case 'poweron':
+            return t`Don't allow screen to turn off while using program`;
+        default:
+            return setting;
+    }
+}
 
 const SettingCheckbox = ({ setting }: { setting: keyof Settings }) => {
     const [isSet, setSetting] = useSetting(setting) as [boolean, (_isSet: boolean) => void];

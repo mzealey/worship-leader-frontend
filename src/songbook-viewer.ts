@@ -1,12 +1,13 @@
 import { t } from '@lingui/core/macro';
 import * as Comlink from 'comlink';
-import { lang_setup } from './i18n';
+import { lang_name, lang_setup } from './i18n';
 import { locale_dir } from './i18n/locales';
-import { language_name, song_info_label } from './i18n/messages';
+import { song_info_label } from './i18n/messages';
 import { i18n } from './i18n/runtime';
 
 import { handlePrint } from './print-util';
 import type { Song, SongShortData } from './song';
+import { load_song_languages } from './song-languages';
 import './songbook-viewer.scss';
 import { format_html_chords, render_chord, songxml_to_divs, split_songxml_chords } from './songxml-util';
 import { is_rtl, is_vertical } from './util';
@@ -264,7 +265,7 @@ function renderFrontPage(setName: string, config: SongbookConfig): HTMLElement {
 }
 
 function getIndexSeparator(lang?: string): string {
-    const text = lang ? language_name(lang) : '';
+    const text = lang ? lang_name(lang) : '';
     return is_rtl(text) ? '\u060C ' : ', ';
 }
 
@@ -312,7 +313,7 @@ function buildMainIndex(songs: Song[], config: SongbookConfig): LanguageIndex[] 
         entries.sort((a, b) => a.title.localeCompare(b.title, lang));
         indexes.push({
             language: lang,
-            languageName: language_name(lang),
+            languageName: lang_name(lang),
             entries,
         });
     }
@@ -474,6 +475,8 @@ async function renderSongbook(data: SongbookData): Promise<void> {
     const songbookEl = document.getElementById('songbook');
 
     if (!songbookEl) return;
+
+    load_song_languages(true);
 
     if (data.config.songbookLanguage && data.config.songbookLanguage !== currentLanguage) {
         await lang_setup(data.config.songbookLanguage);

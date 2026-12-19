@@ -4,9 +4,9 @@ description: >
   Add, update or translate UI strings and app languages in the Worship Leader
   React app using Lingui 6. Use when writing a new user-facing string, adding a
   translation/locale, fixing a missing translation, updating dynamic strings
-  such as settings/notifications/language names, or running the translation
-  workflow. Triggers: "translate", "translation", "i18n", "locale", "add
-  language", "new language", "untranslated", "langpack".
+  such as settings/notifications, or running the translation workflow.
+  Triggers: "translate", "translation", "i18n", "locale", "add language",
+  "new language", "untranslated", "langpack".
 ---
 
 # Internationalisation (Lingui 6)
@@ -18,10 +18,10 @@ offline builds, phonegap and `songbook-viewer.html` work without a network.
 
 Key files:
 
-- `src/i18n/locales.ts` — `LOCALES` registry, endonyms (`LOCALE_NAMES`), RTL list.
+- `src/i18n/locales.ts` — `LOCALES` registry, `LOCALE_NAMES` read from the server-generated `langpack/index.json`, RTL list.
 - `src/i18n/runtime.ts` — shared Lingui instance and `activate_locale`.
 - `src/i18n/index.ts` — `useAppLang`, `lang_setup`, `lang_name`, sorting helpers, and helper re-exports.
-- `src/i18n/messages.ts` — runtime-selected messages (language names, settings, notifications, sidebar titles, solfege, song info labels). Add new dynamic cases here with inline `t` macros.
+- `src/i18n/messages.ts` — only `song_info_label` and `solfege_label`, which map values from song data. Other runtime-selected text lives beside its owning component (settings, notifications, spinner, sidebar/scroll titles). Do not add language names here.
 - `src/i18n/catalogs.ts` — eager `import.meta.glob('../locales/*/messages.po', { eager: true, import: 'messages' })`.
 - `lingui.config.ts` — catalog paths, `@lingui/format-po` formatter, macro runtime module.
 - `tools/i18n/` — `check-i18n.mjs` (gate), `i18n-batch.mjs`, `i18n-apply.mjs`, `i18n-audit.mjs`.
@@ -35,19 +35,22 @@ Key files:
 - Never call `t` at module scope (it freezes the locale). Call it inside a
   component render or function.
 - Do not use `<Trans>` JSX macros; use the tag macro everywhere.
-- For dynamic values use a switch/helper in `src/i18n/messages.ts` with inline
-  `t` macros per case (e.g. `notification_message`, `setting_label`,
-  `song_info_label`, `section_title`, `button_title`, `chord_selector_title`,
-  `solfege_label`, and the generated `language_name` switch).
+- For data-driven values, use a small local helper or inline conditional with
+  `t` macros at the owning component (e.g. `song_info_label`, `solfege_label`).
+  Do not add generic key-to-English dictionaries.
+- Language names are not translated in Lingui catalogs. Song/database language
+  names come from the server-loaded `${DB_PATH}.index.json` via
+  `song_language_translations()`. UI language endonyms come from the
+  server-generated `langpack/index.json`.
 - Preserve ICU placeholders (`{count}`, `{first}`, ...) and rich HTML exactly.
   Use named variables in template literals instead of positional `{0}`.
 - Do not translate brand names, URLs, email addresses, IDs or language codes
-  unless the existing catalog consistently does so.
+  in UI catalogs.
 
 ## Workflow for changing/new English text
 
-1. Write the string inline with the `t` macro (or add a dynamic case in
-   `src/i18n/messages.ts`).
+1. Write the string inline with the `t` macro (or add a local helper next to
+   the component that owns it). Do not add language names to Lingui catalogs.
 2. Extract catalogs (never run this while another process/agent is editing a
    catalog):
    ```bash
@@ -76,31 +79,33 @@ Key files:
 
 ## Adding a language
 
-1. Add the locale code to `LOCALES`, its endonym to `LOCALE_NAMES`, and add it
-   to `RTL_LOCALES` if right-to-left in `src/i18n/locales.ts`.
-2. If the language should be selected from browser settings without a code map
+1. Add the locale code to `LOCALES` and add it to `RTL_LOCALES` if
+   right-to-left in `src/i18n/locales.ts`. `LOCALE_NAMES` is derived from
+   `langpack/index.json`.
+2. Add the UI endonym to `langpack/index.json` (and the compiled copy at
+   `public/all/langpack/index.json` if it is present).
+3. If the language should be selected from browser settings without a code map
    override, check `src/langdetect.es5.ts`.
-3. Add the localized app name to `langpack/worship-leader.json` for the splash
+4. Add the localized app name to `langpack/worship-leader.json` for the splash
    screen if available (splash runs before React and is not Lingui-translated).
-4. Create the catalog:
+5. Create the catalog:
    ```bash
    yarn i18n:extract
    ```
    This creates `src/locales/<code>/messages.po` with every source msgid empty.
-5. Translate the entire catalog (subagent or batch/apply). Do not use legacy
-   `langpack/<code>.json` at runtime; it may only be used as reference or
-   copied once during migration.
-6. Run `yarn i18n:check`, `yarn lint`, tests and a build.
+6. Translate the entire catalog (subagent or batch/apply). Do not use legacy
+   `langpack/<code>.json` at runtime.
+7. Run `yarn i18n:check`, `yarn lint`, tests and a build.
 
 ## Dynamic message conventions
 
-- `language_name(code)` must cover every code in the old language-name map.
-  Language names are runtime-selected so they are explicit `t` template cases
-  in `src/i18n/messages.ts`.
-- Sidebar titles (`section_title`), settings (`setting_label`), notifications
-  (`notification_message`), spinners (`spinner_message`), song info
-  (`song_info_label`), buttons (`button_title`) and chord labels
-  (`chord_selector_title`) all live in `src/i18n/messages.ts`.
+- Language names are never stored in Lingui catalogs or `messages.ts`. Database
+  language names come from the server-loaded `song_language_translations()`;
+  UI language endonyms come from `langpack/index.json`.
+- `src/i18n/messages.ts` keeps only `song_info_label` and `solfege_label`.
+  Settings, notifications, spinner and sidebar/scroll titles are translated
+  beside their owning components. Buttons and chord-selector titles are inline
+  `t` macros at their callsites.
 - Keep tags/tag groups/descriptions coming from `metaDb` data-driven; do not
   reintroduce the old langpack dictionary.
 

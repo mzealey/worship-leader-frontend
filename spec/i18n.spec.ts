@@ -88,12 +88,12 @@ describe('i18n', () => {
             expect(i18nMod.lang_name('fr')).toBe('French from server');
         });
 
-        it('falls back to bundled language names', async () => {
+        it('falls back to UI language names from the langpack index', async () => {
             vi.mocked(songLanguagesMod.song_language_translations).mockReturnValue({} as Record<DBLangCode, { name: Record<string, string>; count: number }>);
 
             await i18nMod.lang_setup('en');
 
-            expect(i18nMod.lang_name('es')).toBe('Spanish');
+            expect(i18nMod.lang_name('es')).toBe('español');
         });
 
         it('falls back to the language code for unknown languages', async () => {

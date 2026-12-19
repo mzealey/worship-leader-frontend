@@ -7,27 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kk-EN\n"
 
-#: src/i18n/messages.ts
-msgid "Choctaw"
-msgstr "chokto tili"
-
-#: src/i18n/messages.ts
-msgid "Latvian"
-msgstr "Latysh tili"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Arabic script)"
-msgstr "Uıǵyrsha (arab)"
-
-#: src/i18n/messages.ts
-msgid "Azerbaijani"
-msgstr "Ázirbaıjan tili (latyn)"
-
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshalarynyń jınaǵy"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "File successfully downloaded"
 msgstr "Faıl sátti júkteldi"
 
@@ -36,45 +20,25 @@ msgid "Rescan for wireless screens"
 msgstr "Symsyz krandardy qaıta skanerleý"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Notalar"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Silteme kóshirilmedi - kóshirý úshin qazir Ctrl+C basyńyz"
-
-#: src/i18n/messages.ts
-msgid "Croatian"
-msgstr "horvat tili"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Kıeli kitap siltemelerin qosý"
 
-#: src/i18n/messages.ts
-msgid "Macedonian"
-msgstr "makedon tili"
-
-#: src/i18n/messages.ts
-msgid "Georgian"
-msgstr "grýzın tili"
-
 #: src/page/settings.tsx
 msgid "XXLarge"
 msgstr "Orasan zor"
 
-#: src/i18n/messages.ts
-msgid "Afrikaans"
-msgstr "Afrıkaans"
-
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Onlaın: barlyq tilder, Ǵalamtorǵa qosylý qajet jáne baıaý jumys isteıdi"
-
-#: src/i18n/messages.ts
-msgid "Norwegian"
-msgstr "Norveg tili"
 
 #: src/page/edit.tsx
 msgid "Format: "
@@ -84,39 +48,23 @@ msgstr "Format"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: src/i18n/messages.ts
-msgid "Kalmyk"
-msgstr "qalmaq tili"
-
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Ataýy, keri baǵytta"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmkin."
-
-#: src/i18n/messages.ts
-msgid "Tunisian Arabic (Tounsi)"
-msgstr "Týnıs arab dialekti (Týnsı)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "Oflaın: oflaında jumys isteý úshin jáne júkteý úshin tildi tańdańyz"
 
-#: src/i18n/messages.ts
-msgid "Telugu"
-msgstr "Telýgý"
-
-#: src/i18n/messages.ts
-msgid "Gangte"
-msgstr "Gangte tili"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Aýdarmalar qatar kórsetilsin be?"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Database updated"
 msgstr "Derekqor jańartyldy"
 
@@ -138,10 +86,6 @@ msgstr "Án qoljetimsiz - qaıta kórý úshin Ǵalamtorǵa qosylyńyz ba?"
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Ókinishke oraı, avtorlyq quqyqpen qorǵalǵandyqtan bul án kórsetilmeıdi"
 
-#: src/i18n/messages.ts
-msgid "Hebrew"
-msgstr "Ivrıt"
-
 #: src/songbook-viewer.ts
 msgid "Translation of"
 msgstr "Ánderdiń aýdarmasy..."
@@ -156,10 +100,6 @@ msgid "Copyright"
 msgstr "Avtorlyq quqyq"
 
 #: src/i18n/messages.ts
-msgid "Tatar"
-msgstr "Tatar tili"
-
-#: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Taktilik ólshemi"
 
@@ -167,21 +107,13 @@ msgstr "Taktilik ólshemi"
 msgid "Set List"
 msgstr "Jınaqlar tizimi"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Gitara akkordtarynyń barmaqtyq nusqasyn kórsetý me?"
 
 #: src/i18n/messages.ts
 msgid "Words"
 msgstr "Sózder"
-
-#: src/i18n/messages.ts
-msgid "Spanish"
-msgstr "Ispan tili"
-
-#: src/i18n/messages.ts
-msgid "Arabic (Latin script)"
-msgstr "Arab tili (latyn)"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -228,26 +160,10 @@ msgstr "Óte úlken"
 msgid "Key"
 msgstr "Tonaldyq"
 
-#: src/i18n/messages.ts
-msgid "Urdu (Script: Latin)"
-msgstr "ýrdý tili (Jazý: latyn jazýy)"
-
-#: src/i18n/messages.ts
-msgid "Song Info"
-msgstr "Án týraly aqparat"
-
-#: src/i18n/messages.ts
-msgid "Arabic"
-msgstr "Arab tili"
-
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Án jınaqtaryn tańdaý"
-
-#: src/i18n/messages.ts
-msgid "Serbian"
-msgstr "serb tili"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -256,13 +172,9 @@ msgstr "serb tili"
 msgid "How do you want to share this?"
 msgstr "Bólisý úshin tásilin tańdańyz"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
 msgstr "Qosymshany qoldaný kezinde krannyń jaryǵynyń óshpeýi"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Cyrillic script)"
-msgstr "Uıǵyrsha (kırıll)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -273,37 +185,9 @@ msgstr "Ortasha"
 msgid "Switch Songs"
 msgstr "Ándi aýystyrý"
 
-#: src/i18n/messages.ts
-msgid "Armenian"
-msgstr "Armıan tili"
-
-#: src/i18n/messages.ts
-msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "Qyrym tatar tili (kırıllıtsa)"
-
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Eshteńe tabylmady"
-
-#: src/i18n/messages.ts
-msgid "Southern Altai"
-msgstr "Ońtústik altaı tili"
-
-#: src/i18n/messages.ts
-msgid "Udi"
-msgstr "Ýdı"
-
-#: src/i18n/messages.ts
-msgid "Udmurt"
-msgstr "Ýdmýrt"
-
-#: src/i18n/messages.ts
-msgid "Kyrgyz"
-msgstr "Qyrǵyz tili (kırıllıtsa)"
-
-#: src/i18n/messages.ts
-msgid "Indonesian"
-msgstr "Indonezııa tili"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -313,10 +197,6 @@ msgstr "Birdeńe durys bolmady. Ótinish, qaıta áreket jasap kórińiz nemese 
 #: src/i18n/messages.ts
 msgid "Ti"
 msgstr "sı"
-
-#: src/i18n/messages.ts
-msgid "Tabasaran"
-msgstr "Tabasaran tili"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -348,17 +228,9 @@ msgstr "https://worshipleaderapp.com saytynan basyp shyǵarý"
 msgid "All Languages"
 msgstr "Barlyq tilder"
 
-#: src/i18n/messages.ts
-msgid "Greek"
-msgstr "Grek tili"
-
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
 msgstr "Ótinish, júktep alǵyńyz kelgen bir nemese birneshe ánder derekqoryn tańdańyz"
-
-#: src/i18n/messages.ts
-msgid "German"
-msgstr "Nemis tili"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -383,18 +255,6 @@ msgstr "Eń tanymal"
 msgid "Previous"
 msgstr "Ótken (aldaǵy)"
 
-#: src/i18n/messages.ts
-msgid "Shughni"
-msgstr "Shýgnan tili"
-
-#: src/i18n/messages.ts
-msgid "Dari"
-msgstr "Darı"
-
-#: src/i18n/messages.ts
-msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "Kúrd tili (kurmanji, arab)"
-
 #: src/page/sharer.tsx
 msgid "Facebook"
 msgstr "Facebook"
@@ -412,16 +272,12 @@ msgstr "Barlyq {count} aýdarmany kórsetý"
 msgid "Clear text"
 msgstr "Mátindi tazalaý"
 
-#: src/i18n/messages.ts
-msgid "Berom"
-msgstr "Berom tili"
-
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
 msgstr "Joq"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link copied"
 msgstr "Silteme kóshirildi"
 
@@ -433,14 +289,6 @@ msgstr "Tek tańdaýlylar"
 msgid "Index"
 msgstr "Indeks"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Latin Script)"
-msgstr "Qazaq tili (latyn)"
-
-#: src/i18n/messages.ts
-msgid "Azeri (Cyrillic script)"
-msgstr "Ázirbaıjan tili (kırıll)"
-
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Sózder men akkordtar"
@@ -449,28 +297,11 @@ msgstr "Sózder men akkordtar"
 msgid "Present"
 msgstr "Kórsetý"
 
-#: src/i18n/messages.ts
-msgid "Kazakh"
-msgstr "Qazaqsha (kırıllıtsa)"
-
-#: src/i18n/messages.ts
-msgid "Zaza"
-msgstr "zaza tili"
-
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Suryptaý"
 
-#: src/i18n/messages.ts
-msgid "Tamil"
-msgstr "tamıl tili"
-
-#: src/i18n/messages.ts
-msgid "Yoruba"
-msgstr "Iorýba"
-
 #: src/component/container.tsx
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -505,14 +336,11 @@ msgstr "Jergilikli qosymsha qoljetimdi"
 msgid "Most Viewed By Me"
 msgstr "Meniń jıi qaraıtyndarym"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Arabic script)"
-msgstr "Qazaqsha (arab)"
-
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Ánniń ataýy"
 
+#: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
 msgid "Music"
 msgstr "Mýzyka"
@@ -529,31 +357,10 @@ msgstr "Jınaqtyń kóshirmesin nemese tikeleı jınaqty bólisýdi qalaiysyz ba
 msgid "Mi"
 msgstr "mı"
 
-#: src/i18n/messages.ts
-msgid "Kokborok"
-msgstr "Kokborok tili"
-
-#: src/i18n/messages.ts
-msgid "Balkan Romani"
-msgstr "Balqan roman tili"
-
-#: src/i18n/messages.ts
-msgid "Turkish (Cyrillic script)"
-msgstr "Túrik tili (kırıllıtsa)"
-
-#: src/i18n/messages.ts
-msgid "Chinese"
-msgstr "Qytaı tili"
-
-#: src/i18n/messages.ts
-msgid "Korean"
-msgstr "Koreı tili"
-
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ánderdiń tonaldyqtarynyń indeksin qosý"
 
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -562,10 +369,6 @@ msgstr "Ánniń qateligin túzeý"
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
 msgstr "Ánderdiń tilin jańartý"
-
-#: src/i18n/messages.ts
-msgid "Komi"
-msgstr "komı tili"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -580,18 +383,6 @@ msgstr "Sózi men áni"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ótinish, tómendegi ándi túzetińiz nemese ózińiz jazǵan ándi qosyp, «Júkteý» tetigin basyńyz. Eger sizde MP3 faıldar bolsa, olardy <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> poshtasyna jiberińiz."
 
-#: src/i18n/messages.ts
-msgid "Cebuano"
-msgstr "sebýano tili"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Cyrillic script)"
-msgstr "Ózbek tili (kırıllıtsa)"
-
-#: src/i18n/messages.ts
-msgid "Kurdish"
-msgstr "Kúrd tili"
-
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Ándi jınaqqa qosý"
@@ -604,19 +395,11 @@ msgstr "Kóshirmemen bólisý"
 msgid "Live Set"
 msgstr "Aǵymdaǵy jınaq"
 
-#: src/i18n/messages.ts
-msgid "Ganda"
-msgstr "ganda tili"
-
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Artqa (keri)"
-
-#: src/i18n/messages.ts
-msgid "Mwaghavuul"
-msgstr "Mvaghavýl"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -634,15 +417,11 @@ msgstr "Baǵandar"
 msgid "Contact"
 msgstr "Baılanys"
 
-#: src/i18n/messages.ts
-msgid "Persian"
-msgstr "Parsy"
-
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Qurylǵyda ádepki rejim"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Ataýlardy keńirek kórsetý úshin joǵarydaǵy tetiktiń mátinin jasýyńyz"
 
@@ -660,11 +439,7 @@ msgstr "Án jınaǵyn basyp shyǵarý"
 msgid "Large"
 msgstr "Úlken"
 
-#: src/i18n/messages.ts
-msgid "Bashkir"
-msgstr "Bashqurt tili"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Translations"
 msgstr "Aýdarmalar"
 
@@ -672,25 +447,9 @@ msgstr "Aýdarmalar"
 msgid "Sort Order: Default"
 msgstr "Suryptaý reti: Ádepki"
 
-#: src/i18n/messages.ts
-msgid "Bulgarian"
-msgstr "Bolgar tili"
-
-#: src/i18n/messages.ts
-msgid "Dutch"
-msgstr "nıderland tili"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "Ánder tiziminde tonaldyq, ólshem jáne tempti kórsetý"
-
-#: src/i18n/messages.ts
-msgid "Turkish"
-msgstr "Túrik tili"
-
-#: src/i18n/messages.ts
-msgid "Estonian"
-msgstr "Eston tili"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
@@ -701,37 +460,17 @@ msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz. Árbir bette ekrandyń
 msgid "Year written"
 msgstr "Jazylǵan jyly"
 
-#: src/i18n/messages.ts
-msgid "Malagasy"
-msgstr "Malagası tili"
-
-#: src/i18n/messages.ts
-msgid "Italian"
-msgstr "Italıan tili"
-
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Kórsetilim quralyn tańdańyz"
 
-#: src/i18n/messages.ts
-msgid "English"
-msgstr "Aǵylshyn tili"
-
-#: src/i18n/messages.ts
+#: src/component/lock-screen.tsx
 msgid "Initializing..."
 msgstr "Inıtsıalızatsııa"
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Cyrillic script)"
-msgstr "Túrikmen tili (kırıllıtsa)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Ataýy"
-
-#: src/i18n/messages.ts
-msgid "Hungarian"
-msgstr "Vengr tili"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -742,16 +481,8 @@ msgid "Add in song translations?"
 msgstr "Án aýdarmalaryn qosý kerek pe?"
 
 #: src/i18n/messages.ts
-msgid "Portuguese"
-msgstr "Portýgal tili"
-
-#: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranjırlegen"
-
-#: src/i18n/messages.ts
-msgid "Hausa"
-msgstr "Haýsa"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -765,7 +496,7 @@ msgid "Download"
 msgstr "Júkteý"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Select Key"
 msgstr "Tonaldyqty tańdaý"
 
@@ -779,18 +510,6 @@ msgstr "Jınaq"
 msgid "Include Chords?"
 msgstr "Akkordtardy qosý"
 
-#: src/i18n/messages.ts
-msgid "Russian"
-msgstr "Orys tili"
-
-#: src/i18n/messages.ts
-msgid "Mongolian (Traditional)"
-msgstr "Mońǵol tili (dástúrli)"
-
-#: src/i18n/messages.ts
-msgid "French"
-msgstr "frantsýz tili"
-
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Ánderdiń bazalyq deregi"
@@ -800,7 +519,6 @@ msgid "Below, you can choose the language you would like to use the app in."
 msgstr "Tómende ózińizge yńǵaıly tildi tańdaı alasyz"
 
 #: src/component/songinfo-sidebar.tsx
-#: src/i18n/messages.ts
 msgid "Albums"
 msgstr "Albomdar"
 
@@ -808,7 +526,7 @@ msgstr "Albomdar"
 msgid "Include Albums"
 msgstr "Albomdardy qosý"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
 msgid "Song"
 msgstr "Án"
 
@@ -820,42 +538,26 @@ msgstr "Elektrondyq poşta"
 msgid "Include Translation Source Title"
 msgstr "Aýdarma derekkóziniń ataýyn qosý"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Derekqordy jańartý múmkin emes, ǵalamtorǵa qosylýyn tekserińiz."
 
-#: src/i18n/messages.ts
-msgid "Tajik"
-msgstr "Tájik tili"
-
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Basqa tilder"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Kiltsózder"
 
-#: src/i18n/messages.ts
-msgid "Belarusian"
-msgstr "Belarýs tili"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrýmentaldy jazbalar"
-
-#: src/i18n/messages.ts
-msgid "Slovak"
-msgstr "Slovak tili"
-
-#: src/i18n/messages.ts
-msgid "Chinese (Pinyin)"
-msgstr "Qytaı tili (latyn)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -870,19 +572,7 @@ msgstr "Ándi jańartý"
 msgid "Include song IDs"
 msgstr "Ánniń ID qosý"
 
-#: src/i18n/messages.ts
-msgid "Tajik (Script: Arabic)"
-msgstr "Tájik tili (arab)"
-
-#: src/i18n/messages.ts
-msgid "Dungan"
-msgstr "Dúngen tili"
-
-#: src/i18n/messages.ts
-msgid "Albanian"
-msgstr "Alban tili"
-
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "There was an error downloading this file"
 msgstr "Faıldy júkteý kezinde qatelik boldy."
 
@@ -898,10 +588,6 @@ msgstr "Ándi kóshirý"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Shrıft ólshemi"
-
-#: src/i18n/messages.ts
-msgid "Kayan"
-msgstr "Kaıan"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -919,7 +605,7 @@ msgstr "Aýdarma emes"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Án-jınaqta eshqandaı án joq. Án qosý úshin, tizimnen ándi osy aımaqqa sürlep qoıyńyz."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 
@@ -928,11 +614,7 @@ msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 msgid "A song from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 
-#: src/i18n/messages.ts
-msgid "Turkmen (Arabic script)"
-msgstr "Túrikmen tili (arab)"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordtardy kórsetý me?"
 
@@ -940,23 +622,16 @@ msgstr "Akkordtardy kórsetý me?"
 msgid "Show Lyrics and Chords"
 msgstr "Sózder men akkordtardy kórsetý"
 
-#: src/i18n/messages.ts
-msgid "Kyrgyz (Arabic script)"
-msgstr "Qyrǵyzsha (arab)"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Videos"
 msgstr "Beıne jazba"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ánderdiń derekqory sátti júkteldi jáne ornatyldy"
 
-#: src/i18n/messages.ts
-msgid "Kara-Kalpak (Script: Latin)"
-msgstr "Qaraqalpaq tili (Jazý: latyn jazýy)"
-
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Búıirlik paneldi jabý"
 
@@ -964,7 +639,7 @@ msgstr "Búıirlik paneldi jabý"
 msgid "Light mode"
 msgstr "Jaryq rejim"
 
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Show Sidebar"
 msgstr "Búıirlik paneldi kórsetý"
 
@@ -976,18 +651,10 @@ msgstr "ID"
 msgid "Do you really want to delete this set?"
 msgstr "Siz jınaqty óshirip tastaǵyńyz keledi me?"
 
-#: src/i18n/messages.ts
-msgid "Mongolian"
-msgstr "Mońǵol tili"
-
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Song Recordings"
 msgstr "Án jazbalary"
-
-#: src/i18n/messages.ts
-msgid "Carpathian Romani"
-msgstr "Karpat roman tili"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1001,17 +668,9 @@ msgstr "Qosymshany qaıta júkteý"
 msgid "VK"
 msgstr "VK"
 
-#: src/i18n/messages.ts
-msgid "Thai"
-msgstr "Taı tili"
-
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Sizdiń elektrondyq poştańyz"
-
-#: src/i18n/messages.ts
-msgid "Karachay-Balkar"
-msgstr "Qarashaı-balqar tili"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1022,25 +681,13 @@ msgstr "SMS"
 msgid "Tempo"
 msgstr "Tempi"
 
-#: src/i18n/messages.ts
-msgid "Russian (Central Asia)"
-msgstr "Orys tili (Ortalyq Azıa)"
-
 #: src/component/container.tsx
 msgid "Song list"
 msgstr "Ánderdiń tizimi"
 
-#: src/i18n/messages.ts
-msgid "Urdu"
-msgstr "ýrdý tili"
-
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
-
-#: src/i18n/messages.ts
-msgid "Polish"
-msgstr "Polıak tili"
 
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
@@ -1064,21 +711,9 @@ msgstr "Sózderi joq"
 msgid "Do"
 msgstr "do"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Bul án osy jınaqta bar. Ándi ekinshi ret qosý múmkin emes."
-
-#: src/i18n/messages.ts
-msgid "Swedish"
-msgstr "Shved tili"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Latin script)"
-msgstr "Ózbek tili (latyn)"
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Latin script)"
-msgstr "Túrikmen tili (latyn)"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1087,10 +722,6 @@ msgstr "Qosylystyń qateligi"
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
 msgstr "Ekinshi monıtor nemese symsyz kran"
-
-#: src/i18n/messages.ts
-msgid "Romanian"
-msgstr "Rýmyn tili"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
@@ -1102,25 +733,14 @@ msgstr "Inıtsıalızatsııa derekterin alýda qatelik boldy. Ótinish, Ǵalamt
 msgid "Choose Song Languages"
 msgstr "Ánderdiń tilderin tańdaý"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Tolyq aqparat"
 
-#: src/i18n/messages.ts
-msgid "Finnish"
-msgstr "Fın tili"
-
-#: src/i18n/messages.ts
-msgid "Irigwe"
-msgstr "Irıgve"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Jarty tonǵa ózgertý"
-
-#: src/i18n/messages.ts
-msgid "Talysh"
-msgstr "Talysh tili"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1129,10 +749,6 @@ msgstr "Áriptiń ólshemi"
 #: src/page/native-prompter.tsx
 msgid "Download App"
 msgstr "Qosymshany júkteý"
-
-#: src/i18n/messages.ts
-msgid "Ukrainian"
-msgstr "Ýkraın tili"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1146,17 +762,13 @@ msgstr "Til"
 msgid "Create and add song to set"
 msgstr "Án qurý jáne jınaqqa qosý"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Alǵys bildiremiz, sizdiń ániniz sátti júkteldi. Ótinemiz kúte turyńyz, moderatorymyz bir nemese eki kúnde derekke qosady."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Sózderdi kórsetý me? (telefondardy tekserip qaraýy múmkin elderdegi adamdar úshin qauipsizdik sharasy)"
-
-#: src/i18n/messages.ts
-msgid "Czech"
-msgstr "Cheh tili"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
@@ -1166,10 +778,6 @@ msgstr "Nátıjeler: {first}–{last}, barlyǵy {total}"
 msgid "Source"
 msgstr "Derekkóz"
 
-#: src/i18n/messages.ts
-msgid "Purvanchali (Bhojpuri)"
-msgstr "Pýrvanchalı (Bhodjpýrı)"
-
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
 msgid "Chords"
@@ -1178,10 +786,6 @@ msgstr "Akkordtar"
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Osy monıtor"
-
-#: src/i18n/messages.ts
-msgid "Avaric"
-msgstr "avar tili"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1195,20 +799,12 @@ msgstr "Ándi júkteý múmkin emes. Jelige qosylýyńyzdy tekserińiz."
 msgid "Most Recently Updated"
 msgstr "Eń sońǵy jańartylǵandar"
 
-#: src/i18n/messages.ts
-msgid "Gagauz"
-msgstr "Gagaýz tili"
-
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
 msgstr "Jalǵastyrý"
-
-#: src/i18n/messages.ts
-msgid "Hakha Chin"
-msgstr "Hakha chın tili"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1218,11 +814,6 @@ msgstr "Jınaqpen bólisý"
 msgid "Show Sheet Music"
 msgstr "Notalardy kórsetý"
 
-#: src/i18n/messages.ts
-msgid "Pashto"
-msgstr "Pýshtý"
-
-#: src/i18n/messages.ts
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Jınaqtan shyǵý"
@@ -1251,10 +842,6 @@ msgstr "Kóbirek izdeý nusqasyn kórsetý"
 msgid "Very Small"
 msgstr "Óte usaq"
 
-#: src/i18n/messages.ts
-msgid "Ishkashimi"
-msgstr "Ishkashım"
-
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Qarańǵy rejim"
@@ -1263,14 +850,9 @@ msgstr "Qarańǵy rejim"
 msgid "Index of Song Keys"
 msgstr "Ánderdiń tonaldyqtarynyń indeksi"
 
-#: src/i18n/messages.ts
 #: src/page/settings.tsx
 msgid "Chord colour"
 msgstr "Akkordtardyń túsi"
-
-#: src/i18n/messages.ts
-msgid "Buriat"
-msgstr "Býrıat tili"
 
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
@@ -1281,21 +863,9 @@ msgstr "Kıeli kitapqa silteme"
 msgid "Share Live Set"
 msgstr "Aǵymdaǵy jınaqpen bólisý"
 
-#: src/i18n/messages.ts
-msgid "Kabardian"
-msgstr "Kabardın tili"
-
-#: src/i18n/messages.ts
-msgid "Swahili"
-msgstr "Sýahılı tili"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
 msgstr "Reıtıng"
-
-#: src/i18n/messages.ts
-msgid "Tuvinian"
-msgstr "Tývın tili"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -1303,10 +873,6 @@ msgstr "Tývın tili"
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Bólisý"
-
-#: src/i18n/messages.ts
-msgid "Georgian (Script: Latin)"
-msgstr "grýzın tili (Jazý: latyn jazýy)"
 
 #: src/component/alert.tsx
 msgid "OK"
@@ -1325,17 +891,9 @@ msgid "Search by title, phrase or song number"
 msgstr "Ánniń ataýy, sóz tirkesi nemese nómiri boıynsha izdeý"
 
 #: src/i18n/messages.ts
-msgid "Kara-Kalpak"
-msgstr "Qaraqalpaq tili"
-
-#: src/i18n/messages.ts
 msgid "La"
 msgstr "lıa"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Avtorlardy qosý"
-
-#: src/i18n/messages.ts
-msgid "Igbo"
-msgstr "Igbo"

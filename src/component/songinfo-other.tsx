@@ -34,7 +34,7 @@ import { Theme } from '../component/theme';
 import { DB, on_db_change } from '../db';
 import type { PresentationCommon } from '../dual-present';
 import { get_presentation, useCast } from '../dual-present';
-import { lang_name, section_title } from '../i18n';
+import { lang_name } from '../i18n';
 
 import { usePagePadding } from '../page-padding';
 import { SET_DB } from '../set-db';
@@ -595,10 +595,10 @@ const SCROLLER_HEIGHT = 40;
 interface ScrollButtonProps extends React.ComponentProps<typeof Button> {
     active: boolean;
     icon: React.ElementType;
-    title: string;
+    label: string;
 }
 
-function ScrollButton({ active, icon: ThisIcon, title, ...props }: ScrollButtonProps) {
+function ScrollButton({ active, icon: ThisIcon, label, ...props }: ScrollButtonProps) {
     return (
         <Button
             {...props}
@@ -613,7 +613,7 @@ function ScrollButton({ active, icon: ThisIcon, title, ...props }: ScrollButtonP
             }}
         >
             <ThisIcon />
-            {active ? section_title(title) : null}
+            {active ? label : null}
         </Button>
     );
 }
@@ -672,18 +672,22 @@ export const MobileScroller: React.FC<MobileScrollerProps> = ({ update_refs }: M
     const items = [
         {
             name: 'song',
+            label: t`Song`,
             icon: Icon.SymbolHasChord,
         },
         {
             name: 'details',
+            label: t`Details`,
             icon: Icon.Details,
         },
         {
             name: 'music',
+            label: t`Music`,
             icon: Icon.SymbolHasMP3,
         },
         {
             name: 'videos',
+            label: t`Videos`,
             icon: Icon.Video,
         },
     ];
@@ -716,7 +720,7 @@ export const MobileScroller: React.FC<MobileScrollerProps> = ({ update_refs }: M
                                     key={item.name}
                                     active={activeComponent == item.name}
                                     icon={item.icon}
-                                    title={item.name}
+                                    label={item.label}
                                     onClick={() => scroll_to_section(item.name)}
                                 />
                             ))}

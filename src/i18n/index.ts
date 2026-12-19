@@ -4,8 +4,7 @@ import type { DBLangCode } from '../lang-types';
 import { updateSetting } from '../settings-store';
 import { song_language_translations } from '../song-languages';
 import { LOCALE_SORT } from '../sort-helpers';
-import { DEFAULT_LOCALE, is_locale, locale_dir, type Locale } from './locales';
-import { language_name } from './messages';
+import { DEFAULT_LOCALE, is_locale, locale_dir, LOCALE_NAMES, type Locale } from './locales';
 import { activate_locale, i18n } from './runtime';
 
 function set_document_lang(lang: string) {
@@ -46,15 +45,15 @@ export const useAppLang = create<AppLangState>((set) => ({
 
 // Return the localized name of a language code
 export function lang_name(lang_id: string) {
-    // The data fetched from the server should always be up to date and more
-    // correct than the language names bundled with this app build.
+    // Prefer the language names loaded from the server database index.
     const langs = song_language_translations();
     const app_lang = i18n.locale || useAppLang.getState().appLang;
 
     if (app_lang && langs?.[lang_id as DBLangCode]?.name?.[app_lang]) return langs[lang_id as DBLangCode]!.name![app_lang]!;
 
-    // Fallback to our inbuilt translation or just the language id by itself
-    return language_name(lang_id);
+    // UI languages fall back to the server-generated langpack index; otherwise
+    // show the code until the server language data has loaded.
+    return (LOCALE_NAMES as Record<string, string>)[lang_id] ?? lang_id;
 }
 
 export function sorted_language_codes(languages: string[]) {
@@ -64,15 +63,5 @@ export function sorted_language_codes(languages: string[]) {
 }
 
 export { DEFAULT_LOCALE, is_locale, locale_dir, LOCALE_NAMES, LOCALES, type Locale } from './locales';
-export {
-    button_title,
-    chord_selector_title,
-    language_name,
-    notification_message,
-    section_title,
-    setting_label,
-    solfege_label,
-    song_info_label,
-    spinner_message,
-} from './messages';
+export { solfege_label, song_info_label } from './messages';
 export { i18n } from './runtime';

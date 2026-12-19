@@ -7,27 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
-#: src/i18n/messages.ts
-msgid "Choctaw"
-msgstr "الشوكتو"
-
-#: src/i18n/messages.ts
-msgid "Latvian"
-msgstr "اللاتفية"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Arabic script)"
-msgstr "الأويغورية (نظام الكتابة: العربية)"
-
-#: src/i18n/messages.ts
-msgid "Azerbaijani"
-msgstr "الأذربيجانية"
-
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "مجموعة من تطبيق قائد التسبيح"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "File successfully downloaded"
 msgstr "تم تنزيل الملف بنجاح"
 
@@ -36,45 +20,25 @@ msgid "Rescan for wireless screens"
 msgstr "إعادة البحث عن شاشات لاسلكية"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "النوتات الموسيقية"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "تعذر نسخ الرابط - اضغط Ctrl+C الآن لنسخه"
-
-#: src/i18n/messages.ts
-msgid "Croatian"
-msgstr "الكرواتية"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "تضمين مراجع الكتاب المقدس"
 
-#: src/i18n/messages.ts
-msgid "Macedonian"
-msgstr "المقدونية"
-
-#: src/i18n/messages.ts
-msgid "Georgian"
-msgstr "الجورجية"
-
 #: src/page/settings.tsx
 msgid "XXLarge"
 msgstr "كبير للغاية"
 
-#: src/i18n/messages.ts
-msgid "Afrikaans"
-msgstr "الأفريقانية"
-
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "عبر الإنترنت: جميع اللغات، لكنه يتطلب اتصالاً بالإنترنت وهو أبطأ"
-
-#: src/i18n/messages.ts
-msgid "Norwegian"
-msgstr "النرويجية"
 
 #: src/page/edit.tsx
 msgid "Format: "
@@ -84,39 +48,23 @@ msgstr "التنسيق:"
 msgid "WhatsApp"
 msgstr "واتساب"
 
-#: src/i18n/messages.ts
-msgid "Kalmyk"
-msgstr "الكالميك"
-
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "العنوان، عكسياً"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بالإنترنت؟"
-
-#: src/i18n/messages.ts
-msgid "Tunisian Arabic (Tounsi)"
-msgstr "العربية التونسية (التونسي)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "دون اتصال: تنزيل حزم اللغات للاستخدام دون اتصال"
 
-#: src/i18n/messages.ts
-msgid "Telugu"
-msgstr "التيلوغوية"
-
-#: src/i18n/messages.ts
-msgid "Gangte"
-msgstr "الغانغتي"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "عرض الترانيم المترجمة جنباً إلى جنب"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Database updated"
 msgstr "تم تحديث قاعدة البيانات"
 
@@ -138,10 +86,6 @@ msgstr "الترنيمة غير متاحة - اتصل بالإنترنت للم�
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "للأسف، لا يمكن عرض هذه الترنيمة لأسباب تتعلق بحقوق النشر"
 
-#: src/i18n/messages.ts
-msgid "Hebrew"
-msgstr "العبرية"
-
 #: src/songbook-viewer.ts
 msgid "Translation of"
 msgstr "ترجمة لـ"
@@ -156,10 +100,6 @@ msgid "Copyright"
 msgstr "حقوق النشر"
 
 #: src/i18n/messages.ts
-msgid "Tatar"
-msgstr "التترية"
-
-#: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "الميزان الزمني"
 
@@ -167,21 +107,13 @@ msgstr "الميزان الزمني"
 msgid "Set List"
 msgstr "قائمة المجموعات"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "إظهار أصابع الكوردات للغيتار؟"
 
 #: src/i18n/messages.ts
 msgid "Words"
 msgstr "كلمات"
-
-#: src/i18n/messages.ts
-msgid "Spanish"
-msgstr "الإسبانية"
-
-#: src/i18n/messages.ts
-msgid "Arabic (Latin script)"
-msgstr "العربية (نظام الكتابة: اللاتينية)"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -228,26 +160,10 @@ msgstr "كبير جداً"
 msgid "Key"
 msgstr "المقام"
 
-#: src/i18n/messages.ts
-msgid "Urdu (Script: Latin)"
-msgstr "الأوردية (نظام الكتابة: اللاتينية)"
-
-#: src/i18n/messages.ts
-msgid "Song Info"
-msgstr "معلومات الترنيمة"
-
-#: src/i18n/messages.ts
-msgid "Arabic"
-msgstr "العربية"
-
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "اختر كتب الترانيم"
-
-#: src/i18n/messages.ts
-msgid "Serbian"
-msgstr "الصربية"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -256,13 +172,9 @@ msgstr "الصربية"
 msgid "How do you want to share this?"
 msgstr "كيف تريد أن تشاركها؟"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
 msgstr "لا تسمح بإطفاء الشاشة أثناء استخدام البرنامج"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Cyrillic script)"
-msgstr "الأويغورية (نظام الكتابة: السيريلية)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -273,37 +185,9 @@ msgstr "وسط"
 msgid "Switch Songs"
 msgstr "تبديل الترانيم"
 
-#: src/i18n/messages.ts
-msgid "Armenian"
-msgstr "الأرمنية"
-
-#: src/i18n/messages.ts
-msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "لغة تتار القرم (نظام الكتابة: السيريلية)"
-
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "لا توجد نتائج"
-
-#: src/i18n/messages.ts
-msgid "Southern Altai"
-msgstr "الألطائية الجنوبية"
-
-#: src/i18n/messages.ts
-msgid "Udi"
-msgstr "الأودي"
-
-#: src/i18n/messages.ts
-msgid "Udmurt"
-msgstr "الأدمرت"
-
-#: src/i18n/messages.ts
-msgid "Kyrgyz"
-msgstr "القيرغيزية"
-
-#: src/i18n/messages.ts
-msgid "Indonesian"
-msgstr "الإندونيسية"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -313,10 +197,6 @@ msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى، أو إ�
 #: src/i18n/messages.ts
 msgid "Ti"
 msgstr "سي"
-
-#: src/i18n/messages.ts
-msgid "Tabasaran"
-msgstr "التاباسارانية"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -348,17 +228,9 @@ msgstr "مطبوع من https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "كل اللغات"
 
-#: src/i18n/messages.ts
-msgid "Greek"
-msgstr "اليونانية"
-
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
 msgstr "يرجى اختيار قاعدة بيانات ترانيم واحدة أو أكثر ترغب في تنزيلها"
-
-#: src/i18n/messages.ts
-msgid "German"
-msgstr "الألمانية"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -383,18 +255,6 @@ msgstr "الأكثر شيوعاً"
 msgid "Previous"
 msgstr "السابق"
 
-#: src/i18n/messages.ts
-msgid "Shughni"
-msgstr "الشغنانية"
-
-#: src/i18n/messages.ts
-msgid "Dari"
-msgstr "الدرية"
-
-#: src/i18n/messages.ts
-msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "الكردية (الكرمانجية، نظام الكتابة: العربية)"
-
 #: src/page/sharer.tsx
 msgid "Facebook"
 msgstr "الفيسبوك"
@@ -412,16 +272,12 @@ msgstr "عرض جميع الترجمات ({count})"
 msgid "Clear text"
 msgstr "مسح النص"
 
-#: src/i18n/messages.ts
-msgid "Berom"
-msgstr "البيروم"
-
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
 msgstr "لا شيء"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link copied"
 msgstr "تم نسخ الرابط"
 
@@ -433,14 +289,6 @@ msgstr "المفضلات فقط"
 msgid "Index"
 msgstr "الفهرس"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Latin Script)"
-msgstr "الكازاخستانية (نظام الكتابة: اللاتينية)"
-
-#: src/i18n/messages.ts
-msgid "Azeri (Cyrillic script)"
-msgstr "الأذربيجانية (نظام الكتابة: السيريلية)"
-
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "الكلمات والكوردات"
@@ -449,28 +297,11 @@ msgstr "الكلمات والكوردات"
 msgid "Present"
 msgstr "عرض"
 
-#: src/i18n/messages.ts
-msgid "Kazakh"
-msgstr "الكازاخستانية"
-
-#: src/i18n/messages.ts
-msgid "Zaza"
-msgstr "زازا"
-
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "فرز"
 
-#: src/i18n/messages.ts
-msgid "Tamil"
-msgstr "التاميلية"
-
-#: src/i18n/messages.ts
-msgid "Yoruba"
-msgstr "اليوروبا"
-
 #: src/component/container.tsx
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -505,14 +336,11 @@ msgstr "التطبيق الأصلي متاح"
 msgid "Most Viewed By Me"
 msgstr "الأكثر مشاهدة من قبلي"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Arabic script)"
-msgstr "الكازاخستانية (نظام الكتابة: العربية)"
-
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "عنوان الترنيمة"
 
+#: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
 msgid "Music"
 msgstr "موسيقى"
@@ -529,31 +357,10 @@ msgstr "هل تريد مشاركة نسخة من المجموعة، أم مجم�
 msgid "Mi"
 msgstr "مي"
 
-#: src/i18n/messages.ts
-msgid "Kokborok"
-msgstr "الكوكبوروك"
-
-#: src/i18n/messages.ts
-msgid "Balkan Romani"
-msgstr "الرومنية البلقانية"
-
-#: src/i18n/messages.ts
-msgid "Turkish (Cyrillic script)"
-msgstr "التركية (نظام الكتابة: السيريلية)"
-
-#: src/i18n/messages.ts
-msgid "Chinese"
-msgstr "الصينية"
-
-#: src/i18n/messages.ts
-msgid "Korean"
-msgstr "الكورية"
-
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "تضمين فهرس مقامات الترانيم"
 
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -562,10 +369,6 @@ msgstr "صحح الترنيمة"
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
 msgstr "تحديث لغات الترانيم"
-
-#: src/i18n/messages.ts
-msgid "Komi"
-msgstr "الكومي"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -580,18 +383,6 @@ msgstr "الكلمات والموسيقى"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "يرجى تصحيح الترنيمة أدناه، أو إضافة واحدة كتبتها بنفسك ثم انقر على زر 'رفع'. إذا كانت لديك ملفات MP3، يرجى إرسالها بالبريد الإلكتروني إلى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
-#: src/i18n/messages.ts
-msgid "Cebuano"
-msgstr "السيبيوانية"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Cyrillic script)"
-msgstr "الأوزبكية (نظام الكتابة: السيريلية)"
-
-#: src/i18n/messages.ts
-msgid "Kurdish"
-msgstr "الكردية"
-
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "إضافة ترنيمة إلى المجموعة"
@@ -604,19 +395,11 @@ msgstr "مشاركة نسخة"
 msgid "Live Set"
 msgstr "المجموعة المباشرة"
 
-#: src/i18n/messages.ts
-msgid "Ganda"
-msgstr "الغاندا"
-
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "رجوع"
-
-#: src/i18n/messages.ts
-msgid "Mwaghavuul"
-msgstr "المواغافول"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -634,15 +417,11 @@ msgstr "الأعمدة"
 msgid "Contact"
 msgstr "اتصال بنا"
 
-#: src/i18n/messages.ts
-msgid "Persian"
-msgstr "الفارسية"
-
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "الوضع الافتراضي على الجهاز"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "إخفاء نص الزر العلوي لجعل العناوين أعرض"
 
@@ -660,11 +439,7 @@ msgstr "طباعة كتاب الترانيم"
 msgid "Large"
 msgstr "كبير"
 
-#: src/i18n/messages.ts
-msgid "Bashkir"
-msgstr "الباشكيرية"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Translations"
 msgstr "الترجمات"
 
@@ -672,25 +447,9 @@ msgstr "الترجمات"
 msgid "Sort Order: Default"
 msgstr "ترتيب الفرز: افتراضي"
 
-#: src/i18n/messages.ts
-msgid "Bulgarian"
-msgstr "البلغارية"
-
-#: src/i18n/messages.ts
-msgid "Dutch"
-msgstr "الهولندية"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "إظهار المقام والميزان الزمني والإيقاع في قائمة الترانيم"
-
-#: src/i18n/messages.ts
-msgid "Turkish"
-msgstr "التركية"
-
-#: src/i18n/messages.ts
-msgid "Estonian"
-msgstr "الإستونية"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
@@ -701,37 +460,17 @@ msgstr "مرحباً بك في Worship Leader. ستظهر في كل صفحة ر�
 msgid "Year written"
 msgstr "سنة الكتابة"
 
-#: src/i18n/messages.ts
-msgid "Malagasy"
-msgstr "الملغاشي"
-
-#: src/i18n/messages.ts
-msgid "Italian"
-msgstr "الإيطالية"
-
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "اختر جهاز العرض"
 
-#: src/i18n/messages.ts
-msgid "English"
-msgstr "الإنجليزية"
-
-#: src/i18n/messages.ts
+#: src/component/lock-screen.tsx
 msgid "Initializing..."
 msgstr "جارٍ التهيئة..."
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Cyrillic script)"
-msgstr "التركمانية (نظام الكتابة: السيريلية)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "العنوان"
-
-#: src/i18n/messages.ts
-msgid "Hungarian"
-msgstr "الهنغارية"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -742,16 +481,8 @@ msgid "Add in song translations?"
 msgstr "إضافة ترجمات الترانيم؟"
 
 #: src/i18n/messages.ts
-msgid "Portuguese"
-msgstr "البرتغالية"
-
-#: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "توزيع"
-
-#: src/i18n/messages.ts
-msgid "Hausa"
-msgstr "الهوسا"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -765,7 +496,7 @@ msgid "Download"
 msgstr "تحميل"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Select Key"
 msgstr "اختر المقام"
 
@@ -779,18 +510,6 @@ msgstr "مجموعة"
 msgid "Include Chords?"
 msgstr "تضمين الكوردات؟"
 
-#: src/i18n/messages.ts
-msgid "Russian"
-msgstr "الروسية"
-
-#: src/i18n/messages.ts
-msgid "Mongolian (Traditional)"
-msgstr "المنغولية (نظام الكتابة: المغولية)"
-
-#: src/i18n/messages.ts
-msgid "French"
-msgstr "الفرنسية"
-
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "قاعدة بيانات الترانيم"
@@ -800,7 +519,6 @@ msgid "Below, you can choose the language you would like to use the app in."
 msgstr "أدناه، يمكنك اختيار اللغة التي تريد استخدام التطبيق بها."
 
 #: src/component/songinfo-sidebar.tsx
-#: src/i18n/messages.ts
 msgid "Albums"
 msgstr "ألبومات"
 
@@ -808,7 +526,7 @@ msgstr "ألبومات"
 msgid "Include Albums"
 msgstr "تضمين الألبومات"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
 msgid "Song"
 msgstr "ترنيمة"
 
@@ -820,42 +538,26 @@ msgstr "البريد الإلكتروني"
 msgid "Include Translation Source Title"
 msgstr "تضمين عنوان ترنيمة المصدر"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "فشل تحديث قاعدة البيانات، يرجى التحقق من اتصالك بالإنترنت"
 
-#: src/i18n/messages.ts
-msgid "Tajik"
-msgstr "الطاجيكية"
-
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "لغات أخرى"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "الوسوم"
 
-#: src/i18n/messages.ts
-msgid "Belarusian"
-msgstr "البيلاروسية"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "تسجيلات آلية"
-
-#: src/i18n/messages.ts
-msgid "Slovak"
-msgstr "السلوفاكية"
-
-#: src/i18n/messages.ts
-msgid "Chinese (Pinyin)"
-msgstr "الصينية (بينيين)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -870,19 +572,7 @@ msgstr "تحديث الترنيمة"
 msgid "Include song IDs"
 msgstr "تضمين معرّفات الترانيم"
 
-#: src/i18n/messages.ts
-msgid "Tajik (Script: Arabic)"
-msgstr "الطاجيكية (نظام الكتابة: العربية)"
-
-#: src/i18n/messages.ts
-msgid "Dungan"
-msgstr "الدونغان"
-
-#: src/i18n/messages.ts
-msgid "Albanian"
-msgstr "الألبانية"
-
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "There was an error downloading this file"
 msgstr "حدث خطأ أثناء تنزيل هذا الملف"
 
@@ -898,10 +588,6 @@ msgstr "انسخ الترنيمة"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "حجم الخط"
-
-#: src/i18n/messages.ts
-msgid "Kayan"
-msgstr "الكايان"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -919,7 +605,7 @@ msgstr "ليست مترجمة"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "لا توجد ترانيم حالياً في الكتاب. يرجى سحب ترنيمة من القائمة إلى هذه المنطقة لإضافتها."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردات صولفيج (دو ري مي)؟"
 
@@ -928,11 +614,7 @@ msgstr "كوردات صولفيج (دو ري مي)؟"
 msgid "A song from Worship Leader"
 msgstr "ترنيمة من تطبيق قائد التسبيح"
 
-#: src/i18n/messages.ts
-msgid "Turkmen (Arabic script)"
-msgstr "التركمانية (نظام الكتابة: العربية)"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "إظهار الكوردات؟"
 
@@ -940,23 +622,16 @@ msgstr "إظهار الكوردات؟"
 msgid "Show Lyrics and Chords"
 msgstr "إظهار الكلمات والكوردات"
 
-#: src/i18n/messages.ts
-msgid "Kyrgyz (Arabic script)"
-msgstr "القيرغيزية (نظام الكتابة: العربية)"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Videos"
 msgstr "فيديوهات"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "تم تنزيل قواعد بيانات الترانيم وتثبيتها بنجاح"
 
-#: src/i18n/messages.ts
-msgid "Kara-Kalpak (Script: Latin)"
-msgstr "الكارا-كالباك (نظام الكتابة: اللاتينية)"
-
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "إخفاء الشريط الجانبي"
 
@@ -964,7 +639,7 @@ msgstr "إخفاء الشريط الجانبي"
 msgid "Light mode"
 msgstr "الوضع الفاتح"
 
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Show Sidebar"
 msgstr "إظهار الشريط الجانبي"
 
@@ -976,18 +651,10 @@ msgstr "ID"
 msgid "Do you really want to delete this set?"
 msgstr "هل تريد حقاً حذف هذه المجموعة؟"
 
-#: src/i18n/messages.ts
-msgid "Mongolian"
-msgstr "المنغولية"
-
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Song Recordings"
 msgstr "تسجيلات الترانيم"
-
-#: src/i18n/messages.ts
-msgid "Carpathian Romani"
-msgstr "الرومنية الكارباتية"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1001,17 +668,9 @@ msgstr "إعادة تحميل التطبيق"
 msgid "VK"
 msgstr "VK"
 
-#: src/i18n/messages.ts
-msgid "Thai"
-msgstr "التايلاندية"
-
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "بريدك الإلكتروني"
-
-#: src/i18n/messages.ts
-msgid "Karachay-Balkar"
-msgstr "الكاراتشاي-بالكار"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1022,25 +681,13 @@ msgstr "رسائل قصيرة"
 msgid "Tempo"
 msgstr "الإيقاع"
 
-#: src/i18n/messages.ts
-msgid "Russian (Central Asia)"
-msgstr "الروسية (آسيا الوسطى)"
-
 #: src/component/container.tsx
 msgid "Song list"
 msgstr "قائمة الترانيم"
 
-#: src/i18n/messages.ts
-msgid "Urdu"
-msgstr "الأوردية"
-
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
-
-#: src/i18n/messages.ts
-msgid "Polish"
-msgstr "البولندية"
 
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
@@ -1064,21 +711,9 @@ msgstr "لا كلمات"
 msgid "Do"
 msgstr "دو"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "هذه الترنيمة موجودة مسبقاً في هذه المجموعة. لا يمكن الإضافة مرة ثانية."
-
-#: src/i18n/messages.ts
-msgid "Swedish"
-msgstr "السويدية"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Latin script)"
-msgstr "الأوزبكية (نظام الكتابة: اللاتينية)"
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Latin script)"
-msgstr "التركمانية (نظام الكتابة: اللاتينية)"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1087,10 +722,6 @@ msgstr "خطأ في الاتصال"
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
 msgstr "الشاشة الثانية أو شاشة لاسلكية"
-
-#: src/i18n/messages.ts
-msgid "Romanian"
-msgstr "الرومانية"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
@@ -1102,25 +733,14 @@ msgstr "خطأ في جلب بيانات التهيئة. يرجى تشغيل ات
 msgid "Choose Song Languages"
 msgstr "اختر لغات الترانيم"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "التفاصيل"
 
-#: src/i18n/messages.ts
-msgid "Finnish"
-msgstr "الفنلندية"
-
-#: src/i18n/messages.ts
-msgid "Irigwe"
-msgstr "الإيريغوي"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "نقل النغمة بأنصاف الدرجات"
-
-#: src/i18n/messages.ts
-msgid "Talysh"
-msgstr "التاليشية"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1129,10 +749,6 @@ msgstr "حجم خط الترنيمة"
 #: src/page/native-prompter.tsx
 msgid "Download App"
 msgstr "تحميل التطبيق"
-
-#: src/i18n/messages.ts
-msgid "Ukrainian"
-msgstr "الأوكرانية"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1146,17 +762,13 @@ msgstr "لغة"
 msgid "Create and add song to set"
 msgstr "إنشاء ترنيمة وإضافتها إلى المجموعة"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "شكراً! تم إرسال ترنيمتك، يرجى الانتظار يوماً أو يومين لإضافتها إلى قاعدة البيانات."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "إظهار الكلمات؟ (إجراء أمني للأشخاص في البلدان التي قد يتم فيها تفتيش الهواتف)"
-
-#: src/i18n/messages.ts
-msgid "Czech"
-msgstr "التشيكية"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
@@ -1166,10 +778,6 @@ msgstr "عرض النتائج {first} إلى {last} من {total}"
 msgid "Source"
 msgstr "مصدر"
 
-#: src/i18n/messages.ts
-msgid "Purvanchali (Bhojpuri)"
-msgstr "البورفانشالية (البهوجبورية)"
-
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
 msgid "Chords"
@@ -1178,10 +786,6 @@ msgstr "كوردات"
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "هذه الشاشة"
-
-#: src/i18n/messages.ts
-msgid "Avaric"
-msgstr "الأوارية"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1195,20 +799,12 @@ msgstr "تعذر إرسال ترنيمتك - هل أنت متصل بالإنتر
 msgid "Most Recently Updated"
 msgstr "الأكثر تحديثاً مؤخراً"
 
-#: src/i18n/messages.ts
-msgid "Gagauz"
-msgstr "الغاغوز"
-
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
 msgstr "استمر"
-
-#: src/i18n/messages.ts
-msgid "Hakha Chin"
-msgstr "الهاكا تشين"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1218,11 +814,6 @@ msgstr "مشاركة المجموعة"
 msgid "Show Sheet Music"
 msgstr "إظهار النوتات الموسيقية"
 
-#: src/i18n/messages.ts
-msgid "Pashto"
-msgstr "البشتو"
-
-#: src/i18n/messages.ts
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "خروج من المجموعة"
@@ -1251,10 +842,6 @@ msgstr "إظهار المزيد من خيارات البحث"
 msgid "Very Small"
 msgstr "صغير جداً"
 
-#: src/i18n/messages.ts
-msgid "Ishkashimi"
-msgstr "الإشكاشمية"
-
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "الوضع الداكن"
@@ -1263,14 +850,9 @@ msgstr "الوضع الداكن"
 msgid "Index of Song Keys"
 msgstr "فهرس مقامات الترانيم"
 
-#: src/i18n/messages.ts
 #: src/page/settings.tsx
 msgid "Chord colour"
 msgstr "لون الكوردات"
-
-#: src/i18n/messages.ts
-msgid "Buriat"
-msgstr "البرياتية"
 
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
@@ -1281,21 +863,9 @@ msgstr "المرجع الكتابي"
 msgid "Share Live Set"
 msgstr "مشاركة المجموعة المباشرة"
 
-#: src/i18n/messages.ts
-msgid "Kabardian"
-msgstr "الكاباردايان"
-
-#: src/i18n/messages.ts
-msgid "Swahili"
-msgstr "السواحلية"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
 msgstr "تقييم"
-
-#: src/i18n/messages.ts
-msgid "Tuvinian"
-msgstr "التوفية"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -1303,10 +873,6 @@ msgstr "التوفية"
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "مشاركة"
-
-#: src/i18n/messages.ts
-msgid "Georgian (Script: Latin)"
-msgstr "الجورجية (نظام الكتابة: اللاتينية)"
 
 #: src/component/alert.tsx
 msgid "OK"
@@ -1325,17 +891,9 @@ msgid "Search by title, phrase or song number"
 msgstr "البحث بالعنوان أو العبارة أو رقم الترنيمة"
 
 #: src/i18n/messages.ts
-msgid "Kara-Kalpak"
-msgstr "الكارا-كالباك"
-
-#: src/i18n/messages.ts
 msgid "La"
 msgstr "لا"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "تضمين المؤلفين"
-
-#: src/i18n/messages.ts
-msgid "Igbo"
-msgstr "الإيغبو"

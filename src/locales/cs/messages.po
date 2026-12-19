@@ -7,27 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: cs\n"
 
-#: src/i18n/messages.ts
-msgid "Choctaw"
-msgstr "čoktavština"
-
-#: src/i18n/messages.ts
-msgid "Latvian"
-msgstr "lotyština"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Arabic script)"
-msgstr "ujgurština (písmo: arabské)"
-
-#: src/i18n/messages.ts
-msgid "Azerbaijani"
-msgstr "ázerbájdžánština"
-
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Sestava z aplikace Worship Leader"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "File successfully downloaded"
 msgstr "Soubor byl úspěšně stažen."
 
@@ -36,45 +20,25 @@ msgid "Rescan for wireless screens"
 msgstr "Znovu vyhledat bezdrátové obrazovky"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Notový zápis"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Odkaz se nepodařilo zkopírovat – stiskněte nyní Ctrl+C pro jeho zkopírování"
-
-#: src/i18n/messages.ts
-msgid "Croatian"
-msgstr "chorvatština"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Zahrnout odkazy na biblické texty"
 
-#: src/i18n/messages.ts
-msgid "Macedonian"
-msgstr "makedonština"
-
-#: src/i18n/messages.ts
-msgid "Georgian"
-msgstr "gruzínština"
-
 #: src/page/settings.tsx
 msgid "XXLarge"
 msgstr "Extra velké"
 
-#: src/i18n/messages.ts
-msgid "Afrikaans"
-msgstr "afrikánština"
-
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Online: Všechny jazyky, ale vyžaduje internetové připojení a je pomalejší"
-
-#: src/i18n/messages.ts
-msgid "Norwegian"
-msgstr "norština"
 
 #: src/page/edit.tsx
 msgid "Format: "
@@ -84,39 +48,23 @@ msgstr "Formát:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: src/i18n/messages.ts
-msgid "Kalmyk"
-msgstr "kalmyčtina"
-
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Název (od konce)"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Nepodařilo se změnit jazyk – možná nejste připojeni k internetu?"
-
-#: src/i18n/messages.ts
-msgid "Tunisian Arabic (Tounsi)"
-msgstr "tuniská arabština (tounsi)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Stáhněte si jazykové balíčky pro offline použití"
 
-#: src/i18n/messages.ts
-msgid "Telugu"
-msgstr "telugština"
-
-#: src/i18n/messages.ts
-msgid "Gangte"
-msgstr "gangte"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Zobrazovat překlady písní vedle sebe"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Database updated"
 msgstr "Databáze aktualizována"
 
@@ -138,10 +86,6 @@ msgstr "Píseň není dostupná – chcete se připojit k internetu a zkusit to 
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Bohužel tuto píseň nelze z důvodu autorských práv zobrazit."
 
-#: src/i18n/messages.ts
-msgid "Hebrew"
-msgstr "hebrejština"
-
 #: src/songbook-viewer.ts
 msgid "Translation of"
 msgstr "Překlad písně"
@@ -156,10 +100,6 @@ msgid "Copyright"
 msgstr "Autorská práva"
 
 #: src/i18n/messages.ts
-msgid "Tatar"
-msgstr "tatarština"
-
-#: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Taktové označení"
 
@@ -167,21 +107,13 @@ msgstr "Taktové označení"
 msgid "Set List"
 msgstr "Seznam sestav"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Zobrazovat prstoklad akordů pro kytaru?"
 
 #: src/i18n/messages.ts
 msgid "Words"
 msgstr "Slova"
-
-#: src/i18n/messages.ts
-msgid "Spanish"
-msgstr "španělština"
-
-#: src/i18n/messages.ts
-msgid "Arabic (Latin script)"
-msgstr "arabština (písmo: latinka)"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -228,26 +160,10 @@ msgstr "Velmi velké"
 msgid "Key"
 msgstr "Tónina"
 
-#: src/i18n/messages.ts
-msgid "Urdu (Script: Latin)"
-msgstr "urdština (písmo: latinka)"
-
-#: src/i18n/messages.ts
-msgid "Song Info"
-msgstr "Informace o písni"
-
-#: src/i18n/messages.ts
-msgid "Arabic"
-msgstr "arabština"
-
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Vyberte zpěvníky"
-
-#: src/i18n/messages.ts
-msgid "Serbian"
-msgstr "srbština"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -256,13 +172,9 @@ msgstr "srbština"
 msgid "How do you want to share this?"
 msgstr "Jak chcete toto sdílet?"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
 msgstr "Zabránit vypnutí obrazovky během používání programu"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Cyrillic script)"
-msgstr "ujgurština (písmo: cyrilice)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -273,37 +185,9 @@ msgstr "Střední"
 msgid "Switch Songs"
 msgstr "Vyměnit písně"
 
-#: src/i18n/messages.ts
-msgid "Armenian"
-msgstr "arménština"
-
-#: src/i18n/messages.ts
-msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "krymská tatarština (písmo: cyrilice)"
-
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Nebyly nalezeny žádné výsledky"
-
-#: src/i18n/messages.ts
-msgid "Southern Altai"
-msgstr "jižní altajština"
-
-#: src/i18n/messages.ts
-msgid "Udi"
-msgstr "udi"
-
-#: src/i18n/messages.ts
-msgid "Udmurt"
-msgstr "udmurtština"
-
-#: src/i18n/messages.ts
-msgid "Kyrgyz"
-msgstr "kyrgyzština"
-
-#: src/i18n/messages.ts
-msgid "Indonesian"
-msgstr "indonéština"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -313,10 +197,6 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu, nebo pokud problém přetrv�
 #: src/i18n/messages.ts
 msgid "Ti"
 msgstr "Si"
-
-#: src/i18n/messages.ts
-msgid "Tabasaran"
-msgstr "tabasaranština"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -348,17 +228,9 @@ msgstr "Vytištěno z https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Všechny jazyky"
 
-#: src/i18n/messages.ts
-msgid "Greek"
-msgstr "řečtina"
-
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
 msgstr "Vyberte prosím jednu nebo více databází písní, které si přejete stáhnout."
-
-#: src/i18n/messages.ts
-msgid "German"
-msgstr "němčina"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -383,18 +255,6 @@ msgstr "Nejpopulárnější"
 msgid "Previous"
 msgstr "Předchozí"
 
-#: src/i18n/messages.ts
-msgid "Shughni"
-msgstr "šugnanština"
-
-#: src/i18n/messages.ts
-msgid "Dari"
-msgstr "daríjština"
-
-#: src/i18n/messages.ts
-msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "kurdština (kurmándží, písmo: arabské)"
-
 #: src/page/sharer.tsx
 msgid "Facebook"
 msgstr "Facebook"
@@ -412,16 +272,12 @@ msgstr "Zobrazit všech {count} překladů"
 msgid "Clear text"
 msgstr "Vymazat text"
 
-#: src/i18n/messages.ts
-msgid "Berom"
-msgstr "beromština"
-
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
 msgstr "Žádné"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link copied"
 msgstr "Odkaz byl zkopírován"
 
@@ -433,14 +289,6 @@ msgstr "Pouze oblíbené"
 msgid "Index"
 msgstr "Rejstřík"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Latin Script)"
-msgstr "kazaština (písmo: latinka)"
-
-#: src/i18n/messages.ts
-msgid "Azeri (Cyrillic script)"
-msgstr "ázerbájdžánština (písmo: cyrilice)"
-
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Texty a akordy"
@@ -449,28 +297,11 @@ msgstr "Texty a akordy"
 msgid "Present"
 msgstr "Prezentovat"
 
-#: src/i18n/messages.ts
-msgid "Kazakh"
-msgstr "kazaština"
-
-#: src/i18n/messages.ts
-msgid "Zaza"
-msgstr "zaza"
-
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Seřadit"
 
-#: src/i18n/messages.ts
-msgid "Tamil"
-msgstr "tamilština"
-
-#: src/i18n/messages.ts
-msgid "Yoruba"
-msgstr "jorubština"
-
 #: src/component/container.tsx
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -505,14 +336,11 @@ msgstr "K dispozici je nativní aplikace"
 msgid "Most Viewed By Me"
 msgstr "Nejvíce zobrazené mnou"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Arabic script)"
-msgstr "kazaština (písmo: arabské)"
-
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Název písně"
 
+#: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
 msgid "Music"
 msgstr "Hudba"
@@ -529,31 +357,10 @@ msgstr "Chcete sdílet kopii sestavy, nebo živou sestavu, kterou můžete měni
 msgid "Mi"
 msgstr "Mi"
 
-#: src/i18n/messages.ts
-msgid "Kokborok"
-msgstr "kokborok"
-
-#: src/i18n/messages.ts
-msgid "Balkan Romani"
-msgstr "balkánská romština"
-
-#: src/i18n/messages.ts
-msgid "Turkish (Cyrillic script)"
-msgstr "turečtina (písmo: cyrilice)"
-
-#: src/i18n/messages.ts
-msgid "Chinese"
-msgstr "čínština"
-
-#: src/i18n/messages.ts
-msgid "Korean"
-msgstr "korejština"
-
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Zahrnout rejstřík tónin písní"
 
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -562,10 +369,6 @@ msgstr "Opravit píseň"
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
 msgstr "Aktualizovat jazyky písní"
-
-#: src/i18n/messages.ts
-msgid "Komi"
-msgstr "komijština"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -580,18 +383,6 @@ msgstr "Slova a hudba"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Prosím, opravte píseň níže, nebo přidejte píseň, kterou jste sami napsali, a poté klikněte na tlačítko „Odeslat píseň“. Pokud máte MP3, pošlete je prosím e-mailem na <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
-#: src/i18n/messages.ts
-msgid "Cebuano"
-msgstr "cebuánština"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Cyrillic script)"
-msgstr "uzbečtina (písmo: cyrilice)"
-
-#: src/i18n/messages.ts
-msgid "Kurdish"
-msgstr "kurdština"
-
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Přidat píseň do sestavy"
@@ -604,19 +395,11 @@ msgstr "Sdílet kopii"
 msgid "Live Set"
 msgstr "Živá sestava"
 
-#: src/i18n/messages.ts
-msgid "Ganda"
-msgstr "gandština"
-
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Zpět"
-
-#: src/i18n/messages.ts
-msgid "Mwaghavuul"
-msgstr "mwaghavuulština"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -634,15 +417,11 @@ msgstr "Sloupce"
 msgid "Contact"
 msgstr "Kontaktovat"
 
-#: src/i18n/messages.ts
-msgid "Persian"
-msgstr "perština"
-
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Výchozí podle režimu zařízení"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Skrýt text horního tlačítka, aby byly nadpisy širší"
 
@@ -660,11 +439,7 @@ msgstr "Tisknout zpěvník"
 msgid "Large"
 msgstr "Velké"
 
-#: src/i18n/messages.ts
-msgid "Bashkir"
-msgstr "baškirština"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Translations"
 msgstr "Překlady"
 
@@ -672,25 +447,9 @@ msgstr "Překlady"
 msgid "Sort Order: Default"
 msgstr "Řazení: výchozí"
 
-#: src/i18n/messages.ts
-msgid "Bulgarian"
-msgstr "bulharština"
-
-#: src/i18n/messages.ts
-msgid "Dutch"
-msgstr "nizozemština"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "Zobrazovat tóninu, taktové označení a tempo v seznamu písní"
-
-#: src/i18n/messages.ts
-msgid "Turkish"
-msgstr "turečtina"
-
-#: src/i18n/messages.ts
-msgid "Estonian"
-msgstr "estonština"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
@@ -701,37 +460,17 @@ msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader). Na každé stránce
 msgid "Year written"
 msgstr "Rok vzniku"
 
-#: src/i18n/messages.ts
-msgid "Malagasy"
-msgstr "malgašština"
-
-#: src/i18n/messages.ts
-msgid "Italian"
-msgstr "italština"
-
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Vyberte zařízení pro prezentaci"
 
-#: src/i18n/messages.ts
-msgid "English"
-msgstr "angličtina"
-
-#: src/i18n/messages.ts
+#: src/component/lock-screen.tsx
 msgid "Initializing..."
 msgstr "Inicializace..."
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Cyrillic script)"
-msgstr "turkmenština (písmo: cyrilice)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Název"
-
-#: src/i18n/messages.ts
-msgid "Hungarian"
-msgstr "maďarština"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -742,16 +481,8 @@ msgid "Add in song translations?"
 msgstr "Přidat překlady písní?"
 
 #: src/i18n/messages.ts
-msgid "Portuguese"
-msgstr "portugalština"
-
-#: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranžoval"
-
-#: src/i18n/messages.ts
-msgid "Hausa"
-msgstr "hauština"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -765,7 +496,7 @@ msgid "Download"
 msgstr "Stáhnout"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Select Key"
 msgstr "Výběr tóniny"
 
@@ -779,18 +510,6 @@ msgstr "Sestava"
 msgid "Include Chords?"
 msgstr "Zahrnout akordy?"
 
-#: src/i18n/messages.ts
-msgid "Russian"
-msgstr "ruština"
-
-#: src/i18n/messages.ts
-msgid "Mongolian (Traditional)"
-msgstr "mongolština (tradiční písmo)"
-
-#: src/i18n/messages.ts
-msgid "French"
-msgstr "francouzština"
-
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Databáze písní"
@@ -800,7 +519,6 @@ msgid "Below, you can choose the language you would like to use the app in."
 msgstr "Zde si můžete vybrat jazyk, ve kterém chcete aplikaci používat."
 
 #: src/component/songinfo-sidebar.tsx
-#: src/i18n/messages.ts
 msgid "Albums"
 msgstr "Alba"
 
@@ -808,7 +526,7 @@ msgstr "Alba"
 msgid "Include Albums"
 msgstr "Zahrnout alba"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
 msgid "Song"
 msgstr "Píseň"
 
@@ -820,42 +538,26 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Zahrnout název zdrojové písně překladu"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Aktualizace databáze se nezdařila, zkontrolujte prosím internetové připojení"
 
-#: src/i18n/messages.ts
-msgid "Tajik"
-msgstr "tádžičtina"
-
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Další jazyky"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Štítky"
 
-#: src/i18n/messages.ts
-msgid "Belarusian"
-msgstr "běloruština"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumentální nahrávky"
-
-#: src/i18n/messages.ts
-msgid "Slovak"
-msgstr "slovenština"
-
-#: src/i18n/messages.ts
-msgid "Chinese (Pinyin)"
-msgstr "čínština (pchin-jin)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -870,19 +572,7 @@ msgstr "Obnovit píseň"
 msgid "Include song IDs"
 msgstr "Zahrnout ID písní"
 
-#: src/i18n/messages.ts
-msgid "Tajik (Script: Arabic)"
-msgstr "tádžičtina (písmo: arabské)"
-
-#: src/i18n/messages.ts
-msgid "Dungan"
-msgstr "dunganština"
-
-#: src/i18n/messages.ts
-msgid "Albanian"
-msgstr "albánština"
-
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "There was an error downloading this file"
 msgstr "Při stahování tohoto souboru došlo k chybě"
 
@@ -898,10 +588,6 @@ msgstr "Zkopírovat píseň"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Velikost písma"
-
-#: src/i18n/messages.ts
-msgid "Kayan"
-msgstr "kayanština"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -919,7 +605,7 @@ msgstr "Není překladem"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "V knize momentálně nejsou žádné písně. Chcete-li přidat píseň, přetáhněte ji ze seznamu do této oblasti."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akordy v solmizačních slabikách (do re mi)?"
 
@@ -928,11 +614,7 @@ msgstr "Akordy v solmizačních slabikách (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Píseň z aplikace Worship Leader"
 
-#: src/i18n/messages.ts
-msgid "Turkmen (Arabic script)"
-msgstr "turkmenština (písmo: arabské)"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Zobrazit akordy?"
 
@@ -940,23 +622,16 @@ msgstr "Zobrazit akordy?"
 msgid "Show Lyrics and Chords"
 msgstr "Ukázat texty a akordy"
 
-#: src/i18n/messages.ts
-msgid "Kyrgyz (Arabic script)"
-msgstr "kyrgyzština (písmo: arabské)"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Videos"
 msgstr "Videa"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Vaše databáze písní byly úspěšně staženy a nainstalovány."
 
-#: src/i18n/messages.ts
-msgid "Kara-Kalpak (Script: Latin)"
-msgstr "karakalpačtina (písmo: latinka)"
-
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Skrýt postranní panel"
 
@@ -964,7 +639,7 @@ msgstr "Skrýt postranní panel"
 msgid "Light mode"
 msgstr "Světlý režim"
 
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Show Sidebar"
 msgstr "Zobrazit postranní panel"
 
@@ -976,18 +651,10 @@ msgstr "ID"
 msgid "Do you really want to delete this set?"
 msgstr "Opravdu chcete tuto sestavu smazat?"
 
-#: src/i18n/messages.ts
-msgid "Mongolian"
-msgstr "mongolština"
-
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Song Recordings"
 msgstr "Nahrávky písně"
-
-#: src/i18n/messages.ts
-msgid "Carpathian Romani"
-msgstr "karpatská romština"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1001,17 +668,9 @@ msgstr "Znovu načíst aplikaci"
 msgid "VK"
 msgstr "VK"
 
-#: src/i18n/messages.ts
-msgid "Thai"
-msgstr "thajština"
-
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Vaše e-mailová adresa"
-
-#: src/i18n/messages.ts
-msgid "Karachay-Balkar"
-msgstr "karačajsko-balkarština"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1022,25 +681,13 @@ msgstr "SMS"
 msgid "Tempo"
 msgstr "Tempo"
 
-#: src/i18n/messages.ts
-msgid "Russian (Central Asia)"
-msgstr "ruština (střední Asie)"
-
 #: src/component/container.tsx
 msgid "Song list"
 msgstr "Seznam písní"
 
-#: src/i18n/messages.ts
-msgid "Urdu"
-msgstr "urdština"
-
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
-
-#: src/i18n/messages.ts
-msgid "Polish"
-msgstr "polština"
 
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
@@ -1064,21 +711,9 @@ msgstr "Žádný text"
 msgid "Do"
 msgstr "Do"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Tato píseň je už v této sestavě. Nelze ji přidat podruhé."
-
-#: src/i18n/messages.ts
-msgid "Swedish"
-msgstr "švédština"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Latin script)"
-msgstr "uzbečtina (písmo: latinka)"
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Latin script)"
-msgstr "turkmenština (písmo: latinka)"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1087,10 +722,6 @@ msgstr "Chyba připojení"
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
 msgstr "Druhý monitor nebo bezdrátově připojená obrazovka"
-
-#: src/i18n/messages.ts
-msgid "Romanian"
-msgstr "rumunština"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
@@ -1102,25 +733,14 @@ msgstr "Chyba při načítání inicializačních dat. Zapněte prosím připoje
 msgid "Choose Song Languages"
 msgstr "Vyberte jazyky písní"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Podrobnosti"
 
-#: src/i18n/messages.ts
-msgid "Finnish"
-msgstr "finština"
-
-#: src/i18n/messages.ts
-msgid "Irigwe"
-msgstr "irigwe"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Transponovat o půltóny"
-
-#: src/i18n/messages.ts
-msgid "Talysh"
-msgstr "talyština"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1129,10 +749,6 @@ msgstr "Velikost písma písní"
 #: src/page/native-prompter.tsx
 msgid "Download App"
 msgstr "Stáhnout aplikaci"
-
-#: src/i18n/messages.ts
-msgid "Ukrainian"
-msgstr "ukrajinština"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1146,17 +762,13 @@ msgstr "Jazyk"
 msgid "Create and add song to set"
 msgstr "Vytvořit sestavu a přidat píseň"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Děkujeme! Vaše píseň byla odeslána, počkejte prosím den nebo dva, než ji přidáme do databáze."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Zobrazit texty? (bezpečnostní opatření pro lidi ze zemí, kde mohou být telefony prohledávány)"
-
-#: src/i18n/messages.ts
-msgid "Czech"
-msgstr "čeština"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
@@ -1166,10 +778,6 @@ msgstr "Zobrazení výsledků {first} až {last} z {total}"
 msgid "Source"
 msgstr "Zdroj"
 
-#: src/i18n/messages.ts
-msgid "Purvanchali (Bhojpuri)"
-msgstr "purvančalština (bhojpurština)"
-
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
 msgid "Chords"
@@ -1178,10 +786,6 @@ msgstr "Akordy"
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Tento monitor"
-
-#: src/i18n/messages.ts
-msgid "Avaric"
-msgstr "avarština"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1195,20 +799,12 @@ msgstr "Nepodařilo se odeslat vaši píseň – jste připojeni k internetu?"
 msgid "Most Recently Updated"
 msgstr "Nedávno upravené"
 
-#: src/i18n/messages.ts
-msgid "Gagauz"
-msgstr "gagauzština"
-
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
 msgstr "Pokračovat"
-
-#: src/i18n/messages.ts
-msgid "Hakha Chin"
-msgstr "Hakha Chin (západní Myanmar)"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1218,11 +814,6 @@ msgstr "Sdílet sestavu"
 msgid "Show Sheet Music"
 msgstr "Ukázat notový zápis"
 
-#: src/i18n/messages.ts
-msgid "Pashto"
-msgstr "paštština"
-
-#: src/i18n/messages.ts
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Opustit sestavu"
@@ -1251,10 +842,6 @@ msgstr "Zobrazit více možností vyhledávání"
 msgid "Very Small"
 msgstr "Velmi malé"
 
-#: src/i18n/messages.ts
-msgid "Ishkashimi"
-msgstr "iškášimština"
-
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Tmavý režim"
@@ -1263,14 +850,9 @@ msgstr "Tmavý režim"
 msgid "Index of Song Keys"
 msgstr "Rejstřík tónin písní"
 
-#: src/i18n/messages.ts
 #: src/page/settings.tsx
 msgid "Chord colour"
 msgstr "Barva akordů"
-
-#: src/i18n/messages.ts
-msgid "Buriat"
-msgstr "burjatština"
 
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
@@ -1281,21 +863,9 @@ msgstr "Odkaz na biblický text"
 msgid "Share Live Set"
 msgstr "Sdílet živou sestavu"
 
-#: src/i18n/messages.ts
-msgid "Kabardian"
-msgstr "kabardinština"
-
-#: src/i18n/messages.ts
-msgid "Swahili"
-msgstr "svahilština"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
 msgstr "Hodnocení"
-
-#: src/i18n/messages.ts
-msgid "Tuvinian"
-msgstr "tuvinština"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -1303,10 +873,6 @@ msgstr "tuvinština"
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Sdílet"
-
-#: src/i18n/messages.ts
-msgid "Georgian (Script: Latin)"
-msgstr "gruzínština (písmo: latinka)"
 
 #: src/component/alert.tsx
 msgid "OK"
@@ -1325,17 +891,9 @@ msgid "Search by title, phrase or song number"
 msgstr "Hledat podle názvu, fráze nebo čísla písně"
 
 #: src/i18n/messages.ts
-msgid "Kara-Kalpak"
-msgstr "karakalpačtina"
-
-#: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Zahrnout autory"
-
-#: src/i18n/messages.ts
-msgid "Igbo"
-msgstr "igbo"

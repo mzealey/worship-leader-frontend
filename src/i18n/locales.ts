@@ -1,9 +1,11 @@
+import LANGPACK_INDEX from '../../langpack/index.json';
+
 /**
  * UI locale registry.
  *
  * Adding a language:
  *   1. add the code to LOCALES
- *   2. fill in LOCALE_NAMES and RTL_LOCALES below
+ *   2. add its UI endonym to langpack/index.json and add it to RTL_LOCALES if RTL
  *   3. run `yarn i18n:extract` to create the catalog
  *   4. translate `src/locales/<code>/messages.po`
  */
@@ -42,37 +44,10 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
-/** Endonyms shown in the language switcher. */
-export const LOCALE_NAMES: Record<Locale, string> = {
-    ar: 'العربية',
-    'ar-EN': 'ạlʿrbyẗ (nẓạm ạlktạbẗ: ạllạtynyẗ)',
-    az: 'azərbaycan',
-    'az-RU': 'азəрбајҹан (Скрипт: кирил)',
-    bg: 'български',
-    cs: 'čeština',
-    de: 'Deutsch',
-    en: 'English',
-    es: 'español',
-    fr: 'Français',
-    hu: 'magyar',
-    hy: 'Հայերեն',
-    kk: 'Қазақша (кириллица)',
-    'kk-CN': 'قازاقشا',
-    'kk-EN': 'Qazaq tili (latyn)',
-    kmr: 'Kurdî',
-    'kmr-AR': 'كۇردي (نْڤیسین: أرَبي)',
-    ko: '한국어',
-    ky: 'кыргызча',
-    'ky-CN': 'قىرعىزچا (جازۇۇسۇ: اراب)',
-    mn: 'Монгол',
-    pt: 'português',
-    ru: 'Русский',
-    sk: 'slovenčina',
-    tr: 'Türkçe',
-    'tr-RU': 'Тюркче (Кирил Язълъшъ)',
-    'ug-CN': 'ئۇيغۇرچە',
-    'uz-EN': "O'zbekcha (Lotincha)",
-};
+/** Endonyms shown in the language switcher, from the server-generated langpack index. */
+const LANGPACK_LOCALE_NAMES = LANGPACK_INDEX as Record<string, string>;
+
+export const LOCALE_NAMES = Object.fromEntries(LOCALES.map((locale) => [locale, LANGPACK_LOCALE_NAMES[locale] ?? locale])) as Record<Locale, string>;
 
 /** Right-to-left UI locales (taken from the legacy langpack directions). */
 const RTL_LOCALES = new Set<string>(['ar', 'kk-CN', 'kmr-AR', 'ky-CN', 'ug-CN']);

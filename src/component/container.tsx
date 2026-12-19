@@ -5,7 +5,6 @@ import { Fragment, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { create } from 'zustand';
 import { match_media_watcher } from '../globals';
-import { button_title } from '../i18n';
 
 import { usePagePadding } from '../page-padding';
 import * as Icon from './icons';
@@ -16,7 +15,7 @@ import type { SvgIconProps } from '@mui/material/SvgIcon';
 
 export interface LastButtonHandler {
     icon: ComponentType<SvgIconProps>;
-    title: string;
+    title: () => string;
     to: string;
 }
 
@@ -170,7 +169,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
                                 <BottomButton
                                     to={lastButtonHandler?.to || '/add-song'}
-                                    title={button_title(lastButtonHandler?.title || 'newbtn')}
+                                    title={lastButtonHandler ? lastButtonHandler.title() : t`Submit New Song`}
                                     icon={lastButtonHandler?.icon || Icon.NewSong}
                                 />
                             </ButtonGroup>

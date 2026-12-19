@@ -7,27 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ky-CN\n"
 
-#: src/i18n/messages.ts
-msgid "Choctaw"
-msgstr "چوقتوچو"
-
-#: src/i18n/messages.ts
-msgid "Latvian"
-msgstr "لاتىشچا"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Arabic script)"
-msgstr "ۇيعۇرچا (جازۇۇسۇ: اراب)"
-
-#: src/i18n/messages.ts
-msgid "Azerbaijani"
-msgstr "ازەربايجانچا"
-
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "تابىنۇۇ لئدەرىنەن جىيناق"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "File successfully downloaded"
 msgstr "فايل ىيگىلىكتۉۉ جۉكتۅلۉپ الىندى"
 
@@ -36,45 +20,25 @@ msgid "Rescan for wireless screens"
 msgstr "زىمسىز ەكراندار ۉچۉن قايرادان سكاندەرلۅۅ"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "نوتالار"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "شئلتەمە كۅچۉرۉلگۅن جوق — كۅچۉرۉش ۉچۉن Ctrl+C باسىڭىز"
-
-#: src/i18n/messages.ts
-msgid "Croatian"
-msgstr "حورۆاتچا"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "ىيىق جازماعا بولعون شئلتەمەلەردى قوشۇۇ"
 
-#: src/i18n/messages.ts
-msgid "Macedonian"
-msgstr "ماكەدونچو"
-
-#: src/i18n/messages.ts
-msgid "Georgian"
-msgstr "گرۇزىنچە"
-
 #: src/page/settings.tsx
 msgid "XXLarge"
 msgstr "ەبەگەيسىز چوڭ"
 
-#: src/i18n/messages.ts
-msgid "Afrikaans"
-msgstr "افرىقاانسچا"
-
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "تىلدەردىن باردىعى، بئروق ىنتەرنەت بايلانىشىن تالاپ قىلات جانا جايىرااق ىشتەيت"
-
-#: src/i18n/messages.ts
-msgid "Norwegian"
-msgstr "نورۆەجچە"
 
 #: src/page/edit.tsx
 msgid "Format: "
@@ -84,39 +48,23 @@ msgstr "فورمات:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: src/i18n/messages.ts
-msgid "Kalmyk"
-msgstr "قالمىقچا"
-
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "اتى، تەسكەرى"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تىلدى ۅزگۅرتۉۉگۅ مۉمكۉن ەمەس. ىنتەرنەت بايلانىشىڭىز ىشتەپ جاتابى؟"
-
-#: src/i18n/messages.ts
-msgid "Tunisian Arabic (Tounsi)"
-msgstr "تۇنئسچە (تۇنئس اراب تىلىندە)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "جۉكتۅپ الۇۇ جانا وففلاين ىشتۅۅ ۉچۉن تىلدەردى تانداڭىز"
 
-#: src/i18n/messages.ts
-msgid "Telugu"
-msgstr "تەلۇعۇچا"
-
-#: src/i18n/messages.ts
-msgid "Gangte"
-msgstr "عانگتەچە"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "قوتورۇلعان ىرلار قاتار تۉردۅ كۅرسۅتۉلسۉن"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Database updated"
 msgstr "بازا جاڭىلاندى"
 
@@ -138,10 +86,6 @@ msgstr "ىر جەتكىلىكتۉۉ ەمەس - قايرا اراكەت قىلى�
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "تىلەككە قارشى، اۆتوردۇق ۇقۇقتار ماسەلەسىنە بايلانىشتۇۇ، بۇل ىردى كۅرسۅتۉۉگۅ مۉمكۉن ەمەس"
 
-#: src/i18n/messages.ts
-msgid "Hebrew"
-msgstr "ئبرەيچە"
-
 #: src/songbook-viewer.ts
 msgid "Translation of"
 msgstr "تۅمۅنكۉدۅن قوتورۇلعان"
@@ -156,10 +100,6 @@ msgid "Copyright"
 msgstr "اۆتوردۇق ۇقۇق"
 
 #: src/i18n/messages.ts
-msgid "Tatar"
-msgstr "تاتارچا"
-
-#: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "ۅلچۅمدۉۉلۉك"
 
@@ -167,21 +107,13 @@ msgstr "ۅلچۅمدۉۉلۉك"
 msgid "Set List"
 msgstr "جىيناقتاردىن تىزمەسى"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "گىتارانىن اققورددورۇن قانتئپ باسۇۇنۇ كۅرسۅتۉلسۉنبۉ؟"
 
 #: src/i18n/messages.ts
 msgid "Words"
 msgstr "سۅزدۅر"
-
-#: src/i18n/messages.ts
-msgid "Spanish"
-msgstr "ئسپانچا"
-
-#: src/i18n/messages.ts
-msgid "Arabic (Latin script)"
-msgstr "ارابچا  (جازۇۇسۇ: لاتىن)"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -228,26 +160,10 @@ msgstr "ابدان چوڭ"
 msgid "Key"
 msgstr "توندۇۇلۇق"
 
-#: src/i18n/messages.ts
-msgid "Urdu (Script: Latin)"
-msgstr "ۇردۇچا (جازۇۇسۇ: لاتىن)"
-
-#: src/i18n/messages.ts
-msgid "Song Info"
-msgstr "ىر جۅنۉندۅ ماالىمات"
-
-#: src/i18n/messages.ts
-msgid "Arabic"
-msgstr "ارابچا"
-
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "ىر كىتەپتەرىن تانداڭىز"
-
-#: src/i18n/messages.ts
-msgid "Serbian"
-msgstr "سەربچە"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -256,13 +172,9 @@ msgstr "سەربچە"
 msgid "How do you want to share this?"
 msgstr "مۇنۇ مەنەن قانتئپ بۅلۉشۅيۉن دەپ جاتاسىز؟"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
 msgstr "تىركەمەنى قولدونۇپ جاتقاندا ەكراندىن ۅچۉشۉنۅ ۇرۇقسات بەربۅۅ"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Cyrillic script)"
-msgstr "ۇيعۇرچا (جازۇۇسۇ: كىرىلل)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -273,37 +185,9 @@ msgstr "ورتوچو"
 msgid "Switch Songs"
 msgstr "ىرلاردى الماشتىرۇۇ"
 
-#: src/i18n/messages.ts
-msgid "Armenian"
-msgstr "ارميانچا"
-
-#: src/i18n/messages.ts
-msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "قىرىم تاتارچا"
-
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "ناتىيجا بولعون جوق"
-
-#: src/i18n/messages.ts
-msgid "Southern Altai"
-msgstr "تۉشتۉك التايچا"
-
-#: src/i18n/messages.ts
-msgid "Udi"
-msgstr "ۇدئچە"
-
-#: src/i18n/messages.ts
-msgid "Udmurt"
-msgstr "ۇدمۇرتچا"
-
-#: src/i18n/messages.ts
-msgid "Kyrgyz"
-msgstr "قىرعىزچا"
-
-#: src/i18n/messages.ts
-msgid "Indonesian"
-msgstr "ىندونەزىياچا"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -313,10 +197,6 @@ msgstr "بئر نەرسە قاتا كەتتى. قايرا اراكەت قىلى�
 #: src/i18n/messages.ts
 msgid "Ti"
 msgstr "سى"
-
-#: src/i18n/messages.ts
-msgid "Tabasaran"
-msgstr "تاباسارانچا"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -348,17 +228,9 @@ msgstr "https://worshipleaderapp.com سايتىنان باسىپ چىعارىل�
 msgid "All Languages"
 msgstr "باردىق تىلدەر"
 
-#: src/i18n/messages.ts
-msgid "Greek"
-msgstr "گرەكچە"
-
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
 msgstr "جۉكتۅپ العىڭىز كەلگەن ىر بازالارىن تانداپ الىڭىز"
-
-#: src/i18n/messages.ts
-msgid "German"
-msgstr "نەمئسچە"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -383,18 +255,6 @@ msgstr "ەڭ كۅپ قاراعاندار"
 msgid "Previous"
 msgstr "مۇرۇنقۇ"
 
-#: src/i18n/messages.ts
-msgid "Shughni"
-msgstr "شۇعنانچا"
-
-#: src/i18n/messages.ts
-msgid "Dari"
-msgstr "دارى تىلىندە"
-
-#: src/i18n/messages.ts
-msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "قۇردچا (جازۇۇسۇ: اراب)"
-
 #: src/page/sharer.tsx
 msgid "Facebook"
 msgstr "Facebook"
@@ -412,16 +272,12 @@ msgstr "باردىق {count} قوتورمونۇ كۅرسۅتۉۉ"
 msgid "Clear text"
 msgstr "تەكستتى تازالوو"
 
-#: src/i18n/messages.ts
-msgid "Berom"
-msgstr "بەرومچو"
-
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
 msgstr "جوق"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link copied"
 msgstr "شئلتەمە كۅچۉرۉلدى"
 
@@ -433,14 +289,6 @@ msgstr "تاندالمالار عانا"
 msgid "Index"
 msgstr "ىندەكس"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Latin Script)"
-msgstr "قازاقچا (جازۇۇسۇ: لاتىن)"
-
-#: src/i18n/messages.ts
-msgid "Azeri (Cyrillic script)"
-msgstr "ازەربايجانچا (جازۇۇسۇ: كىرىلل)"
-
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "سۅزدۅرۉ جانا اققورددورۇ"
@@ -449,28 +297,11 @@ msgstr "سۅزدۅرۉ جانا اققورددورۇ"
 msgid "Present"
 msgstr "كۅرسۅتۉۉ"
 
-#: src/i18n/messages.ts
-msgid "Kazakh"
-msgstr "قازاقچا"
-
-#: src/i18n/messages.ts
-msgid "Zaza"
-msgstr "زازاچا"
-
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "ىرەتتۅۅ"
 
-#: src/i18n/messages.ts
-msgid "Tamil"
-msgstr "تامىلچە"
-
-#: src/i18n/messages.ts
-msgid "Yoruba"
-msgstr "يورۇباچا"
-
 #: src/component/container.tsx
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -505,14 +336,11 @@ msgstr "تۉپكۉ قولدونمو جەتكىلىكتۉۉ"
 msgid "Most Viewed By Me"
 msgstr "مەن ەڭ كۅپ قاراعاندار"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Arabic script)"
-msgstr "قازاقچا (جازۇۇسۇ: اراب)"
-
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "ىردىن اتالىشى"
 
+#: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
 msgid "Music"
 msgstr "مۇزىقا"
@@ -529,31 +357,10 @@ msgstr "جىيناقتىن جە جاندۇۇ جىيناقتىن كۅچۉرمۅس
 msgid "Mi"
 msgstr "مى"
 
-#: src/i18n/messages.ts
-msgid "Kokborok"
-msgstr "كوكبوروكچو"
-
-#: src/i18n/messages.ts
-msgid "Balkan Romani"
-msgstr "بالقان رومانىچاسى"
-
-#: src/i18n/messages.ts
-msgid "Turkish (Cyrillic script)"
-msgstr "تۉركچۅ (جازۇۇسۇ: كىرىلل)"
-
-#: src/i18n/messages.ts
-msgid "Chinese"
-msgstr "قىتايچا"
-
-#: src/i18n/messages.ts
-msgid "Korean"
-msgstr "قورەيچە"
-
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "ىر توندۇۇلۇقتارىنىن ىندەكسىن قوشۇۇ"
 
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -562,10 +369,6 @@ msgstr "ىردى تۇۇرالوو"
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
 msgstr "ىر تىلدەرىن جاڭىرتۇۇ"
-
-#: src/i18n/messages.ts
-msgid "Komi"
-msgstr "قومئچە"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -580,18 +383,6 @@ msgstr "سۅزدۅر مەنەن مۇزىقا"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "تۅمۅنكۉ ىردى تۇۇرالاڭىز جە ۅزۉڭۉز جازعان ىردى قوشۇڭۇز. اندان كىيىن \"جۉكتۅپ جۅنۅتۉۉ\" تۉيمۅگۉنۅ باسىڭىز. MP3لەرىڭىز بار بولسو، الاردى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> جىبەرىڭىز."
 
-#: src/i18n/messages.ts
-msgid "Cebuano"
-msgstr "سەبۇانچا"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Cyrillic script)"
-msgstr "ۅزبەكچە"
-
-#: src/i18n/messages.ts
-msgid "Kurdish"
-msgstr "قۇردچا"
-
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "ىردى جىيناققا قوشۇۇ"
@@ -604,19 +395,11 @@ msgstr "كۅچۉرمۅسۉ مەنەن بۅلۉشۉۉ"
 msgid "Live Set"
 msgstr "جاندۇۇ جىيناق"
 
-#: src/i18n/messages.ts
-msgid "Ganda"
-msgstr "عانداچا"
-
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "ارتقا"
-
-#: src/i18n/messages.ts
-msgid "Mwaghavuul"
-msgstr "مۋاعاۆۇلچە"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -634,15 +417,11 @@ msgstr "مامىچالار"
 msgid "Contact"
 msgstr "قونتاقت"
 
-#: src/i18n/messages.ts
-msgid "Persian"
-msgstr "فارسچا"
-
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "تۉزمۅكتۉن دەمەيكى ۉلگۉسۉ"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "اتتاردى چوڭۇرااق قىلىش ۉچۉن جوعورۇ جاقتاعى باسقىچتىن تەكستىن جاشىرۇۇ"
 
@@ -660,11 +439,7 @@ msgstr "ىر كىتەبىن باسىپ چىعارۇۇ"
 msgid "Large"
 msgstr "چوڭ"
 
-#: src/i18n/messages.ts
-msgid "Bashkir"
-msgstr "باشقىرچا"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Translations"
 msgstr "قوتورمولور"
 
@@ -672,25 +447,9 @@ msgstr "قوتورمولور"
 msgid "Sort Order: Default"
 msgstr "ىلعوو ىرەتى: دەمەيكى"
 
-#: src/i18n/messages.ts
-msgid "Bulgarian"
-msgstr "بولعارچا"
-
-#: src/i18n/messages.ts
-msgid "Dutch"
-msgstr "عوللاندچا"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "ىرلاردىن تىزمەسىندە توندۇۇلۇقتۇ، ۅلچۅمدۉۉلۉكتۉ جانا تەمپتى كۅرسۅتۉۉ"
-
-#: src/i18n/messages.ts
-msgid "Turkish"
-msgstr "تۉركچۅ"
-
-#: src/i18n/messages.ts
-msgid "Estonian"
-msgstr "ەستونچو"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
@@ -701,37 +460,17 @@ msgstr "\"تابىنۇۇ لئدەرى\" قولدونموسۇنا قوش كەلى
 msgid "Year written"
 msgstr "جازىلعان جىلى"
 
-#: src/i18n/messages.ts
-msgid "Malagasy"
-msgstr "مالاعاسچا"
-
-#: src/i18n/messages.ts
-msgid "Italian"
-msgstr "ئتالئيانچا"
-
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "كۅرسۅتۉۉ ۉچۉن تۉزمۅكتۉ تانداڭىز"
 
-#: src/i18n/messages.ts
-msgid "English"
-msgstr "انگلئسچە"
-
-#: src/i18n/messages.ts
+#: src/component/lock-screen.tsx
 msgid "Initializing..."
 msgstr "العاچقى داياردوو..."
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Cyrillic script)"
-msgstr "تۉركمۅنچۅ"
 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "اتى"
-
-#: src/i18n/messages.ts
-msgid "Hungarian"
-msgstr "ۆەنگەرچە"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -742,16 +481,8 @@ msgid "Add in song translations?"
 msgstr "ىردىن قوتورمولورۇن قوشوسۇزبۇ؟"
 
 #: src/i18n/messages.ts
-msgid "Portuguese"
-msgstr "پورتۇعالچا"
-
-#: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "ارانجىرلوعان"
-
-#: src/i18n/messages.ts
-msgid "Hausa"
-msgstr "حاۇساچا"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -765,7 +496,7 @@ msgid "Download"
 msgstr "جۉكتۅپ الۇۇ"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Select Key"
 msgstr "توندۇۇلۇق تاندوو"
 
@@ -779,18 +510,6 @@ msgstr "جىيناق"
 msgid "Include Chords?"
 msgstr "اققورددور قوشۇلسۇنبۇ؟"
 
-#: src/i18n/messages.ts
-msgid "Russian"
-msgstr "ورۇسچا"
-
-#: src/i18n/messages.ts
-msgid "Mongolian (Traditional)"
-msgstr "مونعولچو (جازۇۇسۇ: مونعول)"
-
-#: src/i18n/messages.ts
-msgid "French"
-msgstr "فرانتسۇزچا"
-
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "ىرلاردىن بازاسى"
@@ -800,7 +519,6 @@ msgid "Below, you can choose the language you would like to use the app in."
 msgstr "تىركەمەدە قولدونۇلا تۇرعان تىلدى تۅمۅندۅ تانداپ الساڭىز بولوت"
 
 #: src/component/songinfo-sidebar.tsx
-#: src/i18n/messages.ts
 msgid "Albums"
 msgstr "البومدور"
 
@@ -808,7 +526,7 @@ msgstr "البومدور"
 msgid "Include Albums"
 msgstr "البومدوردۇ قوشۇۇ"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
 msgid "Song"
 msgstr "ىر"
 
@@ -820,42 +538,26 @@ msgstr "ەلەكتروندۇق دارەك"
 msgid "Include Translation Source Title"
 msgstr "قوتورمو جاسالاعان بۇلاقتىن اتىن قوشۇۇ"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "بازا جاڭىلانعان جوق، ىنتەرنەت بايلانىشىڭىزدى تەكشەرىڭىز"
 
-#: src/i18n/messages.ts
-msgid "Tajik"
-msgstr "تاجئكچە"
-
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "باشقا تىلدەر"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "بەلگىلەر"
 
-#: src/i18n/messages.ts
-msgid "Belarusian"
-msgstr "بەلارۇسچا"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "اسپاپتىق جازمالار"
-
-#: src/i18n/messages.ts
-msgid "Slovak"
-msgstr "سلوۆاقچا"
-
-#: src/i18n/messages.ts
-msgid "Chinese (Pinyin)"
-msgstr "قىتايچا (جازۇۇسۇ: لاتىن)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -870,19 +572,7 @@ msgstr "ىردى جاڭىلوو"
 msgid "Include song IDs"
 msgstr "ىرلاردىن idلەرىن قوشۇۇ"
 
-#: src/i18n/messages.ts
-msgid "Tajik (Script: Arabic)"
-msgstr "تاجئكچە (جازۇۇسۇ: اراب)"
-
-#: src/i18n/messages.ts
-msgid "Dungan"
-msgstr "دۇنعانچا"
-
-#: src/i18n/messages.ts
-msgid "Albanian"
-msgstr "البانچا"
-
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "There was an error downloading this file"
 msgstr "بۇل فايلدى جۉكتۅپ الۇۇ ۇچۇرۇندا قاتا پايدا بولدۇ"
 
@@ -898,10 +588,6 @@ msgstr "ىردى كۅچۉرۉۉ"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "شرئفتتىن ۅلچۅمۉ"
-
-#: src/i18n/messages.ts
-msgid "Kayan"
-msgstr "قايانچا"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -919,7 +605,7 @@ msgstr "قوتورمو ەمەس"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "كىتەپتە ىر جوق. تىزمەدەن بۇل ايماققا ىردى تارتىپ قوشۇڭۇز."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "اققورددور سولفەدجئو تۉرۉندۅ (دو، رە، مى)؟"
 
@@ -928,11 +614,7 @@ msgstr "اققورددور سولفەدجئو تۉرۉندۅ (دو، رە، مى
 msgid "A song from Worship Leader"
 msgstr "تابىنۇۇ جەتەكچئسىنەن ىر"
 
-#: src/i18n/messages.ts
-msgid "Turkmen (Arabic script)"
-msgstr "تۉركمۅنچۅ (جازۇۇسۇ: اراب)"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "اققورددور كۅرسۅتۉلسۉنبۉ؟"
 
@@ -940,23 +622,16 @@ msgstr "اققورددور كۅرسۅتۉلسۉنبۉ؟"
 msgid "Show Lyrics and Chords"
 msgstr "ىردىن سۅزدۅرۉن جانا اققورددورۇن كۅرسۅتۉۉ"
 
-#: src/i18n/messages.ts
-msgid "Kyrgyz (Arabic script)"
-msgstr "قىرعىزچا (جازۇۇسۇ: اراب)"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Videos"
 msgstr "ۆيدېولور"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "ىر بازالارىڭىز ىيگىلىكتۉۉ جۉكتۅلۉپ، ورنوتۇلدۇ."
 
-#: src/i18n/messages.ts
-msgid "Kara-Kalpak (Script: Latin)"
-msgstr "قاراقالپاقچا (جازۇۇسۇ: لاتىن)"
-
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "قاپتالداعى پانەلدى جاشىرۇۇ"
 
@@ -964,7 +639,7 @@ msgstr "قاپتالداعى پانەلدى جاشىرۇۇ"
 msgid "Light mode"
 msgstr "جارىق ۉلگۉ"
 
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Show Sidebar"
 msgstr "قاپتالداعى پانەلدى كۅرسۅتۉۉ"
 
@@ -976,18 +651,10 @@ msgstr "id"
 msgid "Do you really want to delete this set?"
 msgstr "بۇل جىيناقتى چىن ەلە ۅچۉرۅيۉن دەپ جاتاسىزبى؟"
 
-#: src/i18n/messages.ts
-msgid "Mongolian"
-msgstr "مونعولچو"
-
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Song Recordings"
 msgstr "ىر جازمالارى"
-
-#: src/i18n/messages.ts
-msgid "Carpathian Romani"
-msgstr "كارپات رومانىچاسى"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1001,17 +668,9 @@ msgstr "تىركەمەنى قايرا جۉكتۅۅ"
 msgid "VK"
 msgstr "VK"
 
-#: src/i18n/messages.ts
-msgid "Thai"
-msgstr "تايچا"
-
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "سىزدىن ەلەكتروندۇق دارەگىڭىز"
-
-#: src/i18n/messages.ts
-msgid "Karachay-Balkar"
-msgstr "قاراچاي-بالقارچا"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1022,25 +681,13 @@ msgstr "SMS"
 msgid "Tempo"
 msgstr "تەمپ"
 
-#: src/i18n/messages.ts
-msgid "Russian (Central Asia)"
-msgstr "ورۇسچا (ورتو ازيا)"
-
 #: src/component/container.tsx
 msgid "Song list"
 msgstr "ىرلاردىن تىزمەسى"
 
-#: src/i18n/messages.ts
-msgid "Urdu"
-msgstr "ۇردۇچا"
-
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
-
-#: src/i18n/messages.ts
-msgid "Polish"
-msgstr "پولياكچا"
 
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
@@ -1064,21 +711,9 @@ msgstr "ىردىن سۅزدۅرۉ جوق"
 msgid "Do"
 msgstr "دو"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "بۇل ىر جىيناققا قوشۇلعان. قايرا قوشۇۇعا بولبويت."
-
-#: src/i18n/messages.ts
-msgid "Swedish"
-msgstr "شۆەدچە"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Latin script)"
-msgstr "ۅزبەكچە (جازۇۇسۇ: لاتىن)"
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Latin script)"
-msgstr "تۉركمۅنچۅ (جازۇۇسۇ: لاتىن)"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1087,10 +722,6 @@ msgstr "بايلانىش قاتاسى"
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
 msgstr "ەكىنچى مونئتور جە زىمسىز ەكران"
-
-#: src/i18n/messages.ts
-msgid "Romanian"
-msgstr "رۇمىنچا"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
@@ -1102,25 +733,14 @@ msgstr "باشتاپقى ماالىماتتى الۇۇ قاتاسى. ىنتەر�
 msgid "Choose Song Languages"
 msgstr "ىر تىلدەرىن تانداڭىز"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "جۅنۉندۅ ماالىمات"
 
-#: src/i18n/messages.ts
-msgid "Finnish"
-msgstr "فىنچە"
-
-#: src/i18n/messages.ts
-msgid "Irigwe"
-msgstr "ئيرىگۆەچە"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "جارىم توندورعو ترانسپوندوو"
-
-#: src/i18n/messages.ts
-msgid "Talysh"
-msgstr "تالىشچا"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1129,10 +749,6 @@ msgstr "ىر شرئفتىنىن ۅلچۅمۉ"
 #: src/page/native-prompter.tsx
 msgid "Download App"
 msgstr "قولدونمونۇ جۉكتۅپ الۇۇ"
-
-#: src/i18n/messages.ts
-msgid "Ukrainian"
-msgstr "ۇقراىنچە"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1146,17 +762,13 @@ msgstr "تىل"
 msgid "Create and add song to set"
 msgstr "جىيناق جاراتۇۇ جانا اعا ىر قوشۇۇ"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "راحمات! ىرىڭىز تاپشىرىلدى، بازاعا بئر ەكى كۉندۅن كىيىن قوشۇلات."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "ىردىن سۅزدۅرۉ كۅرسۅتۉلسۉنبۉ؟ (تەلەفوندورۇ تەكشەرىلىشى مۉمكۉن بولعون ۅلكۅلۅر ۉچۉن قووپسۇزدۇق چاراسى)"
-
-#: src/i18n/messages.ts
-msgid "Czech"
-msgstr "چەحچە"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
@@ -1166,10 +778,6 @@ msgstr "جالپى {total} ناتىيجانىن {first}–{last} كۅرسۅتۉ�
 msgid "Source"
 msgstr "بۇلاق"
 
-#: src/i18n/messages.ts
-msgid "Purvanchali (Bhojpuri)"
-msgstr "پۇرۆانچالى (بوچپۇرى)"
-
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
 msgid "Chords"
@@ -1178,10 +786,6 @@ msgstr "اققورددور"
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "بۇل مونئتور"
-
-#: src/i18n/messages.ts
-msgid "Avaric"
-msgstr "اۆارىكچە"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1195,20 +799,12 @@ msgstr "ىرىڭىزدى جىبەرە البادىق. ىنتەرنەتكە با�
 msgid "Most Recently Updated"
 msgstr "جاقىندا جاڭىلانعاندار"
 
-#: src/i18n/messages.ts
-msgid "Gagauz"
-msgstr "عاعاۇزچا"
-
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
 msgstr "ۇلانتۇۇ"
-
-#: src/i18n/messages.ts
-msgid "Hakha Chin"
-msgstr "حاكا چىنچە"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1218,11 +814,6 @@ msgstr "جىيناق مەنەن بۅلۉشۉۉ"
 msgid "Show Sheet Music"
 msgstr "نوتالاردى كۅرسۅتۉۉ"
 
-#: src/i18n/messages.ts
-msgid "Pashto"
-msgstr "پۇشتۇچا"
-
-#: src/i18n/messages.ts
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "جىيناقتان چىعۇۇ"
@@ -1251,10 +842,6 @@ msgstr "ىزدۅۅ ۉچۉن كۅبۉرۅۅك تەسكۅۅلۅردۉ كۅرسۅت
 msgid "Very Small"
 msgstr "ابدان كىچىنە"
 
-#: src/i18n/messages.ts
-msgid "Ishkashimi"
-msgstr "ىشقاشىمچە"
-
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "قاراڭعى ۉلگۉ"
@@ -1263,14 +850,9 @@ msgstr "قاراڭعى ۉلگۉ"
 msgid "Index of Song Keys"
 msgstr "ىر توندۇۇلۇقتارىنىن ىندەكسى"
 
-#: src/i18n/messages.ts
 #: src/page/settings.tsx
 msgid "Chord colour"
 msgstr "اققورددوردۇن تۉسۉ"
-
-#: src/i18n/messages.ts
-msgid "Buriat"
-msgstr "بۇرىياتچا"
 
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
@@ -1281,21 +863,9 @@ msgstr "ىيىق جازماعا شئلتەمە"
 msgid "Share Live Set"
 msgstr "جاندۇۇ جىيناق مەنەن بۅلۉشۉۉ"
 
-#: src/i18n/messages.ts
-msgid "Kabardian"
-msgstr "قاباردىنچە"
-
-#: src/i18n/messages.ts
-msgid "Swahili"
-msgstr "سۇاحئلئچە"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
 msgstr "باا"
-
-#: src/i18n/messages.ts
-msgid "Tuvinian"
-msgstr "تۇۆىنچە"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -1303,10 +873,6 @@ msgstr "تۇۆىنچە"
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "بۅلۉشۉۉ"
-
-#: src/i18n/messages.ts
-msgid "Georgian (Script: Latin)"
-msgstr "گرۇزىنچە (جازۇۇسۇ: لاتىن)"
 
 #: src/component/alert.tsx
 msgid "OK"
@@ -1325,17 +891,9 @@ msgid "Search by title, phrase or song number"
 msgstr "ىردىن اتى، سۅزدۅرۉ جە نومەرى بويۇنچا ىزدۅۅ"
 
 #: src/i18n/messages.ts
-msgid "Kara-Kalpak"
-msgstr "قاراقالپاقچا"
-
-#: src/i18n/messages.ts
 msgid "La"
 msgstr "ليا"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "اۆتورلوردۇ قوشۇۇ"
-
-#: src/i18n/messages.ts
-msgid "Igbo"
-msgstr "ئيگبوچا"

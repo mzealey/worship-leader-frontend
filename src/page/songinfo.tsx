@@ -27,7 +27,7 @@ import { DB } from '../db';
 import { OfflineDBCommon } from '../db/offline-common';
 import { song_feedback } from '../feedback';
 import { match_media_watcher } from '../globals';
-import { button_title, lang_name, useAppLang } from '../i18n';
+import { lang_name, useAppLang } from '../i18n';
 
 import { usePagePadding } from '../page-padding';
 import { persistentStorage } from '../persistent-storage.es5';
@@ -104,7 +104,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
     const add_button_handler: LastButtonHandler = useMemo(
         () => ({
             icon: Icon.NewSong,
-            title: 'editbtn',
+            title: () => t`Correct Song`,
             to: `/edit-song/${song?.id ?? 0}`,
         }),
         [song],
@@ -113,7 +113,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
     const exit_button_handler: LastButtonHandler = useMemo(
         () => ({
             icon: Icon.ExitSet,
-            title: 'exit_set',
+            title: () => t`Exit Set`,
             to: `/song/${requested_song_id}`,
         }),
         [requested_song_id],
@@ -470,7 +470,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                     documentTitle={title}
                     before={
                         allow_sidebar ? (
-                            <IconButton onClick={toggle_sidebar} title={button_title(hide_sidebar ? 'sidebar_show' : 'sidebar_hide')} color="primary">
+                            <IconButton onClick={toggle_sidebar} title={hide_sidebar ? t`Show Sidebar` : t`Hide Sidebar`} color="primary">
                                 {hide_sidebar ? <Icon.ListShow /> : <Icon.ListHide />}
                             </IconButton>
                         ) : (

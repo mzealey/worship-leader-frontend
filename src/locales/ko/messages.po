@@ -7,27 +7,11 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
-#: src/i18n/messages.ts
-msgid "Choctaw"
-msgstr "촉토어"
-
-#: src/i18n/messages.ts
-msgid "Latvian"
-msgstr "라트비아어"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Arabic script)"
-msgstr "위구르어 (문자: 아랍 문자)"
-
-#: src/i18n/messages.ts
-msgid "Azerbaijani"
-msgstr "아제르바이잔어"
-
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Worship Leader의 세트"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "File successfully downloaded"
 msgstr "파일이 성공적으로 다운로드되었습니다"
 
@@ -36,45 +20,25 @@ msgid "Rescan for wireless screens"
 msgstr "무선 화면 다시 검색"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "악보"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "링크를 복사할 수 없습니다 - 지금 Ctrl+C를 눌러 복사하세요"
-
-#: src/i18n/messages.ts
-msgid "Croatian"
-msgstr "크로아티아어"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "성경 구절 포함"
 
-#: src/i18n/messages.ts
-msgid "Macedonian"
-msgstr "마케도니아어"
-
-#: src/i18n/messages.ts
-msgid "Georgian"
-msgstr "조지아어"
-
 #: src/page/settings.tsx
 msgid "XXLarge"
 msgstr "아주 크게"
 
-#: src/i18n/messages.ts
-msgid "Afrikaans"
-msgstr "아프리칸스어"
-
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "온라인: 모든 언어, 단 인터넷 연결이 필요하고 더 느립니다"
-
-#: src/i18n/messages.ts
-msgid "Norwegian"
-msgstr "노르웨이어"
 
 #: src/page/edit.tsx
 msgid "Format: "
@@ -84,39 +48,23 @@ msgstr "형식:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: src/i18n/messages.ts
-msgid "Kalmyk"
-msgstr "칼미크어"
-
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "제목, 역순"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "언어를 변경할 수 없습니다 - 인터넷에 연결되어 있지 않은 것 같습니다."
-
-#: src/i18n/messages.ts
-msgid "Tunisian Arabic (Tounsi)"
-msgstr "튀니지 아랍어"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "오프라인: 오프라인 사용을 위해 언어 팩 다운로드"
 
-#: src/i18n/messages.ts
-msgid "Telugu"
-msgstr "텔루구어"
-
-#: src/i18n/messages.ts
-msgid "Gangte"
-msgstr "강테어"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "번역된 찬양 나란히 표시"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Database updated"
 msgstr "데이터베이스가 업데이트되었습니다"
 
@@ -138,10 +86,6 @@ msgstr "찬양을 사용할 수 없습니다 - 인터넷에 연결하여 다시 
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "아쉽게도 저작권 문제로 이 찬양을 표시할 수 없습니다"
 
-#: src/i18n/messages.ts
-msgid "Hebrew"
-msgstr "히브리어"
-
 #: src/songbook-viewer.ts
 msgid "Translation of"
 msgstr "번역 원곡"
@@ -156,10 +100,6 @@ msgid "Copyright"
 msgstr "저작권"
 
 #: src/i18n/messages.ts
-msgid "Tatar"
-msgstr "타타르어"
-
-#: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "박자표"
 
@@ -167,21 +107,13 @@ msgstr "박자표"
 msgid "Set List"
 msgstr "세트 리스트"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "기타 코드 운지법 표시?"
 
 #: src/i18n/messages.ts
 msgid "Words"
 msgstr "가사"
-
-#: src/i18n/messages.ts
-msgid "Spanish"
-msgstr "스페인어"
-
-#: src/i18n/messages.ts
-msgid "Arabic (Latin script)"
-msgstr "아랍어 (문자: 로마자)"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -228,26 +160,10 @@ msgstr "매우 크게"
 msgid "Key"
 msgstr "조"
 
-#: src/i18n/messages.ts
-msgid "Urdu (Script: Latin)"
-msgstr "우르두어 (문자: 로마자)"
-
-#: src/i18n/messages.ts
-msgid "Song Info"
-msgstr "찬양 정보"
-
-#: src/i18n/messages.ts
-msgid "Arabic"
-msgstr "아랍어"
-
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "찬양집 선택"
-
-#: src/i18n/messages.ts
-msgid "Serbian"
-msgstr "세르비아어"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -256,13 +172,9 @@ msgstr "세르비아어"
 msgid "How do you want to share this?"
 msgstr "어떻게 공유하시겠습니까?"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
 msgstr "프로그램 사용 중 화면이 꺼지지 않도록 함"
-
-#: src/i18n/messages.ts
-msgid "Uyghur (Cyrillic script)"
-msgstr "위구르어 (문자: 키릴 문자)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -273,37 +185,9 @@ msgstr "보통"
 msgid "Switch Songs"
 msgstr "찬양 전환"
 
-#: src/i18n/messages.ts
-msgid "Armenian"
-msgstr "아르메니아어"
-
-#: src/i18n/messages.ts
-msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "크림 타타르어 (문자: 키릴 문자)"
-
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "검색 결과가 없습니다"
-
-#: src/i18n/messages.ts
-msgid "Southern Altai"
-msgstr "남부 알타이어"
-
-#: src/i18n/messages.ts
-msgid "Udi"
-msgstr "우디어"
-
-#: src/i18n/messages.ts
-msgid "Udmurt"
-msgstr "우드무르트어"
-
-#: src/i18n/messages.ts
-msgid "Kyrgyz"
-msgstr "키르기스어"
-
-#: src/i18n/messages.ts
-msgid "Indonesian"
-msgstr "인도네시아어"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -313,10 +197,6 @@ msgstr "문제가 발생했습니다. 다시 시도하거나 문제가 계속되
 #: src/i18n/messages.ts
 msgid "Ti"
 msgstr "시"
-
-#: src/i18n/messages.ts
-msgid "Tabasaran"
-msgstr "타바사란어"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -348,17 +228,9 @@ msgstr "https://worshipleaderapp.com에서 인쇄함"
 msgid "All Languages"
 msgstr "모든 언어"
 
-#: src/i18n/messages.ts
-msgid "Greek"
-msgstr "그리스어"
-
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
 msgstr "다운로드할 찬양 데이터베이스를 하나 이상 선택하세요"
-
-#: src/i18n/messages.ts
-msgid "German"
-msgstr "독일어"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -383,18 +255,6 @@ msgstr "인기순"
 msgid "Previous"
 msgstr "이전"
 
-#: src/i18n/messages.ts
-msgid "Shughni"
-msgstr "슈그니어"
-
-#: src/i18n/messages.ts
-msgid "Dari"
-msgstr "다리어"
-
-#: src/i18n/messages.ts
-msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "쿠르드어 (문자: 아랍 문자)"
-
 #: src/page/sharer.tsx
 msgid "Facebook"
 msgstr "Facebook"
@@ -412,16 +272,12 @@ msgstr "번역 {count}개 모두 보기"
 msgid "Clear text"
 msgstr "텍스트 지우기"
 
-#: src/i18n/messages.ts
-msgid "Berom"
-msgstr "베롬어"
-
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
 msgstr "없음"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Link copied"
 msgstr "링크가 복사되었습니다"
 
@@ -433,14 +289,6 @@ msgstr "즐겨찾기만"
 msgid "Index"
 msgstr "색인"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Latin Script)"
-msgstr "카자흐어 (문자: 로마자)"
-
-#: src/i18n/messages.ts
-msgid "Azeri (Cyrillic script)"
-msgstr "아제르바이잔어 (문자: 키릴 문자)"
-
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "가사와 코드"
@@ -449,28 +297,11 @@ msgstr "가사와 코드"
 msgid "Present"
 msgstr "표시"
 
-#: src/i18n/messages.ts
-msgid "Kazakh"
-msgstr "카자흐어"
-
-#: src/i18n/messages.ts
-msgid "Zaza"
-msgstr "자자어"
-
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "정렬"
 
-#: src/i18n/messages.ts
-msgid "Tamil"
-msgstr "타밀어"
-
-#: src/i18n/messages.ts
-msgid "Yoruba"
-msgstr "요루바어"
-
 #: src/component/container.tsx
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -505,14 +336,11 @@ msgstr "네이티브 앱 사용 가능"
 msgid "Most Viewed By Me"
 msgstr "내가 가장 많이 본 순"
 
-#: src/i18n/messages.ts
-msgid "Kazakh (Arabic script)"
-msgstr "카자흐어 (문자: 아랍 문자)"
-
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "찬양 제목"
 
+#: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
 msgid "Music"
 msgstr "음악"
@@ -529,31 +357,10 @@ msgstr "세트의 사본을 공유하시겠습니까, 아니면 회원님만 변
 msgid "Mi"
 msgstr "미"
 
-#: src/i18n/messages.ts
-msgid "Kokborok"
-msgstr "콕보록어"
-
-#: src/i18n/messages.ts
-msgid "Balkan Romani"
-msgstr "발칸 로마니어"
-
-#: src/i18n/messages.ts
-msgid "Turkish (Cyrillic script)"
-msgstr "터키어 (문자: 키릴 문자)"
-
-#: src/i18n/messages.ts
-msgid "Chinese"
-msgstr "중국어"
-
-#: src/i18n/messages.ts
-msgid "Korean"
-msgstr "한국어"
-
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "곡의 조 색인 포함"
 
-#: src/i18n/messages.ts
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -562,10 +369,6 @@ msgstr "찬양 수정"
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
 msgstr "찬양 언어 업데이트"
-
-#: src/i18n/messages.ts
-msgid "Komi"
-msgstr "코미어"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -580,18 +383,6 @@ msgstr "작사 및 작곡"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "아래 찬양을 수정하거나 직접 작성한 찬양을 추가한 후 '업로드' 버튼을 클릭하세요. MP3 파일이 있으시면 <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>으로 이메일로 보내 주세요."
 
-#: src/i18n/messages.ts
-msgid "Cebuano"
-msgstr "세부아노어"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Cyrillic script)"
-msgstr "우즈베크어 (문자: 키릴 문자)"
-
-#: src/i18n/messages.ts
-msgid "Kurdish"
-msgstr "쿠르드어"
-
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "세트에 찬양 추가"
@@ -604,19 +395,11 @@ msgstr "사본 공유"
 msgid "Live Set"
 msgstr "라이브 세트"
 
-#: src/i18n/messages.ts
-msgid "Ganda"
-msgstr "간다어"
-
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "뒤로"
-
-#: src/i18n/messages.ts
-msgid "Mwaghavuul"
-msgstr "므와가불어"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -634,15 +417,11 @@ msgstr "단"
 msgid "Contact"
 msgstr "연락처"
 
-#: src/i18n/messages.ts
-msgid "Persian"
-msgstr "페르시아어"
-
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "기기 모드 기본값"
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "제목이 더 넓게 보이도록 상단 버튼 텍스트 숨기기"
 
@@ -660,11 +439,7 @@ msgstr "찬양집 인쇄"
 msgid "Large"
 msgstr "크게"
 
-#: src/i18n/messages.ts
-msgid "Bashkir"
-msgstr "바슈키르어"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Translations"
 msgstr "번역"
 
@@ -672,25 +447,9 @@ msgstr "번역"
 msgid "Sort Order: Default"
 msgstr "정렬 순서: 기본"
 
-#: src/i18n/messages.ts
-msgid "Bulgarian"
-msgstr "불가리아어"
-
-#: src/i18n/messages.ts
-msgid "Dutch"
-msgstr "네덜란드어"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "찬양 목록에 조, 박자표, 템포 표시"
-
-#: src/i18n/messages.ts
-msgid "Turkish"
-msgstr "터키어"
-
-#: src/i18n/messages.ts
-msgid "Estonian"
-msgstr "에스토니아어"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
@@ -701,37 +460,17 @@ msgstr "Worship Leader에 오신 것을 환영합니다. 각 페이지 화면 �
 msgid "Year written"
 msgstr "작곡 연도"
 
-#: src/i18n/messages.ts
-msgid "Malagasy"
-msgstr "말라가시어"
-
-#: src/i18n/messages.ts
-msgid "Italian"
-msgstr "이탈리아어"
-
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "표시 기기 선택"
 
-#: src/i18n/messages.ts
-msgid "English"
-msgstr "영어"
-
-#: src/i18n/messages.ts
+#: src/component/lock-screen.tsx
 msgid "Initializing..."
 msgstr "초기화 중..."
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Cyrillic script)"
-msgstr "투르크멘어 (문자: 키릴 문자)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "제목"
-
-#: src/i18n/messages.ts
-msgid "Hungarian"
-msgstr "헝가리어"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -742,16 +481,8 @@ msgid "Add in song translations?"
 msgstr "찬양 번역도 추가?"
 
 #: src/i18n/messages.ts
-msgid "Portuguese"
-msgstr "포르투갈어"
-
-#: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "편곡"
-
-#: src/i18n/messages.ts
-msgid "Hausa"
-msgstr "하우사어"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -765,7 +496,7 @@ msgid "Download"
 msgstr "다운로드"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Select Key"
 msgstr "조 선택"
 
@@ -779,18 +510,6 @@ msgstr "세트"
 msgid "Include Chords?"
 msgstr "코드 포함?"
 
-#: src/i18n/messages.ts
-msgid "Russian"
-msgstr "러시아어"
-
-#: src/i18n/messages.ts
-msgid "Mongolian (Traditional)"
-msgstr "몽골어 (문자: 몽골 문자)"
-
-#: src/i18n/messages.ts
-msgid "French"
-msgstr "프랑스어"
-
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "찬양 데이터베이스"
@@ -800,7 +519,6 @@ msgid "Below, you can choose the language you would like to use the app in."
 msgstr "아래에서 앱에서 사용할 언어를 선택할 수 있습니다."
 
 #: src/component/songinfo-sidebar.tsx
-#: src/i18n/messages.ts
 msgid "Albums"
 msgstr "앨범"
 
@@ -808,7 +526,7 @@ msgstr "앨범"
 msgid "Include Albums"
 msgstr "앨범 포함"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
 msgid "Song"
 msgstr "찬양"
 
@@ -820,42 +538,26 @@ msgstr "이메일"
 msgid "Include Translation Source Title"
 msgstr "번역 원곡 제목 포함"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "데이터베이스 업데이트에 실패했습니다. 인터넷 연결을 확인하세요"
 
-#: src/i18n/messages.ts
-msgid "Tajik"
-msgstr "타지크어"
-
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "기타 언어"
 
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "태그"
 
-#: src/i18n/messages.ts
-msgid "Belarusian"
-msgstr "벨라루스어"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "연주 녹음"
-
-#: src/i18n/messages.ts
-msgid "Slovak"
-msgstr "슬로바키아어"
-
-#: src/i18n/messages.ts
-msgid "Chinese (Pinyin)"
-msgstr "중국어 (병음)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -870,19 +572,7 @@ msgstr "찬양 새로고침"
 msgid "Include song IDs"
 msgstr "찬양 ID 포함"
 
-#: src/i18n/messages.ts
-msgid "Tajik (Script: Arabic)"
-msgstr "타지크어 (문자: 아랍 문자)"
-
-#: src/i18n/messages.ts
-msgid "Dungan"
-msgstr "둥간어"
-
-#: src/i18n/messages.ts
-msgid "Albanian"
-msgstr "알바니아어"
-
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "There was an error downloading this file"
 msgstr "이 파일을 다운로드하는 중 오류가 발생했습니다"
 
@@ -898,10 +588,6 @@ msgstr "찬양 복사"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "글꼴 크기"
-
-#: src/i18n/messages.ts
-msgid "Kayan"
-msgstr "카얀어"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -919,7 +605,7 @@ msgstr "번역이 아님"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "현재 책에 찬양이 없습니다. 목록에서 찬양을 이 영역으로 끌어다 놓아 추가하세요."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "솔페즈(도 레 미)로 코드 표시?"
 
@@ -928,11 +614,7 @@ msgstr "솔페즈(도 레 미)로 코드 표시?"
 msgid "A song from Worship Leader"
 msgstr "Worship Leader의 찬양"
 
-#: src/i18n/messages.ts
-msgid "Turkmen (Arabic script)"
-msgstr "투르크멘어 (문자: 아랍 문자)"
-
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "코드 표시?"
 
@@ -940,23 +622,16 @@ msgstr "코드 표시?"
 msgid "Show Lyrics and Chords"
 msgstr "가사와 코드 보기"
 
-#: src/i18n/messages.ts
-msgid "Kyrgyz (Arabic script)"
-msgstr "키르기스어 (문자: 아랍 문자)"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Videos"
 msgstr "영상"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "찬양 데이터베이스를 성공적으로 다운로드하고 설치했습니다"
 
-#: src/i18n/messages.ts
-msgid "Kara-Kalpak (Script: Latin)"
-msgstr "카라칼파크어 (문자: 로마자)"
-
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "사이드바 숨기기"
 
@@ -964,7 +639,7 @@ msgstr "사이드바 숨기기"
 msgid "Light mode"
 msgstr "라이트 모드"
 
-#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
 msgid "Show Sidebar"
 msgstr "사이드바 보기"
 
@@ -976,18 +651,10 @@ msgstr "ID"
 msgid "Do you really want to delete this set?"
 msgstr "이 세트를 정말로 삭제하시겠습니까?"
 
-#: src/i18n/messages.ts
-msgid "Mongolian"
-msgstr "몽골어"
-
 #: src/component/search-filters.tsx
-#: src/i18n/messages.ts
+#: src/component/songinfo-sidebar.tsx
 msgid "Song Recordings"
 msgstr "찬양 녹음"
-
-#: src/i18n/messages.ts
-msgid "Carpathian Romani"
-msgstr "카르파티아 로마니어"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1001,17 +668,9 @@ msgstr "앱 새로고침"
 msgid "VK"
 msgstr "VK"
 
-#: src/i18n/messages.ts
-msgid "Thai"
-msgstr "태국어"
-
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "이메일 주소"
-
-#: src/i18n/messages.ts
-msgid "Karachay-Balkar"
-msgstr "카라차이-발카르어"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1022,25 +681,13 @@ msgstr "SMS"
 msgid "Tempo"
 msgstr "템포"
 
-#: src/i18n/messages.ts
-msgid "Russian (Central Asia)"
-msgstr "러시아어 (중앙아시아)"
-
 #: src/component/container.tsx
 msgid "Song list"
 msgstr "찬양 목록"
 
-#: src/i18n/messages.ts
-msgid "Urdu"
-msgstr "우르두어"
-
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
-
-#: src/i18n/messages.ts
-msgid "Polish"
-msgstr "폴란드어"
 
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
@@ -1064,21 +711,9 @@ msgstr "가사 없음"
 msgid "Do"
 msgstr "도"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "This song is already in this set. Can't add a second time."
 msgstr "이 찬양은 이미 이 세트에 있습니다. 두 번 추가할 수 없습니다."
-
-#: src/i18n/messages.ts
-msgid "Swedish"
-msgstr "스웨덴어"
-
-#: src/i18n/messages.ts
-msgid "Uzbek (Latin script)"
-msgstr "우즈베크어 (문자: 로마자)"
-
-#: src/i18n/messages.ts
-msgid "Turkmen (Latin script)"
-msgstr "투르크멘어 (문자: 로마자)"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1087,10 +722,6 @@ msgstr "연결 오류"
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
 msgstr "두 번째 모니터 또는 무선 화면"
-
-#: src/i18n/messages.ts
-msgid "Romanian"
-msgstr "루마니아어"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
@@ -1102,25 +733,14 @@ msgstr "초기화 데이터를 가져오는 중 오류가 발생했습니다. �
 msgid "Choose Song Languages"
 msgstr "찬양 언어 선택"
 
-#: src/i18n/messages.ts
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "상세 정보"
 
-#: src/i18n/messages.ts
-msgid "Finnish"
-msgstr "핀란드어"
-
-#: src/i18n/messages.ts
-msgid "Irigwe"
-msgstr "이리그웨어"
-
-#: src/i18n/messages.ts
+#: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "반음 단위로 조 변경"
-
-#: src/i18n/messages.ts
-msgid "Talysh"
-msgstr "탈리쉬어"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1129,10 +749,6 @@ msgstr "찬양 글꼴 크기"
 #: src/page/native-prompter.tsx
 msgid "Download App"
 msgstr "앱 다운로드"
-
-#: src/i18n/messages.ts
-msgid "Ukrainian"
-msgstr "우크라이나어"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1146,17 +762,13 @@ msgstr "언어"
 msgid "Create and add song to set"
 msgstr "찬양을 만들어 세트에 추가"
 
-#: src/i18n/messages.ts
+#: src/component/notification.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "감사합니다! 찬양이 제출되었습니다. 데이터베이스에 추가될 때까지 하루 이틀 정도 기다려 주세요."
 
-#: src/i18n/messages.ts
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "가사 표시? (휴대전화 검사가 이루어질 수 있는 국가의 사용자를 위한 보안 조치)"
-
-#: src/i18n/messages.ts
-msgid "Czech"
-msgstr "체코어"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
@@ -1166,10 +778,6 @@ msgstr "{total}개 중 {first}–{last} 표시 중"
 msgid "Source"
 msgstr "출처"
 
-#: src/i18n/messages.ts
-msgid "Purvanchali (Bhojpuri)"
-msgstr "푸르반찰리어 (보즈푸리어)"
-
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
 msgid "Chords"
@@ -1178,10 +786,6 @@ msgstr "코드"
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "이 모니터"
-
-#: src/i18n/messages.ts
-msgid "Avaric"
-msgstr "아바르어"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1195,20 +799,12 @@ msgstr "찬양을 제출할 수 없습니다 - 인터넷에 연결되어 있습�
 msgid "Most Recently Updated"
 msgstr "최근에 수정된 순"
 
-#: src/i18n/messages.ts
-msgid "Gagauz"
-msgstr "가가우스어"
-
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
 msgstr "계속"
-
-#: src/i18n/messages.ts
-msgid "Hakha Chin"
-msgstr "하카어"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1218,11 +814,6 @@ msgstr "세트 공유"
 msgid "Show Sheet Music"
 msgstr "악보 보기"
 
-#: src/i18n/messages.ts
-msgid "Pashto"
-msgstr "파슈토어"
-
-#: src/i18n/messages.ts
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "세트 나가기"
@@ -1251,10 +842,6 @@ msgstr "검색 옵션 더 보기"
 msgid "Very Small"
 msgstr "매우 작게"
 
-#: src/i18n/messages.ts
-msgid "Ishkashimi"
-msgstr "이슈카시미어"
-
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "다크 모드"
@@ -1263,14 +850,9 @@ msgstr "다크 모드"
 msgid "Index of Song Keys"
 msgstr "곡의 조 색인"
 
-#: src/i18n/messages.ts
 #: src/page/settings.tsx
 msgid "Chord colour"
 msgstr "코드 색상"
-
-#: src/i18n/messages.ts
-msgid "Buriat"
-msgstr "부랴트어"
 
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
@@ -1281,21 +863,9 @@ msgstr "성경 구절"
 msgid "Share Live Set"
 msgstr "라이브 세트 공유"
 
-#: src/i18n/messages.ts
-msgid "Kabardian"
-msgstr "카바르디어"
-
-#: src/i18n/messages.ts
-msgid "Swahili"
-msgstr "스와힐리어"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
 msgstr "평점"
-
-#: src/i18n/messages.ts
-msgid "Tuvinian"
-msgstr "투바어"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -1303,10 +873,6 @@ msgstr "투바어"
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "공유"
-
-#: src/i18n/messages.ts
-msgid "Georgian (Script: Latin)"
-msgstr "조지아어 (문자: 로마자)"
 
 #: src/component/alert.tsx
 msgid "OK"
@@ -1325,17 +891,9 @@ msgid "Search by title, phrase or song number"
 msgstr "제목, 가사 또는 곡 번호로 검색"
 
 #: src/i18n/messages.ts
-msgid "Kara-Kalpak"
-msgstr "카라칼파크어"
-
-#: src/i18n/messages.ts
 msgid "La"
 msgstr "라"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "작사·작곡가 포함"
-
-#: src/i18n/messages.ts
-msgid "Igbo"
-msgstr "이그보어"

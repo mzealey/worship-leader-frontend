@@ -14,7 +14,7 @@ import { file_feedback, song_feedback } from '../feedback';
 import { try_window_open_download } from '../file-download-utils';
 import { set_filter_source } from '../filter-sources';
 import { API_HOST } from '../globals';
-import { lang_name, section_title, song_info_label } from '../i18n';
+import { lang_name, song_info_label } from '../i18n';
 
 import { persistentStorage } from '../persistent-storage.es5';
 import { set_search_text } from '../search';
@@ -178,7 +178,7 @@ const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false
 
     const toggle_collapse = () => set_collapse(!collapsed);
 
-    const titleText = title === '' ? undefined : section_title(title || section);
+    const titleText = title || undefined;
 
     // TODO: In most cases only need to render children if not collapsed
     return (
@@ -294,7 +294,7 @@ function AlbumEntry({ lang, album_song, on_filter_change }: { lang: string; albu
 const AlbumSection = ({ song, on_filter_change }: { song: Song; on_filter_change: () => void }) => {
     const albums = song.albums || [];
     return (
-        <SidebarHeader section="albums" count={albums.length} noPrint>
+        <SidebarHeader section="albums" title={t`Albums`} count={albums.length} noPrint>
             {albums.map((album_song, idx) => (
                 <AlbumEntry key={idx} album_song={album_song} lang={song.lang} on_filter_change={on_filter_change} />
             ))}
@@ -477,7 +477,7 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
     }, [on_filter_change, song]);
 
     return (
-        <SidebarHeader section="song-info" title="details" partialDisplay>
+        <SidebarHeader section="song-info" title={t`Details`} partialDisplay>
             <div>
                 {info_render}
                 {song.year ? <InfoLine label={t`Year written`}>{song.year}</InfoLine> : null}
@@ -508,7 +508,7 @@ const RelatedSongs = ({ related_songs, lang }: { related_songs: SongShortData[];
     if (display_songs.length + 1 >= songs.length) display_songs = songs;
 
     return (
-        <SidebarHeader section="translations" count={songs.length} noPrint>
+        <SidebarHeader section="translations" title={t`Translations`} count={songs.length} noPrint>
             <List disablePadding>
                 {display_songs.map((song, idx) => (
                     <SongListLink withStripe={idx % 2 == 0} key={song.id} song={song} prefix={lang_name(song.lang) + ': '} />
@@ -622,7 +622,7 @@ export const SongInfoSide = ({
             <SongInfoSection song={song} on_filter_change={on_filter_change} />
 
             {song.tags.length > 0 && (
-                <SidebarHeader section="tags" title="tag_str" count={song.tags.length} noPrint>
+                <SidebarHeader section="tags" title={t`Tags`} count={song.tags.length} noPrint>
                     <TagsSection tags={song.tags} on_filter_change={on_filter_change} />
                 </SidebarHeader>
             )}
@@ -632,13 +632,13 @@ export const SongInfoSide = ({
             {sections['mp3-words'].length + sections['mp3-instrumentals'].length > 0 && <div ref={(e: HTMLDivElement) => update_item_refs('music', e)} />}
 
             {sections['mp3-words'].length > 0 && (
-                <SidebarHeader section="mp3" noPrint title="listen_words" icon={Icon.SymbolHasMP3} count={sections['mp3-words'].length}>
+                <SidebarHeader section="mp3" noPrint title={t`Song Recordings`} icon={Icon.SymbolHasMP3} count={sections['mp3-words'].length}>
                     <AudioSectionEntries items={sections['mp3-words']} />
                 </SidebarHeader>
             )}
 
             {sections['mp3-instrumentals'].length > 0 && (
-                <SidebarHeader section="mp3" noPrint title="listen_instrumentals" icon={Icon.SymbolHasMP3}>
+                <SidebarHeader section="mp3" noPrint title={t`Instrumental Recordings`} icon={Icon.SymbolHasMP3}>
                     <AudioSectionEntries items={sections['mp3-instrumentals']} />
                 </SidebarHeader>
             )}
@@ -646,14 +646,14 @@ export const SongInfoSide = ({
             {sections['videos'].length > 0 && (
                 <>
                     <div ref={(e: HTMLDivElement) => update_item_refs('videos', e)} />
-                    <SidebarHeader section="videos" noPrint oneLine count={sections.videos.length} icon={Icon.Video}>
+                    <SidebarHeader section="videos" title={t`Videos`} noPrint oneLine count={sections.videos.length} icon={Icon.Video}>
                         <VideoSection items={sections.videos} />
                     </SidebarHeader>
                 </>
             )}
 
             {sections['sheet-music'].length > 0 && (
-                <SidebarHeader noPrint section="sheet-music" title="sheet_music" count={sections['sheet-music'].length} oneLine>
+                <SidebarHeader noPrint section="sheet-music" title={t`Sheet Music`} count={sections['sheet-music'].length} oneLine>
                     <SheetMusicSection items={sections['sheet-music']} />
                 </SidebarHeader>
             )}
