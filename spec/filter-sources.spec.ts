@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // Mock dependencies - need to be set up before imports
 const mockUpdateSourceFilter = vi.fn();
 const mockResetSourceFilter = vi.fn();
+const mockSetFiltersAndSources = vi.fn();
+const { mockForceSongListPage } = vi.hoisted(() => ({ mockForceSongListPage: vi.fn() }));
 let mockSources = {};
 
 vi.mock('../src/db-search', async () => {
@@ -14,12 +16,17 @@ vi.mock('../src/db-search', async () => {
                 sources: mockSources,
                 updateSourceFilter: mockUpdateSourceFilter,
                 resetSourceFilter: mockResetSourceFilter,
+                setFiltersAndSources: mockSetFiltersAndSources,
             }),
             setState: vi.fn(),
             subscribe: vi.fn(),
         },
     };
 });
+
+vi.mock('../src/navigation', () => ({
+    force_song_list_page: mockForceSongListPage,
+}));
 
 vi.mock('../src/persistent-storage.es5', () => ({
     persistentStorage: {
@@ -31,7 +38,7 @@ vi.mock('../src/persistent-storage.es5', () => ({
 }));
 
 // Import after mocks are set up
-import { toggle_filter_source } from '../src/filter-sources';
+import { set_filter_source, toggle_filter_source } from '../src/filter-sources';
 
 describe('filter-sources', function () {
     beforeEach(async function () {
@@ -115,6 +122,34 @@ describe('filter-sources', function () {
             expect(mockUpdateSourceFilter).toHaveBeenNthCalledWith(2, {
                 200: 1,
             });
+        });
+    });
+
+    describe('set_filter_source', function () {
+        it('clears search text and other sources and selects the source', function () {
+            mockSources = { 100: 1 };
+
+            set_filter_source(123);
+
+            expect(mockSetFiltersAndSources).toHaveBeenCalledWith({ search: '' }, { 123: 1 });
+            expect(mockForceSongListPage).toHaveBeenCalledTimes(1);
+        });
+
+        it('clears the source when it is already selected', function () {
+            mockSources = { 123: 1 };
+
+            set_filter_source(123);
+
+            expect(mockSetFiltersAndSources).toHaveBeenCalledWith({ search: '' }, {});
+            expect(mockForceSongListPage).toHaveBeenCalledTimes(1);
+        });
+
+        it('allows forcing the source on', function () {
+            mockSources = { 123: 1 };
+
+            set_filter_source(123, true);
+
+            expect(mockSetFiltersAndSources).toHaveBeenCalledWith({ search: '' }, { 123: 1 });
         });
     });
 });

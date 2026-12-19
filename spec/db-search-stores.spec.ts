@@ -39,6 +39,13 @@ describe('db-search stores', () => {
             expect(useSearchStore.getState().filters.search).toBe('test');
         });
 
+        it('setFiltersAndSources replaces filters and sources together', () => {
+            useSearchStore.getState().updateSourceFilter({ 2: 1 });
+            useSearchStore.getState().setFiltersAndSources({ search: '' }, { 1: 1 });
+            expect(useSearchStore.getState().filters.search).toBe('');
+            expect(useSearchStore.getState().sources).toEqual({ 1: 1 });
+        });
+
         it('updateSourceFilter sets sources', () => {
             useSearchStore.getState().updateSourceFilter({ 1: 1 });
             expect(useSearchStore.getState().sources[1]).toBe(1);

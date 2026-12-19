@@ -279,6 +279,7 @@ export const SongPageSidebar = ({ active_song_id }: { active_song_id: number }) 
 
     return (
         <Box
+            id="sidebar"
             sx={(theme) => ({
                 position: 'fixed',
                 display: 'flex',

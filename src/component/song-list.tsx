@@ -20,7 +20,7 @@ import unknown_album_icon from '../../img/unknown_album_icon.png';
 import { DB, on_db_languages_update } from '../db';
 import { DBSearch, useSearchStore, useSongListStore } from '../db-search';
 import { FAVOURITE_DB, useFavouriteVersion } from '../favourite-db';
-import { toggle_filter_source } from '../filter-sources';
+import { set_filter_source } from '../filter-sources';
 import { useAppLang, useTranslation } from '../langpack';
 import { DialogAddToSet } from '../page/add-to-set';
 import { react_get_text } from '../react-get-text';
@@ -273,7 +273,7 @@ interface SongSourceMetaLinkProps {
 }
 
 function SongSourceMetaLink({ meta }: SongSourceMetaLinkProps) {
-    const onclick = () => toggle_filter_source(meta.id, true, true);
+    const onclick = () => set_filter_source(meta.id);
 
     return (
         <ListItem

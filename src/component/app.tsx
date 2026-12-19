@@ -8,6 +8,7 @@ import { get_db_chosen_langs, save_db_chosen_langs } from '../db/common';
 import { is_firsttime } from '../globals';
 import { get_app_languages } from '../langdetect.es5';
 import { useAppLang } from '../langpack';
+import { set_navigator } from '../navigation';
 import { PageDbLangs } from '../page/db-langs';
 import { PageFirsttimeWelcome } from '../page/firsttime-welcome';
 import { routes } from '../routes';
@@ -155,6 +156,11 @@ export const App = () => {
 
 function AppRouter() {
     const router = useMemo(() => createHashRouter(routes), []);
+
+    useEffect(() => {
+        set_navigator((to) => router.navigate(to));
+        return () => set_navigator(undefined);
+    }, [router]);
 
     return (
         <>

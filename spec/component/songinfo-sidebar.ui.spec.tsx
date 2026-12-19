@@ -8,6 +8,8 @@ let PrintCapoDisplay: typeof import('../../src/component/songinfo-sidebar').Prin
 let SongTopInfoSection: typeof import('../../src/component/songinfo-sidebar').SongTopInfoSection;
 let FavouriteButton: typeof import('../../src/component/songinfo-sidebar').FavouriteButton;
 let SongInfoSide: typeof import('../../src/component/songinfo-sidebar').SongInfoSide;
+const setFilterSourceMock = vi.fn();
+const setSearchTextMock = vi.fn();
 
 function setupStandardMocks() {
     vi.doMock('../../src/event-socket', createEventSocketMock);
@@ -30,7 +32,7 @@ function setupStandardMocks() {
         get_downloaded_file: vi.fn(),
         is_local_url_allowed: () => false,
     }));
-    vi.doMock('../../src/filter-sources', () => ({ toggle_filter_source: vi.fn() }));
+    vi.doMock('../../src/filter-sources', () => ({ toggle_filter_source: vi.fn(), set_filter_source: setFilterSourceMock }));
     vi.doMock('../../src/globals', () => ({ API_HOST: '', DEBUG: false }));
     vi.doMock('../../src/langpack', createLangpackMock);
     vi.doMock('../../src/settings-store', () => ({
@@ -47,7 +49,7 @@ function setupStandardMocks() {
             setObj: vi.fn(),
         },
     }));
-    vi.doMock('../../src/search', () => ({ set_search_text: vi.fn() }));
+    vi.doMock('../../src/search', () => ({ set_search_text: setSearchTextMock }));
     vi.doMock('../../src/solfege-util', () => ({ maybe_convert_solfege: (s: string) => s }));
     vi.doMock('../../src/util', () => ({
         format_string: (s: string, ...args: string[]) => {
@@ -329,6 +331,28 @@ describe('SongInfoSide', () => {
         renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={songWithTags as any} on_filter_change={vi.fn()} />);
 
         expect(screen.getByTestId('tags-section')).toBeInTheDocument();
+    });
+
+    it('filters by source and album links and searches for author links', () => {
+        const on_filter_change = vi.fn();
+        const songWithLinks = {
+            ...baseSong,
+            sources: [{ id: 5, name: 'Test Source', number: 1 }],
+            albums: [{ album: { id: 7, title: 'Test Album' }, track: 1 }],
+            info: [{ type: 'words', value: 'Test Author' }],
+        };
+
+        renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={songWithLinks as any} on_filter_change={on_filter_change} />);
+
+        fireEvent.click(screen.getByText('Test Source'));
+        expect(setFilterSourceMock).toHaveBeenCalledWith(5);
+
+        fireEvent.click(screen.getByText(/Test Album/));
+        expect(setSearchTextMock).toHaveBeenCalledWith('album_id=7');
+
+        fireEvent.click(screen.getByText('Test Author'));
+        expect(setSearchTextMock).toHaveBeenCalledWith('Test Author');
+        expect(on_filter_change).toHaveBeenCalledTimes(3);
     });
 });
 

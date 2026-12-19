@@ -1,6 +1,11 @@
+import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { renderWithRouter } from '../helpers/render';
+
+const setFilterSourceMock = vi.fn();
+const setSearchTextMock = vi.fn();
+let mockItems: any[] = [];
 
 let SongList: typeof import('../../src/component/song-list').SongList;
 let SongListLink: typeof import('../../src/component/song-list').SongListLink;
@@ -10,6 +15,7 @@ describe('song-list', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        mockItems = [];
 
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/db', () => ({
@@ -45,12 +51,12 @@ describe('song-list', () => {
                 ),
                 useSongListStore: Object.assign(
                     vi.fn((selector: (...args: any[]) => any) => {
-                        const state = { items: [], requested_items: undefined, pager: undefined };
+                        const state = { items: mockItems, requested_items: undefined, pager: undefined };
                         return typeof selector === 'function' ? selector(state) : state;
                     }),
                     {
                         getState: () => ({
-                            items: [],
+                            items: mockItems,
                             requested_items: undefined,
                             pager: undefined,
                             setSongList: vi.fn(),
@@ -89,9 +95,10 @@ describe('song-list', () => {
         }));
         vi.doMock('../../src/filter-sources', () => ({
             toggle_filter_source: vi.fn(),
+            set_filter_source: setFilterSourceMock,
         }));
         vi.doMock('../../src/search', () => ({
-            set_search_text: vi.fn(),
+            set_search_text: setSearchTextMock,
         }));
         vi.doMock('../../src/page/add-to-set', () => ({
             DialogAddToSet: () => <div data-testid="add-to-set" />,
@@ -133,6 +140,24 @@ describe('song-list', () => {
         it('renders without crashing', () => {
             renderWithRouter(<SongList container={document} />);
             expect(document.body).toBeInTheDocument();
+        });
+
+        it('filters by a source meta link', () => {
+            mockItems = [{ _type: 'song_source', id: 7, name: 'Test Source', abbreviation: 'TS', lang: 'en' }];
+            renderWithRouter(<SongList container={document} />);
+
+            fireEvent.click(screen.getByText(/Test Source/));
+
+            expect(setFilterSourceMock).toHaveBeenCalledWith(7);
+        });
+
+        it('searches by an album meta link', () => {
+            mockItems = [{ _type: 'album', id: 9, title: 'Test Album', lang: 'en' }];
+            renderWithRouter(<SongList container={document} />);
+
+            fireEvent.click(screen.getByText('Test Album'));
+
+            expect(setSearchTextMock).toHaveBeenCalledWith('album_id=9');
         });
     });
 });

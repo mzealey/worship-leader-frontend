@@ -3,6 +3,11 @@ import { set_search_text } from '../src/search';
 
 // Mock db-search store
 const mockSetFilters = vi.fn();
+const { mockForceSongListPage } = vi.hoisted(() => ({ mockForceSongListPage: vi.fn() }));
+vi.mock('../src/navigation', () => ({
+    force_song_list_page: mockForceSongListPage,
+}));
+
 vi.mock('../src/db-search', async () => {
     const actual = (await vi.importActual('../src/db-search')) as Record<string, unknown>;
     return {
@@ -32,6 +37,7 @@ describe('search', function () {
             expect(mockSetFilters).toHaveBeenCalledWith({
                 search: 'amazing grace',
             });
+            expect(mockForceSongListPage).toHaveBeenCalledTimes(1);
         });
 
         it('handles empty search text', function () {

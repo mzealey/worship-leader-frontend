@@ -57,6 +57,7 @@ interface SearchStore {
     search_stamp: number;
 
     setFilters: (filters: Partial<SearchFiltersState>) => void;
+    setFiltersAndSources: (filters: Partial<SearchFiltersState>, sources: SourceFilterMap) => void;
     updateSourceFilter: (sources: SourceFilterMap) => void;
     resetSourceFilter: () => void;
     updateTagFilter: (tags: TagFilterMap) => void;
@@ -82,6 +83,16 @@ export const useSearchStore = create<SearchStore>((set) => ({
         }));
         if (filters.lang) persistentStorage.set('filter-language', filters.lang);
         if (filters.order_by) persistentStorage.set('order-by', filters.order_by);
+    },
+    setFiltersAndSources: (filters, sources) => {
+        const newSources = { ...sources };
+        set((state) => ({
+            filters: { ...state.filters, ...filters },
+            sources: newSources,
+        }));
+        if (filters.lang) persistentStorage.set('filter-language', filters.lang);
+        if (filters.order_by) persistentStorage.set('order-by', filters.order_by);
+        persistentStorage.setObj('source-select', newSources);
     },
     updateSourceFilter: (sources) =>
         set((state) => {

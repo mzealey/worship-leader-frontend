@@ -11,7 +11,7 @@ import { eventSocket } from '../event-socket';
 import { FAVOURITE_DB } from '../favourite-db';
 import { file_feedback, song_feedback } from '../feedback';
 import { try_window_open_download } from '../file-download-utils';
-import { toggle_filter_source } from '../filter-sources';
+import { set_filter_source } from '../filter-sources';
 import { API_HOST } from '../globals';
 import { useTranslation } from '../langpack';
 import { persistentStorage } from '../persistent-storage.es5';
@@ -438,7 +438,7 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                             <Box
                                 component="a"
                                 onClick={() => {
-                                    toggle_filter_source(source.id, true, true);
+                                    set_filter_source(source.id);
                                     on_filter_change();
                                 }}
                                 sx={{
