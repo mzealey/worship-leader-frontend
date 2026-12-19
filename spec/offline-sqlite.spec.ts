@@ -610,10 +610,48 @@ describe('OfflineSQLiteDB', () => {
         });
 
         it('get_song with fallback fetches song not in loaded language from server', async () => {
-            //vi.unstubAllGlobals();
+            const serverSong = {
+                id: 689,
+                lang: 'tr',
+                title: 'Sakin Gece! Kutsal Gece!',
+                source_title: '',
+                songxml: '<verse>Sakin gece, kutsal gece</verse>',
+                songkey: 'A',
+                capo: 0,
+                alternative_titles: [],
+                related_songs: [],
+                info: [],
+                files: [],
+                song_usage: 100,
+                rating: 5,
+                real_song_usage: 50,
+                song_ts: Date.now(),
+                search_title: 'sakin gece kutsal gece',
+                search_text: 'sakin gece kutsal gece',
+                search_meta: '',
+                sort_title: 'sakin gece kutsal gece',
+                is_original: 0,
+                copyright_restricted: 0,
+                year: 0,
+                sources: [],
+                tags: [],
+                albums: [],
+            };
+            const fetchMock = vi.fn(async (url: string) => {
+                expect(url).toContain('/api/get');
+                expect(url).toContain('id=689');
+                return {
+                    json: () => Promise.resolve({ data: [serverSong] }),
+                    ok: true,
+                    headers: { get: () => 100 },
+                    body: { getReader: () => ({ read: () => Promise.resolve({ done: true }) }) },
+                };
+            });
+            vi.stubGlobal('fetch', fetchMock);
 
             const song = await testDB.get_song(689, true);
 
+            expect(fetchMock).toHaveBeenCalledTimes(1);
             expect(song).not.toBeNull();
             expect(song!.id).toBe(689);
             expect(song!.lang).toBe('tr');
