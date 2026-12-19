@@ -7,3 +7,6 @@ node_modules/
 /song_templ.j2.html
 
 /.playwright-mcp/
+
+/sync-live.sh
+/prompts/
