@@ -7,7 +7,7 @@ import { viteCommonjs } from '@originjs/vite-plugin-commonjs';
 import legacy from '@vitejs/plugin-legacy';
 import react from '@vitejs/plugin-react';
 import { execSync } from 'child_process';
-import { copyFileSync } from 'fs';
+import { copyFileSync, existsSync, renameSync } from 'fs';
 import { defineConfig, type PluginOption, type UserConfig } from 'vite';
 import { DynamicPublicDirectory } from 'vite-multiple-assets';
 import circleDependency from 'vite-plugin-circular-dependency';
@@ -153,10 +153,13 @@ export default defineConfig(({ command, mode }) => {
         if (is_production && build_type == 'www') {
             // The html templater is not great but it's the best we have. Seems like it cannot support multiple outputs
             // from the same template for some reason so we have to hack-copy the file.
-            copyFileSync('index.html', 'song_templ.tt.html');
+            // Vite only treats .html inputs as HTML, so build an intermediate .html file and rename it to the final
+            // Jinja2 template name once written (see the post-build plugin below).
+            const song_template_source = 'song_templ.j2.html';
+            copyFileSync('index.html', song_template_source);
             html_pages.push({
-                filename: 'song_templ.tt.html',
-                template: 'song_templ.tt.html',
+                filename: song_template_source,
+                template: song_template_source,
                 injectOptions: {
                     data: {
                         htmlWebpackPlugin: {
@@ -166,6 +169,16 @@ export default defineConfig(({ command, mode }) => {
                             },
                         },
                     },
+                },
+            });
+            config.plugins.push({
+                name: 'rename-song-template',
+                apply: 'build',
+                enforce: 'post',
+                writeBundle(options) {
+                    const dir = options.dir ?? config.build.outDir;
+                    const built = `${dir}/song_templ.j2.html`;
+                    if (existsSync(built)) renameSync(built, `${dir}/song_templ.j2`);
                 },
             });
 

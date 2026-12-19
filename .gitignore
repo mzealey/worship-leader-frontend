@@ -4,6 +4,6 @@ node_modules/
 /test-results/
 
 /build/
-/song_templ.tt.html
+/song_templ.j2.html
 
 /.playwright-mcp/

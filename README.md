@@ -79,6 +79,8 @@ write tests and proper documentation.
 # Other notes
 
 - Static files can be placed in `public/all` for all builds, or `public/<build type>` directories to be copied over.
+- The production `www` build generates `song_templ.j2`, a Jinja2 template used by the Python backend to
+  server-render public song pages with lyrics, metadata and JSON-LD. Other build variants remain pure SPAs.
 - You can change copyright restriction settings by typing nocopyright / forcecopyright in the search box
 
 ## Custom fonts

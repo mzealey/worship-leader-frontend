@@ -48,49 +48,53 @@
             }
         </script>
         <% } %> <% if( htmlWebpackPlugin.options.build == 'live' ) { %>
-        <meta name="description" content="[% song.songxml.to_lyrics | html %]" />
+        <meta name="description" content="{{ lyrics_text }}" />
 
-        <meta property="og:url" content="[% our_url %]" />
+        <meta property="og:url" content="{{ our_url }}" />
         <meta property="og:type" content="music.song" />
-        <meta property="og:title" content="[% song.title | html %]" />
-        <meta property="og:description" content="[% song.songxml.to_lyrics | html %]" />
-        <meta vite-ignore property="og:image" content="https://songs.worshipleaderapp.com/splashscreens/[% short_locale | html %].jpg" />
+        <meta property="og:title" content="{{ song.title if song else '' }}" />
+        <meta property="og:description" content="{{ lyrics_text }}" />
+        <meta vite-ignore property="og:image" content="https://songs.worshipleaderapp.com/splashscreens/{{ short_locale }}.jpg" />
 
         <!-- TODO: generate these from the database -->
-        <meta property="og:locale" content="[% locale | html %]" />
-        <meta property="og:site_name" content="[% langpack.item('worship-leader') %]" />
+        <meta property="og:locale" content="{{ locale }}" />
+        <meta property="og:site_name" content="{{ langpack.get('worship-leader', '') }}" />
         <meta property="og:locale:alternate" content="tr_TR" />
         <meta property="og:locale:alternate" content="en_GB" />
         <meta property="og:locale:alternate" content="kk_KZ" />
         <meta property="og:locale:alternate" content="mn_MN" />
         <meta property="og:locale:alternate" content="ru_RU" />
 
-        <title>[% song.title | html %] - [% langpack.item('worship-leader') %]</title>
+        <title>{{ song.title if song else '' }} - {{ langpack.get('worship-leader', '') }}</title>
         <% } %>
 
         <!-- TODO: inline the style for initial splash screen and base js too when available -->
         <script src="src/splash.es5.js" type="module"></script>
     </head>
     <body>
-        <% if( htmlWebpackPlugin.options.build == 'live' ) { %> [% IF json_ld %]
+        <% if( htmlWebpackPlugin.options.build == 'live' ) { %>
+        {% if json_ld %}
         <script type="application/ld+json">
-            [% json_ld %]
+            {{ json_ld | safe }}
         </script>
-        [% END %] <% } %>
-
-        <% if( htmlWebpackPlugin.options.build == 'live' ) { %> [%# to speed up loading embed various json details in the page %] [% IF langpack_code %]
-        <script id="json-langpack-[% langpack_code %]" type="application/json">
-            [% langpack_raw %]
+        {% endif %}
+        {# speed up loading by embedding various json details in the page #}
+        {% if langpack_code %}
+        <script id="json-langpack-{{ langpack_code }}" type="application/json">
+            {{ langpack_raw | safe }}
         </script>
-        [% END %] [% IF metadb_raw %]
+        {% endif %}
+        {% if metadb_raw %}
         <script id="json-metadb" type="application/json">
-            [% metadb_raw %]
+            {{ metadb_raw | safe }}
         </script>
-        [% END %] [% IF song_lang_db_raw %]
+        {% endif %}
+        {% if song_lang_db_raw %}
         <script id="json-song_lang_db" type="application/json">
-            [% song_lang_db_raw %]
+            {{ song_lang_db_raw | safe }}
         </script>
-        [% END %] [% FILTER parse_localize(langpack) %] <% } %>
+        {% endif %}
+        <% } %>
 
 <!-- splashscreen -->
 <div id="load-splash-screen">
@@ -170,42 +174,24 @@
 <!-- TODO: inline the style for initial splash screen and base js too when available -->
 <script type="module" src="src/splash.es5.ts"></script>
 
-<% if( htmlWebpackPlugin.options.build == 'live' ) { %>
-    [%# to speed up loading embed various json details in the page %]
-    [% IF langpack_code %]
-        <script id="json-langpack-[% langpack_code %]" type="application/json">[% langpack_raw %]</script>
-    [% END %]
-
-    [% IF song_lang_db_raw %]
-        <script id="json-song_lang_db" type="application/json">[% song_lang_db_raw %]</script>
-    [% END %]
-<% } %>
 <div id="app">
-    <h1 class="songtitle" lang="<%= htmlWebpackPlugin.options.build == 'live' ? '[% html_lang %]' : '' %>">
+    <h1 class="songtitle" lang="<%= htmlWebpackPlugin.options.build == 'live' ? '{{ html_lang }}' : '' %>">
         <% if( htmlWebpackPlugin.options.build == 'live' ) { %>
-            [% song.title | html %]
+            {{ song.title if song else '' }}
         <% } %>
     </h1>
-    <div class="songalttitles" lang="<%= htmlWebpackPlugin.options.build == 'live' ? '[% html_lang %]' : '' %>">
+    <div class="songalttitles" lang="<%= htmlWebpackPlugin.options.build == 'live' ? '{{ html_lang }}' : '' %>">
         <% if( htmlWebpackPlugin.options.build == 'live' ) { %>
-            [% alt_titles = [];
-            FOR t IN song.alternative_titles;
-                t = t | html;
-                alt_titles.push( '<span class="subtitle">' _ t _ '</span>' );
-            END;
-            alt_titles = alt_titles.join('');
-            %]
-
-            [% alt_titles %]
+            {% if song %}{% for t in song.alternative_titles %}<span class="subtitle">{{ t }}</span>{% endfor %}{% endif %}
         <% } %>
     </div>
-    <div class="songxml" lang="<%= htmlWebpackPlugin.options.build == 'live' ? '[% html_lang %]' : '' %>">
+    <div class="songxml" lang="<%= htmlWebpackPlugin.options.build == 'live' ? '{{ html_lang }}' : '' %>">
         <% if( htmlWebpackPlugin.options.build == 'live' ) { %>
-            <pre>[% song.songxml.to_lyrics | html %]</pre>
-            [%# Add some links to other songs for seo purposes %]
-            [% FOREACH other_song IN get_random_rows(c, 10) %]
-                <a href="https://songs.worshipleaderapp.com/[% other_song.pretty_path() %]">[% other_song.title | html %]</a>
-            [% END %]
+            <pre>{{ lyrics_text }}</pre>
+            {# Add some links to other songs for seo purposes #}
+            {% for other_song in random_songs %}
+                <a href="https://songs.worshipleaderapp.com/{{ other_song.pretty_path() }}">{{ other_song.title }}</a>
+            {% endfor %}
         <% } %>
     </div>
 </div>
