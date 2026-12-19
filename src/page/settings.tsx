@@ -135,9 +135,6 @@ const ReloadDBBtn = (props: ReloadDBBtnProps) => {
 
 export const PageSettings = () => {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
-    const [display_lyrics] = useSetting('display-lyrics');
-    const [_display_chords] = useSetting('display-chords');
-    const display_chords = display_lyrics && _display_chords;
     const [theme, setTheme] = useSetting('theme');
     const [dbType, setDbType] = useState<string>('');
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
@@ -214,15 +211,8 @@ export const PageSettings = () => {
                             label={t`Display Lyrics? (security measure for people in countries where phones may be searched)`}
                         />
 
-                        {display_lyrics ? <SettingSwitch setting="display-chords" label={t`Display Chords?`} /> : null}
-
-                        {display_chords ? <SettingSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} /> : null}
-                        {display_chords ? <SettingSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} /> : null}
-
                         <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
                         <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
-
-                        {display_lyrics ? <SettingSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} /> : null}
 
                         {is_cordova() && window.plugins && window.plugins.insomnia ? (
                             <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />

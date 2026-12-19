@@ -113,11 +113,14 @@ describe('PageSettings', () => {
         expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
     });
 
-    it('renders display checkboxes', () => {
+    it('renders display checkboxes without song view options', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getByText('Display Lyrics? (security measure for people in countries where phones may be searched)')).toBeInTheDocument();
-        expect(screen.getByText('Display Chords?')).toBeInTheDocument();
         expect(screen.getByText('Hide top button text to make titles wider')).toBeInTheDocument();
+        expect(screen.queryByText('Display Chords?')).toBeNull();
+        expect(screen.queryByText('Show chord fingering for guitar?')).toBeNull();
+        expect(screen.queryByText('Chords in Solfège (do re mi)?')).toBeNull();
+        expect(screen.queryByText('Do side-by-side display of translated songs')).toBeNull();
     });
 
     it('renders contact button in topbar', () => {
