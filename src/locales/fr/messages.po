@@ -42,7 +42,7 @@ msgstr "Partition"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Il n'y pas été possible de copier automatiquement le chant dans le presse-papier. Appuyez sur Ctrl+C pour le copier"
+msgstr "Impossible de copier le lien. Appuyez sur Ctrl+C pour le copier."
 
 #: src/i18n/messages.ts
 msgid "Croatian"
@@ -54,7 +54,7 @@ msgstr "Inclure les références bibliques"
 
 #: src/i18n/messages.ts
 msgid "Macedonian"
-msgstr "macédonien"
+msgstr "Macédonien"
 
 #: src/i18n/messages.ts
 msgid "Georgian"
@@ -86,7 +86,7 @@ msgstr "WhatsApp"
 
 #: src/i18n/messages.ts
 msgid "Kalmyk"
-msgstr "kalmouk"
+msgstr "Kalmouk"
 
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
@@ -94,15 +94,15 @@ msgstr "Titre, à l'envers"
 
 #: src/i18n/messages.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
-msgstr "Il n'a pas été possible de changer la langue - Êtes-vous connecté à Internet ?"
+msgstr "Impossible de changer la langue - vous n'êtes peut-être pas connecté à Internet ?"
 
 #: src/i18n/messages.ts
 msgid "Tunisian Arabic (Tounsi)"
-msgstr "Arabe Tunisien"
+msgstr "Arabe tunisien"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Hors ligne : Sélectionnez les langues à télécharger que vous aimeriez pouvoir utiliser hors ligne"
+msgstr "Hors ligne : téléchargez les packs de langues pour une utilisation hors ligne"
 
 #: src/i18n/messages.ts
 msgid "Telugu"
@@ -126,12 +126,12 @@ msgstr "Renommer"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Pour activer la lecture de chans hors ligne, activez l'option « Autoriser l'accès aux URL des fichiers » dans les paramètres de l'extension de Chrome"
+msgstr "Pour activer la lecture de chants hors ligne, activez l'option « Autoriser l'accès aux URL des fichiers » dans les paramètres de l'extension de Chrome"
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
-msgstr "Chant non disponible - Faut-il se connecter à Internet pour réessayer ?"
+msgstr "Chant non disponible - connectez-vous à Internet pour réessayer ?"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
@@ -161,7 +161,7 @@ msgstr "Tatar"
 
 #: src/i18n/messages.ts
 msgid "Time Signature"
-msgstr "Signature temporelle"
+msgstr "Indication de mesure"
 
 #: src/component/container.tsx
 msgid "Set List"
@@ -226,11 +226,11 @@ msgstr "Très grand"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Clé"
+msgstr "Tonalité"
 
 #: src/i18n/messages.ts
 msgid "Urdu (Script: Latin)"
-msgstr "Ourdou (écriture latin)"
+msgstr "Ourdou (écriture latine)"
 
 #: src/i18n/messages.ts
 msgid "Song Info"
@@ -243,11 +243,11 @@ msgstr "Arabe"
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
-msgstr "Sélectionnez un recueil de chants"
+msgstr "Sélectionnez les recueils de chants"
 
 #: src/i18n/messages.ts
 msgid "Serbian"
-msgstr "serbe"
+msgstr "Serbe"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -262,7 +262,7 @@ msgstr "Empêcher l'écran de s'éteindre pendant l'utilisation du programme"
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
-msgstr "Ouïghour"
+msgstr "Ouïghour (écriture cyrillique)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -271,7 +271,7 @@ msgstr "Moyen"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
-msgstr "Échanger les chants"
+msgstr "Changer de chant"
 
 #: src/i18n/messages.ts
 msgid "Armenian"
@@ -279,7 +279,7 @@ msgstr "Arménien"
 
 #: src/i18n/messages.ts
 msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "turc de Crimée"
+msgstr "Tatar de Crimée (écriture cyrillique)"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -354,7 +354,7 @@ msgstr "Grec"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Sélectionnez des bases de données de chants que vous souhaitez télécharger"
+msgstr "Veuillez sélectionner une ou plusieurs bases de données de chants à télécharger"
 
 #: src/i18n/messages.ts
 msgid "German"
@@ -393,7 +393,7 @@ msgstr "Dari"
 
 #: src/i18n/messages.ts
 msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "Kurde (écriture arabe)"
+msgstr "Kurde (kurmanji, écriture arabe)"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -401,7 +401,7 @@ msgstr "Facebook"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Inclure le capo et la clé"
+msgstr "Inclure le capo et la tonalité"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -423,7 +423,7 @@ msgstr "Aucun"
 
 #: src/i18n/messages.ts
 msgid "Link copied"
-msgstr "Le chant a été copié dans le presse-papier"
+msgstr "Lien copié"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
@@ -447,7 +447,7 @@ msgstr "Paroles et accords"
 
 #: src/component/songinfo-other.tsx
 msgid "Present"
-msgstr "Affichage"
+msgstr "Présenter"
 
 #: src/i18n/messages.ts
 msgid "Kazakh"
@@ -455,7 +455,7 @@ msgstr "Kazakh"
 
 #: src/i18n/messages.ts
 msgid "Zaza"
-msgstr "zazaki"
+msgstr "Zazaki"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -463,7 +463,7 @@ msgstr "Trier"
 
 #: src/i18n/messages.ts
 msgid "Tamil"
-msgstr "tamoul"
+msgstr "Tamoul"
 
 #: src/i18n/messages.ts
 msgid "Yoruba"
@@ -491,11 +491,11 @@ msgstr "Taille du papier"
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
-msgstr "Inclure l'index des chants origines de la traduction"
+msgstr "Inclure l'index des chants sources des traductions"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Viewed By Me"
-msgstr "Visionnés dernièrement par moi"
+msgstr "Consultés récemment par moi"
 
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
@@ -503,7 +503,7 @@ msgstr "Il existe une version native de l'application"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
-msgstr "Visionnés le plus souvent par moi"
+msgstr "Consultés le plus souvent par moi"
 
 #: src/i18n/messages.ts
 msgid "Kazakh (Arabic script)"
@@ -551,7 +551,7 @@ msgstr "Coréen"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Inclure l'index des clés de chants"
+msgstr "Inclure l'index des tonalités des chants"
 
 #: src/i18n/messages.ts
 #: src/page/edit.tsx
@@ -565,7 +565,7 @@ msgstr "Mettre les langues des chants à jour"
 
 #: src/i18n/messages.ts
 msgid "Komi"
-msgstr "komi"
+msgstr "Komi"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -582,11 +582,11 @@ msgstr "Corrigez le chant ci-dessous ou ajoutez-en un dont vous êtes l'auteur, 
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
-msgstr "cebuano"
+msgstr "Cebuano"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Cyrillic script)"
-msgstr "Ouzbek"
+msgstr "Ouzbek (écriture cyrillique)"
 
 #: src/i18n/messages.ts
 msgid "Kurdish"
@@ -598,7 +598,7 @@ msgstr "Ajouter le chant à l'agenda"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
-msgstr "partager une copie"
+msgstr "Partager une copie"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -606,7 +606,7 @@ msgstr "Agenda en cours"
 
 #: src/i18n/messages.ts
 msgid "Ganda"
-msgstr "ganda"
+msgstr "Ganda"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -682,7 +682,7 @@ msgstr "Néerlandais"
 
 #: src/i18n/messages.ts
 msgid "Show key, time signature and tempo in song list"
-msgstr "Afficher la tonalité, la signature temporelle et le tempo dans la liste des chants"
+msgstr "Afficher la tonalité, l'indication de mesure et le tempo dans la liste des chants"
 
 #: src/i18n/messages.ts
 msgid "Turkish"
@@ -723,7 +723,7 @@ msgstr "Initialisation..."
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Cyrillic script)"
-msgstr "Turkmène"
+msgstr "Turkmène (écriture cyrillique)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -747,7 +747,7 @@ msgstr "Portugais"
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
-msgstr "Arrangement"
+msgstr "Arrangé par"
 
 #: src/i18n/messages.ts
 msgid "Hausa"
@@ -762,12 +762,12 @@ msgstr "Capo"
 #: src/component/file-download.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Download"
-msgstr "Téléchargement"
+msgstr "Télécharger"
 
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Select Key"
-msgstr "Sélectionnez la clé"
+msgstr "Sélectionnez la tonalité"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -785,7 +785,7 @@ msgstr "Russe"
 
 #: src/i18n/messages.ts
 msgid "Mongolian (Traditional)"
-msgstr "Mongol (écriture mongole)"
+msgstr "Mongol (traditionnel)"
 
 #: src/i18n/messages.ts
 msgid "French"
@@ -818,7 +818,7 @@ msgstr "Email"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
-msgstr "Inclure le titre de l'origine de la traduction"
+msgstr "Inclure le titre du chant source de la traduction"
 
 #: src/i18n/messages.ts
 #: src/page/page-print-songbook.tsx
@@ -855,7 +855,7 @@ msgstr "Slovaque"
 
 #: src/i18n/messages.ts
 msgid "Chinese (Pinyin)"
-msgstr "Chinois (écriture latine)"
+msgstr "Chinois (pinyin)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -954,7 +954,7 @@ msgstr "Les bases de données de chants ont été téléchargées et installées
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak (Script: Latin)"
-msgstr "karakalpak (écriture : latin)"
+msgstr "Karakalpak (écriture latine)"
 
 #: src/i18n/messages.ts
 msgid "Hide Sidebar"
@@ -1011,7 +1011,7 @@ msgstr "Votre adresse email"
 
 #: src/i18n/messages.ts
 msgid "Karachay-Balkar"
-msgstr "Karatchaï Balkar"
+msgstr "Karatchaï-Balkar"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1024,11 +1024,11 @@ msgstr "Tempo"
 
 #: src/i18n/messages.ts
 msgid "Russian (Central Asia)"
-msgstr "Russe (écriture cyrillique)"
+msgstr "Russe (Asie centrale)"
 
 #: src/component/container.tsx
 msgid "Song list"
-msgstr "List de chants"
+msgstr "Liste de chants"
 
 #: src/i18n/messages.ts
 msgid "Urdu"
@@ -1049,7 +1049,7 @@ msgstr "Worship Leader"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"
-msgstr "Mes favoris"
+msgstr "Mon favori"
 
 #: src/component/container.tsx
 #: src/page/settings.tsx
@@ -1074,7 +1074,7 @@ msgstr "Suédois"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Latin script)"
-msgstr "Ouzbek (écriture latin)"
+msgstr "Ouzbek (écriture latine)"
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Latin script)"
@@ -1108,7 +1108,7 @@ msgstr "Détails"
 
 #: src/i18n/messages.ts
 msgid "Finnish"
-msgstr "Finlandais"
+msgstr "Finnois"
 
 #: src/i18n/messages.ts
 msgid "Irigwe"
@@ -1120,7 +1120,7 @@ msgstr "Transposer par demi-tons"
 
 #: src/i18n/messages.ts
 msgid "Talysh"
-msgstr "talysh"
+msgstr "Talysh"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1168,7 +1168,7 @@ msgstr "Origine"
 
 #: src/i18n/messages.ts
 msgid "Purvanchali (Bhojpuri)"
-msgstr "Bhodjpouri (écriture latine)"
+msgstr "Purvanchali (bhodjpouri)"
 
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
@@ -1181,7 +1181,7 @@ msgstr "Ce moniteur"
 
 #: src/i18n/messages.ts
 msgid "Avaric"
-msgstr "avar"
+msgstr "Avar"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1193,7 +1193,7 @@ msgstr "Un problème s'est produit lors de l'envoi de votre chant. Êtes-vous co
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
-msgstr "Modifiées dernièrement"
+msgstr "Mis à jour récemment"
 
 #: src/i18n/messages.ts
 msgid "Gagauz"
@@ -1261,7 +1261,7 @@ msgstr "Mode sombre"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Index des clés de chant"
+msgstr "Index des tonalités des chants"
 
 #: src/i18n/messages.ts
 #: src/page/settings.tsx

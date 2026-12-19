@@ -9,7 +9,7 @@ msgstr ""
 
 #: src/i18n/messages.ts
 msgid "Choctaw"
-msgstr "choktav"
+msgstr "Choktav tili"
 
 #: src/i18n/messages.ts
 msgid "Latvian"
@@ -38,15 +38,15 @@ msgstr "Simsiz ekranlarni qaytadan qidirish"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Sheet Music"
-msgstr "Notalar varag'i"
+msgstr "Nota varag'i"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Qo'shiqni nusxalab bo'lmaydi - iltimos nusxa ko'chirish uchun Ctrl+Cni bosing"
+msgstr "Havolani nusxalab bo'lmadi - nusxa olish uchun hozir Ctrl+C ni bosing"
 
 #: src/i18n/messages.ts
 msgid "Croatian"
-msgstr "xorvat"
+msgstr "Xorvatcha"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
@@ -54,11 +54,11 @@ msgstr "Oyatlarga havolalarni kiritish"
 
 #: src/i18n/messages.ts
 msgid "Macedonian"
-msgstr "makedon"
+msgstr "Makedoncha"
 
 #: src/i18n/messages.ts
 msgid "Georgian"
-msgstr "gruzincha"
+msgstr "Gruzincha"
 
 #: src/page/settings.tsx
 msgid "XXLarge"
@@ -70,7 +70,7 @@ msgstr "Afrikacha"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Online: Hamma tillar internet talab qiladi va sekinroq ishlaydi"
+msgstr "Onlayn: Barcha tillar, lekin internet ulanishini talab qiladi va sekinroq ishlaydi"
 
 #: src/i18n/messages.ts
 msgid "Norwegian"
@@ -78,19 +78,19 @@ msgstr "Norvegcha"
 
 #: src/page/edit.tsx
 msgid "Format: "
-msgstr "Format"
+msgstr "Format:"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
-msgstr "Whatsapp"
+msgstr "WhatsApp"
 
 #: src/i18n/messages.ts
 msgid "Kalmyk"
-msgstr "qalmoq"
+msgstr "Qalmoqcha"
 
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
-msgstr "Sarlavha, orqaga"
+msgstr "Sarlavha, teskari"
 
 #: src/i18n/messages.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
@@ -102,11 +102,11 @@ msgstr "Tunis Arabcha"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Offline: Offline ishlatish uchun tillarni tanlang va yuklang"
+msgstr "Oflayn: Oflayn foydalanish uchun til paketlarini yuklab oling"
 
 #: src/i18n/messages.ts
 msgid "Telugu"
-msgstr "Telegucha"
+msgstr "Telugucha"
 
 #: src/i18n/messages.ts
 msgid "Gangte"
@@ -126,12 +126,12 @@ msgstr "Qayta nomlash"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Qo'shiqni offline eshitishishni yoqish uchun, iltimos Chrome kengaytmalari sozlamalarida \"Havolalar orqali mahalliy fayllarni ochishga ruxsat berish\" funksiyasini yoqing."
+msgstr "Qo'shiqni oflayn eshitishni yoqish uchun, iltimos Chrome kengaytmasi sozlamalarida \"Fayl URL manzillariga kirishga ruxsat berish\" opsiyasini yoqing."
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
-msgstr "Qo'shiq mavjud emas - qayta harakat qilish uchun internetga ulansinmi?"
+msgstr "Qo'shiq mavjud emas - qayta urinish uchun internetga ulansinmi?"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
@@ -144,7 +144,7 @@ msgstr "Ibroniycha"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
-msgstr "Qo’shiq tarjimasi"
+msgstr "Tarjimasi"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -181,7 +181,7 @@ msgstr "Ispancha"
 
 #: src/i18n/messages.ts
 msgid "Arabic (Latin script)"
-msgstr "Arabcha"
+msgstr "Arabcha (Lotin yozuvi)"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -191,7 +191,7 @@ msgstr "Arabcha"
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Retry"
-msgstr "Qaytadan harakat qilib ko'rish"
+msgstr "Qaytadan urinib ko'rish"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome"
@@ -203,7 +203,7 @@ msgstr "YouTube"
 
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
-msgstr "(Haqiqiy)"
+msgstr "(Asl)"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
@@ -230,7 +230,7 @@ msgstr "Kalit"
 
 #: src/i18n/messages.ts
 msgid "Urdu (Script: Latin)"
-msgstr "urdu (Yozuv: lotin)"
+msgstr "Urdu (Yozuv: lotin)"
 
 #: src/i18n/messages.ts
 msgid "Song Info"
@@ -243,11 +243,11 @@ msgstr "Arabcha"
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
-msgstr "Qo'shiqlar kitoblarini tanlang"
+msgstr "Qo'shiq kitoblarini tanlang"
 
 #: src/i18n/messages.ts
 msgid "Serbian"
-msgstr "serbcha"
+msgstr "Serbcha"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -262,7 +262,7 @@ msgstr "Dastur ishlatayotganda ekran o'chishiga yo'l qo'ymaslik"
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
-msgstr "Uyg'urcha (Krillcha)"
+msgstr "Uyg'urcha (Kirill yozuvi)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -342,7 +342,7 @@ msgstr "Qo'shiq raqami"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
-msgstr "https://worshipleaderapp.com dan bosib olindi"
+msgstr "https://worshipleaderapp.com dan chop etilgan"
 
 #: src/component/search-filters.tsx
 msgid "All Languages"
@@ -354,7 +354,7 @@ msgstr "Grekcha"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Iltimos yuklamoqchi bo'lgan qo'shig'ingiz yoki qo'shiqlaringizning ma'lumotlar bazasini tanlang"
+msgstr "Iltimos, yuklab olishni xohlagan bir yoki bir nechta qo'shiq ma'lumotlar bazasini tanlang"
 
 #: src/i18n/messages.ts
 msgid "German"
@@ -393,7 +393,7 @@ msgstr "Dari tili"
 
 #: src/i18n/messages.ts
 msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "Kurdcha (Arab)"
+msgstr "Kurdcha (Kurmanji, Arab yozuvi)"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -419,11 +419,11 @@ msgstr "Berom tili"
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
-msgstr "Hech qaysi"
+msgstr "Hech biri"
 
 #: src/i18n/messages.ts
 msgid "Link copied"
-msgstr "Qo'shiq nusxalandi"
+msgstr "Havola nusxalandi"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
@@ -439,7 +439,7 @@ msgstr "Qozoqcha (Lotin)"
 
 #: src/i18n/messages.ts
 msgid "Azeri (Cyrillic script)"
-msgstr "Ozarbayjoncha (Krillcha)"
+msgstr "Ozarbayjoncha (Kirill yozuvi)"
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -447,7 +447,7 @@ msgstr "Qo'shiq so'zlari va akkordlar"
 
 #: src/component/songinfo-other.tsx
 msgid "Present"
-msgstr "Namoyish qilmoq"
+msgstr "Namoyish qilish"
 
 #: src/i18n/messages.ts
 msgid "Kazakh"
@@ -455,7 +455,7 @@ msgstr "Qozoqcha"
 
 #: src/i18n/messages.ts
 msgid "Zaza"
-msgstr "zaza"
+msgstr "Zazacha"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -463,7 +463,7 @@ msgstr "Saralash"
 
 #: src/i18n/messages.ts
 msgid "Tamil"
-msgstr "tamil"
+msgstr "Tamilcha"
 
 #: src/i18n/messages.ts
 msgid "Yoruba"
@@ -482,7 +482,7 @@ msgstr "Mavzu"
 
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
-msgstr "Qo’shiq to’plamidagi matn tili"
+msgstr "Qo'shiq kitobidagi matn tili"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -523,7 +523,7 @@ msgstr "To'plamlar"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Siz to'plamning nusxasini yoki faqat o'zingiz o'zgartirish kiritishingiz mumkin bo'lgan va avtomatik ravishda har bir kishi uchun avtomatik ravishda yangilanadigan jonli to'plamni ulashishni xohlaysizmi (Agar internetga ulangan bo'lsangiz)?"
+msgstr "Siz to'plamning nusxasini yoki faqat o'zingiz o'zgartirish kiritishingiz mumkin bo'lgan va internetga ulangan bo'lsangiz, hamma uchun avtomatik yangilanadigan jonli to'plamni ulashishni xohlaysizmi?"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -539,7 +539,7 @@ msgstr "Balkan roman tili"
 
 #: src/i18n/messages.ts
 msgid "Turkish (Cyrillic script)"
-msgstr "Turkcha (Krillcha)"
+msgstr "Turkcha (Kirill yozuvi)"
 
 #: src/i18n/messages.ts
 msgid "Chinese"
@@ -565,7 +565,7 @@ msgstr "Qo'shiq tillarini yangilash"
 
 #: src/i18n/messages.ts
 msgid "Komi"
-msgstr "komi"
+msgstr "Komi tili"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -578,15 +578,15 @@ msgstr "So'zlar va musiqa"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Iltimos ushbu qo'shiqni quyida to'g'irlang, yoki o'zingizning qo'shig'ingizni \"Yuklash\" tugmasini bosish orqali qo'shing. Agar sizda MP3 bo'lsa iltimos ularni quyidagi e-pochta manziliga yuboring <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+msgstr "Iltimos, quyidagi qo'shiqni to'g'irlang yoki o'zingiz yozgan qo'shiqni qo'shing va so'ngra \"Yuklash\" tugmasini bosing. Agar sizda MP3 fayllar bo'lsa, iltimos ularni <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> manziliga yuboring."
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
-msgstr "sebuan"
+msgstr "Sebuancha"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Cyrillic script)"
-msgstr "O'zbekcha (Krillcha)"
+msgstr "O'zbekcha (Kirill yozuvi)"
 
 #: src/i18n/messages.ts
 msgid "Kurdish"
@@ -606,7 +606,7 @@ msgstr "Jonli to'plam"
 
 #: src/i18n/messages.ts
 msgid "Ganda"
-msgstr "ganda"
+msgstr "Ganda tili"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -620,7 +620,7 @@ msgstr "Mvagavuul tili"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Sizda hali toplamlar yo'q, xohlagan qo'shig'ingizni tanlang va \"Qo'shiqni to'plamga qo'shish\"ni bosing"
+msgstr "Sizda hali to'plamlar yo'q, to'plam yaratish uchun qo'shiqni tanlang va \"Qo'shiqni to'plamga qo'shish\" tugmasini bosing"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
@@ -628,7 +628,7 @@ msgstr "Trek"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
-msgstr "Bo’limlar (kolonkalar)"
+msgstr "Ustunlar"
 
 #: src/page/settings.tsx
 msgid "Contact"
@@ -653,7 +653,7 @@ msgstr "Tarjimon"
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
-msgstr "Qo'shiq to'plamini bosib chiqarish"
+msgstr "Qo'shiq kitobini chop etish"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -682,7 +682,7 @@ msgstr "Gollandcha"
 
 #: src/i18n/messages.ts
 msgid "Show key, time signature and tempo in song list"
-msgstr "Qo'shiqlar ro'yxatida kalit, vaqt imzosi va tempni ko'rsatish"
+msgstr "Qo'shiqlar ro'yxatida kalit, vaqt imzosi va temponi ko'rsatish"
 
 #: src/i18n/messages.ts
 msgid "Turkish"
@@ -694,7 +694,7 @@ msgstr "Estoncha"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Worship leaderga xush kelibsiz. Har bir sahifada ekranning pastki qismida qisqa yordam xabari payda bo'ladi. To'liq yordamni ko'rish uchun xabarga bosing. Ushbu xabarlarni o'chirish uchun sozlamalar sahifasiga o'ting."
+msgstr "Worship Leader ilovasiga xush kelibsiz. Har bir sahifada ekranning pastki qismida qisqa yordam xabari paydo bo'ladi. To'liq yordamni ko'rish uchun xabarga bosing. Ushbu xabarlarni o'chirish uchun sozlamalar sahifasiga o'ting."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -723,7 +723,7 @@ msgstr "Ishga tushirilmoqda..."
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Cyrillic script)"
-msgstr "Turkmancha"
+msgstr "Turkmancha (Kirill yozuvi)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -747,7 +747,7 @@ msgstr "Portugalcha"
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
-msgstr "Tartibga solish"
+msgstr "Tartibga solgan"
 
 #: src/i18n/messages.ts
 msgid "Hausa"
@@ -762,7 +762,7 @@ msgstr "Kapo"
 #: src/component/file-download.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Download"
-msgstr "Yuklab olindi"
+msgstr "Yuklab olish"
 
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
@@ -785,7 +785,7 @@ msgstr "Ruscha"
 
 #: src/i18n/messages.ts
 msgid "Mongolian (Traditional)"
-msgstr "Mug'ulcha (An'anaviy)"
+msgstr "Mo'g'ulcha (An'anaviy)"
 
 #: src/i18n/messages.ts
 msgid "French"
@@ -797,7 +797,7 @@ msgstr "Qo'shiqlar bazasi"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Quyida siz ushbu programmani ishlatishingiz uchun o'zingizga mos tilni tanlashingiz mumkin."
+msgstr "Quyida siz ilovadan foydalanmoqchi bo'lgan tilni tanlashingiz mumkin."
 
 #: src/component/songinfo-sidebar.tsx
 #: src/i18n/messages.ts
@@ -814,7 +814,7 @@ msgstr "Qo’shiq"
 
 #: src/page/sharer.tsx
 msgid "Email"
-msgstr "E-pochta manzili"
+msgstr "E-pochta"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
@@ -825,7 +825,7 @@ msgstr "Tarjima manbasi sarlavhasini kiritish"
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
-msgstr "Ma'lumotlar bazasini yangilash muvaffaqiyatsizlikka uchradi, Iltimos internetga ulanishni tekshiring"
+msgstr "Ma'lumotlar bazasini yangilash muvaffaqiyatsizlikka uchradi, iltimos internetga ulanishni tekshiring"
 
 #: src/i18n/messages.ts
 msgid "Tajik"
@@ -855,7 +855,7 @@ msgstr "Slovakcha"
 
 #: src/i18n/messages.ts
 msgid "Chinese (Pinyin)"
-msgstr "Xitoycha (Lotin)"
+msgstr "Xitoycha (Pinyin)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -909,7 +909,7 @@ msgstr "Qo'shiqni yuklash"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
-msgstr "Qo'shiq bazasini yuklab olishda yoki o'rnatishda xatolik yuz berdi. Qurilmangizda yetarli joy bo'lmasligi yoki internetga ulanishda muammo bo'lishi mumkin. Iltimos qaytadan tekshirib harakat qilib ko'ring"
+msgstr "Qo'shiq ma'lumotlar bazalarini yuklab olishda yoki o'rnatishda xatolik yuz berdi. Qurilmangizda joy tugagan yoki internetga ulanishda muammo bo'lishi mumkin. Iltimos, tekshirib, qaytadan urinib ko'ring."
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
@@ -921,7 +921,7 @@ msgstr "Kitobda hozircha qo'shiqlar yo'q. Qo'shish uchun iltimos ro'yxatdan qo's
 
 #: src/i18n/messages.ts
 msgid "Chords in Solfège (do re mi)?"
-msgstr "Solfegedagi akkordlar ( do re mi)?"
+msgstr "Solfegedagi akkordlar (do re mi)?"
 
 #: src/component/audio-player.tsx
 #: src/page/songinfo.tsx
@@ -938,7 +938,7 @@ msgstr "Akkordlar namoyish qilinsinmi?"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
-msgstr "Qo'shiq so'zlari va akkordlarni ko'rsatish"
+msgstr "Qo'shiq so'zlari va akkordlarini ko'rsatish"
 
 #: src/i18n/messages.ts
 msgid "Kyrgyz (Arabic script)"
@@ -950,7 +950,7 @@ msgstr "Videolar"
 
 #: src/i18n/messages.ts
 msgid "Successfully downloaded and installed your song databases"
-msgstr "Sizning qo'shig'ingiz ma'lumotlar bazasi muvaffaqiyatli yuklab olindi va o'rnatildi"
+msgstr "Qo'shiq ma'lumotlar bazalaringiz muvaffaqiyatli yuklab olindi va o'rnatildi"
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak (Script: Latin)"
@@ -966,7 +966,7 @@ msgstr "Yorug' rejim"
 
 #: src/i18n/messages.ts
 msgid "Show Sidebar"
-msgstr "Yon panelni k'orsatish"
+msgstr "Yon panelni ko'rsatish"
 
 #: src/songbook-viewer.ts
 msgid "ID"
@@ -978,7 +978,7 @@ msgstr "Ushbu to'plamni o'chirishni xohlaysizmi?"
 
 #: src/i18n/messages.ts
 msgid "Mongolian"
-msgstr "Mug'ulcha"
+msgstr "Mo'g'ulcha"
 
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
@@ -1011,7 +1011,7 @@ msgstr "Sizning e-pochta manzilingiz"
 
 #: src/i18n/messages.ts
 msgid "Karachay-Balkar"
-msgstr "Krachay-Balkar tili"
+msgstr "Karachay-Balkar tili"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1020,7 +1020,7 @@ msgstr "SMS"
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"
-msgstr "Temp"
+msgstr "Tempo"
 
 #: src/i18n/messages.ts
 msgid "Russian (Central Asia)"
@@ -1032,7 +1032,7 @@ msgstr "Qo'shiqlar ro'yxati"
 
 #: src/i18n/messages.ts
 msgid "Urdu"
-msgstr "urdu"
+msgstr "Urdu"
 
 #: src/page/edit.tsx
 msgid "Opensong"
@@ -1074,7 +1074,7 @@ msgstr "Shvedcha"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Latin script)"
-msgstr "O'zbekcha (Lotincha)"
+msgstr "O'zbekcha (Lotin)"
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Latin script)"
@@ -1094,7 +1094,7 @@ msgstr "Rumincha"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Boshlang'ich ma'lumotlarini olishda xato. Iltimos internetga ulaning va \"Qayta urinib ko'rish\" tugmasini bosing"
+msgstr "Boshlang'ich ma'lumotlarni olishda xato. Iltimos, internetga ulaning va quyidagi \"Qaytadan urinib ko'rish\" tugmasini bosing."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
@@ -1116,7 +1116,7 @@ msgstr "Irigwe tili"
 
 #: src/i18n/messages.ts
 msgid "Transpose by Semitones"
-msgstr "Semitones orqali transpozitsiya qilish"
+msgstr "Yarim tonlar orqali transpozitsiya qilish"
 
 #: src/i18n/messages.ts
 msgid "Talysh"
@@ -1136,7 +1136,7 @@ msgstr "Ukraincha"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "Siz ushbu ilovani hozirda veb-brauzerda foydalanyabsiz. Do'konda mavjud bo'lgan mahalliy ilovadan foydalanish ancha osonroq. Ushbu ilovani hoziroq yuklab olishni xohlaysizmi?"
+msgstr "Siz ushbu ilovani hozirda veb-brauzerda foydalanayapsiz. Do'konda mavjud bo'lgan mahalliy ilovadan foydalanish ancha osonroq. Ushbu ilovani hoziroq yuklab olishni xohlaysizmi?"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -1144,11 +1144,11 @@ msgstr "Til"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Yaratish va to'plamga qo'shish"
+msgstr "Qo'shiq yaratish va to'plamga qo'shish"
 
 #: src/i18n/messages.ts
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Raxmat! Sizning qo'shig'ingiz yuborildi, Iltimos qo'shig'ingiz ma'lumotlar bazasiga qo'shilishi uchun bir yoki ikki kun kuting."
+msgstr "Rahmat! Sizning qo'shig'ingiz yuborildi, iltimos qo'shig'ingiz ma'lumotlar bazasiga qo'shilishi uchun bir yoki ikki kun kuting."
 
 #: src/i18n/messages.ts
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
@@ -1181,7 +1181,7 @@ msgstr "Ushbu monitor"
 
 #: src/i18n/messages.ts
 msgid "Avaric"
-msgstr "avar"
+msgstr "Avar tili"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1197,7 +1197,7 @@ msgstr "Eng so'ngi yangilangan"
 
 #: src/i18n/messages.ts
 msgid "Gagauz"
-msgstr "gagauz"
+msgstr "Gagauz tili"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
@@ -1216,7 +1216,7 @@ msgstr "To'plamni ulashish"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
-msgstr "Notalar varag'ini ko'rsatish"
+msgstr "Nota varag'ini ko'rsatish"
 
 #: src/i18n/messages.ts
 msgid "Pashto"
@@ -1245,7 +1245,7 @@ msgstr "Tilni tanlang"
 
 #: src/component/search-area.tsx
 msgid "Show more search options"
-msgstr "Ko'proq imkoniyatlarni ko'rsatish"
+msgstr "Ko'proq qidiruv imkoniyatlarini ko'rsatish"
 
 #: src/page/settings.tsx
 msgid "Very Small"
@@ -1306,7 +1306,7 @@ msgstr "Ulashish"
 
 #: src/i18n/messages.ts
 msgid "Georgian (Script: Latin)"
-msgstr "gruzincha (Yozuv: lotin)"
+msgstr "Gruzincha (Yozuv: lotin)"
 
 #: src/component/alert.tsx
 msgid "OK"
@@ -1322,7 +1322,7 @@ msgstr "Muqova sahifasini kiritish"
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
-msgstr "Sarlavha, ibora yoki raqam bo'yicha qidirish"
+msgstr "Sarlavha, ibora yoki qo'shiq raqami bo'yicha qidirish"
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak"

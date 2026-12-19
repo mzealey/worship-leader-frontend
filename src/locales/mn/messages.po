@@ -17,7 +17,7 @@ msgstr "латви"
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Arabic script)"
-msgstr "Уйгур (Шиньжян)"
+msgstr "Уйгур (Араб бичвэр)"
 
 #: src/i18n/messages.ts
 msgid "Azerbaijani"
@@ -25,7 +25,7 @@ msgstr "Азери"
 
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
-msgstr "Worship Leader -н багц"
+msgstr "Worship Leader-ийн багц"
 
 #: src/i18n/messages.ts
 msgid "File successfully downloaded"
@@ -38,11 +38,11 @@ msgstr "Утасгүй дэлгэцийг дахин хайх"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Sheet Music"
-msgstr "Хөгжим хуудас"
+msgstr "Хөгжмийн нот"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Дуу хуулагдсангүй,  Ctrl+C дарж хуулна уу."
+msgstr "Холбоос хуулагдсангүй - одоо хуулахын тулд Ctrl+C дарна уу."
 
 #: src/i18n/messages.ts
 msgid "Croatian"
@@ -78,7 +78,7 @@ msgstr "норвеги"
 
 #: src/page/edit.tsx
 msgid "Format: "
-msgstr "Хэлбэр"
+msgstr "Хэлбэр:"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -114,7 +114,7 @@ msgstr "гангте"
 
 #: src/i18n/messages.ts
 msgid "Do side-by-side display of translated songs"
-msgstr "Орчуулгын дууг дэлэгцэнд зэрэгцүүлэн харуулах"
+msgstr "Орчуулсан дуунуудыг дэлгэцэнд зэрэгцүүлэн харуулах"
 
 #: src/i18n/messages.ts
 msgid "Database updated"
@@ -126,7 +126,7 @@ msgstr "Нэр өөрчлөх"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Офлайн дууyнууд харахын тулд тулд Chrome extension тохиргоонд \"Allow access to file URLs\" сонголтыг идэвхжүүлнэ үү"
+msgstr "Офлайн дуу тоглуулахын тулд Chrome өргөтгөлийн тохиргоонд \"Allow access to file URLs\" сонголтыг идэвхжүүлнэ үү."
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
@@ -136,7 +136,7 @@ msgstr "Дуу боломжгүй байна - дахин оролдохын т�
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
-msgstr "Уучлаарай, зохиогчийн эрхийг зөрчих учраас энэ дуу үзүүлэх боломжгүй."
+msgstr "Уучлаарай, зохиогчийн эрхийн шалтгаанаар энэ дууг үзүүлэх боломжгүй."
 
 #: src/i18n/messages.ts
 msgid "Hebrew"
@@ -169,7 +169,7 @@ msgstr "Багцын жагсаалт"
 
 #: src/i18n/messages.ts
 msgid "Show chord fingering for guitar?"
-msgstr "Гитарын барилт хуруулах уу?"
+msgstr "Гитарын аккордын хурууны байрлалыг харуулах уу?"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -262,7 +262,7 @@ msgstr "Аппыг ашиглаж байх үед дэлгэцийг бүү ун
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
-msgstr "Уйгур"
+msgstr "Уйгур (Кирилл бичвэр)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -334,7 +334,7 @@ msgstr "Аппын хэл"
 #: src/page/dialog-set-delete.tsx
 #: src/page/set-list.tsx
 msgid "Delete"
-msgstr "Усгтах"
+msgstr "Устгах"
 
 #: src/component/search-filters.tsx
 msgid "Song Number"
@@ -354,7 +354,7 @@ msgstr "грек"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Өөрийн хүсэж байгаа нэг болон түүнээс дээш дууны санг сонгон татна уу."
+msgstr "Татаж авахыг хүсч буй нэг буюу түүнээс дээш дууны санг сонгоно уу."
 
 #: src/i18n/messages.ts
 msgid "German"
@@ -419,19 +419,19 @@ msgstr "бером"
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
-msgstr "Хоосон"
+msgstr "Байхгүй"
 
 #: src/i18n/messages.ts
 msgid "Link copied"
-msgstr "Дууг хууласан"
+msgstr "Холбоос хуулагдлаа"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
-msgstr "Дуртай дуунууд"
+msgstr "Зөвхөн дуртай"
 
 #: src/songbook-viewer.ts
 msgid "Index"
-msgstr "Гарчиг"
+msgstr "Жагсаалт"
 
 #: src/i18n/messages.ts
 msgid "Kazakh (Latin Script)"
@@ -495,7 +495,7 @@ msgstr "Орчуулгын эх дууны жагсаалт оруулах"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Viewed By Me"
-msgstr "Хамгийн сүүлд үзсэн"
+msgstr "Миний хамгийн сүүлд үзсэн"
 
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
@@ -507,7 +507,7 @@ msgstr "Миний хамгийн их үзсэн"
 
 #: src/i18n/messages.ts
 msgid "Kazakh (Arabic script)"
-msgstr "Хасаг (Шиньжян)"
+msgstr "Хасаг (Араб бичвэр)"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -515,7 +515,7 @@ msgstr "Дууны нэр"
 
 #: src/i18n/messages.ts
 msgid "Music"
-msgstr "Аяз"
+msgstr "Хөгжим"
 
 #: src/page/set-list.tsx
 msgid "Sets"
@@ -523,7 +523,7 @@ msgstr "Багцууд"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Та багцын хуулбарыг хуваалцах уу, эсвэл зөвхөн та өөрчилж чадах, интернэтэд холбогдсон үед таны хийсэн өөрчлөлт бүгдэд автоматаар шинэчлэгдэх шууд багцыг хуваалцах уу?"
+msgstr "Та багцын хуулбарыг хуваалцах уу, эсвэл зөвхөн та өөрчилж чадах, интернэтэд холбогдсон үед таны хийсэн өөрчлөлт бүгдэд автоматаар шинэчлэгдэх лайв багцыг хуваалцах уу?"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -578,7 +578,7 @@ msgstr "Үг, ая"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Доорх дуу засах эсвэл дуу шинээр нэмэн \"Байршуулах\" товчыг дарна уу. Хэрэв MP3 файл байгаа бол, <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> руу илгээнэ үү"
+msgstr "Доорх дууг засаж, эсвэл өөрөө бичсэн дууг нэмээд \"Байршуулах\" товчийг дарна уу. Хэрэв танд MP3 байгаа бол <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> руу илгээнэ үү."
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
@@ -620,15 +620,15 @@ msgstr "мвагавуул"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Та багц үүсгээгүй байна, шинэ багц үүсгэн дууг сонгон \"Багцад Нэмэх\" дар."
+msgstr "Танд одоогоор багц байхгүй байна. Дуу сонгоод \"Багцад нэмэх\" товчийг дарж багц үүсгэнэ үү."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
-msgstr "Зам"
+msgstr "Трек"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
-msgstr "Багна"
+msgstr "Багана"
 
 #: src/page/settings.tsx
 msgid "Contact"
@@ -648,7 +648,7 @@ msgstr "Дууны нэр илүү өргөн болгохын тулд дээд
 
 #: src/i18n/messages.ts
 msgid "Translator"
-msgstr "Орчуулсан"
+msgstr "Орчуулагч"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -678,7 +678,7 @@ msgstr "болгар"
 
 #: src/i18n/messages.ts
 msgid "Dutch"
-msgstr "Дани"
+msgstr "Голланд"
 
 #: src/i18n/messages.ts
 msgid "Show key, time signature and tempo in song list"
@@ -694,7 +694,7 @@ msgstr "Эстон"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Worship Leader -т тавтай морил. Хуудас болгоны доод талд тусламж мэдээлэл гарч ирэх ба мэдээлэл дээр дарж бүтнээр харж болно. Мэдээлэл хэсгийг хаах бол тохиргоо хэсэгт орж унтраана уу."
+msgstr "Worship Leader-т тавтай морил. Хуудас болгоны доод талд тусламж мэдээлэл гарч ирэх ба мэдээлэл дээр дарж бүтнээр харж болно. Мэдээлэл хэсгийг хаах бол тохиргоо хэсэгт орж унтраана уу."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -762,12 +762,12 @@ msgstr "Капо"
 #: src/component/file-download.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Download"
-msgstr " Татах"
+msgstr "Татах"
 
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Select Key"
-msgstr "Код сонгох"
+msgstr "Түлхүүр сонгох"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -855,7 +855,7 @@ msgstr "словак"
 
 #: src/i18n/messages.ts
 msgid "Chinese (Pinyin)"
-msgstr "хятад (латин)"
+msgstr "Хятад (Пиньинь)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -909,7 +909,7 @@ msgstr "Дуу байршуулах"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
-msgstr "Мэдээллийг татах болон суулгахад алдаа гарлаа. Төхөөрөмжийнхөө багтаамж болон интернет холболтыг шалган дахин оролдоно уу."
+msgstr "Дууны санг татаж эсвэл суулгахад алдаа гарлаа. Төхөөрөмжийнхөө багтаамж хүрэлцэхгүй эсвэл интернэт холболтонд асуудал гарсан байж магадгүй. Шалгаад дахин оролдоно уу."
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
@@ -926,7 +926,7 @@ msgstr "Аккордыг сольфеджиогоор (до ре ми) хару�
 #: src/component/audio-player.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
-msgstr "Worship Leader -н дуу"
+msgstr "Worship Leader-ийн дуу"
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Arabic script)"
@@ -938,11 +938,11 @@ msgstr "Аккордыг харуулах уу?"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
-msgstr "Үг, Аккорд харуулах"
+msgstr "Үг, аккорд харуулах"
 
 #: src/i18n/messages.ts
 msgid "Kyrgyz (Arabic script)"
-msgstr "Хиргис (Шиньжян)"
+msgstr "Хиргис (Араб бичвэр)"
 
 #: src/i18n/messages.ts
 msgid "Videos"
@@ -991,7 +991,7 @@ msgstr "Карпатын ром"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
-msgstr "Багцыг устгах"
+msgstr "Багцыг устгах уу?"
 
 #: src/component/error-boundary.tsx
 msgid "Reload App"
@@ -1015,7 +1015,7 @@ msgstr "карачай-балкар"
 
 #: src/page/sharer.tsx
 msgid "SMS"
-msgstr "Mессеж"
+msgstr "Мессеж"
 
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
@@ -1045,7 +1045,7 @@ msgstr "польш"
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
-msgstr "Магтаалын Ахлагч"
+msgstr "Worship Leader"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"
@@ -1066,7 +1066,7 @@ msgstr "До"
 
 #: src/i18n/messages.ts
 msgid "This song is already in this set. Can't add a second time."
-msgstr "Энэ дуу байна. Дахин нэмэх боломжгүй."
+msgstr "Энэ дуу энэ багцад аль хэдийн байна. Дахин нэмэх боломжгүй."
 
 #: src/i18n/messages.ts
 msgid "Swedish"
@@ -1094,7 +1094,7 @@ msgstr "румын"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Суусан мэдээлэлд алдаа гарлаа. Интернет холболтоо асаан \"Дахих\" товчийг дарна уу."
+msgstr "Эхлүүлэх өгөгдлийг татахад алдаа гарлаа. Интернет холболтоо асаагаад доорх \"Дахин оролдох\" товчийг дарна уу."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
@@ -1116,7 +1116,7 @@ msgstr "иригве"
 
 #: src/i18n/messages.ts
 msgid "Transpose by Semitones"
-msgstr "Хагас өнгөөр өөрчлөх "
+msgstr "Хагас тоноор транспозлох"
 
 #: src/i18n/messages.ts
 msgid "Talysh"
@@ -1136,7 +1136,7 @@ msgstr "Украйн"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "Одоогийн байдлаар та вэб хөтөч ашиглаж байна. Аппликешн ашигласнаар илүү амар байх болно. Та татах хүсэлтэй байна уу?"
+msgstr "Та одоогоор энэ аппыг вэб хөтчөөр ашиглаж байна. Дэлгүүрээс татаж авах боломжтой уугуул аппыг ашиглах нь хамаагүй хялбар. Одоо татах уу?"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -1144,7 +1144,7 @@ msgstr "Хэл"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Үүсгэх"
+msgstr "Багц үүсгэж, дуу нэмэх"
 
 #: src/i18n/messages.ts
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -1152,7 +1152,7 @@ msgstr "Баярлалаа! Таны оруулсан дуу, өгөгдлийн
 
 #: src/i18n/messages.ts
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
-msgstr "Үгийг харуулах уу?"
+msgstr "Үгийг харуулах уу? (утас нь шалгагдаж болзошгүй орнуудын хүмүүст зориулсан аюулгүй байдлын арга хэмжээ)"
 
 #: src/i18n/messages.ts
 msgid "Czech"
@@ -1185,15 +1185,15 @@ msgstr "авар"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
-msgstr "Дуунууд шинэчлэх"
+msgstr "Дуунуудыг шинэчлэх"
 
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
-msgstr "Дуу орсонгүй, интернетэд холбогдсон уу?"
+msgstr "Дууг оруулж чадсангүй - интернэтэд холбогдсон уу?"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
-msgstr "Сүүлд шинчлэгдсэн"
+msgstr "Сүүлд шинэчлэгдсэн"
 
 #: src/i18n/messages.ts
 msgid "Gagauz"
@@ -1275,7 +1275,7 @@ msgstr "Буриад"
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
-msgstr "Библи лавлах"
+msgstr "Библийн лавлагаа"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
@@ -1322,7 +1322,7 @@ msgstr "Нүүр хуудас оруулах"
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
-msgstr "Нэр, өгүүлбэр эсвэл дууны тоогоор хайх"
+msgstr "Нэр, хэллэг эсвэл дууны дугаараар хайх"
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak"

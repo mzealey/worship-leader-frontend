@@ -29,20 +29,20 @@ msgstr "mjmwʿẗ mn tṭbyq qạỷd ạltsbyḥ"
 
 #: src/i18n/messages.ts
 msgid "File successfully downloaded"
-msgstr "File successfully downloaded"
+msgstr "tm tnzyl ạlmlf bnjạḥ"
 
 #: src/page/settings.tsx
 msgid "Rescan for wireless screens"
-msgstr "Rescan for wireless screens"
+msgstr "ạ̹ʿạdẗ ạlbḥtẖ ʿn sẖạsẖạt lạslkyẗ"
 
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Sheet Music"
-msgstr "Sheet Music"
+msgstr "ạlnwtạt ạlmwsyqyẗ"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Song could not be copied - press Ctrl+C now to copy it"
+msgstr "tʿdẖr nskẖ ạlrạbṭ - ạḍgẖṭ Ctrl+C ạlạn lnskẖh"
 
 #: src/i18n/messages.ts
 msgid "Croatian"
@@ -50,7 +50,7 @@ msgstr "ạlkrwạtyẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
-msgstr "Include Scripture References"
+msgstr "tḍmyn mrạjʿ ạlktạb ạlmqds"
 
 #: src/i18n/messages.ts
 msgid "Macedonian"
@@ -70,7 +70,7 @@ msgstr "ạlạ̉fryqạnyẗ"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Online: All languages, but requires internet connection and is slower"
+msgstr "ʿbr ạlạ̹ntrnt: jmyʿ ạllgẖạt, lknh ytṭlb ạtṣạlạaⁿ bạlạ̹ntrnt whw ạ̉bṭạ̉"
 
 #: src/i18n/messages.ts
 msgid "Norwegian"
@@ -90,19 +90,19 @@ msgstr "ạlkạlmyk"
 
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
-msgstr "Title, Backwards"
+msgstr "ạlʿnwạn, ʿksyạaⁿ"
 
 #: src/i18n/messages.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
-msgstr "Could not change the language - perhaps you are not connected to the internet?"
+msgstr "tʿdẖr tgẖyyr ạllgẖẗ - rbmạ ạ̉nt gẖyr mtṣl bạlạ̹ntrnt?"
 
 #: src/i18n/messages.ts
 msgid "Tunisian Arabic (Tounsi)"
-msgstr "Tunisian Arabic (Tounsi)"
+msgstr "ạlʿrbyẗ ạltwnsyẗ (ạltwnsy)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Offline: Download language packs for offline usage"
+msgstr "dwn ạtṣạl: tnzyl ḥzm ạllgẖạt llạstkẖdạm dwn ạtṣạl"
 
 #: src/i18n/messages.ts
 msgid "Telugu"
@@ -110,15 +110,15 @@ msgstr "ạltylwgẖwyẗ"
 
 #: src/i18n/messages.ts
 msgid "Gangte"
-msgstr "Gangte"
+msgstr "ạlgẖạngẖty"
 
 #: src/i18n/messages.ts
 msgid "Do side-by-side display of translated songs"
-msgstr "Do side-by-side display of translated songs"
+msgstr "ʿrḍ ạltrạnym ạlmtrjmẗ jnbạaⁿ ạ̹ly̱ jnb"
 
 #: src/i18n/messages.ts
 msgid "Database updated"
-msgstr "Database updated"
+msgstr "tm tḥdytẖ qạʿdẗ ạlbyạnạt"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -126,17 +126,17 @@ msgstr "ạ̹ʿạdẗ tsmyẗ"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
+msgstr "ltmkyn tsẖgẖyl ạltrạnym dwn ạtṣạl, yrjạ tfʿyl kẖyạr \"ạlsmạḥ bạlwṣwl ạ̹ly̱ ʿnạwyn URL llmlfạt\" fy ạ̹ʿdạdạt ạ̹ḍạfẗ Chrome"
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
-msgstr "Song not available - connect to internet to try again?"
+msgstr "ạltrnymẗ gẖyr mtạḥẗ - ạtṣl bạlạ̹ntrnt llmḥạwlẗ mrẗ ạ̉kẖrạ?"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
-msgstr "Unfortunately, due to copyright reasons this song cannot be displayed"
+msgstr "llạ̉sf, lạ ymkn ʿrḍ hdẖh ạltrnymẗ lạ̉sbạb ttʿlq bḥqwq ạlnsẖr"
 
 #: src/i18n/messages.ts
 msgid "Hebrew"
@@ -144,7 +144,7 @@ msgstr "ạlʿbryẗ"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
-msgstr "Translation of"
+msgstr "trjmẗ l"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -161,7 +161,7 @@ msgstr "ạlttryẗ"
 
 #: src/i18n/messages.ts
 msgid "Time Signature"
-msgstr "Time Signature"
+msgstr "ạlmyzạn ạlzmny"
 
 #: src/component/container.tsx
 msgid "Set List"
@@ -211,7 +211,7 @@ msgstr "ạlạ̉ktẖr mḍạfẗ ḥdytẖạaⁿ"
 
 #: src/i18n/messages.ts
 msgid "So"
-msgstr "So"
+msgstr "ṣwl"
 
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-rename.tsx
@@ -226,7 +226,7 @@ msgstr "ạ̉kbr"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Key"
+msgstr "ạlmqạm"
 
 #: src/i18n/messages.ts
 msgid "Urdu (Script: Latin)"
@@ -234,7 +234,7 @@ msgstr "ạlạ̉wrdyẗ (nẓạm ạlktạbẗ: ạllạtynyẗ)"
 
 #: src/i18n/messages.ts
 msgid "Song Info"
-msgstr "Song Info"
+msgstr "mʿlwmạt ạltrnymẗ"
 
 #: src/i18n/messages.ts
 msgid "Arabic"
@@ -243,7 +243,7 @@ msgstr "ạlʿrbyẗ"
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
-msgstr "Choose Song Books"
+msgstr "ạkẖtr ktb ạltrạnym"
 
 #: src/i18n/messages.ts
 msgid "Serbian"
@@ -258,11 +258,11 @@ msgstr "kyf tryd ạ̉n tsẖạrkhạ?"
 
 #: src/i18n/messages.ts
 msgid "Don't allow screen to turn off while using program"
-msgstr "Don't allow screen to turn off while using program"
+msgstr "lạ tsmḥ bạ̹ṭfạʾ ạlsẖạsẖẗ ạ̉tẖnạʾ ạstkẖdạm ạlbrnạmj"
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
-msgstr "ạlạ̉wygẖwryẗ"
+msgstr "ạlạ̉wygẖwryẗ (nẓạm ạlktạbẗ: ạlsyrylyẗ)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -271,7 +271,7 @@ msgstr "wsṭ"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
-msgstr "Switch Songs"
+msgstr "tbdyl ạltrạnym"
 
 #: src/i18n/messages.ts
 msgid "Armenian"
@@ -279,7 +279,7 @@ msgstr "ạlạ̉rmnyẗ"
 
 #: src/i18n/messages.ts
 msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "lgẖẗ ttạr ạlqrm"
+msgstr "lgẖẗ ttạr ạlqrm (nẓạm ạlktạbẗ: ạlsyrylyẗ)"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -291,7 +291,7 @@ msgstr "ạlạ̉lṭạỷyẗ ạljnwbyẗ"
 
 #: src/i18n/messages.ts
 msgid "Udi"
-msgstr "Udi"
+msgstr "ạlạ̉wdy"
 
 #: src/i18n/messages.ts
 msgid "Udmurt"
@@ -312,11 +312,11 @@ msgstr "ḥdtẖ kẖṭạ̉ mạ. yrjạ ạlmḥạwlẗ mrẗ ạ̉kẖrạ,
 
 #: src/i18n/messages.ts
 msgid "Ti"
-msgstr "Ti"
+msgstr "sy"
 
 #: src/i18n/messages.ts
 msgid "Tabasaran"
-msgstr "Tabasaran"
+msgstr "ạltạbạsạrạnyẗ"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -342,7 +342,7 @@ msgstr "rqm ạltrnymẗ"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
-msgstr "Printed from https://worshipleaderapp.com"
+msgstr "mṭbwʿ mn https://worshipleaderapp.com"
 
 #: src/component/search-filters.tsx
 msgid "All Languages"
@@ -354,7 +354,7 @@ msgstr "ạlywnạnyẗ"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Please select one or more song databases that you wish to download"
+msgstr "yrjạ ạkẖtyạr qạʿdẗ byạnạt trạnym wạḥdẗ ạ̉w ạ̉ktẖr trgẖb fy tnzylhạ"
 
 #: src/i18n/messages.ts
 msgid "German"
@@ -372,7 +372,7 @@ msgstr "ạlgẖạʾ"
 
 #: src/i18n/messages.ts
 msgid "Re"
-msgstr "Re"
+msgstr "ry"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -385,15 +385,15 @@ msgstr "ạlsạbq"
 
 #: src/i18n/messages.ts
 msgid "Shughni"
-msgstr "Shughni"
+msgstr "ạlsẖgẖnạnyẗ"
 
 #: src/i18n/messages.ts
 msgid "Dari"
-msgstr "Dari"
+msgstr "ạldryẗ"
 
 #: src/i18n/messages.ts
 msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "ạlkrdyẗ (nẓạm ạlktạbẗ: ạlʿrbyẗ)"
+msgstr "ạlkrdyẗ (ạlkrmạnjyẗ, nẓạm ạlktạbẗ: ạlʿrbyẗ)"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -401,7 +401,7 @@ msgstr "ạlfysbwk"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Include Capo and Key"
+msgstr "tḍmyn ạlkạbw wạlmqạm"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -414,7 +414,7 @@ msgstr "msḥ ạlnṣ"
 
 #: src/i18n/messages.ts
 msgid "Berom"
-msgstr "Berom"
+msgstr "ạlbyrwm"
 
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
@@ -423,7 +423,7 @@ msgstr "lạ sẖyʾ"
 
 #: src/i18n/messages.ts
 msgid "Link copied"
-msgstr "tm nskẖ ạltrnymẗ"
+msgstr "tm nskẖ ạlrạbṭ"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
@@ -431,7 +431,7 @@ msgstr "ạlmfḍlạt fqṭ"
 
 #: src/songbook-viewer.ts
 msgid "Index"
-msgstr "Index"
+msgstr "ạlfhrs"
 
 #: src/i18n/messages.ts
 msgid "Kazakh (Latin Script)"
@@ -443,7 +443,7 @@ msgstr "ạlạ̉dẖrbyjạnyẗ (nẓạm ạlktạbẗ: ạlsyrylyẗ)"
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
-msgstr "Lyrics and Chords"
+msgstr "ạlklmạt wạlkwrdạt"
 
 #: src/component/songinfo-other.tsx
 msgid "Present"
@@ -467,7 +467,7 @@ msgstr "ạltạmylyẗ"
 
 #: src/i18n/messages.ts
 msgid "Yoruba"
-msgstr "Yoruba"
+msgstr "ạlywrwbạ"
 
 #: src/component/container.tsx
 #: src/i18n/messages.ts
@@ -478,32 +478,32 @@ msgstr "ạ̉ḍf trnymẗ jdydẗ"
 
 #: src/page/settings.tsx
 msgid "Theme"
-msgstr "Theme"
+msgstr "ạlmẓhr"
 
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
-msgstr "Language to use for text in the songbook"
+msgstr "ạllgẖẗ ạlmstkẖdmẗ lnṣ ktạb ạltrạnym"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
-msgstr "Paper Size"
+msgstr "ḥjm ạlwrq"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
-msgstr "Include Index of Translation Source Songs"
+msgstr "tḍmyn fhrs ạltrạnym ạlmṣdr lltrjmẗ"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Viewed By Me"
-msgstr "Most Recently Viewed By Me"
+msgstr "ạlạ̉ktẖr msẖạhdẗ ḥdytẖạaⁿ mn qbly"
 
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
-msgstr "Native App Available"
+msgstr "ạltṭbyq ạlạ̉ṣly mtạḥ"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
-msgstr "Most Viewed By Me"
+msgstr "ạlạ̉ktẖr msẖạhdẗ mn qbly"
 
 #: src/i18n/messages.ts
 msgid "Kazakh (Arabic script)"
@@ -523,19 +523,19 @@ msgstr "ạlmjmwʿạt"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
+msgstr "hl tryd msẖạrkẗ nskẖẗ mn ạlmjmwʿẗ, ạ̉m mjmwʿẗ mbạsẖrẗ lạ ymknk ạ̹lạ ạ̉nt ạ̹jrạʾ tgẖyyrạt ʿlyhạ wstḥdtẖ tlqạỷyạaⁿ lljmyʿ ʿnd ạ̹jrạʾ tgẖyyrạt (ạ̹dẖạ knt mtṣlạaⁿ bạlạ̹ntrnt)?"
 
 #: src/i18n/messages.ts
 msgid "Mi"
-msgstr "Mi"
+msgstr "my"
 
 #: src/i18n/messages.ts
 msgid "Kokborok"
-msgstr "Kokborok"
+msgstr "ạlkwkbwrwk"
 
 #: src/i18n/messages.ts
 msgid "Balkan Romani"
-msgstr "Balkan Romani"
+msgstr "ạlrwmnyẗ ạlblqạnyẗ"
 
 #: src/i18n/messages.ts
 msgid "Turkish (Cyrillic script)"
@@ -551,7 +551,7 @@ msgstr "ạlkwryẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Include Index of Song Keys"
+msgstr "tḍmyn fhrs mqạmạt ạltrạnym"
 
 #: src/i18n/messages.ts
 #: src/page/edit.tsx
@@ -574,11 +574,11 @@ msgstr "ạltạly"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
-msgstr "Words and Music"
+msgstr "ạlklmạt wạlmwsyqạ"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+msgstr "yrjạ tṣḥyḥ ạltrnymẗ ạ̉dnạh, ạ̉w ạ̹ḍạfẗ wạḥdẗ ktbthạ bnfsk tẖm ạnqr ʿly̱ zr 'rfʿ'. ạ̹dẖạ kạnt ldyk mlfạt MP3, yrjạ ạ̹rsạlhạ bạlbryd ạlạ̹lktrwny ạ̹ly̱ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
@@ -586,7 +586,7 @@ msgstr "ạlsybywạnyẗ"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Cyrillic script)"
-msgstr "ạlạ̉wzbkyẗ"
+msgstr "ạlạ̉wzbkyẗ (nẓạm ạlktạbẗ: ạlsyrylyẗ)"
 
 #: src/i18n/messages.ts
 msgid "Kurdish"
@@ -598,11 +598,11 @@ msgstr "ạ̹ḍạfẗ trnymẗ ạ̹ly̱ ạlmjmwʿẗ"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
-msgstr "Share Copy"
+msgstr "msẖạrkẗ nskẖẗ"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
-msgstr "Live Set"
+msgstr "ạlmjmwʿẗ ạlmbạsẖrẗ"
 
 #: src/i18n/messages.ts
 msgid "Ganda"
@@ -616,19 +616,19 @@ msgstr "rjwʿ"
 
 #: src/i18n/messages.ts
 msgid "Mwaghavuul"
-msgstr "Mwaghavuul"
+msgstr "ạlmwạgẖạfwl"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
+msgstr "lys ldyk ạ̉y mjmwʿạt bʿd, ạkẖtr trnymẗ wạnqr ʿly̱ 'ạ̹ḍạfẗ trnymẗ ạ̹ly̱ ạlmjmwʿẗ' lạ̹nsẖạʾ wạḥdẗ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
-msgstr "Track"
+msgstr "ạlmsạr"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
-msgstr "Columns"
+msgstr "ạlạ̉ʿmdẗ"
 
 #: src/page/settings.tsx
 msgid "Contact"
@@ -644,7 +644,7 @@ msgstr "ạlwḍʿ ạlạftrạḍy ʿly̱ ạljhạz"
 
 #: src/i18n/messages.ts
 msgid "Hide top button text to make titles wider"
-msgstr "Hide top button text to make titles wider"
+msgstr "ạ̹kẖfạʾ nṣ ạlzr ạlʿlwy ljʿl ạlʿnạwyn ạ̉ʿrḍ"
 
 #: src/i18n/messages.ts
 msgid "Translator"
@@ -653,7 +653,7 @@ msgstr "mtrjm"
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
-msgstr "Print Songbook"
+msgstr "ṭbạʿẗ ktạb ạltrạnym"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -666,11 +666,11 @@ msgstr "ạlbạsẖkyryẗ"
 
 #: src/i18n/messages.ts
 msgid "Translations"
-msgstr "Translations"
+msgstr "ạltrjmạt"
 
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
-msgstr "Sort Order: Default"
+msgstr "trtyb ạlfrz: ạftrạḍy"
 
 #: src/i18n/messages.ts
 msgid "Bulgarian"
@@ -682,7 +682,7 @@ msgstr "ạlhwlndyẗ"
 
 #: src/i18n/messages.ts
 msgid "Show key, time signature and tempo in song list"
-msgstr "Show key, time signature and tempo in song list"
+msgstr "ạ̹ẓhạr ạlmqạm wạlmyzạn ạlzmny wạlạ̹yqạʿ fy qạỷmẗ ạltrạnym"
 
 #: src/i18n/messages.ts
 msgid "Turkish"
@@ -694,7 +694,7 @@ msgstr "ạlạ̹stwnyẗ"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
+msgstr "mrḥbạaⁿ bk fy Worship Leader. stẓhr fy kl ṣfḥẗ rsạlẗ msạʿdẗ qṣyrẗ fy ạ̉sfl sẖạsẖtk. lmsẖạhdẗ ạlmsạʿdẗ ạlkạmlẗ, ạlms ạlrsạlẗ. lạ̹yqạf hdẖh ạlrsạỷl, ạntql ạ̹ly̱ ṣfḥẗ ạlạ̹ʿdạdạt."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -711,7 +711,7 @@ msgstr "ạlạ̹yṭạlyẗ"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
-msgstr "Choose presentation device"
+msgstr "ạkẖtr jhạz ạlʿrḍ"
 
 #: src/i18n/messages.ts
 msgid "English"
@@ -719,11 +719,11 @@ msgstr "ạlạ̹njlyzyẗ"
 
 #: src/i18n/messages.ts
 msgid "Initializing..."
-msgstr "Initializing..."
+msgstr "jạriⁿ ạlthyỷẗ..."
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Cyrillic script)"
-msgstr "ạltrkmạnyẗ"
+msgstr "ạltrkmạnyẗ (nẓạm ạlktạbẗ: ạlsyrylyẗ)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -735,11 +735,11 @@ msgstr "ạlhngẖạryẗ"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
-msgstr "Highest Rated"
+msgstr "ạlạ̉ʿly̱ tqyymạaⁿ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
-msgstr "Add in song translations?"
+msgstr "ạ̹ḍạfẗ trjmạt ạltrạnym?"
 
 #: src/i18n/messages.ts
 msgid "Portuguese"
@@ -747,7 +747,7 @@ msgstr "ạlbrtgẖạlyẗ"
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
-msgstr "Arranged By"
+msgstr "twzyʿ"
 
 #: src/i18n/messages.ts
 msgid "Hausa"
@@ -757,7 +757,7 @@ msgstr "ạlhwsạ"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
-msgstr "Capo"
+msgstr "kạbw"
 
 #: src/component/file-download.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -767,7 +767,7 @@ msgstr "tḥmyl"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Select Key"
-msgstr "Select Key"
+msgstr "ạkẖtr ạlmqạm"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -777,7 +777,7 @@ msgstr "mjmwʿẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
-msgstr "Include Chords?"
+msgstr "tḍmyn ạlkwrdạt?"
 
 #: src/i18n/messages.ts
 msgid "Russian"
@@ -793,11 +793,11 @@ msgstr "ạlfrnsyẗ"
 
 #: src/page/settings.tsx
 msgid "Song Database"
-msgstr "Song Database"
+msgstr "qạʿdẗ byạnạt ạltrạnym"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Below, you can choose the language you would like to use the app in."
+msgstr "ạ̉dnạh, ymknk ạkẖtyạr ạllgẖẗ ạlty tryd ạstkẖdạm ạltṭbyq bhạ."
 
 #: src/component/songinfo-sidebar.tsx
 #: src/i18n/messages.ts
@@ -806,11 +806,11 @@ msgstr "ạ̉lbwmạt"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Albums"
-msgstr "Include Albums"
+msgstr "tḍmyn ạlạ̉lbwmạt"
 
 #: src/i18n/messages.ts
 msgid "Song"
-msgstr "Song"
+msgstr "trnymẗ"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -818,14 +818,14 @@ msgstr "ạlbryd ạlạlktrwny"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
-msgstr "Include Translation Source Title"
+msgstr "tḍmyn ʿnwạn trnymẗ ạlmṣdr"
 
 #: src/i18n/messages.ts
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
-msgstr "Database update failed, please check your internet connection"
+msgstr "fsẖl tḥdytẖ qạʿdẗ ạlbyạnạt, yrjạ ạltḥqq mn ạtṣạlk bạlạ̹ntrnt"
 
 #: src/i18n/messages.ts
 msgid "Tajik"
@@ -847,7 +847,7 @@ msgstr "ạlbylạrwsyẗ"
 
 #: src/i18n/messages.ts
 msgid "Instrumental Recordings"
-msgstr "Instrumental Recordings"
+msgstr "tsjylạt ạlyẗ"
 
 #: src/i18n/messages.ts
 msgid "Slovak"
@@ -868,7 +868,7 @@ msgstr "tḥdytẖ ạltrạnym"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
-msgstr "Include song IDs"
+msgstr "tḍmyn mʿrfạt ạltrạnym"
 
 #: src/i18n/messages.ts
 msgid "Tajik (Script: Arabic)"
@@ -876,7 +876,7 @@ msgstr "ạlṭạjykyẗ (nẓạm ạlktạbẗ: ạlʿrbyẗ)"
 
 #: src/i18n/messages.ts
 msgid "Dungan"
-msgstr "Dungan"
+msgstr "ạldwngẖạn"
 
 #: src/i18n/messages.ts
 msgid "Albanian"
@@ -884,7 +884,7 @@ msgstr "ạlạ̉lbạnyẗ"
 
 #: src/i18n/messages.ts
 msgid "There was an error downloading this file"
-msgstr "There was an error downloading this file"
+msgstr "ḥdtẖ kẖṭạ̉ ạ̉tẖnạʾ tnzyl hdẖạ ạlmlf"
 
 #: src/page/db-langs.tsx
 msgid "Top languages in your area"
@@ -897,11 +897,11 @@ msgstr "ạnskẖ ạltrnymẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
-msgstr "Font size"
+msgstr "ḥjm ạlkẖṭ"
 
 #: src/i18n/messages.ts
 msgid "Kayan"
-msgstr "Kayan"
+msgstr "ạlkạyạn"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -909,7 +909,7 @@ msgstr "ạrfʿ ạltrnymẗ"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
-msgstr "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
+msgstr "ḥdtẖ kẖṭạ̉ ạ̉tẖnạʾ tnzyl ạ̉w ttẖbyt qwạʿd byạnạt ạltrạnym. ạ̹mạ ạ̉n jhạzk qd nfdt msạḥth ạ̉w ạ̉nk twạjh msẖklẗ fy ạtṣạlk bạlạ̹ntrnt. yrjạ ạltḥqq wạlmḥạwlẗ mrẗ ạ̉kẖrạ."
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
@@ -917,7 +917,7 @@ msgstr "lyst mtrjmẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
-msgstr "No songs currently in book. Please drag a song from the list into this area to add."
+msgstr "lạ twjd trạnym ḥạlyạaⁿ fy ạlktạb. yrjạ sḥb trnymẗ mn ạlqạỷmẗ ạ̹ly̱ hdẖh ạlmnṭqẗ lạ̹ḍạfthạ."
 
 #: src/i18n/messages.ts
 msgid "Chords in Solfège (do re mi)?"
@@ -950,7 +950,7 @@ msgstr "fydywhạt"
 
 #: src/i18n/messages.ts
 msgid "Successfully downloaded and installed your song databases"
-msgstr "Successfully downloaded and installed your song databases"
+msgstr "tm tnzyl qwạʿd byạnạt ạltrạnym wttẖbythạ bnjạḥ"
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak (Script: Latin)"
@@ -958,7 +958,7 @@ msgstr "ạlkạrạ-kạlbạk (nẓạm ạlktạbẗ: ạllạtynyẗ)"
 
 #: src/i18n/messages.ts
 msgid "Hide Sidebar"
-msgstr "Hide Sidebar"
+msgstr "ạ̹kẖfạʾ ạlsẖryṭ ạljạnby"
 
 #: src/page/settings.tsx
 msgid "Light mode"
@@ -966,7 +966,7 @@ msgstr "ạlwḍʿ ạlfạtḥ"
 
 #: src/i18n/messages.ts
 msgid "Show Sidebar"
-msgstr "Show Sidebar"
+msgstr "ạ̹ẓhạr ạlsẖryṭ ạljạnby"
 
 #: src/songbook-viewer.ts
 msgid "ID"
@@ -974,7 +974,7 @@ msgstr "ID"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
-msgstr "Do you really want to delete this set?"
+msgstr "hl tryd ḥqạaⁿ ḥdẖf hdẖh ạlmjmwʿẗ?"
 
 #: src/i18n/messages.ts
 msgid "Mongolian"
@@ -983,11 +983,11 @@ msgstr "ạlmngẖwlyẗ"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Song Recordings"
-msgstr "Song Recordings"
+msgstr "tsjylạt ạltrạnym"
 
 #: src/i18n/messages.ts
 msgid "Carpathian Romani"
-msgstr "Carpathian Romani"
+msgstr "ạlrwmnyẗ ạlkạrbạtyẗ"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1020,11 +1020,11 @@ msgstr "rsạỷl qṣyrẗ"
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"
-msgstr "Tempo"
+msgstr "ạlạ̹yqạʿ"
 
 #: src/i18n/messages.ts
 msgid "Russian (Central Asia)"
-msgstr "ạlrwsyẗ (nẓạm ạlktạbẗ: ạlsyrylyẗ)"
+msgstr "ạlrwsyẗ (ạsyạ ạlwsṭạ)"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -1062,7 +1062,7 @@ msgstr "lạ klmạt"
 
 #: src/i18n/messages.ts
 msgid "Do"
-msgstr "Do"
+msgstr "dw"
 
 #: src/i18n/messages.ts
 msgid "This song is already in this set. Can't add a second time."
@@ -1086,7 +1086,7 @@ msgstr "kẖṭạ̉ fy ạlạtṣạl"
 
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
-msgstr "Second monitor or wireless screen"
+msgstr "ạlsẖạsẖẗ ạltẖạnyẗ ạ̉w sẖạsẖẗ lạslkyẗ"
 
 #: src/i18n/messages.ts
 msgid "Romanian"
@@ -1094,7 +1094,7 @@ msgstr "ạlrwmạnyẗ"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
+msgstr "kẖṭạ̉ fy jlb byạnạt ạlthyỷẗ. yrjạ tsẖgẖyl ạtṣạlk bạlạ̹ntrnt wạlnqr ʿly̱ 'ạ̹ʿạdẗ mḥạwlẗ' ạ̉dnạh."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
@@ -1112,15 +1112,15 @@ msgstr "ạlfnlndyẗ"
 
 #: src/i18n/messages.ts
 msgid "Irigwe"
-msgstr "Irigwe"
+msgstr "ạlạ̹yrygẖwy"
 
 #: src/i18n/messages.ts
 msgid "Transpose by Semitones"
-msgstr "Transpose by Semitones"
+msgstr "nql ạlngẖmẗ bạ̉nṣạf ạldrjạt"
 
 #: src/i18n/messages.ts
 msgid "Talysh"
-msgstr "Talysh"
+msgstr "ạltạlysẖyẗ"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1136,7 +1136,7 @@ msgstr "ạlạ̉wkrạnyẗ"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
+msgstr "ạ̉nt tstkẖdm hdẖạ ạltṭbyq ḥạlyạaⁿ fy mtṣfḥ wyb. mn ạlạ̉shl bktẖyr ạstkẖdạm ạltṭbyq ạlạ̉ṣly ạlmtạḥ mn ạlmtjr. hl tryd tnzylh ạlạn?"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -1144,15 +1144,15 @@ msgstr "lgẖẗ"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "ạ̹nsẖạʾ"
+msgstr "ạ̹nsẖạʾ wạ̹ḍạfẗ trnymẗ ạ̹ly̱ ạlmjmwʿẗ"
 
 #: src/i18n/messages.ts
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
+msgstr "sẖkrạaⁿ! tm ạ̹rsạl trnymtk, yrjạ ạlạntẓạr ywmạaⁿ ạ̉w ywmyn lạ̹ḍạfthạ ạ̹ly̱ qạʿdẗ ạlbyạnạt."
 
 #: src/i18n/messages.ts
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
-msgstr "Display Lyrics? (security measure for people in countries where phones may be searched)"
+msgstr "ạ̹ẓhạr ạlklmạt? (ạ̹jrạʾ ạ̉mny llạ̉sẖkẖạṣ fy ạlbldạn ạlty qd ytm fyhạ tftysẖ ạlhwạtf)"
 
 #: src/i18n/messages.ts
 msgid "Czech"
@@ -1168,7 +1168,7 @@ msgstr "mṣdr"
 
 #: src/i18n/messages.ts
 msgid "Purvanchali (Bhojpuri)"
-msgstr "ạlbhwjbwryẗ (nẓạm ạlktạbẗ: ạllạtynyẗ)"
+msgstr "ạlbwrfạntsẖạlyẗ (ạlbhwjbwryẗ)"
 
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
@@ -1177,7 +1177,7 @@ msgstr "kwrdạt"
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
-msgstr "This monitor"
+msgstr "hdẖh ạlsẖạsẖẗ"
 
 #: src/i18n/messages.ts
 msgid "Avaric"
@@ -1189,7 +1189,7 @@ msgstr "tḥdytẖ ạltrạnym"
 
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
-msgstr "Could not submit your song - are you connected to the internet?"
+msgstr "tʿdẖr ạ̹rsạl trnymtk - hl ạ̉nt mtṣl bạlạ̹ntrnt?"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
@@ -1212,7 +1212,7 @@ msgstr "ạlhạkạ ạlṣynyẗ"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
-msgstr "Share Set"
+msgstr "msẖạrkẗ ạlmjmwʿẗ"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -1233,11 +1233,11 @@ msgstr "ḥdtẖ kẖṭạ̉ mạ"
 
 #: src/i18n/messages.ts
 msgid "Fa"
-msgstr "Fa"
+msgstr "fạ"
 
 #: src/songbook-viewer.ts
 msgid "Album"
-msgstr "Album"
+msgstr "ạlạ̉lbwm"
 
 #: src/page/db-langs.tsx
 msgid "Choose Language"
@@ -1245,7 +1245,7 @@ msgstr "ạkẖtr ạllgẖẗ"
 
 #: src/component/search-area.tsx
 msgid "Show more search options"
-msgstr "Show more search options"
+msgstr "ạ̹ẓhạr ạlmzyd mn kẖyạrạt ạlbḥtẖ"
 
 #: src/page/settings.tsx
 msgid "Very Small"
@@ -1253,7 +1253,7 @@ msgstr "ṣgẖyr jdạaⁿ"
 
 #: src/i18n/messages.ts
 msgid "Ishkashimi"
-msgstr "Ishkashimi"
+msgstr "ạlạ̹sẖkạsẖmyẗ"
 
 #: src/page/settings.tsx
 msgid "Dark mode"
@@ -1261,7 +1261,7 @@ msgstr "ạlwḍʿ ạldạkn"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Index of Song Keys"
+msgstr "fhrs mqạmạt ạltrạnym"
 
 #: src/i18n/messages.ts
 #: src/page/settings.tsx
@@ -1275,11 +1275,11 @@ msgstr "ạlbryạtyẗ"
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
-msgstr "Scripture Reference"
+msgstr "ạlmrjʿ ạlktạby"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "Share Live Set"
+msgstr "msẖạrkẗ ạlmjmwʿẗ ạlmbạsẖrẗ"
 
 #: src/i18n/messages.ts
 msgid "Kabardian"
@@ -1314,15 +1314,15 @@ msgstr "ḥsnạaⁿ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Song Sources and Numbers"
-msgstr "Include Song Sources and Numbers"
+msgstr "tḍmyn mṣạdr ạltrạnym wạ̉rqạmhạ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
-msgstr "Include Front Page"
+msgstr "tḍmyn ạlṣfḥẗ ạlạ̉mạmyẗ"
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
-msgstr "Search by title, phrase or song number"
+msgstr "ạlbḥtẖ bạlʿnwạn ạ̉w ạlʿbạrẗ ạ̉w rqm ạltrnymẗ"
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak"
@@ -1330,12 +1330,12 @@ msgstr "ạlkạrạ-kạlbạk"
 
 #: src/i18n/messages.ts
 msgid "La"
-msgstr "La"
+msgstr "lạ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
-msgstr "Include Authors"
+msgstr "tḍmyn ạlmwʾlfyn"
 
 #: src/i18n/messages.ts
 msgid "Igbo"
-msgstr "Igbo"
+msgstr "ạlạ̹ygẖbw"

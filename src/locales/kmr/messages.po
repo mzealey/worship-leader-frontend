@@ -25,11 +25,11 @@ msgstr "Azerî"
 
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
-msgstr "Komekê ji Rêvebera Perestinê"
+msgstr "Komek ji Rêvebera Perestinê"
 
 #: src/i18n/messages.ts
 msgid "File successfully downloaded"
-msgstr "Dosye serketî hate daxistin"
+msgstr "Dosye bi serkeftî hate daxistin"
 
 #: src/page/settings.tsx
 msgid "Rescan for wireless screens"
@@ -42,7 +42,7 @@ msgstr "Pela Mûzîkê"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Lavij nayê kopî kirin - niha Ctrl+C bitepisîne ji bo ku kopî be"
+msgstr "Girêdan nayê kopî kirin - niha Ctrl+C bitepisîne ji bo ku were kopîkirin"
 
 #: src/i18n/messages.ts
 msgid "Croatian"
@@ -94,11 +94,11 @@ msgstr "Sernav, Berevajkî"
 
 #: src/i18n/messages.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
-msgstr "Ziman nayê guhertin - belkî tu bi înternetê ve girêdayî nî?"
+msgstr "Ziman nayê guhertin - belkî tu bi înternetê ve girêdayî nînî?"
 
 #: src/i18n/messages.ts
 msgid "Tunisian Arabic (Tounsi)"
-msgstr "Tûnisî"
+msgstr "Erebî (Tûnisî)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
@@ -118,15 +118,15 @@ msgstr "Stranên wergerandî li kêleka hev nîşan bide"
 
 #: src/i18n/messages.ts
 msgid "Database updated"
-msgstr "Agahîdank serwext e"
+msgstr "Agahîdank hate nûjenkirin"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
-msgstr "Ji nû ve binavkirin"
+msgstr "Ji nû ve binav bike"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Ji bo ku tu bikaribî ev malper bê înternêt bikar bînî, ji kerema xwe, vebijêrka “Allow access to file URLs” di eyarkirina Chrome de gengaz bike"
+msgstr "Ji bo ku lêdana lavijan bi awayê bêserhêl gengaz bibe, ji kerema xwe vebijêrka “Destûrê bide gihîştina URL'ên pelan” di eyarkirina pêveka Chrome de çalak bike."
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
@@ -226,7 +226,7 @@ msgstr "Mezintir"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Key"
+msgstr "Ton"
 
 #: src/i18n/messages.ts
 msgid "Urdu (Script: Latin)"
@@ -258,7 +258,7 @@ msgstr "Tu çawa dixwazî ev parve bikî?"
 
 #: src/i18n/messages.ts
 msgid "Don't allow screen to turn off while using program"
-msgstr "Dema bikaranîna programê, nehêle ku ekran bitemire"
+msgstr "Dema ku tu programê bikar tînî, nehêle ku ekran bê vemirandin"
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
@@ -283,7 +283,7 @@ msgstr "Teteriya Krîmî (Nivîsîn: Kirîlî)"
 
 #: src/component/song-list.tsx
 msgid "No results found"
-msgstr "Tu encam nehate dîtin"
+msgstr "Ti encam nehatin dîtin"
 
 #: src/i18n/messages.ts
 msgid "Southern Altai"
@@ -393,7 +393,7 @@ msgstr "Derî"
 
 #: src/i18n/messages.ts
 msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "Kurdî (Nivîsîn: Erebî)"
+msgstr "Kurdî (Kurmancî, Nivîsîn: Erebî)"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -401,7 +401,7 @@ msgstr "Facebook"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Kapo û Keyê Zêde Bike"
+msgstr "Kapo û Tonê Zêde Bike"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -419,11 +419,11 @@ msgstr "Beromî"
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
-msgstr "Ne tişt"
+msgstr "Tune"
 
 #: src/i18n/messages.ts
 msgid "Link copied"
-msgstr "Lavij hat kopî kirin"
+msgstr "Girêdan hate kopî kirin"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
@@ -511,7 +511,7 @@ msgstr "Qazaxî (Nivîsîn: Erebî)"
 
 #: src/page/edit.tsx
 msgid "Song Title"
-msgstr "Sernava Lavijê"
+msgstr "Sernavê Lavijê"
 
 #: src/i18n/messages.ts
 msgid "Music"
@@ -523,7 +523,7 @@ msgstr "Koman"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Tu dixwazî kopiyekê ji vê komê parve bikî, yan jî komekê zindî yê bi tenê tu dikarî biguhirînî û wê ji xwe berê ji bo herkesî din bê serwext kirin wexta ku tu ti guhartinan çêbikî (ger tu bi internet ve girêdayî bî)?"
+msgstr "Tu dixwazî kopiyekê ji vê komê parve bikî, an jî komeke zindî ku tenê tu dikarî tê de biguherînî û dema ku tu guhartinan çêbikî (eger tu bi înternetê ve girêdayî bî) wê bixweber ji bo her kesî were nûjenkirin?"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -551,7 +551,7 @@ msgstr "Koreyî"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Nimînoka Keyên Lavijan Zêde Bike"
+msgstr "Nimînoka Tonên Lavijan Zêde Bike"
 
 #: src/i18n/messages.ts
 #: src/page/edit.tsx
@@ -561,7 +561,7 @@ msgstr "Lavijê Rast Bike"
 
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
-msgstr "Zimanên Lavijan Serwext Bike"
+msgstr "Zimanên Lavijan Nûjen Bike"
 
 #: src/i18n/messages.ts
 msgid "Komi"
@@ -620,7 +620,7 @@ msgstr "Mwaghavuulî"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Hîna çi kom li ba te tune ne, lavijekê hilbijêre û li 'Lavijekê li Komê Zêde Bike' bitepisîne da ku yekê çêbikî"
+msgstr "Hîna çi kom li ba te tune, lavijekê hilbijêre û li 'Lavijekê li Komê Zêde Bike' bitepisîne da ku yekê çêbikî"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
@@ -648,7 +648,7 @@ msgstr "Nivîsara bişkoka jorîn veşêre da ku sernav berfirehtir bibin"
 
 #: src/i18n/messages.ts
 msgid "Translator"
-msgstr "Wergervan"
+msgstr "Wergêr"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -682,7 +682,7 @@ msgstr "Holendî"
 
 #: src/i18n/messages.ts
 msgid "Show key, time signature and tempo in song list"
-msgstr "Key, Time signature û Tempo di listeya lavijan de xuya bike"
+msgstr "Ton, îmzeya demê û tempo di lîsteya lavijan de xuya bike"
 
 #: src/i18n/messages.ts
 msgid "Turkish"
@@ -694,7 +694,7 @@ msgstr "Estonî"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Bi xêr hatî Worship Leader. Li her rûpelê peyamek alîkarî ya kurt li binê ekrana te xuya dibe. Ji bo dîtina alîkariya temam, peyamê bitepisîne. Ji bo ku ev peyam bên girtin, here rûpela eyarkirinan."
+msgstr "Bi xêr hatî Worship Leader. Li her rûpelê peyamek kurt a alîkarî li binê ekrana te xuya dibe. Ji bo dîtina alîkariya temam, peyamê bitepisîne. Ji bo ku ev peyam bên girtin, here rûpela eyarkirinan."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -719,7 +719,7 @@ msgstr "Îngilîzî"
 
 #: src/i18n/messages.ts
 msgid "Initializing..."
-msgstr "Dest pê kirin..."
+msgstr "Tê destpêkirin..."
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Cyrillic script)"
@@ -747,7 +747,7 @@ msgstr "Portugalî"
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
-msgstr "Hatiye Damezrandin ji Aliyê"
+msgstr "Rêzkirin ji aliyê"
 
 #: src/i18n/messages.ts
 msgid "Hausa"
@@ -767,7 +767,7 @@ msgstr "Daxe"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Select Key"
-msgstr "Kilîdê Bibijêre"
+msgstr "Tonê Hilbijêre"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -785,7 +785,7 @@ msgstr "Rusî"
 
 #: src/i18n/messages.ts
 msgid "Mongolian (Traditional)"
-msgstr "Mongolî (Nivîsîn: Mongolî)"
+msgstr "Mongolî (Nivîsîna Kevneşopî)"
 
 #: src/i18n/messages.ts
 msgid "French"
@@ -797,16 +797,16 @@ msgstr "Agahîdanka Lavijê"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Li jêrê, tu dikarî zimanê App yê ku tu dixwazî bikar bînî, hibijêrî."
+msgstr "Li jêr, tu dikarî zimanê appê ku tu dixwazî bikar bînî hilbijêrî."
 
 #: src/component/songinfo-sidebar.tsx
 #: src/i18n/messages.ts
 msgid "Albums"
-msgstr "Alboman"
+msgstr "Albûman"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Albums"
-msgstr "Albuman Zêde Bike"
+msgstr "Albûman Zêde Bike"
 
 #: src/i18n/messages.ts
 msgid "Song"
@@ -818,14 +818,14 @@ msgstr "Email"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
-msgstr "Sernava Çavkaniya Wergerê Zêde Bike"
+msgstr "Sernavê Çavkaniya Wergerê Zêde Bike"
 
 #: src/i18n/messages.ts
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
-msgstr "Serwextkirina agahîdankê bi ser neket, ji kerema xwe peywendiya xwe ya înternetê kontrol bike"
+msgstr "Nûjenkirina agahîdankê bi ser neket, ji kerema xwe peywendiya xwe ya înternetê kontrol bike"
 
 #: src/i18n/messages.ts
 msgid "Tajik"
@@ -847,7 +847,7 @@ msgstr "Belarusî"
 
 #: src/i18n/messages.ts
 msgid "Instrumental Recordings"
-msgstr "Rîkordên alavên mûzîkî"
+msgstr "Rîkordên bê peyv"
 
 #: src/i18n/messages.ts
 msgid "Slovak"
@@ -864,7 +864,7 @@ msgstr "Komê ji nû ve binav bike"
 
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
-msgstr "Lavijê serwext bike"
+msgstr "Lavijê Nûjen Bike"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
@@ -884,7 +884,7 @@ msgstr "elbanî"
 
 #: src/i18n/messages.ts
 msgid "There was an error downloading this file"
-msgstr "Xeleteke di daxistina ev dosye de hebû"
+msgstr "Di daxistina vê dosyeyê de xeletiyek çêbû"
 
 #: src/page/db-langs.tsx
 msgid "Top languages in your area"
@@ -913,20 +913,20 @@ msgstr "Di daxistin an sazkirina agahîdankên lavijan de xeletî çêbû. An ci
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
-msgstr "Ne wergerandî"
+msgstr "Ne werger e"
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
-msgstr "Niha tu lavij di pirtûkê de tune ne. Ji kerema xwe lavijekê ji lîsteyê bikişîne vê deverê da ku lê zêde bikî."
+msgstr "Niha di pirtûkê de tu lavij tune. Ji kerema xwe lavijekê ji lîsteyê bikişîne vê deverê da ku lê zêde bikî."
 
 #: src/i18n/messages.ts
 msgid "Chords in Solfège (do re mi)?"
-msgstr "Kordan bi awaya Solfêj (do re mi)?"
+msgstr "Kordan bi awayê Solfêjê (do re mi)?"
 
 #: src/component/audio-player.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
-msgstr "Lavijekê ji Rêvebera Perestinê"
+msgstr "Lavijek ji Rêvebera Perestinê"
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Arabic script)"
@@ -942,7 +942,7 @@ msgstr "Peyv û Kord Xuya Bike"
 
 #: src/i18n/messages.ts
 msgid "Kyrgyz (Arabic script)"
-msgstr "Kirgizî (Nivîsîn: Erebî)"
+msgstr "Kirgîzî (Nivîsîn: Erebî)"
 
 #: src/i18n/messages.ts
 msgid "Videos"
@@ -950,7 +950,7 @@ msgstr "Vîdyo"
 
 #: src/i18n/messages.ts
 msgid "Successfully downloaded and installed your song databases"
-msgstr "Databasên strana te serkeftî daxist û saz kir"
+msgstr "Databasên te yên stranan bi serkeftî hatin daxistin û sazkirin"
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak (Script: Latin)"
@@ -983,7 +983,7 @@ msgstr "Mongolî"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Song Recordings"
-msgstr "Rîkordên stranê"
+msgstr "Rîkordên lavijan"
 
 #: src/i18n/messages.ts
 msgid "Carpathian Romani"
@@ -1024,7 +1024,7 @@ msgstr "Tempo"
 
 #: src/i18n/messages.ts
 msgid "Russian (Central Asia)"
-msgstr "Rusî (Nivîsîn: Kirîlî)"
+msgstr "Rusî (Asyaya Navendî)"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -1049,7 +1049,7 @@ msgstr "Rêvebera Perestinê"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"
-msgstr "Yên min bijartine"
+msgstr "Bijareya min"
 
 #: src/component/container.tsx
 #: src/page/settings.tsx
@@ -1058,7 +1058,7 @@ msgstr "Eyarkirin"
 
 #: src/component/songxml.tsx
 msgid "No Lyrics"
-msgstr "Peyv tune ne"
+msgstr "Peyv tune"
 
 #: src/i18n/messages.ts
 msgid "Do"
@@ -1082,7 +1082,7 @@ msgstr "Tirkmenî (Nivîsîn: Latînî)"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
-msgstr "Xeletî di peywendiyê de"
+msgstr "Xeletiya Peywendiyê"
 
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
@@ -1090,11 +1090,11 @@ msgstr "Ekranekê din yan jî ekranekê bêtêl"
 
 #: src/i18n/messages.ts
 msgid "Romanian"
-msgstr "Romanî"
+msgstr "Romanyayî"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Di wergirtina daneyên destpêkê de xeletî. Ji kerema xwe peywendiya înternetê vekin û li jêr 'Ji nû ve hewl bike' bitepisîne."
+msgstr "Di wergirtina daneyên destpêkê de xeletiyek çêbû. Ji kerema xwe peywendiya înternetê vekin û li jêr 'Ji nû ve hewl bike' bitepisîne."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
@@ -1116,7 +1116,7 @@ msgstr "Irigweyî"
 
 #: src/i18n/messages.ts
 msgid "Transpose by Semitones"
-msgstr "Veguhastina bi Semîtonan"
+msgstr "Guheztina tonê bi Semîtonan"
 
 #: src/i18n/messages.ts
 msgid "Talysh"
@@ -1136,7 +1136,7 @@ msgstr "Ukraynî"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "Tu niha vê appê di gerokekê malperê de bikar tînî. Bikaranîna appa xwecihî ya ku li firoşgehê berdest e pir hêsantir e. Tu dixwazî niha wê daxe?"
+msgstr "Tu niha vê appê di gerokekê malperê de bikar tînî. Bikaranîna appa xwecihî ya ku li firoşgehê berdest e pir hêsantir e. Tu dixwazî niha wê bidaxî?"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -1144,15 +1144,15 @@ msgstr "Ziman"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Biafirîne"
+msgstr "Lavijekê biafirîne û li komê zêde bike"
 
 #: src/i18n/messages.ts
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Sipas! Laviya te hate şandin, ji kerema xwe rojek an du rojan bisekine da ku were zêdekirin li agahîdankê."
+msgstr "Sipas! Lavija te hate şandin, ji kerema xwe rojek an du rojan bisekine da ku li agahîdankê were zêdekirin."
 
 #: src/i18n/messages.ts
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
-msgstr "Peyvan nîşan bide? (pîvana ewlehiyê ji bo kesên li welatên ku lê lêgerîna telefonan tê kirin)"
+msgstr "Peyvan nîşan bide? (tedbîra ewlehiyê ji bo kesên li welatên ku dibe ku telefonên wan bên lêgerandin)"
 
 #: src/i18n/messages.ts
 msgid "Czech"
@@ -1168,7 +1168,7 @@ msgstr "Çavkanî"
 
 #: src/i18n/messages.ts
 msgid "Purvanchali (Bhojpuri)"
-msgstr "Bojpûrî (Nivîsîn: Latînî)"
+msgstr "Purvanchalî (Bhojpûrî)"
 
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
@@ -1185,15 +1185,15 @@ msgstr "avarî"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
-msgstr "Lavijan Serwext Bike"
+msgstr "Lavijan Nûjen Bike"
 
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
-msgstr "Lavija te nayê şandin - tu bi înternêtê ve girêdayî ye?"
+msgstr "Lavija te nayê şandin - tu bi înternetê ve girêdayî yî?"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
-msgstr "Yên Herî Nûjen"
+msgstr "Yên Vê Dawiyê Hatine Nûjenkirin"
 
 #: src/i18n/messages.ts
 msgid "Gagauz"
@@ -1204,7 +1204,7 @@ msgstr "Gagauzî"
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
-msgstr "Domandin"
+msgstr "Bidomîne"
 
 #: src/i18n/messages.ts
 msgid "Hakha Chin"
@@ -1261,7 +1261,7 @@ msgstr "Modeya tarî"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Nimînoka Keyên Lavijan"
+msgstr "Nimînoka Tonên Lavijan"
 
 #: src/i18n/messages.ts
 #: src/page/settings.tsx

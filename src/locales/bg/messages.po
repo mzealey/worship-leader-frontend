@@ -29,20 +29,20 @@ msgstr "Списък от Водач на поклонение"
 
 #: src/i18n/messages.ts
 msgid "File successfully downloaded"
-msgstr "Успешно свален"
+msgstr "Файлът е свален успешно."
 
 #: src/page/settings.tsx
 msgid "Rescan for wireless screens"
-msgstr "Сканирам за безжични екрани"
+msgstr "Сканирай отново за безжични екрани"
 
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Sheet Music"
-msgstr "Песенен лист"
+msgstr "Ноти"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Не може да се копира - моля натиснете  Ctrl+C  сега за да копирате"
+msgstr "Връзката не можа да бъде копирана – натиснете Ctrl+C сега, за да я копирате"
 
 #: src/i18n/messages.ts
 msgid "Croatian"
@@ -70,7 +70,7 @@ msgstr "африканс"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "С Интернет: Всички езици, но е нужна връзка с Интернет  и се работи по бавно"
+msgstr "Онлайн: Всички езици, но е нужна интернет връзка и е по-бавно"
 
 #: src/i18n/messages.ts
 msgid "Norwegian"
@@ -82,7 +82,7 @@ msgstr "Формат:"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
-msgstr "УатсАр"
+msgstr "WhatsApp"
 
 #: src/i18n/messages.ts
 msgid "Kalmyk"
@@ -98,11 +98,11 @@ msgstr "Не може да се промени езика - може би не �
 
 #: src/i18n/messages.ts
 msgid "Tunisian Arabic (Tounsi)"
-msgstr "Тунизийски арабски"
+msgstr "тунизийски арабски (тунси)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Без интернет: Изберете език за сваляне и работа без Интернет"
+msgstr "Офлайн: Свалете езикови пакети за използване без интернет"
 
 #: src/i18n/messages.ts
 msgid "Telugu"
@@ -110,15 +110,15 @@ msgstr "телугу"
 
 #: src/i18n/messages.ts
 msgid "Gangte"
-msgstr "Гате"
+msgstr "Гангте"
 
 #: src/i18n/messages.ts
 msgid "Do side-by-side display of translated songs"
-msgstr "Покажи превода от едната страна"
+msgstr "Показвай преведените песни една до друга"
 
 #: src/i18n/messages.ts
 msgid "Database updated"
-msgstr "Обновен"
+msgstr "Базата данни е обновена"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -126,17 +126,17 @@ msgstr "Преименувай"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "За да включите слушане на песни, когато не сте свързани с Интернет,  трябва да се включи опцията \"Позволи достъп до Интернет адресите на файла\", в настройките на програмата за Хром Интернет четеца."
+msgstr "За да включите офлайн възпроизвеждане на песни, моля, включете опцията \"Позволи достъп до URL адреси на файлове\" в настройките на разширението за Chrome."
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
-msgstr "Песента не е налице- свържете се с Интернет и пробвайте отново?"
+msgstr "Песента не е налична – свържете се с интернет и опитайте отново?"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
-msgstr "Поради правата за разпространение, тази песен не може да бъде показана"
+msgstr "За съжаление, поради авторски права тази песен не може да бъде показана"
 
 #: src/i18n/messages.ts
 msgid "Hebrew"
@@ -153,7 +153,7 @@ msgstr "Малък"
 
 #: src/i18n/messages.ts
 msgid "Copyright"
-msgstr "Права за разпространение"
+msgstr "Авторско право"
 
 #: src/i18n/messages.ts
 msgid "Tatar"
@@ -161,15 +161,15 @@ msgstr "татарски"
 
 #: src/i18n/messages.ts
 msgid "Time Signature"
-msgstr "Такт"
+msgstr "Музикален размер"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Списъци"
+msgstr "Списък с песни"
 
 #: src/i18n/messages.ts
 msgid "Show chord fingering for guitar?"
-msgstr "Да показва пръстовката за китара?"
+msgstr "Да се показва ли пръстовката за китара?"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -191,15 +191,15 @@ msgstr "арабски (Писменост: латиница)"
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Retry"
-msgstr "Повторен опит"
+msgstr "Опитай отново"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome"
-msgstr "Добре дошъл"
+msgstr "Добре дошли"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Youtube"
-msgstr "ЮТуб"
+msgstr "YouTube"
 
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
@@ -207,7 +207,7 @@ msgstr "(Оригинална)"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
-msgstr "Скоро добавени"
+msgstr "Наскоро добавени"
 
 #: src/i18n/messages.ts
 msgid "So"
@@ -226,7 +226,7 @@ msgstr "По-голям"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Октава"
+msgstr "Тоналност"
 
 #: src/i18n/messages.ts
 msgid "Urdu (Script: Latin)"
@@ -243,7 +243,7 @@ msgstr "арабски"
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
-msgstr "Избери Сборник с песни"
+msgstr "Избери сборници с песни"
 
 #: src/i18n/messages.ts
 msgid "Serbian"
@@ -258,11 +258,11 @@ msgstr "Как искате да споделите това?"
 
 #: src/i18n/messages.ts
 msgid "Don't allow screen to turn off while using program"
-msgstr "Не позволявай на екрана да изгасва докато се използва програмата"
+msgstr "Не позволявай екранът да изгасва, докато се използва програмата"
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
-msgstr "уйгурски"
+msgstr "уйгурски (Писменост: кирилица)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -279,11 +279,11 @@ msgstr "арменски"
 
 #: src/i18n/messages.ts
 msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "кримскотатарски"
+msgstr "кримскотатарски (Писменост: кирилица)"
 
 #: src/component/song-list.tsx
 msgid "No results found"
-msgstr "Не е намерен резултат"
+msgstr "Няма намерени резултати"
 
 #: src/i18n/messages.ts
 msgid "Southern Altai"
@@ -329,7 +329,7 @@ msgstr "Добави в Списък"
 
 #: src/page/settings.tsx
 msgid "App language"
-msgstr "Езика на Програмата"
+msgstr "Език на приложението"
 
 #: src/page/dialog-set-delete.tsx
 #: src/page/set-list.tsx
@@ -354,7 +354,7 @@ msgstr "гръцки"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Моля избери една или повече база от данни със песни, които искаш да свалиш."
+msgstr "Моля, избери една или повече бази данни с песни, които искаш да свалиш."
 
 #: src/i18n/messages.ts
 msgid "German"
@@ -376,7 +376,7 @@ msgstr "Ре"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
-msgstr "Най-гледани"
+msgstr "Най-популярни"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -393,7 +393,7 @@ msgstr "Дари"
 
 #: src/i18n/messages.ts
 msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "кюрдски (Писменост: арабска)"
+msgstr "кюрдски (курманджи, арабска писменост)"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -401,7 +401,7 @@ msgstr "Фейсбук"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Включи капо и октава"
+msgstr "Включи капо и тоналност"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -414,7 +414,7 @@ msgstr "Изчисти текста"
 
 #: src/i18n/messages.ts
 msgid "Berom"
-msgstr "Беромски ( в Нигерия)"
+msgstr "Беромски (в Нигерия)"
 
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
@@ -423,7 +423,7 @@ msgstr "Без"
 
 #: src/i18n/messages.ts
 msgid "Link copied"
-msgstr "Песента е копирана"
+msgstr "Връзката е копирана"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
@@ -443,11 +443,11 @@ msgstr "азербайджански (Писменост: кирилица)"
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
-msgstr "Текс и акорди"
+msgstr "Текст и акорди"
 
 #: src/component/songinfo-other.tsx
 msgid "Present"
-msgstr "Презентиране"
+msgstr "Презентирай"
 
 #: src/i18n/messages.ts
 msgid "Kazakh"
@@ -511,7 +511,7 @@ msgstr "казахски (Писменост: арабска)"
 
 #: src/page/edit.tsx
 msgid "Song Title"
-msgstr "Име на песента"
+msgstr "Заглавие на песента"
 
 #: src/i18n/messages.ts
 msgid "Music"
@@ -523,7 +523,7 @@ msgstr "Списъци"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Искате да споделите копие на списък или Обновим Списък,  в който можете да правите промени и те автоматично ще се отразяват в списъка за всеки който го има ( когато има връзка с Интернет)?"
+msgstr "Искате ли да споделите копие на списъка или списък на живо, в който само вие можете да правите промени и който автоматично ще се обновява за всички, когато направите промяна (ако имате интернет връзка)?"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -551,7 +551,7 @@ msgstr "корейски"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Включи индекс на октавите на песните"
+msgstr "Включи индекс на тоналностите на песните"
 
 #: src/i18n/messages.ts
 #: src/page/edit.tsx
@@ -561,7 +561,7 @@ msgstr "Коригирай песен"
 
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
-msgstr "Обнови езиците с песни"
+msgstr "Обнови езиците на песните"
 
 #: src/i18n/messages.ts
 msgid "Komi"
@@ -578,7 +578,7 @@ msgstr "Текст и музика"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Моля редактирайте песента по-долу, или добавете свой текст и кликнете на бутона \"Качи\". Ако имате МП3 музика, моля изпратете я на href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>"
+msgstr "Моля, коригирайте песента по-долу или добавете песен, която сте написали сами, и след това натиснете бутона „Качи“. Ако имате MP3 файлове, моля, изпратете ги на <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
@@ -586,7 +586,7 @@ msgstr "себуански"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Cyrillic script)"
-msgstr "узбекски"
+msgstr "узбекски (Писменост: кирилица)"
 
 #: src/i18n/messages.ts
 msgid "Kurdish"
@@ -602,7 +602,7 @@ msgstr "Сподели копие"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
-msgstr "Обновим Списък"
+msgstr "Списък на живо"
 
 #: src/i18n/messages.ts
 msgid "Ganda"
@@ -620,7 +620,7 @@ msgstr "Мвагхавул"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Нямате все още никакви списъци,  изберете песен и щракнете 'Добави в Списък' за да направите такъв."
+msgstr "Все още нямате никакви списъци – изберете песен и щракнете върху „Добави песен в Списък“, за да създадете такъв."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
@@ -632,7 +632,7 @@ msgstr "Колони"
 
 #: src/page/settings.tsx
 msgid "Contact"
-msgstr "Връзка"
+msgstr "Контакт"
 
 #: src/i18n/messages.ts
 msgid "Persian"
@@ -644,7 +644,7 @@ msgstr "По подразбиране на устройството"
 
 #: src/i18n/messages.ts
 msgid "Hide top button text to make titles wider"
-msgstr "Скрий текста на най-горните бутони,  за да стане заглавието по-широко"
+msgstr "Скрий текста на горните бутони, за да станат заглавията по-широки"
 
 #: src/i18n/messages.ts
 msgid "Translator"
@@ -682,7 +682,7 @@ msgstr "нидерландски"
 
 #: src/i18n/messages.ts
 msgid "Show key, time signature and tempo in song list"
-msgstr "Покажи октавата, такта и темпото в списъка с песни"
+msgstr "Покажи тоналността, музикалния размер и темпото в списъка с песни"
 
 #: src/i18n/messages.ts
 msgid "Turkish"
@@ -694,7 +694,7 @@ msgstr "естонски"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Добре дошли във програмата Водач на Поклонение. На всяка страница ще има кратко съобщение с помощ, което ще се появява в долният край на екрана.  За да видите целият текст  докоснете съобщението. За да изключите тези съобщения, използвайте съответната настройка от страницата с настройки."
+msgstr "Добре дошли в програмата „Водач на поклонение“. На всяка страница в долния край на екрана ще се появява кратко съобщение с помощ. За да видите цялата помощ, докоснете съобщението. За да изключите тези съобщения, отидете на страницата с настройки."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -711,7 +711,7 @@ msgstr "италиански"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
-msgstr "Избери презентиращото устройство"
+msgstr "Избери устройство за презентиране"
 
 #: src/i18n/messages.ts
 msgid "English"
@@ -719,11 +719,11 @@ msgstr "английски"
 
 #: src/i18n/messages.ts
 msgid "Initializing..."
-msgstr "Инициализира..."
+msgstr "Инициализиране..."
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Cyrillic script)"
-msgstr "туркменски"
+msgstr "туркменски (Писменост: кирилица)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -735,7 +735,7 @@ msgstr "унгарски"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
-msgstr "По рейтинг"
+msgstr "Най-високо оценени"
 
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
@@ -747,7 +747,7 @@ msgstr "португалски"
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
-msgstr "Сортирай по"
+msgstr "Аранжимент от"
 
 #: src/i18n/messages.ts
 msgid "Hausa"
@@ -767,7 +767,7 @@ msgstr "Свали"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Select Key"
-msgstr "Избери октава"
+msgstr "Избери тоналност"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -785,7 +785,7 @@ msgstr "руски"
 
 #: src/i18n/messages.ts
 msgid "Mongolian (Traditional)"
-msgstr "монголски (Писменост: монголска)"
+msgstr "монголски (традиционна писменост)"
 
 #: src/i18n/messages.ts
 msgid "French"
@@ -797,7 +797,7 @@ msgstr "База от данни с песни"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Ако искаш смени езика"
+msgstr "По-долу можете да изберете езика, на който искате да използвате приложението."
 
 #: src/component/songinfo-sidebar.tsx
 #: src/i18n/messages.ts
@@ -825,7 +825,7 @@ msgstr "Включи заглавието на източника на прев�
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
-msgstr "Грешка, проверете интернета"
+msgstr "Обновяването на базата данни не успя. Моля, проверете интернет връзката си."
 
 #: src/i18n/messages.ts
 msgid "Tajik"
@@ -855,7 +855,7 @@ msgstr "словашки"
 
 #: src/i18n/messages.ts
 msgid "Chinese (Pinyin)"
-msgstr "китайски (Писменост: латиница)"
+msgstr "китайски (пинйин)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -884,7 +884,7 @@ msgstr "албански"
 
 #: src/i18n/messages.ts
 msgid "There was an error downloading this file"
-msgstr "Грешка при сваляне"
+msgstr "Възникна грешка при свалянето на този файл."
 
 #: src/page/db-langs.tsx
 msgid "Top languages in your area"
@@ -909,7 +909,7 @@ msgstr "Качи песен"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
-msgstr "Проблем при свалянето и инсталирането на базата данни на песните. Или няма място на устройството или имате проблем с Интернет връзката. Моля проверете и опитайте отново."
+msgstr "Възникна грешка при свалянето или инсталирането на базите данни с песни. Или на устройството ви няма достатъчно място, или имате проблем с интернет връзката. Моля, проверете и опитайте отново."
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
@@ -921,7 +921,7 @@ msgstr "В момента няма песни в сборника. Моля, п�
 
 #: src/i18n/messages.ts
 msgid "Chords in Solfège (do re mi)?"
-msgstr "Акорди в солфеж ( до ре ми)?"
+msgstr "Акорди в солфеж (до ре ми)?"
 
 #: src/component/audio-player.tsx
 #: src/page/songinfo.tsx
@@ -934,11 +934,11 @@ msgstr "туркменски (Писменост: арабска)"
 
 #: src/i18n/messages.ts
 msgid "Display Chords?"
-msgstr "Покажи Акордите?"
+msgstr "Покажи акордите?"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
-msgstr "Показва текста и акордите"
+msgstr "Покажи текста и акордите"
 
 #: src/i18n/messages.ts
 msgid "Kyrgyz (Arabic script)"
@@ -950,7 +950,7 @@ msgstr "Видеа"
 
 #: src/i18n/messages.ts
 msgid "Successfully downloaded and installed your song databases"
-msgstr "Успешно е свалена и инсталирана базата данни с песни"
+msgstr "Успешно са свалени и инсталирани базите данни с песни."
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak (Script: Latin)"
@@ -958,7 +958,7 @@ msgstr "каракалпашки (Писменост: латиница)"
 
 #: src/i18n/messages.ts
 msgid "Hide Sidebar"
-msgstr "Скрий Странична Лента"
+msgstr "Скрий страничната лента"
 
 #: src/page/settings.tsx
 msgid "Light mode"
@@ -966,7 +966,7 @@ msgstr "Светъл режим"
 
 #: src/i18n/messages.ts
 msgid "Show Sidebar"
-msgstr "Покажи  Странична Лента"
+msgstr "Покажи страничната лента"
 
 #: src/songbook-viewer.ts
 msgid "ID"
@@ -974,7 +974,7 @@ msgstr "ID"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
-msgstr "Сигурен ли си?"
+msgstr "Наистина ли искате да изтриете този списък?"
 
 #: src/i18n/messages.ts
 msgid "Mongolian"
@@ -991,7 +991,7 @@ msgstr "Карпатски ромски"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
-msgstr "Изтрий списък"
+msgstr "Изтриване на списък?"
 
 #: src/component/error-boundary.tsx
 msgid "Reload App"
@@ -1007,7 +1007,7 @@ msgstr "тайски"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
-msgstr "Електронна поща"
+msgstr "Вашият имейл адрес"
 
 #: src/i18n/messages.ts
 msgid "Karachay-Balkar"
@@ -1024,7 +1024,7 @@ msgstr "Темпо"
 
 #: src/i18n/messages.ts
 msgid "Russian (Central Asia)"
-msgstr "руски (Писменост: кирилица)"
+msgstr "руски (Централна Азия)"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -1066,7 +1066,7 @@ msgstr "До"
 
 #: src/i18n/messages.ts
 msgid "This song is already in this set. Can't add a second time."
-msgstr "Добавена е в списъка, втори път не може"
+msgstr "Тази песен вече е в списъка. Не може да бъде добавена втори път."
 
 #: src/i18n/messages.ts
 msgid "Swedish"
@@ -1094,13 +1094,13 @@ msgstr "румънски"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Грешка, включете интернета и повторете"
+msgstr "Грешка при извличането на началните данни. Моля, включете интернет връзката си и натиснете „Опитай отново“ по-долу."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
-msgstr "Избор език на песен"
+msgstr "Избери езици на песните"
 
 #: src/i18n/messages.ts
 msgid "Details"
@@ -1116,11 +1116,11 @@ msgstr "Иригве (Нигерия)"
 
 #: src/i18n/messages.ts
 msgid "Transpose by Semitones"
-msgstr "Транспонирай чрез полу-тонове"
+msgstr "Транспонирай с полутонове"
 
 #: src/i18n/messages.ts
 msgid "Talysh"
-msgstr "Талуш"
+msgstr "талишки"
 
 #: src/page/settings.tsx
 msgid "Song font size"
@@ -1148,11 +1148,11 @@ msgstr "Създай Списък и добави песен в него"
 
 #: src/i18n/messages.ts
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Благодаря! Песента е приета. След ден или два ще е добавена"
+msgstr "Благодаря! Песента ви е изпратена. Моля, изчакайте ден или два, за да бъде добавена в базата данни."
 
 #: src/i18n/messages.ts
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
-msgstr "Да се показва ли текста? ( защитна мярка за хора от страни където телефоните може да бъдат претърсвани)"
+msgstr "Да се показва ли текстът? (защитна мярка за хора в страни, където телефоните могат да бъдат претърсвани)"
 
 #: src/i18n/messages.ts
 msgid "Czech"
@@ -1168,7 +1168,7 @@ msgstr "Източник"
 
 #: src/i18n/messages.ts
 msgid "Purvanchali (Bhojpuri)"
-msgstr "боджпури (Писменост: латиница)"
+msgstr "Пурванчали (боджпури)"
 
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
@@ -1189,7 +1189,7 @@ msgstr "Обнови песните"
 
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
-msgstr "Не е изпратена - провери интернета"
+msgstr "Песента не можа да бъде изпратена – свързани ли сте с интернет?"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
@@ -1204,11 +1204,11 @@ msgstr "гагаузки"
 #: src/page/source-select.tsx
 #: src/page/tag_select.tsx
 msgid "Continue"
-msgstr "Продължавай"
+msgstr "Продължи"
 
 #: src/i18n/messages.ts
 msgid "Hakha Chin"
-msgstr "Нака (Индия)"
+msgstr "Хакха чин"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1216,16 +1216,16 @@ msgstr "Сподели Списък"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
-msgstr "Покажи Песенен Лист"
+msgstr "Покажи нотите"
 
 #: src/i18n/messages.ts
 msgid "Pashto"
-msgstr "пущу"
+msgstr "пущунски"
 
 #: src/i18n/messages.ts
 #: src/page/songinfo.tsx
 msgid "Exit Set"
-msgstr "Излез от Списък"
+msgstr "Излез от списъка"
 
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
@@ -1249,7 +1249,7 @@ msgstr "Покажи повече опции за търсене"
 
 #: src/page/settings.tsx
 msgid "Very Small"
-msgstr "Много-малък"
+msgstr "Много малък"
 
 #: src/i18n/messages.ts
 msgid "Ishkashimi"
@@ -1261,7 +1261,7 @@ msgstr "Тъмен режим"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Индекс на октавите на песните"
+msgstr "Индекс на тоналностите на песните"
 
 #: src/i18n/messages.ts
 #: src/page/settings.tsx
@@ -1279,11 +1279,11 @@ msgstr "Препратка към стих от Словото"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "Сподели Обновим списък"
+msgstr "Сподели списък на живо"
 
 #: src/i18n/messages.ts
 msgid "Kabardian"
-msgstr "кабардиан"
+msgstr "кабардински"
 
 #: src/i18n/messages.ts
 msgid "Swahili"
@@ -1322,7 +1322,7 @@ msgstr "Включи заглавната страница"
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
-msgstr "Търси по заглавие,  текст или номер на песен"
+msgstr "Търси по заглавие, фраза или номер на песен"
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak"
@@ -1338,4 +1338,4 @@ msgstr "Включи авторите"
 
 #: src/i18n/messages.ts
 msgid "Igbo"
-msgstr "лгбо (Нигерия)"
+msgstr "Игбо (Нигерия)"

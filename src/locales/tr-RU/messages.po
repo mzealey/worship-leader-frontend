@@ -42,7 +42,7 @@ msgstr "Ноталар"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Илахи копяланамадъ - лютфен копяламак ичин шимди Джтрл+Дж басън"
+msgstr "Балантъ копяланамадъ - лютфен копяламак ичин шимди Джтрл+Дж басън"
 
 #: src/i18n/messages.ts
 msgid "Croatian"
@@ -82,7 +82,7 @@ msgstr "Бичим:"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
-msgstr "Wхатсапп"
+msgstr "Вхатсапп"
 
 #: src/i18n/messages.ts
 msgid "Kalmyk"
@@ -110,7 +110,7 @@ msgstr "Телугу дили"
 
 #: src/i18n/messages.ts
 msgid "Gangte"
-msgstr "Gangte"
+msgstr "Гангте дили"
 
 #: src/i18n/messages.ts
 msgid "Do side-by-side display of translated songs"
@@ -126,7 +126,7 @@ msgstr "Деиштир"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Интернет олмадан уйгуламадан илахи чалмак ичин лютфен \"Аллоw аджджесс то филе УРЛс\" (\"Дося УРЛлерин еришимине изин вер\") Джхроме еклентилерин аярламасъ екранъндан."
+msgstr "Интернет олмадан уйгуламадан илахи чалмак ичин лютфен \"Дося УРЛлерин еришимине изин вер\" сеченеини Джхроме екленти аярларында ачън."
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
@@ -279,7 +279,7 @@ msgstr "Ерменидже"
 
 #: src/i18n/messages.ts
 msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "Къръм Тюркчеси"
+msgstr "Къръм Тюркчеси (Кирил Язълъшъ)"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -291,7 +291,7 @@ msgstr "Гюней Алтайджа"
 
 #: src/i18n/messages.ts
 msgid "Udi"
-msgstr "Udi"
+msgstr "Уди дили"
 
 #: src/i18n/messages.ts
 msgid "Udmurt"
@@ -299,7 +299,7 @@ msgstr "Удмуртча"
 
 #: src/i18n/messages.ts
 msgid "Kyrgyz"
-msgstr "Къргъзджа (Кирил Язъсъ)"
+msgstr "Къргъзджа (Кирил Язълъшъ)"
 
 #: src/i18n/messages.ts
 msgid "Indonesian"
@@ -316,7 +316,7 @@ msgstr "Си"
 
 #: src/i18n/messages.ts
 msgid "Tabasaran"
-msgstr "Tabasaran"
+msgstr "Табасаранджа"
 
 #: src/page/songinfo.tsx
 #: src/songbook-viewer.ts
@@ -342,7 +342,7 @@ msgstr "Илахи Нумарасъ"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
-msgstr "хттпс://wорсхиплеадерапп.джом 'дан басълдъ"
+msgstr "https://worshipleaderapp.com 'дан басълдъ"
 
 #: src/component/search-filters.tsx
 msgid "All Languages"
@@ -354,7 +354,7 @@ msgstr "Йунанджа"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Лютфен индирмек истедииниз илахи ичин, мевджут олан диллерден ен аз бир танесини сечиниз"
+msgstr "Лютфен индирмек истедииниз бир вея даха фазла илахи веритабанъ сечиниз."
 
 #: src/i18n/messages.ts
 msgid "German"
@@ -393,7 +393,7 @@ msgstr "Даридже"
 
 #: src/i18n/messages.ts
 msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "Кюртче (Арапча Язълъшъ)"
+msgstr "Кюртче (Курманджи, Арапча Язълъшъ)"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -401,7 +401,7 @@ msgstr "Фаджебоок"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Капо билгиси дахил ет"
+msgstr "Капо ве анахтар дахил ет"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -410,11 +410,11 @@ msgstr "Тюм {count} чевирийи гьостер"
 #: src/component/delayed-db-input.tsx
 #: src/component/search-filters.tsx
 msgid "Clear text"
-msgstr "Метинни темизле"
+msgstr "Метни темизле"
 
 #: src/i18n/messages.ts
 msgid "Berom"
-msgstr "Berom"
+msgstr "Беромджа"
 
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
@@ -423,7 +423,7 @@ msgstr "Йок"
 
 #: src/i18n/messages.ts
 msgid "Link copied"
-msgstr "Илахи Копяландъ"
+msgstr "Балантъ копяландъ"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
@@ -451,7 +451,7 @@ msgstr "Сунуджу Моду"
 
 #: src/i18n/messages.ts
 msgid "Kazakh"
-msgstr "Казакхча (Кирил Язълъшъ)"
+msgstr "Казакча (Кирил Язълъшъ)"
 
 #: src/i18n/messages.ts
 msgid "Zaza"
@@ -467,7 +467,7 @@ msgstr "Тамилдже"
 
 #: src/i18n/messages.ts
 msgid "Yoruba"
-msgstr "Yoruba"
+msgstr "Йорубаджа"
 
 #: src/component/container.tsx
 #: src/i18n/messages.ts
@@ -507,7 +507,7 @@ msgstr "Ен Чок Гьорюнтюледиим"
 
 #: src/i18n/messages.ts
 msgid "Kazakh (Arabic script)"
-msgstr "Казакхча (Арапча Язълъшъ)"
+msgstr "Казакча (Арапча Язълъшъ)"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -515,7 +515,7 @@ msgstr "Илахи адъ"
 
 #: src/i18n/messages.ts
 msgid "Music"
-msgstr "Музик"
+msgstr "Мюзик"
 
 #: src/page/set-list.tsx
 msgid "Sets"
@@ -531,11 +531,11 @@ msgstr "Ми"
 
 #: src/i18n/messages.ts
 msgid "Kokborok"
-msgstr "Kokborok"
+msgstr "Кокборок дили"
 
 #: src/i18n/messages.ts
 msgid "Balkan Romani"
-msgstr "Булгар Романджасъ"
+msgstr "Балкан Романджасъ"
 
 #: src/i18n/messages.ts
 msgid "Turkish (Cyrillic script)"
@@ -551,7 +551,7 @@ msgstr "Коредже"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Include Index of Song Keys"
+msgstr "Илахи Тонларъ Дизини Дахил Ет"
 
 #: src/i18n/messages.ts
 #: src/page/edit.tsx
@@ -561,7 +561,7 @@ msgstr "Илахийи Дюзелт"
 
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
-msgstr "Илахинин Дилини Гюнджелле"
+msgstr "Илахи Диллерини Гюнджелле"
 
 #: src/i18n/messages.ts
 msgid "Komi"
@@ -574,11 +574,11 @@ msgstr "Сонраки"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
-msgstr "Сьозлер ве Музик"
+msgstr "Сьозлер ве Мюзик"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Ашаъдаки илахийи дюзелтин вея кенди яздъънъзъ еклейин. Даха сонра 'Илахи Йюкле' дюмесине басън. МП3лер варса, лютфен <а хреф='маилто:джонтаджт@wорсхиплеадерапп.джом'>джонтаджт@wорсхиплеадерапп.джом</а>'е гьондерин."
+msgstr "Ашаъдаки илахийи дюзелтин вея кенди яздъънъзъ еклейин. Даха сонра 'Илахи Йюкле' дюмесине басън. МП3лер варса, лютфен <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>'е гьондерин."
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
@@ -594,7 +594,7 @@ msgstr "Кюртче"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
-msgstr "Илахийи Листейе Еклейин."
+msgstr "Илахийи Листейе Екле"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
@@ -616,7 +616,7 @@ msgstr "Гери"
 
 #: src/i18n/messages.ts
 msgid "Mwaghavuul"
-msgstr "Mwaghavuul"
+msgstr "Мвагхавуул дили"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -640,11 +640,11 @@ msgstr "Фарсча"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
-msgstr "Джихаз модуна гьоре нормал"
+msgstr "Джихаз модунда варсайълан"
 
 #: src/i18n/messages.ts
 msgid "Hide top button text to make titles wider"
-msgstr "Башлъклар даха гениш япмак ичин йукаръдаки дююме метин гизле"
+msgstr "Башлъкларъ даха гениш япмак ичин йукаръдаки дюме метнини гизле"
 
 #: src/i18n/messages.ts
 msgid "Translator"
@@ -653,7 +653,7 @@ msgstr "Чевирмен"
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
-msgstr "Илахи Китабъ Яп"
+msgstr "Илахи Китабънъ Яздър"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -767,7 +767,7 @@ msgstr "Индир"
 #: src/component/search-filters.tsx
 #: src/i18n/messages.ts
 msgid "Select Key"
-msgstr "Акор сечин"
+msgstr "Анахтар сечин"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -777,7 +777,7 @@ msgstr "Листе"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
-msgstr "Акорлар дахил ет"
+msgstr "Акорлар дахил ет?"
 
 #: src/i18n/messages.ts
 msgid "Russian"
@@ -785,7 +785,7 @@ msgstr "Русча"
 
 #: src/i18n/messages.ts
 msgid "Mongolian (Traditional)"
-msgstr "Моулджа (Геленексел)"
+msgstr "Моолджа (Геленексел)"
 
 #: src/i18n/messages.ts
 msgid "French"
@@ -806,7 +806,7 @@ msgstr "Албюмлер"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Albums"
-msgstr "Албумлер дахил ет"
+msgstr "Албюмлер дахил ет"
 
 #: src/i18n/messages.ts
 msgid "Song"
@@ -847,7 +847,7 @@ msgstr "Беларусча"
 
 #: src/i18n/messages.ts
 msgid "Instrumental Recordings"
-msgstr "Енструментал Кайътлар"
+msgstr "Енстрюмантал Кайътлар"
 
 #: src/i18n/messages.ts
 msgid "Slovak"
@@ -888,7 +888,7 @@ msgstr "Дося индирилмесинде бир хата олушту"
 
 #: src/page/db-langs.tsx
 msgid "Top languages in your area"
-msgstr "Бьлгениздеки ен йайгън диллер"
+msgstr "Бьолгениздеки ен йайгън диллер"
 
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
@@ -897,11 +897,11 @@ msgstr "Илахи копялама"
 
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
-msgstr "Язъ буйуту"
+msgstr "Язъ бойуту"
 
 #: src/i18n/messages.ts
 msgid "Kayan"
-msgstr "Kayan"
+msgstr "Каян дили"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -934,7 +934,7 @@ msgstr "Тюркмендже (Арапча Язълъшъ)"
 
 #: src/i18n/messages.ts
 msgid "Display Chords?"
-msgstr "Акорларъ гьостер"
+msgstr "Акорларъ гьостер?"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -950,7 +950,7 @@ msgstr "Видеолар"
 
 #: src/i18n/messages.ts
 msgid "Successfully downloaded and installed your song databases"
-msgstr "Сечтииниз илахи веритабанъна башаръйла йюкленди"
+msgstr "Илахи веритабанларънъз башаръйла индирилди ве курулду."
 
 #: src/i18n/messages.ts
 msgid "Kara-Kalpak (Script: Latin)"
@@ -987,7 +987,7 @@ msgstr "Сесли Кайътлар"
 
 #: src/i18n/messages.ts
 msgid "Carpathian Romani"
-msgstr "Carpathian Romani"
+msgstr "Карпат Романджасъ"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1040,7 +1040,7 @@ msgstr "Опенсонг"
 
 #: src/i18n/messages.ts
 msgid "Polish"
-msgstr "Лехче (Поланя дили)"
+msgstr "Лехче (Полоня дили)"
 
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
@@ -1086,7 +1086,7 @@ msgstr "Балантъ Хатасъ"
 
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
-msgstr "Балъ вея каблосуз екран"
+msgstr "Икинджил монитьор вея каблосуз екран"
 
 #: src/i18n/messages.ts
 msgid "Romanian"
@@ -1094,13 +1094,13 @@ msgstr "Румендже"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Сунуджу вери хатасъ. Лютфен интернет балантънъзъ ачън ве ашаъдаки 'Текрар Дене' дюмесине басън"
+msgstr "Башлангъч верилерини алма хатасъ. Лютфен интернет балантънъзъ ачън ве ашаъдаки 'Текрар Дене' дюмесине басън."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
-msgstr "Илахинин Дилини Сечиниз"
+msgstr "Илахи Диллерини Сечиниз"
 
 #: src/i18n/messages.ts
 msgid "Details"
@@ -1112,7 +1112,7 @@ msgstr "Финдже"
 
 #: src/i18n/messages.ts
 msgid "Irigwe"
-msgstr "Irigwe"
+msgstr "Иригве дили"
 
 #: src/i18n/messages.ts
 msgid "Transpose by Semitones"
@@ -1124,7 +1124,7 @@ msgstr "Талъшча"
 
 #: src/page/settings.tsx
 msgid "Song font size"
-msgstr "Илахи бойуту"
+msgstr "Илахи язъ бойуту"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1136,7 +1136,7 @@ msgstr "Украйнаджа"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "Бу уйгулама шимди wеб тарайъджъсънда кулланмактасънъз, ама уйгулама оларак да индиребилирсиниз. Шимди уйгулама индирилсин ми?"
+msgstr "Бу уйгулама шимди веб тарайъджъсънда кулланмактасънъз, ама уйгулама оларак да индиребилирсиниз. Шимди уйгулама индирилсин ми?"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -1168,7 +1168,7 @@ msgstr "Кайнак"
 
 #: src/i18n/messages.ts
 msgid "Purvanchali (Bhojpuri)"
-msgstr "Араянидже (Алфабе: Латин)"
+msgstr "Пурванчали (Бходжпури)"
 
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
@@ -1208,7 +1208,7 @@ msgstr "Девам един"
 
 #: src/i18n/messages.ts
 msgid "Hakha Chin"
-msgstr "Хакха Чиндже"
+msgstr "Хакха Чин дили"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
@@ -1237,7 +1237,7 @@ msgstr "Фа"
 
 #: src/songbook-viewer.ts
 msgid "Album"
-msgstr "Албум"
+msgstr "Албюм"
 
 #: src/page/db-langs.tsx
 msgid "Choose Language"
@@ -1253,7 +1253,7 @@ msgstr "Чок кючюк"
 
 #: src/i18n/messages.ts
 msgid "Ishkashimi"
-msgstr "Ishkashimi"
+msgstr "Ишкашими дили"
 
 #: src/page/settings.tsx
 msgid "Dark mode"
@@ -1261,7 +1261,7 @@ msgstr "Кою мод"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Index of Song Keys"
+msgstr "Илахи Тонларъ Дизини"
 
 #: src/i18n/messages.ts
 #: src/page/settings.tsx
@@ -1275,7 +1275,7 @@ msgstr "Бурятча"
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
-msgstr "Инджил'ден алънтъ"
+msgstr "Кутсал Китап реферансъ"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
@@ -1338,4 +1338,4 @@ msgstr "Язарлар дахил ет"
 
 #: src/i18n/messages.ts
 msgid "Igbo"
-msgstr "Igbo"
+msgstr "Игбоджа"

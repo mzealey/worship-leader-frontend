@@ -262,7 +262,7 @@ msgstr "프로그램 사용 중 화면이 꺼지지 않도록 함"
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
-msgstr "위구르어"
+msgstr "위구르어 (문자: 키릴 문자)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -279,7 +279,7 @@ msgstr "아르메니아어"
 
 #: src/i18n/messages.ts
 msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "크리민 터키어; 크리민 타타르어"
+msgstr "크림 타타르어 (문자: 키릴 문자)"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -295,7 +295,7 @@ msgstr "우디어"
 
 #: src/i18n/messages.ts
 msgid "Udmurt"
-msgstr "우드말트어"
+msgstr "우드무르트어"
 
 #: src/i18n/messages.ts
 msgid "Kyrgyz"
@@ -325,7 +325,7 @@ msgstr "인쇄"
 
 #: src/page/songinfo.tsx
 msgid "Add to Set"
-msgstr "리스트에 추가"
+msgstr "세트에 추가"
 
 #: src/page/settings.tsx
 msgid "App language"
@@ -535,7 +535,7 @@ msgstr "콕보록어"
 
 #: src/i18n/messages.ts
 msgid "Balkan Romani"
-msgstr "발칸 로마어"
+msgstr "발칸 로마니어"
 
 #: src/i18n/messages.ts
 msgid "Turkish (Cyrillic script)"
@@ -574,11 +574,11 @@ msgstr "다음"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
-msgstr "가사 및 작곡"
+msgstr "작사 및 작곡"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "아래 찬양을 수정하거나 직접 작곡한 찬양을 추가한 후 '업로드' 버튼을 클릭하세요. MP3 파일이 있으시면 <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>으로 이메일로 보내 주세요."
+msgstr "아래 찬양을 수정하거나 직접 작성한 찬양을 추가한 후 '업로드' 버튼을 클릭하세요. MP3 파일이 있으시면 <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>으로 이메일로 보내 주세요."
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
@@ -586,7 +586,7 @@ msgstr "세부아노어"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Cyrillic script)"
-msgstr "우즈베크어"
+msgstr "우즈베크어 (문자: 키릴 문자)"
 
 #: src/i18n/messages.ts
 msgid "Kurdish"
@@ -594,7 +594,7 @@ msgstr "쿠르드어"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
-msgstr "리스트에 찬양곡 추가"
+msgstr "세트에 찬양 추가"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
@@ -620,7 +620,7 @@ msgstr "므와가불어"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "아직 세트가 없습니다. 찬양을 선택하고 '리스트에 찬양곡 추가'를 클릭하여 만드세요"
+msgstr "아직 세트가 없습니다. 찬양을 선택하고 '세트에 찬양 추가'를 클릭하여 만드세요"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
@@ -723,7 +723,7 @@ msgstr "초기화 중..."
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Cyrillic script)"
-msgstr "투르크멘어"
+msgstr "투르크멘어 (문자: 키릴 문자)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -855,7 +855,7 @@ msgstr "슬로바키아어"
 
 #: src/i18n/messages.ts
 msgid "Chinese (Pinyin)"
-msgstr "중국어 (문자: 로마자)"
+msgstr "중국어 (병음)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -987,7 +987,7 @@ msgstr "찬양 녹음"
 
 #: src/i18n/messages.ts
 msgid "Carpathian Romani"
-msgstr "카르파티아 로마어"
+msgstr "카르파티아 로마니어"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
@@ -1011,7 +1011,7 @@ msgstr "이메일 주소"
 
 #: src/i18n/messages.ts
 msgid "Karachay-Balkar"
-msgstr "카라챠이-발카르어"
+msgstr "카라차이-발카르어"
 
 #: src/page/sharer.tsx
 msgid "SMS"
@@ -1024,7 +1024,7 @@ msgstr "템포"
 
 #: src/i18n/messages.ts
 msgid "Russian (Central Asia)"
-msgstr "러시아어 (문자: 키릴 문자)"
+msgstr "러시아어 (중앙아시아)"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -1066,7 +1066,7 @@ msgstr "도"
 
 #: src/i18n/messages.ts
 msgid "This song is already in this set. Can't add a second time."
-msgstr "이 곡은 이미 리스트에 있습니다. 2중으로 추가를 할 수 없습니다."
+msgstr "이 찬양은 이미 이 세트에 있습니다. 두 번 추가할 수 없습니다."
 
 #: src/i18n/messages.ts
 msgid "Swedish"
@@ -1168,7 +1168,7 @@ msgstr "출처"
 
 #: src/i18n/messages.ts
 msgid "Purvanchali (Bhojpuri)"
-msgstr "호즈푸리어 (문자: 로마자)"
+msgstr "푸르반찰리어 (보즈푸리어)"
 
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
@@ -1181,7 +1181,7 @@ msgstr "이 모니터"
 
 #: src/i18n/messages.ts
 msgid "Avaric"
-msgstr "아바릭어"
+msgstr "아바르어"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
@@ -1270,7 +1270,7 @@ msgstr "코드 색상"
 
 #: src/i18n/messages.ts
 msgid "Buriat"
-msgstr "부리아타"
+msgstr "부랴트어"
 
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
@@ -1295,7 +1295,7 @@ msgstr "평점"
 
 #: src/i18n/messages.ts
 msgid "Tuvinian"
-msgstr "투비니안어"
+msgstr "투바어"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx

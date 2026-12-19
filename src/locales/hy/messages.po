@@ -42,7 +42,7 @@ msgstr "Նոտագրություն"
 
 #: src/i18n/messages.ts
 msgid "Link could not be copied - press Ctrl+C now to copy it"
-msgstr "Հղումը չհաջողվեց պատճենել. սեղմեք Ctrl+C՝ այն պատճենելու համար"
+msgstr "Հղումը չհաջողվեց պատճենել։ Սեղմեք Ctrl+C՝ այն պատճենելու համար"
 
 #: src/i18n/messages.ts
 msgid "Croatian"
@@ -94,15 +94,15 @@ msgstr "Վերնագիր, հակառակ կարգով"
 
 #: src/i18n/messages.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
-msgstr "Չհաջողվեց փոխել լեզուն. գուցե ինտերնետին միացած չե՞ք։"
+msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետին միացած չե՞ք։"
 
 #: src/i18n/messages.ts
 msgid "Tunisian Arabic (Tounsi)"
-msgstr "թունիսական արաբերեն"
+msgstr "թունիսական արաբերեն (թունսի)"
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթները անցանց օգտագործման համար"
+msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթներն անցանց օգտագործման համար"
 
 #: src/i18n/messages.ts
 msgid "Telugu"
@@ -126,12 +126,12 @@ msgstr "Վերանվանել"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Անցանց երգի նվագարկումը միացնելու համար խնդրում ենք միացնել «Allow access to file URLs» տարբերակը Chrome ընդլայնման կարգավորումներում"
+msgstr "Անցանց երգի նվագարկումը միացնելու համար խնդրում ենք միացնել «Թույլատրել մուտքը ֆայլերի URL-ներին» տարբերակը Chrome ընդլայնման կարգավորումներում"
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
-msgstr "Երգը հասանելի չէ. միացե՞լ ինտերնետին կրկին փորձելու համար։"
+msgstr "Երգը հասանելի չէ։ Միացե՞ք ինտերնետին՝ կրկին փորձելու համար։"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
@@ -169,7 +169,7 @@ msgstr "Երգացանկ"
 
 #: src/i18n/messages.ts
 msgid "Show chord fingering for guitar?"
-msgstr "Ցույց տալ ակորդների մատների դիրքը կիթառի համար؟"
+msgstr "Ցույց տա՞լ ակորդների մատների դիրքը կիթառի համար։"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -262,7 +262,7 @@ msgstr "Թույլ չտալ էկրանի անջատումը ծրագիրը օգ�
 
 #: src/i18n/messages.ts
 msgid "Uyghur (Cyrillic script)"
-msgstr "ույղուրերեն"
+msgstr "ույղուրերեն (Գիր՝ կյուրեղագիր)"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/settings.tsx
@@ -279,7 +279,7 @@ msgstr "հայերեն"
 
 #: src/i18n/messages.ts
 msgid "Crimean Tatar (Cyrillic Script)"
-msgstr "ղրիմյան թուրքերեն"
+msgstr "ղրիմյան թուրքերեն (Գիր՝ կյուրեղագիր)"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -393,7 +393,7 @@ msgstr "դարի"
 
 #: src/i18n/messages.ts
 msgid "Kurdish (Kurmanji, Arabic script)"
-msgstr "քրդերեն (Գիր՝ արաբական)"
+msgstr "քրդերեն (քուրմանջի, Գիր՝ արաբական)"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -578,7 +578,7 @@ msgstr "Բառեր և երաժշտություն"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Խնդրում ենք ուղղել ստորև նշված երգը կամ ավելացնել ձեր հեղինակած երգը, ապա սեղմել «Վերբեռնել» կոճակը։ Եթե ունեք MP3 ֆայլեր, խնդրում ենք ուղարկել դրանք էլեկտրոնային փոստով՝ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>:"
+msgstr "Խնդրում ենք ուղղել ստորև նշված երգը կամ ավելացնել ձեր հեղինակած երգը, ապա սեղմել «Վերբեռնել» կոճակը։ Եթե ունեք MP3 ֆայլեր, խնդրում ենք ուղարկել դրանք էլեկտրոնային փոստով՝ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>։"
 
 #: src/i18n/messages.ts
 msgid "Cebuano"
@@ -586,7 +586,7 @@ msgstr "սեբուերեն"
 
 #: src/i18n/messages.ts
 msgid "Uzbek (Cyrillic script)"
-msgstr "ուզբեկերեն"
+msgstr "ուզբեկերեն (Գիր՝ կյուրեղագիր)"
 
 #: src/i18n/messages.ts
 msgid "Kurdish"
@@ -620,7 +620,7 @@ msgstr "մվաղավուլ"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Դուք դեռ ցանկեր չունեք. ընտրեք երգ և սեղմեք «Ավելացնել երգը ցանկում»՝ ցանկ ստեղծելու համար"
+msgstr "Դուք դեռ ցանկեր չունեք։ Ընտրեք երգ և սեղմեք «Ավելացնել երգը ցանկում»՝ ցանկ ստեղծելու համար"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
@@ -640,7 +640,7 @@ msgstr "պարսկերեն"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
-msgstr "Լռելյայն՝ ըստ սարքի"
+msgstr "Լռելյայն՝ ըստ սարքի ռեժիմի"
 
 #: src/i18n/messages.ts
 msgid "Hide top button text to make titles wider"
@@ -682,7 +682,7 @@ msgstr "հոլանդերեն"
 
 #: src/i18n/messages.ts
 msgid "Show key, time signature and tempo in song list"
-msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և տեմպը երգերի ցանկում"
+msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և տեմպն երգերի ցանկում"
 
 #: src/i18n/messages.ts
 msgid "Turkish"
@@ -694,7 +694,7 @@ msgstr "էստոներեն"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջի ստորին հատվածում կհայտնվի կարճ օգնության հաղորդագրություն։ Ամբողջ օգնությունը տեսնելու համար հպվեք հաղորդագրությանը։ Այս հաղորդագրությունները անջատելու համար գնացեք կարգավորումների էջ։"
+msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջի ստորին հատվածում կհայտնվի կարճ օգնության հաղորդագրություն։ Ամբողջ օգնությունը տեսնելու համար հպվեք հաղորդագրությանը։ Այս հաղորդագրություններն անջատելու համար գնացեք կարգավորումների էջ։"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -723,7 +723,7 @@ msgstr "Նախնականացում..."
 
 #: src/i18n/messages.ts
 msgid "Turkmen (Cyrillic script)"
-msgstr "թուրքմեներեն"
+msgstr "թուրքմեներեն (Գիր՝ կյուրեղագիր)"
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -814,7 +814,7 @@ msgstr "Երգ"
 
 #: src/page/sharer.tsx
 msgid "Email"
-msgstr "Email"
+msgstr "Էլ. փոստ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
@@ -855,7 +855,7 @@ msgstr "սլովակերեն"
 
 #: src/i18n/messages.ts
 msgid "Chinese (Pinyin)"
-msgstr "չինարեն (Գիր՝ լատինական)"
+msgstr "չինարեն (փինին)"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -888,7 +888,7 @@ msgstr "Ֆայլը ներբեռնելիս սխալ առաջացավ"
 
 #: src/page/db-langs.tsx
 msgid "Top languages in your area"
-msgstr "Տարածաշրջանում տարածված լեզուները"
+msgstr "Ձեր տարածաշրջանի ամենատարածված լեզուները"
 
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
@@ -921,7 +921,7 @@ msgstr "Ներկա պահին գրքում երգեր չկան։ Խնդրում 
 
 #: src/i18n/messages.ts
 msgid "Chords in Solfège (do re mi)?"
-msgstr "Ակորդները սոլֆեդջոյով (դո ռե մի)؟"
+msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 
 #: src/component/audio-player.tsx
 #: src/page/songinfo.tsx
@@ -934,7 +934,7 @@ msgstr "թուրքմեներեն (Գիր՝ արաբական)"
 
 #: src/i18n/messages.ts
 msgid "Display Chords?"
-msgstr "Ցուցադրել ակորդները؟"
+msgstr "Ցուցադրե՞լ ակորդները։"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -1024,7 +1024,7 @@ msgstr "Տեմպ"
 
 #: src/i18n/messages.ts
 msgid "Russian (Central Asia)"
-msgstr "ռուսերեն (Գիր՝ կյուրեղագիր)"
+msgstr "ռուսերեն (Կենտրոնական Ասիա)"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -1148,11 +1148,11 @@ msgstr "Ստեղծել ցանկ և ավելացնել երգը"
 
 #: src/i18n/messages.ts
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Շնորհակալություն։ Ձեր երգը ուղարկվել է, խնդրում ենք սպասել մեկ-երկու օր, որպեսզի այն ավելացվի տվյալների բազայում։"
+msgstr "Շնորհակալություն։ Ձեր երգն ուղարկվել է, խնդրում ենք սպասել մեկ-երկու օր, որպեսզի այն ավելացվի տվյալների բազայում։"
 
 #: src/i18n/messages.ts
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
-msgstr "Ցուցադրել բառերը։ (անվտանգության միջոց այն երկրների համար, որտեղ հնարավոր է ստուգեն հեռախոսները)"
+msgstr "Ցուցադրե՞լ բառերը (անվտանգության միջոց այն երկրների համար, որտեղ կարող են ստուգել հեռախոսները)։"
 
 #: src/i18n/messages.ts
 msgid "Czech"
@@ -1160,7 +1160,7 @@ msgstr "չեխերեն"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
-msgstr "Ցուցադրվում են արդյունքները՝ {first}-ից {last}՝ {total}-ից"
+msgstr "Ցուցադրվում են արդյունքները՝ {first}-ից մինչև {last}-ը՝ {total}-ից"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
@@ -1168,7 +1168,7 @@ msgstr "Աղբյուր"
 
 #: src/i18n/messages.ts
 msgid "Purvanchali (Bhojpuri)"
-msgstr "բհոպուրի (Գիր՝ լատինական)"
+msgstr "պուրվանչալի (բհոջպուրի)"
 
 #: src/component/search-filters.tsx
 #: src/page/edit.tsx
@@ -1189,7 +1189,7 @@ msgstr "Թարմացնել երգերը"
 
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
-msgstr "Չհաջողվեց ուղարկել ձեր երգը. միացա՞ծ եք ինտերնետին։"
+msgstr "Չհաջողվեց ուղարկել ձեր երգը։ Միացա՞ծ եք ինտերնետին։"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
@@ -1334,7 +1334,7 @@ msgstr "Լա"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
-msgstr "Ներառել հեղինակները"
+msgstr "Ներառել հեղինակներին"
 
 #: src/i18n/messages.ts
 msgid "Igbo"
