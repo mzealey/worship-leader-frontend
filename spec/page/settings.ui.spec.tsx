@@ -107,6 +107,7 @@ describe('PageSettings', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getByText('Display Lyrics? (security measure for people in countries where phones may be searched)')).toBeInTheDocument();
         expect(screen.getByText('Display Chords?')).toBeInTheDocument();
+        expect(screen.getByText('Hide top button text to make titles wider')).toBeInTheDocument();
     });
 
     it('renders contact button in topbar', () => {

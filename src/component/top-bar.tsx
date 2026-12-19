@@ -3,6 +3,7 @@ import type { Theme } from '@mui/material/styles';
 import type { ReactNode } from 'react';
 import { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from '../langpack';
+import { useSetting } from '../settings-store';
 import * as Icon from './icons';
 
 interface MenuButtonProps {
@@ -61,12 +62,17 @@ interface TopBarProps {
 
 export function TopBar({ sx, noMenu, noSpacer, className, menuOnly, before, documentTitle, title, children }: TopBarProps) {
     const { t } = useTranslation();
+    const [hide_toolbar_btn] = useSetting('hide-toolbar-btn');
 
     const doc_title = documentTitle || (typeof title === 'string' ? title : '') || '';
 
     useEffect(() => {
         document.title = (doc_title ? `${doc_title} - ` : '') + t('worship-leader');
     }, [doc_title, t]);
+
+    useEffect(() => {
+        document.documentElement.classList.toggle('no-header-btn-text', !!hide_toolbar_btn);
+    }, [hide_toolbar_btn]);
 
     const show_menu = !noMenu && (children || menuOnly);
     const has_content = !!before || !!title || !!children || show_menu;

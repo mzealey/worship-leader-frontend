@@ -290,6 +290,7 @@ export const PageSettings = () => {
                         {display_chords ? <ChordColorGroup /> : null}
 
                         <SettingCheckbox setting="show-key-in-list" />
+                        <SettingCheckbox setting="hide-toolbar-btn" />
 
                         {display_lyrics ? <SettingCheckbox setting="sidebyside" /> : null}
 
