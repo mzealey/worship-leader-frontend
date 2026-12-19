@@ -18,14 +18,28 @@ function set_document_lang(lang: string) {
     });
 }
 
-// Activate a bundled locale, falling back to English for unknown locales.
+// Activate a bundled locale, falling back to English for unknown or unavailable locales.
 export async function lang_setup(lang: string = DEFAULT_LOCALE): Promise<Locale> {
     const requested = lang || DEFAULT_LOCALE;
-    const resolved = is_locale(requested) ? requested : DEFAULT_LOCALE;
+    let resolved = is_locale(requested) ? requested : DEFAULT_LOCALE;
+    let notified = false;
     if (resolved !== requested) {
+        notified = true;
         send_ui_notification({ message: t`Could not change the language - perhaps you are not connected to the internet?` });
     }
-    activate_locale(resolved);
+    try {
+        await activate_locale(resolved);
+    } catch (e) {
+        // The locale catalog is loaded lazily, so it may not be available if the
+        // chunk could not be fetched. Fall back to the eagerly bundled English
+        // catalog rather than failing startup.
+        resolved = DEFAULT_LOCALE;
+        await activate_locale(resolved);
+        if (!notified) {
+            send_ui_notification({ message: t`Could not change the language - perhaps you are not connected to the internet?` });
+        }
+        if (import.meta.env.DEV) console.warn('Failed to load locale catalog', e);
+    }
     set_document_lang(resolved);
     return resolved;
 }

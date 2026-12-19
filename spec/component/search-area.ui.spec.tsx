@@ -102,7 +102,7 @@ describe('SearchArea', () => {
         const toggleBtn = screen.getByTitle('Show more search options');
         await user.click(toggleBtn);
 
-        expect(screen.getByTestId('search-filters')).toBeInTheDocument();
+        expect(await screen.findByTestId('search-filters')).toBeInTheDocument();
     });
 
     it('turns nocopyright into a settings update and clears the search', () => {

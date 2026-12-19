@@ -1,12 +1,12 @@
 import './main.scss';
 
 import { send_error_report, setup_error_catcher } from './error-catcher';
-import { DEBUG } from './globals';
+import { setup_fake_audio } from './fake-audio';
+import { BUILD_TYPE, DEBUG } from './globals';
 setup_error_catcher();
 
 import { I18nProvider } from '@lingui/react';
 import { createRoot } from 'react-dom/client';
-import { setup_abc2svg } from './abc2svg';
 import { App } from './component/app';
 import { ErrorBoundary } from './component/error-boundary';
 import { NotificationWidget } from './component/notification';
@@ -27,6 +27,16 @@ function update_usage_counter() {
 }
 
 let _main_setup_done = false;
+
+function register_service_worker() {
+    if (!import.meta.env.PROD || BUILD_TYPE !== 'www' || !('serviceWorker' in navigator)) return;
+
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((e) => {
+            if (DEBUG) console.warn('Service worker registration failed', e);
+        });
+    });
+}
 
 function main_setup() {
     if (_main_setup_done) return;
@@ -55,7 +65,8 @@ function main_setup() {
         },
 
         // Any other fns that need calling
-        setup_abc2svg,
+        setup_fake_audio,
+        register_service_worker,
     ];
 
     // Catch and report any setup issues

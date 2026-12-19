@@ -8,13 +8,13 @@ import { is_locale, useAppLang } from '../i18n';
 import { get_app_languages } from '../langdetect.es5';
 
 import { set_navigator } from '../navigation';
-import { PageDbLangs } from '../page/db-langs';
-import { PageFirsttimeWelcome } from '../page/firsttime-welcome';
 import { routes } from '../routes';
 import { get_default_db_languages } from '../song-languages';
 import { detect_bot, gup, is_bot } from '../splash-util.es5';
 
 const LazyPageDbLoadFailed = lazy(() => import('../page/dbload-failed').then((m) => ({ default: m.PageDbLoadFailed })));
+const LazyPageDbLangs = lazy(() => import('../page/db-langs').then((m) => ({ default: m.PageDbLangs })));
+const LazyPageFirsttimeWelcome = lazy(() => import('../page/firsttime-welcome').then((m) => ({ default: m.PageFirsttimeWelcome })));
 
 let resolveFirsttimeShown!: () => void;
 const firsttime_shown = new Promise<void>((resolve) => {
@@ -139,7 +139,11 @@ export const App = () => {
     // appropriate page without modifying the hash at the correct times.
     // Once all startup is done then we can go into the router.
     if (appState == AppState.FirsttimeScreenRequired) {
-        return <PageFirsttimeWelcome onComplete={() => resolveFirsttimeShown()} />;
+        return (
+            <Suspense fallback={<Spinner message_code="initializing" />}>
+                <LazyPageFirsttimeWelcome onComplete={() => resolveFirsttimeShown()} />
+            </Suspense>
+        );
     }
 
     if (appState < AppState.DbInitialized) {
@@ -147,7 +151,11 @@ export const App = () => {
     }
 
     if (appState == AppState.NeedsLanguageSelection) {
-        return <PageDbLangs onClose={() => setAppState(AppState.Running)} />;
+        return (
+            <Suspense fallback={<Spinner message_code="initializing" />}>
+                <LazyPageDbLangs onClose={() => setAppState(AppState.Running)} />
+            </Suspense>
+        );
     }
 
     if (appState == AppState.DbLoadFailed) {

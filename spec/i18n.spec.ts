@@ -79,6 +79,17 @@ describe('i18n', () => {
         });
     });
 
+    describe('sorted_language_codes', () => {
+        it('sorts language codes by their localized names', async () => {
+            vi.mocked(songLanguagesMod.song_language_translations).mockReturnValue({} as Record<DBLangCode, { name: Record<string, string>; count: number }>);
+            await i18nMod.lang_setup('en');
+
+            const codes = ['tr', 'en'];
+            expect(i18nMod.sorted_language_codes(codes)).toBe(codes);
+            expect(codes).toEqual(['en', 'tr']);
+        });
+    });
+
     describe('lang_name', () => {
         it('uses server-provided language names for the active locale first', async () => {
             vi.mocked(songLanguagesMod.song_language_translations).mockReturnValue({

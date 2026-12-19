@@ -8,7 +8,8 @@ import legacy from '@vitejs/plugin-legacy';
 import react from '@vitejs/plugin-react';
 import { execSync } from 'child_process';
 import { copyFileSync, existsSync, renameSync } from 'fs';
-import { defineConfig, type PluginOption, type UserConfig } from 'vite';
+import { posix } from 'path';
+import { defineConfig, type Plugin, type PluginOption, type UserConfig } from 'vite';
 import { DynamicPublicDirectory } from 'vite-multiple-assets';
 import circleDependency from 'vite-plugin-circular-dependency';
 import eslint from 'vite-plugin-eslint';
@@ -37,6 +38,56 @@ interface AppConfig extends UserConfig {
 
 type HtmlPluginOptions = NonNullable<Parameters<typeof createHtmlPlugin>[0]>;
 type HtmlPages = NonNullable<HtmlPluginOptions['pages']>;
+
+// Inline the app stylesheet into the built HTML. This removes a render-blocking
+// request from the critical path, which matters a lot on slow mobile connections.
+// Stylesheet URLs are rewritten to stay valid from the HTML document location.
+function inline_css_plugin(): Plugin {
+    const as_text = (source: string | Uint8Array) => (typeof source === 'string' ? source : Buffer.from(source).toString('utf8'));
+
+    return {
+        name: 'inline-app-css',
+        apply: 'build',
+        enforce: 'post',
+        generateBundle(_options, bundle) {
+            const css_by_file = new Map<string, string>();
+            for (const [file_name, output] of Object.entries(bundle)) {
+                if (output.type === 'asset' && file_name.endsWith('.css')) {
+                    css_by_file.set(file_name, as_text(output.source));
+                }
+            }
+            if (!css_by_file.size) return;
+
+            for (const [file_name, output] of Object.entries(bundle)) {
+                if (output.type !== 'asset' || !file_name.endsWith('.html')) continue;
+                // The live song template is rendered by the Perl backend at
+                // arbitrary page paths; keep its external asset links untouched.
+                if (file_name.includes('song_templ')) continue;
+
+                const html_dir = posix.dirname(file_name);
+                const html = as_text(output.source).replace(/<link\b[^>]*\brel=["']stylesheet["'][^>]*>/g, (tag) => {
+                    const href = /\bhref=["']([^"']+)["']/.exec(tag)?.[1];
+                    if (!href) return tag;
+
+                    const css_file = posix.normalize(posix.join(html_dir, href.replace(/^\.\//, '')));
+                    const css = css_by_file.get(css_file);
+                    if (!css) return tag;
+
+                    const css_dir = posix.dirname(css_file);
+                    const rewritten = css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (match, quote: string, raw_url: string) => {
+                        if (/^(?:data:|https?:|#|\/)/.test(raw_url)) return match;
+                        const asset = posix.normalize(posix.join(css_dir, raw_url));
+                        let relative = posix.relative(html_dir, asset);
+                        if (!relative.startsWith('.')) relative = `./${relative}`;
+                        return `url(${quote}${relative}${quote})`;
+                    });
+                    return `<style>${rewritten}</style>`;
+                });
+                output.source = html;
+            }
+        },
+    };
+}
 
 export default defineConfig(({ command, mode }) => {
     const build_type = mode == 'development' || mode == 'test' ? 'www' : mode;
@@ -246,8 +297,10 @@ export default defineConfig(({ command, mode }) => {
 
     if (is_production && build_type == 'www') {
         config.plugins.push(
+            inline_css_plugin(),
             VitePWA({
                 registerType: 'autoUpdate',
+                injectRegister: false,
                 workbox: {
                     globIgnores: [
                         // Ignore legacy polyfills
@@ -324,9 +377,12 @@ export default defineConfig(({ command, mode }) => {
                 if (output.type !== 'asset' || !/\.html?$/i.test(fileName)) continue;
                 if (/(^|\/)song_templ\.j2(\.html)?$/.test(fileName)) continue;
                 const source = typeof output.source === 'string' ? output.source : Buffer.from(output.source).toString('utf8');
-                const match = /\{\{|\{%|\{#/.exec(source);
+                // Minified CSS can legitimately contain sequences like `{ #id`
+                // (minified as `{#id`), so check only the HTML/script around it.
+                const check_source = source.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, (style) => style.replace(/[^\n]/g, ' '));
+                const match = /\{\{|\{%|\{#/.exec(check_source);
                 if (match) {
-                    const line = source.slice(0, match.index).split('\n').length;
+                    const line = check_source.slice(0, match.index).split('\n').length;
                     throw new Error(`Jinja template syntax "${match[0]}" leaked into ${fileName} (line ${line})`);
                 }
             }

@@ -4,21 +4,31 @@ import { Navigate, Outlet, useLocation, useParams, useSearchParams } from 'react
 import { GATracker } from './component/analytics';
 import { PagesContainer } from './component/container';
 import { ErrorBoundary, RouteErrorBoundary } from './component/error-boundary';
+import { BUILD_TYPE, get_client_type } from './globals';
 import { withLocale } from './i18n/with-locale';
 import { PageList } from './page/list';
 import type { CreateSetOptions } from './set';
 import { create_set_from_url } from './set';
-import { parse_search } from './splash-util.es5';
+import { is_bot, parse_search } from './splash-util.es5';
 
 const LazyPageNativePrompter = lazy(() => import('./page/native-prompter').then((m) => ({ default: m.PageNativePrompter })));
+
+function NativePrompterGate() {
+    // The prompter is a no-op outside the web app and for bots, so avoid
+    // fetching its chunk at all in those cases.
+    if (BUILD_TYPE !== 'www' || get_client_type() !== 'www' || is_bot()) return null;
+    return (
+        <Suspense fallback={null}>
+            <LazyPageNativePrompter />
+        </Suspense>
+    );
+}
 
 function AppShell() {
     const location = useLocation();
     return (
         <GATracker>
-            <Suspense fallback={null}>
-                <LazyPageNativePrompter />
-            </Suspense>
+            <NativePrompterGate />
             <PagesContainer>
                 <ErrorBoundary key={location.pathname + location.search} className="page-error-boundary">
                     <Suspense fallback={null}>

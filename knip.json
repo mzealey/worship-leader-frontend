@@ -69,7 +69,11 @@
         "comlink",
         "jasmine-core",
         "monaco-editor",
-        "web-test-runner-jasmine"
+        "web-test-runner-jasmine",
+        "typedoc"
+      ],
+      "ignoreBinaries": [
+        "typedoc"
       ]
     }
   }

@@ -72,6 +72,37 @@ jobs:
             - name: Do prod build to build/www
               run: yarn build:test:www
 
+            - name: Cache Lighthouse
+              uses: actions/cache@v4
+              with:
+                  path: ~/.npm
+                  key: ${{ runner.os }}-lighthouse-12.8.2
+
+            - name: Lighthouse performance gate
+              run: |
+                  node tools/lighthouse-server.mjs build/www 4173 &
+                  SERVER_PID=$!
+                  trap 'kill $SERVER_PID' EXIT
+                  for i in {1..20}; do
+                    curl -sf http://127.0.0.1:4173/ >/dev/null && break
+                    sleep 0.5
+                  done
+                  npx --yes lighthouse@12.8.2 http://127.0.0.1:4173/ \
+                    --output=json \
+                    --output-path=lighthouse-report.json \
+                    --chrome-flags="--headless=new --no-sandbox --disable-gpu" \
+                    --only-categories=performance \
+                    --quiet
+                  node tools/check-lighthouse.mjs lighthouse-report.json
+
+            - name: Upload Lighthouse report
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: lighthouse-report
+                  path: lighthouse-report.json
+                  if-no-files-found: ignore
+
             - name: Setup Pages
               uses: actions/configure-pages@v5
 
