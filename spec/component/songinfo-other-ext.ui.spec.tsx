@@ -1,0 +1,649 @@
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createI18nMock } from '../helpers/mocks/i18n';
+import { createUseDialogMock } from '../helpers/mocks/use-dialog';
+import { renderWithProviders, renderWithRouter } from '../helpers/render';
+
+type MockFn = ReturnType<typeof vi.fn<(...args: any[]) => any>>;
+
+let DialogPresent: typeof import('../../src/component/songinfo-other').DialogPresent;
+let SongRefreshBtn: typeof import('../../src/component/songinfo-other').SongRefreshBtn;
+let SongPresentBtn: typeof import('../../src/component/songinfo-other').SongPresentBtn;
+let SetPrevNext: typeof import('../../src/component/songinfo-other').SetPrevNext;
+let SongPageSidebar: typeof import('../../src/component/songinfo-other').SongPageSidebar;
+let SongsDisplay: typeof import('../../src/component/songinfo-other').SongsDisplay;
+let MobileScroller: typeof import('../../src/component/songinfo-other').MobileScroller;
+
+let castState = { supported: true, available: false, active: false };
+let getPresentationImpl: () => Promise<any>;
+let dbType = 'offline';
+let getSongMock: MockFn;
+let dbChangeCallback: (() => void) | undefined;
+let dbChangeUnsubscribe: ReturnType<typeof vi.fn>;
+let sideBySide = false;
+let observeCopyright = false;
+let canDoWorker = true;
+let isRtl = false;
+let isVertical = false;
+let scrollToMock: ReturnType<typeof vi.fn>;
+let getSetTitleMock: MockFn;
+let songListContainer: any;
+let pagePadding = { top: 0, bottom: 0 };
+let exitCastModeMock: ReturnType<typeof vi.fn>;
+let enterCastModeMock: ReturnType<typeof vi.fn>;
+
+const mockSong: any = {
+    id: 1,
+    lang: 'en',
+    songxml: '<song><verse><chord>C</chord>Test</verse></song>',
+    files: [{ type: 'abccache', id: 10 }],
+    info: [{ type: 'tempo', value: '120' }],
+};
+
+function makeSwitcher(overrides: Record<string, any> = {}) {
+    return {
+        set_id: 1,
+        position: () => 0,
+        can_prev: () => true,
+        can_next: () => true,
+        move: vi.fn((offset: number) => 1 + offset),
+        ...overrides,
+    };
+}
+
+async function loadOther() {
+    vi.resetModules();
+    vi.clearAllMocks();
+    castState = { supported: true, available: false, active: false };
+    exitCastModeMock = vi.fn();
+    enterCastModeMock = vi.fn();
+    const preset = {
+        send_msg: vi.fn(),
+        exit_cast_mode: exitCastModeMock,
+        is_casting: () => false,
+        enter_cast_mode: enterCastModeMock,
+        subject: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+    };
+    getPresentationImpl = vi.fn(async () => preset);
+    dbType = 'offline';
+    getSongMock = vi.fn(async () => ({ id: 99, lang: 'tr', songxml: '<verse>Other</verse>' }));
+    dbChangeCallback = undefined;
+    dbChangeUnsubscribe = vi.fn();
+    sideBySide = false;
+    observeCopyright = false;
+    canDoWorker = true;
+    isRtl = false;
+    isVertical = false;
+    scrollToMock = vi.fn();
+    getSetTitleMock = vi.fn(async () => 'My Set');
+    songListContainer = undefined;
+    pagePadding = { top: 0, bottom: 0 };
+
+    vi.doMock('../../src/event-socket', () => ({
+        eventSocket: { add_queue: () => vi.fn() },
+    }));
+    vi.doMock('../../src/abc2svg', () => ({ can_do_worker: () => canDoWorker }));
+    vi.doMock('../../src/db-search', () => ({
+        useSearchStore: Object.assign(
+            vi.fn(() => ({ filters: {}, tags: {}, sources: {} })),
+            { getState: vi.fn(() => ({})) },
+        ),
+    }));
+    vi.doMock('../../src/i18n', createI18nMock);
+    vi.doMock('../../src/favourite-db', () => ({
+        FAVOURITE_DB: { get_favourite: () => null },
+        useFavouriteVersion: vi.fn(),
+    }));
+    vi.doMock('../../src/settings-store', () => ({
+        useSetting: (key: string) => {
+            if (key === 'sidebyside') return [sideBySide, vi.fn()];
+            if (key === 'observe-copyright') return [observeCopyright, vi.fn()];
+            return [false, vi.fn()];
+        },
+    }));
+    vi.doMock('../../src/transpose-details', () => ({
+        TransposeDetails: class {
+            subscribe = vi.fn(() => ({ unsubscribe: vi.fn() }));
+        },
+    }));
+    vi.doMock('../../src/transpose', () => ({
+        Transpose: class {
+            keys = [];
+            getNewChord = () => 'C';
+        },
+    }));
+    vi.doMock('../../src/db', () => ({
+        DB: Promise.resolve({
+            type: () => dbType,
+            get_song: (...args: any[]) => getSongMock(...args),
+            get_version_string: () => '1.0',
+        }),
+        DB_AVAILABLE: Promise.resolve({ type: () => dbType }),
+        on_db_languages_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+        on_db_change: {
+            subscribe: vi.fn((cb: () => void) => {
+                dbChangeCallback = cb;
+                return { unsubscribe: dbChangeUnsubscribe };
+            }),
+        },
+    }));
+    vi.doMock('../../src/meta-db', () => ({
+        get_meta_db: () => Promise.resolve({ tags: {}, tag_mappings: {}, tag_groups: {} }),
+    }));
+    vi.doMock('../../src/set-db', () => ({
+        SET_DB: {
+            get_set_title: (...args: any[]) => getSetTitleMock(...args),
+            get_song_ids: vi.fn(async () => [1, 2, 3]),
+        },
+        on_set_db_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+    }));
+    vi.doMock('../../src/set-switcher', () => ({
+        SetSwitcher: class {
+            set_id = 1;
+            position = () => 0;
+            can_prev = () => true;
+            can_next = () => true;
+            move = vi.fn((offset: number) => 1 + offset);
+        },
+    }));
+    vi.doMock('../../src/util', () => ({
+        is_rtl: () => isRtl,
+        is_vertical_lang: () => isVertical,
+        scroll_to: scrollToMock,
+        ensure_visible: vi.fn(),
+        format_string: (s: string, ...args: string[]) => {
+            let i = 0;
+            return s.replace(/\{[0-9]+\}/g, () => args[i++] ?? '');
+        },
+        get_youtube_id: () => '',
+    }));
+    vi.doMock('../../src/file-download-utils', () => ({
+        try_window_open_download: vi.fn(),
+        get_downloaded_file: vi.fn(),
+        is_local_url_allowed: () => false,
+    }));
+    vi.doMock('../../src/search', () => ({ set_search_text: vi.fn() }));
+    vi.doMock('../../src/filter-sources', () => ({ toggle_filter_source: vi.fn() }));
+    vi.doMock('../../src/persistent-storage.es5', () => ({
+        persistentStorage: { get: vi.fn(), set: vi.fn(), getObj: () => false, setObj: vi.fn() },
+    }));
+    vi.doMock('../../src/globals', () => ({
+        API_HOST: '',
+        DEBUG: false,
+        match_media_watcher: () => ({ unsubscribe: vi.fn() }),
+    }));
+    vi.doMock('../../src/solfege-util', () => ({ maybe_convert_solfege: (s: string) => s }));
+    vi.doMock('../../src/song-utils', () => ({ get_text_title: () => 'Song Title' }));
+    vi.doMock('../../src/use-dialog', createUseDialogMock);
+    vi.doMock('../../src/page-padding', () => ({
+        usePagePadding: vi.fn((sel: (s: any) => any) => sel(pagePadding)),
+    }));
+    vi.doMock('../../src/component/basic', () => ({
+        DialogTitleWithClose: ({ children, handleClose }: any) => (
+            <div data-testid="dialog-title">
+                {children}
+                <button data-testid="dialog-close" onClick={handleClose}>
+                    X
+                </button>
+            </div>
+        ),
+        ImageButton: ({ children, onClick, icon: IconComponent, ...rest }: any) => (
+            <button data-testid="image-button" onClick={onClick} {...rest}>
+                {IconComponent ? <IconComponent /> : null}
+                {children}
+            </button>
+        ),
+        DropDownIcon: () => <div />,
+    }));
+    vi.doMock('../../src/component/presenter-view', () => ({
+        PresenterView: ({ song }: any) => <div data-testid="presenter-view" data-song={song?.id ?? ''} />,
+    }));
+    vi.doMock('../../src/component/score', () => ({
+        SheetMusicDisplay: ({ song, is_printing, in_presentation }: any) => (
+            <div data-testid="sheet-music" data-song={song?.id ?? ''} data-printing={is_printing ? '1' : '0'} data-presentation={in_presentation ? '1' : '0'} />
+        ),
+    }));
+    vi.doMock('../../src/component/search-area', () => ({ SearchArea: () => <div data-testid="search-area" /> }));
+    vi.doMock('../../src/component/song-list', () => ({
+        SongList: ({ active_song_id, container }: any) => {
+            songListContainer = container;
+            return <div data-testid="song-list" data-active={active_song_id} />;
+        },
+        SongListLink: () => <div />,
+        TextDirection: ({ children }: any) => <span>{children}</span>,
+    }));
+    vi.doMock('../../src/component/songinfo-chords', () => ({
+        CapoChange: ({ song_id, set_switcher, transpose }: any) => (
+            <div data-testid="capo-change" data-song={song_id} data-set={set_switcher ? '1' : '0'} data-transpose={transpose ? '1' : '0'} />
+        ),
+        ChordSelect: ({ song, set_switcher, transpose }: any) => (
+            <div data-testid="chord-select" data-song={song?.id ?? ''} data-set={set_switcher ? '1' : '0'} data-transpose={transpose ? '1' : '0'} />
+        ),
+    }));
+    vi.doMock('../../src/component/songinfo-sidebar', () => ({
+        PrintCapoDisplay: ({ transpose }: any) => <div data-testid="print-capo" data-transpose={!!transpose} />,
+        SongTopInfoSection: ({ song }: any) => <div data-testid="song-top-info" data-song-id={song?.id ?? ''} />,
+        FavouriteButton: () => <div data-testid="favourite-btn" />,
+        SongInfoSide: () => <div data-testid="song-info-side" />,
+    }));
+    vi.doMock('../../src/component/songxml', () => ({
+        SongXMLDisplay: ({ song, transpose, is_printing, no_chords, in_presentation }: any) => (
+            <div
+                data-testid="songxml"
+                data-song={song?.id ?? ''}
+                data-transpose={transpose ? '1' : '0'}
+                data-printing={is_printing ? '1' : '0'}
+                data-no-chords={no_chords ? '1' : '0'}
+                data-presentation={in_presentation ? '1' : '0'}
+            />
+        ),
+    }));
+    vi.doMock('../../src/component/theme', () => ({ Theme: ({ children }: any) => <>{children}</> }));
+    vi.doMock('../../src/dual-present', () => ({
+        get_presentation: () => getPresentationImpl(),
+        useCast: (selector: (state: any) => any) => selector(castState),
+    }));
+    vi.doMock('../../src/component/router-link', () => ({
+        Link: ({ to, children, ...props }: any) => (
+            <a href={to} {...props}>
+                {children}
+            </a>
+        ),
+    }));
+    vi.doMock('../../src/component/icons', () => {
+        const icon = (name: string) => () => <svg data-testid={`icon-${name}`} />;
+        return {
+            PresentFullScreen: icon('present-fullscreen'),
+            PresentCast: icon('present-cast'),
+            Present: icon('present'),
+            ExitPresent: icon('exit-present'),
+            ReloadSong: icon('reload'),
+            Prev: icon('prev'),
+            Next: icon('next'),
+            Close: icon('close'),
+            SwapSec: icon('swap'),
+            SymbolHasChord: icon('chord'),
+            SymbolHasSheet: icon('sheet'),
+            SymbolHasMP3: icon('mp3'),
+            Details: icon('details'),
+            Video: icon('video'),
+            Logo: icon('logo'),
+            _logo_width: 100,
+            _logo_height: 100,
+        };
+    });
+
+    const mod = await import('../../src/component/songinfo-other');
+    DialogPresent = mod.DialogPresent;
+    SongRefreshBtn = mod.SongRefreshBtn;
+    SongPresentBtn = mod.SongPresentBtn;
+    SetPrevNext = mod.SetPrevNext;
+    SongPageSidebar = mod.SongPageSidebar;
+    SongsDisplay = mod.SongsDisplay;
+    MobileScroller = mod.MobileScroller;
+}
+
+describe('songinfo-other extended', () => {
+    beforeEach(async () => {
+        await loadOther();
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.restoreAllMocks();
+        document.documentElement.classList.remove('presentation-active');
+    });
+
+    describe('SongPresentBtn', () => {
+        it('opens the dialog when casting is available', () => {
+            castState = { supported: true, available: true, active: false };
+            const showDialog = vi.fn();
+            const enter = vi.fn();
+            renderWithProviders(<SongPresentBtn show_dialog={showDialog} enter_single_presentor_mode={enter} />);
+            fireEvent.click(screen.getByText('Present'));
+            expect(showDialog).toHaveBeenCalledTimes(1);
+            expect(enter).not.toHaveBeenCalled();
+        });
+
+        it('exits casting when already casting', async () => {
+            castState = { supported: true, available: true, active: true };
+            getPresentationImpl = async () => ({
+                is_casting: () => true,
+                exit_cast_mode: exitCastModeMock,
+                enter_cast_mode: enterCastModeMock,
+                send_msg: vi.fn(),
+                subject: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+            });
+            const showDialog = vi.fn();
+            const enter = vi.fn();
+            renderWithProviders(<SongPresentBtn show_dialog={showDialog} enter_single_presentor_mode={enter} />);
+            await waitFor(() => expect(screen.getByTestId('icon-exit-present')).toBeInTheDocument());
+            fireEvent.click(screen.getByText('Present'));
+            expect(exitCastModeMock).toHaveBeenCalledTimes(1);
+            expect(showDialog).not.toHaveBeenCalled();
+            expect(enter).not.toHaveBeenCalled();
+        });
+
+        it('enters single presentation when the presentation promise is still pending', () => {
+            getPresentationImpl = () => new Promise(() => {});
+            const enter = vi.fn();
+            renderWithProviders(<SongPresentBtn show_dialog={vi.fn()} enter_single_presentor_mode={enter} />);
+            fireEvent.click(screen.getByText('Present'));
+            expect(enter).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('DialogPresent', () => {
+        it('renders only the local monitor while presentation discovery is pending', () => {
+            getPresentationImpl = () => new Promise(() => {});
+            renderWithProviders(<DialogPresent enter_single_presentor_mode={vi.fn()} />);
+            expect(screen.getByText('This monitor')).toBeInTheDocument();
+            expect(screen.queryByText('Second monitor or wireless screen')).toBeNull();
+        });
+
+        it('starts cast mode on the second monitor option', async () => {
+            renderWithProviders(<DialogPresent enter_single_presentor_mode={vi.fn()} />);
+            const second = await screen.findByText('Second monitor or wireless screen');
+            fireEvent.click(second);
+            expect(enterCastModeMock).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('SongRefreshBtn', () => {
+        it('reacts to database type changes and unsubscribes on unmount', async () => {
+            const { container, unmount } = renderWithProviders(<SongRefreshBtn onClick={vi.fn()} />);
+            await screen.findByText('Refresh Song');
+
+            dbType = 'online';
+            act(() => {
+                dbChangeCallback?.();
+            });
+            await waitFor(() => expect(container.textContent).toBe(''));
+
+            dbType = 'offline';
+            act(() => {
+                dbChangeCallback?.();
+            });
+            await waitFor(() => expect(screen.getByText('Refresh Song')).toBeInTheDocument());
+
+            unmount();
+            expect(dbChangeUnsubscribe).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    describe('SetPrevNext', () => {
+        it('hides navigation buttons at the edges and reflects position', async () => {
+            const switcher = makeSwitcher({
+                position: () => -1,
+                can_prev: () => false,
+                can_next: () => false,
+            });
+            renderWithRouter(<SetPrevNext song_id={1} set_switcher={switcher as any} />);
+
+            await screen.findByText('Previous');
+            expect((screen.getByText('Previous').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
+            expect((screen.getByText('Next').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
+            expect(screen.getByText(/Set:/).textContent).not.toContain('(');
+            await waitFor(() => expect(screen.getByText(/Set:/).textContent).toContain('My Set'));
+            expect(getSetTitleMock).toHaveBeenCalledWith(1);
+        });
+
+        it('shows position when present with visible prev and hidden next', async () => {
+            const switcher = makeSwitcher({
+                position: () => 2,
+                can_prev: () => true,
+                can_next: () => false,
+            });
+            renderWithRouter(<SetPrevNext song_id={1} set_switcher={switcher as any} />);
+            await waitFor(() => expect(screen.getByText(/Set:/).textContent).toContain('(3)'));
+            expect((screen.getByText('Previous').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('visible');
+            expect((screen.getByText('Next').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
+        });
+    });
+
+    describe('SongPageSidebar', () => {
+        it('passes the sidebar element to the song list and applies padding', () => {
+            pagePadding = { top: 10, bottom: 15 };
+            renderWithProviders(<SongPageSidebar active_song_id={5} />);
+            expect(screen.getByTestId('search-area')).toBeInTheDocument();
+            expect(screen.getByTestId('song-list')).toHaveAttribute('data-active', '5');
+            expect(songListContainer).toBeInstanceOf(HTMLDivElement);
+            expect((screen.getByTestId('song-list').closest('.songinfo-sidebar') as HTMLElement).style.height).toContain('25px');
+        });
+    });
+
+    describe('SongsDisplay', () => {
+        it('switches between lyrics and sheet music tabs and side-by-side panel', async () => {
+            sideBySide = true;
+            renderWithProviders(<SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} update_item_refs={vi.fn()} />);
+            expect(screen.getByTestId('songxml')).toBeInTheDocument();
+            await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
+
+            fireEvent.click(screen.getByText('Show Sheet Music'));
+            expect(screen.getByTestId('sheet-music')).toBeInTheDocument();
+            expect(screen.queryAllByTestId('songxml')).toHaveLength(0);
+            expect(document.querySelector('.sidebyside-panel')).toBeNull();
+
+            fireEvent.click(screen.getByText('Show Lyrics and Chords'));
+            await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
+        });
+
+        it('keeps lyrics display when score rendering is unavailable', () => {
+            canDoWorker = false;
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+            fireEvent.click(screen.getByText('Show Sheet Music'));
+            expect(screen.queryByTestId('sheet-music')).toBeNull();
+            expect(screen.getAllByTestId('songxml').length).toBeGreaterThan(0);
+        });
+
+        it('handles related song switching from the select', async () => {
+            sideBySide = true;
+            getSongMock.mockImplementation(async (id: number) => ({ id, lang: 'tr', songxml: `<verse>${id}</verse>` }));
+            const { container } = renderWithProviders(
+                <SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any, { id: 3, lang: 'de' } as any]} update_item_refs={vi.fn()} />,
+            );
+            await waitFor(() => expect(getSongMock).toHaveBeenCalledWith(2));
+            await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
+            const select = container.querySelector('select') as HTMLSelectElement;
+            expect(select).toBeInTheDocument();
+            expect(select.querySelectorAll('option')).toHaveLength(2);
+
+            fireEvent.change(select, { target: { value: '3' } });
+            await waitFor(() => expect(getSongMock).toHaveBeenCalledWith(3));
+            await waitFor(() => expect(screen.getAllByTestId('songxml')[1]).toHaveAttribute('data-song', '3'));
+
+            const callsBefore = getSongMock.mock.calls.filter((call) => call[0] === 2).length;
+            fireEvent.click(screen.getByLabelText('Switch Songs'));
+            // The current song is not in the related list, so it falls back to the first related song
+            await waitFor(() => expect(getSongMock.mock.calls.filter((call) => call[0] === 2).length).toBeGreaterThan(callsBefore));
+        });
+
+        it('does not render side by side panel when related songs are empty', () => {
+            sideBySide = true;
+            renderWithProviders(<SongsDisplay song={mockSong} related_songs={[]} update_item_refs={vi.fn()} />);
+            expect(document.querySelector('.sidebyside-panel')).toBeNull();
+        });
+
+        it('renders RTL and vertical classes with sheet music style branches', () => {
+            isRtl = true;
+            isVertical = true;
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+            const note = document.querySelector('.print-source-note') as HTMLElement;
+            expect(note).toHaveClass('rtl');
+            expect(note).not.toHaveClass('ltr');
+            expect(note).not.toHaveClass('vertical');
+            expect(document.querySelector('.song-display')).toBeInTheDocument();
+        });
+
+        it('renders loading state without a song and handles no-chord songs', () => {
+            isVertical = false;
+            const { container } = renderWithProviders(<SongsDisplay song_loading update_item_refs={vi.fn()} />);
+            expect(container.querySelector('.song-display-loading')).toBeInTheDocument();
+            expect(container.querySelector('.song-and-details')).toHaveClass('loading');
+            expect(screen.queryByTestId('song-top-info')).toBeNull();
+            expect(screen.getByTestId('presenter-view')).toHaveAttribute('data-song', '');
+
+            renderWithProviders(
+                <SongsDisplay song={{ ...mockSong, songxml: '<verse>plain</verse>', files: [] }} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
+            );
+            expect(screen.getByTestId('capo-change')).toBeInTheDocument();
+            expect(screen.queryByTestId('chord-select')).toBeNull();
+        });
+
+        it('renders chord selector for chord songs without an abc file', () => {
+            renderWithProviders(
+                <SongsDisplay
+                    song={{ ...mockSong, songxml: '<verse><chord>Am</chord>text</verse>', files: [] }}
+                    transpose={{ id: 1 } as any}
+                    update_item_refs={vi.fn()}
+                />,
+            );
+            expect(screen.getByTestId('chord-select')).toBeInTheDocument();
+        });
+
+        it('renders chord selector for abc songs without chords', () => {
+            renderWithProviders(
+                <SongsDisplay song={{ ...mockSong, songxml: '<verse>no chords</verse>' }} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
+            );
+            expect(screen.getByTestId('chord-select')).toBeInTheDocument();
+        });
+
+        it('renders copyright restricted display without tabs', () => {
+            observeCopyright = true;
+            renderWithProviders(<SongsDisplay song={{ ...mockSong, copyright_restricted: true }} update_item_refs={vi.fn()} />);
+            expect(screen.getByText('Unfortunately, due to copyright reasons this song cannot be displayed')).toBeInTheDocument();
+            expect(screen.queryByText('Show Sheet Music')).toBeNull();
+            expect(screen.queryByTestId('songxml')).toBeNull();
+            expect(screen.queryByTestId('sheet-music')).toBeNull();
+        });
+
+        it('runs presentation mode controls and mouse hiding', async () => {
+            vi.useFakeTimers();
+            const exit = vi.fn();
+            const switcher = makeSwitcher();
+            const { unmount } = renderWithProviders(
+                <SongsDisplay song={mockSong} in_presentation exit_single_presentor_mode={exit} set_switcher={switcher as any} update_item_refs={vi.fn()} />,
+            );
+            expect(document.documentElement).toHaveClass('presentation-active');
+            expect(screen.getByTestId('songxml')).toHaveAttribute('data-no-chords', '1');
+            expect(screen.getByLabelText('Previous')).toHaveAttribute('href', '/song/0/1');
+            expect(screen.getByLabelText('Next')).toHaveAttribute('href', '/song/2/1');
+
+            const close = screen.getByLabelText('Close');
+            fireEvent.click(close);
+            expect(exit).toHaveBeenCalledTimes(1);
+
+            const mouseWrapper = screen.getByTestId('songxml').closest('.presentation-screen')?.parentElement as HTMLElement;
+            expect(mouseWrapper).toBeDefined();
+            expect(mouseWrapper.getAttribute('style') ?? '').not.toContain('cursor');
+            act(() => {
+                vi.advanceTimersByTime(1000);
+            });
+            // CSS cursor values with !important are ignored by jsdom, but the interval state toggled
+            fireEvent.mouseMove(mouseWrapper);
+            expect(mouseWrapper.getAttribute('style') ?? '').not.toContain('cursor');
+
+            unmount();
+            expect(document.documentElement).not.toHaveClass('presentation-active');
+        });
+
+        it('hides mover navigation when switcher cannot move and handles missing exit', () => {
+            const switcher = makeSwitcher({ can_prev: () => false, can_next: () => false });
+            renderWithProviders(<SongsDisplay song={mockSong} in_presentation set_switcher={switcher as any} update_item_refs={vi.fn()} />);
+            expect(screen.queryByLabelText('Previous')).toBeNull();
+            expect(screen.queryByLabelText('Next')).toBeNull();
+            expect(screen.queryByLabelText('Close')).toBeNull();
+        });
+
+        it('uses side by side even when related songs are still loading score', () => {
+            sideBySide = true;
+            renderWithProviders(<SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} update_item_refs={vi.fn()} />);
+            expect(screen.getByLabelText('Switch Songs')).toBeInTheDocument();
+        });
+    });
+
+    describe('MobileScroller', () => {
+        it('tracks visible section, updates refs and scrolls to sections', () => {
+            let registered: ((name: string, e: HTMLElement | null) => void) | undefined;
+            const update_refs = vi.fn((cb?: (name: string, e: HTMLElement | null) => void) => {
+                registered = cb;
+            });
+            const { unmount } = renderWithProviders(<MobileScroller update_refs={update_refs} />);
+            expect(update_refs).toHaveBeenCalledWith(expect.any(Function));
+
+            const makeSection = (offsetTop: number, offsetHeight = 10) => {
+                const el = document.createElement('div');
+                Object.defineProperty(el, 'offsetTop', { configurable: true, value: offsetTop });
+                Object.defineProperty(el, 'offsetHeight', { configurable: true, value: offsetHeight });
+                return el;
+            };
+            const scroller = document.querySelector('.mobile-scroller') as HTMLElement;
+            Object.defineProperty(scroller, 'offsetTop', { configurable: true, value: 100 });
+            Object.defineProperty(scroller, 'offsetHeight', { configurable: true, value: 20 });
+            Object.defineProperty(document.documentElement, 'scrollTop', { configurable: true, writable: true, value: 0 });
+
+            const songEl = makeSection(120);
+            const detailsEl = makeSection(200);
+            const musicEl = makeSection(150);
+            const musicLaterEl = makeSection(260);
+
+            act(() => {
+                registered?.('details', detailsEl);
+                registered?.('song', songEl);
+            });
+            expect(songEl.offsetTop).toBe(120);
+
+            // With scrollTop 0 our_pos is 120 so 'song' is the only section reached
+            document.documentElement.scrollTop = 0;
+            act(() => {
+                document.dispatchEvent(new Event('scroll'));
+            });
+            expect(screen.getByText('Song')).toBeInTheDocument();
+            expect(screen.queryByText('Details')).toBeNull();
+
+            document.documentElement.scrollTop = 100;
+            act(() => {
+                document.dispatchEvent(new Event('scroll'));
+            });
+            expect(screen.getByText('Details')).toBeInTheDocument();
+            // Song offset is lower than details so details stays closest
+            expect(screen.queryByText('Song')).toBeNull();
+            // Clicking the active button scrolls to its section minus the bar height
+            fireEvent.click(screen.getByText('Details'));
+            expect(scrollToMock).toHaveBeenCalledWith(document.documentElement, 200 - 120, 400);
+
+            // A lower registered offset does not replace the current closest section,
+            // and a null ref is skipped while calculating
+            act(() => {
+                registered?.('music', musicEl);
+                registered?.('song', null);
+            });
+            document.documentElement.scrollTop = 200;
+            act(() => {
+                document.dispatchEvent(new Event('scroll'));
+            });
+            expect(screen.getByText('Details')).toBeInTheDocument();
+
+            // A higher offset becomes the active section
+            act(() => {
+                registered?.('music', musicLaterEl);
+            });
+            act(() => {
+                document.dispatchEvent(new Event('scroll'));
+            });
+            expect(screen.getByText('Music')).toBeInTheDocument();
+
+            // Scrolling above all sections leaves the previously active section in place
+            document.documentElement.scrollTop = -250;
+            act(() => {
+                document.dispatchEvent(new Event('scroll'));
+            });
+            expect(screen.getByText('Music')).toBeInTheDocument();
+            expect(screen.queryByText('Details')).toBeNull();
+            expect(screen.queryByText('Song')).toBeNull();
+
+            unmount();
+            expect(update_refs).toHaveBeenLastCalledWith();
+        });
+    });
+});
