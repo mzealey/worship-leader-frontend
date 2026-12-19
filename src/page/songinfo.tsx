@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { Box, IconButton, Typography, useTheme } from '@mui/material';
+import { IconButton } from '@mui/material';
+import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
@@ -10,16 +11,7 @@ import { useLastButtonHandler, type LastButtonHandler } from '../component/conta
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { TextDirection } from '../component/song-list';
-import {
-    DialogPresent,
-    MobileScroller,
-    SetPrevNext,
-    SongPageSidebar,
-    SongPresentBtn,
-    SongRefreshBtn,
-    SongsDisplay,
-    sidebar_width,
-} from '../component/songinfo-other';
+import { DialogPresent, MobileScroller, SetPrevNext, SongPageSidebar, SongPresentBtn, SongRefreshBtn, SongsDisplay } from '../component/songinfo-other';
 import { FavouriteButton, SongInfoSide } from '../component/songinfo-sidebar';
 import { TopBar } from '../component/top-bar';
 import { statusbar } from '../cordova-utils';
@@ -54,7 +46,6 @@ export interface PageSongInfoProps {
 
 export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, set_id }: PageSongInfoProps) => {
     const { appLang } = useAppLang();
-    const theme = useTheme();
     const navigate = useNavigate();
     const { set: setLastButtonHandler } = useLastButtonHandler();
     const [display_lyrics] = useSetting('display-lyrics');
@@ -316,8 +307,8 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
 
     useEffect(() => {
         // Set up a media query watcher that kills sidebar DOM whenever window gets smaller than the breakpoint that it gets hidden
-        sidebar_watcher_ref.current = match_media_watcher(theme.breakpoints.down('sm'), (e) => setAllowSidebar(!e.matches));
-        scroller_watcher_ref.current = match_media_watcher(theme.breakpoints.down('sm'), (e) => setShowScroller(e.matches));
+        sidebar_watcher_ref.current = match_media_watcher('(max-width: 599.95px)', (e) => setAllowSidebar(!e.matches));
+        scroller_watcher_ref.current = match_media_watcher('(max-width: 599.95px)', (e) => setShowScroller(e.matches));
 
         // Escape is not passed in chrome at least when exiting full screen mode so we need to catch it here
         const fullscreen_handler = () => fullscreen_handler_ref.current();
@@ -433,48 +424,33 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
         <Fragment>
             {show_sidebar && song ? <SongPageSidebar active_song_id={song.id} /> : null}
 
-            <Box
-                sx={{
-                    minHeight: `calc(100vh - ${verticalPagePadding}px)`,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    '@media only print': {
-                        minHeight: 'auto',
-                        display: 'block',
-                    },
-                    ...(show_sidebar && {
-                        '@media only screen': {
-                            marginLeft: `${sidebar_width + 1}px`,
-                        },
-                    }),
-                }}
-            >
-                <Box sx={{ display: 'none', displayPrint: 'block' }}>
-                    <Typography variant="h4" align="center">
+            <div className={clsx('songinfo-page', show_sidebar && 'with-sidebar')} style={{ minHeight: `calc(100vh - ${verticalPagePadding}px)` }}>
+                <div className="songinfo-print-title">
+                    <h4>
                         <TextDirection lang={song ? song.lang : appLang}>{title}</TextDirection>
-                    </Typography>
+                    </h4>
                     {song && song.alternative_titles && song.alternative_titles.length > 0 ? (
-                        <Typography variant="h6" align="center">
+                        <h6>
                             <TextDirection lang={song.lang}>{song.alternative_titles.join(', ')}</TextDirection>
-                        </Typography>
+                        </h6>
                     ) : null}
-                </Box>
+                </div>
 
                 <TopBar
-                    sx={{
-                        ...(show_sidebar && {
-                            left: `${sidebar_width}px`,
-                            width: 'auto',
-                        }),
-                    }}
+                    className={clsx(show_sidebar && 'topbar-with-sidebar')}
                     documentTitle={title}
                     before={
                         allow_sidebar ? (
-                            <IconButton onClick={toggle_sidebar} title={hide_sidebar ? t`Show Sidebar` : t`Hide Sidebar`} color="primary">
+                            <IconButton
+                                onClick={toggle_sidebar}
+                                title={hide_sidebar ? t`Show Sidebar` : t`Hide Sidebar`}
+                                aria-label={hide_sidebar ? t`Show Sidebar` : t`Hide Sidebar`}
+                                color="primary"
+                            >
                                 {hide_sidebar ? <Icon.ListShow /> : <Icon.ListHide />}
                             </IconButton>
                         ) : (
-                            <IconButton nativeButton={false} color="primary" title={t`Back`} component={Link} to="/">
+                            <IconButton nativeButton={false} color="primary" title={t`Back`} aria-label={t`Back`} component={Link} to="/">
                                 <Icon.Back />
                             </IconButton>
                         )
@@ -554,7 +530,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                 ) : null}
 
                 {song_display}
-            </Box>
+            </div>
         </Fragment>
     );
 };

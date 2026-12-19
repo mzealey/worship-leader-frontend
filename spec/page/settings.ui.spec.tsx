@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
 import { createGlobalsMock } from '../helpers/mocks/globals';
@@ -134,16 +134,54 @@ describe('PageSettings', () => {
         expect(topbar).toBeInTheDocument();
     });
 
-    const getDbSelect = () => {
-        const label = screen.getByText('Song Database').closest('label');
-        return label!.querySelector('select') as HTMLSelectElement;
+    const getDbButton = (name: RegExp) => {
+        const group = screen.getByRole('group', { name: 'Song Database' });
+        return within(group).getByRole('button', { name });
     };
+
+    it('renders settings as switches and toggle buttons', () => {
+        renderWithRouter(<PageSettings />);
+
+        expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
+        expect(screen.getByRole('group', { name: 'Song font size' })).toBeInTheDocument();
+    });
+
+    it('updates theme, font size and switches from the settings controls', () => {
+        renderWithRouter(<PageSettings />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Light mode' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Large' }));
+        fireEvent.click(screen.getByRole('switch', { name: /Display Lyrics\?/ }));
+
+        expect(screen.getByRole('button', { name: 'Light mode' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
+    });
+
+    it('opens and closes the song languages dialog', () => {
+        renderWithRouter(<PageSettings />);
+
+        fireEvent.click(screen.getByText('Choose Song Languages'));
+        expect(screen.getByTestId('db-langs-dialog')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('close'));
+        expect(screen.queryByTestId('db-langs-dialog')).toBeNull();
+    });
+
+    it('reloads the offline database and reports progress', async () => {
+        renderWithRouter(<PageSettings />);
+        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Update Songs' }));
+
+        expect(await screen.findByText('Update Songs')).toBeInTheDocument();
+    });
 
     it('updates database type and version info when the database changes', async () => {
         renderWithRouter(<PageSettings />);
 
         expect(await screen.findByText(/db: 1.0/)).toBeInTheDocument();
-        await waitFor(() => expect(getDbSelect().value).toBe('offline'));
+        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
 
         currentDbType = 'online';
         currentVersion = '2.0';
@@ -152,16 +190,15 @@ describe('PageSettings', () => {
         });
 
         expect(await screen.findByText(/db: 2.0/)).toBeInTheDocument();
-        await waitFor(() => expect(getDbSelect().value).toBe('online'));
+        await waitFor(() => expect(getDbButton(/Online:/)).toHaveAttribute('aria-pressed', 'true'));
         await waitFor(() => expect(screen.queryByText('Update Songs')).toBeNull());
     });
 
     it('switches database type through db-init', async () => {
         renderWithRouter(<PageSettings />);
-        await waitFor(() => expect(getDbSelect().value).toBe('offline'));
-        const select = getDbSelect();
+        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
 
-        fireEvent.change(select, { target: { value: 'online' } });
+        fireEvent.click(getDbButton(/Online:/));
 
         expect(switchDbApiMock).toHaveBeenCalledWith(false, true);
     });
@@ -169,9 +206,9 @@ describe('PageSettings', () => {
     it('shows an error and retries when switching database type fails', async () => {
         switchDbApiMock.mockRejectedValueOnce(new Error('switch failed')).mockResolvedValueOnce({});
         renderWithRouter(<PageSettings />);
-        await waitFor(() => expect(getDbSelect().value).toBe('offline'));
+        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
 
-        fireEvent.change(getDbSelect(), { target: { value: 'online' } });
+        fireEvent.click(getDbButton(/Online:/));
 
         expect(await screen.findByText('Database update failed, please check your internet connection')).toBeInTheDocument();
         fireEvent.click(screen.getByText('Retry'));

@@ -512,7 +512,8 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                 }
             }
         } catch (e) {
-            console.error(e);
+            // A missing version table just means this is a brand new database.
+            if (!/no such table/i.test(String(e))) console.error(e);
             // Something fundamental failed, user the language selection to recreate the database
             await this._recreate_db();
         }

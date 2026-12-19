@@ -1,4 +1,5 @@
-import { Button, Checkbox, Container, DialogTitle, IconButton, TextField } from '@mui/material';
+import { Button, Checkbox, DialogTitle, IconButton, TextField } from '@mui/material';
+import clsx from 'clsx';
 import { memo } from 'react';
 import * as Icon from './icons';
 
@@ -12,17 +13,12 @@ export interface ImageButtonProps extends Omit<React.ComponentProps<typeof Butto
     [key: string]: unknown; // Allow any additional props for polymorphic components
 }
 
-export const ImageButton = memo(function ({ icon: Icon, size = 'small', children, iconColor, ...props }: ImageButtonProps) {
+export const ImageButton = memo(function ({ icon: Icon, size = 'small', children, iconColor, className, ...props }: ImageButtonProps) {
     return (
         <Button
             size={size}
             nativeButton={props.component ? false : undefined}
-            sx={(theme) => ({
-                minHeight: theme.mixins.toolbar.height,
-                '& .icon': {
-                    color: iconColor || theme.palette.primary.main,
-                },
-            })}
+            className={clsx('image-button', iconColor && `icon-color-${iconColor}`, className)}
             {...props}
         >
             <Icon className="icon" />
@@ -45,10 +41,10 @@ export function AutofocusTextField(props: React.ComponentProps<typeof TextField>
 
 export function DialogTitleWithClose({ handleClose, children }: { handleClose?: () => void; children: React.ReactNode }) {
     return (
-        <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 2 }}>
+        <DialogTitle className="dialog-title">
             <span>{children}</span>
             {handleClose ? (
-                <IconButton color="inherit" onClick={handleClose} aria-label="close" size="small" sx={{ ml: 2 }}>
+                <IconButton color="inherit" onClick={handleClose} aria-label="close" size="small" className="dialog-close">
                     <Icon.Close />
                 </IconButton>
             ) : null}
@@ -62,27 +58,9 @@ export function DropDownIcon({ icon: SelectedIcon = Icon.ExpandLess, collapsed }
 
 // Checkbox component for usage in a dense list
 export function ListCheckbox(props: React.ComponentProps<typeof Checkbox>) {
-    return (
-        <Checkbox
-            edge="start"
-            disableRipple
-            tabIndex={-1}
-            color="primary"
-            sx={{
-                padding: '3px 9px', // shrink it a bit as size="small" doesn't work
-                '&:hover': {
-                    backgroundColor: 'transparent',
-                },
-            }}
-            {...props}
-        />
-    );
+    return <Checkbox edge="start" disableRipple tabIndex={-1} color="primary" className="list-checkbox" {...props} />;
 }
 
 export function ThinPage({ children }: { children: React.ReactNode }) {
-    return (
-        <Container maxWidth="sm" sx={{ px: 1 }}>
-            {children}
-        </Container>
-    );
+    return <div className="thin-page">{children}</div>;
 }

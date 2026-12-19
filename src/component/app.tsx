@@ -1,4 +1,3 @@
-import { GlobalStyles } from '@mui/material';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
 import { Spinner } from '../component/lock-screen';
@@ -13,7 +12,7 @@ import { PageDbLangs } from '../page/db-langs';
 import { PageFirsttimeWelcome } from '../page/firsttime-welcome';
 import { routes } from '../routes';
 import { get_default_db_languages } from '../song-languages';
-import { gup, is_bot } from '../splash-util.es5';
+import { detect_bot, gup, is_bot } from '../splash-util.es5';
 
 const LazyPageDbLoadFailed = lazy(() => import('../page/dbload-failed').then((m) => ({ default: m.PageDbLoadFailed })));
 
@@ -81,8 +80,12 @@ export const App = () => {
             const first_valid_lang = get_app_languages().find((lang) => is_locale(lang));
             await setLanguage(first_valid_lang || 'en');
 
+            // Wait for async bot detection so the first screen and the database
+            // choice are consistent (bots must always use the online DB).
+            const bot = await detect_bot();
+
             // Figure out the state we need to set. Don't show firsttime page to bots
-            if (!is_bot() && is_firsttime) {
+            if (!bot && is_firsttime) {
                 setAppState(AppState.FirsttimeScreenRequired);
                 hide_splash();
                 await firsttime_shown;
@@ -106,7 +109,7 @@ export const App = () => {
                 // If we were called from a bot or direct from the web, then don't prompt the user for language selection;
                 // rather pull a default list from the browser and set it to that, and assume that we will fall-through to
                 // online db
-                if (is_bot()) {
+                if (bot || is_bot()) {
                     save_db_chosen_langs(get_default_db_languages());
                     await db.populate_db(true);
                 } else {
@@ -170,50 +173,5 @@ function AppRouter() {
         return () => set_navigator(undefined);
     }, [router]);
 
-    return (
-        <>
-            {/* Global styles applied via MUI GlobalStyles component */}
-            <GlobalStyles
-                styles={(theme) => ({
-                    body: {
-                        // Disable blue outlines on touch
-                        WebkitTapHighlightColor: 'rgba(255, 255, 255, 0)',
-                        userSelect: 'none',
-                        '& textarea, & input': {
-                            userSelect: 'text',
-                        },
-
-                        '@media only print': {
-                            color: '#000',
-                            backgroundColor: '#fff',
-                            textShadow: 'none',
-                        },
-                    },
-                    ':root': {
-                        '& ::-webkit-scrollbar': {
-                            width: 8,
-                            height: 8,
-                        },
-                        '& ::-webkit-scrollbar-track': {
-                            borderRadius: 10,
-                            backgroundColor: theme.palette.background.grey,
-                        },
-                        '& ::-webkit-scrollbar-thumb': {
-                            borderRadius: 10,
-                            backgroundColor: theme.palette.text.secondary,
-                        },
-                    },
-                    a: {
-                        color: theme.palette.text.link,
-                    },
-                    pre: {
-                        '&:focus': {
-                            outline: 'none',
-                        },
-                    },
-                })}
-            />
-            <RouterProvider router={router} />
-        </>
-    );
+    return <RouterProvider router={router} />;
 }

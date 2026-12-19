@@ -1,8 +1,6 @@
 // Minimal module loaded or inlined to show the splash screen while loading the rest of the app
 // Doesn't have any of the es5 polfills included but is processed by babel into es5 correctly.
 
-import './splash.scss';
-
 import worship_leader_text_data from '../langpack/worship-leader.json';
 import { get_app_languages } from './langdetect.es5';
 

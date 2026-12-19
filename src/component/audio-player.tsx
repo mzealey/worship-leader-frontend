@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Box, IconButton, alpha as fade } from '@mui/material';
+import { IconButton, Slider } from '@mui/material';
 import clsx from 'clsx';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { create } from 'zustand';
@@ -26,9 +26,6 @@ const useActivePlayer = create<ActivePlayer>((set) => ({
     activeFileId: undefined,
     setActiveFileId: (fileId?: number) => set({ activeFileId: fileId }),
 }));
-
-const audio_player_track_height = 6;
-const audio_player_drag_circle_radius = 10;
 
 // Correct way for reading the file locally (when the file://
 // url doesnt work as per wkwebview, although not sure if this
@@ -86,7 +83,6 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
     const isActivePlayer = activePlayer.activeFileId === file.id;
 
     const audioRef = useRef<ExtendedHTMLAudioElement>(null);
-    const trackRef = useRef<HTMLDivElement>(null);
     const playingRef = useRef<boolean>(false);
     const hideTimerRef = useRef<number | undefined>(undefined);
 
@@ -124,24 +120,14 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
         setBufferedEnd(getLargestLoadTimestamp(audioElem));
     };
 
-    const trackTouch = (e: React.MouseEvent | React.TouchEvent) => {
-        const isTouch = /^touch/.test(e.type);
-        if ((e as React.MouseEvent).buttons || isTouch) {
-            const clickPos = (isTouch ? (e as React.TouchEvent).touches[0] : (e as React.MouseEvent)).pageX - trackRef.current!.offsetLeft;
-            let perc = clickPos / trackRef.current!.offsetWidth;
-            if (perc < 0) perc = 0;
-            else if (perc > 1) perc = 1;
-
-            const newProgress = perc * finalDuration;
-            setProgress(newProgress);
-            const audio = audioRef.current;
-            if (audio) {
-                if (audio.readyState) audio.currentTime = newProgress;
-                else audio._start_position = newProgress;
-            }
-            maybeShowBuffering();
+    const seekTo = (newProgress: number) => {
+        setProgress(newProgress);
+        const audio = audioRef.current;
+        if (audio) {
+            if (audio.readyState) audio.currentTime = newProgress;
+            else audio._start_position = newProgress;
         }
-        e.preventDefault();
+        maybeShowBuffering();
     };
 
     const _togglePlay = (newPlaying: boolean) => {
@@ -245,108 +231,41 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
 
     if (!supportsAudio) return null;
 
+    const sliderMax = finalDuration || 1;
+    const sliderValue = finalDuration ? Math.min(progress || 0, finalDuration) : 0;
+    const bufferedPercent = finalDuration ? Math.min((bufferedEnd / finalDuration) * 100, 100) : 0;
+
     return (
-        <Box
-            ref={elemRef}
-            className={clsx(isActivePlayer && 'sticky')}
-            sx={(theme) => ({
-                padding: 0.25,
-                display: 'flex',
-                alignItems: 'center',
-                lineHeight: 1,
-                fontSize: 12,
-                color: theme.palette.text.primary,
-                '&.sticky': {
-                    [theme.breakpoints.down('sm')]: {
-                        position: 'fixed',
-                        left: 0,
-                        right: 0,
-                        zIndex: theme.zIndex.appBar + 1,
-                        backgroundColor: theme.palette.background.default,
-                        borderTop: `1px solid ${theme.palette.border.main}`,
-                    },
-                },
-                '& .text': {
-                    marginLeft: 7 / 8,
-                    marginRight: 7 / 8,
-                },
-                '& .playBtn': {
-                    backgroundColor: theme.palette.primary.main,
-                    color: theme.palette.primary.contrastText,
-                    transition: 'background-color 0.3s',
-                    '&:hover': {
-                        backgroundColor: fade(theme.palette.primary.main, 0.5),
-                    },
-                },
-                '& .playBtn.playing': {
-                    backgroundColor: fade(theme.palette.primary.main, 0.5),
-                },
-                '& .trackContainer': {
-                    borderRadius: 0.25,
-                    cursor: 'pointer',
-                    flexGrow: 1,
-                    position: 'relative',
-                    marginLeft: `${audio_player_drag_circle_radius - 2}px`,
-                    marginRight: `${audio_player_drag_circle_radius - 2}px`,
-                    paddingTop: theme.typography.pxToRem(18),
-                    paddingBottom: theme.typography.pxToRem(18 + audio_player_track_height),
-                },
-                '& .track': {
-                    height: `${audio_player_track_height}px`,
-                    position: 'absolute',
-                    left: 0,
-                    borderRadius: 0.25,
-                    cursor: 'pointer',
-                },
-                '& .trackBg': {
-                    backgroundColor: theme.palette.audio.trackBg,
-                    width: '100%',
-                },
-                '& .trackBuffering': {
-                    animation: 'buffering-stripes 2s linear infinite',
-                    background: `linear-gradient(-45deg, ${theme.palette.audio.trackBuffering} 25%, transparent 25%, transparent 50%, ${theme.palette.audio.trackBuffering} 50%, ${theme.palette.audio.trackBuffering} 75%, transparent 75%, transparent)`,
-                    backgroundSize: '15px 15px',
-                },
-                '& .trackBuffered': {
-                    backgroundColor: theme.palette.audio.trackBuffered,
-                },
-                '& .trackIndicator': {
-                    backgroundColor: theme.palette.audio.track,
-                    '&:after': {
-                        backgroundColor: theme.palette.audio.track,
-                        display: 'block',
-                        position: 'absolute',
-                        content: "''",
-                        right: `${-audio_player_drag_circle_radius}px`,
-                        top: `${-(audio_player_drag_circle_radius - audio_player_track_height / 2)}px`,
-                        width: `${audio_player_drag_circle_radius * 2}px`,
-                        height: `${audio_player_drag_circle_radius * 2}px`,
-                        borderRadius: `${audio_player_drag_circle_radius}px`,
-                    },
-                },
-            })}
-            style={isActivePlayer ? { bottom } : {}}
-        >
+        <div ref={elemRef} className={clsx('audio-player', isActivePlayer && 'sticky')} style={isActivePlayer ? { bottom } : {}}>
             <audio preload="none" ref={audioRef} onProgress={progressUpdate} onCanPlayThrough={progressUpdate} onTimeUpdate={onTimeUpdate} />
-            <IconButton size="small" className={clsx('playBtn', playing && 'playing')} onClick={() => togglePlay()}>
+            <IconButton
+                size="small"
+                className={clsx('playBtn', playing && 'playing')}
+                onClick={() => togglePlay()}
+                aria-label={playing ? 'Pause' : 'Play'}
+                title={playing ? 'Pause' : 'Play'}
+            >
                 {playing ? <Icon.Pause /> : <Icon.Play />}
             </IconButton>
             <div className="text">{parseTime(progress)}</div>
-            <div className="trackContainer" ref={trackRef} onMouseDown={trackTouch} onMouseMove={trackTouch} onTouchStart={trackTouch} onTouchMove={trackTouch}>
-                <div className={clsx('track', 'trackBg', buffering && 'trackBuffering')} />
-                <div
-                    className={clsx('track', 'trackBuffered')}
-                    style={finalDuration ? { width: ((bufferedEnd / finalDuration) * 100).toFixed(2) + '%' } : {}}
-                />
-                <div
-                    className={clsx('track', 'trackIndicator')}
-                    style={finalDuration ? { width: (((progress || 0) / (finalDuration as number)) * 100).toFixed(2) + '%' } : {}}
+            <div className="audio-slider-wrap">
+                <div className={clsx('trackBuffered', 'slider-buffered')} style={{ width: `${bufferedPercent.toFixed(2)}%` }} />
+                {buffering ? <div className="trackBuffering slider-buffering" /> : null}
+                <Slider
+                    className="audio-slider"
+                    min={0}
+                    max={sliderMax}
+                    step={0.1}
+                    value={sliderValue}
+                    disabled={!finalDuration}
+                    aria-label="Seek"
+                    onChange={(_e, value) => seekTo(Array.isArray(value) ? value[0] : value)}
                 />
             </div>
             <div className="text">{parseTime(finalDuration)}</div>
             {(!file.download_path || file.download_path != 'none') && (
                 <Fragment>
-                    <IconButton size="small" color="primary" title={t`Share`} onClick={handleShare}>
+                    <IconButton size="small" color="primary" title={t`Share`} aria-label={t`Share`} onClick={handleShare}>
                         <Icon.Share />
                     </IconButton>
                     {shareLink ? (
@@ -361,7 +280,7 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
                     <DownloadButton song={song} file={file} onDownload={setSrc} down_file_key={downFileKey()} />
                 </Fragment>
             )}
-        </Box>
+        </div>
     );
 };
 

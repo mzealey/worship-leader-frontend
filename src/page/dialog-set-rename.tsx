@@ -1,7 +1,8 @@
 import { t } from '@lingui/core/macro';
-import { Button, Dialog, DialogActions, DialogContent } from '@mui/material';
+import { Button } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { AutofocusTextField, DialogTitleWithClose } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
+import { AutofocusTextField } from '../component/basic';
 
 import { SET_DB } from '../set-db';
 import { useDialog } from '../use-dialog';
@@ -24,23 +25,26 @@ export const PageSetRename = ({ set_id, onClose }: PageSetRenameProps) => {
     };
 
     return (
-        <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t`Rename Set`}</DialogTitleWithClose>
-            <DialogContent>
-                <AutofocusTextField
-                    label={t`Name`}
-                    fullWidth
-                    value={setName}
-                    onKeyUp={(e: React.KeyboardEvent<HTMLInputElement>) => setSetName((e.target as HTMLInputElement).value)}
-                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSetName(e.target.value)}
-                />
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={handleClose}>{t`Cancel`}</Button>
-                <Button color="primary" onClick={doRename} disabled={!setName.length}>
-                    {t`Rename`}
-                </Button>
-            </DialogActions>
-        </Dialog>
+        <AppDialog
+            open={!closed}
+            onClose={handleClose}
+            title={t`Rename Set`}
+            actions={
+                <>
+                    <Button onClick={handleClose}>{t`Cancel`}</Button>
+                    <Button color="primary" onClick={doRename} disabled={!setName.length}>
+                        {t`Rename`}
+                    </Button>
+                </>
+            }
+        >
+            <AutofocusTextField
+                label={t`Name`}
+                fullWidth
+                value={setName}
+                onKeyUp={(e: React.KeyboardEvent<HTMLInputElement>) => setSetName((e.target as HTMLInputElement).value)}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSetName(e.target.value)}
+            />
+        </AppDialog>
     );
 };

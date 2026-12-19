@@ -1,7 +1,8 @@
 import { t } from '@lingui/core/macro';
-import { Button, Dialog, DialogActions, DialogContent, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
+import { Button, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { AutofocusTextField, DialogTitleWithClose } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
+import { AutofocusTextField } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
 import { song_feedback } from '../feedback';
 
@@ -39,18 +40,16 @@ const AddToSetList = ({ add_to_set }: AddToSetListProps) => {
     if (!filteredSets.length) return null;
 
     return (
-        <DialogContent dividers>
-            <List disablePadding>
-                {filteredSets.map((set) => (
-                    <ListItem divider key={set.id} disablePadding>
-                        <ListItemButton onClick={() => add_to_set?.(set.id)}>
-                            <ListItemText primary={set.name} />
-                            <ListItemSecondaryAction>{set.total}</ListItemSecondaryAction>
-                        </ListItemButton>
-                    </ListItem>
-                ))}
-            </List>
-        </DialogContent>
+        <List disablePadding className="add-to-set-list">
+            {filteredSets.map((set) => (
+                <ListItem divider key={set.id} disablePadding>
+                    <ListItemButton onClick={() => add_to_set?.(set.id)}>
+                        <ListItemText primary={set.name} />
+                        <ListItemSecondaryAction>{set.total}</ListItemSecondaryAction>
+                    </ListItemButton>
+                </ListItem>
+            ))}
+        </List>
     );
 };
 
@@ -88,17 +87,18 @@ export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetPr
     };
 
     return (
-        <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t`Add Song to Set`}</DialogTitleWithClose>
-
-            <DialogContent sx={{ flexShrink: 0, pt: 3, pb: 3 }}>
-                <AutofocusTextField label={t`Name`} fullWidth value={setName} onKeyUp={handleKeyUp} onChange={handleChange} sx={{ mt: 1 }} />
-            </DialogContent>
-            <DialogActions sx={{ px: 3, pb: 2 }}>
+        <AppDialog
+            open={!closed}
+            onClose={handleClose}
+            title={t`Add Song to Set`}
+            contentClassName="add-to-set-content"
+            actions={
                 <Button variant="contained" color="primary" disabled={!setName.length} onClick={createSet}>
                     {t`Create and add song to set`}
                 </Button>
-            </DialogActions>
+            }
+        >
+            <AutofocusTextField label={t`Name`} fullWidth value={setName} onKeyUp={handleKeyUp} onChange={handleChange} className="add-to-set-input" />
 
             <AddToSetList
                 add_to_set={(set_id) =>
@@ -107,6 +107,6 @@ export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetPr
                     )
                 }
             />
-        </Dialog>
+        </AppDialog>
     );
 };

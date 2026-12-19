@@ -1,18 +1,5 @@
 import { t } from '@lingui/core/macro';
-import {
-    Avatar,
-    Box,
-    CircularProgress,
-    Grid,
-    IconButton,
-    List,
-    ListItem,
-    ListItemAvatar,
-    ListItemButton,
-    ListItemSecondaryAction,
-    ListItemText,
-    Typography,
-} from '@mui/material';
+import { Avatar, CircularProgress, IconButton, List, ListItem, ListItemAvatar, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
 import clsx from 'clsx';
 import debounce from 'lodash/debounce';
 import React, { Fragment, memo, useCallback, useEffect, useRef, useState } from 'react';
@@ -49,23 +36,6 @@ export const TextDirection = ({ text, lang, is_main_block, children, className, 
         </span>
     );
 };
-
-const secondaryActionSx = {
-    position: 'static',
-    transform: 'none',
-    whiteSpace: 'nowrap',
-    display: 'flex',
-    alignItems: 'center',
-    pl: 1,
-} as const;
-
-const childrenBoxSx = { ml: 1 } as const;
-
-const loaderSx = { textAlign: 'center' } as const;
-
-const pagerGridSx = { alignItems: 'center', justifyContent: 'space-between' } as const;
-
-const pagerGrowSx = { flexGrow: 1 } as const;
 
 interface FavouriteSymbolProps {
     songId: number;
@@ -105,10 +75,8 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
                     }
                 />
                 {children ? (
-                    <ListItemSecondaryAction sx={secondaryActionSx}>
-                        <Box component="span" sx={childrenBoxSx}>
-                            {children}
-                        </Box>
+                    <ListItemSecondaryAction className="song-list-secondary">
+                        <span className="song-list-children">{children}</span>
                     </ListItemSecondaryAction>
                 ) : null}
             </Fragment>
@@ -168,17 +136,13 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
                 slotProps={{ secondary: { color: 'initial' } }}
             />
 
-            <ListItemSecondaryAction {...sec_props} sx={secondaryActionSx}>
+            <ListItemSecondaryAction {...sec_props} className="song-list-secondary">
                 <FavouriteSymbol songId={fullSong.id} />
                 {!!fullSong.is_original && <Icon.SymbolOriginal />}
                 {!!fullSong.has_chord && display_chords ? <Icon.SymbolHasChord /> : null}
                 {!!fullSong.has_mp3 && <Icon.SymbolHasMP3 />}
                 {!!fullSong.has_sheet && <Icon.SymbolHasSheet />}
-                {children ? (
-                    <Box component="span" sx={childrenBoxSx}>
-                        {children}
-                    </Box>
-                ) : null}
+                {children ? <span className="song-list-children">{children}</span> : null}
             </ListItemSecondaryAction>
         </Fragment>
     );
@@ -215,25 +179,9 @@ export const SongListLink = memo(
                 <ListItem
                     disablePadding
                     ref={realRef}
-                    component={Link}
-                    to={path}
-                    onContextMenu={handleAddToSet}
-                    className={clsx(withStripe && 'stripe', children && 'with-icons', `songid-${song.id}`)}
-                    sx={(theme) => ({
-                        '&.stripe': {
-                            backgroundColor: theme.palette.background.stripe,
-                            '&:hover': {
-                                backgroundColor: theme.palette.background.stripe_active,
-                            },
-                        },
-                        '&.with-icons': {
-                            pr: 0,
-                            pt: 0,
-                            pb: 0,
-                        },
-                    })}
+                    className={clsx('song-list-item', withStripe && 'stripe', children && 'with-icons', `songid-${song.id}`)}
                 >
-                    <ListItemButton selected={is_active}>
+                    <ListItemButton component={Link} to={path} onContextMenu={handleAddToSet} selected={is_active}>
                         <SongListLinkHeader song={song} prefix={prefix}>
                             {children}
                         </SongListLinkHeader>
@@ -260,14 +208,7 @@ function AlbumMetaLink({ meta }: AlbumMetaLinkProps) {
     const onclick = () => set_search_text(`album_id=${meta.id}`);
 
     return (
-        <ListItem
-            disablePadding
-            sx={(theme) => ({
-                backgroundColor: theme.palette.searchChip.album.background,
-                borderColor: theme.palette.searchChip.album.border,
-                '&:hover': { backgroundColor: theme.palette.searchChip.album.hover },
-            })}
-        >
+        <ListItem disablePadding className="song-list-item song-meta-album">
             <ListItemButton onClick={onclick}>
                 <ListItemAvatar>
                     <Avatar src={meta.image_path || unknown_album_icon} />
@@ -286,14 +227,7 @@ function SongSourceMetaLink({ meta }: SongSourceMetaLinkProps) {
     const onclick = () => set_filter_source(meta.id);
 
     return (
-        <ListItem
-            disablePadding
-            sx={(theme) => ({
-                backgroundColor: theme.palette.searchChip.source.background,
-                borderColor: theme.palette.searchChip.source.border,
-                '&:hover': { backgroundColor: theme.palette.searchChip.source.hover },
-            })}
-        >
+        <ListItem disablePadding className="song-list-item song-meta-source">
             <ListItemButton onClick={onclick}>
                 <ListItemText
                     primary={
@@ -342,19 +276,17 @@ export function PagerElem({ current_search, on_change }: PagerElemProps) {
     const total = pager.total < 0 ? '...' : pager.total;
 
     return (
-        <Grid container sx={pagerGridSx}>
+        <div className="pager">
             <IconButton color="primary" style={{ visibility: pager.has_prev() ? 'visible' : 'hidden' }} onClick={pager_prev} aria-label={t`Previous`}>
                 <Icon.Prev />
             </IconButton>
 
-            <Box sx={pagerGrowSx}>
-                <Typography align="center">{t`Displaying results ${first} to ${last} of ${total}`}</Typography>
-            </Box>
+            <div className="pager-label">{t`Displaying results ${first} to ${last} of ${total}`}</div>
 
             <IconButton color="primary" style={{ visibility: pager.has_next() ? 'visible' : 'hidden' }} onClick={pager_next} aria-label={t`Next`}>
                 <Icon.Next />
             </IconButton>
-        </Grid>
+        </div>
     );
 }
 
@@ -512,9 +444,9 @@ export function SongList({ container, active_song_id }: SongListProps) {
     const on_first_page = !requested_items?.infinite_scroll || requested_items?.start == 0;
 
     const loader = (
-        <Box sx={loaderSx}>
+        <div className="song-list-loader">
             <CircularProgress />
-        </Box>
+        </div>
     );
     if (show_spinner && !infinite_scroll) return loader;
 

@@ -33,7 +33,7 @@ describe('abc2svg playback wrapper', () => {
             timeout: vi.fn((promise: Promise<unknown>) => (timeoutMode === 'reject' ? Promise.reject(new Error('timeout')) : promise)),
         }));
         vi.doMock('comlink', () => ({ wrap }));
-        vi.doMock('../src/abc2svg.worker?worker&inline', () => ({
+        vi.doMock('../src/abc2svg.worker?worker', () => ({
             default: class MockWorker {
                 constructor() {
                     if (workerMode === 'throw') throw new Error('worker unavailable');
@@ -72,7 +72,7 @@ describe('abc2svg playback wrapper', () => {
         vi.doMock('../src/globals', () => ({ BUILD_TYPE: buildType }));
         vi.doMock('../src/util', () => ({ timeout: vi.fn((p: Promise<unknown>) => p) }));
         vi.doMock('comlink', () => ({ wrap }));
-        vi.doMock('../src/abc2svg.worker?worker&inline', () => ({
+        vi.doMock('../src/abc2svg.worker?worker', () => ({
             default: class MockWorker {},
         }));
         const playSpy = vi.fn().mockResolvedValue(undefined);
@@ -179,7 +179,7 @@ describe('abc2svg playback wrapper', () => {
             timeout: vi.fn(() => Promise.reject(new Error('timeout'))),
         }));
         vi.doMock('comlink', () => ({ wrap }));
-        vi.doMock('../src/abc2svg.worker?worker&inline', () => ({
+        vi.doMock('../src/abc2svg.worker?worker', () => ({
             default: class MockWorker {},
         }));
         const timed = await import('../src/abc2svg');
@@ -191,7 +191,7 @@ describe('abc2svg playback wrapper', () => {
         vi.doMock('../src/globals', () => ({ BUILD_TYPE: buildType }));
         vi.doMock('../src/util', () => ({ timeout: vi.fn((p: Promise<unknown>) => p) }));
         vi.doMock('comlink', () => ({ wrap }));
-        vi.doMock('../src/abc2svg.worker?worker&inline', () => ({
+        vi.doMock('../src/abc2svg.worker?worker', () => ({
             default: class MockWorker {
                 constructor() {
                     throw new Error('worker unavailable');

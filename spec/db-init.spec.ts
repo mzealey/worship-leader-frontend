@@ -55,7 +55,7 @@ describe('db-init', () => {
         }));
         vi.doMock('../src/favourite-db', () => ({ FAVOURITE_DB: {} }));
         vi.doMock('../src/globals', () => ({ BUILD_TYPE: 'www', DEBUG: false }));
-        vi.doMock('../src/splash-util.es5', () => ({ is_bot: vi.fn(() => false) }));
+        vi.doMock('../src/splash-util.es5', () => ({ is_bot: vi.fn(() => false), detect_bot: vi.fn(async () => false) }));
         vi.doMock('../src/util', async (importActual) => {
             const actual = await importActual<typeof import('../src/util')>();
             return { ...actual, is_cordova: vi.fn(() => false), timeout: vi.fn((p: Promise<unknown>) => p) };

@@ -1,13 +1,8 @@
 import { t } from '@lingui/core/macro';
 import {
     Alert,
-    Box,
     Button,
     CircularProgress,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    Grid,
     LinearProgress,
     List,
     ListItem,
@@ -16,10 +11,10 @@ import {
     ListItemText,
     ListSubheader,
     TextField,
-    Typography,
 } from '@mui/material';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { DialogTitleWithClose, ListCheckbox, ThinPage } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
+import { ListCheckbox, ThinPage } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
 import { TopBar } from '../component/top-bar';
 import { DB_AVAILABLE } from '../db';
@@ -137,7 +132,7 @@ const DbLanguageSelectorInner = ({
     }, [bottomLangs, deferredFilterText, selectedLangs]);
 
     return (
-        <Box sx={{ width: '100%' }}>
+        <div className="db-langs-selector">
             <p>{t`Please select one or more song databases that you wish to download`}</p>
 
             <List dense>
@@ -161,7 +156,7 @@ const DbLanguageSelectorInner = ({
                 </ListItem>
                 <LanguageSelectorGroup entries={filteredBottomLangs} selectedLangs={selectedLangs} onChange={updateSelectedLangs} />
             </List>
-        </Box>
+        </div>
     );
 };
 
@@ -213,27 +208,22 @@ function DbLanguageSelector({
 
     if (loading) {
         return (
-            <Grid
-                container
-                spacing={0}
-                sx={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}
-                style={{ minHeight: '50vh', flexGrow: 1 }}
-            >
+            <div className="db-langs-loading">
                 <CircularProgress />
-            </Grid>
+            </div>
         );
     }
 
     if (error || !all_langs?.length) {
         return (
-            <Box sx={{ p: 2, textAlign: 'center' }}>
-                <Alert severity="error" sx={{ mb: 2, textAlign: 'left' }}>
+            <div className="db-langs-error">
+                <Alert severity="error">
                     {t`There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again.`}
                 </Alert>
                 <Button variant="contained" color="primary" onClick={() => setAttempt((a) => a + 1)}>
                     {t`Retry`}
                 </Button>
-            </Box>
+            </div>
         );
     }
 
@@ -270,23 +260,23 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
 
     if (inProgress) {
         return (
-            <div style={{ flexGrow: 1, backgroundColor: 'white', padding: '20px 20px' }}>
+            <div className="db-langs-progress">
                 <LinearProgress variant="determinate" value={progressPerc * 100} />
-                <Typography align="center">{Math.floor(progressPerc * 100)}%</Typography>
+                <div>{Math.floor(progressPerc * 100)}%</div>
             </div>
         );
     }
 
     if (downloadError) {
         return (
-            <Box sx={{ width: '100%' }}>
-                <Alert severity="error" sx={{ mb: 1, textAlign: 'left' }}>
+            <div className="db-langs-selector">
+                <Alert severity="error">
                     {t`There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again.`}
                 </Alert>
                 <Button color="primary" variant="contained" fullWidth size="large" disabled={selectedLangs.size == 0} onClick={updateDbLangs}>
                     {t`Retry`}
                 </Button>
-            </Box>
+            </div>
         );
     }
 
@@ -307,17 +297,17 @@ export const DialogDbLangs = ({ onClose }: DialogDbLangsProps) => {
     const [selectedLangs, setSelectedLangs] = useState<Set<DBLangCode>>(new Set());
 
     return (
-        <Dialog open={!closed} onClose={handleClose} fullWidth maxWidth="sm">
-            <DialogTitleWithClose handleClose={handleClose}>{t`Choose Song Languages`}</DialogTitleWithClose>
-
-            <DialogContent dividers>
-                <DbLanguageSelector alreadySetup={true} selectedLangs={selectedLangs} setSelectedLangs={setSelectedLangs} />
-            </DialogContent>
-
-            <DialogActions>
-                <DbUpdateButton onClose={handleClose} selectedLangs={selectedLangs} />
-            </DialogActions>
-        </Dialog>
+        <AppDialog
+            open={!closed}
+            onClose={handleClose}
+            fullWidth
+            maxWidth="sm"
+            title={t`Choose Song Languages`}
+            contentDividers
+            actions={<DbUpdateButton onClose={handleClose} selectedLangs={selectedLangs} />}
+        >
+            <DbLanguageSelector alreadySetup={true} selectedLangs={selectedLangs} setSelectedLangs={setSelectedLangs} />
+        </AppDialog>
     );
 };
 
@@ -325,17 +315,17 @@ export const PageDbLangs = ({ onClose }: { onClose?: () => void }) => {
     const [selectedLangs, setSelectedLangs] = useState<Set<DBLangCode>>(new Set());
 
     return (
-        <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <div className="db-langs-page">
             <TopBar title={t`Choose Song Languages`} noMenu />
             <ThinPage>
-                <Box sx={{ flexGrow: 1, display: 'flex', width: '100%' }}>
+                <div className="db-langs-page-content">
                     <DbLanguageSelector alreadySetup={false} selectedLangs={selectedLangs} setSelectedLangs={setSelectedLangs} />
-                </Box>
+                </div>
             </ThinPage>
-            <Box sx={{ height: 60 }} /> {/* TODO: set height according to the button size */}
-            <Box sx={{ position: 'fixed', left: 0, right: 0, bottom: 0 }}>
+            <div className="db-langs-page-spacer" /> {/* TODO: set height according to the button size */}
+            <div className="db-langs-page-footer">
                 <DbUpdateButton selectedLangs={selectedLangs} onClose={onClose} />
-            </Box>
-        </Box>
+            </div>
+        </div>
     );
 };

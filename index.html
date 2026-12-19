@@ -2,7 +2,31 @@
 <html class="show-splash splash-available">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, shrink-to-fit=no, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <link rel="preconnect" href="https://songs.worshipleaderapp.com" crossorigin />
+        <style>
+            html.splash-available, html.splash-available body { overflow: hidden; width: 100%; height: 100%; margin: 0; }
+            #load-splash-screen { pointer-events: none; position: fixed; top: 0; bottom: 0; left: 0; right: 0; overflow: hidden; z-index: 10000000; background-color: #fff !important; text-align: center; font: 0/0 a; opacity: 0; visibility: hidden; display: table; height: 100%; width: 100%; transition: opacity linear 500ms, visibility 0s linear 500ms; }
+            #load-splash-screen .splash-contain { vertical-align: middle; display: table-cell; padding: 10px; }
+            #load-splash-screen #splash-text { font-size: 16px; color: #666; padding-top: 26px; font-family: Rosario, sans-serif; letter-spacing: 5px; }
+            #load-splash-screen > .bg svg { position: absolute; z-index: -1; transform: matrix(1, 0, 0, 1, 0, 0); animation-timing-function: linear; animation-duration: 10s; animation-iteration-count: infinite; }
+            #load-splash-screen > .bg #botright { height: 80vh; width: 60vw; bottom: -20%; left: -20%; animation-name: movement; }
+            #load-splash-screen > .bg #dot1 { left: 30%; bottom: 20%; max-width: 10vw; max-height: 20vh; animation-name: movement; }
+            #load-splash-screen > .bg #dot2 { left: 42%; bottom: 1%; max-width: 5vw; max-height: 5vh; animation-name: movement; }
+            #load-splash-screen > .bg #right { height: 150vh; width: 50vw; top: -30%; right: -5%; animation-name: movement; }
+            #load-splash-screen > .bg #rightdot { height: 10vh; width: 10vw; top: 35%; right: 15%; animation-name: movement; }
+            #load-splash-screen > .bg #top { height: 80vh; width: 100vw; top: -60%; left: 15%; animation-name: movement; }
+            html.show-splash #load-splash-screen { opacity: 1; visibility: visible; }
+            @media (prefers-color-scheme: dark) {
+                html #load-splash-screen { background-color: #222 !important; }
+                #load-splash-screen #splash-text { color: #aaa; }
+            }
+            @keyframes movement {
+                0% { transform: matrix(1, 0, 0, 1, 0, 0); }
+                30% { transform: matrix(1.05, 0.05, 0, 1, 0, 0); }
+                70% { transform: matrix(1, 0, 0.05, 1.05, 0, 0); }
+            }
+        </style>
 
         <!-- A build type of 'live' is served when run from the perl script ie an old approach at server-side rendering -->
         <% if( htmlWebpackPlugin.options.build == 'live' || htmlWebpackPlugin.options.build == 'www' ) { %>
@@ -68,8 +92,8 @@
         <title>{{ song.title if song else '' }} - {{ langpack.get('worship-leader', '') }}</title>
         <% } %>
 
-        <!-- TODO: inline the style for initial splash screen and base js too when available -->
-        <script src="src/splash.es5.js" type="module"></script>
+        <!-- Initial splash screen; localized text is filled in by splash.es5 below -->
+        <script src="src/splash.es5.ts" type="module"></script>
     </head>
     <body>
         <% if( htmlWebpackPlugin.options.build == 'live' ) { %>
@@ -167,12 +191,11 @@
             <path d="M136.706 13.4063L82.9248 65.9631L69.9271 52.0092L123.851 0.0400391L136.706 13.4063Z" fill="#B392F2"/>
             <path d="M45.8949 12.7928L56.5111 2.92297L69.4024 16.6712L82.8416 4.17216L93.5014 15.6592L69.4104 38.123L45.8949 12.7928Z" fill="#B392F2"/>
         </svg>
-        <div id="splash-text"></div>
+        <div id="splash-text">Worship Leader</div>
     </div>
 </div>
 
-<!-- TODO: inline the style for initial splash screen and base js too when available -->
-<script type="module" src="src/splash.es5.ts"></script>
+<!-- play-1.js is loaded lazily by src/abc2svg.ts when sheet music is used -->
 
 <div id="app">
     <h1 class="songtitle" lang="<%= htmlWebpackPlugin.options.build == 'live' ? '{{ html_lang }}' : '' %>">
@@ -205,8 +228,7 @@
 <!--link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" /-->
 <!--link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" /-->
 
-<!-- TODO: Include in src/abc.js if we can figure out how to fix the window.abcsf2 loading issues -->
-<script vite-ignore src="play-1.js"></script>
+<!-- play-1.js is loaded lazily by src/abc2svg.ts when sheet music audio is used -->
 
 <script type="module" src="src/main.tsx"></script>
 

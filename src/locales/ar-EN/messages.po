@@ -213,6 +213,7 @@ msgstr "lgẖẗ ạltṭbyq"
 
 #: src/page/dialog-set-delete.tsx
 #: src/page/set-list.tsx
+#: src/page/set-view.tsx
 msgid "Delete"
 msgstr "ḥdẖf"
 

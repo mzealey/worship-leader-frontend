@@ -1,4 +1,4 @@
-import { Box, Button, IconButton, useTheme } from '@mui/material';
+import { Button, IconButton } from '@mui/material';
 import { memo, useEffect, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
 import { Chord } from '../chord';
@@ -21,7 +21,6 @@ interface ChordPopupProps {
 }
 
 export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }: ChordPopupProps) {
-    const theme = useTheme();
     const [displayIdx, setDisplayIdx] = useState(0);
     const [chordData, setChordData] = useState<ChordDictionary | undefined>(undefined);
     const abcRef = useRef<ABC | null>(null);
@@ -45,12 +44,12 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
         if (canvasRef.current && fingeringRef.current) {
             canvasRef.current.innerHTML = '';
             const size = 5;
-            const diagram = new Chord('', fingeringRef.current).getDiagram(size, {
-                color: theme.palette.text.highlight,
-            });
+            // Canvas fillStyle cannot resolve CSS variables, so read the computed colour.
+            const color = getComputedStyle(canvasRef.current).color || '#333';
+            const diagram = new Chord('', fingeringRef.current).getDiagram(size, { color });
             canvasRef.current.appendChild(diagram);
         }
-    }, [displayIdx, chordData, theme]);
+    }, [displayIdx, chordData]);
 
     const play_chord = () => {
         if (!fingeringRef.current) return;
@@ -108,48 +107,27 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
     fingeringRef.current = fingerings[normalizedIdx];
 
     return (
-        <Box
-            {...props}
-            sx={(theme) => ({
-                border: `1px solid ${theme.palette.border.main}`,
-                zIndex: theme.zIndex.appBar - 1,
-                position: 'absolute',
-                backgroundColor: theme.palette.background.paper,
-                textAlign: 'center',
-                transform: 'translateX(-50%)',
-                '@media only print': { display: 'none' },
-            })}
-            style={{ top: selected_chord.pageY + 2, left: selected_chord.pageX }}
-        >
-            <Box component="h4" sx={{ margin: '5px 0 0' }}>
-                {selected_chord.display_chord}
-            </Box>
+        <div {...props} className="chord-popup" style={{ top: selected_chord.pageY + 2, left: selected_chord.pageX }}>
+            <h4>{selected_chord.display_chord}</h4>
             <div ref={canvasRef} onClick={play_chord} />
 
             {fingerings.length > 1 && (
-                <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                    <IconButton onClick={prev_chord}>
+                <div className="chord-popup-nav">
+                    <IconButton onClick={prev_chord} aria-label="Previous fingering">
                         <Icon.Prev />
                     </IconButton>
-                    <Box sx={{ flex: 1, textAlign: 'center' }}>
+                    <div className="chord-popup-index">
                         {normalizedIdx + 1}/{fingerings.length}
-                    </Box>
-                    <IconButton onClick={next_chord}>
+                    </div>
+                    <IconButton onClick={next_chord} aria-label="Next fingering">
                         <Icon.Next />
                     </IconButton>
-                </Box>
+                </div>
             )}
 
-            <Button
-                fullWidth
-                color="primary"
-                onClick={play_chord}
-                sx={(theme) => ({
-                    borderTop: `1px solid ${theme.palette.border.main}`,
-                })}
-            >
+            <Button fullWidth color="primary" onClick={play_chord} className="chord-popup-play">
                 <Icon.Play />
             </Button>
-        </Box>
+        </div>
     );
 });

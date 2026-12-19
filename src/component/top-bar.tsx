@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { AppBar, Box, IconButton, Popover, Toolbar, Typography } from '@mui/material';
-import type { Theme } from '@mui/material/styles';
+import { AppBar, IconButton, Popover, Toolbar } from '@mui/material';
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { Fragment, useEffect, useState } from 'react';
 
@@ -26,24 +26,12 @@ function MenuButton({ children }: MenuButtonProps) {
     // outside of this so we don't have to keep it mounted all the time
     return (
         <Fragment>
-            <IconButton onClick={on_click}>
+            <IconButton onClick={on_click} aria-label="Menu" title="Menu">
                 <Icon.Menu />
             </IconButton>
 
             <Popover open={!!show} anchorEl={anchorEl} anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }} onClick={hide}>
-                <Box
-                    sx={{
-                        '& > *': {
-                            paddingLeft: 2,
-                            paddingRight: 2,
-                            display: 'flex',
-                            justifyContent: 'left',
-                            width: '100%',
-                        },
-                    }}
-                >
-                    {children}
-                </Box>
+                <div className="menu-popover-content">{children}</div>
             </Popover>
         </Fragment>
     );
@@ -58,10 +46,10 @@ interface TopBarProps {
     documentTitle?: string;
     title?: ReactNode | string;
     children?: ReactNode;
-    sx?: Record<string, unknown> | ((theme: Theme) => Record<string, unknown>);
+    style?: React.CSSProperties;
 }
 
-export function TopBar({ sx, noMenu, noSpacer, className, menuOnly, before, documentTitle, title, children }: TopBarProps) {
+export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, documentTitle, title, children }: TopBarProps) {
     const [hide_toolbar_btn] = useSetting('hide-toolbar-btn');
 
     const doc_title = documentTitle || (typeof title === 'string' ? title : '') || '';
@@ -78,68 +66,30 @@ export function TopBar({ sx, noMenu, noSpacer, className, menuOnly, before, docu
     const has_content = !!before || !!title || !!children || show_menu;
 
     return (
-        <Box sx={{ displayPrint: 'none' }}>
+        <div className="topbar">
             {has_content ? (
-                <AppBar
-                    color="default"
-                    elevation={0}
-                    position={noSpacer ? 'static' : undefined}
-                    className={className}
-                    sx={(theme) => ({
-                        top: 'auto',
-                        backgroundColor: theme.palette.background.topbar,
-                        [theme.breakpoints.down('xs')]: {
-                            // TODO class names
-                            '& .MuiButton-root': {
-                                minWidth: 36,
-                                '& .text': {
-                                    display: 'none',
-                                },
-                            },
-                        },
-                        ...(typeof sx === 'function' ? sx(theme) : sx || {}),
-                    })}
-                >
-                    <Toolbar
-                        disableGutters={true}
-                        sx={(theme) => ({
-                            flexWrap: 'wrap',
-                            overflow: 'hidden',
-                            ...(show_menu && { marginRight: '50px' }),
-                            ...(!show_menu && {
-                                paddingRight: theme.spacing(2),
-                                [theme.breakpoints.up('sm')]: {
-                                    paddingRight: theme.spacing(3),
-                                },
-                            }),
-                            ...(!before && {
-                                paddingLeft: theme.spacing(2),
-                                [theme.breakpoints.up('sm')]: {
-                                    paddingLeft: theme.spacing(3),
-                                },
-                            }),
-                        })}
-                    >
-                        <Box sx={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
+                <AppBar color="default" elevation={0} position={noSpacer ? 'static' : undefined} className={clsx('app-topbar', className)} style={style}>
+                    <Toolbar disableGutters={true} className={clsx('topbar-toolbar', show_menu ? 'has-menu' : 'no-menu', !before && 'no-before')}>
+                        <div className="topbar-before">
                             {before}
 
-                            {!!title && <Typography variant="h6">{title}</Typography>}
-                        </Box>
+                            {!!title && <h6 className="topbar-title">{title}</h6>}
+                        </div>
 
-                        <Box sx={{ flexGrow: 1, minWidth: 16 }} />
+                        <div className="topbar-spacer" />
                         {children}
                     </Toolbar>
                     {show_menu ? (
-                        <Box sx={{ position: 'absolute', right: 0 }}>
+                        <div className="topbar-menu">
                             <MenuButton>
                                 {children}
                                 {menuOnly}
                             </MenuButton>
-                        </Box>
+                        </div>
                     ) : null}
                 </AppBar>
             ) : null}
             {has_content && !noSpacer ? <Toolbar /> : null}
-        </Box>
+        </div>
     );
 }

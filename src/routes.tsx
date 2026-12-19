@@ -5,10 +5,6 @@ import { GATracker } from './component/analytics';
 import { PagesContainer } from './component/container';
 import { withLocale } from './i18n/with-locale';
 import { PageList } from './page/list';
-import { PageSetList } from './page/set-list';
-import { PageSetView } from './page/set-view';
-import { PageSettings } from './page/settings';
-import { PageSongInfo } from './page/songinfo';
 import type { CreateSetOptions } from './set';
 import { create_set_from_url } from './set';
 import { parse_search } from './splash-util.es5';
@@ -22,20 +18,12 @@ function AppShell() {
                 <LazyPageNativePrompter />
             </Suspense>
             <PagesContainer>
-                <Outlet />
+                <Suspense fallback={null}>
+                    <Outlet />
+                </Suspense>
             </PagesContainer>
         </GATracker>
     );
-}
-
-function PageSongInfoWrapper() {
-    const { song_id, set_id } = useParams();
-    return <PageSongInfo requested_song_id={song_id ? parseInt(song_id) : undefined} set_id={set_id ? parseInt(set_id) : undefined} />;
-}
-
-function PageSetViewWrapper() {
-    const { set_id } = useParams();
-    return <PageSetView set_id={set_id ? parseInt(set_id) : 0} />;
 }
 
 // Exported for testing legacy URL redirects
@@ -74,11 +62,56 @@ export const routes: RouteObject[] = [
         children: [
             { index: true, Component: withLocale(PageList) },
             { path: 'page-list', Component: withLocale(PageList) },
-            { path: 'song/:song_id', Component: withLocale(PageSongInfoWrapper) },
-            { path: 'song/:song_id/:set_id', Component: withLocale(PageSongInfoWrapper) },
-            { path: 'settings', Component: withLocale(PageSettings) },
-            { path: 'set-list', Component: withLocale(PageSetList) },
-            { path: 'set-view/:set_id', Component: withLocale(PageSetViewWrapper) },
+            {
+                path: 'song/:song_id',
+                lazy: async () => {
+                    const { PageSongInfo } = await import('./page/songinfo');
+                    return {
+                        Component: withLocale(function PageSongInfoRoute() {
+                            const { song_id, set_id } = useParams();
+                            return <PageSongInfo requested_song_id={song_id ? parseInt(song_id) : undefined} set_id={set_id ? parseInt(set_id) : undefined} />;
+                        }),
+                    };
+                },
+            },
+            {
+                path: 'song/:song_id/:set_id',
+                lazy: async () => {
+                    const { PageSongInfo } = await import('./page/songinfo');
+                    return {
+                        Component: withLocale(function PageSongInfoRoute() {
+                            const { song_id, set_id } = useParams();
+                            return <PageSongInfo requested_song_id={song_id ? parseInt(song_id) : undefined} set_id={set_id ? parseInt(set_id) : undefined} />;
+                        }),
+                    };
+                },
+            },
+            {
+                path: 'settings',
+                lazy: async () => {
+                    const { PageSettings } = await import('./page/settings');
+                    return { Component: withLocale(PageSettings) };
+                },
+            },
+            {
+                path: 'set-list',
+                lazy: async () => {
+                    const { PageSetList } = await import('./page/set-list');
+                    return { Component: withLocale(PageSetList) };
+                },
+            },
+            {
+                path: 'set-view/:set_id',
+                lazy: async () => {
+                    const { PageSetView } = await import('./page/set-view');
+                    return {
+                        Component: withLocale(function PageSetViewRoute() {
+                            const { set_id } = useParams();
+                            return <PageSetView set_id={set_id ? parseInt(set_id) : 0} />;
+                        }),
+                    };
+                },
+            },
             {
                 path: 'print-songbook/:set_id',
                 lazy: async () => {

@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
-import { Box, Button, Grid, List, ListItem, ListItemButton, ListItemText, Rating, Typography } from '@mui/material';
+import { Button, List, ListItem, ListItemButton, ListItemText, Rating } from '@mui/material';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
-import type { TypographyProps } from '@mui/material/Typography';
+import clsx from 'clsx';
 import type { ComponentType, ReactNode, SyntheticEvent } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Subscription } from 'rxjs';
@@ -29,14 +29,6 @@ import { SongListLink, TextDirection } from './song-list';
 
 const rating_event = eventSocket.add_queue('rating', 500);
 
-const searchLink = {
-    fontWeight: 'normal',
-    cursor: 'pointer',
-    '@media only print': {
-        color: 'black',
-    },
-};
-
 type AudioSectionItem = {
     file: SongFile;
     song: Song;
@@ -51,16 +43,16 @@ type SongInfoEntry = {
     value: string;
 };
 
-interface InfoLineProps extends TypographyProps<'div'> {
+interface InfoLineProps {
     label: string;
     children: ReactNode;
 }
 
-function InfoLine({ label, children, ...props }: InfoLineProps) {
+function InfoLine({ label, children }: InfoLineProps) {
     return (
-        <Typography component="div" {...props}>
-            <span style={{ fontWeight: 500 }}>{label}</span>: {children}
-        </Typography>
+        <div className="sidebar-info-line">
+            <span className="info-label">{label}</span>: {children}
+        </div>
     );
 }
 
@@ -92,7 +84,7 @@ export const PrintCapoDisplay = ({ transpose }: { transpose?: TransposeDetails |
     }, [transpose, transpose_updated]);
 
     return (
-        <Box sx={{ display: 'none', displayPrint: 'block' }}>
+        <div className="print-capo">
             {capo > 0 && <InfoLine label={t`Capo`}>{capo}</InfoLine>}
             {key ? (
                 <InfoLine label={t`Key`}>
@@ -100,7 +92,7 @@ export const PrintCapoDisplay = ({ transpose }: { transpose?: TransposeDetails |
                     {is_minor ? 'm' : ''}
                 </InfoLine>
             ) : null}
-        </Box>
+        </div>
     );
 };
 
@@ -121,34 +113,14 @@ const TopImage = ({ img }: { img?: string }) => {
     return (
         <Fragment>
             {img ? (
-                <Box
-                    component="img"
+                <img
+                    className={clsx('sidebar-top-image', !show_img && 'top-image-hidden')}
                     src={img.replace(/kapak\//, 'kapak/large/')}
                     onLoad={show_img_handler}
-                    sx={{
-                        margin: 'auto',
-                        width: '100%',
-                        maxWidth: 400,
-                        display: show_img ? 'block' : 'none',
-                        '@media only print': { display: 'none' },
-                    }}
+                    alt=""
                 />
             ) : null}
-            {!show_img && (
-                <Icon.Logo
-                    viewBox={viewBox}
-                    sx={(theme) => ({
-                        backgroundColor: theme.palette.primary.main,
-                        color: theme.palette.primary.contrastText,
-                        width: '100%',
-                        display: 'block',
-                        margin: 'auto',
-                        height: 'auto',
-                        maxWidth: 400,
-                        '@media only print': { display: 'none' },
-                    })}
-                />
-            )}
+            {!show_img && <Icon.Logo viewBox={viewBox} className="sidebar-top-image sidebar-logo-image" />}
         </Fragment>
     );
 };
@@ -182,43 +154,22 @@ const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false
 
     // TODO: In most cases only need to render children if not collapsed
     return (
-        <Box sx={{ displayPrint: noPrint ? 'none' : 'block' }} title={titleText}>
-            <Box
-                sx={{ displayPrint: 'none', display: 'inline-block' }}
-                style={oneLine ? { float: 'left', verticalAlign: 'middle' } : { float: 'right' }}
-                onClick={toggle_collapse}
-            >
+        <div className={clsx('sidebar-header', noPrint && 'no-print')} title={titleText}>
+            <div className={clsx('sidebar-header-toggle', oneLine ? 'one-line' : 'two-line')} onClick={toggle_collapse}>
                 <DropDownIcon collapsed={collapsed} />
-            </Box>
+            </div>
 
             {titleText ? (
-                <Box
-                    component="h3"
-                    onClick={toggle_collapse}
-                    sx={(theme) => ({
-                        borderBottom: `1px solid ${theme.palette.border.main}`,
-                    })}
-                >
+                <h3 className="sidebar-header-title" onClick={toggle_collapse}>
                     {HeaderIcon ? <HeaderIcon color="primary" /> : null}
                     {titleText}
                     {collapsed && count ? ` (${count})` : null}
-                </Box>
+                </h3>
             ) : null}
             {!collapsed || partialDisplay ? (
-                <Box
-                    sx={{
-                        display: oneLine ? 'inline' : 'block',
-                        ...(collapsed &&
-                            partialDisplay && {
-                                height: 21,
-                                overflow: 'hidden',
-                            }),
-                    }}
-                >
-                    {children}
-                </Box>
+                <div className={clsx('sidebar-header-content', oneLine && 'one-line', collapsed && partialDisplay && 'partial-collapsed')}>{children}</div>
             ) : null}
-        </Box>
+        </div>
     );
 };
 
@@ -226,66 +177,37 @@ function AlbumEntry({ lang, album_song, on_filter_change }: { lang: string; albu
     const img = album_song.album.image_path;
 
     let entry = (
-        <Grid container sx={{ justifyContent: 'flex-start' }}>
+        <div className="sidebar-album-row">
             {img ? (
-                <Grid size={3}>
-                    <Box
-                        component="img"
-                        alt={t`Albums`}
-                        src={img}
-                        sx={{
-                            maxWidth: '100%',
-                            maxHeight: '100%',
-                            pr: '1em',
-                        }}
-                    />
-                </Grid>
+                <div className="sidebar-album-img-wrap">
+                    <img className="sidebar-album-img" alt={t`Albums`} src={img} />
+                </div>
             ) : null}
-            <Grid size={img ? 9 : 12}>
+            <div className="sidebar-album-text">
                 <TextDirection lang={lang}>
                     {album_song.album.title} {album_song.track ? ` (${t`Track`} ${album_song.track})` : null}
                 </TextDirection>
-            </Grid>
-        </Grid>
+            </div>
+        </div>
     );
 
     if (album_song.album.purchase_path)
         entry = (
-            <Box
-                component="a"
-                target="_blank"
-                rel="noopener noreferrer"
-                href={album_song.album.purchase_path}
-                sx={(theme) => ({
-                    marginBottom: 5 / 8,
-                    '&:last-child': { marginBottom: 0 },
-                    verticalAlign: 'top',
-                    textDecoration: 'none',
-                    color: theme.palette.primary.main,
-                })}
-            >
+            <a target="_blank" rel="noopener noreferrer" href={album_song.album.purchase_path} className="sidebar-album-link">
                 {entry}
-            </Box>
+            </a>
         );
     else
         entry = (
-            <Box
-                component="a"
+            <a
                 onClick={() => {
                     set_search_text(`album_id=${album_song.album.id}`);
                     on_filter_change();
                 }}
-                sx={(theme) => ({
-                    marginBottom: 5 / 8,
-                    '&:last-child': { marginBottom: 0 },
-                    verticalAlign: 'top',
-                    textDecoration: 'none',
-                    color: theme.palette.primary.main,
-                    ...searchLink,
-                })}
+                className="sidebar-album-link"
             >
                 {entry}
-            </Box>
+            </a>
         );
 
     return entry;
@@ -405,13 +327,13 @@ const RatingSection = ({ song }: { song: Song }) => {
     };
 
     return (
-        <Box sx={{ displayPrint: 'none' }}>
-            <Box sx={{ display: 'inline-block' }}>
+        <div className="rating-section">
+            <div className="rating-inner">
                 {t`Rating`}
                 <Rating name="rating" value={my_rating} onChange={rating_update} />
                 {song.rating > 0 && ` (${song.rating / 10})`}
-            </Box>
-        </Box>
+            </div>
+        </div>
     );
 };
 const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_change: () => void }) => {
@@ -425,18 +347,15 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                 entries.push(
                     <InfoLine key={`s${idx}`} label={t`Source`}>
                         <TextDirection lang={song.lang}>
-                            <Box
-                                component="a"
+                            <a
+                                className="search-link"
                                 onClick={() => {
                                     set_filter_source(source.id);
                                     on_filter_change();
                                 }}
-                                sx={{
-                                    ...searchLink,
-                                }}
                             >
                                 {source.name}
-                            </Box>{' '}
+                            </a>{' '}
                             {source.number}
                         </TextDirection>
                     </InfoLine>,
@@ -451,18 +370,15 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                 // In certain types add it as a link to search for this
                 if (['words', 'music', 'wordsandmusic', 'translator', 'arrangedby'].includes(d.type)) {
                     value = (
-                        <Box
-                            component="a"
+                        <a
+                            className="search-link"
                             onClick={() => {
                                 set_search_text(d.value);
                                 on_filter_change();
                             }}
-                            sx={{
-                                ...searchLink,
-                            }}
                         >
                             {value}
-                        </Box>
+                        </a>
                     );
                 }
 
@@ -586,36 +502,20 @@ export const SongInfoSide = ({
     const img = (song.albums || []).map((a) => a.album.image_path).filter((img) => !!img)[0];
 
     return (
-        <Box
-            id="song-right"
-            ref={(e: HTMLDivElement) => update_item_refs('details', e)}
-            sx={(theme) => ({
-                padding: 2,
-                borderTop: `1px solid ${theme.palette.border.main}`,
-                '@media only screen': {
-                    backgroundColor: theme.palette.background.default,
-                },
-                '@media only screen and (min-width: 1000px)': {
-                    // Hide border when collapsed
-                    borderRight: `1px solid ${theme.palette.border.main}`,
-                    marginRight: -0.125,
-                    marginTop: -0.125,
-                },
-            })}
-        >
+        <div id="song-right" className="songinfo-side-panel" ref={(e: HTMLDivElement) => update_item_refs('details', e)}>
             <TopImage img={img} />
 
-            <Box sx={{ displayPrint: 'none' }}>
-                <Typography variant="h5">
+            <div className="songinfo-side-title">
+                <h5>
                     <TextDirection lang={song.lang}>{song.title}</TextDirection>
-                </Typography>
+                </h5>
 
                 {song.alternative_titles && song.alternative_titles.length > 0 ? (
-                    <Typography variant="h6">
+                    <h6>
                         <TextDirection lang={song.lang}>{song.alternative_titles.join(', ')}</TextDirection>
-                    </Typography>
+                    </h6>
                 ) : null}
-            </Box>
+            </div>
 
             {related_songs && related_songs.length > 0 ? <RelatedSongs lang={song.lang} related_songs={related_songs} /> : null}
 
@@ -659,6 +559,6 @@ export const SongInfoSide = ({
             )}
 
             <RatingSection song={song} />
-        </Box>
+        </div>
     );
 };

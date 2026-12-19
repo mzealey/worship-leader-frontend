@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from '@mui/material';
+import { Button, DialogContentText } from '@mui/material';
+import { AppDialog } from './app-dialog';
 
 import { useDialog } from '../use-dialog';
 
@@ -13,16 +14,18 @@ export const Alert = ({ title, message, onClose }: AlertProps) => {
     const { closed, handleClose } = useDialog(onClose);
 
     return (
-        <Dialog open={!closed} onClose={handleClose}>
-            {title ? <DialogTitle>{title}</DialogTitle> : null}
-            <DialogContent>
-                <DialogContentText>{message}</DialogContentText>
-            </DialogContent>
-            <DialogActions>
+        <AppDialog
+            open={!closed}
+            onClose={handleClose}
+            title={title}
+            showClose={false}
+            actions={
                 <Button onClick={handleClose} color="primary">
                     {t`OK`}
                 </Button>
-            </DialogActions>
-        </Dialog>
+            }
+        >
+            <DialogContentText>{message}</DialogContentText>
+        </AppDialog>
     );
 };

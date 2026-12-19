@@ -250,36 +250,41 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
 
             <div>
                 {vertical ? (
-                    <IconButton onClick={scrollLeft}>
+                    <IconButton onClick={scrollLeft} aria-label="Scroll left" title="Scroll left">
                         <Icon.ScrollLeft />
                     </IconButton>
                 ) : (
-                    <IconButton onClick={scrollUp}>
+                    <IconButton onClick={scrollUp} aria-label="Scroll up" title="Scroll up">
                         <Icon.ScrollUp />
                     </IconButton>
                 )}
                 {vertical ? (
-                    <IconButton onClick={scrollRight}>
+                    <IconButton onClick={scrollRight} aria-label="Scroll right" title="Scroll right">
                         <Icon.ScrollRight />
                     </IconButton>
                 ) : (
-                    <IconButton onClick={scrollDown}>
+                    <IconButton onClick={scrollDown} aria-label="Scroll down" title="Scroll down">
                         <Icon.ScrollDown />
                     </IconButton>
                 )}
 
-                <IconButton onClick={zoomOut} disabled={zoom <= ZOOM_MIN}>
+                <IconButton onClick={zoomOut} disabled={zoom <= ZOOM_MIN} aria-label="Zoom out" title="Zoom out">
                     <Icon.ZoomOut />
                 </IconButton>
-                <IconButton onClick={zoomIn} disabled={zoom >= ZOOM_MAX}>
+                <IconButton onClick={zoomIn} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in">
                     <Icon.ZoomIn />
                 </IconButton>
 
-                <IconButton onClick={toggleBlank} color={blanked ? 'secondary' : 'inherit'}>
+                <IconButton
+                    onClick={toggleBlank}
+                    color={blanked ? 'secondary' : 'inherit'}
+                    aria-label={blanked ? 'Unblank screen' : 'Blank screen'}
+                    title={blanked ? 'Unblank screen' : 'Blank screen'}
+                >
                     {blanked ? <Icon.UnblankScreen /> : <Icon.BlankScreen />}
                 </IconButton>
 
-                <IconButton onClick={exitPresentation} color="secondary" style={{ float: 'right' }}>
+                <IconButton onClick={exitPresentation} color="secondary" style={{ float: 'right' }} aria-label="Exit presentation" title="Exit presentation">
                     <Icon.ExitPresent />
                 </IconButton>
             </div>

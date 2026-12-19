@@ -4,7 +4,7 @@ import { OfflineDBCommon } from './db/offline-common';
 import { OnlineDB } from './db/online';
 import { BUILD_TYPE, DEBUG } from './globals';
 import { persistentStorage } from './persistent-storage.es5';
-import { is_bot } from './splash-util.es5';
+import { detect_bot, is_bot } from './splash-util.es5';
 import { is_cordova, timeout } from './util';
 
 // TODO: Only include in phonegap builds
@@ -39,8 +39,8 @@ export async function switch_db_api(try_offline_db?: boolean, save_setting?: boo
     if (try_offline_db === undefined) {
         try_offline_db = true;
 
-        // Bots should always use online db.
-        if (is_bot()) try_offline_db = false;
+        // Bots should always use online db. Wait for the async detector before deciding.
+        if (is_bot() || (typeof detect_bot === 'function' && (await detect_bot()))) try_offline_db = false;
 
         // User explicitly set this in settings
         if (persistentStorage.get(SETTING_DB_KEY) == 'online') try_offline_db = false;

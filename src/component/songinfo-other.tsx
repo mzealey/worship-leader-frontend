@@ -1,14 +1,8 @@
 import { t } from '@lingui/core/macro';
 import {
-    Box,
     Button,
     ButtonGroup,
     CircularProgress,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    GlobalStyles,
-    Grid,
     IconButton,
     List,
     ListItem,
@@ -18,11 +12,12 @@ import {
     NativeSelect,
     Tab,
     Tabs,
-    Typography,
 } from '@mui/material';
+import clsx from 'clsx';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { can_do_worker } from '../abc2svg';
-import { DialogTitleWithClose, ImageButton } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
+import { ImageButton } from '../component/basic';
 import { PresenterView } from '../component/presenter-view';
 import { SheetMusicDisplay } from '../component/score';
 import { SearchArea } from '../component/search-area';
@@ -57,44 +52,38 @@ export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_pr
     }, []);
 
     return (
-        <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t`Choose presentation device`}</DialogTitleWithClose>
-            <DialogContent>
-                <List>
+        <AppDialog open={!closed} onClose={handleClose} title={t`Choose presentation device`} actions={<Button onClick={handleClose}>{t`Cancel`}</Button>}>
+            <List>
+                <ListItem divider disablePadding>
+                    <ListItemButton
+                        onClick={() => {
+                            handleClose();
+                            enter_single_presentor_mode();
+                        }}
+                    >
+                        <ListItemIcon>
+                            <Icon.PresentFullScreen />
+                        </ListItemIcon>
+                        <ListItemText primary={t`This monitor`} />
+                    </ListItemButton>
+                </ListItem>
+                {presentation ? (
                     <ListItem divider disablePadding>
                         <ListItemButton
                             onClick={() => {
                                 handleClose();
-                                enter_single_presentor_mode();
+                                presentation.enter_cast_mode();
                             }}
                         >
                             <ListItemIcon>
-                                <Icon.PresentFullScreen />
+                                <Icon.PresentCast />
                             </ListItemIcon>
-                            <ListItemText primary={t`This monitor`} />
+                            <ListItemText primary={t`Second monitor or wireless screen`} />
                         </ListItemButton>
                     </ListItem>
-                    {presentation ? (
-                        <ListItem divider disablePadding>
-                            <ListItemButton
-                                onClick={() => {
-                                    handleClose();
-                                    presentation.enter_cast_mode();
-                                }}
-                            >
-                                <ListItemIcon>
-                                    <Icon.PresentCast />
-                                </ListItemIcon>
-                                <ListItemText primary={t`Second monitor or wireless screen`} />
-                            </ListItemButton>
-                        </ListItem>
-                    ) : null}
-                </List>
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={handleClose}>{t`Cancel`}</Button>
-            </DialogActions>
-        </Dialog>
+                ) : null}
+            </List>
+        </AppDialog>
     );
 };
 
@@ -162,25 +151,25 @@ export const SetPrevNext = ({ song_id: _song_id, set_switcher }: { song_id: numb
 
     const position = set_switcher.position();
     return (
-        <Grid container sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-            <Box sx={{ displayPrint: 'none', visibility: set_switcher.can_prev() ? 'visible' : 'hidden' }}>
+        <div className="set-prev-next">
+            <div className="set-prev-next-btn" style={{ visibility: set_switcher.can_prev() ? 'visible' : 'hidden' }}>
                 <Button nativeButton={false} component={Link} to={`/song/${set_switcher.move(-1)}/${set_switcher.set_id}`}>
                     {t`Previous`}
                 </Button>
-            </Box>
+            </div>
 
-            <Box sx={{ flexGrow: 1 }}>
-                <Typography align="center" variant="h6">
+            <div className="set-prev-next-title">
+                <h6>
                     {t`Set`}: {title} {position > -1 && ` (${position + 1})`}
-                </Typography>
-            </Box>
+                </h6>
+            </div>
 
-            <Box sx={{ displayPrint: 'none', visibility: set_switcher.can_next() ? 'visible' : 'hidden' }}>
+            <div className="set-prev-next-btn" style={{ visibility: set_switcher.can_next() ? 'visible' : 'hidden' }}>
                 <Button nativeButton={false} component={Link} to={`/song/${set_switcher.move(1)}/${set_switcher.set_id}`}>
                     {t`Next`}
                 </Button>
-            </Box>
-        </Grid>
+            </div>
+        </div>
     );
 };
 
@@ -190,44 +179,20 @@ interface PresentationMoverProps {
 }
 
 const PresentationMover: React.FC<PresentationMoverProps> = ({ set_switcher, exit_single_presentor_mode }: PresentationMoverProps) => {
+    useEffect(() => {
+        document.documentElement.classList.add('presentation-active');
+        return () => document.documentElement.classList.remove('presentation-active');
+    }, []);
+
     return (
         <Fragment>
-            <GlobalStyles
-                styles={(theme) => ({
-                    html: {
-                        backgroundColor: 'black',
-                        scrollbarBaseColor: theme.palette.background.grey,
-                        scrollbarTrackColor: 'black',
-                        scrollbarArrowColor: 'black',
-                    },
-                    ':root': {
-                        '& ::-webkit-scrollbar': {
-                            height: '12px !important',
-                            width: '12px !important',
-                            backgroundColor: 'black !important',
-                        },
-                        '& ::-webkit-scrollbar-track': {
-                            backgroundColor: 'black !important',
-                        },
-                        '& ::-webkit-scrollbar-thumb': {
-                            backgroundColor: `${theme.palette.text.secondary} !important`,
-                        },
-                    },
-                })}
-            />
             {set_switcher && set_switcher.can_prev() ? (
                 <IconButton
                     nativeButton={false}
                     component={Link}
                     to={`/song/${set_switcher.move(-1)}/${set_switcher.set_id}`}
-                    sx={(theme) => ({
-                        position: 'fixed',
-                        cursor: 'pointer',
-                        color: theme.palette.text.secondary,
-                        '&:hover': { color: theme.palette.text.highlight },
-                        left: 0,
-                        top: 0,
-                    })}
+                    className="presentation-mover-btn pos-left"
+                    aria-label={t`Previous`}
                 >
                     <Icon.Prev />
                 </IconButton>
@@ -237,30 +202,14 @@ const PresentationMover: React.FC<PresentationMoverProps> = ({ set_switcher, exi
                     nativeButton={false}
                     component={Link}
                     to={`/song/${set_switcher.move(1)}/${set_switcher.set_id}`}
-                    sx={(theme) => ({
-                        position: 'fixed',
-                        cursor: 'pointer',
-                        color: theme.palette.text.secondary,
-                        '&:hover': { color: theme.palette.text.highlight },
-                        right: 0,
-                        top: 0,
-                    })}
+                    className="presentation-mover-btn pos-right"
+                    aria-label={t`Next`}
                 >
                     <Icon.Next />
                 </IconButton>
             ) : null}
             {exit_single_presentor_mode ? (
-                <IconButton
-                    onClick={exit_single_presentor_mode}
-                    sx={(theme) => ({
-                        position: 'fixed',
-                        cursor: 'pointer',
-                        color: theme.palette.text.secondary,
-                        '&:hover': { color: theme.palette.text.highlight },
-                        right: 0,
-                        bottom: 0,
-                    })}
-                >
+                <IconButton onClick={exit_single_presentor_mode} className="presentation-mover-btn pos-bottom" aria-label="Close">
                     <Icon.Close />
                 </IconButton>
             ) : null}
@@ -268,45 +217,21 @@ const PresentationMover: React.FC<PresentationMoverProps> = ({ set_switcher, exi
     );
 };
 
-export const sidebar_width = 320;
-
 export const SongPageSidebar = ({ active_song_id }: { active_song_id: number }) => {
     const verticalPagePadding = usePagePadding((state) => state.bottom + state.top);
     const [sidebar, setSidebar] = useState<HTMLDivElement | null>(null);
     const set_sidebar = useCallback((e: HTMLDivElement | null) => setSidebar(e), []);
 
     return (
-        <Box
-            id="sidebar"
-            sx={(theme) => ({
-                position: 'fixed',
-                display: 'flex',
-                flexDirection: 'column',
-                displayPrint: 'none',
-                width: `${sidebar_width}px`,
-                borderRight: `1px solid ${theme.palette.border.main}`,
-            })}
-            style={{ height: `calc(100vh - ${verticalPagePadding}px)` }}
-        >
+        <div id="sidebar" className="songinfo-sidebar" style={{ height: `calc(100vh - ${verticalPagePadding}px)` }}>
             <SearchArea thin />
 
-            <Box sx={{ position: 'relative', flexGrow: 1 }}>
-                <Box
-                    ref={set_sidebar}
-                    sx={{
-                        position: 'absolute',
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        overflowX: 'hidden',
-                        overflowY: 'auto',
-                    }}
-                >
+            <div className="songinfo-sidebar-scroll-wrap">
+                <div ref={set_sidebar} className="songinfo-sidebar-scroll">
                     <SongList active_song_id={active_song_id} container={sidebar} />
-                </Box>
-            </Box>
-        </Box>
+                </div>
+            </div>
+        </div>
     );
 };
 
@@ -434,131 +359,66 @@ export const SongsDisplay = ({
     );
 
     return (
-        <Box sx={{ position: 'relative', display: 'flex', flexGrow: 1, displayPrint: 'block' }} ref={(e) => update_item_refs('song', e as HTMLElement | null)}>
+        <div className="song-display" ref={(e) => update_item_refs('song', e as HTMLElement | null)}>
             {song_loading ? (
-                <Box
-                    sx={{
-                        position: 'fixed',
-                        top: '50%',
-                        left: '50%',
-                        transform: 'translate(-50%, -50%)',
-                        zIndex: 1,
-                    }}
-                >
+                <div className="song-display-loading">
                     <CircularProgress />
-                </Box>
+                </div>
             ) : null}
 
-            <Box
-                component="div"
-                sx={{
-                    display: 'none',
-                    '@media only print': {
-                        display: 'block',
-                    },
-                    ...(!(show_score || is_vertical) && {
-                        marginTop: 1.25,
-                        writingMode: 'vertical-lr',
-                    }),
-                    ...(is_rtl_song
-                        ? {
-                              marginRight: 2.5,
-                              float: 'left',
-                          }
-                        : {
-                              marginLeft: 2.5,
-                              float: 'right',
-                          }),
-                }}
-            >
+            <div className={clsx('print-source-note', !(show_score || is_vertical) && 'vertical', is_rtl_song ? 'rtl' : 'ltr')}>
                 {t`Printed from https://worshipleaderapp.com`}
-            </Box>
+            </div>
 
-            <Box
-                className="song-and-details"
-                sx={{
-                    flexGrow: 1,
-                    ...((!song || song_loading) && {
-                        // Hide the main page when loading, but allow layout of chords and sheet music to happen rather than a display: none
-                        opacity: 0,
-                    }),
-                }}
-            >
+            <div className={clsx('song-and-details', (!song || song_loading) && 'loading')}>
                 <div className="songs">
-                    <Box sx={{ displayPrint: 'none' }}>
+                    <div className="song-tabs">
                         {!is_copyright_restrict && has_score() && (
                             <Tabs value={prefer_score} variant="fullWidth" centered textColor="primary" indicatorColor="primary" onChange={tab_change}>
-                                <Tab
-                                    value={0}
-                                    icon={<Icon.SymbolHasChord />}
-                                    label={<span style={{ flexGrow: 1, textAlign: 'center' }}>{t`Show Lyrics and Chords`}</span>}
-                                />
-                                <Tab
-                                    value={1}
-                                    icon={<Icon.SymbolHasSheet />}
-                                    label={<span style={{ flexGrow: 1, textAlign: 'center' }}>{t`Show Sheet Music`}</span>}
-                                />
+                                <Tab value={0} icon={<Icon.SymbolHasChord />} label={<span className="song-tab-label">{t`Show Lyrics and Chords`}</span>} />
+                                <Tab value={1} icon={<Icon.SymbolHasSheet />} label={<span className="song-tab-label">{t`Show Sheet Music`}</span>} />
                             </Tabs>
                         )}
-                    </Box>
+                    </div>
 
                     <div className="flex">
-                        <Box sx={{ mx: 1 }}>
+                        <div className="song-controls">
                             <PresenterView song={song!} />
 
                             <PrintCapoDisplay transpose={transpose} />
-                            <Box sx={{ displayPrint: 'none' }}>
-                                <Grid container spacing={2} sx={{ justifyContent: 'space-evenly' }}>
-                                    {transpose ? (
-                                        <Grid>
-                                            <CapoChange song_id={song!.id} set_switcher={set_switcher} transpose={transpose} />
-                                        </Grid>
-                                    ) : null}
-                                    {setup_chord_boxes && transpose ? (
-                                        <Grid>
-                                            <ChordSelect set_switcher={set_switcher} song={song} transpose={transpose} />
-                                        </Grid>
-                                    ) : null}
-                                </Grid>
-                            </Box>
+                            <div className="song-controls-buttons">
+                                {transpose ? (
+                                    <div>
+                                        <CapoChange song_id={song!.id} set_switcher={set_switcher} transpose={transpose} />
+                                    </div>
+                                ) : null}
+                                {setup_chord_boxes && transpose ? (
+                                    <div>
+                                        <ChordSelect set_switcher={set_switcher} song={song} transpose={transpose} />
+                                    </div>
+                                ) : null}
+                            </div>
 
                             {song ? <SongTopInfoSection song={song} /> : null}
 
-                            <Box
-                                component="div"
-                                ref={set_presentation_area}
-                                sx={{
-                                    ...(in_presentation && {
-                                        color: 'white',
-                                        backgroundColor: 'black',
-                                        overflow: 'auto', // this element becomes the root element now for scrolling
-                                    }),
-                                }}
-                            >
+                            <div className={clsx('presentation-area', in_presentation && 'presentation-screen')} ref={set_presentation_area}>
                                 {in_presentation ? (
                                     <MouseHider>
-                                        <Box
-                                            component="div"
-                                            sx={{
-                                                color: 'white',
-                                                backgroundColor: 'black',
-                                                overflow: 'auto',
-                                            }}
-                                        >
+                                        <div className="presentation-screen">
                                             <PresentationMover set_switcher={set_switcher} exit_single_presentor_mode={exit_single_presentor_mode} />
 
                                             {primary_song_display}
-                                        </Box>
+                                        </div>
                                     </MouseHider>
                                 ) : (
                                     primary_song_display
                                 )}
-                            </Box>
-                        </Box>
+                            </div>
+                        </div>
 
                         {related_songs && related_songs.length > 0 && use_sidebyside() ? (
-                            <Box sx={{ mx: 1, displayPrint: 'none' }}>
-                                <Grid container>
+                            <div className="sidebyside-panel">
+                                <div>
                                     <IconButton
                                         nativeButton={false}
                                         color="primary"
@@ -567,6 +427,7 @@ export const SongsDisplay = ({
                                         to={`/song/${sec_id}`}
                                         onClick={() => setSecId(song!.id)}
                                         title={t`Switch Songs`}
+                                        aria-label={t`Switch Songs`}
                                     >
                                         <Icon.SwapSec fontSize="large" />
                                     </IconButton>
@@ -577,20 +438,18 @@ export const SongsDisplay = ({
                                             </option>
                                         ))}
                                     </NativeSelect>
-                                </Grid>
+                                </div>
                                 {sec_song ? <SongXMLDisplay song={sec_song} transpose={transpose} /> : null}
-                            </Box>
+                            </div>
                         ) : null}
                     </div>
                 </div>
 
                 {children}
-            </Box>
-        </Box>
+            </div>
+        </div>
     );
 };
-
-const SCROLLER_HEIGHT = 40;
 
 interface ScrollButtonProps extends React.ComponentProps<typeof Button> {
     active: boolean;
@@ -600,18 +459,7 @@ interface ScrollButtonProps extends React.ComponentProps<typeof Button> {
 
 function ScrollButton({ active, icon: ThisIcon, label, ...props }: ScrollButtonProps) {
     return (
-        <Button
-            {...props}
-            sx={{
-                transition: 'opacity 0.5s linear',
-                whiteSpace: 'nowrap',
-                width: 'auto',
-                flexGrow: 1,
-                ...(!active && {
-                    opacity: 0.5,
-                }),
-            }}
-        >
+        <Button {...props} className={clsx('scroll-button', active && 'active')}>
             <ThisIcon />
             {active ? label : null}
         </Button>
@@ -693,26 +541,10 @@ export const MobileScroller: React.FC<MobileScrollerProps> = ({ update_refs }: M
     ];
 
     return (
-        <Box sx={{ position: 'relative', displayPrint: 'none' }} ref={selfRef}>
-            <Box
-                sx={(theme) => ({
-                    position: 'fixed',
-                    zIndex: theme.zIndex.appBar,
-                    height: SCROLLER_HEIGHT,
-                    width: '100%',
-                    backgroundColor: theme.palette.background.paper,
-                })}
-            >
+        <div className="mobile-scroller" ref={selfRef}>
+            <div className="mobile-scroller-bar">
                 <Theme section="Bottom">
-                    <ButtonGroup
-                        fullWidth
-                        variant="contained"
-                        color="primary"
-                        sx={{
-                            height: SCROLLER_HEIGHT,
-                            display: 'flex',
-                        }}
-                    >
+                    <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-scroller-buttons">
                         {items
                             .filter((item) => !!section_refs[item.name])
                             .map((item) => (
@@ -726,8 +558,8 @@ export const MobileScroller: React.FC<MobileScrollerProps> = ({ update_refs }: M
                             ))}
                     </ButtonGroup>
                 </Theme>
-            </Box>
-            <Box style={{ height: SCROLLER_HEIGHT }} />
-        </Box>
+            </div>
+            <div className="mobile-scroller-spacer" />
+        </div>
     );
 };

@@ -1,4 +1,5 @@
-import { Box, Popover } from '@mui/material';
+import { Popover } from '@mui/material';
+import clsx from 'clsx';
 import { forwardRef, useCallback } from 'react';
 
 const PREDEFINED_COLORS = [
@@ -74,52 +75,25 @@ export const ChordColorPicker = forwardRef<HTMLDivElement, ChordColorPickerProps
 
     return (
         <>
-            <Box
+            <div
                 ref={ref}
                 onClick={handleClick}
                 data-testid="chord-color-circle"
-                sx={{
-                    backgroundColor: color,
-                    width: 18,
-                    height: 18,
-                    borderRadius: '50%',
-                    cursor: 'pointer',
-                    border: '1px solid #ccc',
-                    flexShrink: 0,
-                }}
+                className="chord-color-circle"
+                style={{ '--swatch-color': color } as React.CSSProperties}
             />
-            <Popover
-                open={open}
-                anchorEl={anchorEl}
-                onClose={handleClose}
-                anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}
-                slotProps={{ paper: { sx: { p: 1 } } }}
-            >
-                <Box
-                    sx={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(6, 25px)',
-                        gap: '2px',
-                    }}
-                >
+            <Popover open={open} anchorEl={anchorEl} onClose={handleClose} anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}>
+                <div className="chord-color-grid">
                     {PREDEFINED_COLORS.map((c) => (
-                        <Box
+                        <div
                             key={c}
                             data-testid={`color-swatch-${c}`}
                             onClick={() => handleSelectColor(c)}
-                            sx={{
-                                backgroundColor: '#' + c,
-                                width: 25,
-                                height: 25,
-                                cursor: 'pointer',
-                                border: color === '#' + c ? '2px solid #000' : '1px solid #ccc',
-                                '&:hover': {
-                                    border: '2px solid #000',
-                                },
-                            }}
+                            className={clsx('chord-color-swatch', color === '#' + c && 'selected')}
+                            style={{ '--swatch-color': '#' + c } as React.CSSProperties}
                         />
                     ))}
-                </Box>
+                </div>
             </Popover>
         </>
     );

@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Box, Button, CircularProgress, Grid, IconButton, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Button, CircularProgress, IconButton, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Alert } from '../component/alert';
@@ -23,16 +23,14 @@ interface EditTypeChooserProps {
 
 export const EditTypeChooser = ({ format, onChange, elvanto }: EditTypeChooserProps) => {
     return (
-        <Grid container>
+        <div className="edit-type-chooser">
             <legend>{t`Format: `}</legend>
-            <Grid size="grow">
-                <ToggleButtonGroup fullWidth value={format} exclusive onChange={(_e, value) => onChange(value)}>
-                    <ToggleButton value="chords">{t`Chords`}</ToggleButton>
-                    <ToggleButton value="opensong">{t`Opensong`}</ToggleButton>
-                    {elvanto ? <ToggleButton value="elvanto">Elvanto</ToggleButton> : null}
-                </ToggleButtonGroup>
-            </Grid>
-        </Grid>
+            <ToggleButtonGroup fullWidth value={format} exclusive onChange={(_e, value) => onChange(value)}>
+                <ToggleButton value="chords">{t`Chords`}</ToggleButton>
+                <ToggleButton value="opensong">{t`Opensong`}</ToggleButton>
+                {elvanto ? <ToggleButton value="elvanto">Elvanto</ToggleButton> : null}
+            </ToggleButtonGroup>
+        </div>
     );
 };
 
@@ -149,10 +147,8 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
                     </IconButton>
                 }
             />
-            <Box sx={{ maxWidth: 600, mx: 'auto', px: 2, py: 2 }}>
-                <Typography
-                    variant="body1"
-                    gutterBottom
+            <div className="edit-page">
+                <p
                     dangerouslySetInnerHTML={{
                         __html: t`Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>.`,
                     }}
@@ -160,21 +156,21 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
 
                 <EditTypeChooser onChange={formatChange} format={format} elvanto={1} />
 
-                <Box sx={{ mt: 2, mb: 2 }}>
+                <div className="edit-content">
                     <ContentEditable content={cont} onChange={setCont} autofocus />
-                </Box>
+                </div>
 
-                <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+                <div className="edit-actions">
                     <Button onClick={handleClose}>{t`Cancel`}</Button>
                     <Button onClick={onSubmit} color="primary" variant="contained">
                         {t`Upload Song`}
                     </Button>
-                </Box>
+                </div>
 
                 {submitFailed ? (
                     <Alert message={t`Could not submit your song - are you connected to the internet?`} onClose={() => setSubmitFailed(false)} />
                 ) : null}
-            </Box>
+            </div>
         </form>
     );
 };
@@ -196,9 +192,9 @@ export const PageEditSong = () => {
 
     if (loading) {
         return (
-            <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+            <div className="edit-loading">
                 <CircularProgress />
-            </Box>
+            </div>
         );
     }
 

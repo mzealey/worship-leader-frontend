@@ -2,6 +2,8 @@
 $song-info-rhs-breakpoint: 1000px;
 
 @import './language-fonts';
+@import './theme';
+@import './components';
 @import './app-fonts';
 @import './rtl-ui';
 @import './vertical-langs';

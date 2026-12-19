@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Alert, Box, Button, CircularProgress, Grid, NativeSelect, Typography, useTheme } from '@mui/material';
+import { Alert, Button, CircularProgress, NativeSelect } from '@mui/material';
 import * as Comlink from 'comlink';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -90,8 +90,6 @@ export interface PagePrintSongbookProps {
 }
 
 export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
-    const theme = useTheme();
-
     const { appLang } = useAppLang();
     const navigate = useNavigate();
 
@@ -216,7 +214,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     }, []);
 
     return (
-        <Box sx={{ maxWidth: '100vw', width: '100%', px: 1 }}>
+        <div className="print-songbook-page">
             <TopBar
                 before={
                     <ImageButton component={Link} to={`/set-view/${set_id}`} icon={Icon.Back}>
@@ -230,229 +228,144 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                 </ImageButton>
             </TopBar>
 
-            <Grid container spacing={2} sx={{ flexDirection: { xs: 'column', md: 'row' } }}>
-                <Grid size={{ xs: 12, md: 5 }}>
-                    <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
-                        <Grid>
-                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-paper-size">{t`Paper Size`}</label>
-                                <NativeSelect
-                                    id="songbook-paper-size"
-                                    value={config.paperSize}
-                                    onChange={(e) => updateConfig({ paperSize: e.target.value as PaperSize })}
-                                    sx={{ minWidth: 180 }}
-                                >
-                                    <option value="a4">A4</option>
-                                    <option value="a5">A5</option>
-                                </NativeSelect>
-                            </Box>
-                        </Grid>
+            <div className="print-songbook-layout">
+                <div className="print-songbook-settings">
+                    <div className="print-songbook-field">
+                        <label htmlFor="songbook-paper-size">{t`Paper Size`}</label>
+                        <NativeSelect
+                            id="songbook-paper-size"
+                            value={config.paperSize}
+                            onChange={(e) => updateConfig({ paperSize: e.target.value as PaperSize })}
+                        >
+                            <option value="a4">A4</option>
+                            <option value="a5">A5</option>
+                        </NativeSelect>
+                    </div>
 
-                        <Grid>
-                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-font-size">{t`Font size`}</label>
-                                <NativeSelect
-                                    id="songbook-font-size"
-                                    value={config.fontSize}
-                                    onChange={(e) => updateConfig({ fontSize: parseInt(e.target.value, 10) as FontSize })}
-                                    sx={{ minWidth: 180 }}
-                                >
-                                    <option value="10">{t`Small`}</option>
-                                    <option value="11">{t`Medium`}</option>
-                                    <option value="12">{t`Large`}</option>
-                                </NativeSelect>
-                            </Box>
-                        </Grid>
+                    <div className="print-songbook-field">
+                        <label htmlFor="songbook-font-size">{t`Font size`}</label>
+                        <NativeSelect
+                            id="songbook-font-size"
+                            value={config.fontSize}
+                            onChange={(e) => updateConfig({ fontSize: parseInt(e.target.value, 10) as FontSize })}
+                        >
+                            <option value="10">{t`Small`}</option>
+                            <option value="11">{t`Medium`}</option>
+                            <option value="12">{t`Large`}</option>
+                        </NativeSelect>
+                    </div>
 
-                        <Grid>
-                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-columns">{t`Columns`}</label>
-                                <NativeSelect
-                                    id="songbook-columns"
-                                    value={config.columns}
-                                    onChange={(e) => updateConfig({ columns: parseInt(e.target.value, 10) as Columns })}
-                                    sx={{ minWidth: 180 }}
-                                >
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                    <option value="4">4</option>
-                                </NativeSelect>
-                            </Box>
-                        </Grid>
+                    <div className="print-songbook-field">
+                        <label htmlFor="songbook-columns">{t`Columns`}</label>
+                        <NativeSelect
+                            id="songbook-columns"
+                            value={config.columns}
+                            onChange={(e) => updateConfig({ columns: parseInt(e.target.value, 10) as Columns })}
+                        >
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </NativeSelect>
+                    </div>
 
-                        <Grid>
-                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-language">{t`Language to use for text in the songbook`}</label>
-                                <NativeSelect
-                                    id="songbook-language"
-                                    value={config.songbookLanguage}
-                                    onChange={(e) => updateConfig({ songbookLanguage: e.target.value })}
-                                    sx={{ minWidth: 180 }}
-                                >
-                                    {songbookLanguages.map((lang) => (
-                                        <option key={lang} value={lang}>
-                                            {lang_name(lang)}
-                                        </option>
-                                    ))}
-                                </NativeSelect>
-                            </Box>
-                        </Grid>
+                    <div className="print-songbook-field">
+                        <label htmlFor="songbook-language">{t`Language to use for text in the songbook`}</label>
+                        <NativeSelect
+                            id="songbook-language"
+                            value={config.songbookLanguage}
+                            onChange={(e) => updateConfig({ songbookLanguage: e.target.value })}
+                        >
+                            {songbookLanguages.map((lang) => (
+                                <option key={lang} value={lang}>
+                                    {lang_name(lang)}
+                                </option>
+                            ))}
+                        </NativeSelect>
+                    </div>
 
-                        <Grid>
-                            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-sidebyside">{t`Add in song translations?`}</label>
-                                <NativeSelect
-                                    id="songbook-sidebyside"
-                                    value={config.songbookSideBySide}
-                                    onChange={(e) => updateConfig({ songbookSideBySide: e.target.value })}
-                                    sx={{ minWidth: 180 }}
-                                >
-                                    <option value="">{t`None`}</option>
-                                    {sideBySideLanguages.map((lang) => (
-                                        <option key={lang} value={lang}>
-                                            {lang_name(lang)}
-                                        </option>
-                                    ))}
-                                </NativeSelect>
-                            </Box>
-                        </Grid>
+                    <div className="print-songbook-field">
+                        <label htmlFor="songbook-sidebyside">{t`Add in song translations?`}</label>
+                        <NativeSelect
+                            id="songbook-sidebyside"
+                            value={config.songbookSideBySide}
+                            onChange={(e) => updateConfig({ songbookSideBySide: e.target.value })}
+                        >
+                            <option value="">{t`None`}</option>
+                            {sideBySideLanguages.map((lang) => (
+                                <option key={lang} value={lang}>
+                                    {lang_name(lang)}
+                                </option>
+                            ))}
+                        </NativeSelect>
+                    </div>
 
-                        <Grid>
-                            <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                                <BoolSetting label={t`Include Chords?`} checked={config.wantChords} onChange={(v) => updateConfig({ wantChords: v })} />
-                                <BoolSetting
-                                    label={t`Include Front Page`}
-                                    checked={config.includeFrontPage}
-                                    onChange={(v) => updateConfig({ includeFrontPage: v })}
-                                />
-                                <BoolSetting label={t`Include Capo and Key`} checked={config.includeCapo} onChange={(v) => updateConfig({ includeCapo: v })} />
-                                <BoolSetting
-                                    label={t`Include Translation Source Title`}
-                                    checked={config.includeTranslationSource}
-                                    onChange={(v) => updateConfig({ includeTranslationSource: v })}
-                                />
-                                <BoolSetting
-                                    label={t`Include Song Sources and Numbers`}
-                                    checked={config.includeSources}
-                                    onChange={(v) => updateConfig({ includeSources: v })}
-                                />
-                                <BoolSetting
-                                    label={t`Include Index of Translation Source Songs`}
-                                    checked={config.includeTranslationSourceIndex}
-                                    onChange={(v) => updateConfig({ includeTranslationSourceIndex: v })}
-                                />
-                                <BoolSetting
-                                    label={t`Include Index of Song Keys`}
-                                    checked={config.includeKeyIndex}
-                                    onChange={(v) => updateConfig({ includeKeyIndex: v })}
-                                />
-                                <BoolSetting label={t`Include Albums`} checked={config.includeAlbums} onChange={(v) => updateConfig({ includeAlbums: v })} />
-                                <BoolSetting
-                                    label={t`Include Scripture References`}
-                                    checked={config.includeSrefs}
-                                    onChange={(v) => updateConfig({ includeSrefs: v })}
-                                />
-                                <BoolSetting label={t`Include Authors`} checked={config.includeAuthors} onChange={(v) => updateConfig({ includeAuthors: v })} />
-                                <BoolSetting label={t`Include song IDs`} checked={config.includeId} onChange={(v) => updateConfig({ includeId: v })} />
-                            </Box>
-                        </Grid>
-                    </Grid>
-                </Grid>
+                    <div className="print-songbook-checkboxes">
+                        <BoolSetting label={t`Include Chords?`} checked={config.wantChords} onChange={(v) => updateConfig({ wantChords: v })} />
+                        <BoolSetting label={t`Include Front Page`} checked={config.includeFrontPage} onChange={(v) => updateConfig({ includeFrontPage: v })} />
+                        <BoolSetting label={t`Include Capo and Key`} checked={config.includeCapo} onChange={(v) => updateConfig({ includeCapo: v })} />
+                        <BoolSetting
+                            label={t`Include Translation Source Title`}
+                            checked={config.includeTranslationSource}
+                            onChange={(v) => updateConfig({ includeTranslationSource: v })}
+                        />
+                        <BoolSetting
+                            label={t`Include Song Sources and Numbers`}
+                            checked={config.includeSources}
+                            onChange={(v) => updateConfig({ includeSources: v })}
+                        />
+                        <BoolSetting
+                            label={t`Include Index of Translation Source Songs`}
+                            checked={config.includeTranslationSourceIndex}
+                            onChange={(v) => updateConfig({ includeTranslationSourceIndex: v })}
+                        />
+                        <BoolSetting
+                            label={t`Include Index of Song Keys`}
+                            checked={config.includeKeyIndex}
+                            onChange={(v) => updateConfig({ includeKeyIndex: v })}
+                        />
+                        <BoolSetting label={t`Include Albums`} checked={config.includeAlbums} onChange={(v) => updateConfig({ includeAlbums: v })} />
+                        <BoolSetting
+                            label={t`Include Scripture References`}
+                            checked={config.includeSrefs}
+                            onChange={(v) => updateConfig({ includeSrefs: v })}
+                        />
+                        <BoolSetting label={t`Include Authors`} checked={config.includeAuthors} onChange={(v) => updateConfig({ includeAuthors: v })} />
+                        <BoolSetting label={t`Include song IDs`} checked={config.includeId} onChange={(v) => updateConfig({ includeId: v })} />
+                    </div>
+                </div>
 
-                <Grid size={{ xs: 12, md: 7 }}>
-                    <Box
-                        sx={{
-                            position: 'relative',
-                            height: { xs: 'auto', md: 'calc(100dvh - 130px)' },
-                        }}
-                    >
+                <div className="print-songbook-viewer-column">
+                    <div className="print-songbook-viewer-wrap">
                         <iframe
                             key={iframeKey}
                             ref={iframeRef}
                             id="songbook-viewer-iframe"
                             src="songbook-viewer.html"
                             title={t`Print Songbook`}
-                            style={{
-                                width: '100%',
-                                height: '100%',
-                                minHeight: '70vh',
-                                border: `1px solid ${theme.palette.border.main}`,
-                            }}
+                            className="print-songbook-iframe"
                             onLoad={() => setIframeReady(true)}
                         />
                         {loadState === 'loading' && (
-                            <Box
-                                sx={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    display: 'flex',
-                                    justifyContent: 'center',
-                                    alignItems: 'center',
-                                }}
-                            >
+                            <div className="print-songbook-overlay">
                                 <CircularProgress />
-                            </Box>
+                            </div>
                         )}
                         {loadState === 'empty' && (
-                            <Box
-                                sx={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    display: 'flex',
-                                    justifyContent: 'center',
-                                    alignItems: 'center',
-                                    p: 2,
-                                }}
-                            >
-                                <Typography>{t`No songs currently in book. Please drag a song from the list into this area to add.`}</Typography>
-                            </Box>
+                            <div className="print-songbook-overlay">
+                                <p>{t`No songs currently in book. Please drag a song from the list into this area to add.`}</p>
+                            </div>
                         )}
                         {loadState === 'error' && (
-                            <Box
-                                sx={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    justifyContent: 'center',
-                                    alignItems: 'center',
-                                    p: 2,
-                                    gap: 2,
-                                }}
-                            >
+                            <div className="print-songbook-overlay column">
                                 <Alert severity="error">{t`Database update failed, please check your internet connection`}</Alert>
                                 <Button variant="contained" onClick={() => setLoadAttempt((a) => a + 1)}>
                                     {t`Retry`}
                                 </Button>
-                            </Box>
+                            </div>
                         )}
                         {iframeError && loadState !== 'loading' ? (
-                            <Box
-                                sx={{
-                                    position: 'absolute',
-                                    top: 0,
-                                    left: 0,
-                                    right: 0,
-                                    bottom: 0,
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    justifyContent: 'center',
-                                    alignItems: 'center',
-                                    p: 2,
-                                    gap: 2,
-                                    backgroundColor: 'background.default',
-                                }}
-                            >
+                            <div className="print-songbook-overlay column error-overlay">
                                 <Alert severity="error">{t`Database update failed, please check your internet connection`}</Alert>
                                 <Button
                                     variant="contained"
@@ -465,12 +378,12 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                                 >
                                     {t`Retry`}
                                 </Button>
-                            </Box>
+                            </div>
                         ) : null}
-                    </Box>
-                </Grid>
-            </Grid>
-        </Box>
+                    </div>
+                </div>
+            </div>
+        </div>
     );
 };
 

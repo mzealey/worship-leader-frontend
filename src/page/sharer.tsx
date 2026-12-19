@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
+import { Button, DialogContentText, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { DialogTitleWithClose } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
 import * as Icon from '../component/icons';
 import { LockScreen } from '../component/lock-screen';
 import { send_ui_notification } from '../component/notify';
@@ -153,104 +153,98 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
     //$('#share-facebook').attr('href', 'https://www.facebook.com/dialog/share?' + generate_search_params({ display: 'popup', href: url }) );
 
     return (
-        <Dialog open={!closed} onClose={closeNoShare}>
-            <DialogTitleWithClose handleClose={closeNoShare}>{t`Share`}</DialogTitleWithClose>
-            <DialogContent>
-                <DialogContentText>{t`How do you want to share this?`}</DialogContentText>
+        <AppDialog open={!closed} onClose={closeNoShare} title={t`Share`} actions={<Button onClick={closeNoShare}>{t`Cancel`}</Button>}>
+            <DialogContentText>{t`How do you want to share this?`}</DialogContentText>
 
-                <List>
-                    <ListItem disablePadding>
-                        <ListItemButton
-                            nativeButton={false}
-                            component="a"
-                            target="_blank"
-                            onClick={closeWithShare}
-                            rel="noopener noreferrer"
-                            data-action="share/whatsapp/share"
-                            href={'https://wa.me/?' + generate_search_params({ text: urlAndMsg })}
-                        >
-                            <ListItemIcon>
-                                <Icon.ShareWhatsApp />
-                            </ListItemIcon>
-                            <ListItemText primary={t`WhatsApp`} />
-                        </ListItemButton>
-                    </ListItem>
+            <List>
+                <ListItem disablePadding>
+                    <ListItemButton
+                        nativeButton={false}
+                        component="a"
+                        target="_blank"
+                        onClick={closeWithShare}
+                        rel="noopener noreferrer"
+                        data-action="share/whatsapp/share"
+                        href={'https://wa.me/?' + generate_search_params({ text: urlAndMsg })}
+                    >
+                        <ListItemIcon>
+                            <Icon.ShareWhatsApp />
+                        </ListItemIcon>
+                        <ListItemText primary={t`WhatsApp`} />
+                    </ListItemButton>
+                </ListItem>
 
-                    <ListItem disablePadding>
-                        <ListItemButton nativeButton={false} onClick={handleCopyLink}>
-                            <ListItemIcon>
-                                <Icon.Copy />
-                            </ListItemIcon>
-                            <ListItemText primary="Copy Link" />
-                        </ListItemButton>
-                    </ListItem>
+                <ListItem disablePadding>
+                    <ListItemButton nativeButton={false} onClick={handleCopyLink}>
+                        <ListItemIcon>
+                            <Icon.Copy />
+                        </ListItemIcon>
+                        <ListItemText primary="Copy Link" />
+                    </ListItemButton>
+                </ListItem>
 
-                    <ListItem disablePadding>
-                        <ListItemButton
-                            nativeButton={false}
-                            component="a"
-                            onClick={closeWithShare}
-                            href={'mailto:?' + generate_search_params({ subject: displaySubject, body: displayUrl })}
-                        >
-                            <ListItemIcon>
-                                <Icon.ShareEmail />
-                            </ListItemIcon>
-                            <ListItemText primary={t`Email`} />
-                        </ListItemButton>
-                    </ListItem>
+                <ListItem disablePadding>
+                    <ListItemButton
+                        nativeButton={false}
+                        component="a"
+                        onClick={closeWithShare}
+                        href={'mailto:?' + generate_search_params({ subject: displaySubject, body: displayUrl })}
+                    >
+                        <ListItemIcon>
+                            <Icon.ShareEmail />
+                        </ListItemIcon>
+                        <ListItemText primary={t`Email`} />
+                    </ListItemButton>
+                </ListItem>
 
-                    <ListItem disablePadding>
-                        <ListItemButton
-                            nativeButton={false}
-                            component="a"
-                            target="_blank"
-                            onClick={closeWithShare}
-                            rel="noopener noreferrer"
-                            href={'https://www.facebook.com/sharer/sharer.php?' + generate_search_params({ u: displayUrl, caption: t`Worship Leader` })}
-                        >
-                            <ListItemIcon>
-                                <Icon.ShareFacebook />
-                            </ListItemIcon>
-                            <ListItemText primary={t`Facebook`} />
-                        </ListItemButton>
-                    </ListItem>
+                <ListItem disablePadding>
+                    <ListItemButton
+                        nativeButton={false}
+                        component="a"
+                        target="_blank"
+                        onClick={closeWithShare}
+                        rel="noopener noreferrer"
+                        href={'https://www.facebook.com/sharer/sharer.php?' + generate_search_params({ u: displayUrl, caption: t`Worship Leader` })}
+                    >
+                        <ListItemIcon>
+                            <Icon.ShareFacebook />
+                        </ListItemIcon>
+                        <ListItemText primary={t`Facebook`} />
+                    </ListItemButton>
+                </ListItem>
 
-                    {is_mobile_browser() && (
-                        <ListItem disablePadding>
-                            <ListItemButton
-                                nativeButton={false}
-                                component="a"
-                                onClick={closeWithShare}
-                                href={'sms:?' + generate_search_params({ body: urlAndMsg })}
-                            >
-                                <ListItemIcon>
-                                    <Icon.ShareSMS />
-                                </ListItemIcon>
-                                <ListItemText primary={t`SMS`} />
-                            </ListItemButton>
-                        </ListItem>
-                    )}
-
+                {is_mobile_browser() && (
                     <ListItem disablePadding>
                         <ListItemButton
                             nativeButton={false}
                             component="a"
                             onClick={closeWithShare}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            href={'https://vk.com/share.php?' + generate_search_params({ url: displayUrl, title: displaySubject })}
+                            href={'sms:?' + generate_search_params({ body: urlAndMsg })}
                         >
                             <ListItemIcon>
-                                <Icon.ShareVK />
+                                <Icon.ShareSMS />
                             </ListItemIcon>
-                            <ListItemText primary={t`VK`} />
+                            <ListItemText primary={t`SMS`} />
                         </ListItemButton>
                     </ListItem>
-                </List>
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={closeNoShare}>{t`Cancel`}</Button>
-            </DialogActions>
-        </Dialog>
+                )}
+
+                <ListItem disablePadding>
+                    <ListItemButton
+                        nativeButton={false}
+                        component="a"
+                        onClick={closeWithShare}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={'https://vk.com/share.php?' + generate_search_params({ url: displayUrl, title: displaySubject })}
+                    >
+                        <ListItemIcon>
+                            <Icon.ShareVK />
+                        </ListItemIcon>
+                        <ListItemText primary={t`VK`} />
+                    </ListItemButton>
+                </ListItem>
+            </List>
+        </AppDialog>
     );
 };

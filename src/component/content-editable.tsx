@@ -1,4 +1,3 @@
-import { Box } from '@mui/material';
 import { useEffect, useRef } from 'react';
 
 interface ContentEditableProps {
@@ -68,19 +67,5 @@ export const ContentEditable = ({ content, onChange, autofocus }: ContentEditabl
         }
     };
 
-    return (
-        <Box
-            component="pre"
-            ref={onRef}
-            onPaste={onPaste}
-            onInput={emitChange}
-            onBlur={emitChange}
-            contentEditable
-            sx={{
-                userSelect: 'text',
-                cursor: 'text',
-                fontFamily: '"Deja Vu Sans Mono", "Droid Sans Mono", "Monaco", "Courier New", Courier, mono, monospace',
-            }}
-        />
-    );
+    return <pre className="content-editable" ref={onRef} onPaste={onPaste} onInput={emitChange} onBlur={emitChange} contentEditable />;
 };

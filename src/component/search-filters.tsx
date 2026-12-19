@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { Button, ButtonGroup, FormControl, Grid, InputBase, NativeSelect } from '@mui/material';
+import { Button, ButtonGroup, FormControl, InputBase, NativeSelect } from '@mui/material';
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { DelayedDBInput } from '../component/delayed-db-input';
@@ -13,20 +14,17 @@ import { get_meta_db, type MetaDb } from '../meta-db';
 import { PageSourceSelect } from '../page/source-select';
 import { PageTagSelect } from '../page/tag_select';
 import * as Icon from './icons';
-import { Theme } from './theme';
 
 type SourceInfo = {
     id: number;
     name: string;
 };
 
-const FilterGridItem = ({ children, thin }: { children: ReactNode; thin?: boolean }) => (
-    <Grid size={thin ? { xs: 12 } : { xs: 12, sm: 6, md: 4 }}>{children}</Grid>
-);
+const FilterGridItem = ({ children }: { children: ReactNode; thin?: boolean }) => <div className="filter-item">{children}</div>;
 
 const FilterSelect = (props: React.ComponentProps<typeof NativeSelect>) => (
-    <FormControl fullWidth>
-        <NativeSelect input={<InputBase />} inputProps={{ style: { textAlign: 'center' } }} {...props} />
+    <FormControl fullWidth className={clsx('filter-select', props.className)}>
+        <NativeSelect input={<InputBase />} {...props} />
     </FormControl>
 );
 
@@ -45,12 +43,10 @@ const TagsButtonGroup = ({
 }) => {
     return (
         <>
-            <ButtonGroup variant="text">
-                <Button sx={(theme) => ({ color: theme.palette.text.link, flexGrow: 1 })} onClick={onOpen}>
-                    {text}
-                </Button>
+            <ButtonGroup variant="text" className="tags-group">
+                <Button onClick={onOpen}>{text}</Button>
                 {hasSelection ? (
-                    <Button aria-label={t`Clear text`} title={t`Clear text`} sx={(theme) => ({ color: theme.palette.text.link })} onClick={onClear}>
+                    <Button aria-label={t`Clear text`} title={t`Clear text`} className="tags-clear" onClick={onClear}>
                         <Icon.Clear />
                     </Button>
                 ) : null}
@@ -130,7 +126,7 @@ export function SearchFilters(props: SearchFiltersProps) {
     }
 
     return (
-        <Grid container spacing={1} style={{ marginTop: 4 }}>
+        <div className={clsx('search-filters', thin && 'thin')}>
             <FilterGridItem thin={thin}>
                 <FilterSelect
                     title={t`Sort Order: Default`}
@@ -156,7 +152,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                 <FilterSelect
                     title={t`Choose Song Languages`}
                     value={filters.lang || 'all'}
-                    sx={filters.lang && filters.lang != 'all' ? { backgroundColor: 'blue' } : {}}
+                    className={clsx('filter-select-language', filters.lang && filters.lang != 'all' && 'has-selection')}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
                         updateFilter({ lang: e.target.value });
                     }}
@@ -182,9 +178,9 @@ export function SearchFilters(props: SearchFiltersProps) {
                     onClear={() => resetTags()}
                     dialog={
                         show_tag_selector ? (
-                            <Theme section="Base">
+                            <div className="theme-base-dialog">
                                 <PageTagSelect onClose={() => setShowTagSelector(false)} />
-                            </Theme>
+                            </div>
                         ) : null
                     }
                 />
@@ -202,9 +198,9 @@ export function SearchFilters(props: SearchFiltersProps) {
                     onClear={() => resetSources()}
                     dialog={
                         show_source_selector ? (
-                            <Theme section="Base">
+                            <div>
                                 <PageSourceSelect onClose={() => setShowSourceSelector(false)} />
-                            </Theme>
+                            </div>
                         ) : null
                     }
                 />
@@ -239,6 +235,6 @@ export function SearchFilters(props: SearchFiltersProps) {
                     </TristateCheckbox>
                 </FilterGridItem>
             )}
-        </Grid>
+        </div>
     );
 }

@@ -44,7 +44,7 @@ interface SetListItemProps {
     divider?: boolean;
 }
 
-const SetListItem = ({ withActions, set, ...props }: SetListItemProps) => {
+const SetListItem = ({ withActions, set, divider, ...props }: SetListItemProps) => {
     const [showDelete, setShowDelete] = useState(false);
     const [showRename, setShowRename] = useState(false);
 
@@ -53,8 +53,8 @@ const SetListItem = ({ withActions, set, ...props }: SetListItemProps) => {
             {showDelete ? <PageSetDelete set_id={set.id} onClose={() => setShowDelete(false)} /> : null}
             {showRename ? <PageSetRename set_id={set.id} onClose={() => setShowRename(false)} /> : null}
 
-            <ListItem key={set.id} disablePadding>
-                <ListItemButton nativeButton={false} component={Link} to={`/set-view/${set.id}`} {...props}>
+            <ListItem key={set.id} disablePadding divider={divider} className="set-list-item">
+                <ListItemButton nativeButton={false} component={Link} to={`/set-view/${set.id}`} className="set-list-link" {...props}>
                     <ListItemText
                         primary={
                             <span>
@@ -62,24 +62,24 @@ const SetListItem = ({ withActions, set, ...props }: SetListItemProps) => {
                             </span>
                         }
                     />
-
-                    <ListItemSecondaryAction style={{ right: 0 }}>
-                        {set.total}
-                        {withActions ? (
-                            <span style={{ marginLeft: 12 }}>
-                                {!set.ro && (
-                                    <IconButton onClick={() => setShowRename(true)} title={t`Rename Set`}>
-                                        <Icon.Rename />
-                                    </IconButton>
-                                )}
-
-                                <IconButton onClick={() => setShowDelete(true)} title={t`Delete`}>
-                                    <Icon.Delete />
-                                </IconButton>
-                            </span>
-                        ) : null}
-                    </ListItemSecondaryAction>
                 </ListItemButton>
+
+                <ListItemSecondaryAction className="set-list-actions">
+                    <span className="set-list-total">{set.total}</span>
+                    {withActions ? (
+                        <span className="set-list-buttons">
+                            {!set.ro && (
+                                <IconButton onClick={() => setShowRename(true)} title={t`Rename Set`} aria-label={t`Rename Set`}>
+                                    <Icon.Rename />
+                                </IconButton>
+                            )}
+
+                            <IconButton onClick={() => setShowDelete(true)} title={t`Delete`} aria-label={t`Delete`}>
+                                <Icon.Delete />
+                            </IconButton>
+                        </span>
+                    ) : null}
+                </ListItemSecondaryAction>
             </ListItem>
         </Fragment>
     );

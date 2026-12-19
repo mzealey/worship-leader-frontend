@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { Box, Button, ButtonGroup, useTheme } from '@mui/material';
+import { Button, ButtonGroup } from '@mui/material';
+import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
@@ -31,6 +32,7 @@ export const useLastButtonHandler = create<LastButtonHandlerStore>((set) => ({
 
 const MOBILE_BOTTOM_HEIGHT = 50;
 const DESKTOP_HEADER_HEIGHT = 60;
+const MOBILE_MEDIA_QUERY = '(max-width: 599.95px)';
 
 interface TopButtonProps extends Omit<React.ComponentProps<typeof Button>, 'component'> {
     children: React.ReactNode;
@@ -45,41 +47,36 @@ function TopButton({ children, to, ...props }: TopButtonProps) {
         buttonProps.color = 'primary';
     }
     return (
-        <Button nativeButton={false} component={Link} to={to} sx={{ mx: 1 }} {...buttonProps}>
+        <Button nativeButton={false} component={Link} to={to} className="top-button" {...buttonProps}>
             {children}
         </Button>
     );
 }
 
 interface BottomButtonProps extends Omit<React.ComponentProps<typeof Button>, 'component'> {
-    to?: string;
+    to: string;
     icon: ComponentType<SvgIconProps>;
     scaleSize?: number;
     title?: string;
 }
 
-function BottomButton({ to, icon: ThisIcon, scaleSize = 1, ...props }: BottomButtonProps) {
+function BottomButton({ to, icon: ThisIcon, scaleSize = 1, title, ...props }: BottomButtonProps) {
     const location = useLocation();
-    const isActive = to && location.pathname == to;
-    const buttonProps: Record<string, unknown> = { ...props };
-    if (to) buttonProps.component = Link;
+    const isActive = location.pathname == to;
+    const style = { '--icon-scale': scaleSize } as React.CSSProperties;
 
     return (
-        <Button nativeButton={false} component={Link} to={to} {...buttonProps}>
-            <Box
-                component={ThisIcon}
-                sx={{
-                    fontSize: scaleSize * 24,
-                    opacity: 0.5,
-                    transition: 'opacity 0.5s linear, transform 0.5s linear',
-                    transform: 'scale(1)',
-                    willChange: 'transform',
-                    ...(isActive && {
-                        opacity: 1,
-                        transform: 'scale(1.5)',
-                    }),
-                }}
-            />
+        <Button
+            nativeButton={false}
+            component={Link}
+            to={to}
+            title={title}
+            aria-label={title}
+            className={clsx('bottom-button', isActive && 'active')}
+            style={style}
+            {...props}
+        >
+            <ThisIcon className="bottom-icon" />
         </Button>
     );
 }
@@ -90,41 +87,29 @@ export interface PagesContainerProps {
 }
 
 export function PagesContainer({ children }: PagesContainerProps) {
-    const theme = useTheme();
     const { handler: lastButtonHandler } = useLastButtonHandler();
 
     const [desktop_mode, setDesktopMode] = useState(false);
 
     const resetPagePadding = usePagePadding((s) => s.reset);
     useEffect(() => {
-        const watcher = match_media_watcher(theme.breakpoints.down('sm'), (e: MediaQueryListEvent | MediaQueryList) => {
+        const watcher = match_media_watcher(MOBILE_MEDIA_QUERY, (e: MediaQueryListEvent | MediaQueryList) => {
             setDesktopMode(!e.matches);
             resetPagePadding(e.matches ? { bottom: MOBILE_BOTTOM_HEIGHT } : { top: DESKTOP_HEADER_HEIGHT });
         });
 
         return watcher?.unsubscribe;
-    }, [theme, resetPagePadding]);
+    }, [resetPagePadding]);
 
     return (
-        <Fragment>
+        <div className="pages-container">
             {desktop_mode ? (
                 <Fragment>
-                    <Box
-                        sx={(theme) => ({
-                            position: 'fixed',
-                            display: 'flex',
-                            alignItems: 'center',
-                            displayPrint: 'none',
-                            zIndex: theme.zIndex.appBar,
-                            height: DESKTOP_HEADER_HEIGHT,
-                            width: '100%',
-                            backgroundColor: theme.palette.background.default,
-                        })}
-                    >
-                        <Box component={Link} to="/" sx={{ display: 'flex' }} style={{ cursor: 'pointer' }}>
-                            <Icon.Logo color="primary" style={{ width: 'auto', height: 36, marginLeft: 30 }} />
-                        </Box>
-                        <Box sx={{ display: 'inline', marginLeft: 'auto' }}>
+                    <header className="desktop-header">
+                        <Link to="/" className="desktop-logo" aria-label={t`Song list`}>
+                            <Icon.Logo color="primary" />
+                        </Link>
+                        <div className="desktop-nav">
                             <Theme section="Top">
                                 <TopButton to="/" startIcon={<Icon.List />}>
                                     {t`Song list`}
@@ -139,9 +124,9 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                     {t`Submit New Song`}
                                 </TopButton>
                             </Theme>
-                        </Box>
-                    </Box>
-                    <Box sx={{ displayPrint: 'none' }} style={{ height: DESKTOP_HEADER_HEIGHT }} />
+                        </div>
+                    </header>
+                    <div className="desktop-header-spacer" />
                 </Fragment>
             ) : null}
 
@@ -150,22 +135,13 @@ export function PagesContainer({ children }: PagesContainerProps) {
 
             {!desktop_mode && (
                 <Fragment>
-                    <Box sx={{ displayPrint: 'none' }} style={{ height: MOBILE_BOTTOM_HEIGHT }} />
-                    <Box
-                        sx={(theme) => ({
-                            position: 'fixed',
-                            displayPrint: 'none',
-                            zIndex: theme.zIndex.modal + 1,
-                            bottom: 0,
-                            height: MOBILE_BOTTOM_HEIGHT,
-                            width: '100%',
-                        })}
-                    >
+                    <div className="mobile-bottom-spacer" />
+                    <nav className="mobile-bottom-nav">
                         <Theme section="Bottom">
-                            <ButtonGroup fullWidth variant="contained" color="primary" sx={{ height: MOBILE_BOTTOM_HEIGHT }}>
+                            <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-bottom-buttons">
                                 <BottomButton to="/" title={t`Song list`} icon={Icon.List} />
                                 <BottomButton to="/set-list" title={t`Set List`} icon={Icon.Set} />
-                                <BottomButton to="/" scaleSize={1.6} icon={Icon.Logo} />
+                                <BottomButton to="/" title="Home" scaleSize={1.6} icon={Icon.Logo} />
                                 <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
                                 <BottomButton
                                     to={lastButtonHandler?.to || '/add-song'}
@@ -174,9 +150,9 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 />
                             </ButtonGroup>
                         </Theme>
-                    </Box>
+                    </nav>
                 </Fragment>
             )}
-        </Fragment>
+        </div>
     );
 }

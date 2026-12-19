@@ -213,6 +213,7 @@ msgstr "Idioma de la App"
 
 #: src/page/dialog-set-delete.tsx
 #: src/page/set-list.tsx
+#: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Eliminar"
 

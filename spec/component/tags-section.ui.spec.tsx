@@ -1,14 +1,12 @@
-import { ThemeProvider, createTheme } from '@mui/material';
+import { ThemeProvider } from '@mui/material';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Themes } from '../../src/themes';
+import { theme as mockTheme } from '../../src/themes';
 import { createSearchStoreMock } from '../helpers/mocks/db-search';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { createMetaDbMock } from '../helpers/mocks/meta-db';
-
-const mockTheme = createTheme(Themes.light.Base);
 
 let TagsSection: typeof import('../../src/component/tags-section').TagsSection;
 let mockUpdateTagFilter: ReturnType<typeof vi.fn>;

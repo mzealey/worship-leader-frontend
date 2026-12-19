@@ -150,7 +150,7 @@ export class OfflineWebSQLDB extends OfflineSQLiteDB {
             }
             return rows;
         } catch (msg) {
-            console.error('sql failed:', msg);
+            if (!/no such table/i.test(String(msg))) console.error('sql failed:', msg);
             throw { message: msg };
         }
     }

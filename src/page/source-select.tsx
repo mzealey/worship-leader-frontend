@@ -1,7 +1,8 @@
 import { t } from '@lingui/core/macro';
-import { Button, Dialog, DialogActions, DialogContent, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
+import { Button, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { DialogTitleWithClose, DropDownIcon, ListCheckbox } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
+import { DropDownIcon, ListCheckbox } from '../component/basic';
 import { DB, on_db_languages_update } from '../db';
 import { useSearchStore } from '../db-search';
 import { toggle_filter_source } from '../filter-sources';
@@ -76,16 +77,18 @@ export const PageSourceSelect = ({ onClose }: PageSourceSelectProps) => {
     }, []);
 
     return (
-        <Dialog open={!closed} onClose={handleClose} fullWidth maxWidth="sm">
-            <DialogTitleWithClose handleClose={handleClose}>{t`Choose Song Books`}</DialogTitleWithClose>
-            <DialogContent dividers>
-                {sorted_language_codes(Object.keys(sourceLangs)).map((lang) => (
-                    <SourceFilterSection key={lang} lang={lang} sources={sourceLangs[lang] ?? []} />
-                ))}
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={handleClose}>{t`Continue`}</Button>
-            </DialogActions>
-        </Dialog>
+        <AppDialog
+            open={!closed}
+            onClose={handleClose}
+            fullWidth
+            maxWidth="sm"
+            title={t`Choose Song Books`}
+            contentDividers
+            actions={<Button onClick={handleClose}>{t`Continue`}</Button>}
+        >
+            {sorted_language_codes(Object.keys(sourceLangs)).map((lang) => (
+                <SourceFilterSection key={lang} lang={lang} sources={sourceLangs[lang] ?? []} />
+            ))}
+        </AppDialog>
     );
 };

@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Box, Button, Typography } from '@mui/material';
+import { Button } from '@mui/material';
 import type { ErrorInfo, ReactNode } from 'react';
 import { Component } from 'react';
 import { send_error_report } from '../error-catcher';
@@ -43,60 +43,29 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     render() {
         if (this.state.hasError) {
             return (
-                <Box
-                    sx={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        minHeight: '100vh',
-                        px: 3,
-                        textAlign: 'center',
-                        gap: 3,
-                    }}
-                >
-                    <Icon.Logo color="primary" style={{ width: 'auto', height: 64 }} />
+                <div className="error-boundary">
+                    <Icon.Logo color="primary" className="error-logo" />
 
-                    <Typography variant="h4" component="h1">
-                        {t`Something Went Wrong`}
-                    </Typography>
+                    <h1>{t`Something Went Wrong`}</h1>
 
-                    <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 500 }}>
-                        {t`Something went wrong. Please try again, or reload the app if the problem persists.`}
-                    </Typography>
+                    <p className="error-message">{t`Something went wrong. Please try again, or reload the app if the problem persists.`}</p>
 
                     {DEBUG && this.state.error ? (
-                        <Box
-                            component="pre"
-                            sx={{
-                                maxWidth: 600,
-                                maxHeight: 200,
-                                overflow: 'auto',
-                                p: 2,
-                                bgcolor: 'background.paper',
-                                borderRadius: 1,
-                                border: 1,
-                                borderColor: 'divider',
-                                fontSize: '0.75rem',
-                                textAlign: 'left',
-                                whiteSpace: 'pre-wrap',
-                                wordBreak: 'break-word',
-                            }}
-                        >
+                        <pre className="error-stack">
                             {this.state.error.message}
                             {this.state.error.stack ? `\n\n${this.state.error.stack}` : null}
-                        </Box>
+                        </pre>
                     ) : null}
 
-                    <Box sx={{ display: 'flex', gap: 2 }}>
+                    <div className="error-actions">
                         <Button variant="contained" onClick={this.handleRetry}>
                             {t`Retry`}
                         </Button>
                         <Button variant="outlined" onClick={this.handleReload}>
                             {t`Reload App`}
                         </Button>
-                    </Box>
-                </Box>
+                    </div>
+                </div>
             );
         }
 

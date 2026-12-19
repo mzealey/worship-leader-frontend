@@ -3,7 +3,7 @@ import { restrictToVerticalAxis, restrictToWindowEdges } from '@dnd-kit/modifier
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { t } from '@lingui/core/macro';
-import { Alert, Box, Button, CircularProgress, IconButton, List } from '@mui/material';
+import { Alert, Button, CircularProgress, IconButton, List } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ImageButton } from '../component/basic';
@@ -41,12 +41,12 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem }: SongListSortab
         <div ref={setNodeRef} style={style}>
             <SongListLink withStripe={index % 2 == 1} song={song} set_id={set?.id} noAddToSet>
                 {!set.ro && (
-                    <IconButton onClick={onDeleteItem} size="large">
+                    <IconButton onClick={onDeleteItem} size="large" title={t`Delete`} aria-label={t`Delete`}>
                         <Icon.Delete />
                     </IconButton>
                 )}
                 {!set.ro && (
-                    <IconButton title={t`Sort`} disableRipple style={{ cursor: 'move' }} size="large" {...attributes} {...listeners}>
+                    <IconButton title={t`Sort`} aria-label={t`Sort`} disableRipple style={{ cursor: 'move' }} size="large" {...attributes} {...listeners}>
                         <Icon.Drag />
                     </IconButton>
                 )}
@@ -106,7 +106,7 @@ const SetViewSortable = ({ songs, set, onSortEnd, onDeleteItem }: SetViewSortabl
                 removeDragPreventionStyle();
             }}
         >
-            <List disablePadding>
+            <List component="div" disablePadding>
                 <SortableContext strategy={verticalListSortingStrategy} items={songs}>
                     {songs.map((song, idx) => (
                         <SongListSortable id={song.id} key={song.id} index={idx} song={song} set={set} onDeleteItem={() => onDeleteItem(song.id)} />
@@ -209,23 +209,23 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
             <div>
                 <TopBar
                     before={
-                        <IconButton nativeButton={false} color="inherit" title={t`Back`} component={Link} to="/set-list" size="large">
+                        <IconButton nativeButton={false} color="inherit" title={t`Back`} aria-label={t`Back`} component={Link} to="/set-list" size="large">
                             <Icon.Back />
                         </IconButton>
                     }
                     title={t`Set`}
                 />
                 {isLoading ? (
-                    <Box sx={{ display: 'flex', justifyContent: 'center', p: 3 }}>
+                    <div className="set-view-loading">
                         <CircularProgress />
-                    </Box>
+                    </div>
                 ) : loadError ? (
-                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', p: 2, gap: 2 }}>
+                    <div className="set-view-error">
                         <Alert severity="error">{t`Database update failed, please check your internet connection`}</Alert>
                         <Button variant="contained" onClick={() => do_update(true)}>
                             {t`Retry`}
                         </Button>
-                    </Box>
+                    </div>
                 ) : null}
             </div>
         );
@@ -235,7 +235,7 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
         <div>
             <TopBar
                 before={
-                    <IconButton nativeButton={false} color="inherit" title={t`Back`} component={Link} to="/set-list" size="large">
+                    <IconButton nativeButton={false} color="inherit" title={t`Back`} aria-label={t`Back`} component={Link} to="/set-list" size="large">
                         <Icon.Back />
                     </IconButton>
                 }

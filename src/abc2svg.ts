@@ -6,13 +6,10 @@ import type { AbcRenderRequest, AbcRenderResult, AbcRenderer } from './abc2svg-r
 import { BUILD_TYPE } from './globals';
 import { timeout } from './util';
 
-// The below inlining is used to try to fix a cordova problem with inability to load workers via file:// protocol which
-// used to work but never should have. The true solution rather than inlining is to set cordova <content
-// src="https://localhost/index.html" /> but this will loose localStorage (ie set lists) which is probably more
-// important than this.
-//
-// TODO: This causes the entirety of abc2svg to be inlined into the main js file which is not great for size.
-import AbcWorker from './abc2svg.worker?worker&inline';
+// The worker is now emitted as a separate chunk so abc2svg is not part of the main bundle.
+// Note: Cordova builds need a proper http(s) origin (e.g. <content src="https://localhost/index.html" />)
+// for workers to load; the old inline worker was a workaround for file:// origins.
+import AbcWorker from './abc2svg.worker?worker';
 
 // Safari needs horrible hacks to make sound play. The standard AudioContext
 // play-on-click sets it to running but no sound comes unless you have already
@@ -62,6 +59,27 @@ let _can_do_worker = 'Worker' in window;
 type AbcErrorMsg = unknown;
 type AbcErrorReason = unknown;
 
+// play-1.js provides the Audio5 global used for sheet music playback. Loading it
+// lazily keeps it off the critical path for pages that don't show sheet music.
+let play_script_promise: Promise<void> | null = null;
+export function load_play_script(): Promise<void> {
+    if (typeof window.Audio5 === 'function') return Promise.resolve();
+    if (!play_script_promise) {
+        play_script_promise = new Promise<void>((resolve, reject) => {
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = 'play-1.js';
+            script.onload = () => resolve();
+            script.onerror = () => {
+                play_script_promise = null;
+                reject(new Error('Failed to load play-1.js'));
+            };
+            document.head.appendChild(script);
+        });
+    }
+    return play_script_promise;
+}
+
 export class ABC {
     private _current_audio: Float32Array[] = [];
     private _active_notes: Record<string, number> = {};
@@ -69,16 +87,29 @@ export class ABC {
     private on_instrument_loading: (loading: boolean) => void;
     private _last_play_pos = 0;
     private _playing = false;
+    private _audio_setup_done = false;
+    private _pending_play = false;
+    private _audio_setup_promise: Promise<boolean> | null = null;
     private _abc_play:
         | {
               play: (startIndex: number, endIndex: number, notes: Float32Array[]) => void;
               stop: () => void;
           }
-        | false;
+        | false = false;
 
     constructor(abc_set_note: (note_id: string, is_start: boolean) => void = () => {}, on_instrument_loading: (loading: boolean) => void = () => {}) {
         this.abc_set_note = abc_set_note || (() => {});
         this.on_instrument_loading = on_instrument_loading || (() => {});
+        this._setup_audio();
+    }
+
+    private _setup_audio(): boolean {
+        if (this._audio_setup_done) return !!this._abc_play;
+        if (typeof window.Audio5 !== 'function') {
+            this._abc_play = false;
+            return false;
+        }
+        this._audio_setup_done = true;
         this._abc_play = !window.Audio5({}).get_outputs()
             ? false
             : window.Audio5({
@@ -128,10 +159,32 @@ export class ABC {
                       else delete this._active_notes[noteKey];
                   },
               });
+        return !!this._abc_play;
+    }
+
+    private _ensure_audio(): Promise<boolean> {
+        if (this._setup_audio()) return Promise.resolve(true);
+        if (typeof window.Audio5 === 'function') return Promise.resolve(!!this._abc_play);
+        if (!this._audio_setup_promise) {
+            this._audio_setup_promise = load_play_script()
+                .then(() => this._setup_audio())
+                .catch(() => false);
+        }
+        return this._audio_setup_promise;
     }
 
     toggle_playing(play: boolean = !this._playing) {
-        if (!this._abc_play) return;
+        if (!this._abc_play) {
+            if (!play) return;
+            this._pending_play = true;
+            void this._ensure_audio().then((available) => {
+                if (available && this._pending_play) {
+                    this._pending_play = false;
+                    this.toggle_playing(true);
+                }
+            });
+            return;
+        }
 
         this._playing = play;
 

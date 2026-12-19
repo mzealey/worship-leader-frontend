@@ -43,10 +43,6 @@ export const try_load_sqlite_wasm = async (): Promise<SQLiteRemoteWorker> => {
     return db;
 };
 
-// Force this to run in the background at startup so that we don't lag on
-// waiting for it to load
-if (supports_browser_sqlite) try_load_sqlite_wasm();
-
 /* WASM SQLite3 implementation of the song database. With the obsoletion of
  * WebSQL this is the best route still available to us, and seems to be
  * generally performant and portable.
@@ -133,7 +129,8 @@ export class OfflineWASMDB extends OfflineSQLiteDB {
             //console.log(cmd, vars, 'returned', result);
             return result as T[];
         } catch (err) {
-            console.error('sql failed:', err);
+            // A fresh database has no tables yet; this is expected during startup.
+            if (!/no such table/i.test(String(err))) console.error('sql failed:', err);
             throw err;
         }
     }

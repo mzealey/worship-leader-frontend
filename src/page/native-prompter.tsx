@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
-import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@mui/material';
+import { Button, DialogContentText } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
-import { DialogTitleWithClose } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
 import { BUILD_TYPE, get_client_type } from '../globals';
 import { get_deferred_install_prompt, subscribe_install_prompt, type BeforeInstallPromptEvent } from '../install-prompt';
 
@@ -73,17 +73,20 @@ export const PageNativePrompter = ({ onClose }: { onClose?: () => void }) => {
     }
 
     return (
-        <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t`Native App Available`}</DialogTitleWithClose>
-            <DialogContent>
-                <DialogContentText>{t`You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?`}</DialogContentText>
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={handleClose}>{t`Continue`}</Button>
-                <Button color="primary" {...prompt}>
-                    {t`Download App`}
-                </Button>
-            </DialogActions>
-        </Dialog>
+        <AppDialog
+            open={!closed}
+            onClose={handleClose}
+            title={t`Native App Available`}
+            actions={
+                <>
+                    <Button onClick={handleClose}>{t`Continue`}</Button>
+                    <Button color="primary" {...prompt}>
+                        {t`Download App`}
+                    </Button>
+                </>
+            }
+        >
+            <DialogContentText>{t`You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?`}</DialogContentText>
+        </AppDialog>
     );
 };

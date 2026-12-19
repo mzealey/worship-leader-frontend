@@ -209,7 +209,7 @@ describe('SheetMusicDisplay', () => {
         await act(async () => {
             await Promise.resolve();
         });
-        const sheetBox = container.querySelectorAll('.MuiBox-root')[container.querySelectorAll('.MuiBox-root').length - 1];
+        const sheetBox = container.querySelector('.sheet-music')!;
         const touchStart = new Event('touchstart', { bubbles: true, cancelable: true });
         act(() => {
             sheetBox.dispatchEvent(touchStart);

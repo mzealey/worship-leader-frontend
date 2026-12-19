@@ -80,22 +80,10 @@ export const DownloadButton = ({ down_file_key, file, song, onDownload }: Downlo
         <IconButton
             size="small"
             color="primary"
-            className={clsx(active && 'active', loading && 'loading')}
+            className={clsx('download-button', active && 'active', loading && 'loading')}
             title={t`Download`}
+            aria-label={t`Download`}
             onClick={download}
-            sx={(theme) => ({
-                '&.active': {
-                    color: theme.palette.secondary.main,
-                },
-                '&.loading': {
-                    animation: 'loading 2s linear infinite',
-                },
-                '@keyframes loading': {
-                    '0%': { color: theme.palette.primary.main },
-                    '50%': { color: theme.palette.secondary.main },
-                    '100%': { color: theme.palette.primary.main },
-                },
-            })}
         >
             {file.download_path ? <Link /> : <Download />}
         </IconButton>

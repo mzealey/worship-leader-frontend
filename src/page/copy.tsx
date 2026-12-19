@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
-import { Button, Dialog, DialogActions, DialogContent } from '@mui/material';
+import { Button } from '@mui/material';
 import { useState } from 'react';
-import { DialogTitleWithClose } from '../component/basic';
+import { AppDialog } from '../component/app-dialog';
 import { ContentEditable } from '../component/content-editable';
 
 import type { Song } from '../song';
@@ -19,16 +19,17 @@ export const PageCopyTextarea = ({ song, onClose }: PageCopyTextareaProps) => {
     const [type, setType] = useState('chords');
 
     return (
-        <Dialog open={!closed} onClose={handleClose} fullWidth maxWidth="md">
-            <DialogTitleWithClose handleClose={handleClose}>{t`Copy Song`}</DialogTitleWithClose>
-            <DialogContent>
-                <EditTypeChooser onChange={(newType: string) => setType(newType)} format={type} />
+        <AppDialog
+            open={!closed}
+            onClose={handleClose}
+            fullWidth
+            maxWidth="md"
+            title={t`Copy Song`}
+            actions={<Button onClick={handleClose}>{t`Cancel`}</Button>}
+        >
+            <EditTypeChooser onChange={(newType: string) => setType(newType)} format={type} />
 
-                <ContentEditable content={convert_to_pre(song.songxml, type === 'opensong', true)} />
-            </DialogContent>
-            <DialogActions>
-                <Button onClick={handleClose}>{t`Cancel`}</Button>
-            </DialogActions>
-        </Dialog>
+            <ContentEditable content={convert_to_pre(song.songxml, type === 'opensong', true)} />
+        </AppDialog>
     );
 };

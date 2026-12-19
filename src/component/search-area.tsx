@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { Box, IconButton, InputAdornment } from '@mui/material';
+import { IconButton, InputAdornment } from '@mui/material';
+import clsx from 'clsx';
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router';
 import { create } from 'zustand';
@@ -94,12 +95,7 @@ function SearchAreaBase(props: SearchAreaProps) {
     };
 
     return (
-        <Box
-            sx={(theme) => ({
-                background: theme.palette.background.gradient,
-                px: 1.25,
-            })}
-        >
+        <div className="search-area">
             {redirect ? <Navigate {...redirect} /> : null}
             <DelayedDBInput
                 placeholder={t`Search by title, phrase or song number`}
@@ -118,21 +114,9 @@ function SearchAreaBase(props: SearchAreaProps) {
                         onClick={toggleDropdown}
                         color="inherit"
                         title={t`Show more search options`}
+                        aria-label={t`Show more search options`}
                         size="small"
-                        sx={
-                            has_custom_value
-                                ? {
-                                      backgroundColor: 'rgba(255, 255, 255, 0.15)',
-                                      animation: 'filter_pulse 2s ease-in-out infinite',
-                                      '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.35)', animation: 'none' },
-                                      '@keyframes filter_pulse': {
-                                          '0%': { backgroundColor: 'rgba(255, 255, 255, 0.1)' },
-                                          '50%': { backgroundColor: 'rgba(255, 255, 255, 0.3)' },
-                                          '100%': { backgroundColor: 'rgba(255, 255, 255, 0.1)' },
-                                      },
-                                  }
-                                : undefined
-                        }
+                        className={clsx('search-options-btn', has_custom_value && 'has-custom-value')}
                     >
                         <DropDownIcon collapsed={!show_dropdown} />
                     </IconButton>
@@ -140,7 +124,7 @@ function SearchAreaBase(props: SearchAreaProps) {
             />
 
             {show_dropdown ? <SearchFilters thin={thin} /> : null}
-        </Box>
+        </div>
     );
 }
 

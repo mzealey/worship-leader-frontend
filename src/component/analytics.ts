@@ -4,7 +4,8 @@ import { useLocation } from 'react-router';
 import { BUILD_TYPE, DEBUG } from '../globals';
 
 type TrackerProps = PropsWithChildren<unknown>;
-type GaArgs = unknown[];
+
+const GA_MEASUREMENT_ID = 'G-GV9FDRPHKZ';
 
 // Map React routes to the page paths used by the old JQM app so existing
 // analytics reports keep the same page dimensions.
@@ -25,11 +26,8 @@ export function get_analytics_path(pathname: string): string {
 
 let _GATracker: (props: TrackerProps) => ReactNode;
 if (BUILD_TYPE == 'www') {
-    delete window.ga; // in case has already been polluted by something
-
     _GATracker = function GATrackerWrapper({ children }: TrackerProps) {
         const location = useLocation();
-        const gaRef = useRef<((...args: GaArgs) => void) | null>(() => {});
         const lastLocationRef = useRef<string | null>(null);
         const analytics_path = get_analytics_path(location.pathname);
 
@@ -39,37 +37,25 @@ if (BUILD_TYPE == 'www') {
             if (DEBUG) {
                 console.log('sending ga for', path);
             } else {
-                gaRef.current?.('set', 'page', path);
-                gaRef.current?.('send', 'pageview');
+                window.gtag?.('event', 'page_view', { page_path: path });
             }
         };
 
         const loadGA = () => {
-            // TODO: Should be a better way to bind to just the local scope rather than
-            // requiring window.ga
-            (function (i: unknown, s: unknown, o: unknown, g: unknown, r: unknown, a?: unknown, m?: unknown) {
-                const win = i as Window & { GoogleAnalyticsObject: unknown; [key: string]: unknown };
-                const doc = s as Document;
-                const scriptStr = o as string;
-                const gaStr = r as string;
-                win['GoogleAnalyticsObject'] = gaStr;
-                // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                ((win[gaStr] =
-                    win[gaStr] ||
-                    function () {
-                        ((win[gaStr] as any).q = (win[gaStr] as any).q || []).push(arguments);
-                    }),
-                    ((win[gaStr] as any).l = 1 * (new Date() as unknown as number)));
-                // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                ((a = doc.createElement(scriptStr)), (m = doc.getElementsByTagName(scriptStr)[0]));
-                const scriptElem = a as HTMLScriptElement;
-                scriptElem.async = true;
-                scriptElem.src = g as string;
-                (m as HTMLElement).parentNode!.insertBefore(scriptElem, m as HTMLElement);
-            })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function gtag() {
+                // GA4 expects the Arguments object pushed into dataLayer
 
-            gaRef.current = window.ga;
-            gaRef.current?.('create', 'UA-104898800-1', 'auto');
+                window.dataLayer.push(arguments);
+            };
+            window.gtag('js', new Date());
+            window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
+
+            const script = document.createElement('script');
+            script.async = true;
+            script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+            document.head.appendChild(script);
+
             sendLocation(analytics_path);
         };
 

@@ -29,6 +29,9 @@ interface Window {
     DB_API: any;
     kill_db: any;
     switch_db_api: any;
+    ga?: any;
+    gtag?: (...args: unknown[]) => void;
+    dataLayer: unknown[];
     event_socket: any;
     firsttime?: boolean;
 

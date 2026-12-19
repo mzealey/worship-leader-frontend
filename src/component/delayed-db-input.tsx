@@ -55,7 +55,7 @@ export const SearchInput = ({ onChange, endAdornment, value, ...props }: SearchI
             endAdornment={
                 <InputAdornment position="end">
                     {curValue.length > 0 && (
-                        <IconButton onClick={clearSearch} title={t`Clear text`} size="small">
+                        <IconButton onClick={clearSearch} title={t`Clear text`} aria-label={t`Clear text`} size="small">
                             <Icon.Clear />
                         </IconButton>
                     )}

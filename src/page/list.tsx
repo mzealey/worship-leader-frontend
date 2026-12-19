@@ -1,7 +1,4 @@
-import { Box, useTheme } from '@mui/material';
-import type { Theme } from '@mui/material/styles';
-import { Fragment, useEffect } from 'react';
-import side_img from '../../img/search-page-side-img.svg';
+import { useEffect } from 'react';
 import * as Icon from '../component/icons';
 import { SearchArea } from '../component/search-area';
 import { SongList } from '../component/song-list';
@@ -27,14 +24,9 @@ useSearchStore.subscribe((state) => {
     }
 });
 
-const side_section_width = '25vw';
-const breakpoint = 'md';
-
 export const PageList = () => {
     const verticalPagePadding = usePagePadding((state) => state.bottom + state.top);
     const pagePaddingTop = usePagePadding((state) => state.top);
-    const theme = useTheme();
-    const isDark = theme.palette.mode === 'dark';
 
     useEffect(() => {
         document.addEventListener('scroll', cache_scroll_position);
@@ -46,77 +38,20 @@ export const PageList = () => {
     }, []);
 
     return (
-        <Fragment>
-            <Box
-                sx={{
-                    display: { xs: 'none', [breakpoint]: 'flex' },
-                    displayPrint: 'none',
-                    width: side_section_width,
-                    position: 'fixed',
-                    height: '100%',
-                    overflow: 'hidden',
-                }}
-                style={{
-                    height: `calc(100vh - ${verticalPagePadding}px)`,
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                }}
-            >
-                {!isDark ? (
-                    <Box
-                        component="img"
-                        src={side_img}
-                        alt=""
-                        sx={{
-                            position: 'absolute',
-                            left: 0,
-                            top: '50%',
-                            transform: 'translateY(-50%)',
-                            width: '100%',
-                            height: 'auto',
-                            objectFit: 'contain',
-                            pointerEvents: 'none',
-                            zIndex: 0,
-                        }}
-                    />
-                ) : null}
-                <Box
-                    component={Icon.Search}
-                    sx={(theme) => ({
-                        position: 'relative',
-                        zIndex: 1,
-                        color: theme.palette.primary.contrastText,
-                        marginLeft: '5vw',
-                        width: '5vw',
-                        height: '5vw',
-                    })}
-                />
-            </Box>
+        <div className="list-page">
+            <div className="side-section" style={{ height: `calc(100vh - ${verticalPagePadding}px)` }}>
+                <img src="img/search-page-side-img.svg" width={350} height={611} alt="" className="side-image" loading="eager" />
+                <Icon.Search className="side-icon" />
+            </div>
 
-            <Box
-                sx={(theme: Theme) => ({
-                    [theme.breakpoints.up(breakpoint)]: {
-                        marginLeft: side_section_width,
-                    },
-                })}
-            >
-                <Box
-                    sx={(theme) => ({
-                        position: 'sticky',
-                        top: pagePaddingTop,
-                        zIndex: theme.zIndex.appBar,
-                        displayPrint: 'none',
-                        [theme.breakpoints.up(breakpoint)]: {
-                            left: side_section_width,
-                        },
-                    })}
-                >
+            <div className="list-main">
+                <div className="list-header" style={{ top: pagePaddingTop }}>
                     <TopBar title="" noMenu noSpacer />
                     <SearchArea />
-                </Box>
+                </div>
 
                 <SongList container={document} />
-            </Box>
-        </Fragment>
+            </div>
+        </div>
     );
 };

@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Alert, Box, Button, CircularProgress, IconButton } from '@mui/material';
+import { Alert, Button, CircularProgress, IconButton } from '@mui/material';
 import isEqual from 'lodash/isEqual';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
@@ -198,17 +198,15 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
     return (
         <Fragment>
             {isLoading || instrumentLoading ? (
-                <Box sx={{ displayPrint: 'none', display: 'flex', justifyContent: 'center', p: 5 }}>
+                <div className="score-loading">
                     <CircularProgress />
-                </Box>
+                </div>
             ) : null}
 
             {renderError ? (
-                <Box sx={{ displayPrint: 'none', p: 2, textAlign: 'center' }}>
-                    <Alert severity="error" sx={{ mb: 1, display: 'inline-flex', textAlign: 'left' }}>
-                        {t`Something went wrong. Please try again, or reload the app if the problem persists.`}
-                    </Alert>
-                    <Box>
+                <div className="score-error">
+                    <Alert severity="error">{t`Something went wrong. Please try again, or reload the app if the problem persists.`}</Alert>
+                    <div>
                         <Button
                             variant="contained"
                             onClick={() => {
@@ -218,37 +216,27 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
                         >
                             {t`Retry`}
                         </Button>
-                    </Box>
-                </Box>
+                    </div>
+                </div>
             ) : null}
 
             {!in_presentation && (
-                <Box sx={{ displayPrint: 'none' }}>
+                <div className="score-play">
                     {!isLoading && (
-                        <IconButton onClick={onClick} color="primary">
+                        <IconButton onClick={onClick} color="primary" aria-label={playing ? 'Pause' : 'Play'}>
                             {playing ? <Icon.Pause /> : <Icon.Play />}
                         </IconButton>
                     )}
-                </Box>
+                </div>
             )}
 
-            <Box
+            <div
+                className="sheet-music"
                 ref={sheetMusicRef}
                 onClick={onClick}
                 onContextMenu={onContextMenu}
                 onTouchStart={onTouchStart}
                 onTouchEnd={onTouchEnd}
-                sx={(theme) => ({
-                    '& svg': {
-                        marginBottom: 15 / 8,
-                        color: theme.palette.text.highlight,
-                        '& .overlay': {
-                            fill: theme.palette.primary.main,
-                            fillOpacity: 0,
-                            '@media only print': { display: 'none' },
-                        },
-                    },
-                })}
             />
 
             {needsSongxml ? <SongXMLDisplay song={song} no_chords={true} /> : null}

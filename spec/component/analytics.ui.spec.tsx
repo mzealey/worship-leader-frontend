@@ -8,11 +8,15 @@ describe('analytics', () => {
         vi.clearAllMocks();
         vi.useFakeTimers();
         delete (window as any).ga;
+        delete (window as any).gtag;
+        delete (window as any).dataLayer;
     });
 
     afterEach(() => {
         vi.useRealTimers();
         delete (window as any).ga;
+        delete (window as any).gtag;
+        delete (window as any).dataLayer;
     });
 
     it('maps React routes to the legacy page paths', async () => {
@@ -48,8 +52,10 @@ describe('analytics', () => {
 
         await vi.advanceTimersByTimeAsync(2000);
 
-        const queue = ((window as any).ga.q as IArguments[]).map((args) => Array.from(args));
-        expect(queue).toContainEqual(['set', 'page', '/songinfo/123']);
-        expect(queue).toContainEqual(['send', 'pageview']);
+        const dataLayer = (window as any).dataLayer as unknown as ArrayLike<unknown>[];
+        const entries = dataLayer.map((args) => Array.from(args as ArrayLike<unknown>));
+        expect(entries).toContainEqual(['event', 'page_view', { page_path: '/songinfo/123' }]);
+        expect(entries).toContainEqual(['config', 'G-GV9FDRPHKZ', { send_page_view: false }]);
+        expect(document.head.querySelector('script[src="https://www.googletagmanager.com/gtag/js?id=G-GV9FDRPHKZ"]')).toBeInTheDocument();
     });
 });

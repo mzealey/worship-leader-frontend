@@ -33,8 +33,6 @@ describe('PageList', () => {
             SongList: () => <div data-testid="song-list" />,
         }));
 
-        vi.doMock('../../img/search-page-side-img.svg', () => ({ default: 'mock-img.svg' }));
-
         const mod = await import('../../src/page/list');
         PageList = mod.PageList;
     });

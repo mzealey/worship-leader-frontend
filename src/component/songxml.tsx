@@ -1,5 +1,4 @@
 import { t } from '@lingui/core/macro';
-import { Box } from '@mui/material';
 import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, memo, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
@@ -58,7 +57,7 @@ const SongXMLContent = memo(function SongXMLContent({
 }: SongXMLContentProps) {
     return (
         <div lang={songLang} dir={isRtlSong ? 'rtl' : 'ltr'}>
-            <Box
+            <div
                 className={clsx(
                     'songxml',
                     inPresentation && 'presentation',
@@ -69,29 +68,7 @@ const SongXMLContent = memo(function SongXMLContent({
                     // Set the vertical-lr class if mongolian (traditional) and is the song block
                     is_vertical_lang(songLang) && 'vertical-lr vertical-lr-scroll',
                 )}
-                sx={(theme) => ({
-                    color: theme.palette.text.highlight,
-                    '@media only print': {
-                        color: '#000',
-                    },
-                    '&.presentation': {
-                        '& .chorus, & .bridge, & .prechorus': { paddingLeft: 0 },
-                        textAlign: 'center',
-                        fontSize: '20pt',
-                        [theme.breakpoints.up('sm')]: { fontSize: '30pt' },
-                        [theme.breakpoints.up('md')]: { fontSize: '40pt' },
-                    },
-                    '&.presentationNormalLang': {
-                        // Amount of blank space to add at the bottom of a song when
-                        // presenting. We can't use vh units as these change a bit when in
-                        // a presentation-iframe
-                        paddingBottom: 500, // overscroll
-                    },
-                    '&.presentationVertLang': {
-                        marginRight: 500,
-                    },
-                })}
-                style={inPresentation ? {} : { fontSize: settingZoom ? ZOOM_LEVELS[settingZoom] : undefined }}
+                style={inPresentation ? undefined : { fontSize: settingZoom ? ZOOM_LEVELS[settingZoom] : undefined }}
                 ref={songXMLRefCallback}
                 onMouseOver={onMouseOver}
                 onMouseOut={onMouseOut}

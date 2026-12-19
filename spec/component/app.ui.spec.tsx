@@ -67,6 +67,7 @@ describe('App', () => {
         vi.doMock('../../src/splash-util.es5', () => ({
             gup: vi.fn(() => gupResult),
             is_bot: vi.fn(() => isBot),
+            detect_bot: vi.fn(async () => isBot),
             parse_search: vi.fn(() => ({})),
         }));
         vi.doMock('../../src/song-languages', () => ({
