@@ -90,6 +90,8 @@ describe('PresenterView', () => {
             expect(el).not.toBeNull();
             return el;
         });
+        // Ensure the mount effect has run and registered its resize callback.
+        await waitFor(() => expect(resizeCallback).toBeTypeOf('function'));
         const container = document.querySelector('.iframe-container') as HTMLDivElement;
         Object.defineProperty(container, 'clientWidth', { configurable: true, value: 600 });
         Object.defineProperty(container, 'clientHeight', { configurable: true, value: 400 });
