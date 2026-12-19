@@ -8,7 +8,9 @@ import { OfflineSQLiteDB, type BindParams, type ExecFunction } from './offline-s
 import { SQL } from './offline-sqlite-sql';
 import type { SQLiteWorker } from './offline-sqlite-wasm.worker';
 
-import { disable_browser_sqlite } from './offline-support';
+import { disable_browser_sqlite, supports_browser_sqlite } from './offline-support';
+
+export { supports_browser_sqlite };
 
 // Try loading and opening via worker process the sqlite database. This should
 // only ever happen once in the app. If there was a load error then it may

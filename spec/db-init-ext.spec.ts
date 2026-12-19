@@ -116,6 +116,12 @@ async function loadModules() {
     vi.doMock('../src/db/online', () => ({ OnlineDB: MockOnlineDB }));
     vi.doMock('../src/db/offline-common', () => ({ OfflineDBCommon: MockOfflineBase }));
     vi.doMock('../src/db/offline-sqlite-websql', () => ({ OfflineWebSQLDB: MockOfflineWebSQLDB }));
+    vi.doMock('../src/db/offline-support', () => ({
+        get supports_browser_sqlite() {
+            return supportsBrowserSqlite;
+        },
+        disable_browser_sqlite: vi.fn(),
+    }));
     vi.doMock('../src/db/offline-sqlite-wasm', () => ({
         supports_browser_sqlite: supportsBrowserSqlite,
         try_load_sqlite_wasm: tryLoadMock,
@@ -307,12 +313,12 @@ describe('db-init extended', () => {
 
             // init_db evaluates the sqlitePlugin availability in _init_db
             initMod.init_db();
-            await flush();
-
-            expect(errorSpy).toHaveBeenCalledWith('sqlitePlugin open err', openErr);
-            const online = createdInstances.find((db) => db.kind === 'online');
-            expect(online).toBeDefined();
-            expect(online.db_load_errs).toContain('sqlitePlugin open err Error: cannot open;');
+            await vi.waitFor(() => {
+                expect(errorSpy).toHaveBeenCalledWith('sqlitePlugin open err', openErr);
+                const online = createdInstances.find((db) => db.kind === 'online');
+                expect(online).toBeDefined();
+                expect(online.db_load_errs).toContain('sqlitePlugin open err Error: cannot open;');
+            });
         });
     });
 
@@ -426,10 +432,10 @@ describe('db-init extended', () => {
 
             initMod.init_db();
             document.dispatchEvent(new Event('deviceready'));
-            await flush();
-
-            expect(errorSpy).toHaveBeenCalledWith('Database initialization failed:', initializeError);
-            expect(errorSpy).toHaveBeenCalledWith('Database init failed:', initializeError);
+            await vi.waitFor(() => {
+                expect(errorSpy).toHaveBeenCalledWith('Database initialization failed:', initializeError);
+                expect(errorSpy).toHaveBeenCalledWith('Database init failed:', initializeError);
+            });
         });
     });
 });

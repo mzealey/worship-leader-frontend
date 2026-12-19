@@ -23,7 +23,7 @@ async function loadMain() {
         init_db: vi.fn(),
         load_song_languages: vi.fn(),
         setup_feedback_sender: vi.fn(),
-        setup_abc2svg: vi.fn(),
+        setup_fake_audio: vi.fn(),
     };
     if (setupError)
         setupCalls[setupError.message]?.mockImplementation(() => {
@@ -36,8 +36,8 @@ async function loadMain() {
         send_error_report: errorReport,
         setup_error_catcher: setupCalls.setup_error_catcher,
     }));
-    vi.doMock('../src/globals', () => ({ DEBUG: debugMode }));
-    vi.doMock('../src/abc2svg', () => ({ setup_abc2svg: setupCalls.setup_abc2svg }));
+    vi.doMock('../src/globals', () => ({ BUILD_TYPE: 'www', DEBUG: debugMode }));
+    vi.doMock('../src/fake-audio', () => ({ setup_fake_audio: setupCalls.setup_fake_audio }));
     vi.doMock('../src/component/app', () => ({ App: () => <div data-testid="app" /> }));
     vi.doMock('../src/component/error-boundary', () => ({
         ErrorBoundary: ({ children }: any) => <div data-testid="error-boundary">{children}</div>,
@@ -111,7 +111,7 @@ describe('main entry point', () => {
         expect(setupCalls.init_db).toHaveBeenCalledTimes(1);
         expect(setupCalls.load_song_languages).toHaveBeenCalledTimes(1);
         expect(setupCalls.setup_feedback_sender).toHaveBeenCalledTimes(1);
-        expect(setupCalls.setup_abc2svg).toHaveBeenCalledTimes(1);
+        expect(setupCalls.setup_fake_audio).toHaveBeenCalledTimes(1);
         expect(presentation).toHaveBeenCalledTimes(1);
 
         expect(createRootMock).toHaveBeenCalledWith(appElement);

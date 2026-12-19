@@ -320,10 +320,10 @@ describe('song-list extended', () => {
             expect(wrapperClick).not.toHaveBeenCalled();
         });
 
-        it('opens add-to-set on context menu and closes it', () => {
+        it('opens add-to-set on context menu and closes it', async () => {
             renderWithRouter(<SongListLink song={createSong()} />);
             fireEvent.contextMenu(document.querySelector('.song-list-item a')!);
-            expect(screen.getByTestId('add-to-set')).toBeInTheDocument();
+            expect(await screen.findByTestId('add-to-set')).toBeInTheDocument();
             fireEvent.click(screen.getByTestId('close-add'));
             expect(screen.queryByTestId('add-to-set')).toBeNull();
         });

@@ -57,6 +57,7 @@ async function importRoutes() {
         create_set_from_url: createSetFromUrl,
     }));
     vi.doMock('../src/splash-util.es5', () => ({
+        is_bot: vi.fn(() => false),
         parse_search: parseSearch,
     }));
 
