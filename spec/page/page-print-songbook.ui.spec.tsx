@@ -1,20 +1,31 @@
-import { screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { renderWithRouter } from '../helpers/render';
 
 let PagePrintSongbook: typeof import('../../src/page/page-print-songbook').PagePrintSongbook;
+let setSongsMock: ReturnType<typeof vi.fn>;
+let getSongMock: ReturnType<typeof vi.fn>;
+let getSongsMock: ReturnType<typeof vi.fn>;
+let pingMock: ReturnType<typeof vi.fn>;
+let timeoutMock: ReturnType<typeof vi.fn>;
 
 describe('PagePrintSongbook', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
 
+        setSongsMock = vi.fn(() => []);
+        getSongMock = vi.fn().mockResolvedValue({ id: 10, title: 'Song', related_songs: [] });
+        getSongsMock = vi.fn().mockResolvedValue([]);
+        pingMock = vi.fn().mockResolvedValue(true);
+        timeoutMock = vi.fn((promise: Promise<unknown>) => promise);
+
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
-                get_song: vi.fn().mockResolvedValue(null),
-                get_songs: vi.fn().mockResolvedValue([]),
+                get_song: getSongMock,
+                get_songs: getSongsMock,
             }),
             DB_AVAILABLE: Promise.resolve({}),
         }));
@@ -23,18 +34,18 @@ describe('PagePrintSongbook', () => {
         }));
         vi.doMock('../../src/set-db', () => ({
             SET_DB: {
-                get_songs: vi.fn(() => []),
+                get_songs: setSongsMock,
                 get_set_title: vi.fn().mockResolvedValue(''),
             },
             on_set_db_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
         }));
         vi.doMock('../../src/util', () => ({
-            timeout: vi.fn().mockResolvedValue(true),
+            timeout: timeoutMock,
         }));
         vi.doMock('comlink', () => ({
             wrap: vi.fn(() => ({
-                ping: vi.fn().mockResolvedValue(true),
-                setSongbookData: vi.fn(),
+                ping: pingMock,
+                setSongbookData: vi.fn().mockResolvedValue(undefined),
                 updateConfig: vi.fn(),
             })),
             windowEndpoint: vi.fn(),
@@ -60,6 +71,10 @@ describe('PagePrintSongbook', () => {
 
         const mod = await import('../../src/page/page-print-songbook');
         PagePrintSongbook = mod.PagePrintSongbook;
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
     });
 
     it('renders print songbook page', () => {
@@ -97,7 +112,7 @@ describe('PagePrintSongbook', () => {
         expect(iframe?.getAttribute('src')).toBe('songbook-viewer.html');
     });
 
-    it('shows loading spinner when no base data', () => {
+    it('shows loading spinner while base data is loading', () => {
         const { container } = renderWithRouter(<PagePrintSongbook set_id={1} />);
 
         const spinner = container.querySelector('.MuiCircularProgress-root');
@@ -108,5 +123,48 @@ describe('PagePrintSongbook', () => {
         renderWithRouter(<PagePrintSongbook set_id={1} />);
 
         expect(screen.getByText('Back')).toBeInTheDocument();
+    });
+
+    it('stops loading and shows an empty state for an empty set', async () => {
+        setSongsMock.mockReturnValue([]);
+        const { container } = renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        expect(await screen.findByText('No songs currently in book. Please drag a song from the list into this area to add.')).toBeInTheDocument();
+        expect(container.querySelector('.MuiCircularProgress-root')).toBeNull();
+    });
+
+    it('shows an error and retries loading base data', async () => {
+        const song = { id: 10, title: 'Song', related_songs: [] };
+        setSongsMock.mockReturnValue([{ song_id: 10 }]);
+        getSongMock.mockRejectedValueOnce(new Error('db offline')).mockResolvedValue(song);
+        renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        expect(await screen.findByText('Database update failed, please check your internet connection')).toBeInTheDocument();
+        fireEvent.click(screen.getByText('Retry'));
+
+        await waitFor(() => {
+            expect(getSongMock).toHaveBeenCalledTimes(2);
+            expect(screen.queryByText('Database update failed, please check your internet connection')).toBeNull();
+        });
+    });
+
+    it('shows an error and retries when the viewer connection times out', async () => {
+        const song = { id: 10, title: 'Song', related_songs: [] };
+        setSongsMock.mockReturnValue([{ song_id: 10 }]);
+        getSongMock.mockResolvedValue(song);
+        pingMock.mockRejectedValueOnce(new Error('timeout'));
+        const { container } = renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        await waitFor(() => expect(getSongMock).toHaveBeenCalled());
+        const iframe = container.querySelector('iframe')!;
+        fireEvent.load(iframe);
+
+        expect(await screen.findByText('Database update failed, please check your internet connection', {}, { timeout: 1000 })).toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('Retry'));
+        const newIframe = container.querySelector('iframe')!;
+        fireEvent.load(newIframe);
+
+        await waitFor(() => expect(pingMock).toHaveBeenCalledTimes(2), { timeout: 1000 });
     });
 });

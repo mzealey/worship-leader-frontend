@@ -1,4 +1,4 @@
-import { Box, CircularProgress, Grid, NativeSelect, useTheme } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, Grid, NativeSelect, Typography, useTheme } from '@mui/material';
 import * as Comlink from 'comlink';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -98,8 +98,12 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     const viewerApiRef = useRef<Comlink.Remote<SongbookViewerApi> | null>(null);
 
     const [baseData, setBaseData] = useState<BaseSongbookData | null>(null);
+    const [loadState, setLoadState] = useState<'loading' | 'ready' | 'empty' | 'error'>('loading');
+    const [loadAttempt, setLoadAttempt] = useState(0);
     const [translationMap, setTranslationMap] = useState<Record<number, Song>>({});
     const [iframeReady, setIframeReady] = useState(false);
+    const [iframeKey, setIframeKey] = useState(0);
+    const [iframeError, setIframeError] = useState(false);
     const [config, setConfig] = useState<SongbookConfig>(() => defaultConfig(appLang || 'en'));
 
     const baseDataRef = useRef(baseData);
@@ -121,23 +125,38 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     // Load songs for the set whenever the set db updates (or set_id changes)
     useEffect(() => {
         let cancelled = false;
-        const load = async () => {
-            const db = await DB;
-            const base = await loadBaseSongbookData(set_id, db);
-            if (!cancelled) setBaseData(base);
+        const load = async (initial: boolean) => {
+            if (initial) {
+                setBaseData(null);
+                setLoadState('loading');
+            }
+            try {
+                const db = await DB;
+                const base = await loadBaseSongbookData(set_id, db);
+                if (cancelled) return;
+                setBaseData(base);
+                setLoadState(base ? 'ready' : 'empty');
+            } catch (e) {
+                console.error('Failed to load songbook data:', e);
+                if (!cancelled) {
+                    setBaseData(null);
+                    setLoadState('error');
+                }
+            }
         };
-        load();
-        const sub = on_set_db_update.subscribe(load);
+        load(true);
+        const sub = on_set_db_update.subscribe(() => load(false));
         return () => {
             cancelled = true;
             sub.unsubscribe();
         };
-    }, [set_id]);
+    }, [set_id, loadAttempt]);
 
     // Connect to the viewer iframe once it has loaded
     useEffect(() => {
         if (!iframeReady) return;
         let cancelled = false;
+        setIframeError(false);
 
         (async () => {
             // Tiny delay to ensure the script inside the iframe has registered its Comlink endpoint
@@ -156,6 +175,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                 }
             } catch (e) {
                 console.error('Failed to connect to songbook viewer:', e);
+                if (!cancelled) setIframeError(true);
             }
         })();
 
@@ -204,7 +224,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                 }
                 title={t('print-songbook')}
             >
-                <ImageButton icon={Icon.Share} onClick={() => navigate(`/set-view/${set_id}`)}>
+                <ImageButton icon={Icon.Set} onClick={() => navigate(`/set-view/${set_id}`)}>
                     {t('set_title')}
                 </ImageButton>
             </TopBar>
@@ -355,6 +375,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                         }}
                     >
                         <iframe
+                            key={iframeKey}
                             ref={iframeRef}
                             id="songbook-viewer-iframe"
                             src="songbook-viewer.html"
@@ -367,7 +388,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                             }}
                             onLoad={() => setIframeReady(true)}
                         />
-                        {!baseData && (
+                        {loadState === 'loading' && (
                             <Box
                                 sx={{
                                     position: 'absolute',
@@ -383,6 +404,76 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                                 <CircularProgress />
                             </Box>
                         )}
+                        {loadState === 'empty' && (
+                            <Box
+                                sx={{
+                                    position: 'absolute',
+                                    top: 0,
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    p: 2,
+                                }}
+                            >
+                                <Typography>{t('editor.no_songs_in_book')}</Typography>
+                            </Box>
+                        )}
+                        {loadState === 'error' && (
+                            <Box
+                                sx={{
+                                    position: 'absolute',
+                                    top: 0,
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    p: 2,
+                                    gap: 2,
+                                }}
+                            >
+                                <Alert severity="error">{t('dbreload_failed')}</Alert>
+                                <Button variant="contained" onClick={() => setLoadAttempt((a) => a + 1)}>
+                                    {t('retry')}
+                                </Button>
+                            </Box>
+                        )}
+                        {iframeError && loadState !== 'loading' ? (
+                            <Box
+                                sx={{
+                                    position: 'absolute',
+                                    top: 0,
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'center',
+                                    alignItems: 'center',
+                                    p: 2,
+                                    gap: 2,
+                                    backgroundColor: 'background.default',
+                                }}
+                            >
+                                <Alert severity="error">{t('dbreload_failed')}</Alert>
+                                <Button
+                                    variant="contained"
+                                    onClick={() => {
+                                        viewerApiRef.current = null;
+                                        setIframeError(false);
+                                        setIframeReady(false);
+                                        setIframeKey((k) => k + 1);
+                                    }}
+                                >
+                                    {t('retry')}
+                                </Button>
+                            </Box>
+                        ) : null}
                     </Box>
                 </Grid>
             </Grid>
