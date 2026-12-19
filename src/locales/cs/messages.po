@@ -60,7 +60,6 @@ msgstr "Nepodařilo se změnit jazyk – možná nejste připojeni k internetu?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Stáhněte si jazykové balíčky pro offline použití"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Zobrazovat překlady písní vedle sebe"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Seznam sestav"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Zobrazovat prstoklad akordů pro kytaru?"
 
@@ -443,6 +441,10 @@ msgstr "Překladatel"
 msgid "Print Songbook"
 msgstr "Tisknout zpěvník"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Zvětšit velikost písma akordů"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Velké"
@@ -454,6 +456,10 @@ msgstr "Překlady"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Řazení: výchozí"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Zmenšit velikost písma akordů"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader). Na každé stránce
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Rok vzniku"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Velikost písma akordů"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "V knize momentálně nejsou žádné písně. Chcete-li přidat píseň, přetáhněte ji ze seznamu do této oblasti."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akordy v solmizačních slabikách (do re mi)?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Píseň z aplikace Worship Leader"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Zobrazit akordy?"
 
@@ -859,7 +867,7 @@ msgstr "Tmavý režim"
 msgid "Index of Song Keys"
 msgstr "Rejstřík tónin písní"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Barva akordů"
 

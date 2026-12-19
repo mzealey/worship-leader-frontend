@@ -60,7 +60,6 @@ msgstr "tʿdẖr tgẖyyr ạllgẖẗ - rbmạ ạ̉nt gẖyr mtṣl bạlạ̹
 msgid "Offline: Download language packs for offline usage"
 msgstr "dwn ạtṣạl: tnzyl ḥzm ạllgẖạt llạstkẖdạm dwn ạtṣạl"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "ʿrḍ ạltrạnym ạlmtrjmẗ jnbạaⁿ ạ̹ly̱ jnb"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "qạỷmẗ ạlmjmwʿạt"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "ạẓhr ạ̉ṣạbʿ ạlkwrdạt llgẖytạr?"
 
@@ -443,6 +441,10 @@ msgstr "mtrjm"
 msgid "Print Songbook"
 msgstr "ṭbạʿẗ ktạb ạltrạnym"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "zyạdẗ ḥjm kẖṭ ạlkordạt"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "kbyr"
@@ -454,6 +456,10 @@ msgstr "ạltrjmạt"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "trtyb ạlfrz: ạftrạḍy"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "tṣgẖyr ḥjm kẖṭ ạlkordạt"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "mrḥbạaⁿ bk fy Worship Leader. stẓhr fy kl ṣfḥẗ rsạlẗ m
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "snẗ ạlktạbẗ"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "ḥjm kẖṭ ạlkordạt"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "lạ twjd trạnym ḥạlyạaⁿ fy ạlktạb. yrjạ sḥb trnymẗ mn ạlqạỷmẗ ạ̹ly̱ hdẖh ạlmnṭqẗ lạ̹ḍạfthạ."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "kwrdạt ṣwlfyj (dw ry my)?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "trnymẗ mn tṭbyq qạỷd ạltsbyḥ"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "ạ̹ẓhạr ạlkwrdạt?"
 
@@ -859,7 +867,7 @@ msgstr "ạlwḍʿ ạldạkn"
 msgid "Index of Song Keys"
 msgstr "fhrs mqạmạt ạltrạnym"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "lwn ạlkwrdạt"
 

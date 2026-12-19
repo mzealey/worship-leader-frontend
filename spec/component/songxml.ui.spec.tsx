@@ -23,6 +23,7 @@ describe('SongXMLDisplay', () => {
                     'display-chords': true,
                     'show-fingering': false,
                     'song-zoom': 140,
+                    'chord-font-size': 100,
                     'chord-color': [255, 0, 0],
                     'observe-copyright': false,
                 };
@@ -65,6 +66,7 @@ describe('SongXMLDisplay', () => {
         expect(document.querySelector('.songxml')).toBeInTheDocument();
         expect(document.querySelector('.songxml')?.innerHTML).toContain('Amazing grace');
         expect((document.querySelector('.songxml') as HTMLElement).style.fontSize).toBe('140%');
+        expect((document.querySelector('.songxml')!.parentElement as HTMLElement).style.getPropertyValue('--chord-font-scale')).toBe('1');
     });
 
     it('shows no lyrics message when song has no content', async () => {
@@ -78,6 +80,7 @@ describe('SongXMLDisplay', () => {
                     'display-chords': true,
                     'show-fingering': false,
                     'song-zoom': 140,
+                    'chord-font-size': 100,
                     'chord-color': [255, 0, 0],
                     'observe-copyright': false,
                 };
@@ -134,6 +137,7 @@ describe('SongXMLDisplay', () => {
                     'display-chords': true,
                     'show-fingering': false,
                     'song-zoom': 140,
+                    'chord-font-size': 100,
                     'chord-color': [255, 0, 0],
                     'observe-copyright': true,
                 };

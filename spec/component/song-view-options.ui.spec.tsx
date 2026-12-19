@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -14,6 +14,7 @@ describe('SongViewOptions', () => {
         vi.clearAllMocks();
         settingValues = {
             'song-zoom': 140,
+            'chord-font-size': 100,
             'chord-color': '#000000',
             'display-chords': true,
             'show-fingering': false,
@@ -29,9 +30,13 @@ describe('SongViewOptions', () => {
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (key: string) => [settingValues[key], settingSetters[key]],
             normalize_song_zoom: (value: number) => Math.min(400, Math.max(60, Math.round(value))),
+            normalize_chord_font_size: (value: number) => Math.min(200, Math.max(50, Math.round(value))),
             SONG_ZOOM_MIN: 60,
             SONG_ZOOM_MAX: 400,
             SONG_ZOOM_STEP: 10,
+            CHORD_FONT_SIZE_MIN: 50,
+            CHORD_FONT_SIZE_MAX: 200,
+            CHORD_FONT_SIZE_STEP: 10,
         }));
 
         const mod = await import('../../src/component/song-view-options');
@@ -49,10 +54,12 @@ describe('SongViewOptions', () => {
         expect(screen.getByRole('complementary', { name: 'View options' })).toBeInTheDocument();
         expect(screen.getByText('Song font size')).toBeInTheDocument();
         expect(screen.getByText('140%')).toBeInTheDocument();
+        expect(screen.getByText('Chord font size')).toBeInTheDocument();
+        expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Do side-by-side display of translated songs' })).toBeInTheDocument();
+        expect(screen.queryByRole('switch', { name: 'Do side-by-side display of translated songs' })).toBeNull();
     });
 
     it('calls onClose from the close button', async () => {
@@ -73,6 +80,28 @@ describe('SongViewOptions', () => {
 
         await user.click(screen.getByRole('button', { name: 'Decrease font size' }));
         expect(settingSetters['song-zoom']).toHaveBeenCalledWith(130);
+    });
+
+    it('increases and decreases the chord font size setting', async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        await user.click(screen.getByRole('button', { name: 'Increase chord font size' }));
+        expect(settingSetters['chord-font-size']).toHaveBeenCalledWith(110);
+
+        await user.click(screen.getByRole('button', { name: 'Decrease chord font size' }));
+        expect(settingSetters['chord-font-size']).toHaveBeenCalledWith(90);
+    });
+
+    it('disables chord font size buttons at the limits', () => {
+        settingValues['chord-font-size'] = 50;
+        const { unmount } = renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+        expect(screen.getByRole('button', { name: 'Decrease chord font size' })).toBeDisabled();
+        unmount();
+
+        settingValues['chord-font-size'] = 200;
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+        expect(screen.getByRole('button', { name: 'Increase chord font size' })).toBeDisabled();
     });
 
     it('disables zoom buttons at the limits', () => {
@@ -98,9 +127,6 @@ describe('SongViewOptions', () => {
 
         await user.click(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' }));
         expect(settingSetters['use-solfege']).toHaveBeenCalledWith(true);
-
-        await user.click(screen.getByRole('switch', { name: 'Do side-by-side display of translated songs' }));
-        expect(settingSetters.sidebyside).toHaveBeenCalledWith(true);
     });
 
     it('hides chord-specific options when chords are not displayed', () => {
@@ -112,21 +138,14 @@ describe('SongViewOptions', () => {
         expect(screen.queryByText(/Chord colour/)).toBeNull();
     });
 
-    it('opens the chord color picker and updates the color', async () => {
+    it('opens the inline chord color picker and updates the color', async () => {
         const user = userEvent.setup();
         renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
 
-        await user.click(screen.getByTestId('chord-color-circle'));
+        await user.click(screen.getByRole('button', { name: 'Chord colour' }));
         expect(screen.getByTestId('color-swatch-FF0000')).toBeInTheDocument();
 
         await user.click(screen.getByTestId('color-swatch-FF0000'));
         expect(settingSetters['chord-color']).toHaveBeenCalledWith('#FF0000');
-    });
-
-    it('opens the chord color picker from the row keyboard action', () => {
-        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
-
-        fireEvent.keyDown(screen.getByText(/Chord colour/), { key: 'Enter' });
-        expect(screen.getByTestId('color-swatch-FF0000')).toBeInTheDocument();
     });
 });

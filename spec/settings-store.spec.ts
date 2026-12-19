@@ -35,6 +35,7 @@ describe('settings-store', function () {
             const { settings } = settingsStoreMod.useSettingsStore.getState();
 
             expect(settings['chord-color']).toBe('#000000');
+            expect(settings['chord-font-size']).toBe(100);
             expect(settings['display-chords']).toBe(true);
             expect(settings['display-lyrics']).toBe(true);
             expect(settings['hide-toolbar-btn']).toBe(false);
@@ -100,6 +101,7 @@ describe('settings-store', function () {
             persistentStorage.set('setting-display-chords', 'false');
             persistentStorage.set('setting-display-lyrics', 'true');
             persistentStorage.set('setting-song-zoom', 'large');
+            persistentStorage.set('setting-chord-font-size', '150');
 
             vi.resetModules();
             // Need fresh module to use migrated values
@@ -115,6 +117,7 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('display-chords')).toBe(false);
             expect(freshMod.getSetting('display-lyrics')).toBe(true);
             expect(freshMod.getSetting('song-zoom')).toBe(180);
+            expect(freshMod.getSetting('chord-font-size')).toBe(150);
         });
 
         it('drops obsolete JQM transitions setting during migration', async function () {
@@ -139,7 +142,7 @@ describe('settings-store', function () {
             persistentStorage.set(
                 'settings-storage',
                 JSON.stringify({
-                    state: { settings: { 'song-zoom': 'large', 'display-lyrics': false } },
+                    state: { settings: { 'song-zoom': 'large', 'chord-font-size': '150', 'display-lyrics': false } },
                     version: 0,
                 }),
             );
@@ -155,6 +158,7 @@ describe('settings-store', function () {
             const freshMod = await import('../src/settings-store');
 
             expect(freshMod.getSetting('song-zoom')).toBe(180);
+            expect(freshMod.getSetting('chord-font-size')).toBe(150);
             expect(freshMod.getSetting('display-lyrics')).toBe(false);
         });
 
@@ -165,6 +169,14 @@ describe('settings-store', function () {
             expect(settingsStoreMod.normalize_song_zoom(10)).toBe(60);
             expect(settingsStoreMod.normalize_song_zoom(1000)).toBe(400);
             expect(settingsStoreMod.normalize_song_zoom('invalid')).toBe(140);
+        });
+
+        it('normalizes chord font size values', function () {
+            expect(settingsStoreMod.normalize_chord_font_size(100)).toBe(100);
+            expect(settingsStoreMod.normalize_chord_font_size('150')).toBe(150);
+            expect(settingsStoreMod.normalize_chord_font_size(10)).toBe(50);
+            expect(settingsStoreMod.normalize_chord_font_size(1000)).toBe(200);
+            expect(settingsStoreMod.normalize_chord_font_size('invalid')).toBe(100);
         });
 
         it('handles malformed boolean values', async function () {

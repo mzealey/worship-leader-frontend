@@ -60,7 +60,6 @@ msgstr "تىلنى ئۆزگەرتكىلى بولمىدى - ئىنتېرنېتق�
 msgid "Offline: Download language packs for offline usage"
 msgstr "تورسىز: تورسىز ئىشلىتىش ئۈچۈن تىل بوغچىلىرىنى چۈشۈرۈڭ"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "تەرجىمە ناخشىلارنى يانمۇ-يان كۆرسىتىش"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "توپلانمىلار"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "گىتار ئۈچۈن ئاككورد بارماق ئورۇنلىرىنى كۆرسىتىش؟"
 
@@ -443,6 +441,10 @@ msgstr "تەرجىمان"
 msgid "Print Songbook"
 msgstr "ناخشا كىتابىنى بېسىش"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "ئاككورد خەت رازمېرىنى چوڭايتىش"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "چوڭ"
@@ -454,6 +456,10 @@ msgstr "تەرجىمەلەر"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "تەرتىپلەش تەرتىپى: كۆڭۈلدىكى"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "ئاككورد خەت رازمېرىنى كىچىكلىتىش"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز! ھەر بى
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "يېزىلغان يىلى"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "ئاككورد خەت رازمېرى"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "ھازىر كىتابدا ناخشا يوق. قوشۇش ئۈچۈن تىزىملىكتىن بىر ناخشانى بۇ رايونغا سۆرەڭ."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "ئاككوردلار سولفېژ بىلەن (دو رې مى)؟"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "مەدھىيە يېتەكچىدىن بىر ناخشا"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "ئاككوردلارنى كۆرسىتىمسىز؟"
 
@@ -859,7 +867,7 @@ msgstr "قاراڭغۇ كۆرۈنۈش"
 msgid "Index of Song Keys"
 msgstr "ناخشا كۈيلىرى ئىندېكسى"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "ئاككوردنىڭ رەڭى"
 

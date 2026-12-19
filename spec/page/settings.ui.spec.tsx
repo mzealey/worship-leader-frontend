@@ -120,7 +120,7 @@ describe('PageSettings', () => {
         expect(screen.queryByText('Display Chords?')).toBeNull();
         expect(screen.queryByText('Show chord fingering for guitar?')).toBeNull();
         expect(screen.queryByText('Chords in Solfège (do re mi)?')).toBeNull();
-        expect(screen.queryByText('Do side-by-side display of translated songs')).toBeNull();
+        expect(screen.getByText('Do side-by-side display of translated songs')).toBeInTheDocument();
     });
 
     it('renders contact button in topbar', () => {

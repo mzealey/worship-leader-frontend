@@ -60,7 +60,6 @@ msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmki
 msgid "Offline: Download language packs for offline usage"
 msgstr "Oflaın: oflaında jumys isteý úshin jáne júkteý úshin tildi tańdańyz"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Aýdarmalar qatar kórsetilsin be?"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Jınaqlar tizimi"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Gitara akkordtarynyń barmaqtyq nusqasyn kórsetý me?"
 
@@ -443,6 +441,10 @@ msgstr "Aýdarmashy"
 msgid "Print Songbook"
 msgstr "Án jınaǵyn basyp shyǵarý"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Akkord áriptiń ólshemin úlkeıtu"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Úlken"
@@ -454,6 +456,10 @@ msgstr "Aýdarmalar"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Suryptaý reti: Ádepki"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Akkord áriptiń ólshemin kishireıtu"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz. Árbir bette ekrandyń
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Jazylǵan jyly"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Akkord áriptiń ólshemi"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Án-jınaqta eshqandaı án joq. Án qosý úshin, tizimnen ándi osy aımaqqa sürlep qoıyńyz."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordtardy kórsetý me?"
 
@@ -859,7 +867,7 @@ msgstr "Qarańǵy rejim"
 msgid "Index of Song Keys"
 msgstr "Ánderdiń tonaldyqtarynyń indeksi"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Akkordtardyń túsi"
 

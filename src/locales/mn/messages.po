@@ -60,7 +60,6 @@ msgstr "Хэлийг солих боломжгүй - интернэтэд хол
 msgid "Offline: Download language packs for offline usage"
 msgstr "Офлайн: Офлайнаар ашиглахын тулд хэлний багц татах"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Орчуулсан дуунуудыг дэлгэцэнд зэрэгцүүлэн харуулах"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Багцын жагсаалт"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Гитарын аккордын хурууны байрлалыг харуулах уу?"
 
@@ -443,6 +441,10 @@ msgstr "Орчуулагч"
 msgid "Print Songbook"
 msgstr "Дууны ном хэвлэх"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Аккордын фонтын хэмжээг нэмэгдүүлэх"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Том"
@@ -454,6 +456,10 @@ msgstr "Орчуулгууд"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Эрэмбэлэх: Өгөгдмөл"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Аккордын фонтын хэмжээг багасгах"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Worship Leader-т тавтай морил. Хуудас болгоны �
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Бичигдсэн он"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Аккордын фонтын хэмжээ"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Номд одоогоор дуу байхгүй байна. Нэмэхийн тулд жагсаалтаас дууг энэ хэсэг рүү чирнэ үү."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Аккордыг сольфеджиогоор (до ре ми) харуулах уу?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Worship Leader-ийн дуу"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Аккордыг харуулах уу?"
 
@@ -859,7 +867,7 @@ msgstr "Харанхуй горим"
 msgid "Index of Song Keys"
 msgstr "Дууны түлхүүрүүдийн жагсаалт"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Аккордын өнгө"
 

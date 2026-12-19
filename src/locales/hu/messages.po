@@ -60,7 +60,6 @@ msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs inte
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: nyelvi csomagok letöltése offline használathoz"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "A lefordított dalok egymás melletti, két hasábos megjelenítése"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Set lista"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Akkord ujjrendjének mutatása (gitárra)"
 
@@ -443,6 +441,10 @@ msgstr "Fordította"
 msgid "Print Songbook"
 msgstr "Dalos könyv nyomtatása"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Akkord betűméret növelése"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Nagy"
@@ -454,6 +456,10 @@ msgstr "Fordítások"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Rendezés sorrendje: Alapértelmezett"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Akkord betűméret csökkentése"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Üdvözöl a Worship Leader. Minden oldal alján egy kis segítség pane
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Dal szerzésének éve"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Akkord betűmérete"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Jelenleg nincs dal a könyvben. Kérlek, húzz ide egy dalt a listából a hozzáadáshoz."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Egy dal a Worship Leader alkalmazásból"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordok megjelenítése?"
 
@@ -859,7 +867,7 @@ msgstr "Sötét mód"
 msgid "Index of Song Keys"
 msgstr "Hangnemek jegyzéke"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Akkord színe"
 

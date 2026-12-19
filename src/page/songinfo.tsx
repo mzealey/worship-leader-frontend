@@ -515,7 +515,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                     </ImageButton>
                 </TopBar>
 
-                {show_view_options ? <SongViewOptions open onClose={() => setShowViewOptions(false)} /> : null}
+                <SongViewOptions open={show_view_options} onClose={() => setShowViewOptions(false)} />
 
                 {show_scroller ? <MobileScroller update_refs={(fn) => (update_item_refs_ref.current = fn ?? undefined)} /> : null}
 

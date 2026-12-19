@@ -1,9 +1,18 @@
 import { t } from '@lingui/core/macro';
-import { FormControlLabel, IconButton, Switch } from '@mui/material';
-import clsx from 'clsx';
-import { useCallback, useRef, useState, type CSSProperties } from 'react';
+import { Drawer, FormControlLabel, IconButton, Switch, useMediaQuery } from '@mui/material';
 import { usePagePadding } from '../page-padding';
-import { normalize_song_zoom, SONG_ZOOM_MAX, SONG_ZOOM_MIN, SONG_ZOOM_STEP, useSetting, type Settings } from '../settings-store';
+import {
+    CHORD_FONT_SIZE_MAX,
+    CHORD_FONT_SIZE_MIN,
+    CHORD_FONT_SIZE_STEP,
+    normalize_chord_font_size,
+    normalize_song_zoom,
+    SONG_ZOOM_MAX,
+    SONG_ZOOM_MIN,
+    SONG_ZOOM_STEP,
+    useSetting,
+    type Settings,
+} from '../settings-store';
 import { ChordColorPicker } from './chord-color-picker';
 import * as Icon from './icons';
 
@@ -27,40 +36,39 @@ interface SongViewOptionsProps {
 
 export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
     const [zoom, setZoom] = useSetting('song-zoom');
+    const [chordFontSize, setChordFontSize] = useSetting('chord-font-size');
     const [color, setColor] = useSetting('chord-color');
     const [displayChords] = useSetting('display-chords');
     const pagePaddingTop = usePagePadding((state) => state.top);
     const pagePaddingBottom = usePagePadding((state) => state.bottom);
-    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const swatchRef = useRef<HTMLDivElement>(null);
-
-    const handleOpen = useCallback((el: HTMLElement) => {
-        setAnchorEl(el);
-    }, []);
-
-    const handleClose = useCallback(() => {
-        setAnchorEl(null);
-    }, []);
-
-    const handleColorClick = () => {
-        if (anchorEl) setAnchorEl(null);
-        else swatchRef.current?.click();
-    };
+    const isMobile = useMediaQuery('(max-width: 599.95px)');
 
     const changeZoom = (delta: number) => {
         setZoom(normalize_song_zoom(zoom + delta));
     };
 
-    if (!open) return null;
+    const changeChordFontSize = (delta: number) => {
+        setChordFontSize(normalize_chord_font_size(chordFontSize + delta));
+    };
 
-    const openColorPicker = Boolean(anchorEl);
-    const style = {
-        '--view-options-top': `${pagePaddingTop}px`,
-        '--view-options-bottom': `${pagePaddingBottom}px`,
-    } as CSSProperties;
+    const paperStyle = isMobile ? { maxHeight: `calc(70vh - ${pagePaddingBottom}px)` } : { top: pagePaddingTop, bottom: pagePaddingBottom, height: 'auto' };
 
     return (
-        <aside id="song-view-options" className={clsx('song-view-options', open && 'open')} style={style} aria-label={t`View options`}>
+        <Drawer
+            anchor={isMobile ? 'bottom' : 'right'}
+            open={open}
+            onClose={onClose}
+            slotProps={{
+                root: { sx: (theme) => ({ zIndex: theme.zIndex.modal + 2 }) },
+                paper: {
+                    id: 'song-view-options',
+                    className: 'song-view-options-drawer',
+                    role: 'complementary',
+                    'aria-label': t`View options`,
+                    style: paperStyle,
+                },
+            }}
+        >
             <div className="song-view-options-header">
                 <h6>{t`View options`}</h6>
                 <IconButton onClick={onClose} title={t`Close`} aria-label={t`Close view options`} size="small">
@@ -94,6 +102,31 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
                     </div>
                 </div>
 
+                <div className="view-options-field">
+                    <span className="view-options-field-label">{t`Chord font size`}</span>
+                    <div className="view-options-zoom">
+                        <IconButton
+                            onClick={() => changeChordFontSize(-CHORD_FONT_SIZE_STEP)}
+                            title={t`Decrease chord font size`}
+                            aria-label={t`Decrease chord font size`}
+                            disabled={chordFontSize <= CHORD_FONT_SIZE_MIN}
+                        >
+                            <Icon.Remove />
+                        </IconButton>
+                        <span className="view-options-zoom-value" aria-live="polite">
+                            {chordFontSize}%
+                        </span>
+                        <IconButton
+                            onClick={() => changeChordFontSize(CHORD_FONT_SIZE_STEP)}
+                            title={t`Increase chord font size`}
+                            aria-label={t`Increase chord font size`}
+                            disabled={chordFontSize >= CHORD_FONT_SIZE_MAX}
+                        >
+                            <Icon.Add />
+                        </IconButton>
+                    </div>
+                </div>
+
                 <ViewOptionSwitch setting="display-chords" label={t`Display Chords?`} />
 
                 {displayChords ? (
@@ -102,37 +135,11 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
                         <ViewOptionSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} />
 
                         <div className="view-options-field">
-                            <div
-                                className="view-options-color-row"
-                                role="button"
-                                tabIndex={0}
-                                onClick={handleColorClick}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        handleColorClick();
-                                    }
-                                }}
-                            >
-                                <ChordColorPicker
-                                    ref={swatchRef}
-                                    color={color}
-                                    onChange={setColor}
-                                    open={openColorPicker}
-                                    anchorEl={anchorEl}
-                                    onOpen={handleOpen}
-                                    onClose={handleClose}
-                                />
-                                <span>
-                                    {t`Chord colour`}: {color}
-                                </span>
-                            </div>
+                            <ChordColorPicker color={color} onChange={setColor} />
                         </div>
                     </>
                 ) : null}
-
-                <ViewOptionSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} />
             </div>
-        </aside>
+        </Drawer>
     );
 }

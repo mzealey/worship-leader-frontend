@@ -1,6 +1,6 @@
-import { Popover } from '@mui/material';
+import { t } from '@lingui/core/macro';
 import clsx from 'clsx';
-import { forwardRef, useCallback } from 'react';
+import { useState, type CSSProperties } from 'react';
 
 const PREDEFINED_COLORS = [
     '000000',
@@ -44,58 +44,45 @@ const PREDEFINED_COLORS = [
 interface ChordColorPickerProps {
     color: string;
     onChange: (color: string) => void;
-    open: boolean;
-    anchorEl: HTMLElement | null;
-    onOpen: (el: HTMLElement) => void;
-    onClose: () => void;
 }
 
-export const ChordColorPicker = forwardRef<HTMLDivElement, ChordColorPickerProps>(function ChordColorPicker(
-    { color, onChange, open, anchorEl, onOpen, onClose },
-    ref,
-) {
-    const handleClick = useCallback(
-        (event: React.MouseEvent<HTMLElement>) => {
-            event.stopPropagation();
-            onOpen(event.currentTarget);
-        },
-        [onOpen],
-    );
+export function ChordColorPicker({ color, onChange }: ChordColorPickerProps) {
+    const [open, setOpen] = useState(false);
 
-    const handleClose = useCallback(() => {
-        onClose();
-    }, [onClose]);
-
-    const handleSelectColor = useCallback(
-        (newColor: string) => {
-            onChange('#' + newColor);
-            onClose();
-        },
-        [onChange, onClose],
-    );
+    const handleSelectColor = (newColor: string) => {
+        onChange('#' + newColor);
+        setOpen(false);
+    };
 
     return (
-        <>
-            <div
-                ref={ref}
-                onClick={handleClick}
-                data-testid="chord-color-circle"
-                className="chord-color-circle"
-                style={{ '--swatch-color': color } as React.CSSProperties}
-            />
-            <Popover open={open} anchorEl={anchorEl} onClose={handleClose} anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }}>
-                <div className="chord-color-grid">
+        <div className="chord-color-picker">
+            <button
+                type="button"
+                className="view-options-color-row"
+                onClick={() => setOpen((isOpen) => !isOpen)}
+                aria-expanded={open}
+                aria-label={t`Chord colour`}
+            >
+                <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} />
+                <span>
+                    {t`Chord colour`}: {color}
+                </span>
+            </button>
+            {open ? (
+                <div className="chord-color-grid" role="group" aria-label={t`Chord colour`}>
                     {PREDEFINED_COLORS.map((c) => (
-                        <div
+                        <button
+                            type="button"
                             key={c}
                             data-testid={`color-swatch-${c}`}
                             onClick={() => handleSelectColor(c)}
                             className={clsx('chord-color-swatch', color === '#' + c && 'selected')}
-                            style={{ '--swatch-color': '#' + c } as React.CSSProperties}
+                            style={{ '--swatch-color': '#' + c } as CSSProperties}
+                            aria-label={'#' + c}
                         />
                     ))}
                 </div>
-            </Popover>
-        </>
+            ) : null}
+        </div>
     );
-});
+}

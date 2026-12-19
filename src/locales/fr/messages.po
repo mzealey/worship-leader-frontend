@@ -60,7 +60,6 @@ msgstr "Impossible de changer la langue - vous n'êtes peut-être pas connecté 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Hors ligne : téléchargez les packs de langues pour une utilisation hors ligne"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Afficher côte à côte les chants traduits"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Liste des agendas"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Afficher le doigté des accords de guitare ?"
 
@@ -443,6 +441,10 @@ msgstr "Traducteur"
 msgid "Print Songbook"
 msgstr "Imprimer le recueil de chants"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Augmenter la taille de police des accords"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Grand"
@@ -454,6 +456,10 @@ msgstr "Traductions"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Ordre d'affichage : Par défaut"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Diminuer la taille de police des accords"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Bienvenue dans Worship Leader. Sur chaque page, vous trouverez un court 
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Année de rédaction"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Taille de police des accords"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Il n'y a aucun chant. Faites glisser un chant de la liste vers cette zone pour l'y ajouter."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Accords en Do Ré Mi ?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Un chant de Worship Leader"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Afficher les accords ?"
 
@@ -859,7 +867,7 @@ msgstr "Mode sombre"
 msgid "Index of Song Keys"
 msgstr "Index des tonalités des chants"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Couleur des accords"
 

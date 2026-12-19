@@ -10,6 +10,11 @@ export const SONG_ZOOM_MAX = 400;
 export const SONG_ZOOM_STEP = 10;
 export const SONG_ZOOM_DEFAULT = 140;
 
+export const CHORD_FONT_SIZE_MIN = 50;
+export const CHORD_FONT_SIZE_MAX = 200;
+export const CHORD_FONT_SIZE_STEP = 10;
+export const CHORD_FONT_SIZE_DEFAULT = 100;
+
 const LEGACY_SONG_ZOOM_LEVELS: Record<string, number> = {
     vsmall: 100,
     small: 120,
@@ -33,8 +38,22 @@ export function normalize_song_zoom(value: unknown): number {
     return SONG_ZOOM_DEFAULT;
 }
 
+export function normalize_chord_font_size(value: unknown): number {
+    if (typeof value === 'number' && Number.isFinite(value)) {
+        return Math.min(CHORD_FONT_SIZE_MAX, Math.max(CHORD_FONT_SIZE_MIN, Math.round(value)));
+    }
+
+    if (typeof value === 'string') {
+        const parsed = Number(value);
+        if (Number.isFinite(parsed)) return Math.min(CHORD_FONT_SIZE_MAX, Math.max(CHORD_FONT_SIZE_MIN, Math.round(parsed)));
+    }
+
+    return CHORD_FONT_SIZE_DEFAULT;
+}
+
 export interface Settings {
     'chord-color': string;
+    'chord-font-size': number;
     'display-chords': boolean;
     'display-lyrics': boolean;
     'hide-toolbar-btn': boolean;
@@ -51,6 +70,7 @@ export interface Settings {
 
 const default_settings: Settings = {
     'chord-color': '#000000',
+    'chord-font-size': CHORD_FONT_SIZE_DEFAULT,
     'display-chords': !is_bot(), // Don't show chords by default if it is a bot
     'display-lyrics': true,
     'hide-toolbar-btn': false,
@@ -100,6 +120,8 @@ function migrateFromPersistentStorage(): Settings {
                 if (coerced !== undefined) setMigratedValue(setting, coerced as Settings[typeof setting]);
             } else if (setting === 'song-zoom') {
                 setMigratedValue(setting, normalize_song_zoom(storedValue));
+            } else if (setting === 'chord-font-size') {
+                setMigratedValue(setting, normalize_chord_font_size(storedValue));
             } else {
                 // For string types, trust the stored value (Zustand will validate on load)
                 setMigratedValue(setting, storedValue as Settings[typeof setting]);
@@ -149,7 +171,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 1,
+            version: 2,
             migrate: (persistedState: unknown) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
@@ -160,6 +182,7 @@ export const useSettingsStore = create<SettingsStore>()(
                         ...default_settings,
                         ...persistedSettings,
                         'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
+                        'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
                     },
                 };
             },

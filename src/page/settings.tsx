@@ -135,6 +135,7 @@ const ReloadDBBtn = (props: ReloadDBBtnProps) => {
 
 export const PageSettings = () => {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
+    const [display_lyrics] = useSetting('display-lyrics');
     const [theme, setTheme] = useSetting('theme');
     const [dbType, setDbType] = useState<string>('');
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
@@ -213,6 +214,8 @@ export const PageSettings = () => {
 
                         <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
                         <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
+
+                        {display_lyrics ? <SettingSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} /> : null}
 
                         {is_cordova() && window.plugins && window.plugins.insomnia ? (
                             <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />

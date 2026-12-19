@@ -5,64 +5,37 @@ import { ChordColorPicker } from '../../src/component/chord-color-picker';
 import { renderWithProviders } from '../helpers/render';
 
 describe('ChordColorPicker', () => {
-    it('renders a color circle', () => {
-        const onChange = vi.fn();
-        const onOpen = vi.fn();
-        const onClose = vi.fn();
-
-        renderWithProviders(<ChordColorPicker color="#FF0000" onChange={onChange} open={false} anchorEl={null} onOpen={onOpen} onClose={onClose} />);
+    it('renders a color circle and shows the current color', () => {
+        renderWithProviders(<ChordColorPicker color="#FF0000" onChange={vi.fn()} />);
 
         expect(screen.getByTestId('chord-color-circle')).toBeInTheDocument();
+        expect(screen.getByText('Chord colour: #FF0000')).toBeInTheDocument();
+        expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
     });
 
-    it('calls onOpen when color circle is clicked', async () => {
+    it('toggles the inline color grid when clicked', async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<ChordColorPicker color="#000000" onChange={vi.fn()} />);
+
+        const button = screen.getByRole('button', { name: 'Chord colour' });
+        await user.click(button);
+        expect(screen.getByTestId('color-swatch-FF0000')).toBeInTheDocument();
+        expect(button).toHaveAttribute('aria-expanded', 'true');
+
+        await user.click(button);
+        expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
+        expect(button).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('calls onChange and closes the grid when a color is selected', async () => {
         const user = userEvent.setup();
         const onChange = vi.fn();
-        const onOpen = vi.fn();
-        const onClose = vi.fn();
+        renderWithProviders(<ChordColorPicker color="#000000" onChange={onChange} />);
 
-        renderWithProviders(<ChordColorPicker color="#000000" onChange={onChange} open={false} anchorEl={null} onOpen={onOpen} onClose={onClose} />);
+        await user.click(screen.getByRole('button', { name: 'Chord colour' }));
+        await user.click(screen.getByTestId('color-swatch-FF0000'));
 
-        await user.click(screen.getByTestId('chord-color-circle'));
-
-        expect(onOpen).toHaveBeenCalled();
-    });
-
-    it('renders popover with color grid when open', () => {
-        const anchorEl = document.createElement('div');
-        const onChange = vi.fn();
-        const onOpen = vi.fn();
-        const onClose = vi.fn();
-
-        renderWithProviders(
-            <div>
-                <ChordColorPicker color="#000000" onChange={onChange} open={true} anchorEl={anchorEl} onOpen={onOpen} onClose={onClose} />
-            </div>,
-        );
-
-        // Popover renders as portal outside the root - find it in the document
-        const popoverPaper = document.querySelector('.MuiPopover-paper');
-        expect(popoverPaper).toBeInTheDocument();
-    });
-
-    it('calls onChange and onClose when a color is selected', async () => {
-        const user = userEvent.setup();
-        const anchorEl = document.createElement('div');
-        const onChange = vi.fn();
-        const onOpen = vi.fn();
-        const onClose = vi.fn();
-
-        renderWithProviders(
-            <div>
-                <ChordColorPicker color="#000000" onChange={onChange} open={true} anchorEl={anchorEl} onOpen={onOpen} onClose={onClose} />
-            </div>,
-        );
-
-        // Find the first color swatch by data-testid
-        const firstSwatch = screen.getByTestId('color-swatch-000000');
-        await user.click(firstSwatch);
-
-        expect(onChange).toHaveBeenCalledWith('#000000');
-        expect(onClose).toHaveBeenCalled();
+        expect(onChange).toHaveBeenCalledWith('#FF0000');
+        expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
     });
 });

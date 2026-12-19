@@ -60,7 +60,6 @@ msgstr "Could not change the language - perhaps you are not connected to the int
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Download language packs for offline usage"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Do side-by-side display of translated songs"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Set List"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Show chord fingering for guitar?"
 
@@ -443,6 +441,10 @@ msgstr "Translator"
 msgid "Print Songbook"
 msgstr "Print Songbook"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Increase chord font size"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Large"
@@ -454,6 +456,10 @@ msgstr "Translations"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Sort Order: Default"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Decrease chord font size"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Welcome to Worship Leader. On each page there will be a short help messa
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Year written"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Chord font size"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "No songs currently in book. Please drag a song from the list into this area to add."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Chords in Solfège (do re mi)?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "A song from Worship Leader"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Display Chords?"
 
@@ -859,7 +867,7 @@ msgstr "Dark mode"
 msgid "Index of Song Keys"
 msgstr "Index of Song Keys"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Chord colour"
 

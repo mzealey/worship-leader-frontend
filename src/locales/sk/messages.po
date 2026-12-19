@@ -60,7 +60,6 @@ msgstr "Nepodarilo sa zmeniť jazyk - možno nie ste pripojení na internet?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Stiahnite si jazykové balíky na používanie offline"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Zobraziť vedľa seba preložené piesne"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Zoznam piesní"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Zobraziť akordový prstoklad pre gitaru?"
 
@@ -443,6 +441,10 @@ msgstr "Prekladač"
 msgid "Print Songbook"
 msgstr "Tlačiť spevník"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Zväčšiť veľkosť písma akordov"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Veľké"
@@ -454,6 +456,10 @@ msgstr "Preklady"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Poradie zoradenia: predvolené"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Zmenšiť veľkosť písma akordov"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Vitajte v programe Worship Leader - Spevník chvál. Na každej stránke
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Rok vzniku"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Veľkosť písma akordov"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Žiadne piesne v spevníku. Ak chcete pieseň pridať, tak ju pretiahnite zo zoznamu na toto miesto."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akordy v solmizačných slabikách (do re mi)?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Pieseň z programu Worship Leader - Spevník chvál."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Zobraziť akordy?"
 
@@ -859,7 +867,7 @@ msgstr "Tmavý režim"
 msgid "Index of Song Keys"
 msgstr "Zoznam tónin piesní"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Farba akordov"
 

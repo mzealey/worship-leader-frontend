@@ -60,7 +60,6 @@ msgstr "Не получается изменить язык - возможно, 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Офлайн: скачивайте языковые пакеты для работы без интернета"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Показать переводы песен на одном экране"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Мои списки"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Показывать аппликатуры аккордов для гитары?"
 
@@ -443,6 +441,10 @@ msgstr "Переводчик"
 msgid "Print Songbook"
 msgstr "Печать песенника"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Увеличить размер шрифта аккордов"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Большой"
@@ -454,6 +456,10 @@ msgstr "Переводы"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Порядок сортировки: по умолчанию"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Уменьшить размер шрифта аккордов"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Добро пожаловать в приложение Песни Пр�
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Год написания"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Размер шрифта аккордов"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "На данный момент в песеннике нет песен. Пожалуйста, перетащите сюда песню из списка, чтобы её добавить."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Аккорды в сольфеджио (до ре ми)?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Песня из приложения Песни Прославления"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Отображать аккорды?"
 
@@ -859,7 +867,7 @@ msgstr "Тёмная тема"
 msgid "Index of Song Keys"
 msgstr "Указатель тональностей песен"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Цвет аккордов"
 

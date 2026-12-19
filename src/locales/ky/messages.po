@@ -60,7 +60,6 @@ msgstr "Тилди өзгөртүү мүмкүн эмес. Интернетке 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Жүктөп алуу жана оффлайн иштөө үчүн тилдерди тандаңыз"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Которулган ырлар карама каршы түрдө көрсөтүлсүн"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Жыйнактардын тизмеси"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Гитарада аккорддорду басууну көрсөтсүнбү?"
 
@@ -443,6 +441,10 @@ msgstr "Котормочу"
 msgid "Print Songbook"
 msgstr "Ыр китебин басып чыгаруу"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Аккорд шрифтинин өлчөмүн чоңойтуу"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Чоң"
@@ -454,6 +456,10 @@ msgstr "Котормолор"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Ирээттөө тартиби: демейки"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Аккорд шрифтинин өлчөмүн кичирейтүү"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "\"Табынуу лидери\" колдонмосуна кош кели
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Жазылган жылы"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Аккорд шрифтинин өлчөмү"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Китепте ыр жок. Тизмеден бул аймакка ырды тартып кошуңуз."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Аккорддор сольфеджио түрүндө (до, ре, ми)?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Табынуу лидеринен ыр"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Аккорддор көрсөтүлсүнбү?"
 
@@ -859,7 +867,7 @@ msgstr "Караңгы режими"
 msgid "Index of Song Keys"
 msgstr "Ыр тондуулуктарынын индекси"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Аккорддордун түсү"
 

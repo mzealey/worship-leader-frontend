@@ -60,7 +60,6 @@ msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بال�
 msgid "Offline: Download language packs for offline usage"
 msgstr "دون اتصال: تنزيل حزم اللغات للاستخدام دون اتصال"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "عرض الترانيم المترجمة جنباً إلى جنب"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "قائمة المجموعات"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "إظهار أصابع الكوردات للغيتار؟"
 
@@ -443,6 +441,10 @@ msgstr "مترجم"
 msgid "Print Songbook"
 msgstr "طباعة كتاب الترانيم"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "زيادة حجم خط الكوردات"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "كبير"
@@ -454,6 +456,10 @@ msgstr "الترجمات"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "ترتيب الفرز: افتراضي"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "تصغير حجم خط الكوردات"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "مرحباً بك في Worship Leader. ستظهر في كل صفحة ر�
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "سنة الكتابة"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "حجم خط الكوردات"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "لا توجد ترانيم حالياً في الكتاب. يرجى سحب ترنيمة من القائمة إلى هذه المنطقة لإضافتها."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردات صولفيج (دو ري مي)؟"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "ترنيمة من تطبيق قائد التسبيح"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "إظهار الكوردات؟"
 
@@ -859,7 +867,7 @@ msgstr "الوضع الداكن"
 msgid "Index of Song Keys"
 msgstr "فهرس مقامات الترانيم"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "لون الكوردات"
 

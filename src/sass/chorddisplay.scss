@@ -41,7 +41,7 @@
     width: 0;
 
     > .chord-inner {
-        font-size: 0.8rem;
+        font-size: calc(0.8rem * var(--chord-font-scale, 1));
         font-style: normal;
         font-weight: bold;
         white-space: nowrap;

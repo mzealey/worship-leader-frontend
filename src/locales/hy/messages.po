@@ -60,7 +60,6 @@ msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետ
 msgid "Offline: Download language packs for offline usage"
 msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթներն անցանց օգտագործման համար"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Ցուցադրել թարգմանված երգերը կողք-կողքի"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "Երգացանկ"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Ցույց տա՞լ ակորդների մատների դիրքը կիթառի համար։"
 
@@ -443,6 +441,10 @@ msgstr "Թարգմանիչ"
 msgid "Print Songbook"
 msgstr "Տպել երգարանը"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Մեծացնել ակորդների տառաչափը"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Մեծ"
@@ -454,6 +456,10 @@ msgstr "Թարգմանություններ"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Դասավորություն՝ լռելյայն"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Փոքրացնել ակորդների տառաչափը"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջ
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Գրման տարին"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Ակորդների տառաչափ"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Ներկա պահին գրքում երգեր չկան։ Խնդրում ենք ցանկից երգը քաշել և գցել այս տարածք՝ այն ավելացնելու համար։"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Երգ Worship Leader-ից"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Ցուցադրե՞լ ակորդները։"
 
@@ -859,7 +867,7 @@ msgstr "Մուգ ռեժիմ"
 msgid "Index of Song Keys"
 msgstr "Երգերի տոնայնությունների ցանկ"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Ակորդների գույնը"
 

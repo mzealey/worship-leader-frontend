@@ -60,7 +60,6 @@ msgstr "Dil değiştirilemedi. Belki internete bağlı değilsiniz?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Çevrimdışı: Çevrimdışı kullanım için dil paketlerini indirin"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Tercüme edilmiş ilahileri yan yana göster"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "İlahi Listesi"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Gitar için akor parmak pozisyonları gösterilsin mi?"
 
@@ -443,6 +441,10 @@ msgstr "Çevirmen"
 msgid "Print Songbook"
 msgstr "İlahi Kitabını Yazdır"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "Akor yazı boyutunu büyüt"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "Büyük"
@@ -454,6 +456,10 @@ msgstr "Çeviriler"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Sıralama: Varsayılan"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "Akor yazı boyutunu küçült"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "Tapınma Önderi sitemize Hoş geldiniz.  Sayfaların altında kısa bir
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Yazıldığı Yıl"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "Akor yazı boyutu"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Kitapta henüz ilahi yok. Eklemek için lütfen listeden buraya bir ilahi sürükleyin."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akorlar solfej (do re mi) olarak gösterilsin mi?"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "Tapınma Önderinden bir ilahi"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akorlar gösterilsin mi?"
 
@@ -859,7 +867,7 @@ msgstr "Koyu mod"
 msgid "Index of Song Keys"
 msgstr "İlahi Tonları Dizini"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Akor rengi"
 

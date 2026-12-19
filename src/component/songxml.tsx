@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import clsx from 'clsx';
-import type { ComponentType } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
 import { Fragment, memo, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -29,6 +29,7 @@ interface SongXMLContentProps {
     showChords: boolean;
     inPresentation: boolean | undefined;
     settingZoom: number;
+    chordFontSize: number;
     onMouseOver: (e: MouseEvent<HTMLElement>) => void;
     onMouseOut: (e: MouseEvent<HTMLElement>) => void;
     songXMLRefCallback: (instance: HTMLDivElement | null) => void;
@@ -42,12 +43,17 @@ const SongXMLContent = memo(function SongXMLContent({
     showChords,
     inPresentation,
     settingZoom,
+    chordFontSize,
     onMouseOver,
     onMouseOut,
     songXMLRefCallback,
 }: SongXMLContentProps) {
     return (
-        <div lang={songLang} dir={isRtlSong ? 'rtl' : 'ltr'}>
+        <div
+            lang={songLang}
+            dir={isRtlSong ? 'rtl' : 'ltr'}
+            style={{ '--chord-font-scale': (Number.isFinite(chordFontSize) ? chordFontSize : 100) / 100 } as CSSProperties}
+        >
             <div
                 className={clsx(
                     'songxml',
@@ -81,6 +87,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const [display_chords] = useSetting('display-chords');
     const [show_fingering] = useSetting('show-fingering');
     const [setting_zoom] = useSetting('song-zoom');
+    const [chord_font_size] = useSetting('chord-font-size');
     const [chord_color] = useSetting('chord-color');
     const [use_solfege] = useSetting('use-solfege');
     const [observe_copyright] = useSetting('observe-copyright');
@@ -257,7 +264,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     // Font size changes chord widths, so recalculate chord spacing for live preview
     useEffect(() => {
         if (show_chords) rerender();
-    }, [setting_zoom, show_chords, rerender]);
+    }, [setting_zoom, chord_font_size, show_chords, rerender]);
 
     // Update chords when content changes
     useEffect(() => {
@@ -297,6 +304,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
                 showChords={show_chords}
                 inPresentation={in_presentation}
                 settingZoom={setting_zoom}
+                chordFontSize={chord_font_size}
                 onMouseOver={onMouseOver}
                 onMouseOut={onMouseOut}
                 songXMLRefCallback={songXMLRefCallback}

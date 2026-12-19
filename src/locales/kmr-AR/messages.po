@@ -60,7 +60,6 @@ msgstr "زْمان نایِه گۇهَرتْن - بَلكي تۇ بْه اْنت
 msgid "Offline: Download language packs for offline usage"
 msgstr "بێ‌سَرهێل: پاكێتێن زْمانان ژْه بو بْكارانینا بێ‌سَرهێل داخَه"
 
-#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "سترانِن وَرگَراندي لْه كِلَكا هَڤ نیشان بْدَه"
@@ -108,7 +107,6 @@ msgid "Set List"
 msgstr "لیستَیا كومان"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "جْهِن تْلْیِن كوردان یِن گیتارِه دْیار بْكَه؟"
 
@@ -443,6 +441,10 @@ msgstr "وَرگَرڤان"
 msgid "Print Songbook"
 msgstr "پْرتووكا لاڤْژان چاپ بْكَه"
 
+#: src/component/song-view-options.tsx
+msgid "Increase chord font size"
+msgstr "قَبارَیا تیپِن كوردان زێدَه بْكَه"
+
 #: src/page/page-print-songbook.tsx
 msgid "Large"
 msgstr "مَزْن"
@@ -454,6 +456,10 @@ msgstr "وَرگَر"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "رِزشِوَه: ستاندارد"
+
+#: src/component/song-view-options.tsx
+msgid "Decrease chord font size"
+msgstr "قَبارَیا تیپِن كوردان كێم بْكَه"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -467,6 +473,10 @@ msgstr "تۇ بْه خِر هاتي رِڤَبَرا پَرَستْنِه. لْ�
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "سالا نْڤیساندْنِه"
+
+#: src/component/song-view-options.tsx
+msgid "Chord font size"
+msgstr "قَبارَیا تیپِن كوردان"
 
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
@@ -617,7 +627,6 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "نْها تۇ لاڤْژ دْه پْرتووكِه دَه تۇنَه نَه. ژْه كَرَما خوَه لاڤْژَكِه ژْه لیستَیِه بْكیشینَه ڤِه دَڤَرِه دا كۇ لِه زِدَه بْكي."
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
 
@@ -627,7 +636,6 @@ msgid "A song from Worship Leader"
 msgstr "لاڤْژَكِه ژْه رِڤَبَرا پَرَستْنِه"
 
 #: src/component/song-view-options.tsx
-#: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "كوردان خۇیا بْكَه؟"
 
@@ -859,7 +867,7 @@ msgstr "دۆخا تاری"
 msgid "Index of Song Keys"
 msgstr "نْمینوكا كَیِن لاڤْژان"
 
-#: src/component/song-view-options.tsx
+#: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "رَنگا كوردان"
 
