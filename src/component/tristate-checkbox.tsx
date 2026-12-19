@@ -24,5 +24,17 @@ export const TristateCheckbox = ({
         setState(newState);
     };
 
-    return <FormControlLabel label={children} control={<Checkbox indeterminate={state === 0} checked={state === 1} onChange={next_state} />} />;
+    return (
+        <FormControlLabel
+            label={children}
+            control={
+                <Checkbox
+                    indeterminate={state === 0}
+                    checked={state === 1}
+                    onChange={next_state}
+                    slotProps={{ input: { 'aria-checked': state === 0 ? 'mixed' : undefined } }}
+                />
+            }
+        />
+    );
 };

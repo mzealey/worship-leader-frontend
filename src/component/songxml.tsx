@@ -300,7 +300,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     // although perhaps in future we should make page larger and redo the
     // format_html_chords.
 
-    if (observe_copyright && (song?.copyright_restricted || song?.lang === 'en')) {
+    if (observe_copyright && song?.copyright_restricted) {
         return <b>{t('copyright_no_show')}</b>;
     }
 

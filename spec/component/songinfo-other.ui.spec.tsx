@@ -416,4 +416,23 @@ describe('SongsDisplay', () => {
 
         expect(screen.getByText('Unfortunately, due to copyright reasons this song cannot be displayed')).toBeInTheDocument();
     });
+
+    it('does not hide non-restricted English songs when observe_copyright is true', async () => {
+        vi.resetModules();
+        vi.clearAllMocks();
+        setupStandardMocks();
+        vi.doMock('../../src/settings-store', () => ({
+            useSetting: (key: string) => {
+                if (key === 'sidebyside') return [false, vi.fn()];
+                if (key === 'observe-copyright') return [true, vi.fn()];
+                return [false, vi.fn()];
+            },
+        }));
+        await importModule();
+
+        renderWithProviders(<SongsDisplay song={{ ...mockSong, copyright_restricted: false, lang: 'en' }} update_item_refs={vi.fn()} />);
+
+        expect(screen.queryByText('Unfortunately, due to copyright reasons this song cannot be displayed')).toBeNull();
+        expect(screen.getByTestId('songxml')).toBeInTheDocument();
+    });
 });

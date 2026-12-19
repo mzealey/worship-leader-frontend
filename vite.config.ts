@@ -13,8 +13,8 @@ import circleDependency from 'vite-plugin-circular-dependency';
 import eslint from 'vite-plugin-eslint';
 import { createHtmlPlugin } from 'vite-plugin-html';
 import { VitePWA, type ManifestOptions } from 'vite-plugin-pwa';
-import package_conf from './package.json';
-import web_manifest from './web-manifest.json';
+import package_conf from './package.json' with { type: 'json' };
+import web_manifest from './web-manifest.json' with { type: 'json' };
 
 const browserslist: Record<string, string | string[]> = {
     // Let www build use the default targets from package.json
@@ -73,7 +73,7 @@ export default defineConfig(({ command, mode }) => {
             preprocessorOptions: {
                 scss: {
                     // Noisy warnings go away
-                    silenceDeprecations: ['slash-div', 'import', 'color-functions', 'global-builtin'],
+                    silenceDeprecations: ['import', 'global-builtin'],
                 },
             },
         },

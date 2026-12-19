@@ -357,6 +357,18 @@ describe('SongInfoSide with copyright enabled', () => {
 
         expect(screen.queryByTestId('audio-mp3-1')).toBeNull();
     });
+
+    it('shows mp3 for non-restricted English songs', () => {
+        const songWithMp3 = {
+            ...baseSong,
+            copyright_restricted: false,
+            files: [{ type: 'mp3', id: 10, path: '/audio/test.mp3' }],
+        };
+
+        renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={songWithMp3 as any} on_filter_change={vi.fn()} />);
+
+        expect(screen.getByTestId('audio-mp3-1')).toBeInTheDocument();
+    });
 });
 
 describe('SongInfoSide full rendering', () => {

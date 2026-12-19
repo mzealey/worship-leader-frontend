@@ -381,7 +381,7 @@ export const SongsDisplay = ({
     // Some helper functions...
     const abc_file = () => (song ? song.files || [] : []).find((file: Song['files'][number]) => file.type == 'abccache');
     const has_score = () => !!abc_file();
-    const is_copyright_restrict = !!(observe_copyright && (song?.copyright_restricted || song?.lang === 'en'));
+    const is_copyright_restrict = !!(observe_copyright && song?.copyright_restricted);
     const is_show_score = useCallback(() => {
         const abc = (song ? song.files || [] : []).find((file) => file.type == 'abccache');
         return !!abc && !!prefer_score && can_do_worker();

@@ -26,10 +26,7 @@
         "spec/**/*.{ts,tsx}",
         "tests/**/*.ts"
       ],
-      "ignoreDependencies": [
-        "@eslint/js",
-        "clsx"
-      ],
+      "ignoreDependencies": ["clsx"],
       "paths": {
         "/src/*": ["src/*"]
       }

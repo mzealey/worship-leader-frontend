@@ -12,6 +12,7 @@
         "target": "ES2022",
         "module": "ESNext",
         "strict": true,
+        "allowImportingTsExtensions": true,
         "noEmit": true,
         "forceConsistentCasingInFileNames": true
     }

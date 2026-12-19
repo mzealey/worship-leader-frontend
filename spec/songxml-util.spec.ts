@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { JSDOM } from 'jsdom';
 const jsdom = new JSDOM('<!doctype html><html><body></body></html>');
-global.window = jsdom.window as unknown as Window & typeof globalThis;
-global.document = jsdom.window.document;
-global.Node = jsdom.window.Node;
+vi.stubGlobal('window', jsdom.window);
+vi.stubGlobal('document', jsdom.window.document);
+vi.stubGlobal('Node', jsdom.window.Node);
 
 import {
     add_chord_zwjs,

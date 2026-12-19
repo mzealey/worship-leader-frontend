@@ -49,7 +49,9 @@ export default defineConfig(
 
         settings: {
             react: {
-                version: 'detect',
+                // eslint-plugin-react 7.x cannot call context.getFilename() on ESLint 10,
+                // so pin the installed React version instead of using 'detect'.
+                version: '19.3.1',
             },
         },
 

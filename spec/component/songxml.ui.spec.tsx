@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 
@@ -170,5 +170,10 @@ describe('SongXMLDisplay', () => {
         const copyrightedSong = { ...mockSong, copyright_restricted: true };
         render(<CopyrightDisplay song={copyrightedSong} />);
         expect(screen.getByText('Unfortunately, due to copyright reasons this song cannot be displayed')).toBeInTheDocument();
+
+        cleanup();
+        render(<CopyrightDisplay song={mockSong} />);
+        expect(screen.queryByText('Unfortunately, due to copyright reasons this song cannot be displayed')).toBeNull();
+        expect(document.querySelector('.songxml')).toBeInTheDocument();
     });
 });
