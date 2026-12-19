@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Button, ButtonGroup, FormControl, Grid, InputBase, NativeSelect } from '@mui/material';
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
@@ -6,7 +7,8 @@ import { TristateCheckbox } from '../component/tristate-checkbox';
 import * as DBFns from '../db';
 import { useSearchStore } from '../db-search';
 import { get_db_chosen_langs } from '../db/common';
-import { useAppLang, useTranslation } from '../langpack';
+import { lang_name, sorted_language_codes, useAppLang } from '../i18n';
+
 import { get_meta_db, type MetaDb } from '../meta-db';
 import { PageSourceSelect } from '../page/source-select';
 import { PageTagSelect } from '../page/tag_select';
@@ -41,8 +43,6 @@ const TagsButtonGroup = ({
     onClear: () => void;
     dialog: ReactNode;
 }) => {
-    const { t } = useTranslation();
-
     return (
         <>
             <ButtonGroup variant="text">
@@ -50,7 +50,7 @@ const TagsButtonGroup = ({
                     {text}
                 </Button>
                 {hasSelection ? (
-                    <Button aria-label={t('clear_text')} title={t('clear_text')} sx={(theme) => ({ color: theme.palette.text.link })} onClick={onClear}>
+                    <Button aria-label={t`Clear text`} title={t`Clear text`} sx={(theme) => ({ color: theme.palette.text.link })} onClick={onClear}>
                         <Icon.Clear />
                     </Button>
                 ) : null}
@@ -67,15 +67,14 @@ export interface SearchFiltersProps {
 }
 
 function SongKeyInput(props: React.ComponentProps<typeof DelayedDBInput>) {
-    const { t } = useTranslation();
     const { ...restProps } = props;
 
-    return <DelayedDBInput {...restProps} placeholder={t('key_text')} title={t('key_text')} />;
+    return <DelayedDBInput {...restProps} placeholder={t`Select Key`} title={t`Select Key`} />;
 }
 
 export function SearchFilters(props: SearchFiltersProps) {
     const { thin } = props;
-    const { t, sorted_language_codes, lang_name } = useTranslation();
+
     const { appLang } = useAppLang();
 
     const sources = useSearchStore((state) => state.sources);
@@ -134,35 +133,35 @@ export function SearchFilters(props: SearchFiltersProps) {
         <Grid container spacing={1} style={{ marginTop: 4 }}>
             <FilterGridItem thin={thin}>
                 <FilterSelect
-                    title={t('sort_default')}
+                    title={t`Sort Order: Default`}
                     value={filters.order_by}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
                         updateFilter({ order_by: e.target.value });
                     }}
                 >
-                    <option value="default">{t('sort_default')}</option>
-                    <option value="real_song_usage desc">{t('sort_popular')}</option>
-                    <option value="sort_title asc">{t('sort_title')}</option>
-                    <option value="sort_title desc">{t('sort_title_back')}</option>
-                    <option value="rating desc">{t('sort_rated')}</option>
-                    <option value="songs.id desc">{t('sort_added')}</option>
-                    <option value="song_ts desc">{t('sort_updated')}</option>
-                    <option value="song_source.number asc">{t('sort_song_number')}</option>
-                    <option value="year desc">{t('year_written')}</option>
-                    {db_type == 'offline' && <option value="usage_stat.last_view desc">{t('sort_last_viewed')}</option>}
-                    {db_type == 'offline' && <option value="usage_stat.total_views desc">{t('sort_most_viewed')}</option>}
+                    <option value="default">{t`Sort Order: Default`}</option>
+                    <option value="real_song_usage desc">{t`Most Popular`}</option>
+                    <option value="sort_title asc">{t`Title`}</option>
+                    <option value="sort_title desc">{t`Title, Backwards`}</option>
+                    <option value="rating desc">{t`Highest Rated`}</option>
+                    <option value="songs.id desc">{t`Most Recently Added`}</option>
+                    <option value="song_ts desc">{t`Most Recently Updated`}</option>
+                    <option value="song_source.number asc">{t`Song Number`}</option>
+                    <option value="year desc">{t`Year written`}</option>
+                    {db_type == 'offline' && <option value="usage_stat.last_view desc">{t`Most Recently Viewed By Me`}</option>}
+                    {db_type == 'offline' && <option value="usage_stat.total_views desc">{t`Most Viewed By Me`}</option>}
                 </FilterSelect>
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <FilterSelect
-                    title={t('button-choose-song-languages')}
+                    title={t`Choose Song Languages`}
                     value={filters.lang || 'all'}
                     sx={filters.lang && filters.lang != 'all' ? { backgroundColor: 'blue' } : {}}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
                         updateFilter({ lang: e.target.value });
                     }}
                 >
-                    <option value="all">{t('filter_lang_all')}</option>
+                    <option value="all">{t`All Languages`}</option>
                     {sorted_langs.map((code) => (
                         <option key={code} value={code}>
                             {lang_name(code)}
@@ -174,7 +173,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                 <TagsButtonGroup
                     text={
                         <>
-                            {t('tag_str')}
+                            {t`Tags`}
                             {tags_text ? `: ${tags_text}` : null}
                         </>
                     }
@@ -194,7 +193,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                 <TagsButtonGroup
                     text={
                         <>
-                            {t('source_str')}
+                            {t`Choose Song Books`}
                             {sources_text ? `: ${sources_text}` : null}
                         </>
                     }
@@ -215,28 +214,28 @@ export function SearchFilters(props: SearchFiltersProps) {
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <TristateCheckbox state={filters.has_mp3} onChange={(state?: 1 | 0) => updateFilter({ has_mp3: state })}>
-                    {t('listen_words')} <Icon.SymbolHasMP3 />
+                    {t`Song Recordings`} <Icon.SymbolHasMP3 />
                 </TristateCheckbox>
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <TristateCheckbox state={filters.has_chord} onChange={(state?: 1 | 0) => updateFilter({ has_chord: state })}>
-                    {t('edit_chords')} <Icon.SymbolHasChord />
+                    {t`Chords`} <Icon.SymbolHasChord />
                 </TristateCheckbox>
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <TristateCheckbox state={filters.has_sheet} onChange={(state?: 1 | 0) => updateFilter({ has_sheet: state })}>
-                    {t('has_sheet')} <Icon.SymbolHasSheet />
+                    {t`Sheet Music`} <Icon.SymbolHasSheet />
                 </TristateCheckbox>
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <TristateCheckbox state={filters.is_original} onChange={(state?: 1 | 0) => updateFilter({ is_original: state })}>
-                    {t('untranslated_song')} <Icon.SymbolOriginal />
+                    {t`Not a translation`} <Icon.SymbolOriginal />
                 </TristateCheckbox>
             </FilterGridItem>
             {db_type == 'offline' && (
                 <FilterGridItem thin={thin}>
                     <TristateCheckbox state={filters.favourite} onChange={(state?: 0 | 1) => updateFilter({ favourite: state })}>
-                        {t('favourite-filter')} <Icon.SymbolFavourite />
+                        {t`Favourites Only`} <Icon.SymbolFavourite />
                     </TristateCheckbox>
                 </FilterGridItem>
             )}

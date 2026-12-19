@@ -1,10 +1,11 @@
+import { t } from '@lingui/core/macro';
 import { Alert, Box, Button, CircularProgress, IconButton } from '@mui/material';
 import isEqual from 'lodash/isEqual';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
 import type { AbcRenderRequest } from '../abc2svg-renderer';
 import { file_feedback, song_feedback } from '../feedback';
-import { useTranslation } from '../langpack';
+
 import { on_resize } from '../resize-watcher';
 import type { Song, SongFile } from '../song';
 import type { TransposeDetails } from '../transpose-details';
@@ -21,7 +22,6 @@ interface SheetMusicDisplayProps {
 }
 
 export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_presentation }: SheetMusicDisplayProps) => {
-    const { t } = useTranslation();
     const [playing, setPlaying] = useState<boolean>(false);
     const [instrumentLoading, setInstrumentLoading] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -206,7 +206,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
             {renderError ? (
                 <Box sx={{ displayPrint: 'none', p: 2, textAlign: 'center' }}>
                     <Alert severity="error" sx={{ mb: 1, display: 'inline-flex', textAlign: 'left' }}>
-                        {t('error-boundary-body')}
+                        {t`Something went wrong. Please try again, or reload the app if the problem persists.`}
                     </Alert>
                     <Box>
                         <Button
@@ -216,7 +216,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
                                 rerender();
                             }}
                         >
-                            {t('retry')}
+                            {t`Retry`}
                         </Button>
                     </Box>
                 </Box>

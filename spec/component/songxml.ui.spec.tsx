@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 
 let SongXMLDisplay: typeof import('../../src/component/songxml').SongXMLDisplay;
 
@@ -16,7 +16,7 @@ describe('SongXMLDisplay', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (setting: string) => {
                 const defaults: Record<string, any> = {
@@ -70,7 +70,7 @@ describe('SongXMLDisplay', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (setting: string) => {
                 const defaults: Record<string, any> = {
@@ -126,7 +126,7 @@ describe('SongXMLDisplay', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (setting: string) => {
                 const defaults: Record<string, any> = {

@@ -1,20 +1,18 @@
+import { t } from '@lingui/core/macro';
 import { Button, Grid } from '@mui/material';
 import { ThinPage } from '../component/basic';
 import { TopBar } from '../component/top-bar';
 import { UILanguageChooser } from '../component/uilanguagechooser';
-import { useTranslation } from '../langpack';
 
 export const PageFirsttimeWelcome = ({ onComplete }: { onComplete: () => void }) => {
-    const { t } = useTranslation();
-
     return (
         <ThinPage>
-            <TopBar title={t('firsttime_welcome_title')} noMenu />
+            <TopBar title={t`Welcome`} noMenu />
             <Grid container spacing={2} sx={{ alignItems: 'center', justifyContent: 'center', flexDirection: 'column', textAlign: 'center' }}>
                 <Grid>
-                    <p>{t('firsttime_welcome')}</p>
+                    <p>{t`Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page.`}</p>
 
-                    <p>{t('choose_lang_msg')}</p>
+                    <p>{t`Below, you can choose the language you would like to use the app in.`}</p>
                 </Grid>
 
                 <Grid>
@@ -23,7 +21,7 @@ export const PageFirsttimeWelcome = ({ onComplete }: { onComplete: () => void })
 
                 <Grid>
                     <Button onClick={onComplete} size="large" variant="contained" color="primary" fullWidth>
-                        {t('continue')}
+                        {t`Continue`}
                     </Button>
                 </Grid>
             </Grid>

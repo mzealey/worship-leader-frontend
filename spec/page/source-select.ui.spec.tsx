@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PageSourceSelect: typeof import('../../src/page/source-select').PageSourceSelect;
@@ -13,7 +13,7 @@ describe('PageSourceSelect', () => {
         vi.clearAllMocks();
         mockSources = {};
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 get_song_sources: vi.fn().mockResolvedValue([

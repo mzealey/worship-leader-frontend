@@ -1,9 +1,10 @@
+import { t } from '@lingui/core/macro';
 import { Button, Dialog, DialogActions, DialogContent, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { AutofocusTextField, DialogTitleWithClose } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
 import { song_feedback } from '../feedback';
-import { useTranslation } from '../langpack';
+
 import { SET_DB, on_set_db_update } from '../set-db';
 import { useDialog } from '../use-dialog';
 
@@ -63,7 +64,6 @@ interface DialogAddToSetProps {
 }
 
 export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetProps) => {
-    const { t } = useTranslation();
     const { closed, handleClose } = useDialog(onClose);
     const [setName, setSetName] = useState('');
 
@@ -89,14 +89,14 @@ export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetPr
 
     return (
         <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t('add_song_to_set')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={handleClose}>{t`Add Song to Set`}</DialogTitleWithClose>
 
             <DialogContent sx={{ flexShrink: 0, pt: 3, pb: 3 }}>
-                <AutofocusTextField label={t('set_name')} fullWidth value={setName} onKeyUp={handleKeyUp} onChange={handleChange} sx={{ mt: 1 }} />
+                <AutofocusTextField label={t`Name`} fullWidth value={setName} onKeyUp={handleKeyUp} onChange={handleChange} sx={{ mt: 1 }} />
             </DialogContent>
             <DialogActions sx={{ px: 3, pb: 2 }}>
                 <Button variant="contained" color="primary" disabled={!setName.length} onClick={createSet}>
-                    {t('set_create')}
+                    {t`Create and add song to set`}
                 </Button>
             </DialogActions>
 

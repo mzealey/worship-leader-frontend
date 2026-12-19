@@ -2,7 +2,8 @@ import * as StackTrace from 'stacktrace-js';
 import { DB_AVAILABLE } from './db';
 import { eventSocket } from './event-socket';
 import { APP_VERSION, BUILD_TYPE, DEBUG } from './globals';
-import { useAppLang } from './langpack';
+import { useAppLang } from './i18n';
+
 import { persistentStorage } from './persistent-storage.es5';
 
 const app_start_time = Date.now();

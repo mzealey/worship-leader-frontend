@@ -1,7 +1,8 @@
 import { DB_AVAILABLE } from './db';
 import { eventSocket } from './event-socket';
 import { APP_VERSION, get_client_type } from './globals';
-import { useAppLang } from './langpack';
+import { useAppLang } from './i18n';
+
 import { persistentStorage } from './persistent-storage.es5';
 
 export function setup_feedback_sender() {

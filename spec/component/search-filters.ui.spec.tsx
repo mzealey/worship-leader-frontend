@@ -1,6 +1,6 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let SearchFilters: typeof import('../../src/component/search-filters').SearchFilters;
@@ -33,7 +33,7 @@ describe('SearchFilters', () => {
                 register_listener: vi.fn(),
             },
         }));
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
 
         vi.doMock('../../src/db', () => ({
             on_db_languages_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },

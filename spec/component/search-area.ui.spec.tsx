@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders, renderWithRouter } from '../helpers/render';
 
 let SearchArea: typeof import('../../src/component/search-area').SearchArea;
@@ -22,7 +22,7 @@ describe('SearchArea', () => {
                 register_listener: vi.fn(),
             },
         }));
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/db-search', () => ({
             useSearchStore: Object.assign(
                 vi.fn((selector: (...args: any[]) => any) => {

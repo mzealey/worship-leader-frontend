@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Box, Button, CircularProgress, Grid, IconButton, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -9,7 +10,7 @@ import { send_ui_notification } from '../component/notify';
 import { TopBar } from '../component/top-bar';
 import { DB } from '../db';
 import { API_HOST, get_uuid } from '../globals';
-import { useTranslation } from '../langpack';
+
 import type { Song } from '../song';
 import { convert_to_elvanto, convert_to_pre } from '../songxml-util';
 import { fetch_json } from '../util';
@@ -21,15 +22,13 @@ interface EditTypeChooserProps {
 }
 
 export const EditTypeChooser = ({ format, onChange, elvanto }: EditTypeChooserProps) => {
-    const { t } = useTranslation();
-
     return (
         <Grid container>
-            <legend>{t('edit_format')}</legend>
+            <legend>{t`Format: `}</legend>
             <Grid size="grow">
                 <ToggleButtonGroup fullWidth value={format} exclusive onChange={(_e, value) => onChange(value)}>
-                    <ToggleButton value="chords">{t('edit_chords')}</ToggleButton>
-                    <ToggleButton value="opensong">{t('edit_opensong')}</ToggleButton>
+                    <ToggleButton value="chords">{t`Chords`}</ToggleButton>
+                    <ToggleButton value="opensong">{t`Opensong`}</ToggleButton>
                     {elvanto ? <ToggleButton value="elvanto">Elvanto</ToggleButton> : null}
                 </ToggleButtonGroup>
             </Grid>
@@ -44,7 +43,6 @@ interface PageEditTextareaProps {
 }
 
 export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps) => {
-    const { t } = useTranslation();
     const navigate = useNavigate();
     const [format, setFormat] = useState('chords');
     const [orig, setOrig] = useState('');
@@ -65,13 +63,13 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
                 return;
             }
 
-            let newCont = t('edit_email') + ': \n';
+            let newCont = t`Your Email Address` + ': \n';
 
             if (type === 'new') {
-                newCont += t('edit_song_title') + ': \n\n\n';
+                newCont += t`Song Title` + ': \n\n\n';
             } else if (song) {
-                newCont += t('edit_song_title') + ': ' + song.title + '\n\n';
-                newCont += t('edit_lyrics') + ':\n\n';
+                newCont += t`Song Title` + ': ' + song.title + '\n\n';
+                newCont += t`Lyrics and Chords` + ':\n\n';
                 if (format === 'elvanto') {
                     newCont += convert_to_elvanto(song.songxml);
                 } else {
@@ -82,7 +80,7 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
             setOrig(newCont);
             setCont(newCont);
         },
-        [t, song, type, format],
+        [song, type, format],
     );
 
     useEffect(() => {
@@ -144,7 +142,7 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
     return (
         <form onSubmit={onSubmit}>
             <TopBar
-                title={t(type === 'new' ? 'newbtn' : 'editbtn')}
+                title={type === 'new' ? t`Submit New Song` : t`Correct Song`}
                 before={
                     <IconButton onClick={handleClose} aria-label="back">
                         <Icon.Back />
@@ -152,7 +150,13 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
                 }
             />
             <Box sx={{ maxWidth: 600, mx: 'auto', px: 2, py: 2 }}>
-                <Typography variant="body1" gutterBottom dangerouslySetInnerHTML={{ __html: t('edit_welcome_text') }} />
+                <Typography
+                    variant="body1"
+                    gutterBottom
+                    dangerouslySetInnerHTML={{
+                        __html: t`Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>.`,
+                    }}
+                />
 
                 <EditTypeChooser onChange={formatChange} format={format} elvanto={1} />
 
@@ -161,13 +165,15 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
                 </Box>
 
                 <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
-                    <Button onClick={handleClose}>{t('cancel_btn')}</Button>
+                    <Button onClick={handleClose}>{t`Cancel`}</Button>
                     <Button onClick={onSubmit} color="primary" variant="contained">
-                        {t('editsubmit')}
+                        {t`Upload Song`}
                     </Button>
                 </Box>
 
-                {submitFailed ? <Alert message={t('edit_submit_failed')} onClose={() => setSubmitFailed(false)} /> : null}
+                {submitFailed ? (
+                    <Alert message={t`Could not submit your song - are you connected to the internet?`} onClose={() => setSubmitFailed(false)} />
+                ) : null}
             </Box>
         </form>
     );

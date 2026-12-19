@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 const updateTagFilterMock = vi.fn();
@@ -14,7 +14,7 @@ describe('PageTagSelect', () => {
         vi.clearAllMocks();
         storedTags = {};
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 get_tag_counts: vi.fn().mockResolvedValue({ 1: 5, 2: 3, 3: 4 }),

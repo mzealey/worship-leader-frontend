@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGlobalsMock } from '../helpers/mocks/globals';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PageEditTextarea: typeof import('../../src/page/edit').PageEditTextarea;
@@ -12,7 +12,7 @@ describe('EditTypeChooser', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
 
         const mod = await import('../../src/page/edit');
         EditTypeChooser = mod.EditTypeChooser;
@@ -35,7 +35,7 @@ describe('PageEditTextarea', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/globals', () => createGlobalsMock());
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
@@ -110,7 +110,7 @@ describe('PageEditTextarea', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/globals', () => createGlobalsMock());
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({

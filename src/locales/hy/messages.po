@@ -1,0 +1,1341 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-19 17:45+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: hy\n"
+
+#: src/i18n/messages.ts
+msgid "Choctaw"
+msgstr "չոկտո"
+
+#: src/i18n/messages.ts
+msgid "Latvian"
+msgstr "լատվիերեն"
+
+#: src/i18n/messages.ts
+msgid "Uyghur (Arabic script)"
+msgstr "ույղուրերեն (Գիր՝ արաբական)"
+
+#: src/i18n/messages.ts
+msgid "Azerbaijani"
+msgstr "ադրբեջաներեն"
+
+#: src/page/set-view.tsx
+msgid "A set from Worship Leader"
+msgstr "Ցանկ Worship Leader-ից"
+
+#: src/i18n/messages.ts
+msgid "File successfully downloaded"
+msgstr "Ֆայլը հաջողությամբ ներբեռնվեց"
+
+#: src/page/settings.tsx
+msgid "Rescan for wireless screens"
+msgstr "Կրկին որոնել անլար էկրանները"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Sheet Music"
+msgstr "Նոտագրություն"
+
+#: src/i18n/messages.ts
+msgid "Link could not be copied - press Ctrl+C now to copy it"
+msgstr "Հղումը չհաջողվեց պատճենել. սեղմեք Ctrl+C՝ այն պատճենելու համար"
+
+#: src/i18n/messages.ts
+msgid "Croatian"
+msgstr "խորվաթերեն"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Scripture References"
+msgstr "Ներառել Սուրբ Գրքի հղումները"
+
+#: src/i18n/messages.ts
+msgid "Macedonian"
+msgstr "մակեդոներեն"
+
+#: src/i18n/messages.ts
+msgid "Georgian"
+msgstr "վրացերեն"
+
+#: src/page/settings.tsx
+msgid "XXLarge"
+msgstr "Շատ խոշոր"
+
+#: src/i18n/messages.ts
+msgid "Afrikaans"
+msgstr "աֆրիկաանս"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, but requires internet connection and is slower"
+msgstr "Առցանց՝ բոլոր լեզուները, բայց պահանջում է ինտերնետ կապ և ավելի դանդաղ է"
+
+#: src/i18n/messages.ts
+msgid "Norwegian"
+msgstr "նորվեգերեն"
+
+#: src/page/edit.tsx
+msgid "Format: "
+msgstr "Ձևաչափ:"
+
+#: src/page/sharer.tsx
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: src/i18n/messages.ts
+msgid "Kalmyk"
+msgstr "կալմիկերեն"
+
+#: src/component/search-filters.tsx
+msgid "Title, Backwards"
+msgstr "Վերնագիր, հակառակ կարգով"
+
+#: src/i18n/messages.ts
+msgid "Could not change the language - perhaps you are not connected to the internet?"
+msgstr "Չհաջողվեց փոխել լեզուն. գուցե ինտերնետին միացած չե՞ք։"
+
+#: src/i18n/messages.ts
+msgid "Tunisian Arabic (Tounsi)"
+msgstr "թունիսական արաբերեն"
+
+#: src/page/settings.tsx
+msgid "Offline: Download language packs for offline usage"
+msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթները անցանց օգտագործման համար"
+
+#: src/i18n/messages.ts
+msgid "Telugu"
+msgstr "թելուգու"
+
+#: src/i18n/messages.ts
+msgid "Gangte"
+msgstr "գանգտե"
+
+#: src/i18n/messages.ts
+msgid "Do side-by-side display of translated songs"
+msgstr "Ցուցադրել թարգմանված երգերը կողք-կողքի"
+
+#: src/i18n/messages.ts
+msgid "Database updated"
+msgstr "Տվյալների բազան թարմացվել է"
+
+#: src/page/dialog-set-rename.tsx
+msgid "Rename"
+msgstr "Վերանվանել"
+
+#: src/file-download-utils.ts
+msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
+msgstr "Անցանց երգի նվագարկումը միացնելու համար խնդրում ենք միացնել «Allow access to file URLs» տարբերակը Chrome ընդլայնման կարգավորումներում"
+
+#: src/component/song-list.tsx
+#: src/page/songinfo.tsx
+msgid "Song not available - connect to internet to try again?"
+msgstr "Երգը հասանելի չէ. միացե՞լ ինտերնետին կրկին փորձելու համար։"
+
+#: src/component/songinfo-other.tsx
+#: src/component/songxml.tsx
+msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
+msgstr "Ցավոք, հեղինակային իրավունքի պատճառով այս երգը չի կարող ցուցադրվել"
+
+#: src/i18n/messages.ts
+msgid "Hebrew"
+msgstr "եբրայերեն"
+
+#: src/songbook-viewer.ts
+msgid "Translation of"
+msgstr "Թարգմանությունը՝"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Small"
+msgstr "Փոքր"
+
+#: src/i18n/messages.ts
+msgid "Copyright"
+msgstr "Հեղինակային իրավունք"
+
+#: src/i18n/messages.ts
+msgid "Tatar"
+msgstr "թաթարերեն"
+
+#: src/i18n/messages.ts
+msgid "Time Signature"
+msgstr "Չափի նշան"
+
+#: src/component/container.tsx
+msgid "Set List"
+msgstr "Երգացանկ"
+
+#: src/i18n/messages.ts
+msgid "Show chord fingering for guitar?"
+msgstr "Ցույց տալ ակորդների մատների դիրքը կիթառի համար؟"
+
+#: src/i18n/messages.ts
+msgid "Words"
+msgstr "Բառեր"
+
+#: src/i18n/messages.ts
+msgid "Spanish"
+msgstr "իսպաներեն"
+
+#: src/i18n/messages.ts
+msgid "Arabic (Latin script)"
+msgstr "արաբերեն (Գիր՝ լատինական)"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+#: src/page/db-langs.tsx
+#: src/page/dbload-failed.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Retry"
+msgstr "Կրկին փորձել"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome"
+msgstr "Բարի գալուստ"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Youtube"
+msgstr "YouTube"
+
+#: src/component/songinfo-chords.tsx
+msgid "(Original)"
+msgstr "(Բնօրինակ)"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Added"
+msgstr "Վերջերս ավելացվածները"
+
+#: src/i18n/messages.ts
+msgid "So"
+msgstr "Սոլ"
+
+#: src/page/add-to-set.tsx
+#: src/page/dialog-set-rename.tsx
+msgid "Name"
+msgstr "Անուն"
+
+#: src/page/settings.tsx
+msgid "XLarge"
+msgstr "Խոշոր"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Key"
+msgstr "Տոնայնություն"
+
+#: src/i18n/messages.ts
+msgid "Urdu (Script: Latin)"
+msgstr "ուրդու (Գիր՝ լատինական)"
+
+#: src/i18n/messages.ts
+msgid "Song Info"
+msgstr "Երգի մասին տեղեկություն"
+
+#: src/i18n/messages.ts
+msgid "Arabic"
+msgstr "արաբերեն"
+
+#: src/component/search-filters.tsx
+#: src/page/source-select.tsx
+msgid "Choose Song Books"
+msgstr "Ընտրել երգարաններ"
+
+#: src/i18n/messages.ts
+msgid "Serbian"
+msgstr "սերբերեն"
+
+#: src/component/audio-player.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "How do you want to share this?"
+msgstr "Ինչպե՞ս եք ցանկանում կիսվել սրանով։"
+
+#: src/i18n/messages.ts
+msgid "Don't allow screen to turn off while using program"
+msgstr "Թույլ չտալ էկրանի անջատումը ծրագիրը օգտագործելիս"
+
+#: src/i18n/messages.ts
+msgid "Uyghur (Cyrillic script)"
+msgstr "ույղուրերեն"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Medium"
+msgstr "Միջին"
+
+#: src/component/songinfo-other.tsx
+msgid "Switch Songs"
+msgstr "Փոխել երգերը"
+
+#: src/i18n/messages.ts
+msgid "Armenian"
+msgstr "հայերեն"
+
+#: src/i18n/messages.ts
+msgid "Crimean Tatar (Cyrillic Script)"
+msgstr "ղրիմյան թուրքերեն"
+
+#: src/component/song-list.tsx
+msgid "No results found"
+msgstr "Արդյունքներ չեն գտնվել"
+
+#: src/i18n/messages.ts
+msgid "Southern Altai"
+msgstr "հարավային ալթայերեն"
+
+#: src/i18n/messages.ts
+msgid "Udi"
+msgstr "ուդիերեն"
+
+#: src/i18n/messages.ts
+msgid "Udmurt"
+msgstr "ուդմուրտերեն"
+
+#: src/i18n/messages.ts
+msgid "Kyrgyz"
+msgstr "ղրղզերեն"
+
+#: src/i18n/messages.ts
+msgid "Indonesian"
+msgstr "ինդոնեզերեն"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+msgid "Something went wrong. Please try again, or reload the app if the problem persists."
+msgstr "Ինչ-որ բան սխալ գնաց։ Խնդրում ենք փորձել կրկին կամ վերաբեռնել հավելվածը, եթե խնդիրը չի վերանում։"
+
+#: src/i18n/messages.ts
+msgid "Ti"
+msgstr "Սի"
+
+#: src/i18n/messages.ts
+msgid "Tabasaran"
+msgstr "տաբասարաներեն"
+
+#: src/page/songinfo.tsx
+#: src/songbook-viewer.ts
+msgid "Print"
+msgstr "Տպել"
+
+#: src/page/songinfo.tsx
+msgid "Add to Set"
+msgstr "Ավելացնել ցանկում"
+
+#: src/page/settings.tsx
+msgid "App language"
+msgstr "Հավելվածի լեզուն"
+
+#: src/page/dialog-set-delete.tsx
+#: src/page/set-list.tsx
+msgid "Delete"
+msgstr "Ջնջել"
+
+#: src/component/search-filters.tsx
+msgid "Song Number"
+msgstr "Երգի համար"
+
+#: src/component/songinfo-other.tsx
+msgid "Printed from https://worshipleaderapp.com"
+msgstr "Տպագրված է https://worshipleaderapp.com կայքից"
+
+#: src/component/search-filters.tsx
+msgid "All Languages"
+msgstr "Բոլոր լեզուները"
+
+#: src/i18n/messages.ts
+msgid "Greek"
+msgstr "հունարեն"
+
+#: src/page/db-langs.tsx
+msgid "Please select one or more song databases that you wish to download"
+msgstr "Խնդրում ենք ընտրել մեկ կամ ավելի երգերի տվյալների բազաներ, որոնք ցանկանում եք ներբեռնել"
+
+#: src/i18n/messages.ts
+msgid "German"
+msgstr "գերմաներեն"
+
+#: src/component/songinfo-other.tsx
+#: src/page/copy.tsx
+#: src/page/dialog-set-delete.tsx
+#: src/page/dialog-set-rename.tsx
+#: src/page/dialog-set-share.tsx
+#: src/page/edit.tsx
+#: src/page/sharer.tsx
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+#: src/i18n/messages.ts
+msgid "Re"
+msgstr "Ռե"
+
+#: src/component/search-filters.tsx
+msgid "Most Popular"
+msgstr "Ամենահայտնիները"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Previous"
+msgstr "Նախորդ"
+
+#: src/i18n/messages.ts
+msgid "Shughni"
+msgstr "շուղնիերեն"
+
+#: src/i18n/messages.ts
+msgid "Dari"
+msgstr "դարի"
+
+#: src/i18n/messages.ts
+msgid "Kurdish (Kurmanji, Arabic script)"
+msgstr "քրդերեն (Գիր՝ արաբական)"
+
+#: src/page/sharer.tsx
+msgid "Facebook"
+msgstr "Facebook"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Capo and Key"
+msgstr "Ներառել կապոդաստրը և տոնայնությունը"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Show all {count} translations"
+msgstr "Ցույց տալ բոլոր {count} թարգմանությունները"
+
+#: src/component/delayed-db-input.tsx
+#: src/component/search-filters.tsx
+msgid "Clear text"
+msgstr "Մաքրել տեքստը"
+
+#: src/i18n/messages.ts
+msgid "Berom"
+msgstr "բերոմ"
+
+#: src/component/songinfo-chords.tsx
+#: src/page/page-print-songbook.tsx
+msgid "None"
+msgstr "Չկա"
+
+#: src/i18n/messages.ts
+msgid "Link copied"
+msgstr "Հղումը պատճենվեց"
+
+#: src/component/search-filters.tsx
+msgid "Favourites Only"
+msgstr "Միայն ընտրյալները"
+
+#: src/songbook-viewer.ts
+msgid "Index"
+msgstr "Ցանկ"
+
+#: src/i18n/messages.ts
+msgid "Kazakh (Latin Script)"
+msgstr "ղազախերեն (Գիր՝ լատինական)"
+
+#: src/i18n/messages.ts
+msgid "Azeri (Cyrillic script)"
+msgstr "ադրբեջաներեն (Գիր՝ կյուրեղագիր)"
+
+#: src/page/edit.tsx
+msgid "Lyrics and Chords"
+msgstr "Բառեր և ակորդներ"
+
+#: src/component/songinfo-other.tsx
+msgid "Present"
+msgstr "Ցուցադրել"
+
+#: src/i18n/messages.ts
+msgid "Kazakh"
+msgstr "ղազախերեն"
+
+#: src/i18n/messages.ts
+msgid "Zaza"
+msgstr "զազաերեն"
+
+#: src/page/set-view.tsx
+msgid "Sort"
+msgstr "Դասավորել"
+
+#: src/i18n/messages.ts
+msgid "Tamil"
+msgstr "թամիլերեն"
+
+#: src/i18n/messages.ts
+msgid "Yoruba"
+msgstr "յորուբա"
+
+#: src/component/container.tsx
+#: src/i18n/messages.ts
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Submit New Song"
+msgstr "Ուղարկել նոր երգ"
+
+#: src/page/settings.tsx
+msgid "Theme"
+msgstr "Թեմա"
+
+#: src/page/page-print-songbook.tsx
+msgid "Language to use for text in the songbook"
+msgstr "Երգարանի տեքստի լեզուն"
+
+#: src/page/page-print-songbook.tsx
+msgid "Paper Size"
+msgstr "Թղթի չափը"
+
+#: src/page/page-print-songbook.tsx
+#: src/songbook-viewer.ts
+msgid "Include Index of Translation Source Songs"
+msgstr "Ներառել թարգմանության աղբյուր հանդիսացող երգերի ցանկը"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Viewed By Me"
+msgstr "Վերջերս իմ դիտածները"
+
+#: src/page/native-prompter.tsx
+msgid "Native App Available"
+msgstr "Հասանելի է բնիկ հավելված"
+
+#: src/component/search-filters.tsx
+msgid "Most Viewed By Me"
+msgstr "Իմ ամենաշատ դիտածները"
+
+#: src/i18n/messages.ts
+msgid "Kazakh (Arabic script)"
+msgstr "ղազախերեն (Գիր՝ արաբական)"
+
+#: src/page/edit.tsx
+msgid "Song Title"
+msgstr "Երգի վերնագիր"
+
+#: src/i18n/messages.ts
+msgid "Music"
+msgstr "Երաժշտություն"
+
+#: src/page/set-list.tsx
+msgid "Sets"
+msgstr "Ցանկեր"
+
+#: src/page/dialog-set-share.tsx
+msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
+msgstr "Ցանկանո՞ւմ եք կիսվել ցանկի պատճենով, թե՞ կենդանի ցանկով, որը միայն դուք կարող եք փոխել և ավտոմատ կթարմացվի բոլորի մոտ, երբ փոփոխություններ կատարեք (եթե միացած եք ինտերնետին)։"
+
+#: src/i18n/messages.ts
+msgid "Mi"
+msgstr "Մի"
+
+#: src/i18n/messages.ts
+msgid "Kokborok"
+msgstr "կոկբորոկ"
+
+#: src/i18n/messages.ts
+msgid "Balkan Romani"
+msgstr "բալկանյան գնչուերեն"
+
+#: src/i18n/messages.ts
+msgid "Turkish (Cyrillic script)"
+msgstr "թուրքերեն (Գիր՝ կյուրեղագիր)"
+
+#: src/i18n/messages.ts
+msgid "Chinese"
+msgstr "չինարեն"
+
+#: src/i18n/messages.ts
+msgid "Korean"
+msgstr "կորեերեն"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Index of Song Keys"
+msgstr "Ներառել երգերի տոնայնությունների ցանկը"
+
+#: src/i18n/messages.ts
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Correct Song"
+msgstr "Ուղղել երգը"
+
+#: src/page/db-langs.tsx
+msgid "Update Song Languages"
+msgstr "Թարմացնել երգերի լեզուները"
+
+#: src/i18n/messages.ts
+msgid "Komi"
+msgstr "կոմիերեն"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Next"
+msgstr "Հաջորդ"
+
+#: src/i18n/messages.ts
+msgid "Words and Music"
+msgstr "Բառեր և երաժշտություն"
+
+#: src/page/edit.tsx
+msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+msgstr "Խնդրում ենք ուղղել ստորև նշված երգը կամ ավելացնել ձեր հեղինակած երգը, ապա սեղմել «Վերբեռնել» կոճակը։ Եթե ունեք MP3 ֆայլեր, խնդրում ենք ուղարկել դրանք էլեկտրոնային փոստով՝ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>:"
+
+#: src/i18n/messages.ts
+msgid "Cebuano"
+msgstr "սեբուերեն"
+
+#: src/i18n/messages.ts
+msgid "Uzbek (Cyrillic script)"
+msgstr "ուզբեկերեն"
+
+#: src/i18n/messages.ts
+msgid "Kurdish"
+msgstr "քրդերեն"
+
+#: src/page/add-to-set.tsx
+msgid "Add Song to Set"
+msgstr "Ավելացնել երգը ցանկում"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Copy"
+msgstr "Կիսվել պատճենով"
+
+#: src/page/set-view.tsx
+msgid "Live Set"
+msgstr "Կենդանի ցանկ"
+
+#: src/i18n/messages.ts
+msgid "Ganda"
+msgstr "գանդա"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/songinfo.tsx
+msgid "Back"
+msgstr "Հետ"
+
+#: src/i18n/messages.ts
+msgid "Mwaghavuul"
+msgstr "մվաղավուլ"
+
+#: src/page/set-list.tsx
+msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
+msgstr "Դուք դեռ ցանկեր չունեք. ընտրեք երգ և սեղմեք «Ավելացնել երգը ցանկում»՝ ցանկ ստեղծելու համար"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Track"
+msgstr "Համար"
+
+#: src/page/page-print-songbook.tsx
+msgid "Columns"
+msgstr "Սյունակներ"
+
+#: src/page/settings.tsx
+msgid "Contact"
+msgstr "Կապ"
+
+#: src/i18n/messages.ts
+msgid "Persian"
+msgstr "պարսկերեն"
+
+#: src/page/settings.tsx
+msgid "Default on device mode"
+msgstr "Լռելյայն՝ ըստ սարքի"
+
+#: src/i18n/messages.ts
+msgid "Hide top button text to make titles wider"
+msgstr "Թաքցնել վերին կոճակների տեքստը՝ վերնագրերը լայնացնելու համար"
+
+#: src/i18n/messages.ts
+msgid "Translator"
+msgstr "Թարգմանիչ"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Print Songbook"
+msgstr "Տպել երգարանը"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Large"
+msgstr "Մեծ"
+
+#: src/i18n/messages.ts
+msgid "Bashkir"
+msgstr "բաշկիրերեն"
+
+#: src/i18n/messages.ts
+msgid "Translations"
+msgstr "Թարգմանություններ"
+
+#: src/component/search-filters.tsx
+msgid "Sort Order: Default"
+msgstr "Դասավորություն՝ լռելյայն"
+
+#: src/i18n/messages.ts
+msgid "Bulgarian"
+msgstr "բուլղարերեն"
+
+#: src/i18n/messages.ts
+msgid "Dutch"
+msgstr "հոլանդերեն"
+
+#: src/i18n/messages.ts
+msgid "Show key, time signature and tempo in song list"
+msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և տեմպը երգերի ցանկում"
+
+#: src/i18n/messages.ts
+msgid "Turkish"
+msgstr "թուրքերեն"
+
+#: src/i18n/messages.ts
+msgid "Estonian"
+msgstr "էստոներեն"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
+msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջի ստորին հատվածում կհայտնվի կարճ օգնության հաղորդագրություն։ Ամբողջ օգնությունը տեսնելու համար հպվեք հաղորդագրությանը։ Այս հաղորդագրությունները անջատելու համար գնացեք կարգավորումների էջ։"
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Year written"
+msgstr "Գրման տարին"
+
+#: src/i18n/messages.ts
+msgid "Malagasy"
+msgstr "մալգաշերեն"
+
+#: src/i18n/messages.ts
+msgid "Italian"
+msgstr "իտալերեն"
+
+#: src/component/songinfo-other.tsx
+msgid "Choose presentation device"
+msgstr "Ընտրել ցուցադրման սարքը"
+
+#: src/i18n/messages.ts
+msgid "English"
+msgstr "անգլերեն"
+
+#: src/i18n/messages.ts
+msgid "Initializing..."
+msgstr "Նախնականացում..."
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Cyrillic script)"
+msgstr "թուրքմեներեն"
+
+#: src/component/search-filters.tsx
+msgid "Title"
+msgstr "Վերնագիր"
+
+#: src/i18n/messages.ts
+msgid "Hungarian"
+msgstr "հունգարերեն"
+
+#: src/component/search-filters.tsx
+msgid "Highest Rated"
+msgstr "Ամենաբարձր գնահատվածները"
+
+#: src/page/page-print-songbook.tsx
+msgid "Add in song translations?"
+msgstr "Ավելացնե՞լ երգերի թարգմանությունները։"
+
+#: src/i18n/messages.ts
+msgid "Portuguese"
+msgstr "պորտուգալերեն"
+
+#: src/i18n/messages.ts
+msgid "Arranged By"
+msgstr "Դասավորել է"
+
+#: src/i18n/messages.ts
+msgid "Hausa"
+msgstr "հաուսա"
+
+#: src/component/songinfo-chords.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Capo"
+msgstr "Կապոդաստր"
+
+#: src/component/file-download.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Download"
+msgstr "Ներբեռնել"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Select Key"
+msgstr "Ընտրել տոնայնությունը"
+
+#: src/component/songinfo-other.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Set"
+msgstr "Ցանկ"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Chords?"
+msgstr "Ներառե՞լ ակորդները։"
+
+#: src/i18n/messages.ts
+msgid "Russian"
+msgstr "ռուսերեն"
+
+#: src/i18n/messages.ts
+msgid "Mongolian (Traditional)"
+msgstr "մոնղոլերեն (Գիր՝ մոնղոլական)"
+
+#: src/i18n/messages.ts
+msgid "French"
+msgstr "ֆրանսերեն"
+
+#: src/page/settings.tsx
+msgid "Song Database"
+msgstr "Երգերի տվյալների բազա"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Below, you can choose the language you would like to use the app in."
+msgstr "Ստորև կարող եք ընտրել այն լեզուն, որով ցանկանում եք օգտագործել հավելվածը։"
+
+#: src/component/songinfo-sidebar.tsx
+#: src/i18n/messages.ts
+msgid "Albums"
+msgstr "Ալբոմներ"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Albums"
+msgstr "Ներառել ալբոմները"
+
+#: src/i18n/messages.ts
+msgid "Song"
+msgstr "Երգ"
+
+#: src/page/sharer.tsx
+msgid "Email"
+msgstr "Email"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Translation Source Title"
+msgstr "Ներառել թարգմանության աղբյուրի վերնագիրը"
+
+#: src/i18n/messages.ts
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Database update failed, please check your internet connection"
+msgstr "Տվյալների բազայի թարմացումը ձախողվեց, խնդրում ենք ստուգել ինտերնետ կապը"
+
+#: src/i18n/messages.ts
+msgid "Tajik"
+msgstr "տաջիկերեն"
+
+#: src/page/db-langs.tsx
+msgid "Other languages"
+msgstr "Այլ լեզուներ"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+#: src/page/tag_select.tsx
+msgid "Tags"
+msgstr "Պիտակներ"
+
+#: src/i18n/messages.ts
+msgid "Belarusian"
+msgstr "բելառուսերեն"
+
+#: src/i18n/messages.ts
+msgid "Instrumental Recordings"
+msgstr "Գործիքային ձայնագրություններ"
+
+#: src/i18n/messages.ts
+msgid "Slovak"
+msgstr "սլովակերեն"
+
+#: src/i18n/messages.ts
+msgid "Chinese (Pinyin)"
+msgstr "չինարեն (Գիր՝ լատինական)"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Set"
+msgstr "Վերանվանել ցանկը"
+
+#: src/component/songinfo-other.tsx
+msgid "Refresh Song"
+msgstr "Թարմացնել երգը"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include song IDs"
+msgstr "Ներառել երգերի ID-ները"
+
+#: src/i18n/messages.ts
+msgid "Tajik (Script: Arabic)"
+msgstr "տաջիկերեն (Գիր՝ արաբական)"
+
+#: src/i18n/messages.ts
+msgid "Dungan"
+msgstr "դունգաներեն"
+
+#: src/i18n/messages.ts
+msgid "Albanian"
+msgstr "ալբաներեն"
+
+#: src/i18n/messages.ts
+msgid "There was an error downloading this file"
+msgstr "Ֆայլը ներբեռնելիս սխալ առաջացավ"
+
+#: src/page/db-langs.tsx
+msgid "Top languages in your area"
+msgstr "Տարածաշրջանում տարածված լեզուները"
+
+#: src/page/copy.tsx
+#: src/page/songinfo.tsx
+msgid "Copy Song"
+msgstr "Պատճենել երգը"
+
+#: src/page/page-print-songbook.tsx
+msgid "Font size"
+msgstr "Տառաչափ"
+
+#: src/i18n/messages.ts
+msgid "Kayan"
+msgstr "կայաներեն"
+
+#: src/page/edit.tsx
+msgid "Upload Song"
+msgstr "Վերբեռնել երգը"
+
+#: src/page/db-langs.tsx
+msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
+msgstr "Սխալ առաջացավ երգերի տվյալների բազաները ներբեռնելիս կամ տեղադրելիս։ Կամ սարքի հիշողությունը լցված է, կամ ինտերնետ կապի խնդիր կա։ Խնդրում ենք ստուգել և փորձել կրկին։"
+
+#: src/component/search-filters.tsx
+msgid "Not a translation"
+msgstr "Թարգմանություն չէ"
+
+#: src/page/page-print-songbook.tsx
+msgid "No songs currently in book. Please drag a song from the list into this area to add."
+msgstr "Ներկա պահին գրքում երգեր չկան։ Խնդրում ենք ցանկից երգը քաշել և գցել այս տարածք՝ այն ավելացնելու համար։"
+
+#: src/i18n/messages.ts
+msgid "Chords in Solfège (do re mi)?"
+msgstr "Ակորդները սոլֆեդջոյով (դո ռե մի)؟"
+
+#: src/component/audio-player.tsx
+#: src/page/songinfo.tsx
+msgid "A song from Worship Leader"
+msgstr "Երգ Worship Leader-ից"
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Arabic script)"
+msgstr "թուրքմեներեն (Գիր՝ արաբական)"
+
+#: src/i18n/messages.ts
+msgid "Display Chords?"
+msgstr "Ցուցադրել ակորդները؟"
+
+#: src/component/songinfo-other.tsx
+msgid "Show Lyrics and Chords"
+msgstr "Ցույց տալ երգի բառերը և ակորդները"
+
+#: src/i18n/messages.ts
+msgid "Kyrgyz (Arabic script)"
+msgstr "ղրղզերեն (Գիր՝ արաբական)"
+
+#: src/i18n/messages.ts
+msgid "Videos"
+msgstr "Տեսանյութեր"
+
+#: src/i18n/messages.ts
+msgid "Successfully downloaded and installed your song databases"
+msgstr "Ձեր երգերի տվյալների բազաները հաջողությամբ ներբեռնվեցին և տեղադրվեցին"
+
+#: src/i18n/messages.ts
+msgid "Kara-Kalpak (Script: Latin)"
+msgstr "կարակալպակերեն (Գիր՝ լատինական)"
+
+#: src/i18n/messages.ts
+msgid "Hide Sidebar"
+msgstr "Թաքցնել կողային վահանակը"
+
+#: src/page/settings.tsx
+msgid "Light mode"
+msgstr "Լուսավոր ռեժիմ"
+
+#: src/i18n/messages.ts
+msgid "Show Sidebar"
+msgstr "Ցույց տալ կողային վահանակը"
+
+#: src/songbook-viewer.ts
+msgid "ID"
+msgstr "ID"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this set?"
+msgstr "Իրո՞ք ցանկանում եք ջնջել այս ցանկը։"
+
+#: src/i18n/messages.ts
+msgid "Mongolian"
+msgstr "մոնղոլերեն"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Song Recordings"
+msgstr "Երգի ձայնագրություններ"
+
+#: src/i18n/messages.ts
+msgid "Carpathian Romani"
+msgstr "կարպատյան գնչուերեն"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Set?"
+msgstr "Ջնջե՞լ ցանկը։"
+
+#: src/component/error-boundary.tsx
+msgid "Reload App"
+msgstr "Վերաբեռնել հավելվածը"
+
+#: src/page/sharer.tsx
+msgid "VK"
+msgstr "VK"
+
+#: src/i18n/messages.ts
+msgid "Thai"
+msgstr "թայերեն"
+
+#: src/page/edit.tsx
+msgid "Your Email Address"
+msgstr "Ձեր էլեկտրոնային փոստի հասցեն"
+
+#: src/i18n/messages.ts
+msgid "Karachay-Balkar"
+msgstr "կարաչայ-բալկարերեն"
+
+#: src/page/sharer.tsx
+msgid "SMS"
+msgstr "SMS"
+
+#: src/component/song-list.tsx
+#: src/i18n/messages.ts
+msgid "Tempo"
+msgstr "Տեմպ"
+
+#: src/i18n/messages.ts
+msgid "Russian (Central Asia)"
+msgstr "ռուսերեն (Գիր՝ կյուրեղագիր)"
+
+#: src/component/container.tsx
+msgid "Song list"
+msgstr "Երգերի ցանկ"
+
+#: src/i18n/messages.ts
+msgid "Urdu"
+msgstr "ուրդու"
+
+#: src/page/edit.tsx
+msgid "Opensong"
+msgstr "OpenSong"
+
+#: src/i18n/messages.ts
+msgid "Polish"
+msgstr "լեհերեն"
+
+#: src/component/top-bar.tsx
+#: src/page/sharer.tsx
+msgid "Worship Leader"
+msgstr "Worship Leader"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "My Favourite"
+msgstr "Իմ ընտրյալը"
+
+#: src/component/container.tsx
+#: src/page/settings.tsx
+msgid "Settings"
+msgstr "Կարգավորումներ"
+
+#: src/component/songxml.tsx
+msgid "No Lyrics"
+msgstr "Բառեր չկան"
+
+#: src/i18n/messages.ts
+msgid "Do"
+msgstr "Դո"
+
+#: src/i18n/messages.ts
+msgid "This song is already in this set. Can't add a second time."
+msgstr "Այս երգն արդեն այս ցանկում է։ Հնարավոր չէ ավելացնել երկրորդ անգամ։"
+
+#: src/i18n/messages.ts
+msgid "Swedish"
+msgstr "շվեդերեն"
+
+#: src/i18n/messages.ts
+msgid "Uzbek (Latin script)"
+msgstr "ուզբեկերեն (Գիր՝ լատինական)"
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Latin script)"
+msgstr "թուրքմեներեն (Գիր՝ լատինական)"
+
+#: src/page/dbload-failed.tsx
+msgid "Connection Error"
+msgstr "Կապի սխալ"
+
+#: src/component/songinfo-other.tsx
+msgid "Second monitor or wireless screen"
+msgstr "Երկրորդ մոնիտոր կամ անլար էկրան"
+
+#: src/i18n/messages.ts
+msgid "Romanian"
+msgstr "ռումիներեն"
+
+#: src/page/dbload-failed.tsx
+msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
+msgstr "Սխալ՝ նախնական տվյալները ստանալիս։ Խնդրում ենք միացնել ինտերնետ կապը և սեղմել ստորև «Կրկին փորձել» կոճակը։"
+
+#: src/component/search-filters.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Choose Song Languages"
+msgstr "Ընտրել երգերի լեզուները"
+
+#: src/i18n/messages.ts
+msgid "Details"
+msgstr "Մանրամասներ"
+
+#: src/i18n/messages.ts
+msgid "Finnish"
+msgstr "ֆիններեն"
+
+#: src/i18n/messages.ts
+msgid "Irigwe"
+msgstr "իրիգվե"
+
+#: src/i18n/messages.ts
+msgid "Transpose by Semitones"
+msgstr "Տեղափոխել կիսատոններով"
+
+#: src/i18n/messages.ts
+msgid "Talysh"
+msgstr "թալիշերեն"
+
+#: src/page/settings.tsx
+msgid "Song font size"
+msgstr "Երգի տառաչափ"
+
+#: src/page/native-prompter.tsx
+msgid "Download App"
+msgstr "Ներբեռնել հավելվածը"
+
+#: src/i18n/messages.ts
+msgid "Ukrainian"
+msgstr "ուկրաիներեն"
+
+#: src/page/native-prompter.tsx
+msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
+msgstr "Այս պահին օգտագործում եք այս հավելվածը վեբ զննարկիչում։ Խանութից հասանելի բնիկ հավելվածը շատ ավելի հարմար է օգտագործել։ Ցանկանո՞ւմ եք ներբեռնել այն հիմա։"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Language"
+msgstr "Լեզու"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to set"
+msgstr "Ստեղծել ցանկ և ավելացնել երգը"
+
+#: src/i18n/messages.ts
+msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
+msgstr "Շնորհակալություն։ Ձեր երգը ուղարկվել է, խնդրում ենք սպասել մեկ-երկու օր, որպեսզի այն ավելացվի տվյալների բազայում։"
+
+#: src/i18n/messages.ts
+msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
+msgstr "Ցուցադրել բառերը։ (անվտանգության միջոց այն երկրների համար, որտեղ հնարավոր է ստուգեն հեռախոսները)"
+
+#: src/i18n/messages.ts
+msgid "Czech"
+msgstr "չեխերեն"
+
+#: src/component/song-list.tsx
+msgid "Displaying results {first} to {last} of {total}"
+msgstr "Ցուցադրվում են արդյունքները՝ {first}-ից {last}՝ {total}-ից"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Source"
+msgstr "Աղբյուր"
+
+#: src/i18n/messages.ts
+msgid "Purvanchali (Bhojpuri)"
+msgstr "բհոպուրի (Գիր՝ լատինական)"
+
+#: src/component/search-filters.tsx
+#: src/page/edit.tsx
+msgid "Chords"
+msgstr "Ակորդներ"
+
+#: src/component/songinfo-other.tsx
+msgid "This monitor"
+msgstr "Այս մոնիտորը"
+
+#: src/i18n/messages.ts
+msgid "Avaric"
+msgstr "ավարերեն"
+
+#: src/page/settings.tsx
+msgid "Update Songs"
+msgstr "Թարմացնել երգերը"
+
+#: src/page/edit.tsx
+msgid "Could not submit your song - are you connected to the internet?"
+msgstr "Չհաջողվեց ուղարկել ձեր երգը. միացա՞ծ եք ինտերնետին։"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Updated"
+msgstr "Վերջերս թարմացվածները"
+
+#: src/i18n/messages.ts
+msgid "Gagauz"
+msgstr "գագաուզերեն"
+
+#: src/page/firsttime-welcome.tsx
+#: src/page/native-prompter.tsx
+#: src/page/source-select.tsx
+#: src/page/tag_select.tsx
+msgid "Continue"
+msgstr "Շարունակել"
+
+#: src/i18n/messages.ts
+msgid "Hakha Chin"
+msgstr "հակա չին"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Set"
+msgstr "Կիսվել ցանկով"
+
+#: src/component/songinfo-other.tsx
+msgid "Show Sheet Music"
+msgstr "Ցույց տալ նոտագրությունը"
+
+#: src/i18n/messages.ts
+msgid "Pashto"
+msgstr "փուշթու"
+
+#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
+msgid "Exit Set"
+msgstr "Դուրս գալ ցանկից"
+
+#: src/component/error-boundary.tsx
+msgid "Something Went Wrong"
+msgstr "Ինչ-որ բան սխալ գնաց"
+
+#: src/i18n/messages.ts
+msgid "Fa"
+msgstr "Ֆա"
+
+#: src/songbook-viewer.ts
+msgid "Album"
+msgstr "Ալբոմ"
+
+#: src/page/db-langs.tsx
+msgid "Choose Language"
+msgstr "Ընտրել լեզուն"
+
+#: src/component/search-area.tsx
+msgid "Show more search options"
+msgstr "Ցույց տալ որոնման լրացուցիչ ընտրանքները"
+
+#: src/page/settings.tsx
+msgid "Very Small"
+msgstr "Շատ փոքր"
+
+#: src/i18n/messages.ts
+msgid "Ishkashimi"
+msgstr "իշքաշիմի"
+
+#: src/page/settings.tsx
+msgid "Dark mode"
+msgstr "Մուգ ռեժիմ"
+
+#: src/songbook-viewer.ts
+msgid "Index of Song Keys"
+msgstr "Երգերի տոնայնությունների ցանկ"
+
+#: src/i18n/messages.ts
+#: src/page/settings.tsx
+msgid "Chord colour"
+msgstr "Ակորդների գույնը"
+
+#: src/i18n/messages.ts
+msgid "Buriat"
+msgstr "բուրյաթերեն"
+
+#: src/i18n/messages.ts
+#: src/songbook-viewer.ts
+msgid "Scripture Reference"
+msgstr "Սուրբ Գրքի հղում"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Live Set"
+msgstr "Կիսվել կենդանի ցանկով"
+
+#: src/i18n/messages.ts
+msgid "Kabardian"
+msgstr "կաբարդերեն"
+
+#: src/i18n/messages.ts
+msgid "Swahili"
+msgstr "սուահիլի"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Rating"
+msgstr "Գնահատական"
+
+#: src/i18n/messages.ts
+msgid "Tuvinian"
+msgstr "տուվերեն"
+
+#: src/component/audio-player.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "Share"
+msgstr "Կիսվել"
+
+#: src/i18n/messages.ts
+msgid "Georgian (Script: Latin)"
+msgstr "վրացերեն (Գիր՝ լատինական)"
+
+#: src/component/alert.tsx
+msgid "OK"
+msgstr "Լավ"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Song Sources and Numbers"
+msgstr "Ներառել երգերի աղբյուրները և համարները"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Front Page"
+msgstr "Ներառել տիտղոսաթերթը"
+
+#: src/component/search-area.tsx
+msgid "Search by title, phrase or song number"
+msgstr "Որոնել ըստ վերնագրի, արտահայտության կամ երգի համարի"
+
+#: src/i18n/messages.ts
+msgid "Kara-Kalpak"
+msgstr "կարակալպակերեն"
+
+#: src/i18n/messages.ts
+msgid "La"
+msgstr "Լա"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Authors"
+msgstr "Ներառել հեղինակները"
+
+#: src/i18n/messages.ts
+msgid "Igbo"
+msgstr "իգբո"

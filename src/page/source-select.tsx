@@ -1,10 +1,12 @@
+import { t } from '@lingui/core/macro';
 import { Button, Dialog, DialogActions, DialogContent, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { DialogTitleWithClose, DropDownIcon, ListCheckbox } from '../component/basic';
 import { DB, on_db_languages_update } from '../db';
 import { useSearchStore } from '../db-search';
 import { toggle_filter_source } from '../filter-sources';
-import { useTranslation } from '../langpack';
+import { lang_name, sorted_language_codes } from '../i18n';
+
 import type { SongSource } from '../song';
 import { LOCALE_SORT, SORT_TITLE_SORT } from '../sort-helpers';
 import { useDialog } from '../use-dialog';
@@ -17,7 +19,6 @@ interface SourceFilterSectionProps {
 const SourceFilterSection = ({ lang, sources }: SourceFilterSectionProps) => {
     const [showing, setShowing] = useState(false);
     const filter_sources = useSearchStore((state) => state.sources);
-    const { lang_name } = useTranslation();
 
     return (
         <List dense disablePadding>
@@ -49,7 +50,6 @@ export interface PageSourceSelectProps {
 }
 
 export const PageSourceSelect = ({ onClose }: PageSourceSelectProps) => {
-    const { t, sorted_language_codes } = useTranslation();
     const { closed, handleClose } = useDialog(onClose);
     const [sourceLangs, setSourceLangs] = useState<Record<string, SongSource[]>>({});
 
@@ -77,14 +77,14 @@ export const PageSourceSelect = ({ onClose }: PageSourceSelectProps) => {
 
     return (
         <Dialog open={!closed} onClose={handleClose} fullWidth maxWidth="sm">
-            <DialogTitleWithClose handleClose={handleClose}>{t('source_str')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={handleClose}>{t`Choose Song Books`}</DialogTitleWithClose>
             <DialogContent dividers>
                 {sorted_language_codes(Object.keys(sourceLangs)).map((lang) => (
                     <SourceFilterSection key={lang} lang={lang} sources={sourceLangs[lang] ?? []} />
                 ))}
             </DialogContent>
             <DialogActions>
-                <Button onClick={handleClose}>{t('continue')}</Button>
+                <Button onClick={handleClose}>{t`Continue`}</Button>
             </DialogActions>
         </Dialog>
     );

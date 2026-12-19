@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let TopBar: typeof import('../../src/component/top-bar').TopBar;
@@ -13,7 +13,7 @@ describe('TopBar', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         hideToolbarBtn = false;
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (key: string) => (key === 'hide-toolbar-btn' ? [hideToolbarBtn, vi.fn()] : [undefined, vi.fn()]),

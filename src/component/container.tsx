@@ -1,10 +1,12 @@
+import { t } from '@lingui/core/macro';
 import { Box, Button, ButtonGroup, useTheme } from '@mui/material';
 import type { ComponentType } from 'react';
 import { Fragment, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { create } from 'zustand';
 import { match_media_watcher } from '../globals';
-import { useTranslation } from '../langpack';
+import { button_title } from '../i18n';
+
 import { usePagePadding } from '../page-padding';
 import * as Icon from './icons';
 import { Link } from './router-link';
@@ -89,7 +91,6 @@ export interface PagesContainerProps {
 }
 
 export function PagesContainer({ children }: PagesContainerProps) {
-    const { t } = useTranslation();
     const theme = useTheme();
     const { handler: lastButtonHandler } = useLastButtonHandler();
 
@@ -127,16 +128,16 @@ export function PagesContainer({ children }: PagesContainerProps) {
                         <Box sx={{ display: 'inline', marginLeft: 'auto' }}>
                             <Theme section="Top">
                                 <TopButton to="/" startIcon={<Icon.List />}>
-                                    {t('songlist')}
+                                    {t`Song list`}
                                 </TopButton>
                                 <TopButton to="/set-list" startIcon={<Icon.Set />}>
-                                    {t('set_list')}
+                                    {t`Set List`}
                                 </TopButton>
                                 <TopButton to="/settings" startIcon={<Icon.Settings />}>
-                                    {t('settings')}
+                                    {t`Settings`}
                                 </TopButton>
                                 <TopButton to="/add-song" startIcon={<Icon.NewSong />}>
-                                    {t('newbtn')}
+                                    {t`Submit New Song`}
                                 </TopButton>
                             </Theme>
                         </Box>
@@ -163,13 +164,13 @@ export function PagesContainer({ children }: PagesContainerProps) {
                     >
                         <Theme section="Bottom">
                             <ButtonGroup fullWidth variant="contained" color="primary" sx={{ height: MOBILE_BOTTOM_HEIGHT }}>
-                                <BottomButton to="/" title={t('songlist')} icon={Icon.List} />
-                                <BottomButton to="/set-list" title={t('set_list')} icon={Icon.Set} />
+                                <BottomButton to="/" title={t`Song list`} icon={Icon.List} />
+                                <BottomButton to="/set-list" title={t`Set List`} icon={Icon.Set} />
                                 <BottomButton to="/" scaleSize={1.6} icon={Icon.Logo} />
-                                <BottomButton to="/settings" title={t('settings')} icon={Icon.Settings} />
+                                <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
                                 <BottomButton
                                     to={lastButtonHandler?.to || '/add-song'}
-                                    title={t(lastButtonHandler?.title || 'newbtn')}
+                                    title={button_title(lastButtonHandler?.title || 'newbtn')}
                                     icon={lastButtonHandler?.icon || Icon.NewSong}
                                 />
                             </ButtonGroup>

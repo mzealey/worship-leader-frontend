@@ -1,7 +1,9 @@
+import { t } from '@lingui/core/macro';
 import { FormControlLabel, NativeSelect } from '@mui/material';
 import type { ReactElement } from 'react';
 import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from '../langpack';
+import { chord_selector_title } from '../i18n';
+
 import { SET_DB } from '../set-db';
 import type { SetSwitcher } from '../set-switcher';
 import { maybe_convert_solfege } from '../solfege-util';
@@ -12,7 +14,6 @@ import type { TransposeDetails } from '../transpose-details';
 const trans = new Transpose();
 
 export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; transpose: TransposeDetails; set_switcher?: SetSwitcher }) => {
-    const { t } = useTranslation();
     const [key, setKey] = useState<string | number>('');
     const [options, setOptions] = useState<ReactElement[]>([]);
     const [title, setTitle] = useState<string>('');
@@ -41,7 +42,7 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
                     newOptions.push(
                         <option key={val} value={val}>
                             {opttext}
-                            {val == startKey && ' ' + t('original_key')}
+                            {val == startKey && ' ' + t`(Original)`}
                         </option>,
                     );
                 });
@@ -59,7 +60,7 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
         setOptions(newOptions);
         setTitle(startKey ? 'key_text' : 'semitone_text');
         update_key_changer(newKey);
-    }, [transpose, t, update_key_changer]);
+    }, [transpose, update_key_changer]);
 
     const refresh_from_set = useCallback(() => {
         if (SET_DB && set_switcher) {
@@ -78,10 +79,10 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
 
     return (
         <FormControlLabel
-            label={t(title)}
+            label={chord_selector_title(title)}
             labelPlacement="start"
             control={
-                <NativeSelect title={t(title)} value={key} onChange={update_save_key}>
+                <NativeSelect title={chord_selector_title(title)} value={key} onChange={update_save_key}>
                     {options}
                 </NativeSelect>
             }
@@ -90,7 +91,6 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
 };
 
 export const CapoChange = ({ song_id, transpose, set_switcher }: { song_id: number; transpose: TransposeDetails; set_switcher?: SetSwitcher }) => {
-    const { t } = useTranslation();
     const [capoValue, setCapoValue] = useState(0);
 
     const update_capo = useCallback(
@@ -122,13 +122,13 @@ export const CapoChange = ({ song_id, transpose, set_switcher }: { song_id: numb
 
     return (
         <FormControlLabel
-            label={t('capo')}
+            label={t`Capo`}
             labelPlacement="start"
             control={
-                <NativeSelect title={t('capo')} value={capoValue} onChange={update_save_capo} data-value={capoValue}>
+                <NativeSelect title={t`Capo`} value={capoValue} onChange={update_save_capo} data-value={capoValue}>
                     {' '}
                     {/* data-value for masking with css during prints */}
-                    <option value="0">{t('none')}</option>
+                    <option value="0">{t`None`}</option>
                     <option value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>

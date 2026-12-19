@@ -1,6 +1,6 @@
 import { act, fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PageNativePrompter: typeof import('../../src/page/native-prompter').PageNativePrompter;
@@ -16,7 +16,7 @@ describe('PageNativePrompter', () => {
         appDlLink = null;
         shouldShowPrompt = true;
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/globals', () => ({
             BUILD_TYPE: 'www',
             get_client_type: () => 'www',

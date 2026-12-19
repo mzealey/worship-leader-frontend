@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import {
     Button,
     Dialog,
@@ -14,7 +15,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { DialogTitleWithClose, DropDownIcon, ListCheckbox } from '../component/basic';
 import { DB, on_db_languages_update } from '../db';
 import { useSearchStore, type TagFilterMap } from '../db-search';
-import { useAppLang, useTranslation } from '../langpack';
+import { useAppLang } from '../i18n';
+
 import type { MetaDbTagMapping } from '../meta-db';
 import { get_meta_db, type MetaDb } from '../meta-db';
 import { LOCALE_SORT } from '../sort-helpers';
@@ -112,7 +114,6 @@ export interface PageTagSelectProps {
 }
 
 export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
-    const { t } = useTranslation();
     const { appLang } = useAppLang();
     const storedFilterTags = useSearchStore((state) => state.tags);
 
@@ -189,7 +190,7 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
 
     return (
         <Dialog open={!closed} onClose={handleClose} fullWidth maxWidth="sm">
-            <DialogTitleWithClose handleClose={handleClose}>{t('tag_str')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={handleClose}>{t`Tags`}</DialogTitleWithClose>
             <DialogContent dividers>
                 {sortedGroups.map((tag_group) => (
                     <TagFilterSection
@@ -203,7 +204,7 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
                 ))}
             </DialogContent>
             <DialogActions>
-                <Button onClick={handleClose}>{t('continue')}</Button>
+                <Button onClick={handleClose}>{t`Continue`}</Button>
             </DialogActions>
         </Dialog>
     );

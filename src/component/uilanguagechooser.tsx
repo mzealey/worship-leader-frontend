@@ -1,25 +1,18 @@
 import { NativeSelect } from '@mui/material';
-import LANGPACK_INDEX from '../../langpack/index.json';
-import { useAppLang } from '../langpack';
+import { locale_dir, LOCALE_NAMES, LOCALES, useAppLang } from '../i18n';
 import { LOCALE_SORT } from '../sort-helpers';
-import { is_rtl } from '../util';
-
-type LangPackIndex = Record<string, string>;
-const LANGPACK: LangPackIndex = LANGPACK_INDEX as LangPackIndex;
 
 export const UILanguageChooser = (props: React.ComponentProps<typeof NativeSelect>) => {
     const { appLang, setLanguage } = useAppLang();
-    const languages = Object.keys(LANGPACK);
+    const languages = [...LOCALES].sort((a, b) => LOCALE_SORT(LOCALE_NAMES[a], LOCALE_NAMES[b]));
 
     return (
         <NativeSelect value={appLang} onChange={(e) => setLanguage(e.target.value)} {...props}>
-            {languages
-                .sort((a, b) => LOCALE_SORT(LANGPACK[a], LANGPACK[b]))
-                .map((code) => (
-                    <option key={code} value={code} dir={is_rtl(LANGPACK[code]) ? 'rtl' : 'ltr'}>
-                        {LANGPACK[code]}
-                    </option>
-                ))}
+            {languages.map((code) => (
+                <option key={code} value={code} dir={locale_dir(code)}>
+                    {LOCALE_NAMES[code]}
+                </option>
+            ))}
         </NativeSelect>
     );
 };

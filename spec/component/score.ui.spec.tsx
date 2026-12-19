@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 
 let SheetMusicDisplay: typeof import('../../src/component/score').SheetMusicDisplay;
 const abcRenderMock = vi.fn(() => Promise.resolve({ svg: '<svg></svg>', audio: { to: vi.fn() } }));
@@ -26,7 +26,7 @@ describe('SheetMusicDisplay', () => {
         vi.clearAllMocks();
         abcRenderMock.mockReset();
         abcRenderMock.mockResolvedValue({ svg: '<svg></svg>', audio: { to: vi.fn() } });
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
 
         vi.doMock('../../src/abc2svg', () => ({
             ABC: class {

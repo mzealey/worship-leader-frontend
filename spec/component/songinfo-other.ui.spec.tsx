@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { createUseDialogMock } from '../helpers/mocks/use-dialog';
 import { renderWithProviders, renderWithRouter } from '../helpers/render';
 
@@ -21,7 +21,7 @@ function setupStandardMocks() {
             { getState: vi.fn(() => ({})) },
         ),
     }));
-    vi.doMock('../../src/langpack', createLangpackMock);
+    vi.doMock('../../src/i18n', createI18nMock);
     vi.doMock('../../src/favourite-db', () => ({
         FAVOURITE_DB: { get_favourite: () => null },
         useFavouriteVersion: vi.fn(),

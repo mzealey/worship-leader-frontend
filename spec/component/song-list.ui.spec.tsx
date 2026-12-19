@@ -1,6 +1,6 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 const setFilterSourceMock = vi.fn();
@@ -21,7 +21,7 @@ describe('song-list', () => {
         dbLangsUpdateCallback = undefined;
         runSearchMock.mockClear();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 ideal_debounce: () => 300,

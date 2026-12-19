@@ -1,0 +1,1341 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-19 17:45+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: mn\n"
+
+#: src/i18n/messages.ts
+msgid "Choctaw"
+msgstr "чоктау"
+
+#: src/i18n/messages.ts
+msgid "Latvian"
+msgstr "латви"
+
+#: src/i18n/messages.ts
+msgid "Uyghur (Arabic script)"
+msgstr "Уйгур (Шиньжян)"
+
+#: src/i18n/messages.ts
+msgid "Azerbaijani"
+msgstr "Азери"
+
+#: src/page/set-view.tsx
+msgid "A set from Worship Leader"
+msgstr "Worship Leader -н багц"
+
+#: src/i18n/messages.ts
+msgid "File successfully downloaded"
+msgstr "Файл амжилттай татагдлаа"
+
+#: src/page/settings.tsx
+msgid "Rescan for wireless screens"
+msgstr "Утасгүй дэлгэцийг дахин хайх"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Sheet Music"
+msgstr "Хөгжим хуудас"
+
+#: src/i18n/messages.ts
+msgid "Link could not be copied - press Ctrl+C now to copy it"
+msgstr "Дуу хуулагдсангүй,  Ctrl+C дарж хуулна уу."
+
+#: src/i18n/messages.ts
+msgid "Croatian"
+msgstr "хорват"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Scripture References"
+msgstr "Библийн лавлагаа оруулах"
+
+#: src/i18n/messages.ts
+msgid "Macedonian"
+msgstr "македон"
+
+#: src/i18n/messages.ts
+msgid "Georgian"
+msgstr "гүрж"
+
+#: src/page/settings.tsx
+msgid "XXLarge"
+msgstr "Маш их том"
+
+#: src/i18n/messages.ts
+msgid "Afrikaans"
+msgstr "африкаанс"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, but requires internet connection and is slower"
+msgstr "Онлайн: Бүх хэл, гэхдээ интернэт холболт шаардана, удаан"
+
+#: src/i18n/messages.ts
+msgid "Norwegian"
+msgstr "норвеги"
+
+#: src/page/edit.tsx
+msgid "Format: "
+msgstr "Хэлбэр"
+
+#: src/page/sharer.tsx
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: src/i18n/messages.ts
+msgid "Kalmyk"
+msgstr "халимаг"
+
+#: src/component/search-filters.tsx
+msgid "Title, Backwards"
+msgstr "Нэр, гэдрэг"
+
+#: src/i18n/messages.ts
+msgid "Could not change the language - perhaps you are not connected to the internet?"
+msgstr "Хэлийг солих боломжгүй - интернэтэд холбогдоогүй байж магадгүй?"
+
+#: src/i18n/messages.ts
+msgid "Tunisian Arabic (Tounsi)"
+msgstr "Тунисын араб"
+
+#: src/page/settings.tsx
+msgid "Offline: Download language packs for offline usage"
+msgstr "Офлайн: Офлайнаар ашиглахын тулд хэлний багц татах"
+
+#: src/i18n/messages.ts
+msgid "Telugu"
+msgstr "тэлүгү"
+
+#: src/i18n/messages.ts
+msgid "Gangte"
+msgstr "гангте"
+
+#: src/i18n/messages.ts
+msgid "Do side-by-side display of translated songs"
+msgstr "Орчуулгын дууг дэлэгцэнд зэрэгцүүлэн харуулах"
+
+#: src/i18n/messages.ts
+msgid "Database updated"
+msgstr "Өгөгдлийн сан шинэчлэгдсэн."
+
+#: src/page/dialog-set-rename.tsx
+msgid "Rename"
+msgstr "Нэр өөрчлөх"
+
+#: src/file-download-utils.ts
+msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
+msgstr "Офлайн дууyнууд харахын тулд тулд Chrome extension тохиргоонд \"Allow access to file URLs\" сонголтыг идэвхжүүлнэ үү"
+
+#: src/component/song-list.tsx
+#: src/page/songinfo.tsx
+msgid "Song not available - connect to internet to try again?"
+msgstr "Дуу боломжгүй байна - дахин оролдохын тулд интернэтэд холбогдох уу?"
+
+#: src/component/songinfo-other.tsx
+#: src/component/songxml.tsx
+msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
+msgstr "Уучлаарай, зохиогчийн эрхийг зөрчих учраас энэ дуу үзүүлэх боломжгүй."
+
+#: src/i18n/messages.ts
+msgid "Hebrew"
+msgstr "Еврей"
+
+#: src/songbook-viewer.ts
+msgid "Translation of"
+msgstr "Орчуулга"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Small"
+msgstr "Жижиг"
+
+#: src/i18n/messages.ts
+msgid "Copyright"
+msgstr "Зохиогчийн эрх"
+
+#: src/i18n/messages.ts
+msgid "Tatar"
+msgstr "Татар"
+
+#: src/i18n/messages.ts
+msgid "Time Signature"
+msgstr "Тактын хэмжээ"
+
+#: src/component/container.tsx
+msgid "Set List"
+msgstr "Багцын жагсаалт"
+
+#: src/i18n/messages.ts
+msgid "Show chord fingering for guitar?"
+msgstr "Гитарын барилт хуруулах уу?"
+
+#: src/i18n/messages.ts
+msgid "Words"
+msgstr "Үг"
+
+#: src/i18n/messages.ts
+msgid "Spanish"
+msgstr "Испани"
+
+#: src/i18n/messages.ts
+msgid "Arabic (Latin script)"
+msgstr "араб (латин)"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+#: src/page/db-langs.tsx
+#: src/page/dbload-failed.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Retry"
+msgstr "Дахин оролдох"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome"
+msgstr "Тавтай морилно уу"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Youtube"
+msgstr "Youtube"
+
+#: src/component/songinfo-chords.tsx
+msgid "(Original)"
+msgstr "(Эх хувь)"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Added"
+msgstr "Сүүлд нэмэгдсэн"
+
+#: src/i18n/messages.ts
+msgid "So"
+msgstr "Соль"
+
+#: src/page/add-to-set.tsx
+#: src/page/dialog-set-rename.tsx
+msgid "Name"
+msgstr "Нэр"
+
+#: src/page/settings.tsx
+msgid "XLarge"
+msgstr "Их том"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Key"
+msgstr "Түлхүүр"
+
+#: src/i18n/messages.ts
+msgid "Urdu (Script: Latin)"
+msgstr "урду (латин)"
+
+#: src/i18n/messages.ts
+msgid "Song Info"
+msgstr "Дууны мэдээлэл"
+
+#: src/i18n/messages.ts
+msgid "Arabic"
+msgstr "Араб"
+
+#: src/component/search-filters.tsx
+#: src/page/source-select.tsx
+msgid "Choose Song Books"
+msgstr "Дууны ном сонгох"
+
+#: src/i18n/messages.ts
+msgid "Serbian"
+msgstr "серб"
+
+#: src/component/audio-player.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "How do you want to share this?"
+msgstr "Яаж хуваалцмаар байна?"
+
+#: src/i18n/messages.ts
+msgid "Don't allow screen to turn off while using program"
+msgstr "Аппыг ашиглаж байх үед дэлгэцийг бүү унтраа"
+
+#: src/i18n/messages.ts
+msgid "Uyghur (Cyrillic script)"
+msgstr "Уйгур"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Medium"
+msgstr "Дунд"
+
+#: src/component/songinfo-other.tsx
+msgid "Switch Songs"
+msgstr "Дуу солих"
+
+#: src/i18n/messages.ts
+msgid "Armenian"
+msgstr "Армен"
+
+#: src/i18n/messages.ts
+msgid "Crimean Tatar (Cyrillic Script)"
+msgstr "Крымын татар (Кирилл бичвэр)"
+
+#: src/component/song-list.tsx
+msgid "No results found"
+msgstr "Олдсонгүй"
+
+#: src/i18n/messages.ts
+msgid "Southern Altai"
+msgstr "өмнөд алтай"
+
+#: src/i18n/messages.ts
+msgid "Udi"
+msgstr "уди"
+
+#: src/i18n/messages.ts
+msgid "Udmurt"
+msgstr "удмурт"
+
+#: src/i18n/messages.ts
+msgid "Kyrgyz"
+msgstr "Киргиз"
+
+#: src/i18n/messages.ts
+msgid "Indonesian"
+msgstr "индонези"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+msgid "Something went wrong. Please try again, or reload the app if the problem persists."
+msgstr "Алдаа гарлаа. Дахин оролдоно уу, эсвэл асуудал үргэлжилбэл аппыг дахин ачаална уу."
+
+#: src/i18n/messages.ts
+msgid "Ti"
+msgstr "Си"
+
+#: src/i18n/messages.ts
+msgid "Tabasaran"
+msgstr "табасаран"
+
+#: src/page/songinfo.tsx
+#: src/songbook-viewer.ts
+msgid "Print"
+msgstr "Хэвлэх"
+
+#: src/page/songinfo.tsx
+msgid "Add to Set"
+msgstr "Багцад нэмэх"
+
+#: src/page/settings.tsx
+msgid "App language"
+msgstr "Аппын хэл"
+
+#: src/page/dialog-set-delete.tsx
+#: src/page/set-list.tsx
+msgid "Delete"
+msgstr "Усгтах"
+
+#: src/component/search-filters.tsx
+msgid "Song Number"
+msgstr "Дууны дугаар"
+
+#: src/component/songinfo-other.tsx
+msgid "Printed from https://worshipleaderapp.com"
+msgstr "https://worshipleaderapp.com-аас хэвлэв"
+
+#: src/component/search-filters.tsx
+msgid "All Languages"
+msgstr "Бүх хэл"
+
+#: src/i18n/messages.ts
+msgid "Greek"
+msgstr "грек"
+
+#: src/page/db-langs.tsx
+msgid "Please select one or more song databases that you wish to download"
+msgstr "Өөрийн хүсэж байгаа нэг болон түүнээс дээш дууны санг сонгон татна уу."
+
+#: src/i18n/messages.ts
+msgid "German"
+msgstr "Герман"
+
+#: src/component/songinfo-other.tsx
+#: src/page/copy.tsx
+#: src/page/dialog-set-delete.tsx
+#: src/page/dialog-set-rename.tsx
+#: src/page/dialog-set-share.tsx
+#: src/page/edit.tsx
+#: src/page/sharer.tsx
+msgid "Cancel"
+msgstr "Цуцлах"
+
+#: src/i18n/messages.ts
+msgid "Re"
+msgstr "Ре"
+
+#: src/component/search-filters.tsx
+msgid "Most Popular"
+msgstr "Хамгийн алдарт"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Previous"
+msgstr "Өмнөх"
+
+#: src/i18n/messages.ts
+msgid "Shughni"
+msgstr "шугнан"
+
+#: src/i18n/messages.ts
+msgid "Dari"
+msgstr "Дари"
+
+#: src/i18n/messages.ts
+msgid "Kurdish (Kurmanji, Arabic script)"
+msgstr "курд (араб)"
+
+#: src/page/sharer.tsx
+msgid "Facebook"
+msgstr "Фэйсбүүк"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Capo and Key"
+msgstr "Капо болон түлхүүр оруулах"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Show all {count} translations"
+msgstr "Бүх {count} орчуулгыг харуулах"
+
+#: src/component/delayed-db-input.tsx
+#: src/component/search-filters.tsx
+msgid "Clear text"
+msgstr "Тэкст цэвэрлэх"
+
+#: src/i18n/messages.ts
+msgid "Berom"
+msgstr "бером"
+
+#: src/component/songinfo-chords.tsx
+#: src/page/page-print-songbook.tsx
+msgid "None"
+msgstr "Хоосон"
+
+#: src/i18n/messages.ts
+msgid "Link copied"
+msgstr "Дууг хууласан"
+
+#: src/component/search-filters.tsx
+msgid "Favourites Only"
+msgstr "Дуртай дуунууд"
+
+#: src/songbook-viewer.ts
+msgid "Index"
+msgstr "Гарчиг"
+
+#: src/i18n/messages.ts
+msgid "Kazakh (Latin Script)"
+msgstr "казах (латин)"
+
+#: src/i18n/messages.ts
+msgid "Azeri (Cyrillic script)"
+msgstr "Азери (Кирилл бичвэр)"
+
+#: src/page/edit.tsx
+msgid "Lyrics and Chords"
+msgstr "Үг ба аккорд"
+
+#: src/component/songinfo-other.tsx
+msgid "Present"
+msgstr "Үзүүлэх"
+
+#: src/i18n/messages.ts
+msgid "Kazakh"
+msgstr "Хасаг"
+
+#: src/i18n/messages.ts
+msgid "Zaza"
+msgstr "заза"
+
+#: src/page/set-view.tsx
+msgid "Sort"
+msgstr "Эрэмбэлэх"
+
+#: src/i18n/messages.ts
+msgid "Tamil"
+msgstr "тамил"
+
+#: src/i18n/messages.ts
+msgid "Yoruba"
+msgstr "ёруба"
+
+#: src/component/container.tsx
+#: src/i18n/messages.ts
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Submit New Song"
+msgstr "Шинэ дуугаа оруулах"
+
+#: src/page/settings.tsx
+msgid "Theme"
+msgstr "Загвар"
+
+#: src/page/page-print-songbook.tsx
+msgid "Language to use for text in the songbook"
+msgstr "Дууны номын текстэд ашиглах хэл"
+
+#: src/page/page-print-songbook.tsx
+msgid "Paper Size"
+msgstr "Цаасны хэмжээ"
+
+#: src/page/page-print-songbook.tsx
+#: src/songbook-viewer.ts
+msgid "Include Index of Translation Source Songs"
+msgstr "Орчуулгын эх дууны жагсаалт оруулах"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Viewed By Me"
+msgstr "Хамгийн сүүлд үзсэн"
+
+#: src/page/native-prompter.tsx
+msgid "Native App Available"
+msgstr "Уугуул апп байгаа"
+
+#: src/component/search-filters.tsx
+msgid "Most Viewed By Me"
+msgstr "Миний хамгийн их үзсэн"
+
+#: src/i18n/messages.ts
+msgid "Kazakh (Arabic script)"
+msgstr "Хасаг (Шиньжян)"
+
+#: src/page/edit.tsx
+msgid "Song Title"
+msgstr "Дууны нэр"
+
+#: src/i18n/messages.ts
+msgid "Music"
+msgstr "Аяз"
+
+#: src/page/set-list.tsx
+msgid "Sets"
+msgstr "Багцууд"
+
+#: src/page/dialog-set-share.tsx
+msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
+msgstr "Та багцын хуулбарыг хуваалцах уу, эсвэл зөвхөн та өөрчилж чадах, интернэтэд холбогдсон үед таны хийсэн өөрчлөлт бүгдэд автоматаар шинэчлэгдэх шууд багцыг хуваалцах уу?"
+
+#: src/i18n/messages.ts
+msgid "Mi"
+msgstr "Ми"
+
+#: src/i18n/messages.ts
+msgid "Kokborok"
+msgstr "кокборок"
+
+#: src/i18n/messages.ts
+msgid "Balkan Romani"
+msgstr "Балканы ром"
+
+#: src/i18n/messages.ts
+msgid "Turkish (Cyrillic script)"
+msgstr "турк (кирилл)"
+
+#: src/i18n/messages.ts
+msgid "Chinese"
+msgstr "Хятад"
+
+#: src/i18n/messages.ts
+msgid "Korean"
+msgstr "Солонгос"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Index of Song Keys"
+msgstr "Дууны түлхүүрүүдийн жагсаалт оруулах"
+
+#: src/i18n/messages.ts
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Correct Song"
+msgstr "Дуу засах"
+
+#: src/page/db-langs.tsx
+msgid "Update Song Languages"
+msgstr "Дууны хэл шинэчлэх"
+
+#: src/i18n/messages.ts
+msgid "Komi"
+msgstr "коми"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Next"
+msgstr "Дараагийнх"
+
+#: src/i18n/messages.ts
+msgid "Words and Music"
+msgstr "Үг, ая"
+
+#: src/page/edit.tsx
+msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+msgstr "Доорх дуу засах эсвэл дуу шинээр нэмэн \"Байршуулах\" товчыг дарна уу. Хэрэв MP3 файл байгаа бол, <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> руу илгээнэ үү"
+
+#: src/i18n/messages.ts
+msgid "Cebuano"
+msgstr "себуано"
+
+#: src/i18n/messages.ts
+msgid "Uzbek (Cyrillic script)"
+msgstr "Узбек (Кирилл бичвэр)"
+
+#: src/i18n/messages.ts
+msgid "Kurdish"
+msgstr "Курд"
+
+#: src/page/add-to-set.tsx
+msgid "Add Song to Set"
+msgstr "Дууг багцад нэмэх"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Copy"
+msgstr "Хуулбар хуваалцах"
+
+#: src/page/set-view.tsx
+msgid "Live Set"
+msgstr "Лайв багц"
+
+#: src/i18n/messages.ts
+msgid "Ganda"
+msgstr "ганда"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/songinfo.tsx
+msgid "Back"
+msgstr "Буцах"
+
+#: src/i18n/messages.ts
+msgid "Mwaghavuul"
+msgstr "мвагавуул"
+
+#: src/page/set-list.tsx
+msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
+msgstr "Та багц үүсгээгүй байна, шинэ багц үүсгэн дууг сонгон \"Багцад Нэмэх\" дар."
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Track"
+msgstr "Зам"
+
+#: src/page/page-print-songbook.tsx
+msgid "Columns"
+msgstr "Багна"
+
+#: src/page/settings.tsx
+msgid "Contact"
+msgstr "Холбогдох"
+
+#: src/i18n/messages.ts
+msgid "Persian"
+msgstr "Перс"
+
+#: src/page/settings.tsx
+msgid "Default on device mode"
+msgstr "Төхөөрөмжийн өгөгдмөл горим"
+
+#: src/i18n/messages.ts
+msgid "Hide top button text to make titles wider"
+msgstr "Дууны нэр илүү өргөн болгохын тулд дээд товчны текстийг нуух"
+
+#: src/i18n/messages.ts
+msgid "Translator"
+msgstr "Орчуулсан"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Print Songbook"
+msgstr "Дууны ном хэвлэх"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Large"
+msgstr "Том"
+
+#: src/i18n/messages.ts
+msgid "Bashkir"
+msgstr "башкир"
+
+#: src/i18n/messages.ts
+msgid "Translations"
+msgstr "Орчуулгууд"
+
+#: src/component/search-filters.tsx
+msgid "Sort Order: Default"
+msgstr "Эрэмбэлэх: Өгөгдмөл"
+
+#: src/i18n/messages.ts
+msgid "Bulgarian"
+msgstr "болгар"
+
+#: src/i18n/messages.ts
+msgid "Dutch"
+msgstr "Дани"
+
+#: src/i18n/messages.ts
+msgid "Show key, time signature and tempo in song list"
+msgstr "Дууны жагсаалтад түлхүүр, тактын хэмжээ, темп харуулах"
+
+#: src/i18n/messages.ts
+msgid "Turkish"
+msgstr "Турк"
+
+#: src/i18n/messages.ts
+msgid "Estonian"
+msgstr "Эстон"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
+msgstr "Worship Leader -т тавтай морил. Хуудас болгоны доод талд тусламж мэдээлэл гарч ирэх ба мэдээлэл дээр дарж бүтнээр харж болно. Мэдээлэл хэсгийг хаах бол тохиргоо хэсэгт орж унтраана уу."
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Year written"
+msgstr "Бичигдсэн он"
+
+#: src/i18n/messages.ts
+msgid "Malagasy"
+msgstr "малагаси"
+
+#: src/i18n/messages.ts
+msgid "Italian"
+msgstr "итали"
+
+#: src/component/songinfo-other.tsx
+msgid "Choose presentation device"
+msgstr "Үзүүлэх төхөөрөмж сонгох"
+
+#: src/i18n/messages.ts
+msgid "English"
+msgstr "Англи"
+
+#: src/i18n/messages.ts
+msgid "Initializing..."
+msgstr "Ачааллаж байна..."
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Cyrillic script)"
+msgstr "Туркмен (Кирилл бичвэр)"
+
+#: src/component/search-filters.tsx
+msgid "Title"
+msgstr "Дууны нэр"
+
+#: src/i18n/messages.ts
+msgid "Hungarian"
+msgstr "мажар"
+
+#: src/component/search-filters.tsx
+msgid "Highest Rated"
+msgstr "Өндөр үнэлгээтэй"
+
+#: src/page/page-print-songbook.tsx
+msgid "Add in song translations?"
+msgstr "Дууны орчуулгууд нэмэх үү?"
+
+#: src/i18n/messages.ts
+msgid "Portuguese"
+msgstr "Португал"
+
+#: src/i18n/messages.ts
+msgid "Arranged By"
+msgstr "Аяыг зохицуулсан"
+
+#: src/i18n/messages.ts
+msgid "Hausa"
+msgstr "Хауса"
+
+#: src/component/songinfo-chords.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Capo"
+msgstr "Капо"
+
+#: src/component/file-download.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Download"
+msgstr " Татах"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Select Key"
+msgstr "Код сонгох"
+
+#: src/component/songinfo-other.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Set"
+msgstr "Багц"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Chords?"
+msgstr "Аккорд оруулах уу?"
+
+#: src/i18n/messages.ts
+msgid "Russian"
+msgstr "Орос"
+
+#: src/i18n/messages.ts
+msgid "Mongolian (Traditional)"
+msgstr "Монгол (Монгол бичиг)"
+
+#: src/i18n/messages.ts
+msgid "French"
+msgstr "франц"
+
+#: src/page/settings.tsx
+msgid "Song Database"
+msgstr "Дууны өгөгдлийн сан"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Below, you can choose the language you would like to use the app in."
+msgstr "Доор та аппыг ашиглах хэлээ сонгож болно."
+
+#: src/component/songinfo-sidebar.tsx
+#: src/i18n/messages.ts
+msgid "Albums"
+msgstr "Цомгууд"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Albums"
+msgstr "Цомгууд оруулах"
+
+#: src/i18n/messages.ts
+msgid "Song"
+msgstr "Дуу"
+
+#: src/page/sharer.tsx
+msgid "Email"
+msgstr "Цахим хаяг"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Translation Source Title"
+msgstr "Орчуулгын эх дууны нэрийг оруулах"
+
+#: src/i18n/messages.ts
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Database update failed, please check your internet connection"
+msgstr "Өгөгдлийн сан шинэчлэгдсэнгүй, интернет холболтоо шалгана уу."
+
+#: src/i18n/messages.ts
+msgid "Tajik"
+msgstr "Тажик"
+
+#: src/page/db-langs.tsx
+msgid "Other languages"
+msgstr "Бусад хэл"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+#: src/page/tag_select.tsx
+msgid "Tags"
+msgstr "Тэмдэглэгээ"
+
+#: src/i18n/messages.ts
+msgid "Belarusian"
+msgstr "беларусь"
+
+#: src/i18n/messages.ts
+msgid "Instrumental Recordings"
+msgstr "Хөгжмийн бичлэг"
+
+#: src/i18n/messages.ts
+msgid "Slovak"
+msgstr "словак"
+
+#: src/i18n/messages.ts
+msgid "Chinese (Pinyin)"
+msgstr "хятад (латин)"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Set"
+msgstr "Багцын нэр өөрчлөх"
+
+#: src/component/songinfo-other.tsx
+msgid "Refresh Song"
+msgstr "Дууг сэргээх"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include song IDs"
+msgstr "Дууны ID оруулах"
+
+#: src/i18n/messages.ts
+msgid "Tajik (Script: Arabic)"
+msgstr "тажик (араб)"
+
+#: src/i18n/messages.ts
+msgid "Dungan"
+msgstr "дунган"
+
+#: src/i18n/messages.ts
+msgid "Albanian"
+msgstr "албани"
+
+#: src/i18n/messages.ts
+msgid "There was an error downloading this file"
+msgstr "Энэ файлыг татахад алдаа гарлаа"
+
+#: src/page/db-langs.tsx
+msgid "Top languages in your area"
+msgstr "Танай бүс нутгийн тэргүүлэх хэлнүүд"
+
+#: src/page/copy.tsx
+#: src/page/songinfo.tsx
+msgid "Copy Song"
+msgstr "Дууг хуулах"
+
+#: src/page/page-print-songbook.tsx
+msgid "Font size"
+msgstr "Үсгийн хэмжээ"
+
+#: src/i18n/messages.ts
+msgid "Kayan"
+msgstr "каян"
+
+#: src/page/edit.tsx
+msgid "Upload Song"
+msgstr "Дуу байршуулах"
+
+#: src/page/db-langs.tsx
+msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
+msgstr "Мэдээллийг татах болон суулгахад алдаа гарлаа. Төхөөрөмжийнхөө багтаамж болон интернет холболтыг шалган дахин оролдоно уу."
+
+#: src/component/search-filters.tsx
+msgid "Not a translation"
+msgstr "Орчуулга биш"
+
+#: src/page/page-print-songbook.tsx
+msgid "No songs currently in book. Please drag a song from the list into this area to add."
+msgstr "Номд одоогоор дуу байхгүй байна. Нэмэхийн тулд жагсаалтаас дууг энэ хэсэг рүү чирнэ үү."
+
+#: src/i18n/messages.ts
+msgid "Chords in Solfège (do re mi)?"
+msgstr "Аккордыг сольфеджиогоор (до ре ми) харуулах уу?"
+
+#: src/component/audio-player.tsx
+#: src/page/songinfo.tsx
+msgid "A song from Worship Leader"
+msgstr "Worship Leader -н дуу"
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Arabic script)"
+msgstr "туркмен (араб)"
+
+#: src/i18n/messages.ts
+msgid "Display Chords?"
+msgstr "Аккордыг харуулах уу?"
+
+#: src/component/songinfo-other.tsx
+msgid "Show Lyrics and Chords"
+msgstr "Үг, Аккорд харуулах"
+
+#: src/i18n/messages.ts
+msgid "Kyrgyz (Arabic script)"
+msgstr "Хиргис (Шиньжян)"
+
+#: src/i18n/messages.ts
+msgid "Videos"
+msgstr "Видео"
+
+#: src/i18n/messages.ts
+msgid "Successfully downloaded and installed your song databases"
+msgstr "Дууны санг амжилттай татаж суулгалаа"
+
+#: src/i18n/messages.ts
+msgid "Kara-Kalpak (Script: Latin)"
+msgstr "Хархалпак (Латин бичвэр)"
+
+#: src/i18n/messages.ts
+msgid "Hide Sidebar"
+msgstr "Хажуугийн цэсийг нуух"
+
+#: src/page/settings.tsx
+msgid "Light mode"
+msgstr "Цайвар горим"
+
+#: src/i18n/messages.ts
+msgid "Show Sidebar"
+msgstr "Хажуугийн цэсийг харуулах"
+
+#: src/songbook-viewer.ts
+msgid "ID"
+msgstr "ID"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this set?"
+msgstr "Энэ багцыг устгахдаа итгэлтэй байна уу?"
+
+#: src/i18n/messages.ts
+msgid "Mongolian"
+msgstr "Монгол"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Song Recordings"
+msgstr "Дууны бичлэг"
+
+#: src/i18n/messages.ts
+msgid "Carpathian Romani"
+msgstr "Карпатын ром"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Set?"
+msgstr "Багцыг устгах"
+
+#: src/component/error-boundary.tsx
+msgid "Reload App"
+msgstr "Аппыг дахин ачаалах"
+
+#: src/page/sharer.tsx
+msgid "VK"
+msgstr "VK"
+
+#: src/i18n/messages.ts
+msgid "Thai"
+msgstr "тай"
+
+#: src/page/edit.tsx
+msgid "Your Email Address"
+msgstr "Таны цахим хаяг"
+
+#: src/i18n/messages.ts
+msgid "Karachay-Balkar"
+msgstr "карачай-балкар"
+
+#: src/page/sharer.tsx
+msgid "SMS"
+msgstr "Mессеж"
+
+#: src/component/song-list.tsx
+#: src/i18n/messages.ts
+msgid "Tempo"
+msgstr "Темп"
+
+#: src/i18n/messages.ts
+msgid "Russian (Central Asia)"
+msgstr "Орос (Төв Ази)"
+
+#: src/component/container.tsx
+msgid "Song list"
+msgstr "Дууны жагсаалт"
+
+#: src/i18n/messages.ts
+msgid "Urdu"
+msgstr "урду"
+
+#: src/page/edit.tsx
+msgid "Opensong"
+msgstr "Opensong"
+
+#: src/i18n/messages.ts
+msgid "Polish"
+msgstr "польш"
+
+#: src/component/top-bar.tsx
+#: src/page/sharer.tsx
+msgid "Worship Leader"
+msgstr "Магтаалын Ахлагч"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "My Favourite"
+msgstr "Миний дуртай дуу"
+
+#: src/component/container.tsx
+#: src/page/settings.tsx
+msgid "Settings"
+msgstr "Тохируулга"
+
+#: src/component/songxml.tsx
+msgid "No Lyrics"
+msgstr "Үг байхгүй"
+
+#: src/i18n/messages.ts
+msgid "Do"
+msgstr "До"
+
+#: src/i18n/messages.ts
+msgid "This song is already in this set. Can't add a second time."
+msgstr "Энэ дуу байна. Дахин нэмэх боломжгүй."
+
+#: src/i18n/messages.ts
+msgid "Swedish"
+msgstr "Швед"
+
+#: src/i18n/messages.ts
+msgid "Uzbek (Latin script)"
+msgstr "Узбек (Латин бичвэр)"
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Latin script)"
+msgstr "Туркмен (Латин бичвэр)"
+
+#: src/page/dbload-failed.tsx
+msgid "Connection Error"
+msgstr "Холболтын алдаа"
+
+#: src/component/songinfo-other.tsx
+msgid "Second monitor or wireless screen"
+msgstr "Хоёрдахь монитор эсвэл утасгүй дэлгэц"
+
+#: src/i18n/messages.ts
+msgid "Romanian"
+msgstr "румын"
+
+#: src/page/dbload-failed.tsx
+msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
+msgstr "Суусан мэдээлэлд алдаа гарлаа. Интернет холболтоо асаан \"Дахих\" товчийг дарна уу."
+
+#: src/component/search-filters.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Choose Song Languages"
+msgstr "Дууны хэл сонгох"
+
+#: src/i18n/messages.ts
+msgid "Details"
+msgstr "Дэлгэрэнгүй"
+
+#: src/i18n/messages.ts
+msgid "Finnish"
+msgstr "Финлянд"
+
+#: src/i18n/messages.ts
+msgid "Irigwe"
+msgstr "иригве"
+
+#: src/i18n/messages.ts
+msgid "Transpose by Semitones"
+msgstr "Хагас өнгөөр өөрчлөх "
+
+#: src/i18n/messages.ts
+msgid "Talysh"
+msgstr "талыш"
+
+#: src/page/settings.tsx
+msgid "Song font size"
+msgstr "Дууны үсгийн хэмжээ"
+
+#: src/page/native-prompter.tsx
+msgid "Download App"
+msgstr "Апп татах"
+
+#: src/i18n/messages.ts
+msgid "Ukrainian"
+msgstr "Украйн"
+
+#: src/page/native-prompter.tsx
+msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
+msgstr "Одоогийн байдлаар та вэб хөтөч ашиглаж байна. Аппликешн ашигласнаар илүү амар байх болно. Та татах хүсэлтэй байна уу?"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Language"
+msgstr "Хэл"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to set"
+msgstr "Үүсгэх"
+
+#: src/i18n/messages.ts
+msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
+msgstr "Баярлалаа! Таны оруулсан дуу, өгөгдлийн санд нэмэгдэхэд нэгээс хоёр өдөр хүлээгээрэй."
+
+#: src/i18n/messages.ts
+msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
+msgstr "Үгийг харуулах уу?"
+
+#: src/i18n/messages.ts
+msgid "Czech"
+msgstr "чех"
+
+#: src/component/song-list.tsx
+msgid "Displaying results {first} to {last} of {total}"
+msgstr "Нийт {total} үр дүнгээс {first}-ээс {last} хүртэл харуулж байна"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Source"
+msgstr "Эх үүсвэр"
+
+#: src/i18n/messages.ts
+msgid "Purvanchali (Bhojpuri)"
+msgstr "Пурванчали"
+
+#: src/component/search-filters.tsx
+#: src/page/edit.tsx
+msgid "Chords"
+msgstr "Аккорд"
+
+#: src/component/songinfo-other.tsx
+msgid "This monitor"
+msgstr "Энэ монитор"
+
+#: src/i18n/messages.ts
+msgid "Avaric"
+msgstr "авар"
+
+#: src/page/settings.tsx
+msgid "Update Songs"
+msgstr "Дуунууд шинэчлэх"
+
+#: src/page/edit.tsx
+msgid "Could not submit your song - are you connected to the internet?"
+msgstr "Дуу орсонгүй, интернетэд холбогдсон уу?"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Updated"
+msgstr "Сүүлд шинчлэгдсэн"
+
+#: src/i18n/messages.ts
+msgid "Gagauz"
+msgstr "гагуз"
+
+#: src/page/firsttime-welcome.tsx
+#: src/page/native-prompter.tsx
+#: src/page/source-select.tsx
+#: src/page/tag_select.tsx
+msgid "Continue"
+msgstr "Үргэлжлүүлэх"
+
+#: src/i18n/messages.ts
+msgid "Hakha Chin"
+msgstr "Хака чин"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Set"
+msgstr "Багц хуваалцах"
+
+#: src/component/songinfo-other.tsx
+msgid "Show Sheet Music"
+msgstr "Дууны нот харуулах"
+
+#: src/i18n/messages.ts
+msgid "Pashto"
+msgstr "пушту"
+
+#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
+msgid "Exit Set"
+msgstr "Багцаас гарах"
+
+#: src/component/error-boundary.tsx
+msgid "Something Went Wrong"
+msgstr "Алдаа гарлаа"
+
+#: src/i18n/messages.ts
+msgid "Fa"
+msgstr "Фа"
+
+#: src/songbook-viewer.ts
+msgid "Album"
+msgstr "Цомог"
+
+#: src/page/db-langs.tsx
+msgid "Choose Language"
+msgstr "Хэл сонгох"
+
+#: src/component/search-area.tsx
+msgid "Show more search options"
+msgstr "Хайлтын нэмэлт сонголтыг харуулах"
+
+#: src/page/settings.tsx
+msgid "Very Small"
+msgstr "Маш жижиг"
+
+#: src/i18n/messages.ts
+msgid "Ishkashimi"
+msgstr "ишкашим"
+
+#: src/page/settings.tsx
+msgid "Dark mode"
+msgstr "Харанхуй горим"
+
+#: src/songbook-viewer.ts
+msgid "Index of Song Keys"
+msgstr "Дууны түлхүүрүүдийн жагсаалт"
+
+#: src/i18n/messages.ts
+#: src/page/settings.tsx
+msgid "Chord colour"
+msgstr "Аккордын өнгө"
+
+#: src/i18n/messages.ts
+msgid "Buriat"
+msgstr "Буриад"
+
+#: src/i18n/messages.ts
+#: src/songbook-viewer.ts
+msgid "Scripture Reference"
+msgstr "Библи лавлах"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Live Set"
+msgstr "Лайв багц хуваалцах"
+
+#: src/i18n/messages.ts
+msgid "Kabardian"
+msgstr "кабардин"
+
+#: src/i18n/messages.ts
+msgid "Swahili"
+msgstr "свахили"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Rating"
+msgstr "Үнэлгээ"
+
+#: src/i18n/messages.ts
+msgid "Tuvinian"
+msgstr "тува"
+
+#: src/component/audio-player.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "Share"
+msgstr "Хуваалцах"
+
+#: src/i18n/messages.ts
+msgid "Georgian (Script: Latin)"
+msgstr "гүрж (латин)"
+
+#: src/component/alert.tsx
+msgid "OK"
+msgstr "За"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Song Sources and Numbers"
+msgstr "Дууны эх үүсвэр болон дугаарыг оруулах"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Front Page"
+msgstr "Нүүр хуудас оруулах"
+
+#: src/component/search-area.tsx
+msgid "Search by title, phrase or song number"
+msgstr "Нэр, өгүүлбэр эсвэл дууны тоогоор хайх"
+
+#: src/i18n/messages.ts
+msgid "Kara-Kalpak"
+msgstr "Хархалпак"
+
+#: src/i18n/messages.ts
+msgid "La"
+msgstr "Ля"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Authors"
+msgstr "Зохиогчдыг оруулах"
+
+#: src/i18n/messages.ts
+msgid "Igbo"
+msgstr "игбо"

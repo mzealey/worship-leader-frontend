@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let PageList: typeof import('../../src/page/list').PageList;
@@ -22,7 +22,7 @@ describe('PageList', () => {
             scroll_to: vi.fn(),
         }));
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/component/top-bar', () => ({
             TopBar: ({ title }: { title: string }) => <div data-testid="topbar">{title}</div>,
         }));

@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 
 let App: typeof import('../../src/component/app').App;
 let isBot = false;
@@ -24,8 +24,7 @@ describe('App', () => {
         populateDb.mockResolvedValue(undefined);
         saveChosenLangs.mockClear();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
-        vi.doMock('../../src/langpack/index.json', () => ({ default: { en: {}, tr: {} } }));
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 type: () => 'offline',

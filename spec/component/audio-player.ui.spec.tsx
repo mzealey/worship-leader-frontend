@@ -1,9 +1,9 @@
 import { act, fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
-vi.doMock('../../src/langpack', createLangpackMock);
+vi.doMock('../../src/i18n', createI18nMock);
 
 let AudioPlayer: typeof import('../../src/component/audio-player').AudioPlayer;
 const playMock = vi.fn().mockResolvedValue(undefined);

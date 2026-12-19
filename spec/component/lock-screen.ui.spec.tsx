@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let LockScreen: typeof import('../../src/component/lock-screen').LockScreen;
@@ -11,7 +11,7 @@ describe('lock-screen', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
 
         const mod = await import('../../src/component/lock-screen');
         LockScreen = mod.LockScreen;

@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
 import { createGlobalsMock } from '../helpers/mocks/globals';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { createSettingsStoreMock } from '../helpers/mocks/settings-store';
 import { renderWithRouter } from '../helpers/render';
 
@@ -21,7 +21,7 @@ describe('PageSettings', () => {
         dbChangeSubscribers = [];
         switchDbApiMock = vi.fn().mockResolvedValue({});
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/globals', () => createGlobalsMock());
         vi.doMock('../../src/settings-store', () => createSettingsStoreMock());
         vi.doMock('../../src/event-socket', createEventSocketMock);
@@ -108,7 +108,7 @@ describe('PageSettings', () => {
     it('renders language and theme selectors', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getByText('App language')).toBeInTheDocument();
-        expect(screen.getByText('setting-theme')).toBeInTheDocument();
+        expect(screen.getByText('Theme')).toBeInTheDocument();
     });
 
     it('renders song language button', () => {

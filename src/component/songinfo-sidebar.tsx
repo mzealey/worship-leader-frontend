@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Box, Button, Grid, List, ListItem, ListItemButton, ListItemText, Rating, Typography } from '@mui/material';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import type { TypographyProps } from '@mui/material/Typography';
@@ -13,7 +14,8 @@ import { file_feedback, song_feedback } from '../feedback';
 import { try_window_open_download } from '../file-download-utils';
 import { set_filter_source } from '../filter-sources';
 import { API_HOST } from '../globals';
-import { useTranslation } from '../langpack';
+import { lang_name, section_title, song_info_label } from '../i18n';
+
 import { persistentStorage } from '../persistent-storage.es5';
 import { set_search_text } from '../search';
 import { useSetting } from '../settings-store';
@@ -21,7 +23,7 @@ import { maybe_convert_solfege } from '../solfege-util';
 import type { AlbumSong, Song, SongShortData } from '../song';
 import { type SongFile } from '../song';
 import type { TransposeDetails } from '../transpose-details';
-import { format_string, get_youtube_id } from '../util';
+import { get_youtube_id } from '../util';
 import * as Icon from './icons';
 import { SongListLink, TextDirection } from './song-list';
 
@@ -63,7 +65,6 @@ function InfoLine({ label, children, ...props }: InfoLineProps) {
 }
 
 export const PrintCapoDisplay = ({ transpose }: { transpose?: TransposeDetails | null }) => {
-    const { t } = useTranslation();
     const [capo, setCapo] = useState(0);
     const [key, setKey] = useState<TransposeDetails['key'] | undefined>(undefined);
     const [is_minor, setIsMinor] = useState(false);
@@ -92,9 +93,9 @@ export const PrintCapoDisplay = ({ transpose }: { transpose?: TransposeDetails |
 
     return (
         <Box sx={{ display: 'none', displayPrint: 'block' }}>
-            {capo > 0 && <InfoLine label={t('capo')}>{capo}</InfoLine>}
+            {capo > 0 && <InfoLine label={t`Capo`}>{capo}</InfoLine>}
             {key ? (
-                <InfoLine label={t('key')}>
+                <InfoLine label={t`Key`}>
                     {maybe_convert_solfege(key.name)}
                     {is_minor ? 'm' : ''}
                 </InfoLine>
@@ -164,7 +165,6 @@ interface SidebarHeaderProps {
 }
 
 const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false, noPrint = false, count, icon: HeaderIcon, children }: SidebarHeaderProps) => {
-    const { t } = useTranslation();
     const [collapsed, setCollapsed] = useState(false);
 
     useEffect(() => {
@@ -178,7 +178,7 @@ const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false
 
     const toggle_collapse = () => set_collapse(!collapsed);
 
-    const titleText = title === '' ? undefined : t(title || section);
+    const titleText = title === '' ? undefined : section_title(title || section);
 
     // TODO: In most cases only need to render children if not collapsed
     return (
@@ -223,7 +223,6 @@ const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false
 };
 
 function AlbumEntry({ lang, album_song, on_filter_change }: { lang: string; album_song: AlbumSong; on_filter_change: () => void }) {
-    const { t } = useTranslation();
     const img = album_song.album.image_path;
 
     let entry = (
@@ -232,7 +231,7 @@ function AlbumEntry({ lang, album_song, on_filter_change }: { lang: string; albu
                 <Grid size={3}>
                     <Box
                         component="img"
-                        alt={t('albums')}
+                        alt={t`Albums`}
                         src={img}
                         sx={{
                             maxWidth: '100%',
@@ -244,7 +243,7 @@ function AlbumEntry({ lang, album_song, on_filter_change }: { lang: string; albu
             ) : null}
             <Grid size={img ? 9 : 12}>
                 <TextDirection lang={lang}>
-                    {album_song.album.title} {album_song.track ? ` (${t('track')} ${album_song.track})` : null}
+                    {album_song.album.title} {album_song.track ? ` (${t`Track`} ${album_song.track})` : null}
                 </TextDirection>
             </Grid>
         </Grid>
@@ -314,7 +313,6 @@ const AudioSectionEntries = ({ items }: { items: AudioSectionItem[] }) => {
 };
 
 const SheetMusicSection = ({ items }: { items: SheetMusicItem[] }) => {
-    const { t } = useTranslation();
     return items.map((v) => (
         <Button
             key={v.file.id ?? `${v.file.type}-${v.song.id}`}
@@ -324,14 +322,12 @@ const SheetMusicSection = ({ items }: { items: SheetMusicItem[] }) => {
                 try_window_open_download(v.dl_href);
             }}
         >
-            {t('download_link')}
+            {t`Download`}
         </Button>
     ));
 };
 
 const VideoSection = ({ items }: { items: VideoSectionItem[] }) => {
-    const { t } = useTranslation();
-
     // change this watch stat when we have inline watching
     return items.map((v) => (
         <Button
@@ -340,26 +336,24 @@ const VideoSection = ({ items }: { items: VideoSectionItem[] }) => {
             target="_blank"
             href={`https://youtube.com/watch?v=${v.youtube_id}`}
             rel="noopener noreferrer"
-            title={t('youtube_link')}
+            title={t`Youtube`}
             onClick={() => {
                 file_feedback('watch', v.song.id, v.file.id);
                 song_feedback('download', v.song.id);
             }}
         >
-            {t('youtube_link')}
+            {t`Youtube`}
         </Button>
     ));
 };
 
 export const SongTopInfoSection = ({ song }: { song: Song }) => {
-    const { t } = useTranslation();
-
     return (
         <div id="song-info-top">
             {((song.info || []) as SongInfoEntry[])
                 .filter((d) => d.type == 'tempo' || d.type == 'timesignature') // these go in the top section
                 .map((d, i) => (
-                    <InfoLine key={i} label={t(d.type)}>
+                    <InfoLine key={i} label={song_info_label(d.type)}>
                         <TextDirection lang={song.lang}>{d.value}</TextDirection>
                     </InfoLine>
                 ))}
@@ -368,7 +362,6 @@ export const SongTopInfoSection = ({ song }: { song: Song }) => {
 };
 
 export const FavouriteButton = ({ song }: { song?: Song }) => {
-    const { t } = useTranslation();
     const [is_favourite, setIsFavourite] = useState(false);
 
     useEffect(() => {
@@ -391,13 +384,12 @@ export const FavouriteButton = ({ song }: { song?: Song }) => {
             icon={is_favourite ? Icon.SymbolFavourite : Icon.SymbolNotFavourite}
             onClick={toggle_favourite}
         >
-            {t('favourite-btn')}
+            {t`My Favourite`}
         </ImageButton>
     );
 };
 
 const RatingSection = ({ song }: { song: Song }) => {
-    const { t } = useTranslation();
     const [my_rating, setMyRating] = useState(0);
 
     useEffect(() => {
@@ -415,7 +407,7 @@ const RatingSection = ({ song }: { song: Song }) => {
     return (
         <Box sx={{ displayPrint: 'none' }}>
             <Box sx={{ display: 'inline-block' }}>
-                {t('rating')}
+                {t`Rating`}
                 <Rating name="rating" value={my_rating} onChange={rating_update} />
                 {song.rating > 0 && ` (${song.rating / 10})`}
             </Box>
@@ -423,8 +415,6 @@ const RatingSection = ({ song }: { song: Song }) => {
     );
 };
 const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_change: () => void }) => {
-    const { t, lang_name } = useTranslation();
-
     const info_render = useMemo(() => {
         const entries: ReactNode[] = [];
 
@@ -433,7 +423,7 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
             .filter((source) => source.number || source.abbreviation)
             .forEach((source, idx) => {
                 entries.push(
-                    <InfoLine key={`s${idx}`} label={t('source')}>
+                    <InfoLine key={`s${idx}`} label={t`Source`}>
                         <TextDirection lang={song.lang}>
                             <Box
                                 component="a"
@@ -477,21 +467,21 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                 }
 
                 entries.push(
-                    <InfoLine key={`i${idx}`} label={t(d.type)}>
+                    <InfoLine key={`i${idx}`} label={song_info_label(d.type)}>
                         {value}
                     </InfoLine>,
                 );
             });
 
         return entries;
-    }, [on_filter_change, song, t]);
+    }, [on_filter_change, song]);
 
     return (
         <SidebarHeader section="song-info" title="details" partialDisplay>
             <div>
                 {info_render}
-                {song.year ? <InfoLine label={t('year_written')}>{song.year}</InfoLine> : null}
-                {song.lang ? <InfoLine label={t('language')}>{lang_name(song.lang)}</InfoLine> : null}
+                {song.year ? <InfoLine label={t`Year written`}>{song.year}</InfoLine> : null}
+                {song.lang ? <InfoLine label={t`Language`}>{lang_name(song.lang)}</InfoLine> : null}
             </div>
         </SidebarHeader>
     );
@@ -499,13 +489,13 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
 
 const RelatedSongs = ({ related_songs, lang }: { related_songs: SongShortData[]; lang: string }) => {
     const [display_all, setDisplayAll] = useState(false);
-    const { t, lang_name } = useTranslation();
 
     useEffect(() => {
         setDisplayAll(false);
     }, [related_songs]);
 
     const songs = related_songs;
+    const count = songs.length;
 
     // Mask with a clickbox when we have loads of related songs
     let display_songs = songs;
@@ -526,7 +516,7 @@ const RelatedSongs = ({ related_songs, lang }: { related_songs: SongShortData[];
                 {display_songs.length != songs.length && (
                     <ListItem divider disablePadding>
                         <ListItemButton onClick={() => setDisplayAll(true)}>
-                            <ListItemText primary={format_string(t('show_all_related_songs'), songs.length)} />
+                            <ListItemText primary={t`Show all ${count} translations`} />
                         </ListItemButton>
                     </ListItem>
                 )}

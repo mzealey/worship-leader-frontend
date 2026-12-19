@@ -1,8 +1,8 @@
+import { t } from '@lingui/core/macro';
 import { Alert, Box, Button, CircularProgress, Grid, NativeSelect, Typography, useTheme } from '@mui/material';
 import * as Comlink from 'comlink';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
-import LANGPACK_INDEX from '../../langpack/index.json';
 import { ImageButton } from '../component/basic';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
@@ -10,7 +10,8 @@ import { TopBar } from '../component/top-bar';
 import { DB } from '../db';
 import type { CommonDB } from '../db/common';
 import { get_db_chosen_langs } from '../db/common';
-import { useAppLang, useTranslation } from '../langpack';
+import { lang_name, LOCALES, sorted_language_codes, useAppLang } from '../i18n';
+
 import { on_set_db_update, SET_DB } from '../set-db';
 import type { Song, SongShortData } from '../song';
 import type { Columns, FontSize, PaperSize, SongbookConfig, SongbookViewerApi } from '../songbook-viewer';
@@ -90,7 +91,7 @@ export interface PagePrintSongbookProps {
 
 export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     const theme = useTheme();
-    const { t, lang_name, sorted_language_codes } = useTranslation();
+
     const { appLang } = useAppLang();
     const navigate = useNavigate();
 
@@ -119,8 +120,8 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
         configRef.current = config;
     }, [config]);
 
-    const sideBySideLanguages = useMemo(() => sorted_language_codes(get_db_chosen_langs([])), [sorted_language_codes]);
-    const songbookLanguages = useMemo(() => sorted_language_codes(Object.keys(LANGPACK_INDEX)), [sorted_language_codes]);
+    const sideBySideLanguages = sorted_language_codes(get_db_chosen_langs([]));
+    const songbookLanguages = sorted_language_codes([...LOCALES]);
 
     // Load songs for the set whenever the set db updates (or set_id changes)
     useEffect(() => {
@@ -219,13 +220,13 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
             <TopBar
                 before={
                     <ImageButton component={Link} to={`/set-view/${set_id}`} icon={Icon.Back}>
-                        {t('back')}
+                        {t`Back`}
                     </ImageButton>
                 }
-                title={t('print-songbook')}
+                title={t`Print Songbook`}
             >
                 <ImageButton icon={Icon.Set} onClick={() => navigate(`/set-view/${set_id}`)}>
-                    {t('set_title')}
+                    {t`Set`}
                 </ImageButton>
             </TopBar>
 
@@ -234,7 +235,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                     <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
                         <Grid>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-paper-size">{t('editor.paper_size')}</label>
+                                <label htmlFor="songbook-paper-size">{t`Paper Size`}</label>
                                 <NativeSelect
                                     id="songbook-paper-size"
                                     value={config.paperSize}
@@ -249,23 +250,23 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
 
                         <Grid>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-font-size">{t('editor.font_size')}</label>
+                                <label htmlFor="songbook-font-size">{t`Font size`}</label>
                                 <NativeSelect
                                     id="songbook-font-size"
                                     value={config.fontSize}
                                     onChange={(e) => updateConfig({ fontSize: parseInt(e.target.value, 10) as FontSize })}
                                     sx={{ minWidth: 180 }}
                                 >
-                                    <option value="10">{t('zoom-small')}</option>
-                                    <option value="11">{t('zoom-medium')}</option>
-                                    <option value="12">{t('zoom-large')}</option>
+                                    <option value="10">{t`Small`}</option>
+                                    <option value="11">{t`Medium`}</option>
+                                    <option value="12">{t`Large`}</option>
                                 </NativeSelect>
                             </Box>
                         </Grid>
 
                         <Grid>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-columns">{t('editor.columns')}</label>
+                                <label htmlFor="songbook-columns">{t`Columns`}</label>
                                 <NativeSelect
                                     id="songbook-columns"
                                     value={config.columns}
@@ -282,7 +283,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
 
                         <Grid>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-language">{t('editor.songbook_language')}</label>
+                                <label htmlFor="songbook-language">{t`Language to use for text in the songbook`}</label>
                                 <NativeSelect
                                     id="songbook-language"
                                     value={config.songbookLanguage}
@@ -300,14 +301,14 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
 
                         <Grid>
                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 1 }}>
-                                <label htmlFor="songbook-sidebyside">{t('editor.songbook_include_translations')}</label>
+                                <label htmlFor="songbook-sidebyside">{t`Add in song translations?`}</label>
                                 <NativeSelect
                                     id="songbook-sidebyside"
                                     value={config.songbookSideBySide}
                                     onChange={(e) => updateConfig({ songbookSideBySide: e.target.value })}
                                     sx={{ minWidth: 180 }}
                                 >
-                                    <option value="">{t('none')}</option>
+                                    <option value="">{t`None`}</option>
                                     {sideBySideLanguages.map((lang) => (
                                         <option key={lang} value={lang}>
                                             {lang_name(lang)}
@@ -319,49 +320,41 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
 
                         <Grid>
                             <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                                <BoolSetting label={t('editor.include_chords')} checked={config.wantChords} onChange={(v) => updateConfig({ wantChords: v })} />
+                                <BoolSetting label={t`Include Chords?`} checked={config.wantChords} onChange={(v) => updateConfig({ wantChords: v })} />
                                 <BoolSetting
-                                    label={t('editor.include_front_page')}
+                                    label={t`Include Front Page`}
                                     checked={config.includeFrontPage}
                                     onChange={(v) => updateConfig({ includeFrontPage: v })}
                                 />
-                                <BoolSetting label={t('editor.include_capo')} checked={config.includeCapo} onChange={(v) => updateConfig({ includeCapo: v })} />
+                                <BoolSetting label={t`Include Capo and Key`} checked={config.includeCapo} onChange={(v) => updateConfig({ includeCapo: v })} />
                                 <BoolSetting
-                                    label={t('editor.include_tran_title')}
+                                    label={t`Include Translation Source Title`}
                                     checked={config.includeTranslationSource}
                                     onChange={(v) => updateConfig({ includeTranslationSource: v })}
                                 />
                                 <BoolSetting
-                                    label={t('editor.include_source_numbers')}
+                                    label={t`Include Song Sources and Numbers`}
                                     checked={config.includeSources}
                                     onChange={(v) => updateConfig({ includeSources: v })}
                                 />
                                 <BoolSetting
-                                    label={t('editor.include_trans_index')}
+                                    label={t`Include Index of Translation Source Songs`}
                                     checked={config.includeTranslationSourceIndex}
                                     onChange={(v) => updateConfig({ includeTranslationSourceIndex: v })}
                                 />
                                 <BoolSetting
-                                    label={t('editor.include_key_index')}
+                                    label={t`Include Index of Song Keys`}
                                     checked={config.includeKeyIndex}
                                     onChange={(v) => updateConfig({ includeKeyIndex: v })}
                                 />
+                                <BoolSetting label={t`Include Albums`} checked={config.includeAlbums} onChange={(v) => updateConfig({ includeAlbums: v })} />
                                 <BoolSetting
-                                    label={t('editor.include_albums')}
-                                    checked={config.includeAlbums}
-                                    onChange={(v) => updateConfig({ includeAlbums: v })}
-                                />
-                                <BoolSetting
-                                    label={t('editor.include_sref')}
+                                    label={t`Include Scripture References`}
                                     checked={config.includeSrefs}
                                     onChange={(v) => updateConfig({ includeSrefs: v })}
                                 />
-                                <BoolSetting
-                                    label={t('editor.include_author')}
-                                    checked={config.includeAuthors}
-                                    onChange={(v) => updateConfig({ includeAuthors: v })}
-                                />
-                                <BoolSetting label={t('editor.include_id')} checked={config.includeId} onChange={(v) => updateConfig({ includeId: v })} />
+                                <BoolSetting label={t`Include Authors`} checked={config.includeAuthors} onChange={(v) => updateConfig({ includeAuthors: v })} />
+                                <BoolSetting label={t`Include song IDs`} checked={config.includeId} onChange={(v) => updateConfig({ includeId: v })} />
                             </Box>
                         </Grid>
                     </Grid>
@@ -379,7 +372,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                             ref={iframeRef}
                             id="songbook-viewer-iframe"
                             src="songbook-viewer.html"
-                            title={t('print-songbook')}
+                            title={t`Print Songbook`}
                             style={{
                                 width: '100%',
                                 height: '100%',
@@ -418,7 +411,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                                     p: 2,
                                 }}
                             >
-                                <Typography>{t('editor.no_songs_in_book')}</Typography>
+                                <Typography>{t`No songs currently in book. Please drag a song from the list into this area to add.`}</Typography>
                             </Box>
                         )}
                         {loadState === 'error' && (
@@ -437,9 +430,9 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                                     gap: 2,
                                 }}
                             >
-                                <Alert severity="error">{t('dbreload_failed')}</Alert>
+                                <Alert severity="error">{t`Database update failed, please check your internet connection`}</Alert>
                                 <Button variant="contained" onClick={() => setLoadAttempt((a) => a + 1)}>
-                                    {t('retry')}
+                                    {t`Retry`}
                                 </Button>
                             </Box>
                         )}
@@ -460,7 +453,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                                     backgroundColor: 'background.default',
                                 }}
                             >
-                                <Alert severity="error">{t('dbreload_failed')}</Alert>
+                                <Alert severity="error">{t`Database update failed, please check your internet connection`}</Alert>
                                 <Button
                                     variant="contained"
                                     onClick={() => {
@@ -470,7 +463,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                                         setIframeKey((k) => k + 1);
                                     }}
                                 >
-                                    {t('retry')}
+                                    {t`Retry`}
                                 </Button>
                             </Box>
                         ) : null}

@@ -1,7 +1,8 @@
 import type { DBRequestedItems, DBSearchRunResult } from '../db-search';
 import { API_HOST, DB_PATH, DUMP_VERSION } from '../globals';
+import { useAppLang } from '../i18n';
 import { get_browser_languages } from '../langdetect.es5';
-import { useAppLang } from '../langpack';
+
 import { persistentStorage } from '../persistent-storage.es5';
 import type { Song, SongShortData, SongSource } from '../song';
 import { fetch_json, generate_search_params, type AbortablePromise } from '../util';

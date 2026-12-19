@@ -1,6 +1,6 @@
 import { fireEvent } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let UILanguageChooser: typeof import('../../src/component/uilanguagechooser').UILanguageChooser;
@@ -12,8 +12,8 @@ describe('UILanguageChooser', () => {
         vi.clearAllMocks();
         setLanguageMock = vi.fn().mockResolvedValue(undefined);
 
-        vi.doMock('../../src/langpack', () => ({
-            ...createLangpackMock(),
+        vi.doMock('../../src/i18n', () => ({
+            ...createI18nMock(),
             useAppLang: () => ({
                 appLang: 'en',
                 setLanguage: setLanguageMock,

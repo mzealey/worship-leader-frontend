@@ -3,21 +3,6 @@ import { getSetting as getSetting_mock } from '../src/settings-store';
 import { maybe_convert_solfege } from '../src/solfege-util';
 
 // Mock the dependencies
-vi.mock('../src/langpack', () => ({
-    get_translation: vi.fn((key) => {
-        const translations = {
-            solf_C: 'Do',
-            solf_D: 'Re',
-            solf_E: 'Mi',
-            solf_F: 'Fa',
-            solf_G: 'Sol',
-            solf_A: 'La',
-            solf_B: 'Si',
-        };
-        return (translations as any)[key];
-    }),
-}));
-
 vi.mock('../src/settings-store', () => ({
     getSetting: vi.fn(),
 }));
@@ -45,16 +30,16 @@ describe('solfege-util', function () {
             expect(maybe_convert_solfege('D')).toBe('Re');
             expect(maybe_convert_solfege('E')).toBe('Mi');
             expect(maybe_convert_solfege('F')).toBe('Fa');
-            expect(maybe_convert_solfege('G')).toBe('Sol');
+            expect(maybe_convert_solfege('G')).toBe('So');
             expect(maybe_convert_solfege('A')).toBe('La');
-            expect(maybe_convert_solfege('B')).toBe('Si');
+            expect(maybe_convert_solfege('B')).toBe('Ti');
         });
 
         it('converts multiple notes in a string', function () {
             getSetting.mockReturnValue(true);
 
             expect(maybe_convert_solfege('C D E')).toBe('Do Re Mi');
-            expect(maybe_convert_solfege('F G A B')).toBe('Fa Sol La Si');
+            expect(maybe_convert_solfege('F G A B')).toBe('Fa So La Ti');
         });
 
         it('only converts word-boundary notes', function () {
@@ -70,7 +55,7 @@ describe('solfege-util', function () {
         it('converts Russian H notation to B', function () {
             getSetting.mockReturnValue(true);
 
-            expect(maybe_convert_solfege('H')).toBe('Si'); // H -> B -> Si
+            expect(maybe_convert_solfege('H')).toBe('Ti'); // H -> B -> Ti
         });
 
         it('preserves chord modifiers', function () {

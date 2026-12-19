@@ -1,5 +1,10 @@
+import { t } from '@lingui/core/macro';
 import * as Comlink from 'comlink';
-import { _lang_setup, get_translation } from './langpack';
+import { lang_setup } from './i18n';
+import { locale_dir } from './i18n/locales';
+import { language_name, song_info_label } from './i18n/messages';
+import { i18n } from './i18n/runtime';
+
 import { handlePrint } from './print-util';
 import type { Song, SongShortData } from './song';
 import './songbook-viewer.scss';
@@ -82,7 +87,7 @@ function getAuthors(song: Song): string[] {
 
     const authorTypes = ['words', 'music', 'wordsandmusic'];
 
-    return song.info.filter((info) => authorTypes.includes(info.type)).map((info) => `${get_translation(info.type)}: ${info.value}`);
+    return song.info.filter((info) => authorTypes.includes(info.type)).map((info) => `${song_info_label(info.type)}: ${info.value}`);
 }
 
 function getSources(song: Song): string[] {
@@ -94,7 +99,7 @@ function getSources(song: Song): string[] {
 function getAlbums(song: Song): string[] {
     if (!song.albums) return [];
 
-    const albumLabel = get_translation('editor.album');
+    const albumLabel = t`Album`;
     return song.albums
         .filter((albumSong) => albumSong.album?.title)
         .map((albumSong) => {
@@ -106,7 +111,7 @@ function getAlbums(song: Song): string[] {
 function getScriptureRefs(song: Song): string[] {
     if (!song.info) return [];
 
-    const srefLabel = get_translation('sref');
+    const srefLabel = t`Scripture Reference`;
     return song.info.filter((info) => info.type === 'sref').map((info) => `${srefLabel}: ${info.value}`);
 }
 
@@ -126,7 +131,7 @@ function getOriginalSongTitle(song: Song): string[] {
     const sidebyside = currentData!.config.songbookSideBySide ? currentData!.translationMap[song.id] : undefined;
     if (sidebyside && sidebyside.id === original_song.id) return []; // Already shown as side-by-side so no need to repeat
 
-    return [`${get_translation('editor.translation_of_songbook')}: ${original_song.title}`];
+    return [`${t`Translation of`}: ${original_song.title}`];
 }
 
 function renderSongMetadata(song: Song, config: SongbookConfig): HTMLElement | null {
@@ -137,9 +142,9 @@ function renderSongMetadata(song: Song, config: SongbookConfig): HTMLElement | n
     if (config.includeAlbums) metadataItems.push(...getAlbums(song));
     if (config.includeSrefs) metadataItems.push(...getScriptureRefs(song));
     if (config.includeTranslationSource) metadataItems.push(...getOriginalSongTitle(song));
-    if (config.includeCapo && song.songkey) metadataItems.push(`${get_translation('songkey')}: ${song.songkey}`);
-    if (config.includeCapo && song.capo) metadataItems.push(`${get_translation('capo')}: ${song.capo}`);
-    if (config.includeId) metadataItems.push(`${get_translation('editor.id')}: i${song.id}`);
+    if (config.includeCapo && song.songkey) metadataItems.push(`${t`Key`}: ${song.songkey}`);
+    if (config.includeCapo && song.capo) metadataItems.push(`${t`Capo`}: ${song.capo}`);
+    if (config.includeId) metadataItems.push(`${t`ID`}: i${song.id}`);
 
     if (metadataItems.length === 0) return null;
 
@@ -259,7 +264,7 @@ function renderFrontPage(setName: string, config: SongbookConfig): HTMLElement {
 }
 
 function getIndexSeparator(lang?: string): string {
-    const text = lang ? get_translation(`language_names.${lang}`) : '';
+    const text = lang ? language_name(lang) : '';
     return is_rtl(text) ? '\u060C ' : ', ';
 }
 
@@ -307,7 +312,7 @@ function buildMainIndex(songs: Song[], config: SongbookConfig): LanguageIndex[] 
         entries.sort((a, b) => a.title.localeCompare(b.title, lang));
         indexes.push({
             language: lang,
-            languageName: get_translation(`language_names.${lang}`),
+            languageName: language_name(lang),
             entries,
         });
     }
@@ -389,7 +394,7 @@ function renderMainIndex(songs: Song[], config: SongbookConfig): HTMLElement {
 
         const header = document.createElement('h2');
         header.className = 'index-header';
-        const indexLabel = get_translation('index');
+        const indexLabel = t`Index`;
         header.textContent = `${langIndex.languageName} ${indexLabel}`;
         setDirection(header, langIndex.language);
         section.appendChild(header);
@@ -416,7 +421,7 @@ function renderKeyIndex(songs: Song[]): HTMLElement {
 
     const mainHeader = document.createElement('h2');
     mainHeader.className = 'index-header';
-    mainHeader.textContent = get_translation('editor.key_index');
+    mainHeader.textContent = t`Index of Song Keys`;
     container.appendChild(mainHeader);
 
     for (const group of groups) {
@@ -449,7 +454,7 @@ function renderTranslationSourceIndex(songs: Song[]): HTMLElement {
 
     const header = document.createElement('h2');
     header.className = 'index-header';
-    header.textContent = get_translation('editor.include_trans_index');
+    header.textContent = t`Include Index of Translation Source Songs`;
     container.appendChild(header);
 
     const list = document.createElement('ul');
@@ -471,15 +476,15 @@ async function renderSongbook(data: SongbookData): Promise<void> {
     if (!songbookEl) return;
 
     if (data.config.songbookLanguage && data.config.songbookLanguage !== currentLanguage) {
-        await _lang_setup(data.config.songbookLanguage);
+        await lang_setup(data.config.songbookLanguage);
         currentLanguage = data.config.songbookLanguage;
-        document.body.dir = get_translation('langpack_direction');
+        document.body.dir = locale_dir(i18n.locale);
         document.body.lang = currentLanguage;
 
         // Update print button text with new language
         const printBtn = document.getElementById('print-btn');
         if (printBtn) {
-            printBtn.textContent = get_translation('print-btn');
+            printBtn.textContent = t`Print`;
         }
     }
 
@@ -550,7 +555,7 @@ function setupPrintButton(): void {
     const printBtn = document.getElementById('print-btn');
     if (printBtn) {
         // Localize the button text
-        printBtn.textContent = get_translation('print-btn');
+        printBtn.textContent = t`Print`;
 
         // Add click handler
         printBtn.addEventListener('click', () => {

@@ -1,6 +1,7 @@
 import { Snackbar } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from '../langpack';
+import { notification_message } from '../i18n';
+
 import type { UINotificationProps } from './notify';
 import { _ui_notifications } from './notify';
 
@@ -29,14 +30,14 @@ interface NotificationItem {
 
 export const NotificationWidget = () => {
     const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-    const { t } = useTranslation();
+
     const counterRef = useRef(0);
 
     useEffect(() => {
         const subscription = _ui_notifications.subscribe(({ autoHideDuration, message_code }: UINotificationProps) => {
             const notification: NotificationItem = {
                 autoHideDuration: autoHideDuration || 4000,
-                message: t(message_code),
+                message: notification_message(message_code),
                 _id: counterRef.current++,
                 onClose: () => setNotifications((prev) => prev.filter((e) => e !== notification)),
             };
@@ -47,7 +48,6 @@ export const NotificationWidget = () => {
         return () => {
             subscription.unsubscribe();
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return (

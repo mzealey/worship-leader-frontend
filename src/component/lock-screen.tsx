@@ -1,16 +1,15 @@
 import { Box, CircularProgress, Grid, Modal } from '@mui/material';
-import { useTranslation } from '../langpack';
+import { spinner_message } from '../i18n';
 
 interface SpinnerProps {
     message_code?: string;
 }
 
 export function Spinner({ message_code }: SpinnerProps) {
-    const { t } = useTranslation();
     return (
         <Grid container spacing={0} sx={{ flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
             <Box style={{ textAlign: 'center' }}>
-                {message_code ? <h3>{t(message_code)}</h3> : null}
+                {message_code ? <h3>{spinner_message(message_code)}</h3> : null}
                 <CircularProgress />
             </Box>
         </Grid>

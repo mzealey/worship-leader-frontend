@@ -56,7 +56,6 @@ export function get_browser_languages(extra?: string[]): BrowserLangCode[] {
     const lang_code_map: Record<string, string> = {
         ku: 'kmr',
 
-        hy: 'ru', // Armenian
         az: 'ru', // Azerbaijani
         ab: 'ru', // Abkhazian
         be: 'ru', // Belarus
@@ -94,7 +93,7 @@ export function get_browser_languages(extra?: string[]): BrowserLangCode[] {
  * `"en"` entry.
  *
  * The returned {@link UILangCode} values are suitable for selecting
- * a UI language pack (e.g., {@code langpack/en.json}).
+ * a UI language catalog (e.g., {@code src/locales/en/messages.po}).
  *
  * **Not** suitable for database language selection — use
  * {@link get_default_db_languages} for DB purposes.

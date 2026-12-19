@@ -2,6 +2,7 @@ import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSens
 import { restrictToVerticalAxis, restrictToWindowEdges } from '@dnd-kit/modifiers';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { t } from '@lingui/core/macro';
 import { Alert, Box, Button, CircularProgress, IconButton, List } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -11,7 +12,7 @@ import { Link } from '../component/router-link';
 import { SongListLink } from '../component/song-list';
 import { TopBar } from '../component/top-bar';
 import { DB, DB_AVAILABLE, on_db_change } from '../db';
-import { useTranslation } from '../langpack';
+
 import { on_set_db_update, SET_DB, type SetEntry } from '../set-db';
 import { generate_set_share_link } from '../set-utils';
 import type { MaybeLoadedSong } from '../song';
@@ -30,7 +31,7 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem }: SongListSortab
     const { setNodeRef, transform, attributes, listeners, transition } = useSortable({
         id: id,
     });
-    const { t } = useTranslation();
+
     const style = {
         transform: CSS.Transform.toString(transform),
         transition,
@@ -45,7 +46,7 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem }: SongListSortab
                     </IconButton>
                 )}
                 {!set.ro && (
-                    <IconButton title={t('sort')} disableRipple style={{ cursor: 'move' }} size="large" {...attributes} {...listeners}>
+                    <IconButton title={t`Sort`} disableRipple style={{ cursor: 'move' }} size="large" {...attributes} {...listeners}>
                         <Icon.Drag />
                     </IconButton>
                 )}
@@ -121,7 +122,6 @@ export interface PageSetViewProps {
 }
 
 export const PageSetView = ({ set_id }: PageSetViewProps) => {
-    const { t } = useTranslation();
     const navigate = useNavigate();
     const [songs, setSongs] = useState<MaybeLoadedSong[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -209,11 +209,11 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
             <div>
                 <TopBar
                     before={
-                        <IconButton nativeButton={false} color="inherit" title={t('back')} component={Link} to="/set-list" size="large">
+                        <IconButton nativeButton={false} color="inherit" title={t`Back`} component={Link} to="/set-list" size="large">
                             <Icon.Back />
                         </IconButton>
                     }
-                    title={t('set_title')}
+                    title={t`Set`}
                 />
                 {isLoading ? (
                     <Box sx={{ display: 'flex', justifyContent: 'center', p: 3 }}>
@@ -221,9 +221,9 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
                     </Box>
                 ) : loadError ? (
                     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', p: 2, gap: 2 }}>
-                        <Alert severity="error">{t('dbreload_failed')}</Alert>
+                        <Alert severity="error">{t`Database update failed, please check your internet connection`}</Alert>
                         <Button variant="contained" onClick={() => do_update(true)}>
-                            {t('retry')}
+                            {t`Retry`}
                         </Button>
                     </Box>
                 ) : null}
@@ -235,26 +235,31 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
         <div>
             <TopBar
                 before={
-                    <IconButton nativeButton={false} color="inherit" title={t('back')} component={Link} to="/set-list" size="large">
+                    <IconButton nativeButton={false} color="inherit" title={t`Back`} component={Link} to="/set-list" size="large">
                         <Icon.Back />
                     </IconButton>
                 }
                 documentTitle={set.name}
-                title={t(set.live ? 'set_title_live' : 'set_title') + ': ' + set.name}
+                title={(set.live ? t`Live Set` : t`Set`) + ': ' + set.name}
             >
                 {canPrint ? (
                     <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
-                        {t('print-songbook')}
+                        {t`Print Songbook`}
                     </ImageButton>
                 ) : null}
                 <ImageButton icon={Icon.Share} onClick={shareSet}>
-                    {t('sharebtn')}
+                    {t`Share`}
                 </ImageButton>
             </TopBar>
 
             {shareSetDialog ? <PageSetShare set={set} onClose={() => setShareSetDialog(false)} onShare={setShareSetLink} /> : null}
             {shareSetLink ? (
-                <PageSharer url={shareSetLink} title={t('share_title')} subject={t('share_set_subject')} onClose={() => setShareSetLink(null)} />
+                <PageSharer
+                    url={shareSetLink}
+                    title={t`How do you want to share this?`}
+                    subject={t`A set from Worship Leader`}
+                    onClose={() => setShareSetLink(null)}
+                />
             ) : null}
 
             {isLoading ? <CircularProgress /> : null}

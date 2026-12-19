@@ -1,13 +1,13 @@
 import { GlobalStyles } from '@mui/material';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
-import LANGPACK_INDEX from '../../langpack/index.json';
 import { Spinner } from '../component/lock-screen';
 import { DB, DB_AVAILABLE, on_dbload_failed } from '../db';
 import { get_db_chosen_langs, save_db_chosen_langs } from '../db/common';
 import { is_firsttime } from '../globals';
+import { is_locale, useAppLang } from '../i18n';
 import { get_app_languages } from '../langdetect.es5';
-import { useAppLang } from '../langpack';
+
 import { set_navigator } from '../navigation';
 import { PageDbLangs } from '../page/db-langs';
 import { PageFirsttimeWelcome } from '../page/firsttime-welcome';
@@ -78,8 +78,8 @@ export const App = () => {
             }
 
             // Ensure UI language pack is loaded
-            const first_valid_lang = get_app_languages().find((lang) => lang in LANGPACK_INDEX);
-            await setLanguage(first_valid_lang!);
+            const first_valid_lang = get_app_languages().find((lang) => is_locale(lang));
+            await setLanguage(first_valid_lang || 'en');
 
             // Figure out the state we need to set. Don't show firsttime page to bots
             if (!is_bot() && is_firsttime) {

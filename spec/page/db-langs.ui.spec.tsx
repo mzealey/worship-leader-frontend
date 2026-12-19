@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { createUseDialogMock } from '../helpers/mocks/use-dialog';
 import { renderWithRouter } from '../helpers/render';
 
@@ -26,7 +26,7 @@ describe('DialogDbLangs', () => {
         refreshLanguagesMock = vi.fn().mockResolvedValue(undefined);
         populateDbMock = vi.fn().mockResolvedValue(undefined);
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/use-dialog', createUseDialogMock);
         vi.doMock('../../src/db-language-utils', () => ({
             getDbLangs: mockGetDbLangs,

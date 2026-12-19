@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PagePrintSongbook: typeof import('../../src/page/page-print-songbook').PagePrintSongbook;
@@ -21,7 +21,7 @@ describe('PagePrintSongbook', () => {
         pingMock = vi.fn().mockResolvedValue(true);
         timeoutMock = vi.fn((promise: Promise<unknown>) => promise);
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 get_song: getSongMock,
@@ -67,7 +67,6 @@ describe('PagePrintSongbook', () => {
                 </a>
             ),
         }));
-        vi.doMock('../../langpack/index.json', () => ({ default: { en: {}, tr: {} } }));
 
         const mod = await import('../../src/page/page-print-songbook');
         PagePrintSongbook = mod.PagePrintSongbook;

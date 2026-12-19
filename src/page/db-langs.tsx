@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import {
     Alert,
     Box,
@@ -17,7 +18,7 @@ import {
     TextField,
     Typography,
 } from '@mui/material';
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { DialogTitleWithClose, ListCheckbox, ThinPage } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
 import { TopBar } from '../component/top-bar';
@@ -25,8 +26,9 @@ import { DB_AVAILABLE } from '../db';
 import type { DbLangEntry } from '../db-language-utils';
 import { getDbLangs } from '../db-language-utils';
 import { save_db_chosen_langs } from '../db/common';
+import { lang_name, useAppLang } from '../i18n';
 import type { DBLangCode } from '../lang-types';
-import { useAppLang, useTranslation } from '../langpack';
+
 import { LOCALE_SORT } from '../sort-helpers';
 import { unidecode } from '../unidecode';
 import { useDialog } from '../use-dialog';
@@ -73,7 +75,6 @@ function LanguageSelectorGroup({
     selectedLangs: Set<DBLangCode>;
     onChange: (code: DBLangCode, selected: boolean) => void;
 }) {
-    const { lang_name } = useTranslation();
     return (
         <>
             {entries.map((l) => (
@@ -99,8 +100,6 @@ const DbLanguageSelectorInner = ({
     selectedLangs: Set<DBLangCode>;
     setSelectedLangs: (selectedLangs: Set<DBLangCode>) => void;
 }) => {
-    const { t, lang_name } = useTranslation();
-
     const [filterText, setFilterText] = useState('');
     // Use deferred value to debounce the filter and avoid blocking typing
     const deferredFilterText = useDeferredValue(filterText);
@@ -123,7 +122,7 @@ const DbLanguageSelectorInner = ({
         const sorted = [...all_langs];
         sorted.sort((a, b) => LOCALE_SORT(lang_name(a.code), lang_name(b.code)));
         return sorted;
-    }, [all_langs, lang_name]);
+    }, [all_langs]);
 
     const { topLangs, bottomLangs } = useMemo(() => {
         if (!sortedLangs.length) return { topLangs: [], bottomLangs: [] };
@@ -139,18 +138,18 @@ const DbLanguageSelectorInner = ({
 
     return (
         <Box sx={{ width: '100%' }}>
-            <p>{t('db-langs-intro')}</p>
+            <p>{t`Please select one or more song databases that you wish to download`}</p>
 
             <List dense>
-                <ListSubheader disableSticky>{t('db-langs-top-languages')}</ListSubheader>
+                <ListSubheader disableSticky>{t`Top languages in your area`}</ListSubheader>
                 <LanguageSelectorGroup entries={topLangs} selectedLangs={selectedLangs} onChange={updateSelectedLangs} />
             </List>
 
             <List dense>
-                <ListSubheader disableSticky>{t('db-langs-other-languages')}</ListSubheader>
+                <ListSubheader disableSticky>{t`Other languages`}</ListSubheader>
                 <ListItem disablePadding>
                     <TextField
-                        label={t('choose_language')}
+                        label={t`Choose Language`}
                         fullWidth
                         type="search"
                         onChange={(e) => {
@@ -175,24 +174,18 @@ function DbLanguageSelector({
     selectedLangs: Set<DBLangCode>;
     setSelectedLangs: (selectedLangs: Set<DBLangCode>) => void;
 }) {
-    const { t, lang_name } = useTranslation();
     const { appLang } = useAppLang();
-    const lang_name_ref = useRef(lang_name);
     const [attempt, setAttempt] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
     const [all_langs, setAllLangs] = useState<DbLangEntry[] | undefined>(undefined);
 
     useEffect(() => {
-        lang_name_ref.current = lang_name;
-    }, [lang_name]);
-
-    useEffect(() => {
         let cancelled = false;
         setLoading(true);
         setError(false);
 
-        getDbLangs({ alreadySetup, lang_name: (code) => lang_name_ref.current(code) })
+        getDbLangs({ alreadySetup, lang_name })
             .then((langs) => {
                 if (cancelled) return;
                 if (!langs || !langs.length) {
@@ -235,10 +228,10 @@ function DbLanguageSelector({
         return (
             <Box sx={{ p: 2, textAlign: 'center' }}>
                 <Alert severity="error" sx={{ mb: 2, textAlign: 'left' }}>
-                    {t('db-langs-download-error')}
+                    {t`There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again.`}
                 </Alert>
                 <Button variant="contained" color="primary" onClick={() => setAttempt((a) => a + 1)}>
-                    {t('retry')}
+                    {t`Retry`}
                 </Button>
             </Box>
         );
@@ -248,7 +241,6 @@ function DbLanguageSelector({
 }
 
 function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; selectedLangs: Set<DBLangCode> }) {
-    const { t } = useTranslation();
     const [inProgress, setInProgress] = useState(false);
     const [progressPerc, setProgressPerc] = useState(0);
     const [downloadError, setDownloadError] = useState(false);
@@ -289,10 +281,10 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
         return (
             <Box sx={{ width: '100%' }}>
                 <Alert severity="error" sx={{ mb: 1, textAlign: 'left' }}>
-                    {t('db-langs-download-error')}
+                    {t`There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again.`}
                 </Alert>
                 <Button color="primary" variant="contained" fullWidth size="large" disabled={selectedLangs.size == 0} onClick={updateDbLangs}>
-                    {t('retry')}
+                    {t`Retry`}
                 </Button>
             </Box>
         );
@@ -300,7 +292,7 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
 
     return (
         <Button color="primary" variant="contained" fullWidth size="large" disabled={selectedLangs.size == 0} onClick={updateDbLangs}>
-            {t('button-update-db-langs')}
+            {t`Update Song Languages`}
         </Button>
     );
 }
@@ -310,14 +302,13 @@ interface DialogDbLangsProps {
 }
 
 export const DialogDbLangs = ({ onClose }: DialogDbLangsProps) => {
-    const { t } = useTranslation();
     const { closed, handleClose } = useDialog(onClose);
 
     const [selectedLangs, setSelectedLangs] = useState<Set<DBLangCode>>(new Set());
 
     return (
         <Dialog open={!closed} onClose={handleClose} fullWidth maxWidth="sm">
-            <DialogTitleWithClose handleClose={handleClose}>{t('db_langs_title')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={handleClose}>{t`Choose Song Languages`}</DialogTitleWithClose>
 
             <DialogContent dividers>
                 <DbLanguageSelector alreadySetup={true} selectedLangs={selectedLangs} setSelectedLangs={setSelectedLangs} />
@@ -331,12 +322,11 @@ export const DialogDbLangs = ({ onClose }: DialogDbLangsProps) => {
 };
 
 export const PageDbLangs = ({ onClose }: { onClose?: () => void }) => {
-    const { t } = useTranslation();
     const [selectedLangs, setSelectedLangs] = useState<Set<DBLangCode>>(new Set());
 
     return (
         <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <TopBar title={t('db_langs_title')} noMenu />
+            <TopBar title={t`Choose Song Languages`} noMenu />
             <ThinPage>
                 <Box sx={{ flexGrow: 1, display: 'flex', width: '100%' }}>
                     <DbLanguageSelector alreadySetup={false} selectedLangs={selectedLangs} setSelectedLangs={setSelectedLangs} />

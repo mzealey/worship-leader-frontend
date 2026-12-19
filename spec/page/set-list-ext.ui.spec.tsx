@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let SetList: typeof import('../../src/page/set-list').SetList;
@@ -10,7 +10,7 @@ describe('SetList', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/set-db', () => ({
             SET_DB: {
                 get_set_list: vi.fn().mockResolvedValue([
@@ -52,7 +52,7 @@ describe('SetList', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/set-db', () => ({
             SET_DB: { get_set_list: vi.fn().mockResolvedValue([]) },
             on_set_db_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
@@ -85,7 +85,7 @@ describe('SetList', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/set-db', () => ({
             SET_DB: { get_set_list: vi.fn().mockResolvedValue([]) },
             on_set_db_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },

@@ -1,4 +1,4 @@
-import { get_translation } from './langpack';
+import { solfege_label } from './i18n/messages';
 import { getSetting } from './settings-store';
 
 export function maybe_convert_solfege(val: string): string {
@@ -8,6 +8,6 @@ export function maybe_convert_solfege(val: string): string {
         // Russian
         if (match == 'H') match = 'B';
 
-        return get_translation('solf_' + match) || match;
+        return solfege_label(match) || match;
     });
 }

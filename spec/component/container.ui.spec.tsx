@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PagesContainer: typeof import('../../src/component/container').PagesContainer;
@@ -17,7 +17,7 @@ describe('PagesContainer', () => {
             vi.resetModules();
             vi.clearAllMocks();
 
-            vi.doMock('../../src/langpack', createLangpackMock);
+            vi.doMock('../../src/i18n', createI18nMock);
             vi.doMock('../../src/globals', () => ({
                 match_media_watcher: createWatcherMock(false),
                 get_client_type: () => 'www',
@@ -69,7 +69,7 @@ describe('PagesContainer', () => {
             vi.resetModules();
             vi.clearAllMocks();
 
-            vi.doMock('../../src/langpack', createLangpackMock);
+            vi.doMock('../../src/i18n', createI18nMock);
             vi.doMock('../../src/globals', () => ({
                 match_media_watcher: createWatcherMock(true),
                 get_client_type: () => 'www',

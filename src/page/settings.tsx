@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import {
     Alert,
     Box,
@@ -26,7 +27,8 @@ import { may_support_offline, switch_db_api } from '../db-init';
 import { get_presentation, useCast } from '../dual-present';
 import { eventSocket } from '../event-socket';
 import { APP_VERSION, BUILD_DATE, BUILD_TYPE, get_client_type, get_uuid, GIT_SHA } from '../globals';
-import { useTranslation } from '../langpack';
+import { setting_label } from '../i18n';
+
 import { get_meta_db_update_ts } from '../meta-db';
 import { persistentStorage } from '../persistent-storage.es5';
 import type { Settings } from '../settings-store';
@@ -94,7 +96,6 @@ const SettingsPageVersion = () => {
 };
 
 const SettingCheckbox = ({ setting }: { setting: keyof Settings }) => {
-    const { t } = useTranslation();
     const [isSet, setSetting] = useSetting(setting) as [boolean, (_isSet: boolean) => void];
 
     const toggle = () => setSetting(!isSet);
@@ -105,14 +106,13 @@ const SettingCheckbox = ({ setting }: { setting: keyof Settings }) => {
                 <ListItemIcon>
                     <Checkbox checked={isSet} edge="start" disableRipple readOnly />
                 </ListItemIcon>
-                <ListItemText primary={t(`setting-${setting}`)} />
+                <ListItemText primary={setting_label(setting)} />
             </ListItemButton>
         </ListItem>
     );
 };
 
 const ChordColorGroup = () => {
-    const { t } = useTranslation();
     const [color, setColor] = useSetting('chord-color');
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const swatchRef = useRef<HTMLDivElement>(null);
@@ -149,7 +149,7 @@ const ChordColorGroup = () => {
                         onClose={handleClose}
                     />
                 </ListItemIcon>
-                <ListItemText primary={t('setting-chord-color') + ': ' + color} />
+                <ListItemText primary={t`Chord colour` + ': ' + color} />
             </ListItemButton>
         </ListItem>
     );
@@ -160,7 +160,6 @@ interface ReloadDBBtnProps {
 }
 
 const ReloadDBBtn = (props: ReloadDBBtnProps) => {
-    const { t } = useTranslation();
     const [inProgress, setInProgress] = useState<boolean>(false);
     const [progressPerc, setProgressPerc] = useState<number>(0);
 
@@ -193,13 +192,12 @@ const ReloadDBBtn = (props: ReloadDBBtnProps) => {
 
     return (
         <Button color="primary" variant="contained" onClick={reloaddb} {...props}>
-            {t('button-reloaddb')}
+            {t`Update Songs`}
         </Button>
     );
 };
 
 export const PageSettings = () => {
-    const { t } = useTranslation();
     const show_cast_scan = useCast((state) => state.supported && !state.available);
     const [display_lyrics] = useSetting('display-lyrics');
     const [_display_chords] = useSetting('display-chords');
@@ -236,16 +234,16 @@ export const PageSettings = () => {
 
     return (
         <ThinPage>
-            <TopBar title={t('settings')}>
+            <TopBar title={t`Settings`}>
                 <ImageButton component="a" href="mailto:contact@worshipleaderapp.com" icon={Icon.Mail}>
-                    {t('contact')}
+                    {t`Contact`}
                 </ImageButton>
             </TopBar>
             <Grid container spacing={2} sx={{ flexDirection: 'column' }}>
                 <Grid>
                     <FormControlLabel
                         style={{ width: '100%' }}
-                        label={t('setting-lang')}
+                        label={t`App language`}
                         labelPlacement="start"
                         control={<UILanguageChooser style={{ flexGrow: 1 }} />}
                     />
@@ -254,13 +252,13 @@ export const PageSettings = () => {
                 <Grid>
                     <FormControlLabel
                         style={{ width: '100%' }}
-                        label={t('setting-theme')}
+                        label={t`Theme`}
                         labelPlacement="start"
                         control={
                             <NativeSelect onChange={(e) => setTheme(e.target.value as Settings['theme'])} value={theme} style={{ flexGrow: 1 }}>
-                                <option value="">{t('theme-default')}</option>
-                                <option value="light">{t('theme-light')}</option>
-                                <option value="dark">{t('theme-dark')}</option>
+                                <option value="">{t`Default on device mode`}</option>
+                                <option value="light">{t`Light mode`}</option>
+                                <option value="dark">{t`Dark mode`}</option>
                             </NativeSelect>
                         }
                     />
@@ -268,17 +266,17 @@ export const PageSettings = () => {
 
                 <Grid>
                     <FormControlLabel
-                        label={t('setting-zoom')}
+                        label={t`Song font size`}
                         labelPlacement="start"
                         style={{ width: '100%' }}
                         control={
                             <NativeSelect onChange={(e) => setZoom(e.target.value as Settings['song-zoom'])} value={zoom} style={{ flexGrow: 1 }}>
-                                <option value="vsmall">{t('zoom-vsmall')}</option>
-                                <option value="small">{t('zoom-small')}</option>
-                                <option value="medium">{t('zoom-medium')}</option>
-                                <option value="large">{t('zoom-large')}</option>
-                                <option value="xlarge">{t('zoom-xlarge')}</option>
-                                <option value="xxlarge">{t('zoom-xxlarge')}</option>
+                                <option value="vsmall">{t`Very Small`}</option>
+                                <option value="small">{t`Small`}</option>
+                                <option value="medium">{t`Medium`}</option>
+                                <option value="large">{t`Large`}</option>
+                                <option value="xlarge">{t`XLarge`}</option>
+                                <option value="xxlarge">{t`XXLarge`}</option>
                             </NativeSelect>
                         }
                     />
@@ -287,7 +285,7 @@ export const PageSettings = () => {
                 {showDbLang ? <DialogDbLangs onClose={() => setShowDbLang(false)} /> : null}
                 <Grid>
                     <Button color="primary" variant="contained" onClick={() => setShowDbLang(true)} fullWidth>
-                        {t('button-choose-song-languages')}
+                        {t`Choose Song Languages`}
                     </Button>
                 </Grid>
 
@@ -314,12 +312,12 @@ export const PageSettings = () => {
                     <Grid>
                         <FormControlLabel
                             style={{ width: '100%' }}
-                            label={t('setting-db')}
+                            label={t`Song Database`}
                             labelPlacement="start"
                             control={
                                 <NativeSelect onChange={(e) => switch_db_type(e.target.value)} value={dbType} disabled={switchingDb} style={{ flexGrow: 1 }}>
-                                    <option value="online">{t('db-type-online')}</option>
-                                    <option value="offline">{t('db-type-offline')}</option>
+                                    <option value="online">{t`Online: All languages, but requires internet connection and is slower`}</option>
+                                    <option value="offline">{t`Offline: Download language packs for offline usage`}</option>
                                 </NativeSelect>
                             }
                         />
@@ -330,11 +328,11 @@ export const PageSettings = () => {
                                 sx={{ mt: 1 }}
                                 action={
                                     <Button color="inherit" size="small" disabled={switchingDb} onClick={() => switch_db_type(failedDbSwitch)}>
-                                        {t('retry')}
+                                        {t`Retry`}
                                     </Button>
                                 }
                             >
-                                {t('dbreload_failed')}
+                                {t`Database update failed, please check your internet connection`}
                             </Alert>
                         ) : null}
                     </Grid>
@@ -349,7 +347,7 @@ export const PageSettings = () => {
                 {show_cast_scan ? (
                     <Grid>
                         <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
-                            {t('cast_scan')}
+                            {t`Rescan for wireless screens`}
                         </Button>
                     </Grid>
                 ) : null}

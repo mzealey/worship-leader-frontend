@@ -4,6 +4,7 @@ import { send_error_report, setup_error_catcher } from './error-catcher';
 import { DEBUG } from './globals';
 setup_error_catcher();
 
+import { I18nProvider } from '@lingui/react';
 import { createRoot } from 'react-dom/client';
 import { setup_abc2svg } from './abc2svg';
 import { App } from './component/app';
@@ -14,6 +15,8 @@ import { cordova_setup } from './cordova-setup';
 import { init_db } from './db-init';
 import { get_presentation } from './dual-present';
 import { setup_feedback_sender } from './feedback-sender';
+import { useAppLang } from './i18n';
+import { i18n } from './i18n/runtime';
 import { init_install_prompt } from './install-prompt';
 import { persistentStorage } from './persistent-storage.es5';
 import { load_song_languages } from './song-languages';
@@ -76,16 +79,26 @@ function main_setup() {
         (elem as Element & { _reactRoot?: ReturnType<typeof createRoot> })._reactRoot = root;
     }
 
-    root.render(
-        <ThemeApp>
-            <ErrorBoundary>
-                <App />
-            </ErrorBoundary>
-            <NotificationWidget />
-        </ThemeApp>,
-    );
+    root.render(<Root />);
 
     update_usage_counter();
+}
+
+function Root() {
+    // Re-render the React tree whenever the UI language changes so that all
+    // components using the Lingui `t` macro pick up the new catalog.
+    useAppLang((state) => state.appLang);
+
+    return (
+        <I18nProvider i18n={i18n}>
+            <ThemeApp>
+                <ErrorBoundary>
+                    <App />
+                </ErrorBoundary>
+                <NotificationWidget />
+            </ThemeApp>
+        </I18nProvider>
+    );
 }
 
 //window.fetch = undefined;     // for testing XHR fallbacks

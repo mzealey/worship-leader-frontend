@@ -1,9 +1,10 @@
+import { t } from '@lingui/core/macro';
 import { Box, Button, Typography } from '@mui/material';
 import type { ErrorInfo, ReactNode } from 'react';
 import { Component } from 'react';
 import { send_error_report } from '../error-catcher';
 import { DEBUG } from '../globals';
-import { get_translation } from '../langpack';
+
 import * as Icon from './icons';
 
 interface ErrorBoundaryProps {
@@ -57,11 +58,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                     <Icon.Logo color="primary" style={{ width: 'auto', height: 64 }} />
 
                     <Typography variant="h4" component="h1">
-                        {get_translation('error-boundary-title')}
+                        {t`Something Went Wrong`}
                     </Typography>
 
                     <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 500 }}>
-                        {get_translation('error-boundary-body')}
+                        {t`Something went wrong. Please try again, or reload the app if the problem persists.`}
                     </Typography>
 
                     {DEBUG && this.state.error ? (
@@ -89,10 +90,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
                     <Box sx={{ display: 'flex', gap: 2 }}>
                         <Button variant="contained" onClick={this.handleRetry}>
-                            {get_translation('retry')}
+                            {t`Retry`}
                         </Button>
                         <Button variant="outlined" onClick={this.handleReload}>
-                            {get_translation('error-boundary-reload')}
+                            {t`Reload App`}
                         </Button>
                     </Box>
                 </Box>

@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Themes } from '../../src/themes';
 import { createSearchStoreMock } from '../helpers/mocks/db-search';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { createMetaDbMock } from '../helpers/mocks/meta-db';
 
 const mockTheme = createTheme(Themes.light.Base);
@@ -41,7 +41,7 @@ describe('TagsSection', () => {
                 },
             ),
         }));
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/meta-db', () =>
             createMetaDbMock({
                 tagMappings: {

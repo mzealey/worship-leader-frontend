@@ -1,7 +1,8 @@
+import { t } from '@lingui/core/macro';
 import { send_ui_notification } from './component/notify';
 import { file_feedback } from './feedback';
 import { get_client_type } from './globals';
-import { get_translation } from './langpack';
+
 import { persistentStorage } from './persistent-storage.es5';
 import { is_chrome_extension, is_cordova } from './util';
 
@@ -210,7 +211,7 @@ export async function is_local_url_allowed(): Promise<boolean> {
                     // TODO: React this alert
                     // Only show once per instance
                     if (!alert_shown) {
-                        alert(get_translation('chrome-enable-localfile'));
+                        alert(t`To enable offline song playback, please enable the "Allow access to file URLs" option in the chrome extension settings`);
                         alert_shown = true;
                     }
                     chrome.tabs.create({

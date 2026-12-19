@@ -15,7 +15,7 @@ vi.mock('../src/langdetect.es5', () => ({
     get_browser_languages: vi.fn(() => ['en-US', 'en']),
 }));
 
-vi.mock('../src/langpack', () => ({
+vi.mock('../src/i18n', () => ({
     useAppLang: {
         getState: vi.fn(() => ({ appLang: 'en' })),
     },

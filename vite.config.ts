@@ -2,6 +2,7 @@
 // - inline splash if www prod
 // - Play with js minification options?
 // - chrome(+ edge?) build cannot have any inline js in it...
+import { lingui } from '@lingui/vite-plugin';
 import { viteCommonjs } from '@originjs/vite-plugin-commonjs';
 import legacy from '@vitejs/plugin-legacy';
 import react from '@vitejs/plugin-react';
@@ -86,7 +87,7 @@ export default defineConfig(({ command, mode }) => {
             },
         },
 
-        plugins: [react({}), viteCommonjs()],
+        plugins: [react({}), lingui({ macroTransform: true }), viteCommonjs()],
 
         resolve: {
             tsconfigPaths: true,

@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PageSetShare: typeof import('../../src/page/dialog-set-share').PageSetShare;
@@ -19,7 +19,7 @@ describe('PageSetShare', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/set-utils', () => ({
             generate_set_share_link: vi.fn().mockReturnValue('#page-set-list?new_set=Test%20Set'),
         }));

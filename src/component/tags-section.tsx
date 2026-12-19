@@ -1,7 +1,8 @@
 import { Chip } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useSearchStore } from '../db-search';
-import { useAppLang } from '../langpack';
+import { useAppLang } from '../i18n';
+
 import { get_meta_db, type MetaDb } from '../meta-db';
 
 interface TranslatedTag {

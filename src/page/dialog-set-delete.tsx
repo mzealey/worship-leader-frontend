@@ -1,6 +1,7 @@
+import { t } from '@lingui/core/macro';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@mui/material';
 import { DialogTitleWithClose } from '../component/basic';
-import { useTranslation } from '../langpack';
+
 import { SET_DB } from '../set-db';
 import { useDialog } from '../use-dialog';
 
@@ -10,7 +11,6 @@ interface PageSetDeleteProps {
 }
 
 export const PageSetDelete = ({ set_id, onClose }: PageSetDeleteProps) => {
-    const { t } = useTranslation();
     const { closed, handleClose } = useDialog(onClose);
 
     const doDelete = () => {
@@ -20,14 +20,14 @@ export const PageSetDelete = ({ set_id, onClose }: PageSetDeleteProps) => {
 
     return (
         <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t('delete_set')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={handleClose}>{t`Delete Set?`}</DialogTitleWithClose>
             <DialogContent>
-                <DialogContentText>{t('delete_set_confirm')}</DialogContentText>
+                <DialogContentText>{t`Do you really want to delete this set?`}</DialogContentText>
             </DialogContent>
             <DialogActions>
-                <Button onClick={handleClose}>{t('cancel_btn')}</Button>
+                <Button onClick={handleClose}>{t`Cancel`}</Button>
                 <Button color="primary" onClick={doDelete}>
-                    {t('delete_set_btn')}
+                    {t`Delete`}
                 </Button>
             </DialogActions>
         </Dialog>

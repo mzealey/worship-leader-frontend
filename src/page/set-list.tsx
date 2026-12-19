@@ -1,9 +1,10 @@
+import { t } from '@lingui/core/macro';
 import { IconButton, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
 import { Fragment, useEffect, useState } from 'react';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { TopBar } from '../component/top-bar';
-import { useTranslation } from '../langpack';
+
 import { SET_DB, on_set_db_update } from '../set-db';
 import { PageSetDelete } from './dialog-set-delete';
 import { PageSetRename } from './dialog-set-rename';
@@ -44,7 +45,6 @@ interface SetListItemProps {
 }
 
 const SetListItem = ({ withActions, set, ...props }: SetListItemProps) => {
-    const { t } = useTranslation();
     const [showDelete, setShowDelete] = useState(false);
     const [showRename, setShowRename] = useState(false);
 
@@ -68,12 +68,12 @@ const SetListItem = ({ withActions, set, ...props }: SetListItemProps) => {
                         {withActions ? (
                             <span style={{ marginLeft: 12 }}>
                                 {!set.ro && (
-                                    <IconButton onClick={() => setShowRename(true)} title={t('rename_set')}>
+                                    <IconButton onClick={() => setShowRename(true)} title={t`Rename Set`}>
                                         <Icon.Rename />
                                     </IconButton>
                                 )}
 
-                                <IconButton onClick={() => setShowDelete(true)} title={t('delete_set_btn')}>
+                                <IconButton onClick={() => setShowDelete(true)} title={t`Delete`}>
                                     <Icon.Delete />
                                 </IconButton>
                             </span>
@@ -93,11 +93,10 @@ interface SetListProps {
 }
 
 export const SetList = ({ withActions, noEmptyText, maxItems, divider }: SetListProps) => {
-    const { t } = useTranslation();
     let sets = useSetWatcher();
 
     if (!sets.length) {
-        return noEmptyText ? null : <p>{t('no-sets')}</p>;
+        return noEmptyText ? null : <p>{t`You don't have any sets yet, choose a song and click 'Add Song to Set' to make one`}</p>;
     }
 
     if (maxItems) {
@@ -114,10 +113,9 @@ export const SetList = ({ withActions, noEmptyText, maxItems, divider }: SetList
 };
 
 export const PageSetList = () => {
-    const { t } = useTranslation();
     return (
         <div>
-            <TopBar title={t('sets')} />
+            <TopBar title={t`Sets`} />
 
             <SetList withActions divider />
         </div>

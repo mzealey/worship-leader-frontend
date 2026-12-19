@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { DialogTitleWithClose } from '../component/basic';
@@ -5,7 +6,7 @@ import * as Icon from '../component/icons';
 import { LockScreen } from '../component/lock-screen';
 import { send_ui_notification } from '../component/notify';
 import { BUILD_TYPE, SHARE_DOMAIN } from '../globals';
-import { useTranslation } from '../langpack';
+
 import { useDialog } from '../use-dialog';
 import { generate_search_params, is_cordova, is_mobile_browser, normalize_url } from '../util';
 
@@ -18,7 +19,6 @@ export interface PageSharerProps {
 }
 
 export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: PageSharerProps) => {
-    const { t } = useTranslation();
     const handleDialogClose = () => {
         if (onClose) {
             onClose(0);
@@ -154,9 +154,9 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
 
     return (
         <Dialog open={!closed} onClose={closeNoShare}>
-            <DialogTitleWithClose handleClose={closeNoShare}>{t('sharebtn')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={closeNoShare}>{t`Share`}</DialogTitleWithClose>
             <DialogContent>
-                <DialogContentText>{t('share_title')}</DialogContentText>
+                <DialogContentText>{t`How do you want to share this?`}</DialogContentText>
 
                 <List>
                     <ListItem disablePadding>
@@ -172,7 +172,7 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
                             <ListItemIcon>
                                 <Icon.ShareWhatsApp />
                             </ListItemIcon>
-                            <ListItemText primary={t('whatsapp')} />
+                            <ListItemText primary={t`WhatsApp`} />
                         </ListItemButton>
                     </ListItem>
 
@@ -195,7 +195,7 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
                             <ListItemIcon>
                                 <Icon.ShareEmail />
                             </ListItemIcon>
-                            <ListItemText primary={t('email')} />
+                            <ListItemText primary={t`Email`} />
                         </ListItemButton>
                     </ListItem>
 
@@ -206,12 +206,12 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
                             target="_blank"
                             onClick={closeWithShare}
                             rel="noopener noreferrer"
-                            href={'https://www.facebook.com/sharer/sharer.php?' + generate_search_params({ u: displayUrl, caption: t('worship-leader') })}
+                            href={'https://www.facebook.com/sharer/sharer.php?' + generate_search_params({ u: displayUrl, caption: t`Worship Leader` })}
                         >
                             <ListItemIcon>
                                 <Icon.ShareFacebook />
                             </ListItemIcon>
-                            <ListItemText primary={t('facebook')} />
+                            <ListItemText primary={t`Facebook`} />
                         </ListItemButton>
                     </ListItem>
 
@@ -226,7 +226,7 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
                                 <ListItemIcon>
                                     <Icon.ShareSMS />
                                 </ListItemIcon>
-                                <ListItemText primary={t('sms')} />
+                                <ListItemText primary={t`SMS`} />
                             </ListItemButton>
                         </ListItem>
                     )}
@@ -243,13 +243,13 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
                             <ListItemIcon>
                                 <Icon.ShareVK />
                             </ListItemIcon>
-                            <ListItemText primary={t('vk')} />
+                            <ListItemText primary={t`VK`} />
                         </ListItemButton>
                     </ListItem>
                 </List>
             </DialogContent>
             <DialogActions>
-                <Button onClick={closeNoShare}>{t('cancel_btn')}</Button>
+                <Button onClick={closeNoShare}>{t`Cancel`}</Button>
             </DialogActions>
         </Dialog>
     );

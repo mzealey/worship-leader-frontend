@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import {
     Avatar,
     Box,
@@ -21,7 +22,8 @@ import { DB, on_db_languages_update } from '../db';
 import { DBSearch, useSearchStore, useSongListStore } from '../db-search';
 import { FAVOURITE_DB, useFavouriteVersion } from '../favourite-db';
 import { set_filter_source } from '../filter-sources';
-import { useAppLang, useTranslation } from '../langpack';
+import { useAppLang } from '../i18n';
+
 import { DialogAddToSet } from '../page/add-to-set';
 import { react_get_text } from '../react-get-text';
 import { on_resize } from '../resize-watcher';
@@ -30,7 +32,7 @@ import { useSetting } from '../settings-store';
 import type { Album, MaybeLoadedSong, RelatedSong, Song, SongShortData, SongSource } from '../song';
 import { get_text_title } from '../song-utils';
 import type { UnknownArgs } from '../util';
-import { ensure_visible, format_string, is_rtl, is_vertical_lang, scroll_to } from '../util';
+import { ensure_visible, is_rtl, is_vertical_lang, scroll_to } from '../util';
 import * as Icon from './icons';
 
 interface TextDirectionProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -83,7 +85,6 @@ interface SongListLinkHeaderProps {
 }
 
 const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, children }: SongListLinkHeaderProps) {
-    const { t } = useTranslation();
     const { appLang } = useAppLang();
     const [display_chords] = useSetting('display-chords');
     const [showKeyInList] = useSetting('show-key-in-list');
@@ -99,7 +100,7 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
                 <ListItemText
                     primary={
                         <TextDirection lang={appLang}>
-                            {t('unknown-song')} (i{song.id})
+                            {t`Song not available - connect to internet to try again?`} (i{song.id})
                         </TextDirection>
                     }
                 />
@@ -138,14 +139,14 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
 
     const key_items: string[] = [];
     if (showKeyInList) {
-        if (fullSong.songkey) key_items.push(t('songkey') + ': ' + fullSong.songkey);
+        if (fullSong.songkey) key_items.push(t`Key` + ': ' + fullSong.songkey);
 
         if (fullSong.info) {
             const timesig = fullSong.info.find((d) => d.type === 'timesignature');
             if (timesig) key_items.push(timesig.value);
 
             const tempo = fullSong.info.find((d) => d.type === 'tempo');
-            if (tempo) key_items.push(t('tempo') + ': ' + tempo.value);
+            if (tempo) key_items.push(t`Tempo` + ': ' + tempo.value);
         }
     }
 
@@ -322,7 +323,6 @@ interface PagerElemProps {
 }
 
 export function PagerElem({ current_search, on_change }: PagerElemProps) {
-    const { t } = useTranslation();
     const pager = useSongListStore((state) => state.pager);
 
     const pager_prev = () => {
@@ -337,17 +337,21 @@ export function PagerElem({ current_search, on_change }: PagerElemProps) {
 
     if (!pager || pager.no_results()) return null;
 
+    const first = pager.first();
+    const last = pager.last();
+    const total = pager.total < 0 ? '...' : pager.total;
+
     return (
         <Grid container sx={pagerGridSx}>
-            <IconButton color="primary" style={{ visibility: pager.has_prev() ? 'visible' : 'hidden' }} onClick={pager_prev} aria-label={t('pager_prev')}>
+            <IconButton color="primary" style={{ visibility: pager.has_prev() ? 'visible' : 'hidden' }} onClick={pager_prev} aria-label={t`Previous`}>
                 <Icon.Prev />
             </IconButton>
 
             <Box sx={pagerGrowSx}>
-                <Typography align="center">{format_string(t('pager'), pager.first(), pager.last(), pager.total < 0 ? '...' : pager.total)}</Typography>
+                <Typography align="center">{t`Displaying results ${first} to ${last} of ${total}`}</Typography>
             </Box>
 
-            <IconButton color="primary" style={{ visibility: pager.has_next() ? 'visible' : 'hidden' }} onClick={pager_next} aria-label={t('pager_next')}>
+            <IconButton color="primary" style={{ visibility: pager.has_next() ? 'visible' : 'hidden' }} onClick={pager_next} aria-label={t`Next`}>
                 <Icon.Next />
             </IconButton>
         </Grid>
@@ -374,7 +378,6 @@ export interface SongListProps {
 }
 
 export function SongList({ container, active_song_id }: SongListProps) {
-    const { t } = useTranslation();
     const current_search = useSearchStore((state) => state.current_search);
     const requested_items = useSongListStore((state) => state.requested_items);
     const items = useSongListStore((state) => state.items);
@@ -519,7 +522,7 @@ export function SongList({ container, active_song_id }: SongListProps) {
         <Fragment>
             <PagerElem current_search={current_search} on_change={scroll_to_top} />
 
-            {!is_loading && on_first_page && items.length == 0 ? <p style={{ fontWeight: 'bold' }}>{t('noresults')}</p> : null}
+            {!is_loading && on_first_page && items.length == 0 ? <p style={{ fontWeight: 'bold' }}>{t`No results found`}</p> : null}
             {(infinite_scroll || !show_spinner) && items.length > 0 ? (
                 <List ref={set_songlist} disablePadding>
                     {items.map((item, idx: number) =>

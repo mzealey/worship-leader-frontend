@@ -1,9 +1,10 @@
+import { t } from '@lingui/core/macro';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { DialogTitleWithClose } from '../component/basic';
 import { BUILD_TYPE, get_client_type } from '../globals';
 import { get_deferred_install_prompt, subscribe_install_prompt, type BeforeInstallPromptEvent } from '../install-prompt';
-import { useTranslation } from '../langpack';
+
 import { get_app_dl_link, should_show_prompt } from '../platform-utils';
 import { is_bot } from '../splash-util.es5';
 import { useDialog } from '../use-dialog';
@@ -16,7 +17,6 @@ interface PromptConfig {
 }
 
 export const PageNativePrompter = ({ onClose }: { onClose?: () => void }) => {
-    const { t } = useTranslation();
     const { closed, handleClose: dialogHandleClose } = useDialog(onClose);
     const [prompt, setPrompt] = useState<PromptConfig | undefined>(undefined);
 
@@ -74,14 +74,14 @@ export const PageNativePrompter = ({ onClose }: { onClose?: () => void }) => {
 
     return (
         <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t('native_prompt_title')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={handleClose}>{t`Native App Available`}</DialogTitleWithClose>
             <DialogContent>
-                <DialogContentText>{t('native_prompt_body')}</DialogContentText>
+                <DialogContentText>{t`You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?`}</DialogContentText>
             </DialogContent>
             <DialogActions>
-                <Button onClick={handleClose}>{t('continue')}</Button>
+                <Button onClick={handleClose}>{t`Continue`}</Button>
                 <Button color="primary" {...prompt}>
-                    {t('native_prompt_btn')}
+                    {t`Download App`}
                 </Button>
             </DialogActions>
         </Dialog>

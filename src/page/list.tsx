@@ -8,7 +8,7 @@ import { SongList } from '../component/song-list';
 import { TopBar } from '../component/top-bar';
 import type { DBSearch } from '../db-search';
 import { useSearchStore } from '../db-search';
-import { useTranslation } from '../langpack';
+
 import { usePagePadding } from '../page-padding';
 import { scroll_to } from '../util';
 
@@ -31,7 +31,6 @@ const side_section_width = '25vw';
 const breakpoint = 'md';
 
 export const PageList = () => {
-    const { t: _t } = useTranslation();
     const verticalPagePadding = usePagePadding((state) => state.bottom + state.top);
     const pagePaddingTop = usePagePadding((state) => state.top);
     const theme = useTheme();

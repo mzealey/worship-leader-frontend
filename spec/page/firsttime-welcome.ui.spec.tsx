@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let PageFirsttimeWelcome: typeof import('../../src/page/firsttime-welcome').PageFirsttimeWelcome;
@@ -11,7 +11,7 @@ describe('PageFirsttimeWelcome', () => {
         vi.resetModules();
         vi.clearAllMocks();
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/component/top-bar', () => ({
             TopBar: ({ title }: { title: string }) => <div data-testid="topbar">{title}</div>,
         }));

@@ -21,7 +21,7 @@ export type BrowserLangCode = string & { readonly __browserLangBrand: true };
 
 /**
  * UI language pack code — the code used to select a language pack
- * (e.g., {@code langpack/en.json}) for the application interface. May
+ * (e.g., {@code src/locales/en/messages.po}) for the application interface. May
  * include a locale suffix or be a base code, and may be derived from a
  * browser code via the {@code lang_code_map} mapping.
  *

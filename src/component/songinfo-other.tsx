@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import {
     Box,
     Button,
@@ -33,7 +34,8 @@ import { Theme } from '../component/theme';
 import { DB, on_db_change } from '../db';
 import type { PresentationCommon } from '../dual-present';
 import { get_presentation, useCast } from '../dual-present';
-import { useTranslation } from '../langpack';
+import { lang_name, section_title } from '../i18n';
+
 import { usePagePadding } from '../page-padding';
 import { SET_DB } from '../set-db';
 import type { SetSwitcher } from '../set-switcher';
@@ -47,7 +49,6 @@ import * as Icon from './icons';
 import { Link } from './router-link';
 
 export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_presentor_mode: () => void }) => {
-    const { t } = useTranslation();
     const [presentation, setPresentation] = useState<PresentationCommon | undefined>(undefined);
     const { closed, handleClose } = useDialog();
 
@@ -57,7 +58,7 @@ export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_pr
 
     return (
         <Dialog open={!closed} onClose={handleClose}>
-            <DialogTitleWithClose handleClose={handleClose}>{t('present-choose')}</DialogTitleWithClose>
+            <DialogTitleWithClose handleClose={handleClose}>{t`Choose presentation device`}</DialogTitleWithClose>
             <DialogContent>
                 <List>
                     <ListItem divider disablePadding>
@@ -70,7 +71,7 @@ export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_pr
                             <ListItemIcon>
                                 <Icon.PresentFullScreen />
                             </ListItemIcon>
-                            <ListItemText primary={t('present-monitor')} />
+                            <ListItemText primary={t`This monitor`} />
                         </ListItemButton>
                     </ListItem>
                     {presentation ? (
@@ -84,21 +85,20 @@ export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_pr
                                 <ListItemIcon>
                                     <Icon.PresentCast />
                                 </ListItemIcon>
-                                <ListItemText primary={t('present-cast')} />
+                                <ListItemText primary={t`Second monitor or wireless screen`} />
                             </ListItemButton>
                         </ListItem>
                     ) : null}
                 </List>
             </DialogContent>
             <DialogActions>
-                <Button onClick={handleClose}>{t('cancel_btn')}</Button>
+                <Button onClick={handleClose}>{t`Cancel`}</Button>
             </DialogActions>
         </Dialog>
     );
 };
 
 export const SongRefreshBtn = ({ onClick }: { onClick: () => void }) => {
-    const { t } = useTranslation();
     const [db_type, setDbType] = useState<string | undefined>(undefined);
 
     useEffect(() => {
@@ -116,13 +116,12 @@ export const SongRefreshBtn = ({ onClick }: { onClick: () => void }) => {
 
     return (
         <ImageButton onClick={onClick} icon={Icon.ReloadSong}>
-            {t('refreshbtn')}
+            {t`Refresh Song`}
         </ImageButton>
     );
 };
 
 export const SongPresentBtn = ({ show_dialog, enter_single_presentor_mode }: { show_dialog: () => void; enter_single_presentor_mode: () => void }) => {
-    const { t } = useTranslation();
     const cast_active = useCast((state) => state.active);
     const cast_available = useCast((state) => state.available);
     const [presentation, setPresentation] = useState<PresentationCommon | undefined>(undefined);
@@ -145,13 +144,12 @@ export const SongPresentBtn = ({ show_dialog, enter_single_presentor_mode }: { s
             color={cast_active ? 'secondary' : undefined}
             iconColor={cast_available && !cast_active ? 'primary' : 'inherit'}
         >
-            {t('present-btn')}
+            {t`Present`}
         </ImageButton>
     );
 };
 
 export const SetPrevNext = ({ song_id: _song_id, set_switcher }: { song_id: number; set_switcher?: SetSwitcher }) => {
-    const { t } = useTranslation();
     const [title, setTitle] = useState('');
 
     useEffect(() => {
@@ -167,19 +165,19 @@ export const SetPrevNext = ({ song_id: _song_id, set_switcher }: { song_id: numb
         <Grid container sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
             <Box sx={{ displayPrint: 'none', visibility: set_switcher.can_prev() ? 'visible' : 'hidden' }}>
                 <Button nativeButton={false} component={Link} to={`/song/${set_switcher.move(-1)}/${set_switcher.set_id}`}>
-                    {t('pager_prev')}
+                    {t`Previous`}
                 </Button>
             </Box>
 
             <Box sx={{ flexGrow: 1 }}>
                 <Typography align="center" variant="h6">
-                    {t('set_title')}: {title} {position > -1 && ` (${position + 1})`}
+                    {t`Set`}: {title} {position > -1 && ` (${position + 1})`}
                 </Typography>
             </Box>
 
             <Box sx={{ displayPrint: 'none', visibility: set_switcher.can_next() ? 'visible' : 'hidden' }}>
                 <Button nativeButton={false} component={Link} to={`/song/${set_switcher.move(1)}/${set_switcher.set_id}`}>
-                    {t('pager_next')}
+                    {t`Next`}
                 </Button>
             </Box>
         </Grid>
@@ -372,7 +370,6 @@ export const SongsDisplay = ({
     set_presentation_area,
     children,
 }: SongsDisplayProps) => {
-    const { t, lang_name } = useTranslation();
     const [setting_sidebyside] = useSetting('sidebyside');
     const [observe_copyright] = useSetting('observe-copyright');
     const [sec_id, setSecId] = useState<number | undefined>(undefined);
@@ -429,7 +426,7 @@ export const SongsDisplay = ({
     const setup_chord_boxes = !!song?.songxml && (has_score() || /<chord>/i.test(song.songxml));
 
     const primary_song_display = is_copyright_restrict ? (
-        <b>{t('copyright_no_show')}</b>
+        <b>{t`Unfortunately, due to copyright reasons this song cannot be displayed`}</b>
     ) : show_score ? (
         <SheetMusicDisplay song={song} transpose={transpose} is_printing={is_printing} abc_file={abc_file_obj} in_presentation={in_presentation} />
     ) : (
@@ -474,7 +471,7 @@ export const SongsDisplay = ({
                           }),
                 }}
             >
-                {t('print_ad')}
+                {t`Printed from https://worshipleaderapp.com`}
             </Box>
 
             <Box
@@ -494,12 +491,12 @@ export const SongsDisplay = ({
                                 <Tab
                                     value={0}
                                     icon={<Icon.SymbolHasChord />}
-                                    label={<span style={{ flexGrow: 1, textAlign: 'center' }}>{t('song-switch-songxml')}</span>}
+                                    label={<span style={{ flexGrow: 1, textAlign: 'center' }}>{t`Show Lyrics and Chords`}</span>}
                                 />
                                 <Tab
                                     value={1}
                                     icon={<Icon.SymbolHasSheet />}
-                                    label={<span style={{ flexGrow: 1, textAlign: 'center' }}>{t('song-switch-sheet')}</span>}
+                                    label={<span style={{ flexGrow: 1, textAlign: 'center' }}>{t`Show Sheet Music`}</span>}
                                 />
                             </Tabs>
                         )}
@@ -569,7 +566,7 @@ export const SongsDisplay = ({
                                         component={Link}
                                         to={`/song/${sec_id}`}
                                         onClick={() => setSecId(song!.id)}
-                                        title={t('song_switch')}
+                                        title={t`Switch Songs`}
                                     >
                                         <Icon.SwapSec fontSize="large" />
                                     </IconButton>
@@ -602,7 +599,6 @@ interface ScrollButtonProps extends React.ComponentProps<typeof Button> {
 }
 
 function ScrollButton({ active, icon: ThisIcon, title, ...props }: ScrollButtonProps) {
-    const { t } = useTranslation();
     return (
         <Button
             {...props}
@@ -617,7 +613,7 @@ function ScrollButton({ active, icon: ThisIcon, title, ...props }: ScrollButtonP
             }}
         >
             <ThisIcon />
-            {active ? t(title) : null}
+            {active ? section_title(title) : null}
         </Button>
     );
 }

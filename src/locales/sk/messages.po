@@ -1,0 +1,1341 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-19 17:45+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: sk\n"
+
+#: src/i18n/messages.ts
+msgid "Choctaw"
+msgstr "čoktčina"
+
+#: src/i18n/messages.ts
+msgid "Latvian"
+msgstr "lotyština"
+
+#: src/i18n/messages.ts
+msgid "Uyghur (Arabic script)"
+msgstr "ujgurčina (Písmo: arabské)"
+
+#: src/i18n/messages.ts
+msgid "Azerbaijani"
+msgstr "azerbajdžančina"
+
+#: src/page/set-view.tsx
+msgid "A set from Worship Leader"
+msgstr "Scenár piesní z programu Worship Leader - Spevník chvál."
+
+#: src/i18n/messages.ts
+msgid "File successfully downloaded"
+msgstr "Súbor bol úspešne stiahnutý"
+
+#: src/page/settings.tsx
+msgid "Rescan for wireless screens"
+msgstr "Vyhľadať monitory pre bezdrôtový prenos obrazu"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Sheet Music"
+msgstr "Notový zápis"
+
+#: src/i18n/messages.ts
+msgid "Link could not be copied - press Ctrl+C now to copy it"
+msgstr "Skladba nemôže byť skopírovaná - stlač Ctrl+C pre skopírovanie"
+
+#: src/i18n/messages.ts
+msgid "Croatian"
+msgstr "chorvátčina"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Scripture References"
+msgstr "Zahrnúť odkazy na biblické texty"
+
+#: src/i18n/messages.ts
+msgid "Macedonian"
+msgstr "macedónčina"
+
+#: src/i18n/messages.ts
+msgid "Georgian"
+msgstr "gruzínčina"
+
+#: src/page/settings.tsx
+msgid "XXLarge"
+msgstr "Extra veľké"
+
+#: src/i18n/messages.ts
+msgid "Afrikaans"
+msgstr "afrikánčina"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, but requires internet connection and is slower"
+msgstr "Online: Všetky jazyky dostupné, ale vyžaduje sa internetové pripojenie, a je to pomalšie"
+
+#: src/i18n/messages.ts
+msgid "Norwegian"
+msgstr "nórčina"
+
+#: src/page/edit.tsx
+msgid "Format: "
+msgstr "Formátovať"
+
+#: src/page/sharer.tsx
+msgid "WhatsApp"
+msgstr "Whatsapp"
+
+#: src/i18n/messages.ts
+msgid "Kalmyk"
+msgstr "kalmyčtina"
+
+#: src/component/search-filters.tsx
+msgid "Title, Backwards"
+msgstr "Názov (od konca)"
+
+#: src/i18n/messages.ts
+msgid "Could not change the language - perhaps you are not connected to the internet?"
+msgstr "Nedá sa zmeniť jazyk - skontrolujte svoje pripojenie k internetu"
+
+#: src/i18n/messages.ts
+msgid "Tunisian Arabic (Tounsi)"
+msgstr "tuniská arabština"
+
+#: src/page/settings.tsx
+msgid "Offline: Download language packs for offline usage"
+msgstr "Offline: Vyber jazykovú verziu na stiahnutie a pracuj offline"
+
+#: src/i18n/messages.ts
+msgid "Telugu"
+msgstr "telugčina"
+
+#: src/i18n/messages.ts
+msgid "Gangte"
+msgstr "gangte"
+
+#: src/i18n/messages.ts
+msgid "Do side-by-side display of translated songs"
+msgstr "Zobraziť vedľa seba preklady preložených piesní"
+
+#: src/i18n/messages.ts
+msgid "Database updated"
+msgstr "Databáza aktualizovaná"
+
+#: src/page/dialog-set-rename.tsx
+msgid "Rename"
+msgstr "Premenovať"
+
+#: src/file-download-utils.ts
+msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
+msgstr "Pre prehrávanie skladieb offline, povoľte možnosť \"Allow access to file URLs\" v rozšíreniach v prehliadači Chrome"
+
+#: src/component/song-list.tsx
+#: src/page/songinfo.tsx
+msgid "Song not available - connect to internet to try again?"
+msgstr "Pieseň sa nenašla - pripojiť sa na internet a skúsiť znovu?"
+
+#: src/component/songinfo-other.tsx
+#: src/component/songxml.tsx
+msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
+msgstr "Žiaľ, kvôli ochrane autorských práv, táto skladbe nemôže byť zobrazená"
+
+#: src/i18n/messages.ts
+msgid "Hebrew"
+msgstr "hebrejčina"
+
+#: src/songbook-viewer.ts
+msgid "Translation of"
+msgstr "Preklad z"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Small"
+msgstr "Malé"
+
+#: src/i18n/messages.ts
+msgid "Copyright"
+msgstr "Autorské práva"
+
+#: src/i18n/messages.ts
+msgid "Tatar"
+msgstr "tatárčina"
+
+#: src/i18n/messages.ts
+msgid "Time Signature"
+msgstr "Časový záznam"
+
+#: src/component/container.tsx
+msgid "Set List"
+msgstr "Zoznamy"
+
+#: src/i18n/messages.ts
+msgid "Show chord fingering for guitar?"
+msgstr "Zobraziť akordový prstoklad pre gitary?"
+
+#: src/i18n/messages.ts
+msgid "Words"
+msgstr "Hudba"
+
+#: src/i18n/messages.ts
+msgid "Spanish"
+msgstr "španielčina"
+
+#: src/i18n/messages.ts
+msgid "Arabic (Latin script)"
+msgstr "arabčina (Písmo: latinka)"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+#: src/page/db-langs.tsx
+#: src/page/dbload-failed.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Retry"
+msgstr "Skúsiť znovu"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome"
+msgstr "Vítajte"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Youtube"
+msgstr "Youtube"
+
+#: src/component/songinfo-chords.tsx
+msgid "(Original)"
+msgstr "(pôvodná tónina)"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Added"
+msgstr "Nedávno pridané"
+
+#: src/i18n/messages.ts
+msgid "So"
+msgstr "Sol"
+
+#: src/page/add-to-set.tsx
+#: src/page/dialog-set-rename.tsx
+msgid "Name"
+msgstr "Názov"
+
+#: src/page/settings.tsx
+msgid "XLarge"
+msgstr "Veľmi veľké"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Key"
+msgstr "Tónina"
+
+#: src/i18n/messages.ts
+msgid "Urdu (Script: Latin)"
+msgstr "urdčina (Písmo: latinka)"
+
+#: src/i18n/messages.ts
+msgid "Song Info"
+msgstr "Info o piesni"
+
+#: src/i18n/messages.ts
+msgid "Arabic"
+msgstr "arabština"
+
+#: src/component/search-filters.tsx
+#: src/page/source-select.tsx
+msgid "Choose Song Books"
+msgstr "Výber spevníkov"
+
+#: src/i18n/messages.ts
+msgid "Serbian"
+msgstr "srbčina"
+
+#: src/component/audio-player.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "How do you want to share this?"
+msgstr "Akým spôsobom to chcete zdieľať?"
+
+#: src/i18n/messages.ts
+msgid "Don't allow screen to turn off while using program"
+msgstr "Zabrániť vypnutiu obrazovky počas používania programu"
+
+#: src/i18n/messages.ts
+msgid "Uyghur (Cyrillic script)"
+msgstr "ujgurčina"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Medium"
+msgstr "Stredné"
+
+#: src/component/songinfo-other.tsx
+msgid "Switch Songs"
+msgstr "Zmeniť pieseň"
+
+#: src/i18n/messages.ts
+msgid "Armenian"
+msgstr "arménčina"
+
+#: src/i18n/messages.ts
+msgid "Crimean Tatar (Cyrillic Script)"
+msgstr "krymská tatárčina"
+
+#: src/component/song-list.tsx
+msgid "No results found"
+msgstr "Nebol nájdený žiadny výsledok"
+
+#: src/i18n/messages.ts
+msgid "Southern Altai"
+msgstr "južná altajčina"
+
+#: src/i18n/messages.ts
+msgid "Udi"
+msgstr "udčina"
+
+#: src/i18n/messages.ts
+msgid "Udmurt"
+msgstr "udmurtčina"
+
+#: src/i18n/messages.ts
+msgid "Kyrgyz"
+msgstr "kirgizština"
+
+#: src/i18n/messages.ts
+msgid "Indonesian"
+msgstr "indonézština"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+msgid "Something went wrong. Please try again, or reload the app if the problem persists."
+msgstr "Niečo sa pokazilo. Skúste to znova, alebo ak problém pretrváva, znova načítajte aplikáciu."
+
+#: src/i18n/messages.ts
+msgid "Ti"
+msgstr "Si"
+
+#: src/i18n/messages.ts
+msgid "Tabasaran"
+msgstr "tabasarančina"
+
+#: src/page/songinfo.tsx
+#: src/songbook-viewer.ts
+msgid "Print"
+msgstr "Tlačiť"
+
+#: src/page/songinfo.tsx
+msgid "Add to Set"
+msgstr "Pridať do Zoznamu"
+
+#: src/page/settings.tsx
+msgid "App language"
+msgstr "Jazyk aplikácie"
+
+#: src/page/dialog-set-delete.tsx
+#: src/page/set-list.tsx
+msgid "Delete"
+msgstr "Zmazať"
+
+#: src/component/search-filters.tsx
+msgid "Song Number"
+msgstr "Číslo piesne"
+
+#: src/component/songinfo-other.tsx
+msgid "Printed from https://worshipleaderapp.com"
+msgstr "Vytlačené z https://worshipleaderapp.com"
+
+#: src/component/search-filters.tsx
+msgid "All Languages"
+msgstr "Všetky jazyky"
+
+#: src/i18n/messages.ts
+msgid "Greek"
+msgstr "gréčtina"
+
+#: src/page/db-langs.tsx
+msgid "Please select one or more song databases that you wish to download"
+msgstr "Prosím, zvoľte jednu alebo viacero databáz piesni, ktoré si želáte stiahnuť."
+
+#: src/i18n/messages.ts
+msgid "German"
+msgstr "nemčina"
+
+#: src/component/songinfo-other.tsx
+#: src/page/copy.tsx
+#: src/page/dialog-set-delete.tsx
+#: src/page/dialog-set-rename.tsx
+#: src/page/dialog-set-share.tsx
+#: src/page/edit.tsx
+#: src/page/sharer.tsx
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: src/i18n/messages.ts
+msgid "Re"
+msgstr "Re"
+
+#: src/component/search-filters.tsx
+msgid "Most Popular"
+msgstr "Najpopulárnejšie"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Previous"
+msgstr "Predchádzajúca"
+
+#: src/i18n/messages.ts
+msgid "Shughni"
+msgstr "Shughni (perzský jazyk)"
+
+#: src/i18n/messages.ts
+msgid "Dari"
+msgstr "Farsi (perzský jazyk)"
+
+#: src/i18n/messages.ts
+msgid "Kurdish (Kurmanji, Arabic script)"
+msgstr "kurdčina (kurmánska, písmo: arabské)"
+
+#: src/page/sharer.tsx
+msgid "Facebook"
+msgstr "Facebook"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Capo and Key"
+msgstr "Zahrnúť Kapodaster"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Show all {count} translations"
+msgstr "Zobraziť všetkých {count} prekladov"
+
+#: src/component/delayed-db-input.tsx
+#: src/component/search-filters.tsx
+msgid "Clear text"
+msgstr "Vymazať text"
+
+#: src/i18n/messages.ts
+msgid "Berom"
+msgstr "beromčina"
+
+#: src/component/songinfo-chords.tsx
+#: src/page/page-print-songbook.tsx
+msgid "None"
+msgstr "Žiadny"
+
+#: src/i18n/messages.ts
+msgid "Link copied"
+msgstr "Skladba skopírovaná"
+
+#: src/component/search-filters.tsx
+msgid "Favourites Only"
+msgstr "Len obľúbené"
+
+#: src/songbook-viewer.ts
+msgid "Index"
+msgstr "Zoznam"
+
+#: src/i18n/messages.ts
+msgid "Kazakh (Latin Script)"
+msgstr "kazaština (Písmo: latinka)"
+
+#: src/i18n/messages.ts
+msgid "Azeri (Cyrillic script)"
+msgstr "azerbajdžančina (Písmo: cyrilika)"
+
+#: src/page/edit.tsx
+msgid "Lyrics and Chords"
+msgstr "Texty a akordy"
+
+#: src/component/songinfo-other.tsx
+msgid "Present"
+msgstr "Spustiť prezentáciu"
+
+#: src/i18n/messages.ts
+msgid "Kazakh"
+msgstr "kazaština"
+
+#: src/i18n/messages.ts
+msgid "Zaza"
+msgstr "zaza"
+
+#: src/page/set-view.tsx
+msgid "Sort"
+msgstr "Zoradiť"
+
+#: src/i18n/messages.ts
+msgid "Tamil"
+msgstr "tamilčina"
+
+#: src/i18n/messages.ts
+msgid "Yoruba"
+msgstr "jorubčina"
+
+#: src/component/container.tsx
+#: src/i18n/messages.ts
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Submit New Song"
+msgstr "Pridať novú pieseň"
+
+#: src/page/settings.tsx
+msgid "Theme"
+msgstr "Téma"
+
+#: src/page/page-print-songbook.tsx
+msgid "Language to use for text in the songbook"
+msgstr "Jazyk pre texty v spevníku"
+
+#: src/page/page-print-songbook.tsx
+msgid "Paper Size"
+msgstr "Veľkosť papiera"
+
+#: src/page/page-print-songbook.tsx
+#: src/songbook-viewer.ts
+msgid "Include Index of Translation Source Songs"
+msgstr "Zahrnúť zoznam zdrojových piesní prekladov"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Viewed By Me"
+msgstr "Posledné zobrazené"
+
+#: src/page/native-prompter.tsx
+msgid "Native App Available"
+msgstr "Aplikácia je dostupná"
+
+#: src/component/search-filters.tsx
+msgid "Most Viewed By Me"
+msgstr "Moje najsledovanejšie"
+
+#: src/i18n/messages.ts
+msgid "Kazakh (Arabic script)"
+msgstr "kazaština (Písmo: arabské)"
+
+#: src/page/edit.tsx
+msgid "Song Title"
+msgstr "Názov piesne"
+
+#: src/i18n/messages.ts
+msgid "Music"
+msgstr "Hudba"
+
+#: src/page/set-list.tsx
+msgid "Sets"
+msgstr "Zoznamy"
+
+#: src/page/dialog-set-share.tsx
+msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
+msgstr "Chcete zdieľať kópiu svojho scenára piesní, alebo online scenár, ktorý umožňuje vykonať zmeny v scenári len vám, s tým, že tieto zmeny sa automaticky zobrazia všetkým (ak budú pripojení na internet)?"
+
+#: src/i18n/messages.ts
+msgid "Mi"
+msgstr "Mi"
+
+#: src/i18n/messages.ts
+msgid "Kokborok"
+msgstr "kokborok"
+
+#: src/i18n/messages.ts
+msgid "Balkan Romani"
+msgstr "balkánska rómčina"
+
+#: src/i18n/messages.ts
+msgid "Turkish (Cyrillic script)"
+msgstr "turečtina (Písmo: cyrilika)"
+
+#: src/i18n/messages.ts
+msgid "Chinese"
+msgstr "čínština"
+
+#: src/i18n/messages.ts
+msgid "Korean"
+msgstr "kórejčina"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Index of Song Keys"
+msgstr "Zahrnúť zoznam tónin piesní"
+
+#: src/i18n/messages.ts
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Correct Song"
+msgstr "Upraviť pieseň"
+
+#: src/page/db-langs.tsx
+msgid "Update Song Languages"
+msgstr "Aktualizovať preklady piesni"
+
+#: src/i18n/messages.ts
+msgid "Komi"
+msgstr "komijčina"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Next"
+msgstr "Ďalšia"
+
+#: src/i18n/messages.ts
+msgid "Words and Music"
+msgstr "Slová a hudba"
+
+#: src/page/edit.tsx
+msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+msgstr "Tu môžete upravovať aktuálnu pieseň, alebo vytvoriť a pridať novú. Pre uloženie zmien kliknite na \"Nahrať pieseň\". Ak máte zvukový mp3 záznam, pošlite nám ho prosím na <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+
+#: src/i18n/messages.ts
+msgid "Cebuano"
+msgstr "cebuánčina"
+
+#: src/i18n/messages.ts
+msgid "Uzbek (Cyrillic script)"
+msgstr "uzbečtina"
+
+#: src/i18n/messages.ts
+msgid "Kurdish"
+msgstr "kurdčina"
+
+#: src/page/add-to-set.tsx
+msgid "Add Song to Set"
+msgstr "Pridať pieseň do Zoznamu"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Copy"
+msgstr "Zdieľať kópiu scenára"
+
+#: src/page/set-view.tsx
+msgid "Live Set"
+msgstr "Scenár online (len autor má možnosť úpravy)"
+
+#: src/i18n/messages.ts
+msgid "Ganda"
+msgstr "gandčina"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/songinfo.tsx
+msgid "Back"
+msgstr "Späť"
+
+#: src/i18n/messages.ts
+msgid "Mwaghavuul"
+msgstr "mwaghavuulčina"
+
+#: src/page/set-list.tsx
+msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
+msgstr "Zatiaľ nemáte vytvorený žiadny scenár piesní, vyberte pieseň a kliknite \"Pridať pieseň do Scenára\"."
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Track"
+msgstr "Pieseň"
+
+#: src/page/page-print-songbook.tsx
+msgid "Columns"
+msgstr "Stĺpce"
+
+#: src/page/settings.tsx
+msgid "Contact"
+msgstr "Kontaktovať"
+
+#: src/i18n/messages.ts
+msgid "Persian"
+msgstr "perzština"
+
+#: src/page/settings.tsx
+msgid "Default on device mode"
+msgstr "Predvolené podľa zariadenia"
+
+#: src/i18n/messages.ts
+msgid "Hide top button text to make titles wider"
+msgstr "Skryť text tlačítok, aby boli názvy väčšie"
+
+#: src/i18n/messages.ts
+msgid "Translator"
+msgstr "Prekladač"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Print Songbook"
+msgstr "Tlačiť spevník"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/settings.tsx
+msgid "Large"
+msgstr "Veľké"
+
+#: src/i18n/messages.ts
+msgid "Bashkir"
+msgstr "baškirčina"
+
+#: src/i18n/messages.ts
+msgid "Translations"
+msgstr "Preklady"
+
+#: src/component/search-filters.tsx
+msgid "Sort Order: Default"
+msgstr "Zoradiť podľa: základné"
+
+#: src/i18n/messages.ts
+msgid "Bulgarian"
+msgstr "bulharčina"
+
+#: src/i18n/messages.ts
+msgid "Dutch"
+msgstr "holandčina"
+
+#: src/i18n/messages.ts
+msgid "Show key, time signature and tempo in song list"
+msgstr "Ukázať tóninu, rytmus a tempo v zozname piesní"
+
+#: src/i18n/messages.ts
+msgid "Turkish"
+msgstr "turečtina"
+
+#: src/i18n/messages.ts
+msgid "Estonian"
+msgstr "estónčina"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
+msgstr "Vitajte v programe Worship Leader - Spevník chvál. Každá strana obsahuje krátky pomocný text, ktorý nájdete na spodku obrazovky. Pre zobrazenie ďalšej pomoci kliknite na pomocný text. Vypnutie týchto textov je možné v nastaveniach."
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Year written"
+msgstr "Rok vzniku"
+
+#: src/i18n/messages.ts
+msgid "Malagasy"
+msgstr "malgaština"
+
+#: src/i18n/messages.ts
+msgid "Italian"
+msgstr "taliančina"
+
+#: src/component/songinfo-other.tsx
+msgid "Choose presentation device"
+msgstr "Vyber zariadenie na premietanie"
+
+#: src/i18n/messages.ts
+msgid "English"
+msgstr "angličtina"
+
+#: src/i18n/messages.ts
+msgid "Initializing..."
+msgstr "Začíname..."
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Cyrillic script)"
+msgstr "turkménčina"
+
+#: src/component/search-filters.tsx
+msgid "Title"
+msgstr "Názov"
+
+#: src/i18n/messages.ts
+msgid "Hungarian"
+msgstr "maďarčina"
+
+#: src/component/search-filters.tsx
+msgid "Highest Rated"
+msgstr "Najlepšie hodnotené"
+
+#: src/page/page-print-songbook.tsx
+msgid "Add in song translations?"
+msgstr "Pridať do prekladov piesne?"
+
+#: src/i18n/messages.ts
+msgid "Portuguese"
+msgstr "portugalčina"
+
+#: src/i18n/messages.ts
+msgid "Arranged By"
+msgstr "Hudobné aranžmá"
+
+#: src/i18n/messages.ts
+msgid "Hausa"
+msgstr "hauština"
+
+#: src/component/songinfo-chords.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Capo"
+msgstr "Kapodaster"
+
+#: src/component/file-download.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Download"
+msgstr "Stiahnuť"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Select Key"
+msgstr "Výber tóninu"
+
+#: src/component/songinfo-other.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Set"
+msgstr "Názov zoznamu"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Chords?"
+msgstr "Zahrnúť Akordy"
+
+#: src/i18n/messages.ts
+msgid "Russian"
+msgstr "ruština"
+
+#: src/i18n/messages.ts
+msgid "Mongolian (Traditional)"
+msgstr "mongolčina (Písmo: mongolské)"
+
+#: src/i18n/messages.ts
+msgid "French"
+msgstr "francúzština"
+
+#: src/page/settings.tsx
+msgid "Song Database"
+msgstr "Databáza piesní"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Below, you can choose the language you would like to use the app in."
+msgstr "Vyberte jazyk aplikácie"
+
+#: src/component/songinfo-sidebar.tsx
+#: src/i18n/messages.ts
+msgid "Albums"
+msgstr "Albumy"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Albums"
+msgstr "Zahrnúť Albumy"
+
+#: src/i18n/messages.ts
+msgid "Song"
+msgstr "Pieseň"
+
+#: src/page/sharer.tsx
+msgid "Email"
+msgstr "Email"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Translation Source Title"
+msgstr "Zahrnúť názov zdrojovej piesne"
+
+#: src/i18n/messages.ts
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Database update failed, please check your internet connection"
+msgstr "Aktualizácia databázy zlyhala, prosím, skontrolujte internetové pripojenie"
+
+#: src/i18n/messages.ts
+msgid "Tajik"
+msgstr "tadžičtina"
+
+#: src/page/db-langs.tsx
+msgid "Other languages"
+msgstr "Iné jazyky"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+#: src/page/tag_select.tsx
+msgid "Tags"
+msgstr "Kľúčové frázy"
+
+#: src/i18n/messages.ts
+msgid "Belarusian"
+msgstr "bieloruština"
+
+#: src/i18n/messages.ts
+msgid "Instrumental Recordings"
+msgstr "Inštrumentálne nahrávky"
+
+#: src/i18n/messages.ts
+msgid "Slovak"
+msgstr "slovenčina"
+
+#: src/i18n/messages.ts
+msgid "Chinese (Pinyin)"
+msgstr "čínština (Písmo: latinka)"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Set"
+msgstr "Premenovať scenár"
+
+#: src/component/songinfo-other.tsx
+msgid "Refresh Song"
+msgstr "Aktualizovať pieseň"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include song IDs"
+msgstr "Zahrnúť ID piesní"
+
+#: src/i18n/messages.ts
+msgid "Tajik (Script: Arabic)"
+msgstr "tadžičtina (Písmo: arabské)"
+
+#: src/i18n/messages.ts
+msgid "Dungan"
+msgstr "dungančina"
+
+#: src/i18n/messages.ts
+msgid "Albanian"
+msgstr "albánčina"
+
+#: src/i18n/messages.ts
+msgid "There was an error downloading this file"
+msgstr "Pri sťahovaní súboru sa vyskytla chyba"
+
+#: src/page/db-langs.tsx
+msgid "Top languages in your area"
+msgstr "Najpoužívanejšie jazyky vo vašej oblasti"
+
+#: src/page/copy.tsx
+#: src/page/songinfo.tsx
+msgid "Copy Song"
+msgstr "Kopírovať pieseň"
+
+#: src/page/page-print-songbook.tsx
+msgid "Font size"
+msgstr "Veľkosť písma"
+
+#: src/i18n/messages.ts
+msgid "Kayan"
+msgstr "kajančina"
+
+#: src/page/edit.tsx
+msgid "Upload Song"
+msgstr "Nahrať pieseň"
+
+#: src/page/db-langs.tsx
+msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
+msgstr "Počas sťahovania alebo inštalovanie databázy piesní nastala chyba. Buď je v zariadení nedostatok pamäte alebo je problém s internetovým pripojením. Prosím, skontrolujte internetové pripojenie a skúste to znovu."
+
+#: src/component/search-filters.tsx
+msgid "Not a translation"
+msgstr "Bez prekladu"
+
+#: src/page/page-print-songbook.tsx
+msgid "No songs currently in book. Please drag a song from the list into this area to add."
+msgstr "Žiadne piesne v spevníku. Ak chcete pieseň pridať, tak ju pretiahnite zo zoznamu na toto miesto."
+
+#: src/i18n/messages.ts
+msgid "Chords in Solfège (do re mi)?"
+msgstr "Akordy v solmizačných slabikách (do re mi)?"
+
+#: src/component/audio-player.tsx
+#: src/page/songinfo.tsx
+msgid "A song from Worship Leader"
+msgstr "Pieseň z programu Worship Leader - Spevník chvál."
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Arabic script)"
+msgstr "turkmensky (arabské písmo)"
+
+#: src/i18n/messages.ts
+msgid "Display Chords?"
+msgstr "Zobraziť akordy?"
+
+#: src/component/songinfo-other.tsx
+msgid "Show Lyrics and Chords"
+msgstr "Ukázať texty a akordy"
+
+#: src/i18n/messages.ts
+msgid "Kyrgyz (Arabic script)"
+msgstr "kirgizština (Písmo: arabské)"
+
+#: src/i18n/messages.ts
+msgid "Videos"
+msgstr "Videá"
+
+#: src/i18n/messages.ts
+msgid "Successfully downloaded and installed your song databases"
+msgstr "Vaše databázy piesni boli úspešne stiahnuté a nainštalované. "
+
+#: src/i18n/messages.ts
+msgid "Kara-Kalpak (Script: Latin)"
+msgstr "karakalpačtina (Písmo: latinka)"
+
+#: src/i18n/messages.ts
+msgid "Hide Sidebar"
+msgstr "Skryť bočný panel"
+
+#: src/page/settings.tsx
+msgid "Light mode"
+msgstr "Svetlý režim"
+
+#: src/i18n/messages.ts
+msgid "Show Sidebar"
+msgstr "Ukázať bočný panel"
+
+#: src/songbook-viewer.ts
+msgid "ID"
+msgstr "ID"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this set?"
+msgstr "Naozaj chceš zmazať tento Zoznamu piesní?"
+
+#: src/i18n/messages.ts
+msgid "Mongolian"
+msgstr "mongolčina"
+
+#: src/component/search-filters.tsx
+#: src/i18n/messages.ts
+msgid "Song Recordings"
+msgstr "Nahrávky piesne"
+
+#: src/i18n/messages.ts
+msgid "Carpathian Romani"
+msgstr "karpatská rómčina"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Set?"
+msgstr "Zmazať tento zoznam?"
+
+#: src/component/error-boundary.tsx
+msgid "Reload App"
+msgstr "Znova načítať aplikáciu"
+
+#: src/page/sharer.tsx
+msgid "VK"
+msgstr "VK"
+
+#: src/i18n/messages.ts
+msgid "Thai"
+msgstr "thajčina"
+
+#: src/page/edit.tsx
+msgid "Your Email Address"
+msgstr "Vaša emailová adresa"
+
+#: src/i18n/messages.ts
+msgid "Karachay-Balkar"
+msgstr "karačajevsko-balkarčina"
+
+#: src/page/sharer.tsx
+msgid "SMS"
+msgstr "SMS"
+
+#: src/component/song-list.tsx
+#: src/i18n/messages.ts
+msgid "Tempo"
+msgstr "Tempo"
+
+#: src/i18n/messages.ts
+msgid "Russian (Central Asia)"
+msgstr "ruština (Písmo: cyrilika)"
+
+#: src/component/container.tsx
+msgid "Song list"
+msgstr "Prehľad piesní"
+
+#: src/i18n/messages.ts
+msgid "Urdu"
+msgstr "urdčina"
+
+#: src/page/edit.tsx
+msgid "Opensong"
+msgstr "Opensong"
+
+#: src/i18n/messages.ts
+msgid "Polish"
+msgstr "poľština"
+
+#: src/component/top-bar.tsx
+#: src/page/sharer.tsx
+msgid "Worship Leader"
+msgstr "Worship Leader - spevník chvál"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "My Favourite"
+msgstr "Obľúbené"
+
+#: src/component/container.tsx
+#: src/page/settings.tsx
+msgid "Settings"
+msgstr "Nastavenia"
+
+#: src/component/songxml.tsx
+msgid "No Lyrics"
+msgstr "Žiadny text"
+
+#: src/i18n/messages.ts
+msgid "Do"
+msgstr "Do"
+
+#: src/i18n/messages.ts
+msgid "This song is already in this set. Can't add a second time."
+msgstr "Táto pieseň sa už nachádza v tomto Zozname. Nie je možné ju pridať druhýkrát."
+
+#: src/i18n/messages.ts
+msgid "Swedish"
+msgstr "švédčina"
+
+#: src/i18n/messages.ts
+msgid "Uzbek (Latin script)"
+msgstr "uzbečtina (Písmo: latinka)"
+
+#: src/i18n/messages.ts
+msgid "Turkmen (Latin script)"
+msgstr "turkménčina (Písmo: latinka)"
+
+#: src/page/dbload-failed.tsx
+msgid "Connection Error"
+msgstr "Chyba spojenia"
+
+#: src/component/songinfo-other.tsx
+msgid "Second monitor or wireless screen"
+msgstr "Druhý monitor alebo bezdrôtová obrazovka pre prenos"
+
+#: src/i18n/messages.ts
+msgid "Romanian"
+msgstr "rumunčina"
+
+#: src/page/dbload-failed.tsx
+msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
+msgstr "Chyba pri spustení. Prosím, pripojte sa na internet a stlačte tlačítko \"Znovu\"."
+
+#: src/component/search-filters.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Choose Song Languages"
+msgstr "Zvoľte preklady skladieb"
+
+#: src/i18n/messages.ts
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: src/i18n/messages.ts
+msgid "Finnish"
+msgstr "fínčina"
+
+#: src/i18n/messages.ts
+msgid "Irigwe"
+msgstr "irigwe"
+
+#: src/i18n/messages.ts
+msgid "Transpose by Semitones"
+msgstr "Transponovať po poltónoch"
+
+#: src/i18n/messages.ts
+msgid "Talysh"
+msgstr "talyščina"
+
+#: src/page/settings.tsx
+msgid "Song font size"
+msgstr "Veľkosť písma"
+
+#: src/page/native-prompter.tsx
+msgid "Download App"
+msgstr "Stiahnuť aplikáciu"
+
+#: src/i18n/messages.ts
+msgid "Ukrainian"
+msgstr "ukrajinčina"
+
+#: src/page/native-prompter.tsx
+msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
+msgstr "Momentálne používate program vo vašom internetovom prehliadači. Je však oveľa jednoduchšie použivať aplikáciu, ktorá je dostupná v Google store/App store. Chcete si ju stiahnuť teraz hneď?"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Language"
+msgstr "Jazyk"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to set"
+msgstr "Vytvoriť"
+
+#: src/i18n/messages.ts
+msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
+msgstr "Ďakujeme! Vašu pieseň sme prijali. Počkajte prosím pár dni, aby sme ju mohli pridať do databázy."
+
+#: src/i18n/messages.ts
+msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
+msgstr "Zobraziť texty? (bezpečnostné opatrenie pre ľudí z krajín, kde sa dajú telefóny sledovať)"
+
+#: src/i18n/messages.ts
+msgid "Czech"
+msgstr "čeština"
+
+#: src/component/song-list.tsx
+msgid "Displaying results {first} to {last} of {total}"
+msgstr "Zobrazené výsledky {first} až {last} z {total}"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Source"
+msgstr "Zdroj"
+
+#: src/i18n/messages.ts
+msgid "Purvanchali (Bhojpuri)"
+msgstr "bhódžpurčina (Písmo: latinka)"
+
+#: src/component/search-filters.tsx
+#: src/page/edit.tsx
+msgid "Chords"
+msgstr "Akordy"
+
+#: src/component/songinfo-other.tsx
+msgid "This monitor"
+msgstr "Táto obrazovka"
+
+#: src/i18n/messages.ts
+msgid "Avaric"
+msgstr "avarčina"
+
+#: src/page/settings.tsx
+msgid "Update Songs"
+msgstr "Aktualizovať piesne"
+
+#: src/page/edit.tsx
+msgid "Could not submit your song - are you connected to the internet?"
+msgstr "Nemohli sme prijať tvoju pieseň - si pripojený na internet?"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Updated"
+msgstr "Nedávno pridané"
+
+#: src/i18n/messages.ts
+msgid "Gagauz"
+msgstr "gagauzština"
+
+#: src/page/firsttime-welcome.tsx
+#: src/page/native-prompter.tsx
+#: src/page/source-select.tsx
+#: src/page/tag_select.tsx
+msgid "Continue"
+msgstr "Pokračovať"
+
+#: src/i18n/messages.ts
+msgid "Hakha Chin"
+msgstr "Hakha Chin (západné Mjanmarsko)"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Set"
+msgstr "Zdieľať scenár piesní"
+
+#: src/component/songinfo-other.tsx
+msgid "Show Sheet Music"
+msgstr "Ukázať notový zápis"
+
+#: src/i18n/messages.ts
+msgid "Pashto"
+msgstr "paštčina"
+
+#: src/i18n/messages.ts
+#: src/page/songinfo.tsx
+msgid "Exit Set"
+msgstr "Odísť zo Zoznamu piesní"
+
+#: src/component/error-boundary.tsx
+msgid "Something Went Wrong"
+msgstr "Niečo sa pokazilo"
+
+#: src/i18n/messages.ts
+msgid "Fa"
+msgstr "Fa"
+
+#: src/songbook-viewer.ts
+msgid "Album"
+msgstr "Album"
+
+#: src/page/db-langs.tsx
+msgid "Choose Language"
+msgstr "Vyberte jazyk"
+
+#: src/component/search-area.tsx
+msgid "Show more search options"
+msgstr "Ukázať viac možností vyhľadávania"
+
+#: src/page/settings.tsx
+msgid "Very Small"
+msgstr "Veľmi malé"
+
+#: src/i18n/messages.ts
+msgid "Ishkashimi"
+msgstr "iškašimčina"
+
+#: src/page/settings.tsx
+msgid "Dark mode"
+msgstr "Tmavý režim"
+
+#: src/songbook-viewer.ts
+msgid "Index of Song Keys"
+msgstr "Zoznam tónin piesní"
+
+#: src/i18n/messages.ts
+#: src/page/settings.tsx
+msgid "Chord colour"
+msgstr "Farba akordov"
+
+#: src/i18n/messages.ts
+msgid "Buriat"
+msgstr "buriatčina"
+
+#: src/i18n/messages.ts
+#: src/songbook-viewer.ts
+msgid "Scripture Reference"
+msgstr "Odkaz na biblický text"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Live Set"
+msgstr "Zdieľať online scenár"
+
+#: src/i18n/messages.ts
+msgid "Kabardian"
+msgstr "kabardčina"
+
+#: src/i18n/messages.ts
+msgid "Swahili"
+msgstr "swahilčina"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Rating"
+msgstr "Hodnotenie"
+
+#: src/i18n/messages.ts
+msgid "Tuvinian"
+msgstr "tuviančina"
+
+#: src/component/audio-player.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "Share"
+msgstr "Zdieľať"
+
+#: src/i18n/messages.ts
+msgid "Georgian (Script: Latin)"
+msgstr "gruzínčina (Písmo: latinka)"
+
+#: src/component/alert.tsx
+msgid "OK"
+msgstr "OK"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Song Sources and Numbers"
+msgstr "Zahrnúť zdroje a čísla piesní"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Front Page"
+msgstr "Zahrnúť titulnú stranu"
+
+#: src/component/search-area.tsx
+msgid "Search by title, phrase or song number"
+msgstr "Hľadať podľa názvu, frázy alebo čísla piesne"
+
+#: src/i18n/messages.ts
+msgid "Kara-Kalpak"
+msgstr "karakalpačtina"
+
+#: src/i18n/messages.ts
+msgid "La"
+msgstr "La"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Authors"
+msgstr "Zahrnúť Autorov"
+
+#: src/i18n/messages.ts
+msgid "Igbo"
+msgstr "igbočina"

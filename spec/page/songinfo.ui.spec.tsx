@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PageSongInfo: typeof import('../../src/page/songinfo').PageSongInfo;
@@ -17,7 +17,7 @@ describe('PageSongInfo', () => {
         getSongMock.mockResolvedValue({ id: 1, title: 'Test Song', lang: 'en', songxml: '<song/>', related_songs: [] });
         getSongsMock.mockResolvedValue([]);
 
-        vi.doMock('../../src/langpack', createLangpackMock);
+        vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 get_song: getSongMock,

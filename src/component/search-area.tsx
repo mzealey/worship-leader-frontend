@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Box, IconButton, InputAdornment } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router';
@@ -7,7 +8,7 @@ import { DelayedDBInput } from '../component/delayed-db-input';
 import { SearchFilters } from '../component/search-filters';
 import { useSearchStore } from '../db-search';
 import { DEBUG } from '../globals';
-import { useTranslation } from '../langpack';
+
 import type { CreateSetOptions } from '../set';
 import { create_set_from_url } from '../set';
 import { updateSetting } from '../settings-store';
@@ -26,7 +27,6 @@ export interface SearchAreaProps {
 }
 
 function SearchAreaBase(props: SearchAreaProps) {
-    const { t } = useTranslation();
     const { thin } = props;
 
     const search = useSearchStore((state) => state.filters.search);
@@ -102,8 +102,8 @@ function SearchAreaBase(props: SearchAreaProps) {
         >
             {redirect ? <Navigate {...redirect} /> : null}
             <DelayedDBInput
-                placeholder={t('search_placeholder')}
-                title={t('search_placeholder')}
+                placeholder={t`Search by title, phrase or song number`}
+                title={t`Search by title, phrase or song number`}
                 value={cur_value}
                 immediateOnChange={immediate_search}
                 onChange={updateSearch}
@@ -117,7 +117,7 @@ function SearchAreaBase(props: SearchAreaProps) {
                     <IconButton
                         onClick={toggleDropdown}
                         color="inherit"
-                        title={t('more_search_options')}
+                        title={t`Show more search options`}
                         size="small"
                         sx={
                             has_custom_value

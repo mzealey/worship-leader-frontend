@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Box, IconButton, Typography, useTheme } from '@mui/material';
 import type { ComponentType } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -26,7 +27,8 @@ import { DB } from '../db';
 import { OfflineDBCommon } from '../db/offline-common';
 import { song_feedback } from '../feedback';
 import { match_media_watcher } from '../globals';
-import { useAppLang, useTranslation } from '../langpack';
+import { button_title, lang_name, useAppLang } from '../i18n';
+
 import { usePagePadding } from '../page-padding';
 import { persistentStorage } from '../persistent-storage.es5';
 import { handlePrint } from '../print-util';
@@ -51,7 +53,6 @@ export interface PageSongInfoProps {
 }
 
 export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, set_id }: PageSongInfoProps) => {
-    const { t, lang_name } = useTranslation();
     const { appLang } = useAppLang();
     const theme = useTheme();
     const navigate = useNavigate();
@@ -87,15 +88,10 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
     const update_item_refs_ref = useRef<((name: string, element: HTMLElement | null) => void) | undefined>(undefined);
     const load_request_id_ref = useRef(0);
     const in_presentation_ref = useRef(in_presentation);
-    const lang_name_ref = useRef(lang_name);
 
     useEffect(() => {
         in_presentation_ref.current = in_presentation;
     }, [in_presentation]);
-
-    useEffect(() => {
-        lang_name_ref.current = lang_name;
-    }, [lang_name]);
 
     const transposePayload = useMemo(() => {
         if (!transpose) return undefined;
@@ -279,7 +275,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
             const songs: (SongShortData & { _lang_txt?: string })[] = _songs;
 
             // Sort according to language names but with original at the top
-            songs.forEach((res) => (res._lang_txt = lang_name_ref.current(res.lang)));
+            songs.forEach((res) => (res._lang_txt = lang_name(res.lang)));
             songs.sort((a, b) => (b.is_original || 0) - (a.is_original || 0) || LOCALE_SORT(a._lang_txt!, b._lang_txt!));
 
             setRelatedSongs(songs);
@@ -399,7 +395,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
             // not found - perhaps was removed from the db but more likely user
             // is offline and using offlinedb that doesn't have this language
             // in it
-            title = t('unknown-song') + ` (i${requested_song_id})`;
+            title = t`Song not available - connect to internet to try again?` + ` (i${requested_song_id})`;
     }
 
     const show_sidebar = !hide_sidebar && allow_sidebar;
@@ -474,11 +470,11 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                     documentTitle={title}
                     before={
                         allow_sidebar ? (
-                            <IconButton onClick={toggle_sidebar} title={t(hide_sidebar ? 'sidebar_show' : 'sidebar_hide')} color="primary">
+                            <IconButton onClick={toggle_sidebar} title={button_title(hide_sidebar ? 'sidebar_show' : 'sidebar_hide')} color="primary">
                                 {hide_sidebar ? <Icon.ListShow /> : <Icon.ListHide />}
                             </IconButton>
                         ) : (
-                            <IconButton nativeButton={false} color="primary" title={t('back')} component={Link} to="/">
+                            <IconButton nativeButton={false} color="primary" title={t`Back`} component={Link} to="/">
                                 <Icon.Back />
                             </IconButton>
                         )
@@ -488,24 +484,24 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                         <Fragment>
                             {display_lyrics && canPrint ? (
                                 <ImageButton icon={Icon.Print} onClick={do_print}>
-                                    {t('print-btn')}
+                                    {t`Print`}
                                 </ImageButton>
                             ) : null}
 
                             {display_lyrics ? (
                                 <ImageButton icon={Icon.Copy} onClick={do_show_copy}>
-                                    {t('copybtn')}
+                                    {t`Copy Song`}
                                 </ImageButton>
                             ) : null}
 
                             {display_lyrics ? (
                                 <ImageButton icon={Icon.EditSong} onClick={do_show_edit}>
-                                    {t('editbtn')}
+                                    {t`Correct Song`}
                                 </ImageButton>
                             ) : null}
                             {display_lyrics ? (
                                 <ImageButton icon={Icon.NewSong} onClick={show_new}>
-                                    {t('newbtn')}
+                                    {t`Submit New Song`}
                                 </ImageButton>
                             ) : null}
 
@@ -517,18 +513,18 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
 
                     {set_id ? (
                         <ImageButton component={Link} to={`/song/${requested_song_id}`} icon={Icon.ExitSet}>
-                            {t('exit_set')}
+                            {t`Exit Set`}
                         </ImageButton>
                     ) : (
                         <ImageButton onClick={show_add_to_set} icon={Icon.AddToSet}>
-                            {t('add_to_set')}
+                            {t`Add to Set`}
                         </ImageButton>
                     )}
 
                     {display_lyrics ? <SongPresentBtn show_dialog={do_show_present} enter_single_presentor_mode={enter_single_presentor_mode} /> : null}
 
                     <ImageButton onClick={show_share} icon={Icon.Share}>
-                        {t('sharebtn')}
+                        {t`Share`}
                     </ImageButton>
                 </TopBar>
 
@@ -539,8 +535,8 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                 {share_link ? (
                     <PageSharer
                         url={share_link}
-                        title={t('share_title')}
-                        subject={t('share_subject')}
+                        title={t`How do you want to share this?`}
+                        subject={t`A song from Worship Leader`}
                         onClose={(did_share) => {
                             if (did_share && song) song_feedback('share', song.id);
                             setShareLink(undefined);
@@ -553,7 +549,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
 
                 {!song && requested_song_id && !song_loading ? (
                     <p style={{ fontWeight: 'bold' }}>
-                        {t('unknown-song')} (i{requested_song_id})
+                        {t`Song not available - connect to internet to try again?`} (i{requested_song_id})
                     </p>
                 ) : null}
 

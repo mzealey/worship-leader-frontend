@@ -1,7 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
-import { createLangpackMock } from '../helpers/mocks/langpack';
+import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let PrintCapoDisplay: typeof import('../../src/component/songinfo-sidebar').PrintCapoDisplay;
@@ -34,7 +34,7 @@ function setupStandardMocks() {
     }));
     vi.doMock('../../src/filter-sources', () => ({ toggle_filter_source: vi.fn(), set_filter_source: setFilterSourceMock }));
     vi.doMock('../../src/globals', () => ({ API_HOST: '', DEBUG: false }));
-    vi.doMock('../../src/langpack', createLangpackMock);
+    vi.doMock('../../src/i18n', createI18nMock);
     vi.doMock('../../src/settings-store', () => ({
         useSetting: (key: string) => {
             if (key === 'observe-copyright') return [false, vi.fn()];
@@ -143,7 +143,7 @@ describe('PrintCapoDisplay', () => {
         };
 
         renderWithProviders(<PrintCapoDisplay transpose={transpose as any} />);
-        expect(screen.getByText('key')).toBeInTheDocument();
+        expect(screen.getByText('Key')).toBeInTheDocument();
     });
 
     it('shows minor key indicator', () => {
@@ -156,7 +156,7 @@ describe('PrintCapoDisplay', () => {
 
         renderWithProviders(<PrintCapoDisplay transpose={transpose as any} />);
         // key name + 'm' suffix
-        expect(screen.getByText('key')).toBeInTheDocument();
+        expect(screen.getByText('Key')).toBeInTheDocument();
     });
 });
 

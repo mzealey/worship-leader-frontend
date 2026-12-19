@@ -1,9 +1,10 @@
+import { t } from '@lingui/core/macro';
 import { Box } from '@mui/material';
 import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, memo, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { useTranslation } from '../langpack';
+
 import { on_resize } from '../resize-watcher';
 import { useSetting } from '../settings-store';
 import { maybe_convert_solfege } from '../solfege-util';
@@ -109,7 +110,6 @@ export interface SongXMLDisplayProps {
 }
 
 export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, transpose, no_chords, in_presentation }: SongXMLDisplayProps) => {
-    const { t } = useTranslation();
     const [display_chords] = useSetting('display-chords');
     const [show_fingering] = useSetting('show-fingering');
     const [setting_zoom] = useSetting('song-zoom');
@@ -188,7 +188,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
         if (is_copyright(song)) {
             // Mask copyrighted songs on builds, but not on the web version as we can't
             // get delisted for copyrighted content there.
-            content = $('<b>').text(get_translation('copyright_no_show'));
+            content = $('<b>').text(t`Unfortunately, due to copyright reasons this song cannot be displayed`);
             show_chords = false;
         } else */
         contentStr = songxml_to_divs(contentStr, !showChordsVal, chord_color);
@@ -302,11 +302,11 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     // format_html_chords.
 
     if (observe_copyright && song?.copyright_restricted) {
-        return <b>{t('copyright_no_show')}</b>;
+        return <b>{t`Unfortunately, due to copyright reasons this song cannot be displayed`}</b>;
     }
 
     if (!content) {
-        return <b>{t('nolyrics')}</b>;
+        return <b>{t`No Lyrics`}</b>;
     }
 
     return (

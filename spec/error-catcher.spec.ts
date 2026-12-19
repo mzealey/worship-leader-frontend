@@ -25,7 +25,7 @@ vi.mock('../src/event-socket', () => ({
     },
 }));
 
-vi.mock('../src/langpack', () => ({
+vi.mock('../src/i18n', () => ({
     useAppLang: {
         getState: () => ({ appLang: 'en' }),
     },
