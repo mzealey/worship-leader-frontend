@@ -311,39 +311,50 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
         send_fake_resize();
     }, [hide_sidebar]);
 
+    const fullscreen_handler_ref = useRef(handle_fullscreen_change);
+    fullscreen_handler_ref.current = handle_fullscreen_change;
+    const key_event_ref = useRef(presentor_key_event);
+    key_event_ref.current = presentor_key_event;
+    const update_set_switcher_ref = useRef(update_set_switcher);
+    update_set_switcher_ref.current = update_set_switcher;
+
     useEffect(() => {
-        setup_track_prints();
-
-        setLastButtonHandler(set_id ? exit_button_handler : add_button_handler);
-
         // Set up a media query watcher that kills sidebar DOM whenever window gets smaller than the breakpoint that it gets hidden
         sidebar_watcher_ref.current = match_media_watcher(theme.breakpoints.down('sm'), (e) => setAllowSidebar(!e.matches));
         scroller_watcher_ref.current = match_media_watcher(theme.breakpoints.down('sm'), (e) => setShowScroller(e.matches));
 
         // Escape is not passed in chrome at least when exiting full screen mode so we need to catch it here
-        FULL_SCREEN_EVENTS.map((e) => document.addEventListener(e, handle_fullscreen_change));
-        document.body.addEventListener('keydown', presentor_key_event);
+        const fullscreen_handler = () => fullscreen_handler_ref.current();
+        const key_handler = (e: KeyboardEvent) => key_event_ref.current(e);
+        FULL_SCREEN_EVENTS.map((e) => document.addEventListener(e, fullscreen_handler));
+        document.body.addEventListener('keydown', key_handler);
 
         set_watcher_ref.current = on_set_db_update.subscribe(() => {
             // TODO: is there some way of identifying if there was a change to the one we are displaying?
-            update_set_switcher();
+            update_set_switcher_ref.current();
         });
 
         return () => {
             setLastButtonHandler(undefined);
             set_watcher_ref.current?.unsubscribe();
             set_watcher_ref.current = null;
-            document.body.removeEventListener('keydown', presentor_key_event);
-            FULL_SCREEN_EVENTS.forEach((eventName) => document.removeEventListener(eventName, handle_fullscreen_change));
-            print_watcher_ref.current?.unsubscribe?.();
+            document.body.removeEventListener('keydown', key_handler);
+            FULL_SCREEN_EVENTS.forEach((eventName) => document.removeEventListener(eventName, fullscreen_handler));
             sidebar_watcher_ref.current?.unsubscribe?.();
             scroller_watcher_ref.current?.unsubscribe?.();
-            print_watcher_ref.current = undefined;
             sidebar_watcher_ref.current = undefined;
             scroller_watcher_ref.current = undefined;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    useEffect(() => {
+        setup_track_prints();
+        return () => {
+            print_watcher_ref.current?.unsubscribe?.();
+            print_watcher_ref.current = undefined;
+        };
+    }, [setup_track_prints]);
 
     useEffect(() => {
         setLastButtonHandler(set_id ? exit_button_handler : add_button_handler);
