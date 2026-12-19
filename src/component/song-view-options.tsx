@@ -60,6 +60,7 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
             onClose={onClose}
             slotProps={{
                 root: { sx: (theme) => ({ zIndex: theme.zIndex.modal + 2 }) },
+                backdrop: { className: 'song-view-options-backdrop' },
                 paper: {
                     id: 'song-view-options',
                     className: 'song-view-options-drawer',

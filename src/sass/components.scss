@@ -1655,6 +1655,10 @@ html.presentation-active {
 }
 
 // song-view-options.tsx
+.MuiBackdrop-root.song-view-options-backdrop {
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
 .MuiDrawer-paper.song-view-options-drawer {
     width: 320px;
     max-width: 100vw;
