@@ -29,17 +29,15 @@ export async function getDbLangs({
 
         if ('onLine' in navigator && !navigator.onLine) return Promise.reject();
 
-        const ret: DbLangEntry[] = [];
-        for (const [code, info] of Object.entries(available_langs)) {
-            ret.push({
+        return Promise.all(
+            Object.entries(available_langs).map(async ([code, info]): Promise<DbLangEntry> => ({
                 code: code as DBLangCode,
                 position: 'bottom',
                 selected: false,
                 count: info.count,
                 unidecoded: await unidecode(lang_name(code).toLowerCase()),
-            });
-        }
-        return ret;
+            })),
+        );
     }
 
     const defaults: Set<DBLangCode> = new Set(get_default_db_languages());

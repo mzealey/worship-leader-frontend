@@ -927,6 +927,72 @@
 .db-langs-selector {
     width: 100%;
 
+    .lang-selector-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .lang-selector-button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 4px 48px 4px 16px;
+        border: 0;
+        background: none;
+        color: var(--mui-palette-text-primary);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--mui-palette-action-hover);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--mui-palette-primary-main);
+            outline-offset: -2px;
+        }
+    }
+
+    .lang-selector-icon {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        width: 36px;
+        padding: 9px 0;
+    }
+
+    .lang-selector-checkbox {
+        width: 20.5625px;
+        height: 20.5625px;
+        margin-left: -3px;
+        flex-shrink: 0;
+        fill: var(--mui-palette-text-secondary);
+    }
+
+    .lang-selector-button[aria-checked='true'] .lang-selector-checkbox {
+        fill: var(--mui-palette-primary-main);
+    }
+
+    .lang-selector-label {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 12px;
+        line-height: 1.43;
+    }
+
+    .lang-selector-count {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
     .db-langs-loading {
         display: flex;
         align-items: center;

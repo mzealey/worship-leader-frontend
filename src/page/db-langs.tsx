@@ -1,20 +1,8 @@
 import { t } from '@lingui/core/macro';
-import {
-    Alert,
-    Button,
-    CircularProgress,
-    LinearProgress,
-    List,
-    ListItem,
-    ListItemButton,
-    ListItemIcon,
-    ListItemText,
-    ListSubheader,
-    TextField,
-} from '@mui/material';
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { Alert, Button, CircularProgress, LinearProgress, List, ListItem, ListSubheader, TextField } from '@mui/material';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { AppDialog } from '../component/app-dialog';
-import { ListCheckbox, ThinPage } from '../component/basic';
+import { ThinPage } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
 import { TopBar } from '../component/top-bar';
 import { DB_AVAILABLE } from '../db';
@@ -32,34 +20,33 @@ interface LangSelectorProps {
     code: DBLangCode;
     content: string;
     count: number;
-    defaultValue: boolean;
+    selected: boolean;
     onChange: (code: DBLangCode, selected: boolean) => void;
 }
 
-const LangSelector = ({ code, content, count, defaultValue, onChange }: LangSelectorProps) => {
-    const [selected, setSelected] = useState(false);
+const CHECKBOX_CHECKED_PATH =
+    'M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.89 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z';
+const CHECKBOX_UNCHECKED_PATH = 'M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z';
 
-    useEffect(() => {
-        setSelected(defaultValue);
-    }, [defaultValue]);
-
-    const toggleLang = () => {
-        const newSelected = !selected;
-        setSelected(newSelected);
-        onChange(code, newSelected);
-    };
+// Lightweight row: this list can contain ~100 languages and MUI's ListItem/
+// Checkbox components made the initial render slow enough to block scrolling.
+const LangSelector = memo(function LangSelector({ code, content, count, selected, onChange }: LangSelectorProps) {
+    const toggleLang = () => onChange(code, !selected);
 
     return (
-        <ListItem disablePadding secondaryAction={count}>
-            <ListItemButton onClick={toggleLang}>
-                <ListItemIcon>
-                    <ListCheckbox checked={!!selected} />
-                </ListItemIcon>
-                <ListItemText primary={content} />
-            </ListItemButton>
-        </ListItem>
+        <li className="lang-selector-item">
+            <button type="button" role="checkbox" aria-checked={selected} className="lang-selector-button" onClick={toggleLang}>
+                <span className="lang-selector-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" className="lang-selector-checkbox" focusable="false">
+                        <path d={selected ? CHECKBOX_CHECKED_PATH : CHECKBOX_UNCHECKED_PATH} />
+                    </svg>
+                </span>
+                <span className="lang-selector-label">{content}</span>
+            </button>
+            <span className="lang-selector-count">{count}</span>
+        </li>
     );
-};
+});
 
 function LanguageSelectorGroup({
     entries,
@@ -73,14 +60,7 @@ function LanguageSelectorGroup({
     return (
         <>
             {entries.map((l) => (
-                <LangSelector
-                    key={l.code}
-                    code={l.code}
-                    content={lang_name(l.code)}
-                    count={l.count}
-                    defaultValue={selectedLangs.has(l.code)}
-                    onChange={onChange}
-                />
+                <LangSelector key={l.code} code={l.code} content={lang_name(l.code)} count={l.count} selected={selectedLangs.has(l.code)} onChange={onChange} />
             ))}
         </>
     );
@@ -93,7 +73,7 @@ const DbLanguageSelectorInner = ({
 }: {
     all_langs: DbLangEntry[];
     selectedLangs: Set<DBLangCode>;
-    setSelectedLangs: (selectedLangs: Set<DBLangCode>) => void;
+    setSelectedLangs: Dispatch<SetStateAction<Set<DBLangCode>>>;
 }) => {
     const [filterText, setFilterText] = useState('');
     // Use deferred value to debounce the filter and avoid blocking typing
@@ -105,12 +85,18 @@ const DbLanguageSelectorInner = ({
         }
     }, [all_langs, setSelectedLangs]);
 
-    const updateSelectedLangs = (code: DBLangCode, val: boolean) => {
-        const newSelectedLangs = new Set(selectedLangs);
-        if (val) newSelectedLangs.add(code);
-        else newSelectedLangs.delete(code);
-        setSelectedLangs(newSelectedLangs);
-    };
+    const updateSelectedLangs = useCallback(
+        (code: DBLangCode, val: boolean) => {
+            setSelectedLangs((prev) => {
+                if (prev.has(code) === val) return prev;
+                const newSelectedLangs = new Set(prev);
+                if (val) newSelectedLangs.add(code);
+                else newSelectedLangs.delete(code);
+                return newSelectedLangs;
+            });
+        },
+        [setSelectedLangs],
+    );
 
     const sortedLangs = useMemo(() => {
         if (!all_langs?.length) return [];
@@ -167,7 +153,7 @@ function DbLanguageSelector({
 }: {
     alreadySetup: boolean;
     selectedLangs: Set<DBLangCode>;
-    setSelectedLangs: (selectedLangs: Set<DBLangCode>) => void;
+    setSelectedLangs: Dispatch<SetStateAction<Set<DBLangCode>>>;
 }) {
     const { appLang } = useAppLang();
     const [attempt, setAttempt] = useState(0);
