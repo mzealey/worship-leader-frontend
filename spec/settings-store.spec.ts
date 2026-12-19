@@ -117,6 +117,24 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('song-zoom')).toBe('large');
         });
 
+        it('drops obsolete JQM transitions setting during migration', async function () {
+            persistentStorage.set('setting-transitions', 'true');
+            persistentStorage.set('setting-song-zoom', 'large');
+
+            vi.resetModules();
+            vi.doMock('../src/splash-util.es5', () => ({
+                is_bot: () => false,
+            }));
+            vi.doMock('../src/util', () => ({
+                is_cordova: () => false,
+            }));
+
+            const freshMod = await import('../src/settings-store');
+
+            expect(freshMod.getSetting('song-zoom')).toBe('large');
+            expect(persistentStorage.get('setting-transitions')).toBeUndefined();
+        });
+
         it('handles malformed boolean values', async function () {
             persistentStorage.set('setting-display-chords', 'invalid');
 

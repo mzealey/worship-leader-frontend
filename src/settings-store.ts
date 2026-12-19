@@ -55,6 +55,10 @@ function migrateFromPersistentStorage(): Settings {
     };
 
     // Migrate each setting from persistentStorage
+    // Remove JQM-only settings that are obsolete in the React app. Page
+    // transitions were controlled by JQM and have no React equivalent.
+    persistentStorage.remove('setting-transitions');
+
     for (const setting of Object.keys(default_settings) as Array<keyof Settings>) {
         const storageKey = setting === 'observe-copyright' ? setting : `setting-${setting}`;
         const storedValue = persistentStorage.get(storageKey);
