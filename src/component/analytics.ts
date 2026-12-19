@@ -6,6 +6,23 @@ import { BUILD_TYPE, DEBUG } from '../globals';
 type TrackerProps = PropsWithChildren<unknown>;
 type GaArgs = unknown[];
 
+// Map React routes to the page paths used by the old JQM app so existing
+// analytics reports keep the same page dimensions.
+export function get_analytics_path(pathname: string): string {
+    if (pathname === '/' || pathname === '' || pathname === '/page-list') return '/page-list';
+
+    const song_match = pathname.match(/^\/song\/(\d+)(?:\/\d+)?$/);
+    if (song_match) return `/songinfo/${song_match[1]}`;
+
+    if (pathname === '/settings') return '/page-settings';
+    if (pathname === '/set-list') return '/page-set-list';
+    if (/^\/set-view\/\d+$/.test(pathname)) return '/page-set-view';
+    if (/^\/print-songbook\/\d+$/.test(pathname)) return '/page-print-songbook';
+    if (pathname === '/add-song' || /^\/edit-song\/\d+$/.test(pathname)) return '/page-edit-textarea';
+
+    return pathname;
+}
+
 let _GATracker: (props: TrackerProps) => ReactNode;
 if (BUILD_TYPE == 'www') {
     delete window.ga; // in case has already been polluted by something
@@ -14,6 +31,7 @@ if (BUILD_TYPE == 'www') {
         const location = useLocation();
         const gaRef = useRef<((...args: GaArgs) => void) | null>(() => {});
         const lastLocationRef = useRef<string | null>(null);
+        const analytics_path = get_analytics_path(location.pathname);
 
         const sendLocation = (path: string) => {
             lastLocationRef.current = path;
@@ -52,7 +70,7 @@ if (BUILD_TYPE == 'www') {
 
             gaRef.current = window.ga;
             gaRef.current?.('create', 'UA-104898800-1', 'auto');
-            sendLocation(location.pathname);
+            sendLocation(analytics_path);
         };
 
         const loadGARef = useRef(loadGA);
@@ -64,10 +82,10 @@ if (BUILD_TYPE == 'www') {
         }, []);
 
         useEffect(() => {
-            if (lastLocationRef.current !== location.pathname) {
-                sendLocation(location.pathname);
+            if (lastLocationRef.current !== analytics_path) {
+                sendLocation(analytics_path);
             }
-        }, [location]);
+        }, [analytics_path]);
 
         return children ?? null;
     };
