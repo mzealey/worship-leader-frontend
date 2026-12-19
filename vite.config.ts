@@ -314,5 +314,24 @@ export default defineConfig(({ command, mode }) => {
         );
     }
 
+    // Guard against Jinja syntax from the live/song template leaking into normal HTML output for any build type.
+    config.plugins.push({
+        name: 'check-no-jinja-leak',
+        apply: 'build',
+        enforce: 'post',
+        generateBundle(_options, bundle) {
+            for (const [fileName, output] of Object.entries(bundle)) {
+                if (output.type !== 'asset' || !/\.html?$/i.test(fileName)) continue;
+                if (/(^|\/)song_templ\.j2(\.html)?$/.test(fileName)) continue;
+                const source = typeof output.source === 'string' ? output.source : Buffer.from(output.source).toString('utf8');
+                const match = /\{\{|\{%|\{#/.exec(source);
+                if (match) {
+                    const line = source.slice(0, match.index).split('\n').length;
+                    throw new Error(`Jinja template syntax "${match[0]}" leaked into ${fileName} (line ${line})`);
+                }
+            }
+        },
+    });
+
     return config;
 });
