@@ -56,7 +56,7 @@ interface PresentationRequest {
 interface PresentationSession extends EventTarget {
     state: string;
     onstatechange: ((this: PresentationSession, ev: Event) => any) | null;
-    onmessage: ((this: PresentationSession, ev: MessageEvent) => any) | null;
+    onmessage: ((this: PresentationSession, msg: string) => any) | null;
     close(): void;
     terminate(): void;
     send(data: string): void;
@@ -78,6 +78,7 @@ export abstract class PresentationCommon {
 
     set_cast_availability(val: boolean) {
         this.cast_available = val;
+        useCast.setState({ available: val });
         send_available_event(val ? 1 : 0);
         this.subject.next({ cast_available: val });
         console.log('cast available', this.cast_available);
@@ -85,6 +86,7 @@ export abstract class PresentationCommon {
 
     handle_connect() {
         this.cast_active = true;
+        useCast.setState({ active: true });
         send_active_event(1);
         this.subject.next({ cast_active: true });
     }
@@ -93,6 +95,7 @@ export abstract class PresentationCommon {
         this._connection = null;
         this.connection_had_msg = false;
         this.cast_active = false;
+        useCast.setState({ active: false });
         send_active_event(0);
         this.subject.next({ cast_active: false });
     }
@@ -217,7 +220,7 @@ class PresentationCordova extends PresentationCommon {
         const c = (this._connection = (
             navigator as unknown as { presentation: { requestSession: (url: string) => PresentationSession } }
         ).presentation.requestSession('presentor.html') as PresentationSession);
-        c.onmessage = (msg: MessageEvent) => this.handle_message(msg.data);
+        c.onmessage = (msg: string) => this.handle_message(msg);
         c.onstatechange = () => {
             if (c.state == 'connected') this.handle_connect();
             else if (c.state == 'disconnected') this.handle_close();

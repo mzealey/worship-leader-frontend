@@ -12,6 +12,7 @@ import { NotificationWidget } from './component/notification';
 import { ThemeApp } from './component/theme';
 import { cordova_setup } from './cordova-setup';
 import { init_db } from './db-init';
+import { get_presentation } from './dual-present';
 import { setup_feedback_sender } from './feedback-sender';
 import { persistentStorage } from './persistent-storage.es5';
 import { load_song_languages } from './song-languages';
@@ -39,6 +40,14 @@ function main_setup() {
 
         // Set up some other services
         setup_feedback_sender,
+
+        // Initialise casting/presentation early so cast availability is known
+        // before the settings/song pages render.
+        () => {
+            void get_presentation().catch((e) => {
+                if (DEBUG) console.warn('presentation init failed', e);
+            });
+        },
 
         // Any other fns that need calling
         setup_abc2svg,
