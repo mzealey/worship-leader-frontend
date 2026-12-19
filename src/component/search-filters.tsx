@@ -40,21 +40,25 @@ const TagsButtonGroup = ({
     onOpen: () => void;
     onClear: () => void;
     dialog: ReactNode;
-}) => (
-    <>
-        <ButtonGroup variant="text">
-            <Button sx={(theme) => ({ color: theme.palette.text.link, flexGrow: 1 })} onClick={onOpen}>
-                {text}
-            </Button>
-            {hasSelection ? (
-                <Button sx={(theme) => ({ color: theme.palette.text.link })} onClick={onClear}>
-                    <Icon.Clear />
+}) => {
+    const { t } = useTranslation();
+
+    return (
+        <>
+            <ButtonGroup variant="text">
+                <Button sx={(theme) => ({ color: theme.palette.text.link, flexGrow: 1 })} onClick={onOpen}>
+                    {text}
                 </Button>
-            ) : null}
-        </ButtonGroup>
-        {dialog}
-    </>
-);
+                {hasSelection ? (
+                    <Button aria-label={t('clear_text')} title={t('clear_text')} sx={(theme) => ({ color: theme.palette.text.link })} onClick={onClear}>
+                        <Icon.Clear />
+                    </Button>
+                ) : null}
+            </ButtonGroup>
+            {dialog}
+        </>
+    );
+};
 
 // Define the props that can be passed to SearchFilters from outside
 export interface SearchFiltersProps {
