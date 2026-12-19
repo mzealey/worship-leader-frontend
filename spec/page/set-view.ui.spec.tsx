@@ -1,9 +1,12 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 import { renderWithRouter } from '../helpers/render';
 
 let PageSetView: typeof import('../../src/page/set-view').PageSetView;
+let dbType = 'offline';
+let getSetMock: ReturnType<typeof vi.fn>;
+let getSongsDetailsMock: ReturnType<typeof vi.fn>;
 
 describe('PageSetView', () => {
     const mockSongs = ['not_loaded' in {} ? null : { id: 10, title: 'Song 1' }, { id: 20, title: 'Song 2' }].filter(Boolean);
@@ -11,25 +14,31 @@ describe('PageSetView', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        dbType = 'offline';
+        getSongsDetailsMock = vi.fn().mockResolvedValue(mockSongs);
+        getSetMock = vi.fn().mockResolvedValue({
+            id: 1,
+            name: 'My Set',
+            songs: [],
+            ro: 0,
+            uuid: 'set-uuid',
+            total_songs: 2,
+        });
 
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
-                get_songs: vi.fn().mockResolvedValue(mockSongs),
+                get_songs: getSongsDetailsMock,
             }),
-            DB_AVAILABLE: Promise.resolve({}),
+            DB_AVAILABLE: Promise.resolve({
+                type: () => dbType,
+            }),
+            on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
         }));
         vi.doMock('../../src/set-db', () => ({
             SET_DB: {
                 get_songs: vi.fn(() => [{ song_id: 10 }, { song_id: 20 }]),
-                get_set: vi.fn().mockResolvedValue({
-                    id: 1,
-                    name: 'My Set',
-                    songs: [],
-                    ro: 0,
-                    uuid: 'set-uuid',
-                    total_songs: 2,
-                }),
+                get_set: getSetMock,
                 remove_song_from_set: vi.fn().mockResolvedValue(undefined),
                 reorder_set_songs: vi.fn().mockResolvedValue(undefined),
                 update_set_db_order: vi.fn(),
@@ -58,7 +67,7 @@ describe('PageSetView', () => {
         vi.doMock('../../src/component/song-list', () => ({
             SongListLink: ({ song, children }: any) => (
                 <div data-testid={`song-link-${song?.id || 'x'}`}>
-                    {song?.title || 'no title'}
+                    {song?.title || (song?.not_loaded ? 'unknown song' : 'no title')}
                     {children}
                 </div>
             ),
@@ -120,5 +129,43 @@ describe('PageSetView', () => {
 
         await screen.findByText('Print Songbook');
         expect(screen.getByText('Share')).toBeInTheDocument();
+    });
+
+    it('shows a loading spinner while loading the set', () => {
+        const { container } = renderWithRouter(<PageSetView set_id={1} />);
+
+        expect(container.querySelector('.MuiCircularProgress-root')).toBeInTheDocument();
+    });
+
+    it('shows an error and retries when the set fails to load', async () => {
+        getSetMock.mockRejectedValueOnce(undefined);
+        renderWithRouter(<PageSetView set_id={1} />);
+
+        expect(await screen.findByText('Database update failed, please check your internet connection')).toBeInTheDocument();
+        fireEvent.click(screen.getByText('Retry'));
+
+        await waitFor(() => {
+            expect(screen.getByText('Set: My Set')).toBeInTheDocument();
+        });
+        expect(getSetMock).toHaveBeenCalledTimes(2);
+    });
+
+    it('renders missing songs as unknown rows instead of dropping them', async () => {
+        getSongsDetailsMock.mockResolvedValue([
+            { id: 10, title: 'Song 1' },
+            { id: 30, not_loaded: 1 },
+        ]);
+        renderWithRouter(<PageSetView set_id={1} />);
+
+        expect(await screen.findByTestId('song-link-30')).toBeInTheDocument();
+        expect(screen.getByText('unknown song')).toBeInTheDocument();
+    });
+
+    it('hides the print songbook button when using the online database', async () => {
+        dbType = 'online';
+        renderWithRouter(<PageSetView set_id={1} />);
+
+        await screen.findByText('Share');
+        expect(screen.queryByText('Print Songbook')).toBeNull();
     });
 });

@@ -95,13 +95,22 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
 
     if ('not_loaded' in song && song.not_loaded) {
         return (
-            <ListItemText
-                primary={
-                    <TextDirection lang={appLang}>
-                        ${t('unknown-song')} (i${song.id})
-                    </TextDirection>
-                }
-            />
+            <Fragment>
+                <ListItemText
+                    primary={
+                        <TextDirection lang={appLang}>
+                            {t('unknown-song')} (i{song.id})
+                        </TextDirection>
+                    }
+                />
+                {children ? (
+                    <ListItemSecondaryAction sx={secondaryActionSx}>
+                        <Box component="span" sx={childrenBoxSx}>
+                            {children}
+                        </Box>
+                    </ListItemSecondaryAction>
+                ) : null}
+            </Fragment>
         );
     }
 
@@ -178,7 +187,7 @@ interface SongListLinkProps {
     withStripe?: boolean;
     realRef?: React.Ref<any>;
     prefix?: React.ReactNode;
-    song: SongShortData | RelatedSong;
+    song: MaybeLoadedSong | RelatedSong;
     is_active?: boolean;
     children?: React.ReactNode;
     set_id?: number;

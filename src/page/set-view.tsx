@@ -2,7 +2,7 @@ import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSens
 import { restrictToVerticalAxis, restrictToWindowEdges } from '@dnd-kit/modifiers';
 import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { CircularProgress, IconButton, List } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, IconButton, List } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ImageButton } from '../component/basic';
@@ -10,7 +10,7 @@ import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { SongListLink } from '../component/song-list';
 import { TopBar } from '../component/top-bar';
-import { DB } from '../db';
+import { DB, DB_AVAILABLE, on_db_change } from '../db';
 import { useTranslation } from '../langpack';
 import { on_set_db_update, SET_DB, type SetEntry } from '../set-db';
 import { generate_set_share_link } from '../set-utils';
@@ -35,9 +35,6 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem }: SongListSortab
         transform: CSS.Transform.toString(transform),
         transition,
     };
-
-    // Don't render if song not loaded
-    if ('not_loaded' in song) return null;
 
     return (
         <div ref={setNodeRef} style={style}>
@@ -127,36 +124,46 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [songs, setSongs] = useState<MaybeLoadedSong[]>([]);
-    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [loadError, setLoadError] = useState<boolean>(false);
     const [set, setSet] = useState<SetEntry | null>(null);
     const [shareSetDialog, setShareSetDialog] = useState<boolean>(false);
     const [shareSetLink, setShareSetLink] = useState<string | null>(null);
+    const [canPrint, setCanPrint] = useState<boolean>(false);
 
     const do_update = useCallback(
         async (show_loading: boolean) => {
-            const songsList = SET_DB.get_songs(set_id);
-            const order: Record<number, number> = {};
-            songsList.forEach((s, idx) => {
-                order[s.song_id] = idx;
-            });
-
-            // Load song details for the set and then sort them according to the requested order
-            const song_promise = DB.then((db) =>
-                db.get_songs(
-                    songsList.map((s) => s.song_id),
-                    true,
-                    true,
-                ),
-            ).then((songsResult) => songsResult.sort((a, b) => order[a.id] - order[b.id]));
-
             if (show_loading) {
                 setIsLoading(true);
+                setLoadError(false);
             }
 
-            const [songsResult, setResult] = await Promise.all([song_promise, SET_DB.get_set(set_id)]);
-            setSongs(songsResult);
-            setSet(setResult);
-            setIsLoading(false);
+            try {
+                const songsList = SET_DB.get_songs(set_id);
+                const order: Record<number, number> = {};
+                songsList.forEach((s, idx) => {
+                    order[s.song_id] = idx;
+                });
+
+                // Load song details for the set and then sort them according to the requested order
+                const song_promise = DB.then((db) =>
+                    db.get_songs(
+                        songsList.map((s) => s.song_id),
+                        true,
+                        true,
+                    ),
+                ).then((songsResult) => songsResult.sort((a, b) => order[a.id] - order[b.id]));
+
+                const [songsResult, setResult] = await Promise.all([song_promise, SET_DB.get_set(set_id)]);
+                setSongs(songsResult);
+                setSet(setResult);
+                setLoadError(false);
+            } catch (e) {
+                console.error('Failed to load set', set_id, e);
+                setLoadError(true);
+            } finally {
+                setIsLoading(false);
+            }
         },
         [set_id],
     );
@@ -170,6 +177,24 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
         };
     }, [set_id, do_update]);
 
+    useEffect(() => {
+        let cancelled = false;
+        const checkDbType = () => {
+            DB_AVAILABLE.then((db) => {
+                if (!cancelled) setCanPrint(db.type() === 'offline');
+            }).catch(() => {
+                if (!cancelled) setCanPrint(false);
+            });
+        };
+        checkDbType();
+        const subscription = on_db_change.subscribe(checkDbType);
+
+        return () => {
+            cancelled = true;
+            subscription.unsubscribe();
+        };
+    }, []);
+
     const shareSet = () => {
         if (!set) return;
         if (set.live) {
@@ -180,7 +205,30 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
     };
 
     if (!set) {
-        return null;
+        return (
+            <div>
+                <TopBar
+                    before={
+                        <IconButton nativeButton={false} color="inherit" title={t('back')} component={Link} to="/set-list" size="large">
+                            <Icon.Back />
+                        </IconButton>
+                    }
+                    title={t('set_title')}
+                />
+                {isLoading ? (
+                    <Box sx={{ display: 'flex', justifyContent: 'center', p: 3 }}>
+                        <CircularProgress />
+                    </Box>
+                ) : loadError ? (
+                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', p: 2, gap: 2 }}>
+                        <Alert severity="error">{t('dbreload_failed')}</Alert>
+                        <Button variant="contained" onClick={() => do_update(true)}>
+                            {t('retry')}
+                        </Button>
+                    </Box>
+                ) : null}
+            </div>
+        );
     }
 
     return (
@@ -194,9 +242,11 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
                 documentTitle={set.name}
                 title={t(set.live ? 'set_title_live' : 'set_title') + ': ' + set.name}
             >
-                <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
-                    {t('print-songbook')}
-                </ImageButton>
+                {canPrint ? (
+                    <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
+                        {t('print-songbook')}
+                    </ImageButton>
+                ) : null}
                 <ImageButton icon={Icon.Share} onClick={shareSet}>
                     {t('sharebtn')}
                 </ImageButton>

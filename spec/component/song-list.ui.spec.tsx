@@ -128,6 +128,17 @@ describe('song-list', () => {
             expect(listItem).toBeInTheDocument();
         });
 
+        it('renders unknown songs with a readable label and actions', () => {
+            renderWithRouter(
+                <SongListLink song={{ id: 30, not_loaded: 1 } as any}>
+                    <span data-testid="extra-action" />
+                </SongListLink>,
+            );
+
+            expect(screen.getByText('Song not available - connect to internet to try again? (i30)')).toBeInTheDocument();
+            expect(screen.getByTestId('extra-action')).toBeInTheDocument();
+        });
+
         it('renders with stripe class', () => {
             const song = { id: 1, title: 'Test', lang: 'en' } as any;
             renderWithRouter(<SongListLink withStripe song={song} />);
