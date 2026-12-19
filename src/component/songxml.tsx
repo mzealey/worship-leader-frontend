@@ -14,15 +14,6 @@ import type { TransposeDetails } from '../transpose-details';
 import { is_rtl, is_vertical_lang } from '../util';
 import { ChordPopup } from './chordpopup';
 
-const ZOOM_LEVELS: Record<string, string> = {
-    vsmall: '100%',
-    small: '120%',
-    medium: '140%',
-    large: '180%',
-    xlarge: '240%',
-    xxlarge: '300%',
-};
-
 interface SelectedChord {
     chord: string;
     display_chord: string;
@@ -37,7 +28,7 @@ interface SongXMLContentProps {
     showFingering: boolean;
     showChords: boolean;
     inPresentation: boolean | undefined;
-    settingZoom: string;
+    settingZoom: number;
     onMouseOver: (e: MouseEvent<HTMLElement>) => void;
     onMouseOut: (e: MouseEvent<HTMLElement>) => void;
     songXMLRefCallback: (instance: HTMLDivElement | null) => void;
@@ -68,7 +59,7 @@ const SongXMLContent = memo(function SongXMLContent({
                     // Set the vertical-lr class if mongolian (traditional) and is the song block
                     is_vertical_lang(songLang) && 'vertical-lr vertical-lr-scroll',
                 )}
-                style={inPresentation ? undefined : { fontSize: settingZoom ? ZOOM_LEVELS[settingZoom] : undefined }}
+                style={inPresentation ? undefined : { fontSize: settingZoom ? `${settingZoom}%` : undefined }}
                 ref={songXMLRefCallback}
                 onMouseOver={onMouseOver}
                 onMouseOut={onMouseOut}
@@ -91,6 +82,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const [show_fingering] = useSetting('show-fingering');
     const [setting_zoom] = useSetting('song-zoom');
     const [chord_color] = useSetting('chord-color');
+    const [use_solfege] = useSetting('use-solfege');
     const [observe_copyright] = useSetting('observe-copyright');
 
     const [selected_chord, setSelectedChord] = useState<SelectedChord | undefined>(undefined);
@@ -105,10 +97,13 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const transWatcherRef = useRef<{ unsubscribe: () => void } | null>(null);
     const selectedChordRef = useRef<SelectedChord | undefined>(undefined);
 
-    const display_chord = useCallback((chord: string) => {
-        // Map # and &/b into sharp/flat symbols
-        return maybe_convert_solfege(chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F'));
-    }, []);
+    const display_chord = useCallback(
+        (chord: string) => {
+            // Map # and &/b into sharp/flat symbols
+            return maybe_convert_solfege(chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F'), use_solfege);
+        },
+        [use_solfege],
+    );
 
     const rerender = useCallback(() => {
         // Width of chords may have changed - re-do the space stuff
@@ -258,6 +253,11 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     useEffect(() => {
         refresh_songxml();
     }, [refresh_songxml]);
+
+    // Font size changes chord widths, so recalculate chord spacing for live preview
+    useEffect(() => {
+        if (show_chords) rerender();
+    }, [setting_zoom, show_chords, rerender]);
 
     // Update chords when content changes
     useEffect(() => {

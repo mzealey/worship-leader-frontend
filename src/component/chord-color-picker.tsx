@@ -56,6 +56,7 @@ export const ChordColorPicker = forwardRef<HTMLDivElement, ChordColorPickerProps
 ) {
     const handleClick = useCallback(
         (event: React.MouseEvent<HTMLElement>) => {
+            event.stopPropagation();
             onOpen(event.currentTarget);
         },
         [onOpen],

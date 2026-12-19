@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fr\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Fermer les options d'affichage"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Un agenda de Worship Leader"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Inclure les références bibliques"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Immense"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "En ligne : Toutes les langues (nécessite une connexion internet et est plus lent)"
 
@@ -60,6 +60,7 @@ msgstr "Impossible de changer la langue - vous n'êtes peut-être pas connecté 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Hors ligne : téléchargez les packs de langues pour une utilisation hors ligne"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Afficher côte à côte les chants traduits"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Traduction de"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Petit"
 
@@ -107,6 +107,7 @@ msgstr "Indication de mesure"
 msgid "Set List"
 msgstr "Liste des agendas"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Afficher le doigté des accords de guitare ?"
@@ -150,10 +151,6 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Nom"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Très grand"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "De quelle manière voulez-vous partager cela ?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Empêcher l'écran de s'éteindre pendant l'utilisation du programme"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Augmenter la taille de police"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Moyen"
 
@@ -316,6 +316,10 @@ msgstr "Thème"
 msgid "Language to use for text in the songbook"
 msgstr "Langue à utiliser pour le texte du recueil de chants"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Options d'affichage"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Taille du papier"
@@ -406,6 +410,10 @@ msgstr "Retour"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Il n'y a pas d'agenda pour le moment. Sélectionnez un chant et cliquez sur « Ajouter le chant à l'agenda » pour créer un agenda du même coup"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Options d'affichage"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Piste"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Imprimer le recueil de chants"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Grand"
 
@@ -555,6 +562,10 @@ msgstr "Autres langues"
 msgid "Tags"
 msgstr "Étiquettes"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Diminuer la taille de police"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Enregistrements instrumentaux"
@@ -605,6 +616,7 @@ msgstr "Chant non traduit"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Il n'y a aucun chant. Faites glisser un chant de la liste vers cette zone pour l'y ajouter."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Accords en Do Ré Mi ?"
@@ -614,6 +626,7 @@ msgstr "Accords en Do Ré Mi ?"
 msgid "A song from Worship Leader"
 msgstr "Un chant de Worship Leader"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Afficher les accords ?"
@@ -742,7 +755,7 @@ msgstr "Détails"
 msgid "Transpose by Semitones"
 msgstr "Transposer par demi-tons"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Taille de police des chants"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Afficher plus d'options de recherche"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Minuscule"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Mode sombre"
 
@@ -850,7 +859,7 @@ msgstr "Mode sombre"
 msgid "Index of Song Keys"
 msgstr "Index des tonalités des chants"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Couleur des accords"
 
@@ -862,6 +871,10 @@ msgstr "Référence biblique"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Partager l'agenda en cours"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Fermer"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

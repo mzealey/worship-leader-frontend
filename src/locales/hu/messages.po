@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Megjelenítési beállítások bezárása"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Egy Set a Worship Leader alkalmazásból"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Szentírási hivatkozások megjelenítése"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "XXL"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Online: az összes nyelv elérhető, de internet kapcsolat szükséges és így általában lassabb is"
 
@@ -60,6 +60,7 @@ msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs inte
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: nyelvi csomagok letöltése offline használathoz"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "A lefordított dalok egymás melletti, két hasábos megjelenítése"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Fordítás:"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Kicsi"
 
@@ -107,6 +107,7 @@ msgstr "Ütemjelzés"
 msgid "Set List"
 msgstr "Set lista"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Akkord ujjrendjének mutatása (gitárra)"
@@ -150,10 +151,6 @@ msgstr "Szó"
 msgid "Name"
 msgstr "Név"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "XL"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Hogyan szeretnéd megosztani?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Képernyő kikapcsolásának megakadályozása, amíg a program fut"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Betűméret növelése"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Közepes"
 
@@ -316,6 +316,10 @@ msgstr "Téma"
 msgid "Language to use for text in the songbook"
 msgstr "A dalos könyv szövegének nyelve"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Megjelenítési beállítások"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Papírméret"
@@ -406,6 +410,10 @@ msgstr "Vissza"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Még nincs egy Set sem létrehozva. Válassz egy dalt és nyomd meg a \"Dal hozzáadása Set-hez\" gombot."
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Megjelenítési beállítások"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Szám"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Dalos könyv nyomtatása"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Nagy"
 
@@ -555,6 +562,10 @@ msgstr "Egyéb nyelvek"
 msgid "Tags"
 msgstr "Címkék"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Betűméret csökkentése"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Hangszeres felvételek"
@@ -605,6 +616,7 @@ msgstr "Eredeti nyelvű (nem fordítás)"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Jelenleg nincs dal a könyvben. Kérlek, húzz ide egy dalt a listából a hozzáadáshoz."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
@@ -614,6 +626,7 @@ msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 msgid "A song from Worship Leader"
 msgstr "Egy dal a Worship Leader alkalmazásból"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordok megjelenítése?"
@@ -742,7 +755,7 @@ msgstr "Részletek"
 msgid "Transpose by Semitones"
 msgstr "Transzponálás (félhangonként)"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Dalszöveg betűmérete"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "További keresési lehetőségek megjelenítése"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Nagyon kicsi"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Sötét mód"
 
@@ -850,7 +859,7 @@ msgstr "Sötét mód"
 msgid "Index of Song Keys"
 msgstr "Hangnemek jegyzéke"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Akkord színe"
 
@@ -862,6 +871,10 @@ msgstr "Szentírási hivatkozás"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Élő Set megosztása"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Bezárás"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

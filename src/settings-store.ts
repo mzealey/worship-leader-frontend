@@ -5,6 +5,34 @@ import { persistentStorage } from './persistent-storage.es5';
 import { is_bot } from './splash-util.es5';
 import { is_cordova } from './util';
 
+export const SONG_ZOOM_MIN = 60;
+export const SONG_ZOOM_MAX = 400;
+export const SONG_ZOOM_STEP = 10;
+export const SONG_ZOOM_DEFAULT = 140;
+
+const LEGACY_SONG_ZOOM_LEVELS: Record<string, number> = {
+    vsmall: 100,
+    small: 120,
+    medium: SONG_ZOOM_DEFAULT,
+    large: 180,
+    xlarge: 240,
+    xxlarge: 300,
+};
+
+export function normalize_song_zoom(value: unknown): number {
+    if (typeof value === 'number' && Number.isFinite(value)) {
+        return Math.min(SONG_ZOOM_MAX, Math.max(SONG_ZOOM_MIN, Math.round(value)));
+    }
+
+    if (typeof value === 'string') {
+        if (value in LEGACY_SONG_ZOOM_LEVELS) return LEGACY_SONG_ZOOM_LEVELS[value];
+        const parsed = Number(value);
+        if (Number.isFinite(parsed)) return Math.min(SONG_ZOOM_MAX, Math.max(SONG_ZOOM_MIN, Math.round(parsed)));
+    }
+
+    return SONG_ZOOM_DEFAULT;
+}
+
 export interface Settings {
     'chord-color': string;
     'display-chords': boolean;
@@ -13,7 +41,7 @@ export interface Settings {
     'observe-copyright': boolean;
     'show-fingering': boolean;
     'show-key-in-list'?: boolean;
-    'song-zoom': 'vsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge';
+    'song-zoom': number;
     'use-solfege': boolean;
     lang?: string;
     poweron: boolean;
@@ -28,7 +56,7 @@ const default_settings: Settings = {
     'hide-toolbar-btn': false,
     'observe-copyright': BUILD_TYPE == 'www' ? false : true,
     'show-fingering': true,
-    'song-zoom': 'medium',
+    'song-zoom': SONG_ZOOM_DEFAULT,
     'use-solfege': false,
     poweron: false,
     sidebyside: false,
@@ -70,6 +98,8 @@ function migrateFromPersistentStorage(): Settings {
             if (typeof defaultValue === 'boolean') {
                 const coerced = coerceBoolean(storedValue);
                 if (coerced !== undefined) setMigratedValue(setting, coerced as Settings[typeof setting]);
+            } else if (setting === 'song-zoom') {
+                setMigratedValue(setting, normalize_song_zoom(storedValue));
             } else {
                 // For string types, trust the stored value (Zustand will validate on load)
                 setMigratedValue(setting, storedValue as Settings[typeof setting]);
@@ -119,6 +149,20 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
+            version: 1,
+            migrate: (persistedState: unknown) => {
+                const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
+                const persistedSettings = state?.settings;
+                if (!persistedSettings) return { settings: default_settings };
+
+                return {
+                    settings: {
+                        ...default_settings,
+                        ...persistedSettings,
+                        'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
+                    },
+                };
+            },
         },
     ),
 );

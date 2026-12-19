@@ -12,7 +12,7 @@ const _genMDIIcon = (path: string, default_props: Partial<SvgIconProps> = {}) =>
 };
 
 //export { default as ArrowDropDown } from '@mui/icons-material/ArrowDropDown';
-export { default as NewSong } from '@mui/icons-material/Add';
+export { default as Add, default as NewSong } from '@mui/icons-material/Add';
 export { default as Back, default as ScrollLeft } from '@mui/icons-material/ArrowBack';
 export { default as ScrollDown } from '@mui/icons-material/ArrowDownward';
 export { default as ScrollRight } from '@mui/icons-material/ArrowForward';
@@ -40,12 +40,14 @@ export { default as Set } from '@mui/icons-material/PlaylistPlay';
 export { default as Print } from '@mui/icons-material/Print';
 export { default as SetList } from '@mui/icons-material/QueueMusic';
 export { default as ReloadSong } from '@mui/icons-material/Refresh';
+export { default as Remove } from '@mui/icons-material/Remove';
 export { default as LiveSet } from '@mui/icons-material/RssFeed';
 export { default as PresentCast } from '@mui/icons-material/ScreenShare';
 export { default as List, default as Search } from '@mui/icons-material/Search';
 export { default as Settings } from '@mui/icons-material/Settings';
 export { default as Share } from '@mui/icons-material/Share';
 export { default as SwapSec } from '@mui/icons-material/SwapHorizontalCircle';
+export { default as Tune } from '@mui/icons-material/Tune';
 export { default as UnblankScreen } from '@mui/icons-material/Videocam';
 export { default as ZoomIn } from '@mui/icons-material/ZoomIn';
 export { default as ZoomOut } from '@mui/icons-material/ZoomOut';

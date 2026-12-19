@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hy\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Փակել դիտման ընտրանքները"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Ցանկ Worship Leader-ից"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Ներառել Սուրբ Գրքի հղումները"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Շատ խոշոր"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Առցանց՝ բոլոր լեզուները, բայց պահանջում է ինտերնետ կապ և ավելի դանդաղ է"
 
@@ -60,6 +60,7 @@ msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետ
 msgid "Offline: Download language packs for offline usage"
 msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթներն անցանց օգտագործման համար"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Ցուցադրել թարգմանված երգերը կողք-կողքի"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Թարգմանությունը՝"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Փոքր"
 
@@ -107,6 +107,7 @@ msgstr "Չափի նշան"
 msgid "Set List"
 msgstr "Երգացանկ"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Ցույց տա՞լ ակորդների մատների դիրքը կիթառի համար։"
@@ -150,10 +151,6 @@ msgstr "Սոլ"
 msgid "Name"
 msgstr "Անուն"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Խոշոր"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Ինչպե՞ս եք ցանկանում կիսվել սրանով։"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Թույլ չտալ էկրանի անջատումը ծրագիրը օգտագործելիս"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Մեծացնել տառաչափը"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Միջին"
 
@@ -316,6 +316,10 @@ msgstr "Թեմա"
 msgid "Language to use for text in the songbook"
 msgstr "Երգարանի տեքստի լեզուն"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Դիտման ընտրանքներ"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Թղթի չափը"
@@ -406,6 +410,10 @@ msgstr "Հետ"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Դուք դեռ ցանկեր չունեք։ Ընտրեք երգ և սեղմեք «Ավելացնել երգը ցանկում»՝ ցանկ ստեղծելու համար"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Դիտման ընտրանքներ"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Համար"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Տպել երգարանը"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Մեծ"
 
@@ -555,6 +562,10 @@ msgstr "Այլ լեզուներ"
 msgid "Tags"
 msgstr "Պիտակներ"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Փոքրացնել տառաչափը"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Գործիքային ձայնագրություններ"
@@ -605,6 +616,7 @@ msgstr "Թարգմանություն չէ"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Ներկա պահին գրքում երգեր չկան։ Խնդրում ենք ցանկից երգը քաշել և գցել այս տարածք՝ այն ավելացնելու համար։"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
@@ -614,6 +626,7 @@ msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 msgid "A song from Worship Leader"
 msgstr "Երգ Worship Leader-ից"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Ցուցադրե՞լ ակորդները։"
@@ -742,7 +755,7 @@ msgstr "Մանրամասներ"
 msgid "Transpose by Semitones"
 msgstr "Տեղափոխել կիսատոններով"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Երգի տառաչափ"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Ցույց տալ որոնման լրացուցիչ ընտրանքները"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Շատ փոքր"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Մուգ ռեժիմ"
 
@@ -850,7 +859,7 @@ msgstr "Մուգ ռեժիմ"
 msgid "Index of Song Keys"
 msgstr "Երգերի տոնայնությունների ցանկ"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Ակորդների գույնը"
 
@@ -862,6 +871,10 @@ msgstr "Սուրբ Գրքի հղում"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Կիսվել կենդանի ցանկով"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Փակել"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

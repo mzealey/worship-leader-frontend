@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ky-CN\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "كورۉۉ پارامەترلەرىن جاپۇۇ"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "تابىنۇۇ لئدەرىنەن جىيناق"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "ىيىق جازماعا بولعون شئلتەمەلەردى قوشۇۇ"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "ەبەگەيسىز چوڭ"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "تىلدەردىن باردىعى، بئروق ىنتەرنەت بايلانىشىن تالاپ قىلات جانا جايىرااق ىشتەيت"
 
@@ -60,6 +60,7 @@ msgstr "تىلدى ۅزگۅرتۉۉگۅ مۉمكۉن ەمەس. ىنتەرنەت 
 msgid "Offline: Download language packs for offline usage"
 msgstr "جۉكتۅپ الۇۇ جانا وففلاين ىشتۅۅ ۉچۉن تىلدەردى تانداڭىز"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "قوتورۇلعان ىرلار قاتار تۉردۅ كۅرسۅتۉلسۉن"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "تۅمۅنكۉدۅن قوتورۇلعان"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "كىچىنە"
 
@@ -107,6 +107,7 @@ msgstr "ۅلچۅمدۉۉلۉك"
 msgid "Set List"
 msgstr "جىيناقتاردىن تىزمەسى"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "گىتارانىن اققورددورۇن قانتئپ باسۇۇنۇ كۅرسۅتۉلسۉنبۉ؟"
@@ -150,10 +151,6 @@ msgstr "سو"
 msgid "Name"
 msgstr "اتى"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "ابدان چوڭ"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "مۇنۇ مەنەن قانتئپ بۅلۉشۅيۉن دەپ جاتاسى�
 msgid "Don't allow screen to turn off while using program"
 msgstr "تىركەمەنى قولدونۇپ جاتقاندا ەكراندىن ۅچۉشۉنۅ ۇرۇقسات بەربۅۅ"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "شرئفت ۅلچۅمۉن چوڭويتۇۇ"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "ورتوچو"
 
@@ -316,6 +316,10 @@ msgstr "تەما"
 msgid "Language to use for text in the songbook"
 msgstr "ىر كىتەبىندە قولدونۇلا تۇرعان تىل"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "كورۉۉ پارامەترلەرى"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "قاعازدىن ۅلچۅمۉ"
@@ -406,6 +410,10 @@ msgstr "ارتقا"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "سىزدە ازىرىنچا ەچ قانداي جىيناق جوق، ىردى تانداپ، جىيناق جاراتىش ۉچۉن \"جىيناققا قوشۇۇ\" باسقىچىنا باسىڭىز"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "كورۉۉ پارامەترلەرى"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "ترەك"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "ىر كىتەبىن باسىپ چىعارۇۇ"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "چوڭ"
 
@@ -555,6 +562,10 @@ msgstr "باشقا تىلدەر"
 msgid "Tags"
 msgstr "بەلگىلەر"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "شرئفت ۅلچۅمۉن كىچىرەيتۉۉ"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "اسپاپتىق جازمالار"
@@ -605,6 +616,7 @@ msgstr "قوتورمو ەمەس"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "كىتەپتە ىر جوق. تىزمەدەن بۇل ايماققا ىردى تارتىپ قوشۇڭۇز."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "اققورددور سولفەدجئو تۉرۉندۅ (دو، رە، مى)؟"
@@ -614,6 +626,7 @@ msgstr "اققورددور سولفەدجئو تۉرۉندۅ (دو، رە، مى
 msgid "A song from Worship Leader"
 msgstr "تابىنۇۇ جەتەكچئسىنەن ىر"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "اققورددور كۅرسۅتۉلسۉنبۉ؟"
@@ -742,7 +755,7 @@ msgstr "جۅنۉندۅ ماالىمات"
 msgid "Transpose by Semitones"
 msgstr "جارىم توندورعو ترانسپوندوو"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "ىر شرئفتىنىن ۅلچۅمۉ"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "ىزدۅۅ ۉچۉن كۅبۉرۅۅك تەسكۅۅلۅردۉ كۅرسۅتۉۉ"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "ابدان كىچىنە"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "قاراڭعى ۉلگۉ"
 
@@ -850,7 +859,7 @@ msgstr "قاراڭعى ۉلگۉ"
 msgid "Index of Song Keys"
 msgstr "ىر توندۇۇلۇقتارىنىن ىندەكسى"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "اققورددوردۇن تۉسۉ"
 
@@ -862,6 +871,10 @@ msgstr "ىيىق جازماعا شئلتەمە"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "جاندۇۇ جىيناق مەنەن بۅلۉشۉۉ"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "جاپۇۇ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

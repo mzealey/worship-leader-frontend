@@ -40,7 +40,7 @@ describe('settings-store', function () {
             expect(settings['hide-toolbar-btn']).toBe(false);
             expect(settings['observe-copyright']).toBe(false);
             expect(settings['show-fingering']).toBe(true);
-            expect(settings['song-zoom']).toBe('medium');
+            expect(settings['song-zoom']).toBe(140);
             expect(settings['use-solfege']).toBe(false);
             expect(settings.poweron).toBe(false);
             expect(settings.sidebyside).toBe(false);
@@ -63,12 +63,12 @@ describe('settings-store', function () {
 
         it('updateSetting persists changes to storage', function () {
             const store = settingsStoreMod.useSettingsStore;
-            store.getState().updateSetting('song-zoom', 'large');
+            store.getState().updateSetting('song-zoom', 200);
 
             const stored = persistentStorage.get('settings-storage');
             expect(stored).toBeTruthy();
             const parsed = JSON.parse(stored!);
-            expect(parsed.state.settings['song-zoom']).toBe('large');
+            expect(parsed.state.settings['song-zoom']).toBe(200);
         });
     });
 
@@ -80,7 +80,7 @@ describe('settings-store', function () {
 
     describe('getSetting', function () {
         it('returns current setting value', function () {
-            expect(settingsStoreMod.getSetting('song-zoom')).toBe('medium');
+            expect(settingsStoreMod.getSetting('song-zoom')).toBe(140);
             expect(settingsStoreMod.getSetting('display-lyrics')).toBe(true);
             expect(settingsStoreMod.getSetting('theme')).toBe('');
         });
@@ -114,7 +114,7 @@ describe('settings-store', function () {
 
             expect(freshMod.getSetting('display-chords')).toBe(false);
             expect(freshMod.getSetting('display-lyrics')).toBe(true);
-            expect(freshMod.getSetting('song-zoom')).toBe('large');
+            expect(freshMod.getSetting('song-zoom')).toBe(180);
         });
 
         it('drops obsolete JQM transitions setting during migration', async function () {
@@ -131,8 +131,40 @@ describe('settings-store', function () {
 
             const freshMod = await import('../src/settings-store');
 
-            expect(freshMod.getSetting('song-zoom')).toBe('large');
+            expect(freshMod.getSetting('song-zoom')).toBe(180);
             expect(persistentStorage.get('setting-transitions')).toBeUndefined();
+        });
+
+        it('migrates legacy persisted song-zoom values', async function () {
+            persistentStorage.set(
+                'settings-storage',
+                JSON.stringify({
+                    state: { settings: { 'song-zoom': 'large', 'display-lyrics': false } },
+                    version: 0,
+                }),
+            );
+
+            vi.resetModules();
+            vi.doMock('../src/splash-util.es5', () => ({
+                is_bot: () => false,
+            }));
+            vi.doMock('../src/util', () => ({
+                is_cordova: () => false,
+            }));
+
+            const freshMod = await import('../src/settings-store');
+
+            expect(freshMod.getSetting('song-zoom')).toBe(180);
+            expect(freshMod.getSetting('display-lyrics')).toBe(false);
+        });
+
+        it('normalizes song-zoom values', function () {
+            expect(settingsStoreMod.normalize_song_zoom('vsmall')).toBe(100);
+            expect(settingsStoreMod.normalize_song_zoom('xxlarge')).toBe(300);
+            expect(settingsStoreMod.normalize_song_zoom('200')).toBe(200);
+            expect(settingsStoreMod.normalize_song_zoom(10)).toBe(60);
+            expect(settingsStoreMod.normalize_song_zoom(1000)).toBe(400);
+            expect(settingsStoreMod.normalize_song_zoom('invalid')).toBe(140);
         });
 
         it('handles malformed boolean values', async function () {

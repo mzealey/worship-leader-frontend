@@ -81,7 +81,8 @@
 }
 
 .word-with-chord {
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 .showchords .has-chords {
     line-height: 200%;

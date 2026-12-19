@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: uz-EN\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Ko'rish variantlarini yopish"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Worship Leaderdan to'plam"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Oyatlarga havolalarni kiritish"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Eng katta"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Onlayn: Barcha tillar, lekin internet ulanishini talab qiladi va sekinroq ishlaydi"
 
@@ -60,6 +60,7 @@ msgstr "Tilni o'zgartirishning imkoni yo'q - balki internetga ulanmagandirsiz?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Oflayn: Oflayn foydalanish uchun til paketlarini yuklab oling"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Tarjima qilingan qo'shiqlarni yonma-yon namoyish qilish"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Tarjimasi"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Kichkina"
 
@@ -107,6 +107,7 @@ msgstr "Vaqt imzosi"
 msgid "Set List"
 msgstr "To'plam ro'yxati"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Gitara uchun akkord barmoqlari ko'rsatilsinmi?"
@@ -150,10 +151,6 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Nom"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Juda katta"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Buni qanday ulashishni xohlaysiz?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Dastur ishlatayotganda ekran o'chishiga yo'l qo'ymaslik"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Shrift o'lchamini kattalashtirish"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "O'rta"
 
@@ -316,6 +316,10 @@ msgstr "Mavzu"
 msgid "Language to use for text in the songbook"
 msgstr "Qo'shiq kitobidagi matn tili"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Ko'rish variantlari"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Qog'oz o'lchami"
@@ -406,6 +410,10 @@ msgstr "Orqaga"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Sizda hali to'plamlar yo'q, to'plam yaratish uchun qo'shiqni tanlang va \"Qo'shiqni to'plamga qo'shish\" tugmasini bosing"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Ko'rish variantlari"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Trek"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Qo'shiq kitobini chop etish"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Katta"
 
@@ -555,6 +562,10 @@ msgstr "Boshqa tillar"
 msgid "Tags"
 msgstr "Teglar"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Shrift o'lchamini kichraytirish"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumental yozuvlar"
@@ -605,6 +616,7 @@ msgstr "Tarjima emas"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Kitobda hozircha qo'shiqlar yo'q. Qo'shish uchun iltimos ro'yxatdan qo'shiqni ushbu maydonga sudrab tashlang."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Solfegedagi akkordlar (do re mi)?"
@@ -614,6 +626,7 @@ msgstr "Solfegedagi akkordlar (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Worship Leaderdan qo'shiq"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordlar namoyish qilinsinmi?"
@@ -742,7 +755,7 @@ msgstr "Tafsilotlar"
 msgid "Transpose by Semitones"
 msgstr "Yarim tonlar orqali transpozitsiya qilish"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Qo'shiq shriftining o'lchami"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Ko'proq qidiruv imkoniyatlarini ko'rsatish"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Juda kichkina"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Qorong'i rejim"
 
@@ -850,7 +859,7 @@ msgstr "Qorong'i rejim"
 msgid "Index of Song Keys"
 msgstr "Qo'shiq kalitlari indeksi"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Akkord rangi"
 
@@ -862,6 +871,10 @@ msgstr "Oyatlarga havola"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Jonli to'plamni ulashish"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Yopish"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

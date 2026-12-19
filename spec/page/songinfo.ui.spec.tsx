@@ -113,6 +113,14 @@ describe('PageSongInfo', () => {
         vi.doMock('../../src/component/song-list', () => ({
             TextDirection: ({ children }: any) => <span>{children}</span>,
         }));
+        vi.doMock('../../src/component/song-view-options', () => ({
+            SongViewOptions: ({ open, onClose }: any) =>
+                open ? (
+                    <div data-testid="song-view-options">
+                        <button onClick={onClose}>close-view-options</button>
+                    </div>
+                ) : null,
+        }));
         vi.doMock('../../src/component/top-bar', () => ({
             TopBar: ({ title, before, children }: any) => (
                 <div data-testid="topbar">
@@ -177,6 +185,20 @@ describe('PageSongInfo', () => {
         renderWithRouter(<PageSongInfo requested_song_id={1} />);
 
         await screen.findByText('Share');
+    });
+
+    it('toggles the view options panel from the topbar button', async () => {
+        renderWithRouter(<PageSongInfo requested_song_id={1} />);
+
+        const button = await screen.findByText('View Options');
+        expect(screen.queryByTestId('song-view-options')).toBeNull();
+
+        fireEvent.click(button);
+        expect(screen.getByTestId('song-view-options')).toBeInTheDocument();
+        expect(button.closest('button')).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.click(screen.getByText('close-view-options'));
+        expect(screen.queryByTestId('song-view-options')).toBeNull();
     });
 
     it('handles missing songs without crashing', async () => {

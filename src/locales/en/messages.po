@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Close view options"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "A set from Worship Leader"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Include Scripture References"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "XXLarge"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Online: All languages, but requires internet connection and is slower"
 
@@ -60,6 +60,7 @@ msgstr "Could not change the language - perhaps you are not connected to the int
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Download language packs for offline usage"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Do side-by-side display of translated songs"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Translation of"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Small"
 
@@ -107,6 +107,7 @@ msgstr "Time Signature"
 msgid "Set List"
 msgstr "Set List"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Show chord fingering for guitar?"
@@ -150,10 +151,6 @@ msgstr "So"
 msgid "Name"
 msgstr "Name"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "XLarge"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "How do you want to share this?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Don't allow screen to turn off while using program"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Increase font size"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Medium"
 
@@ -316,6 +316,10 @@ msgstr "Theme"
 msgid "Language to use for text in the songbook"
 msgstr "Language to use for text in the songbook"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "View Options"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Paper Size"
@@ -406,6 +410,10 @@ msgstr "Back"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "View options"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Track"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Print Songbook"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Large"
 
@@ -555,6 +562,10 @@ msgstr "Other languages"
 msgid "Tags"
 msgstr "Tags"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Decrease font size"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumental Recordings"
@@ -605,6 +616,7 @@ msgstr "Not a translation"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "No songs currently in book. Please drag a song from the list into this area to add."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Chords in Solfège (do re mi)?"
@@ -614,6 +626,7 @@ msgstr "Chords in Solfège (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "A song from Worship Leader"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Display Chords?"
@@ -742,7 +755,7 @@ msgstr "Details"
 msgid "Transpose by Semitones"
 msgstr "Transpose by Semitones"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Song font size"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Show more search options"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Very Small"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Dark mode"
 
@@ -850,7 +859,7 @@ msgstr "Dark mode"
 msgid "Index of Song Keys"
 msgstr "Index of Song Keys"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Chord colour"
 
@@ -862,6 +871,10 @@ msgstr "Scripture Reference"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Share Live Set"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Close"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

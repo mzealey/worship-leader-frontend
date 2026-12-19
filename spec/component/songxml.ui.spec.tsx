@@ -22,7 +22,7 @@ describe('SongXMLDisplay', () => {
                 const defaults: Record<string, any> = {
                     'display-chords': true,
                     'show-fingering': false,
-                    'song-zoom': 'medium',
+                    'song-zoom': 140,
                     'chord-color': [255, 0, 0],
                     'observe-copyright': false,
                 };
@@ -64,6 +64,7 @@ describe('SongXMLDisplay', () => {
 
         expect(document.querySelector('.songxml')).toBeInTheDocument();
         expect(document.querySelector('.songxml')?.innerHTML).toContain('Amazing grace');
+        expect((document.querySelector('.songxml') as HTMLElement).style.fontSize).toBe('140%');
     });
 
     it('shows no lyrics message when song has no content', async () => {
@@ -76,7 +77,7 @@ describe('SongXMLDisplay', () => {
                 const defaults: Record<string, any> = {
                     'display-chords': true,
                     'show-fingering': false,
-                    'song-zoom': 'medium',
+                    'song-zoom': 140,
                     'chord-color': [255, 0, 0],
                     'observe-copyright': false,
                 };
@@ -132,7 +133,7 @@ describe('SongXMLDisplay', () => {
                 const defaults: Record<string, any> = {
                     'display-chords': true,
                     'show-fingering': false,
-                    'song-zoom': 'medium',
+                    'song-zoom': 140,
                     'chord-color': [255, 0, 0],
                     'observe-copyright': true,
                 };

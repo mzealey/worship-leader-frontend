@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "إغلاق خيارات العرض"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "مجموعة من تطبيق قائد التسبيح"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "تضمين مراجع الكتاب المقدس"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "كبير للغاية"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "عبر الإنترنت: جميع اللغات، لكنه يتطلب اتصالاً بالإنترنت وهو أبطأ"
 
@@ -60,6 +60,7 @@ msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بال�
 msgid "Offline: Download language packs for offline usage"
 msgstr "دون اتصال: تنزيل حزم اللغات للاستخدام دون اتصال"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "عرض الترانيم المترجمة جنباً إلى جنب"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "ترجمة لـ"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "صغير"
 
@@ -107,6 +107,7 @@ msgstr "الميزان الزمني"
 msgid "Set List"
 msgstr "قائمة المجموعات"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "إظهار أصابع الكوردات للغيتار؟"
@@ -150,10 +151,6 @@ msgstr "صول"
 msgid "Name"
 msgstr "اسم"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "كبير جداً"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "كيف تريد أن تشاركها؟"
 msgid "Don't allow screen to turn off while using program"
 msgstr "لا تسمح بإطفاء الشاشة أثناء استخدام البرنامج"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "زيادة حجم الخط"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "وسط"
 
@@ -316,6 +316,10 @@ msgstr "المظهر"
 msgid "Language to use for text in the songbook"
 msgstr "اللغة المستخدمة لنص كتاب الترانيم"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "خيارات العرض"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "حجم الورق"
@@ -406,6 +410,10 @@ msgstr "رجوع"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "ليس لديك أي مجموعات بعد، اختر ترنيمة وانقر على 'إضافة ترنيمة إلى المجموعة' لإنشاء واحدة"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "خيارات العرض"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "المسار"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "طباعة كتاب الترانيم"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "كبير"
 
@@ -555,6 +562,10 @@ msgstr "لغات أخرى"
 msgid "Tags"
 msgstr "الوسوم"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "تقليل حجم الخط"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "تسجيلات آلية"
@@ -605,6 +616,7 @@ msgstr "ليست مترجمة"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "لا توجد ترانيم حالياً في الكتاب. يرجى سحب ترنيمة من القائمة إلى هذه المنطقة لإضافتها."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردات صولفيج (دو ري مي)؟"
@@ -614,6 +626,7 @@ msgstr "كوردات صولفيج (دو ري مي)؟"
 msgid "A song from Worship Leader"
 msgstr "ترنيمة من تطبيق قائد التسبيح"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "إظهار الكوردات؟"
@@ -742,7 +755,7 @@ msgstr "التفاصيل"
 msgid "Transpose by Semitones"
 msgstr "نقل النغمة بأنصاف الدرجات"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "حجم خط الترنيمة"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "إظهار المزيد من خيارات البحث"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "صغير جداً"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "الوضع الداكن"
 
@@ -850,7 +859,7 @@ msgstr "الوضع الداكن"
 msgid "Index of Song Keys"
 msgstr "فهرس مقامات الترانيم"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "لون الكوردات"
 
@@ -862,6 +871,10 @@ msgstr "المرجع الكتابي"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "مشاركة المجموعة المباشرة"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "إغلاق"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

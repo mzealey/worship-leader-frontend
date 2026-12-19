@@ -58,6 +58,7 @@ describe('App', () => {
             BUILD_TYPE: 'www',
             DEBUG: false,
             APP_VERSION: '1.0',
+            EVENT_SOCKET_HOST: '',
             get_client_type: () => 'www',
             get_uuid: () => 'test-uuid',
         }));

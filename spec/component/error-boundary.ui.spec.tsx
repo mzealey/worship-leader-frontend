@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const sendErrorReport = vi.fn();
@@ -12,6 +13,7 @@ function Bomb() {
 
 describe('ErrorBoundary', () => {
     let ErrorBoundary: typeof import('../../src/component/error-boundary').ErrorBoundary;
+    let RouteErrorBoundary: typeof import('../../src/component/error-boundary').RouteErrorBoundary;
     let consoleError: ReturnType<typeof vi.spyOn>;
 
     beforeEach(async () => {
@@ -23,7 +25,7 @@ describe('ErrorBoundary', () => {
         vi.doMock('../../src/error-catcher', () => ({ send_error_report: sendErrorReport }));
         vi.doMock('../../src/globals', () => ({ DEBUG: debugValue }));
         vi.doMock('../../src/component/icons', () => ({ Logo: () => <svg data-testid="logo" /> }));
-        ({ ErrorBoundary } = await import('../../src/component/error-boundary'));
+        ({ ErrorBoundary, RouteErrorBoundary } = await import('../../src/component/error-boundary'));
     });
 
     afterEach(() => {
@@ -76,5 +78,41 @@ describe('ErrorBoundary', () => {
         expect(reload).toHaveBeenCalled();
 
         Object.defineProperty(window, 'location', { configurable: true, value: originalLocation });
+    });
+
+    it('renders a route error boundary for router render errors and reports them', async () => {
+        const router = createMemoryRouter(
+            [
+                {
+                    path: '/',
+                    element: <Bomb />,
+                    errorElement: <RouteErrorBoundary />,
+                },
+            ],
+            { initialEntries: ['/'] },
+        );
+        const reload = vi.fn();
+        const originalLocation = window.location;
+        Object.defineProperty(window, 'location', { configurable: true, value: { ...originalLocation, reload } });
+
+        render(<RouterProvider router={router} />);
+
+        expect(await screen.findByText('Something Went Wrong')).toBeInTheDocument();
+        expect(screen.getByText(/boom/)).toBeInTheDocument();
+        await waitFor(() => expect(sendErrorReport).toHaveBeenCalledWith('react-router-error-boundary', expect.objectContaining({ message: 'boom' })));
+
+        fireEvent.click(screen.getByText('Retry'));
+        expect(reload).toHaveBeenCalled();
+
+        Object.defineProperty(window, 'location', { configurable: true, value: originalLocation });
+    });
+
+    it('applies an optional class name to the fallback', () => {
+        render(
+            <ErrorBoundary className="custom-boundary">
+                <Bomb />
+            </ErrorBoundary>,
+        );
+        expect(screen.getByText('Something Went Wrong').parentElement).toHaveClass('error-boundary', 'custom-boundary');
     });
 });

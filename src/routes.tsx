@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { RouteObject } from 'react-router';
-import { Navigate, Outlet, useParams, useSearchParams } from 'react-router';
+import { Navigate, Outlet, useLocation, useParams, useSearchParams } from 'react-router';
 import { GATracker } from './component/analytics';
 import { PagesContainer } from './component/container';
+import { ErrorBoundary, RouteErrorBoundary } from './component/error-boundary';
 import { withLocale } from './i18n/with-locale';
 import { PageList } from './page/list';
 import type { CreateSetOptions } from './set';
@@ -12,15 +13,18 @@ import { parse_search } from './splash-util.es5';
 const LazyPageNativePrompter = lazy(() => import('./page/native-prompter').then((m) => ({ default: m.PageNativePrompter })));
 
 function AppShell() {
+    const location = useLocation();
     return (
         <GATracker>
             <Suspense fallback={null}>
                 <LazyPageNativePrompter />
             </Suspense>
             <PagesContainer>
-                <Suspense fallback={null}>
-                    <Outlet />
-                </Suspense>
+                <ErrorBoundary key={location.pathname + location.search} className="page-error-boundary">
+                    <Suspense fallback={null}>
+                        <Outlet />
+                    </Suspense>
+                </ErrorBoundary>
             </PagesContainer>
         </GATracker>
     );
@@ -59,6 +63,7 @@ function OldSetList() {
 export const routes: RouteObject[] = [
     {
         Component: withLocale(AppShell),
+        errorElement: <RouteErrorBoundary />,
         children: [
             { index: true, Component: withLocale(PageList) },
             { path: 'page-list', Component: withLocale(PageList) },

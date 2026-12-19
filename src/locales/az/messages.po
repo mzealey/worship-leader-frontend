@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: az\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Görünüş seçimlərini bağla"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "İlahi mahnılar proqramından mahnılar siyahısı"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Müqəddəs Kitab istinadlarını qoş"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Nəhəng"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "İnternetlə: bütün dillər, amma internet tələb edir və daha asta işləyir"
 
@@ -60,6 +60,7 @@ msgstr "Dili dəyişmək mümkün olmadı - bəlkə internetə qoşulmamısını
 msgid "Offline: Download language packs for offline usage"
 msgstr "Oflayn: oflayn istifadə üçün dil paketlərini yüklə"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Tərcümə olunmuş mahnıları yan-yana göstər"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Mahnın tərcüməsi"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Kiçik"
 
@@ -107,6 +107,7 @@ msgstr "Takt ölçüsü"
 msgid "Set List"
 msgstr "Mənim siyahılarım"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Gitara üçün akkordların barmaq düzümü göstərilsin?"
@@ -150,10 +151,6 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Ad"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Çox böyük"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Necə paylaşmaq istəyirsiniz?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Proqramdan istifadə edərkən ekranın sönməsinə icazə vermə"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Şrift ölçüsünü artır"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Orta"
 
@@ -316,6 +316,10 @@ msgstr "Mövzu"
 msgid "Language to use for text in the songbook"
 msgstr "Mahnı kitabındakı mətn üçün istifadə olunacaq dil"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Görünüş Seçimləri"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Kağız formatı"
@@ -406,6 +410,10 @@ msgstr "Geri"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Heç bir siyahınız yoxdur. Yaratmaq üçün mahnı seçin və 'Mahnını siyahıya əlavə et' düyməsini klikləyin"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Görünüş seçimləri"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Trek"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Mahnı kitabını çap et"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Böyük"
 
@@ -555,6 +562,10 @@ msgstr "Digər dillər"
 msgid "Tags"
 msgstr "Teqlər"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Şrift ölçüsünü azalt"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumental səsyazmalar"
@@ -605,6 +616,7 @@ msgstr "Tərcümə deyil"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Hazırda kitabda heç bir mahnı yoxdur. Zəhmət olmasa, əlavə etmək üçün siyahıdan mahnını bu sahəyə dartın."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Solfecioda akkordlar (do re mi)?"
@@ -614,6 +626,7 @@ msgstr "Solfecioda akkordlar (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "İlahi mahnılar proqramından mahnı"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordları göstər?"
@@ -742,7 +755,7 @@ msgstr "Təfərrüatlar"
 msgid "Transpose by Semitones"
 msgstr "Yarım tonla transpoziya et"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Mahnı şriftinin ölçüsü"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Daha çox axtarış seçimini göstər"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Çox kiçik"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Qaranlıq rejim"
 
@@ -850,7 +859,7 @@ msgstr "Qaranlıq rejim"
 msgid "Index of Song Keys"
 msgstr "Mahnı tonallıqlarının indeksi"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Akkordların rəngi"
 
@@ -862,6 +871,10 @@ msgstr "Müqəddəs Kitab istinadı"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Canlı siyahını paylaş"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Bağla"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

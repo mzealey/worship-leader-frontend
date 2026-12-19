@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ky\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Көрүү параметрлерин жабуу"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Табынуу лидеринен жыйнак"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Ыйык Жазмага болгон шилтемелерди кошуу"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Эбегейсиз чоң"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Тилдердин бардыгы, бирок интернет байланышын талап кылат жана жайыраак иштейт"
 
@@ -60,6 +60,7 @@ msgstr "Тилди өзгөртүү мүмкүн эмес. Интернетке 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Жүктөп алуу жана оффлайн иштөө үчүн тилдерди тандаңыз"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Которулган ырлар карама каршы түрдө көрсөтүлсүн"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Котормосу"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Кичине"
 
@@ -107,6 +107,7 @@ msgstr "Такттык өлчөм"
 msgid "Set List"
 msgstr "Жыйнактардын тизмеси"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Гитарада аккорддорду басууну көрсөтсүнбү?"
@@ -150,10 +151,6 @@ msgstr "Со"
 msgid "Name"
 msgstr "Аты"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Абдан чоң"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Муну кантип бөлүшкүңүз келет?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Тиркемени колдонуп жатканда экрандын өчүшүнө уруксат бербөө"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Шрифт өлчөмүн чоңойтуу"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Орточо"
 
@@ -316,6 +316,10 @@ msgstr "Тема"
 msgid "Language to use for text in the songbook"
 msgstr "Ыр китебинде колдонула турган тил"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Көрүү параметрлери"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Кагаздын өлчөмү"
@@ -406,6 +410,10 @@ msgstr "Артка"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Сизде азырынча эч кандай жыйнак жок, ырды тандап, жыйнак жаратыш үчүн \"Жыйнакка кошуу\" баскычына басыңыз"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Көрүү параметрлери"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Трек"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Ыр китебин басып чыгаруу"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Чоң"
 
@@ -555,6 +562,10 @@ msgstr "Башка тилдер"
 msgid "Tags"
 msgstr "Белгилер"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Шрифт өлчөмүн кичирейтүү"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Аспаптык жазмалар"
@@ -605,6 +616,7 @@ msgstr "Котормо эмес"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Китепте ыр жок. Тизмеден бул аймакка ырды тартып кошуңуз."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Аккорддор сольфеджио түрүндө (до, ре, ми)?"
@@ -614,6 +626,7 @@ msgstr "Аккорддор сольфеджио түрүндө (до, ре, ми
 msgid "A song from Worship Leader"
 msgstr "Табынуу лидеринен ыр"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Аккорддор көрсөтүлсүнбү?"
@@ -742,7 +755,7 @@ msgstr "Чоо-жайы"
 msgid "Transpose by Semitones"
 msgstr "Жарым тон менен транспондоо"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Ыр шрифтинин өлчөмү"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Издөө параметрлерин көбүрөөк көрсөтүү"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Абдан кичине"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Караңгы режими"
 
@@ -850,7 +859,7 @@ msgstr "Караңгы режими"
 msgid "Index of Song Keys"
 msgstr "Ыр тондуулуктарынын индекси"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Аккорддордун түсү"
 
@@ -862,6 +871,10 @@ msgstr "Ыйык Жазмага шилтеме"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Жандуу жыйнак менен бөлүшүү"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Жабуу"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

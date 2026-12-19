@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kmr-AR\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ بْگِرَه"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "كومَكِه ژْه رِڤَبَرا پَرَستْنِه"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "رَفَرَنسِن كْتِبا پیروز زِدَه بْكَه"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "مَزْنتْرین"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "سَرهێل: هَموو زْمان، لِه پَیوَندْیا اْنتَرنَتِه هَوجَه دْكَه أوو هێدیتر هَ"
 
@@ -60,6 +60,7 @@ msgstr "زْمان نایِه گۇهَرتْن - بَلكي تۇ بْه اْنت
 msgid "Offline: Download language packs for offline usage"
 msgstr "بێ‌سَرهێل: پاكێتێن زْمانان ژْه بو بْكارانینا بێ‌سَرهێل داخَه"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "سترانِن وَرگَراندي لْه كِلَكا هَڤ نیشان بْدَه"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "وَرگَرا"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "بْچووك"
 
@@ -107,6 +107,7 @@ msgstr "إيمزَیا دَمِه"
 msgid "Set List"
 msgstr "لیستَیا كومان"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "جْهِن تْلْیِن كوردان یِن گیتارِه دْیار بْكَه؟"
@@ -150,10 +151,6 @@ msgstr "سول"
 msgid "Name"
 msgstr "ناڤ"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "مَزْنتْر"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "تۇ چاوا دْخوازي أڤ پارڤَه بْكي؟"
 msgid "Don't allow screen to turn off while using program"
 msgstr "دَما بْكارانینا پروگرامِه، نَهِلَه كۇ أكران بْتَمْرَه"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "مَدیووم"
 
@@ -316,6 +316,10 @@ msgstr "تَما"
 msgid "Language to use for text in the songbook"
 msgstr "زْمانِه كۇ ژْه بو نْڤیسِه دْه پْرتووكا لاڤْژان دَه وَرَه بْكارانین"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "قَبارَیا كاخَزِه"
@@ -406,6 +410,10 @@ msgstr "پاشڤَه"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "هینا چِ كوم لْه با تَه تۇنَه نَه، لاڤْژَكِه هْلبْژِرَه أوو لْه 'لاڤْژَكِه لْه كومِه زِدَه بْكَه' بْتَپْسینَه دا كۇ یَكِه چِبْكي"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "پارچَیا مۇزیكِه"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "پْرتووكا لاڤْژان چاپ بْكَه"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "مَزْن"
 
@@ -555,6 +562,10 @@ msgstr "زْمانێن دی"
 msgid "Tags"
 msgstr "نیشانان"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "مَه‌زناهییا تیپان كێم بْكَه"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "ریكوردِن آلاڤِن مووزیكي"
@@ -605,6 +616,7 @@ msgstr "نَه وَرگَراندي"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "نْها تۇ لاڤْژ دْه پْرتووكِه دَه تۇنَه نَه. ژْه كَرَما خوَه لاڤْژَكِه ژْه لیستَیِه بْكیشینَه ڤِه دَڤَرِه دا كۇ لِه زِدَه بْكي."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
@@ -614,6 +626,7 @@ msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
 msgid "A song from Worship Leader"
 msgstr "لاڤْژَكِه ژْه رِڤَبَرا پَرَستْنِه"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "كوردان خۇیا بْكَه؟"
@@ -742,7 +755,7 @@ msgstr "وردەكاري"
 msgid "Transpose by Semitones"
 msgstr "ڤَگۇهاستْنا بْه سَمیتونان"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "قَبارَیا تیپِن لاڤْژان"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "ڤَبْژاركِن لِگَرینِه یِن بِتْر دْیار بْكَه"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "گَلَك بْچووك"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "دۆخا تاری"
 
@@ -850,7 +859,7 @@ msgstr "دۆخا تاری"
 msgid "Index of Song Keys"
 msgstr "نْمینوكا كَیِن لاڤْژان"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "رَنگا كوردان"
 
@@ -862,6 +871,10 @@ msgstr "رَفَرَنسا كْتِبا پیروز"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "كوما زْندي پارڤَه بْكَه"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "بْگِرَه"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

@@ -79,9 +79,6 @@ describe('PageSettings', () => {
                 </div>
             ),
         }));
-        vi.doMock('../../src/component/chord-color-picker', () => ({
-            ChordColorPicker: () => <div data-testid="chord-color-picker" />,
-        }));
         vi.doMock('../../src/component/uilanguagechooser', () => ({
             UILanguageChooser: () => <select data-testid="ui-lang-chooser" />,
         }));
@@ -144,14 +141,14 @@ describe('PageSettings', () => {
 
         expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
         expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
-        expect(screen.getByRole('group', { name: 'Song font size' })).toBeInTheDocument();
+        expect(screen.queryByRole('group', { name: 'Song font size' })).toBeNull();
+        expect(screen.queryByText(/Chord colour/)).toBeNull();
     });
 
-    it('updates theme, font size and switches from the settings controls', () => {
+    it('updates theme and switches from the settings controls', () => {
         renderWithRouter(<PageSettings />);
 
         fireEvent.click(screen.getByRole('button', { name: 'Light mode' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Large' }));
         fireEvent.click(screen.getByRole('switch', { name: /Display Lyrics\?/ }));
 
         expect(screen.getByRole('button', { name: 'Light mode' })).toBeInTheDocument();

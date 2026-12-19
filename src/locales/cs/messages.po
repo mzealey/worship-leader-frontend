@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: cs\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Zavřít možnosti zobrazení"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Sestava z aplikace Worship Leader"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Zahrnout odkazy na biblické texty"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Extra velké"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Online: Všechny jazyky, ale vyžaduje internetové připojení a je pomalejší"
 
@@ -60,6 +60,7 @@ msgstr "Nepodařilo se změnit jazyk – možná nejste připojeni k internetu?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Stáhněte si jazykové balíčky pro offline použití"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Zobrazovat překlady písní vedle sebe"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Překlad písně"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Malé"
 
@@ -107,6 +107,7 @@ msgstr "Taktové označení"
 msgid "Set List"
 msgstr "Seznam sestav"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Zobrazovat prstoklad akordů pro kytaru?"
@@ -150,10 +151,6 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Název"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Velmi velké"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Jak chcete toto sdílet?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Zabránit vypnutí obrazovky během používání programu"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Zvětšit velikost písma"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Střední"
 
@@ -316,6 +316,10 @@ msgstr "Téma"
 msgid "Language to use for text in the songbook"
 msgstr "Jazyk textu ve zpěvníku"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Možnosti zobrazení"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Velikost papíru"
@@ -406,6 +410,10 @@ msgstr "Zpět"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Zatím nemáte žádné sestavy. Vyberte píseň a klikněte na „Přidat píseň do sestavy“, čímž vytvoříte sestavu."
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Možnosti zobrazení"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Skladba"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Tisknout zpěvník"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Velké"
 
@@ -555,6 +562,10 @@ msgstr "Další jazyky"
 msgid "Tags"
 msgstr "Štítky"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Zmenšit velikost písma"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumentální nahrávky"
@@ -605,6 +616,7 @@ msgstr "Není překladem"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "V knize momentálně nejsou žádné písně. Chcete-li přidat píseň, přetáhněte ji ze seznamu do této oblasti."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akordy v solmizačních slabikách (do re mi)?"
@@ -614,6 +626,7 @@ msgstr "Akordy v solmizačních slabikách (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Píseň z aplikace Worship Leader"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Zobrazit akordy?"
@@ -742,7 +755,7 @@ msgstr "Podrobnosti"
 msgid "Transpose by Semitones"
 msgstr "Transponovat o půltóny"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Velikost písma písní"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Zobrazit více možností vyhledávání"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Velmi malé"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Tmavý režim"
 
@@ -850,7 +859,7 @@ msgstr "Tmavý režim"
 msgid "Index of Song Keys"
 msgstr "Rejstřík tónin písní"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Barva akordů"
 
@@ -862,6 +871,10 @@ msgstr "Odkaz na biblický text"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Sdílet živou sestavu"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Zavřít"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

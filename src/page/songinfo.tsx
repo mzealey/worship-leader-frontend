@@ -11,6 +11,7 @@ import { useLastButtonHandler, type LastButtonHandler } from '../component/conta
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { TextDirection } from '../component/song-list';
+import { SongViewOptions } from '../component/song-view-options';
 import { DialogPresent, MobileScroller, SetPrevNext, SongPageSidebar, SongPresentBtn, SongRefreshBtn, SongsDisplay } from '../component/songinfo-other';
 import { FavouriteButton, SongInfoSide } from '../component/songinfo-sidebar';
 import { TopBar } from '../component/top-bar';
@@ -65,6 +66,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
     const [show_scroller, setShowScroller] = useState<boolean>(false);
     const [show_copy, setShowCopy] = useState<boolean>(false);
     const [show_present, setShowPresent] = useState<boolean>(false);
+    const [show_view_options, setShowViewOptions] = useState<boolean>(false);
     const [share_link, setShareLink] = useState<string | undefined>(undefined);
     const [add_to_set, setAddToSet] = useState<boolean>(false);
 
@@ -502,7 +504,18 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                     <ImageButton onClick={show_share} icon={Icon.Share}>
                         {t`Share`}
                     </ImageButton>
+
+                    <ImageButton
+                        onClick={() => setShowViewOptions((show) => !show)}
+                        icon={Icon.Tune}
+                        aria-expanded={show_view_options}
+                        aria-controls="song-view-options"
+                    >
+                        {t`View Options`}
+                    </ImageButton>
                 </TopBar>
+
+                {show_view_options ? <SongViewOptions open onClose={() => setShowViewOptions(false)} /> : null}
 
                 {show_scroller ? <MobileScroller update_refs={(fn) => (update_item_refs_ref.current = fn ?? undefined)} /> : null}
 

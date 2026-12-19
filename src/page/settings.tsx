@@ -1,21 +1,7 @@
 import { t } from '@lingui/core/macro';
-import {
-    Alert,
-    Button,
-    FormControlLabel,
-    LinearProgress,
-    List,
-    ListItem,
-    ListItemButton,
-    ListItemIcon,
-    ListItemText,
-    Switch,
-    ToggleButton,
-    ToggleButtonGroup,
-} from '@mui/material';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { useCallback, useEffect, useState } from 'react';
 import { ImageButton, ThinPage } from '../component/basic';
-import { ChordColorPicker } from '../component/chord-color-picker';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
 import { TopBar } from '../component/top-bar';
@@ -105,49 +91,6 @@ const SettingSwitch = ({ setting, label }: { setting: keyof Settings; label: str
     );
 };
 
-const ChordColorGroup = () => {
-    const [color, setColor] = useSetting('chord-color');
-    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const swatchRef = useRef<HTMLDivElement>(null);
-
-    const handleOpen = useCallback((el: HTMLElement) => {
-        setAnchorEl(el);
-    }, []);
-
-    const handleClose = useCallback(() => {
-        setAnchorEl(null);
-    }, []);
-
-    const handleClick = () => {
-        if (anchorEl) {
-            setAnchorEl(null);
-        } else {
-            swatchRef.current?.click();
-        }
-    };
-
-    const open = Boolean(anchorEl);
-
-    return (
-        <ListItem disablePadding>
-            <ListItemButton onClick={handleClick}>
-                <ListItemIcon>
-                    <ChordColorPicker
-                        ref={swatchRef}
-                        color={color}
-                        onChange={setColor}
-                        open={open}
-                        anchorEl={anchorEl}
-                        onOpen={handleOpen}
-                        onClose={handleClose}
-                    />
-                </ListItemIcon>
-                <ListItemText primary={t`Chord colour` + ': ' + color} />
-            </ListItemButton>
-        </ListItem>
-    );
-};
-
 interface ReloadDBBtnProps {
     fullWidth?: boolean;
 }
@@ -196,7 +139,6 @@ export const PageSettings = () => {
     const [_display_chords] = useSetting('display-chords');
     const display_chords = display_lyrics && _display_chords;
     const [theme, setTheme] = useSetting('theme');
-    const [zoom, setZoom] = useSetting('song-zoom');
     const [dbType, setDbType] = useState<string>('');
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
     const [switchingDb, setSwitchingDb] = useState<boolean>(false);
@@ -261,27 +203,6 @@ export const PageSettings = () => {
                         </ToggleButtonGroup>
                     </div>
 
-                    <div className="settings-field">
-                        <span className="settings-field-label">{t`Song font size`}</span>
-                        <ToggleButtonGroup
-                            exclusive
-                            size="small"
-                            value={zoom}
-                            onChange={(_e, value) => {
-                                if (value !== null) setZoom(value as Settings['song-zoom']);
-                            }}
-                            className="settings-control"
-                            aria-label={t`Song font size`}
-                        >
-                            <ToggleButton value="vsmall">{t`Very Small`}</ToggleButton>
-                            <ToggleButton value="small">{t`Small`}</ToggleButton>
-                            <ToggleButton value="medium">{t`Medium`}</ToggleButton>
-                            <ToggleButton value="large">{t`Large`}</ToggleButton>
-                            <ToggleButton value="xlarge">{t`XLarge`}</ToggleButton>
-                            <ToggleButton value="xxlarge">{t`XXLarge`}</ToggleButton>
-                        </ToggleButtonGroup>
-                    </div>
-
                     {showDbLang ? <DialogDbLangs onClose={() => setShowDbLang(false)} /> : null}
                     <Button color="primary" variant="contained" onClick={() => setShowDbLang(true)} fullWidth>
                         {t`Choose Song Languages`}
@@ -297,11 +218,6 @@ export const PageSettings = () => {
 
                         {display_chords ? <SettingSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} /> : null}
                         {display_chords ? <SettingSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} /> : null}
-                        {display_chords ? (
-                            <List>
-                                <ChordColorGroup />
-                            </List>
-                        ) : null}
 
                         <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
                         <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />

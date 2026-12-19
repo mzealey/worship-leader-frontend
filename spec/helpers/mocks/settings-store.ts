@@ -8,7 +8,7 @@ export function createSettingsStoreMock(overrides: Record<string, unknown> = {})
                 'display-chords': true,
                 'chord-color': [255, 0, 0],
                 theme: '',
-                'song-zoom': 'medium',
+                'song-zoom': 140,
                 'observe-copyright': true,
             };
 

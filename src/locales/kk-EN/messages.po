@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kk-EN\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Kóru parametrlerin jabý"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshalarynyń jınaǵy"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Kıeli kitap siltemelerin qosý"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Orasan zor"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Onlaın: barlyq tilder, Ǵalamtorǵa qosylý qajet jáne baıaý jumys isteıdi"
 
@@ -60,6 +60,7 @@ msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmki
 msgid "Offline: Download language packs for offline usage"
 msgstr "Oflaın: oflaında jumys isteý úshin jáne júkteý úshin tildi tańdańyz"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Aýdarmalar qatar kórsetilsin be?"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Ánderdiń aýdarmasy..."
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Usaq"
 
@@ -107,6 +107,7 @@ msgstr "Taktilik ólshemi"
 msgid "Set List"
 msgstr "Jınaqlar tizimi"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Gitara akkordtarynyń barmaqtyq nusqasyn kórsetý me?"
@@ -150,10 +151,6 @@ msgstr "sol"
 msgid "Name"
 msgstr "Ataýy"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Óte úlken"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Bólisý úshin tásilin tańdańyz"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Qosymshany qoldaný kezinde krannyń jaryǵynyń óshpeýi"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Árip ólshemin úlkeıtu"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Ortasha"
 
@@ -316,6 +316,10 @@ msgstr "Taqyryp"
 msgid "Language to use for text in the songbook"
 msgstr "Án jınaǵyndaǵy mátin úshin qoldanylatyn til"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Kóru parametrleri"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Paraqsha formaty"
@@ -406,6 +410,10 @@ msgstr "Artqa (keri)"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Sizde birde-bir jınaq joq, ándi tańdap «Ándi jınaqqa qosý» basyńyz"
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Kóru parametrleri"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Trek"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Án jınaǵyn basyp shyǵarý"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Úlken"
 
@@ -555,6 +562,10 @@ msgstr "Basqa tilder"
 msgid "Tags"
 msgstr "Kiltsózder"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Árip ólshemin kishireıtu"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrýmentaldy jazbalar"
@@ -605,6 +616,7 @@ msgstr "Aýdarma emes"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "Án-jınaqta eshqandaı án joq. Án qosý úshin, tizimnen ándi osy aımaqqa sürlep qoıyńyz."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
@@ -614,6 +626,7 @@ msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 msgid "A song from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Akkordtardy kórsetý me?"
@@ -742,7 +755,7 @@ msgstr "Tolyq aqparat"
 msgid "Transpose by Semitones"
 msgstr "Jarty tonǵa ózgertý"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Áriptiń ólshemi"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Kóbirek izdeý nusqasyn kórsetý"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Óte usaq"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Qarańǵy rejim"
 
@@ -850,7 +859,7 @@ msgstr "Qarańǵy rejim"
 msgid "Index of Song Keys"
 msgstr "Ánderdiń tonaldyqtarynyń indeksi"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Akkordtardyń túsi"
 
@@ -862,6 +871,10 @@ msgstr "Kıeli kitapqa silteme"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Aǵymdaǵy jınaqpen bólisý"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Jabý"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

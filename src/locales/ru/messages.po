@@ -7,6 +7,10 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ru\n"
 
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Закрыть параметры просмотра"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Список песен из приложения Песни Прославления"
@@ -33,10 +37,6 @@ msgid "Include Scripture References"
 msgstr "Включить ссылки на Писание"
 
 #: src/page/settings.tsx
-msgid "XXLarge"
-msgstr "Огромный"
-
-#: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
 msgstr "Онлайн: все языки, но требует подключения к Интернету и работает медленнее"
 
@@ -60,6 +60,7 @@ msgstr "Не получается изменить язык - возможно, 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Офлайн: скачивайте языковые пакеты для работы без интернета"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Показать переводы песен на одном экране"
@@ -91,7 +92,6 @@ msgid "Translation of"
 msgstr "Перевод"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Small"
 msgstr "Мелкий"
 
@@ -107,6 +107,7 @@ msgstr "Тактовый размер"
 msgid "Set List"
 msgstr "Мои списки"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Показывать аппликатуры аккордов для гитары?"
@@ -150,10 +151,6 @@ msgstr "Соль"
 msgid "Name"
 msgstr "Название"
 
-#: src/page/settings.tsx
-msgid "XLarge"
-msgstr "Очень большой"
-
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -176,8 +173,11 @@ msgstr "Как вы хотите этим поделиться?"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Не отключать подсветку экрана во время использования приложения"
 
+#: src/component/song-view-options.tsx
+msgid "Increase font size"
+msgstr "Увеличить размер шрифта"
+
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Medium"
 msgstr "Средний"
 
@@ -316,6 +316,10 @@ msgstr "Тема"
 msgid "Language to use for text in the songbook"
 msgstr "Язык текста в песеннике"
 
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Параметры просмотра"
+
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
 msgstr "Формат листа"
@@ -406,6 +410,10 @@ msgstr "Назад"
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "У вас ещё нет списков. Выберите песню и нажмите «Добавить песню в список», чтобы создать его."
 
+#: src/component/song-view-options.tsx
+msgid "View options"
+msgstr "Параметры просмотра"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Дорожка"
@@ -436,7 +444,6 @@ msgid "Print Songbook"
 msgstr "Печать песенника"
 
 #: src/page/page-print-songbook.tsx
-#: src/page/settings.tsx
 msgid "Large"
 msgstr "Большой"
 
@@ -555,6 +562,10 @@ msgstr "Другие языки"
 msgid "Tags"
 msgstr "Теги"
 
+#: src/component/song-view-options.tsx
+msgid "Decrease font size"
+msgstr "Уменьшить размер шрифта"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Инструментальные записи"
@@ -605,6 +616,7 @@ msgstr "Не перевод"
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
 msgstr "На данный момент в песеннике нет песен. Пожалуйста, перетащите сюда песню из списка, чтобы её добавить."
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Аккорды в сольфеджио (до ре ми)?"
@@ -614,6 +626,7 @@ msgstr "Аккорды в сольфеджио (до ре ми)?"
 msgid "A song from Worship Leader"
 msgstr "Песня из приложения Песни Прославления"
 
+#: src/component/song-view-options.tsx
 #: src/page/settings.tsx
 msgid "Display Chords?"
 msgstr "Отображать аккорды?"
@@ -742,7 +755,7 @@ msgstr "Подробности"
 msgid "Transpose by Semitones"
 msgstr "Транспонировать по полутонам"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Размер шрифта песни"
 
@@ -839,10 +852,6 @@ msgid "Show more search options"
 msgstr "Показать больше опций поиска"
 
 #: src/page/settings.tsx
-msgid "Very Small"
-msgstr "Очень мелкий"
-
-#: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Тёмная тема"
 
@@ -850,7 +859,7 @@ msgstr "Тёмная тема"
 msgid "Index of Song Keys"
 msgstr "Указатель тональностей песен"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Chord colour"
 msgstr "Цвет аккордов"
 
@@ -862,6 +871,10 @@ msgstr "Ссылка на Писание"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Поделиться живым списком"
+
+#: src/component/song-view-options.tsx
+msgid "Close"
+msgstr "Закрыть"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"

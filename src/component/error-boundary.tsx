@@ -1,7 +1,8 @@
 import { t } from '@lingui/core/macro';
 import { Button } from '@mui/material';
 import type { ErrorInfo, ReactNode } from 'react';
-import { Component } from 'react';
+import { Component, useEffect, useMemo } from 'react';
+import { useRouteError } from 'react-router';
 import { send_error_report } from '../error-catcher';
 import { DEBUG } from '../globals';
 
@@ -9,11 +10,47 @@ import * as Icon from './icons';
 
 interface ErrorBoundaryProps {
     children: ReactNode;
+    className?: string;
 }
 
 interface ErrorBoundaryState {
     hasError: boolean;
     error: Error | null;
+}
+
+interface ErrorFallbackProps {
+    error: Error | null;
+    onRetry: () => void;
+    onReload: () => void;
+    className?: string;
+}
+
+function ErrorFallback({ error, onRetry, onReload, className }: ErrorFallbackProps) {
+    return (
+        <div className={className ? `error-boundary ${className}` : 'error-boundary'}>
+            <Icon.Logo color="primary" className="error-logo" />
+
+            <h1>{t`Something Went Wrong`}</h1>
+
+            <p className="error-message">{t`Something went wrong. Please try again, or reload the app if the problem persists.`}</p>
+
+            {DEBUG && error ? (
+                <pre className="error-stack">
+                    {error.message}
+                    {error.stack ? `\n\n${error.stack}` : null}
+                </pre>
+            ) : null}
+
+            <div className="error-actions">
+                <Button variant="contained" onClick={onRetry}>
+                    {t`Retry`}
+                </Button>
+                <Button variant="outlined" onClick={onReload}>
+                    {t`Reload App`}
+                </Button>
+            </div>
+        </div>
+    );
 }
 
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
@@ -42,33 +79,26 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
     render() {
         if (this.state.hasError) {
-            return (
-                <div className="error-boundary">
-                    <Icon.Logo color="primary" className="error-logo" />
-
-                    <h1>{t`Something Went Wrong`}</h1>
-
-                    <p className="error-message">{t`Something went wrong. Please try again, or reload the app if the problem persists.`}</p>
-
-                    {DEBUG && this.state.error ? (
-                        <pre className="error-stack">
-                            {this.state.error.message}
-                            {this.state.error.stack ? `\n\n${this.state.error.stack}` : null}
-                        </pre>
-                    ) : null}
-
-                    <div className="error-actions">
-                        <Button variant="contained" onClick={this.handleRetry}>
-                            {t`Retry`}
-                        </Button>
-                        <Button variant="outlined" onClick={this.handleReload}>
-                            {t`Reload App`}
-                        </Button>
-                    </div>
-                </div>
-            );
+            return <ErrorFallback error={this.state.error} onRetry={this.handleRetry} onReload={this.handleReload} className={this.props.className} />;
         }
 
         return this.props.children;
     }
+}
+
+// Error boundary used as a React Router errorElement to handle render and
+// lazy-route loading errors that happen outside the normal React tree.
+export function RouteErrorBoundary() {
+    const routeError = useRouteError();
+    const error = useMemo(() => (routeError instanceof Error ? routeError : new Error(String(routeError ?? 'Unknown error'))), [routeError]);
+
+    useEffect(() => {
+        send_error_report('react-router-error-boundary', error);
+    }, [error]);
+
+    const reload = () => {
+        window.location.reload();
+    };
+
+    return <ErrorFallback error={error} onRetry={reload} onReload={reload} />;
 }
