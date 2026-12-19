@@ -25,8 +25,12 @@ export function cordova_setup() {
                 if (data.params.q) set_search_text(data.params.q);
 
                 let new_location;
-                if (data.params.song_id) new_location = 'song/' + data.params.song_id;
-                else if (data.hash) new_location = data.hash;
+                if (data.params.song_id) {
+                    new_location = `/song/${data.params.song_id}`;
+                } else if (data.hash) {
+                    new_location = data.hash.startsWith('#') ? data.hash.substring(1) : data.hash;
+                    if (!new_location.startsWith('/')) new_location = '/' + new_location;
+                }
 
                 if (new_location) window.location.hash = '#' + new_location;
             });

@@ -59,10 +59,9 @@ export const App = () => {
         });
 
         (async () => {
-            // Legacy location handling: clean up hash and detect referral URLs.
-            // This predates the React Router setup and runs before it initialises.
-            window.location.hash = window.location.hash.replace(/\?.*/, '');
-
+            // Legacy location handling: detect referral URLs. This predates the React Router setup
+            // and runs before it initialises. Do not strip query strings from hashes as legacy routes
+            // such as #songinfo?song_id=... and #page-set-list?... need them.
             if (!window.location.hash) {
                 // Check to see if we came via sitemap or share with a ?song_id= normal search parameter
                 const fake_search_hash = '#' + window.location.search;
@@ -73,7 +72,7 @@ export const App = () => {
 
                 // Probably came from a search engine referral, only use online db.
                 if (start_song_id) {
-                    window.location.hash = `#songinfo/${start_song_id}`; // this is pre any Router setup so should be fine
+                    window.location.hash = `#/song/${start_song_id}`; // this is pre any Router setup so should be fine
                 }
             }
 

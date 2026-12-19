@@ -6,6 +6,7 @@ import { createLangpackMock } from '../helpers/mocks/langpack';
 let App: typeof import('../../src/component/app').App;
 let isBot = false;
 let chosenLangs: string[] = ['en'];
+let gupResult: string | null = null;
 const populateDb = vi.fn().mockResolvedValue(undefined);
 const saveChosenLangs = vi.fn();
 
@@ -15,6 +16,8 @@ describe('App', () => {
         vi.clearAllMocks();
         isBot = false;
         chosenLangs = ['en'];
+        gupResult = null;
+        window.history.replaceState({}, '', '/');
         populateDb.mockClear();
         saveChosenLangs.mockClear();
 
@@ -55,7 +58,7 @@ describe('App', () => {
             get_app_languages: vi.fn(() => [{ code: 'en' }]),
         }));
         vi.doMock('../../src/splash-util.es5', () => ({
-            gup: vi.fn(() => null),
+            gup: vi.fn(() => gupResult),
             is_bot: vi.fn(() => isBot),
             parse_search: vi.fn(() => ({})),
         }));
@@ -66,7 +69,7 @@ describe('App', () => {
             create_set_from_url: vi.fn(),
         }));
         vi.doMock('../../src/component/analytics', () => ({
-            GATracker: class {},
+            GATracker: ({ children }: any) => <>{children}</>,
         }));
         vi.doMock('../../src/component/container', () => ({
             PagesContainer: ({ children }: any) => <div data-testid="pages-container">{children}</div>,
@@ -133,6 +136,37 @@ describe('App', () => {
         await waitFor(() => {
             expect(saveChosenLangs).toHaveBeenCalledWith(['en']);
             expect(populateDb).toHaveBeenCalledWith(true);
+        });
+    });
+
+    it('preserves legacy hash query routes', async () => {
+        window.history.replaceState({}, '', '/#songinfo?song_id=123');
+
+        render(<App />);
+
+        await waitFor(() => {
+            expect(window.location.hash).toBe('#/song/123');
+        });
+    });
+
+    it('redirects ?song_id referrals to the song route', async () => {
+        gupResult = '123';
+        window.history.replaceState({}, '', '/?song_id=123');
+
+        render(<App />);
+
+        await waitFor(() => {
+            expect(window.location.hash).toBe('#/song/123');
+        });
+    });
+
+    it('redirects /title-i123 paths to the song route', async () => {
+        window.history.replaceState({}, '', '/some-title-i123');
+
+        render(<App />);
+
+        await waitFor(() => {
+            expect(window.location.hash).toBe('#/song/123');
         });
     });
 });
