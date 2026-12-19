@@ -29,7 +29,11 @@ async function _init_db() {
     await switch_db_api();
 }
 
-export async function switch_db_api(try_offline_db?: boolean, save_setting?: boolean): Promise<CommonDB<unknown>> {
+export async function switch_db_api(
+    try_offline_db?: boolean,
+    save_setting?: boolean,
+    progress_tracker?: (progress: number) => void,
+): Promise<CommonDB<unknown>> {
     // Reset the database promises to allow switching
     if (save_setting) {
         reset_db_fns();
@@ -105,6 +109,13 @@ export async function switch_db_api(try_offline_db?: boolean, save_setting?: boo
         if (!existingLangSelection.length && DB_API instanceof OfflineDBCommon) {
             const langs = await DB_API.list_loaded_langs();
             if (langs.length) save_db_chosen_langs(langs);
+        }
+
+        // When the user explicitly switches databases at runtime the app
+        // initialization code is no longer running, so populate the new
+        // database here. On startup this is triggered by the app instead.
+        if (save_setting) {
+            await DB_API.populate_db(true, progress_tracker);
         }
 
         // Wait until the new database has loaded and initialized - this is triggered from the app initialization code if

@@ -200,7 +200,7 @@ describe('PageSettings', () => {
 
         fireEvent.click(getDbButton(/Online:/));
 
-        expect(switchDbApiMock).toHaveBeenCalledWith(false, true);
+        expect(switchDbApiMock).toHaveBeenCalledWith(false, true, expect.any(Function));
     });
 
     it('shows an error and retries when switching database type fails', async () => {
@@ -217,6 +217,6 @@ describe('PageSettings', () => {
             expect(switchDbApiMock).toHaveBeenCalledTimes(2);
             expect(screen.queryByText('Database update failed, please check your internet connection')).toBeNull();
         });
-        expect(switchDbApiMock).toHaveBeenLastCalledWith(false, true);
+        expect(switchDbApiMock).toHaveBeenLastCalledWith(false, true, expect.any(Function));
     });
 });

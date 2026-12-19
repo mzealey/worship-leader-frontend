@@ -11,9 +11,14 @@ class MockOnlineDB {
     type() {
         return 'online';
     }
+    populateCalls: Array<{ in_background: boolean; progress_tracker?: (progress: number) => void }> = [];
     initialize_db() {
         initCalls++;
         return initDeferred[1];
+    }
+    async populate_db(in_background: boolean, progress_tracker?: (progress: number) => void) {
+        this.populateCalls.push({ in_background, progress_tracker });
+        populatedDeferred[0].resolve();
     }
     get db_populated() {
         return populatedDeferred[1];
@@ -98,6 +103,20 @@ describe('db-init', () => {
         expect(langSpy).toHaveBeenCalledTimes(1);
         expect(failedSpy).not.toHaveBeenCalled();
         expect(dbInstances).toHaveLength(1);
+    });
+
+    it('populates the new database when explicitly switching', async () => {
+        const dbMod = await import('../src/db');
+        const { switch_db_api } = await import('../src/db-init');
+        const progress = vi.fn();
+
+        const switchPromise = switch_db_api(false, true, progress);
+        await expect(dbMod.DB_AVAILABLE).resolves.toBeInstanceOf(MockOnlineDB);
+        initDeferred[0].resolve();
+
+        await expect(switchPromise).resolves.toBeInstanceOf(MockOnlineDB);
+        await expect(dbMod.DB).resolves.toBeInstanceOf(MockOnlineDB);
+        expect(dbInstances[0].populateCalls).toEqual([{ in_background: true, progress_tracker: progress }]);
     });
 
     it('reports initialize_db failures through on_dbload_failed', async () => {

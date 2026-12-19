@@ -200,6 +200,7 @@ export const PageSettings = () => {
     const [dbType, setDbType] = useState<string>('');
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
     const [switchingDb, setSwitchingDb] = useState<boolean>(false);
+    const [switchProgress, setSwitchProgress] = useState<number>(0);
     const [failedDbSwitch, setFailedDbSwitch] = useState<string | undefined>(undefined);
 
     useEffect(() => {
@@ -214,9 +215,10 @@ export const PageSettings = () => {
 
     const switch_db_type = useCallback(async (newDbType: string) => {
         setSwitchingDb(true);
+        setSwitchProgress(0);
         setFailedDbSwitch(undefined);
         try {
-            await switch_db_api(newDbType === 'offline', true);
+            await switch_db_api(newDbType === 'offline', true, (progress) => setSwitchProgress(progress));
         } catch (e) {
             console.error('Failed to switch database:', e);
             setFailedDbSwitch(newDbType);
@@ -328,7 +330,9 @@ export const PageSettings = () => {
                                 <ToggleButton value="online">{t`Online: All languages, but requires internet connection and is slower`}</ToggleButton>
                                 <ToggleButton value="offline">{t`Offline: Download language packs for offline usage`}</ToggleButton>
                             </ToggleButtonGroup>
-                            {switchingDb ? <LinearProgress className="settings-progress" /> : null}
+                            {switchingDb ? (
+                                <LinearProgress className="settings-progress" variant="determinate" value={Math.round(switchProgress * 100)} />
+                            ) : null}
                             {failedDbSwitch ? (
                                 <Alert
                                     severity="error"
