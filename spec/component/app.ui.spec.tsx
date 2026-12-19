@@ -1,14 +1,22 @@
-import { render } from '@testing-library/react';
+import { render, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLangpackMock } from '../helpers/mocks/langpack';
 
 let App: typeof import('../../src/component/app').App;
+let isBot = false;
+let chosenLangs: string[] = ['en'];
+const populateDb = vi.fn().mockResolvedValue(undefined);
+const saveChosenLangs = vi.fn();
 
 describe('App', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        isBot = false;
+        chosenLangs = ['en'];
+        populateDb.mockClear();
+        saveChosenLangs.mockClear();
 
         vi.doMock('../../src/langpack', createLangpackMock);
         vi.doMock('../../src/langpack/index.json', () => ({ default: { en: {}, tr: {} } }));
@@ -24,7 +32,7 @@ describe('App', () => {
             DB_AVAILABLE: Promise.resolve({
                 type: () => 'offline',
                 get_chosen_langs: vi.fn().mockResolvedValue(['en']),
-                populate_db: vi.fn().mockResolvedValue(undefined),
+                populate_db: populateDb,
                 ideal_debounce: () => 300,
             }),
             on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
@@ -32,8 +40,8 @@ describe('App', () => {
             on_dbload_failed: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
         }));
         vi.doMock('../../src/db/common', () => ({
-            get_db_chosen_langs: vi.fn(() => ['en']),
-            save_db_chosen_langs: vi.fn(),
+            get_db_chosen_langs: vi.fn(() => chosenLangs),
+            save_db_chosen_langs: saveChosenLangs,
         }));
         vi.doMock('../../src/globals', () => ({
             is_firsttime: false,
@@ -48,7 +56,7 @@ describe('App', () => {
         }));
         vi.doMock('../../src/splash-util.es5', () => ({
             gup: vi.fn(() => null),
-            is_bot: vi.fn(() => false),
+            is_bot: vi.fn(() => isBot),
             parse_search: vi.fn(() => ({})),
         }));
         vi.doMock('../../src/song-languages', () => ({
@@ -114,5 +122,17 @@ describe('App', () => {
             </MemoryRouter>,
         );
         expect(container).toBeTruthy();
+    });
+
+    it('populates the database for bots that have no chosen languages', async () => {
+        isBot = true;
+        chosenLangs = [];
+
+        render(<App />);
+
+        await waitFor(() => {
+            expect(saveChosenLangs).toHaveBeenCalledWith(['en']);
+            expect(populateDb).toHaveBeenCalledWith(true);
+        });
     });
 });

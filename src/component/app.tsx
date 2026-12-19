@@ -104,6 +104,7 @@ export const App = () => {
                 // online db
                 if (is_bot()) {
                     save_db_chosen_langs(get_default_db_languages());
+                    await db.populate_db(true);
                 } else {
                     // Default case on first load is to show db-langs page so user can select them. Once the languages are
                     // selected, populate_db() will be called from that page and app initialization sequence will continue.
