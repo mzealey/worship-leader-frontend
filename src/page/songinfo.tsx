@@ -4,7 +4,6 @@ import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router';
-import type { Subscription } from 'rxjs';
 import { useCanPrint } from '../can-print';
 import { ImageButton } from '../component/basic';
 import { useLastButtonHandler, type LastButtonHandler } from '../component/container';
@@ -21,6 +20,7 @@ import { OfflineDBCommon } from '../db/offline-common';
 import { song_feedback } from '../feedback';
 import { match_media_watcher } from '../globals';
 import { lang_name, useAppLang } from '../i18n';
+import type { Subscription } from '../observable';
 
 import { usePagePadding } from '../page-padding';
 import { persistentStorage } from '../persistent-storage.es5';

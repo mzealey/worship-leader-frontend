@@ -1,6 +1,6 @@
-import { Subject } from 'rxjs';
 import { eventSocket } from './event-socket';
 import { random_int } from './globals';
+import { Subject } from './observable';
 import { persistentStorage } from './persistent-storage.es5';
 
 export type SetSong = { song_id: number; song_key?: string | number; capo?: number };

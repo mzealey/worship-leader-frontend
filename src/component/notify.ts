@@ -1,4 +1,4 @@
-import { Subject } from 'rxjs';
+import { Subject } from '../observable';
 
 export interface UINotificationProps {
     autoHideDuration?: number;

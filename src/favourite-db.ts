@@ -1,6 +1,6 @@
-import { Subject, type Subscription } from 'rxjs';
 import { create } from 'zustand';
 import { DB } from './db';
+import { Subject, type Subscription } from './observable';
 import { persistentStorage } from './persistent-storage.es5';
 
 const on_favourite = new Subject<number>();

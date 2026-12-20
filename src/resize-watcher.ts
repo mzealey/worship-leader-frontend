@@ -1,15 +1,5 @@
-import { fromEvent, interval, merge, Subject, type Observable, type Subscription } from 'rxjs';
-import { distinctUntilChanged, map, throttle } from 'rxjs/operators';
+import { Subject, type Subscription } from './observable';
 
-// Emit one event every X time with a final one when event has finished
-const throttle_time = (time: number) => throttle(() => interval(time), { trailing: true });
-
-const _real_resizes = fromEvent(window, 'resize').pipe(
-    throttle_time(50),
-    // Ignore height resizes as eg android chrome does this when scrolling and hiding the navbar
-    map(() => window.innerWidth),
-    distinctUntilChanged(),
-);
 const fake_resize = new Subject<number>();
 if (window.matchMedia) {
     const mql = window.matchMedia('print');
@@ -18,7 +8,43 @@ if (window.matchMedia) {
 
 export const send_fake_resize = () => fake_resize.next(0);
 
+// Emit resize events immediately, then at most once per `time` ms afterwards.
+// Ignore height-only resizes (e.g. mobile browser chrome hiding when scrolling).
 export const on_resize = (cb: (value: number) => void, time = 200): Subscription => {
-    const observable = merge(_real_resizes.pipe(throttle_time(time)) as Observable<number>, fake_resize.asObservable());
-    return observable.subscribe((value) => cb(value));
+    let last_width: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let pending = false;
+
+    const notify = () => {
+        const width = window.innerWidth;
+        if (width === last_width) return;
+        last_width = width;
+        cb(width);
+    };
+    const on_timeout = () => {
+        timer = undefined;
+        if (pending) {
+            pending = false;
+            notify();
+        }
+    };
+    const on_window_resize = () => {
+        if (timer !== undefined) {
+            pending = true;
+            return;
+        }
+        notify();
+        timer = setTimeout(on_timeout, time);
+    };
+
+    window.addEventListener('resize', on_window_resize);
+    const fake_subscription = fake_resize.subscribe(cb);
+
+    return {
+        unsubscribe: () => {
+            window.removeEventListener('resize', on_window_resize);
+            if (timer !== undefined) clearTimeout(timer);
+            fake_subscription.unsubscribe();
+        },
+    };
 };

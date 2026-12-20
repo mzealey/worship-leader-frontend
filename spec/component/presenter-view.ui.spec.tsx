@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { Subject } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Subject } from '../../src/observable';
 
 let PresenterView: typeof import('../../src/component/presenter-view').PresenterView;
 let presentation: any;

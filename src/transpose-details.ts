@@ -1,5 +1,4 @@
-import type { Subscription } from 'rxjs';
-import { Subject } from 'rxjs';
+import { Subject, type Subscription } from './observable';
 import { SET_DB } from './set-db';
 import type { Song } from './song';
 import { Transpose } from './transpose';

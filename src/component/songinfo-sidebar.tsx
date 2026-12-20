@@ -4,7 +4,6 @@ import type { SvgIconProps } from '@mui/material/SvgIcon';
 import clsx from 'clsx';
 import type { ComponentType, ReactNode, SyntheticEvent } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { Subscription } from 'rxjs';
 import { AudioPlayer } from '../component/audio-player';
 import { DropDownIcon, ImageButton } from '../component/basic';
 import { TagsSection } from '../component/tags-section';
@@ -15,6 +14,7 @@ import { try_window_open_download } from '../file-download-utils';
 import { set_filter_source } from '../filter-sources';
 import { API_HOST } from '../globals';
 import { lang_name, song_info_label } from '../i18n';
+import type { Subscription } from '../observable';
 
 import { persistentStorage } from '../persistent-storage.es5';
 import { set_search_text } from '../search';

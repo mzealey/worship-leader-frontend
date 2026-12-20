@@ -4,9 +4,9 @@ import { DEBUG } from './globals';
 const DEBUG_SINGLE_SCREEN = DEBUG && 0; // run presentation in popup window
 
 // TODO: Add Comlink to make this a lot simpler?
-import { Subject } from 'rxjs';
 import { create } from 'zustand';
 import { eventSocket } from './event-socket';
+import { Subject } from './observable';
 import { is_chrome_extension, is_cordova } from './util';
 
 const send_available_event = eventSocket.add_queue('cast-available', 5, 7 * 24 * 60 * 60);

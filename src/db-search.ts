@@ -1,7 +1,7 @@
-import { Subject } from 'rxjs';
 import { create } from 'zustand';
 import type { CommonDB, DBBaseFilters, DBFilters } from './db/common';
 import { eventSocket } from './event-socket';
+import { Subject } from './observable';
 import { persistentStorage } from './persistent-storage.es5';
 import type { Album, SongShortData, SongSource } from './song';
 import { unidecode } from './unidecode';

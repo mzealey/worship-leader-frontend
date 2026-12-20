@@ -1,5 +1,5 @@
-import { Subject } from 'rxjs';
 import type { CommonDB } from './db/common';
+import { Subject } from './observable';
 import { deferred_promise } from './util';
 
 // Triggered when the languages in the database have changed, or a new database was loaded
