@@ -2,12 +2,9 @@
 
 .chord-popup {
     border: 1px solid var(--mui-palette-border-main);
-    z-index: calc(var(--mui-zIndex-appBar) - 1);
-    position: absolute;
     background-color: var(--mui-palette-background-paper);
     color: var(--mui-palette-text-highlight);
     text-align: center;
-    transform: translateX(-50%);
 
     @media only print {
         display: none;
@@ -15,6 +12,11 @@
 
     h4 {
         margin: 5px 0 0;
+    }
+
+    .chord-popup-diagram {
+        display: block;
+        width: 100%;
     }
 
     .chord-popup-nav {

@@ -246,6 +246,7 @@ msgstr "Ré"
 msgid "Most Popular"
 msgstr "Legnépszerűbb"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "Dal szerkesztése"
 msgid "Update Song Languages"
 msgstr "Dalok nyelveinek frissítése"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "Akkord betűmérete"
 msgid "Choose presentation device"
 msgstr "Válassz megjelenítő eszközt"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Inicializálás..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "Élő Set megosztása"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "Bezárás"
 

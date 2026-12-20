@@ -246,6 +246,7 @@ msgstr "ry"
 msgid "Most Popular"
 msgstr "ạlạ̉ktẖr sẖywʿạaⁿ"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "ṣḥḥ ạltrnymẗ"
 msgid "Update Song Languages"
 msgstr "tḥdytẖ lgẖạt ạltrạnym"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "ḥjm kẖṭ ạlkordạt"
 msgid "Choose presentation device"
 msgstr "ạkẖtr jhạz ạlʿrḍ"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "jạriⁿ ạlthyỷẗ..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "msẖạrkẗ ạlmjmwʿẗ ạlmbạsẖrẗ"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "ạlgẖlạq"
 

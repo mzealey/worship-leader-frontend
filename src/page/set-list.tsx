@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { IconButton, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
+import { IconButton, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText, Typography } from '@mui/material';
 import { Fragment, useEffect, useState } from 'react';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
@@ -96,7 +96,11 @@ export const SetList = ({ withActions, noEmptyText, maxItems, divider }: SetList
     let sets = useSetWatcher();
 
     if (!sets.length) {
-        return noEmptyText ? null : <p>{t`You don't have any sets yet, choose a song and click 'Add Song to Set' to make one`}</p>;
+        return noEmptyText ? null : (
+            <Typography component="p" variant="inherit" sx={{ margin: '1em 0' }}>
+                {t`You don't have any sets yet, choose a song and click 'Add Song to Set' to make one`}
+            </Typography>
+        );
     }
 
     if (maxItems) {

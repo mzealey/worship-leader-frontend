@@ -22,6 +22,7 @@ describe('EditTypeChooser', () => {
         renderWithRouter(<EditTypeChooser format="chords" onChange={() => {}} />);
         expect(screen.getByText('Chords')).toBeInTheDocument();
         expect(screen.getByText('Opensong')).toBeInTheDocument();
+        expect(document.querySelector('fieldset.edit-type-chooser legend')).toHaveTextContent('Format:');
     });
 
     it('renders elvanto option when elvanto prop set', () => {
@@ -90,7 +91,9 @@ describe('PageEditTextarea', () => {
     it('renders edit welcome text', () => {
         renderWithRouter(<PageEditTextarea type="new" />);
         expect(screen.getByText(/Please correct the song below/)).toBeInTheDocument();
-        expect(screen.getByText('contact@worshipleaderapp.com')).toBeInTheDocument();
+        const emailLink = screen.getByRole('link', { name: 'contact@worshipleaderapp.com' });
+        expect(emailLink).toHaveClass('MuiLink-root');
+        expect(emailLink).toHaveAttribute('href', 'mailto:contact@worshipleaderapp.com');
     });
 
     it('shows content editable area', () => {

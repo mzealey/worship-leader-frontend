@@ -240,13 +240,20 @@ describe('songinfo-sidebar extended', () => {
         expect(screen.getByText('fast')).toBeInTheDocument();
         const tagsHeader = screen.getByText('Tags').closest('.sidebar-header') as HTMLElement;
         const tagsToggle = tagsHeader.querySelector('.sidebar-header-toggle') as HTMLElement;
+        expect(tagsToggle.tagName).toBe('BUTTON');
+        expect(tagsToggle).toHaveAttribute('aria-expanded', 'true');
         fireEvent.click(tagsToggle);
         expect(persistentSetObjMock).toHaveBeenCalledWith('collapsed-tags', true);
+        expect(tagsToggle).toHaveAttribute('aria-expanded', 'false');
         expect(tagsHeader.querySelector('.sidebar-header-content')).toBeNull();
         expect(screen.getByText('Tags (1)')).toBeInTheDocument();
 
-        fireEvent.click(tagsHeader.querySelector('h3')!);
+        const tagsTitle = tagsHeader.querySelector('h3')!;
+        expect(tagsTitle.tagName).toBe('H3');
+        expect(tagsTitle).toHaveAttribute('tabindex', '0');
+        fireEvent.keyDown(tagsTitle, { key: 'Enter' });
         expect(persistentSetObjMock).toHaveBeenCalledWith('collapsed-tags', false);
+        expect(tagsToggle).toHaveAttribute('aria-expanded', 'true');
         expect(tagsHeader.querySelector('.sidebar-header-content')).not.toBeNull();
         expect(screen.queryByText('Tags (1)')).toBeNull();
 
@@ -288,11 +295,12 @@ describe('songinfo-sidebar extended', () => {
         expect(purchase).toHaveAttribute('target', '_blank');
         expect(purchase.textContent).toContain('Buy Album');
         expect(purchase.textContent).toContain('Track 2');
-        expect(container.querySelectorAll('a.sidebar-album-link')).toHaveLength(2);
+        expect(container.querySelectorAll('.sidebar-album-link')).toHaveLength(2);
         expect(container.querySelectorAll('img.sidebar-album-img')).toHaveLength(1);
         expect(screen.getByText(/Buy Album/)).toBeInTheDocument();
 
-        const search = Array.from(container.querySelectorAll('a.sidebar-album-link')).find((a) => a.textContent?.includes('Search Album'))!;
+        const search = Array.from(container.querySelectorAll('.sidebar-album-link')).find((a) => a.textContent?.includes('Search Album'))!;
+        expect(search.tagName).toBe('BUTTON');
         fireEvent.click(search);
         expect(setSearchTextMock).toHaveBeenCalledWith('album_id=2');
         expect(on_filter_change).toHaveBeenCalledTimes(1);

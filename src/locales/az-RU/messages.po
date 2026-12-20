@@ -246,6 +246,7 @@ msgstr "Ре"
 msgid "Most Popular"
 msgstr "Популјарлыға əсасəн сыраламаг"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "Дүзəлиш ет"
 msgid "Update Song Languages"
 msgstr "Мусигилəрин диллəрини јенилəмə"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "Аккорд шрифтинин өлчүсү"
 msgid "Choose presentation device"
 msgstr "Тəгдимат ҹиһазыны сечин"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Инисиализасија"
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "Ҹанлы сијаһы илə бөлүш"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "Бағла"
 

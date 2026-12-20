@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import { useEffect } from 'react';
 import * as Icon from '../component/icons';
 import { SearchArea } from '../component/search-area';
@@ -40,7 +41,7 @@ export const PageList = () => {
     return (
         <div className="list-page">
             <div className="side-section" style={{ height: `calc(100vh - ${verticalPagePadding}px)` }}>
-                <img src="img/search-page-side-img.svg" width={350} height={611} alt="" className="side-image" loading="eager" />
+                <Box component="img" src="img/search-page-side-img.svg" width={350} height={611} alt="" className="side-image" loading="eager" />
                 <Icon.Search className="side-icon" />
             </div>
 

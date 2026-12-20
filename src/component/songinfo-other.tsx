@@ -12,6 +12,7 @@ import {
     NativeSelect,
     Tab,
     Tabs,
+    Typography,
 } from '@mui/material';
 import clsx from 'clsx';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
@@ -159,9 +160,9 @@ export const SetPrevNext = ({ song_id: _song_id, set_switcher }: { song_id: numb
             </div>
 
             <div className="set-prev-next-title">
-                <h6>
+                <Typography component="h6" variant="inherit">
                     {t`Set`}: {title} {position > -1 && ` (${position + 1})`}
-                </h6>
+                </Typography>
             </div>
 
             <div className="set-prev-next-btn" style={{ visibility: set_switcher.can_next() ? 'visible' : 'hidden' }}>
@@ -209,7 +210,7 @@ const PresentationMover: React.FC<PresentationMoverProps> = ({ set_switcher, exi
                 </IconButton>
             ) : null}
             {exit_single_presentor_mode ? (
-                <IconButton onClick={exit_single_presentor_mode} className="presentation-mover-btn pos-bottom" aria-label="Close">
+                <IconButton onClick={exit_single_presentor_mode} className="presentation-mover-btn pos-bottom" aria-label={t`Close`}>
                     <Icon.Close />
                 </IconButton>
             ) : null}
@@ -351,7 +352,9 @@ export const SongsDisplay = ({
     const setup_chord_boxes = !!song?.songxml && (has_score() || /<chord>/i.test(song.songxml));
 
     const primary_song_display = is_copyright_restrict ? (
-        <b>{t`Unfortunately, due to copyright reasons this song cannot be displayed`}</b>
+        <Typography component="b" variant="inherit">
+            {t`Unfortunately, due to copyright reasons this song cannot be displayed`}
+        </Typography>
     ) : show_score ? (
         <SheetMusicDisplay song={song} transpose={transpose} is_printing={is_printing} abc_file={abc_file_obj} in_presentation={in_presentation} />
     ) : (

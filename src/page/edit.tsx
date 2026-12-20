@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { Button, CircularProgress, IconButton, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { Button, CircularProgress, FormControl, FormLabel, IconButton, Link as MuiLink, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Alert } from '../component/alert';
 import { ContentEditable } from '../component/content-editable';
@@ -23,16 +23,41 @@ interface EditTypeChooserProps {
 
 export const EditTypeChooser = ({ format, onChange, elvanto }: EditTypeChooserProps) => {
     return (
-        <div className="edit-type-chooser">
-            <legend>{t`Format: `}</legend>
+        <FormControl component="fieldset" className="edit-type-chooser">
+            <FormLabel component="legend">{t`Format: `}</FormLabel>
             <ToggleButtonGroup fullWidth value={format} exclusive onChange={(_e, value) => onChange(value)}>
                 <ToggleButton value="chords">{t`Chords`}</ToggleButton>
                 <ToggleButton value="opensong">{t`Opensong`}</ToggleButton>
                 {elvanto ? <ToggleButton value="elvanto">Elvanto</ToggleButton> : null}
             </ToggleButtonGroup>
-        </div>
+        </FormControl>
     );
 };
+
+// Renders the translated help text, converting the embedded mailto anchor into
+// a MUI Link rather than injecting raw HTML.
+function HelpText({ message }: { message: string }) {
+    const parts: ReactNode[] = [];
+    const link_re = /<a\s+href=['"]([^'"]+)['"]>([^<]*)<\/a>/g;
+    let last_index = 0;
+    let match: RegExpExecArray | null;
+    while ((match = link_re.exec(message))) {
+        if (match.index > last_index) parts.push(message.slice(last_index, match.index));
+        parts.push(
+            <MuiLink key={match.index} href={match[1]}>
+                {match[2]}
+            </MuiLink>,
+        );
+        last_index = match.index + match[0].length;
+    }
+    if (last_index < message.length) parts.push(message.slice(last_index));
+
+    return (
+        <Typography component="p" variant="inherit" sx={{ margin: '1em 0' }}>
+            {parts}
+        </Typography>
+    );
+}
 
 interface PageEditTextareaProps {
     type: string;
@@ -148,10 +173,8 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
                 }
             />
             <div className="edit-page">
-                <p
-                    dangerouslySetInnerHTML={{
-                        __html: t`Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>.`,
-                    }}
+                <HelpText
+                    message={t`Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>.`}
                 />
 
                 <EditTypeChooser onChange={formatChange} format={format} elvanto={1} />

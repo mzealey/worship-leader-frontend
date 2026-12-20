@@ -1,4 +1,5 @@
 import { t } from '@lingui/core/macro';
+import { Typography } from '@mui/material';
 import clsx from 'clsx';
 import type { ComponentType, CSSProperties } from 'react';
 import { Fragment, memo, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
@@ -286,11 +287,19 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     // format_html_chords.
 
     if (observe_copyright && song?.copyright_restricted) {
-        return <b>{t`Unfortunately, due to copyright reasons this song cannot be displayed`}</b>;
+        return (
+            <Typography component="b" variant="inherit">
+                {t`Unfortunately, due to copyright reasons this song cannot be displayed`}
+            </Typography>
+        );
     }
 
     if (!content) {
-        return <b>{t`No Lyrics`}</b>;
+        return (
+            <Typography component="b" variant="inherit">
+                {t`No Lyrics`}
+            </Typography>
+        );
     }
 
     return (

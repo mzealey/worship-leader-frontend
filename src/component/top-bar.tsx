@@ -1,11 +1,14 @@
 import { t } from '@lingui/core/macro';
-import { AppBar, IconButton, Popover, Toolbar } from '@mui/material';
+import { AppBar, IconButton, Toolbar, Typography } from '@mui/material';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { useSetting } from '../settings-store';
 import * as Icon from './icons';
+
+const load_top_bar_popover = () => import('./top-bar-popover');
+const LazyTopBarPopover = lazy(() => load_top_bar_popover().then((m) => ({ default: m.TopBarPopover })));
 
 interface MenuButtonProps {
     children?: ReactNode;
@@ -16,23 +19,31 @@ function MenuButton({ children }: MenuButtonProps) {
     const [anchorEl, setAnchorEl] = useState<Element | null>(null);
 
     const on_click = (event: React.MouseEvent) => {
+        void load_top_bar_popover();
         setShow(!show);
         setAnchorEl(event.currentTarget);
     };
 
     const hide = () => setShow(false);
+    const prefetch = () => {
+        void load_top_bar_popover();
+    };
 
     // NOTE: Please make sure that any dialog showing code is handled
     // outside of this so we don't have to keep it mounted all the time
     return (
         <Fragment>
-            <IconButton onClick={on_click} aria-label="Menu" title="Menu">
+            <IconButton onClick={on_click} onPointerEnter={prefetch} onFocus={prefetch} aria-label="Menu" title="Menu">
                 <Icon.Menu />
             </IconButton>
 
-            <Popover open={!!show} anchorEl={anchorEl} anchorOrigin={{ horizontal: 'left', vertical: 'bottom' }} onClick={hide}>
-                <div className="menu-popover-content">{children}</div>
-            </Popover>
+            {show ? (
+                <Suspense fallback={null}>
+                    <LazyTopBarPopover open={show} anchorEl={anchorEl} onClose={hide}>
+                        {children}
+                    </LazyTopBarPopover>
+                </Suspense>
+            ) : null}
         </Fragment>
     );
 }
@@ -121,7 +132,11 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
                         <div className="topbar-before">
                             {before}
 
-                            {!!title && <h6 className="topbar-title">{title}</h6>}
+                            {!!title && (
+                                <Typography component="h6" variant="inherit" className="topbar-title">
+                                    {title}
+                                </Typography>
+                            )}
                         </div>
 
                         <div className="topbar-spacer" />

@@ -246,6 +246,7 @@ msgstr "Re"
 msgid "Most Popular"
 msgstr "Yên Herî bi Nav û Deng"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "Lavijê Rast Bike"
 msgid "Update Song Languages"
 msgstr "Zimanên Lavijan Nûjen Bike"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "Qebareya tîpên akordan"
 msgid "Choose presentation device"
 msgstr "Amûreke pêşkêşkirinê hilbijêre"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Tê destpêkirin..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "Koma Zindî Parve Bike"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "Bigire"
 

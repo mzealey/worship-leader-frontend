@@ -344,13 +344,19 @@ describe('SongInfoSide', () => {
 
         renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={songWithLinks as any} on_filter_change={on_filter_change} />);
 
-        fireEvent.click(screen.getByText('Test Source'));
+        const sourceLink = screen.getByText('Test Source');
+        expect(sourceLink.closest('button')).toBeInTheDocument();
+        fireEvent.click(sourceLink);
         expect(setFilterSourceMock).toHaveBeenCalledWith(5);
 
-        fireEvent.click(screen.getByText(/Test Album/));
+        const albumLink = screen.getByText(/Test Album/);
+        expect(albumLink.closest('button')).toBeInTheDocument();
+        fireEvent.click(albumLink);
         expect(setSearchTextMock).toHaveBeenCalledWith('album_id=7');
 
-        fireEvent.click(screen.getByText('Test Author'));
+        const authorLink = screen.getByText('Test Author');
+        expect(authorLink.closest('button')).toBeInTheDocument();
+        fireEvent.click(authorLink);
         expect(setSearchTextMock).toHaveBeenCalledWith('Test Author');
         expect(on_filter_change).toHaveBeenCalledTimes(3);
     });

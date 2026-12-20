@@ -246,6 +246,7 @@ msgstr "Ռե"
 msgid "Most Popular"
 msgstr "Ամենահայտնիները"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "Ուղղել երգը"
 msgid "Update Song Languages"
 msgstr "Թարմացնել երգերի լեզուները"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "Ակորդների տառաչափ"
 msgid "Choose presentation device"
 msgstr "Ընտրել ցուցադրման սարքը"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Նախնականացում..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "Կիսվել կենդանի ցանկով"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "Փակել"
 

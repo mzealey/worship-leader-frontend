@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { IconButton } from '@mui/material';
+import { IconButton, Typography } from '@mui/material';
 import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -428,13 +428,13 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
 
             <div className={clsx('songinfo-page', show_sidebar && 'with-sidebar')} style={{ minHeight: `calc(100vh - ${verticalPagePadding}px)` }}>
                 <div className="songinfo-print-title">
-                    <h4>
+                    <Typography component="h4" variant="inherit">
                         <TextDirection lang={song ? song.lang : appLang}>{title}</TextDirection>
-                    </h4>
+                    </Typography>
                     {song && song.alternative_titles && song.alternative_titles.length > 0 ? (
-                        <h6>
+                        <Typography component="h6" variant="inherit">
                             <TextDirection lang={song.lang}>{song.alternative_titles.join(', ')}</TextDirection>
-                        </h6>
+                        </Typography>
                     ) : null}
                 </div>
 
@@ -537,9 +537,9 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                 {song && set_id ? <SetPrevNext song_id={song.id} set_switcher={set_switcher} /> : null}
 
                 {!song && requested_song_id && !song_loading ? (
-                    <p style={{ fontWeight: 'bold' }}>
+                    <Typography component="p" variant="inherit" sx={{ fontWeight: 'bold', margin: '1em 0' }}>
                         {t`Song not available - connect to internet to try again?`} (i{requested_song_id})
-                    </p>
+                    </Typography>
                 ) : null}
 
                 {song_display}

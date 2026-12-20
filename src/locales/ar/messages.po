@@ -246,6 +246,7 @@ msgstr "ري"
 msgid "Most Popular"
 msgstr "الأكثر شيوعاً"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "صحح الترنيمة"
 msgid "Update Song Languages"
 msgstr "تحديث لغات الترانيم"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "حجم خط الكوردات"
 msgid "Choose presentation device"
 msgstr "اختر جهاز العرض"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "جارٍ التهيئة..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "مشاركة المجموعة المباشرة"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "إغلاق"
 

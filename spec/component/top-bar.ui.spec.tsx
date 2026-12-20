@@ -1,4 +1,4 @@
-import { fireEvent, screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
@@ -117,7 +117,7 @@ describe('TopBar', () => {
         expect(document.querySelector('.topbar-actions')?.classList.contains('is-collapsed')).toBe(false);
     });
 
-    it('moves toolbar options into the ellipsis menu when they do not fit', () => {
+    it('moves toolbar options into the ellipsis menu when they do not fit', async () => {
         mock_widths({ appbar: 300, before: 150, actions: 200 });
         renderWithProviders(
             <TopBar title="Page">
@@ -128,7 +128,7 @@ describe('TopBar', () => {
         const menu = screen.getByRole('button', { name: 'Menu' });
         expect(document.querySelector('.topbar-actions')?.classList.contains('is-collapsed')).toBe(true);
         fireEvent.click(menu);
-        expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Option');
+        await waitFor(() => expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Option'));
     });
 
     it('updates the single ellipsis menu when the header is resized', () => {
@@ -150,7 +150,7 @@ describe('TopBar', () => {
         expect(screen.queryByRole('button', { name: 'Menu' })).not.toBeInTheDocument();
     });
 
-    it('keeps the ellipsis menu for menuOnly options while showing fitting toolbar actions', () => {
+    it('keeps the ellipsis menu for menuOnly options while showing fitting toolbar actions', async () => {
         mock_widths({ appbar: 1000, before: 100, actions: 100 });
         renderWithProviders(
             <TopBar title="Song" menuOnly={<button data-testid="only-menu">Only Menu</button>}>
@@ -162,7 +162,7 @@ describe('TopBar', () => {
         expect(screen.getByTestId('fav')).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
-        expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Only Menu');
+        await waitFor(() => expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Only Menu'));
         expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Favourite');
     });
 

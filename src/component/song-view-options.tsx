@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Drawer, FormControlLabel, IconButton, Switch, useMediaQuery } from '@mui/material';
+import { Drawer, FormControlLabel, IconButton, Switch, Typography, useMediaQuery } from '@mui/material';
 import { usePagePadding } from '../page-padding';
 import {
     CHORD_FONT_SIZE_MAX,
@@ -71,7 +71,9 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
             }}
         >
             <div className="song-view-options-header">
-                <h6>{t`View options`}</h6>
+                <Typography component="h6" variant="inherit">
+                    {t`View options`}
+                </Typography>
                 <IconButton onClick={onClose} title={t`Close`} aria-label={t`Close view options`} size="small">
                     <Icon.Close />
                 </IconButton>

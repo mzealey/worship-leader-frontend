@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button, List, ListItem, ListItemButton, ListItemText, Rating } from '@mui/material';
+import { Button, ButtonBase, IconButton, List, ListItem, ListItemButton, ListItemText, Link as MuiLink, Rating, Typography } from '@mui/material';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import clsx from 'clsx';
 import type { ComponentType, ReactNode, SyntheticEvent } from 'react';
@@ -155,16 +155,22 @@ const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false
     // TODO: In most cases only need to render children if not collapsed
     return (
         <div className={clsx('sidebar-header', noPrint && 'no-print')} title={titleText}>
-            <div className={clsx('sidebar-header-toggle', oneLine ? 'one-line' : 'two-line')} onClick={toggle_collapse}>
+            <IconButton
+                className={clsx('sidebar-header-toggle', oneLine ? 'one-line' : 'two-line')}
+                onClick={toggle_collapse}
+                aria-label={titleText}
+                aria-expanded={!collapsed}
+                size="small"
+            >
                 <DropDownIcon collapsed={collapsed} />
-            </div>
+            </IconButton>
 
             {titleText ? (
-                <h3 className="sidebar-header-title" onClick={toggle_collapse}>
+                <ButtonBase component="h3" className="sidebar-header-title" onClick={toggle_collapse} aria-expanded={!collapsed}>
                     {HeaderIcon ? <HeaderIcon color="primary" /> : null}
                     {titleText}
                     {collapsed && count ? ` (${count})` : null}
-                </h3>
+                </ButtonBase>
             ) : null}
             {!collapsed || partialDisplay ? (
                 <div className={clsx('sidebar-header-content', oneLine && 'one-line', collapsed && partialDisplay && 'partial-collapsed')}>{children}</div>
@@ -193,13 +199,15 @@ function AlbumEntry({ lang, album_song, on_filter_change }: { lang: string; albu
 
     if (album_song.album.purchase_path)
         entry = (
-            <a target="_blank" rel="noopener noreferrer" href={album_song.album.purchase_path} className="sidebar-album-link">
+            <MuiLink target="_blank" rel="noopener noreferrer" href={album_song.album.purchase_path} className="sidebar-album-link">
                 {entry}
-            </a>
+            </MuiLink>
         );
     else
         entry = (
-            <a
+            <MuiLink
+                component="button"
+                type="button"
                 onClick={() => {
                     set_search_text(`album_id=${album_song.album.id}`);
                     on_filter_change();
@@ -207,7 +215,7 @@ function AlbumEntry({ lang, album_song, on_filter_change }: { lang: string; albu
                 className="sidebar-album-link"
             >
                 {entry}
-            </a>
+            </MuiLink>
         );
 
     return entry;
@@ -347,7 +355,9 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                 entries.push(
                     <InfoLine key={`s${idx}`} label={t`Source`}>
                         <TextDirection lang={song.lang}>
-                            <a
+                            <MuiLink
+                                component="button"
+                                type="button"
                                 className="search-link"
                                 onClick={() => {
                                     set_filter_source(source.id);
@@ -355,7 +365,7 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                                 }}
                             >
                                 {source.name}
-                            </a>{' '}
+                            </MuiLink>{' '}
                             {source.number}
                         </TextDirection>
                     </InfoLine>,
@@ -370,7 +380,9 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                 // In certain types add it as a link to search for this
                 if (['words', 'music', 'wordsandmusic', 'translator', 'arrangedby'].includes(d.type)) {
                     value = (
-                        <a
+                        <MuiLink
+                            component="button"
+                            type="button"
                             className="search-link"
                             onClick={() => {
                                 set_search_text(d.value);
@@ -378,7 +390,7 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
                             }}
                         >
                             {value}
-                        </a>
+                        </MuiLink>
                     );
                 }
 
@@ -506,14 +518,14 @@ export const SongInfoSide = ({
             <TopImage img={img} />
 
             <div className="songinfo-side-title">
-                <h5>
+                <Typography component="h5" variant="inherit">
                     <TextDirection lang={song.lang}>{song.title}</TextDirection>
-                </h5>
+                </Typography>
 
                 {song.alternative_titles && song.alternative_titles.length > 0 ? (
-                    <h6>
+                    <Typography component="h6" variant="inherit">
                         <TextDirection lang={song.lang}>{song.alternative_titles.join(', ')}</TextDirection>
-                    </h6>
+                    </Typography>
                 ) : null}
             </div>
 

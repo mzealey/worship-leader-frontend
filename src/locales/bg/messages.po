@@ -246,6 +246,7 @@ msgstr "Ре"
 msgid "Most Popular"
 msgstr "Най-популярни"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "Коригирай песен"
 msgid "Update Song Languages"
 msgstr "Обнови езиците на песните"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "Размер на шрифта на акордите"
 msgid "Choose presentation device"
 msgstr "Избери устройство за презентиране"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Инициализиране..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "Сподели списък на живо"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "Затвори"
 

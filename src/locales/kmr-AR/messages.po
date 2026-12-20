@@ -246,6 +246,7 @@ msgstr "رَه"
 msgid "Most Popular"
 msgstr "یِن هَري بْه ناڤ أوو دَنگ"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "لاڤْژِه راست بْكَه"
 msgid "Update Song Languages"
 msgstr "زْمانِن لاڤْژان سَروَخت بْكَه"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "قَبارَیا تیپِن كوردان"
 msgid "Choose presentation device"
 msgstr "آموورَكَه پِشكِشكْرْنِه هْلبْژِرَه"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "دَست پِه كْرْن..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "كوما زْندي پارڤَه بْكَه"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "بْگِرَه"
 

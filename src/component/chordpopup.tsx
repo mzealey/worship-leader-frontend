@@ -1,5 +1,7 @@
-import { Button, IconButton } from '@mui/material';
-import { memo, useEffect, useRef, useState } from 'react';
+import { t } from '@lingui/core/macro';
+import type { PaperProps } from '@mui/material';
+import { Box, Button, ButtonBase, IconButton, Paper, Popper, Typography } from '@mui/material';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
 import { Chord } from '../chord';
 import { fetch_json } from '../util';
@@ -10,21 +12,20 @@ type ChordDictionary = Record<string, ChordFingerings>;
 
 let _chord_data: Promise<ChordDictionary> | undefined;
 
-interface ChordPopupProps {
+interface ChordPopupProps extends Omit<PaperProps, 'children'> {
     selected_chord: {
         chord: string;
         display_chord: string;
         pageX: number;
         pageY: number;
     };
-    [key: string]: unknown;
 }
 
 export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }: ChordPopupProps) {
     const [displayIdx, setDisplayIdx] = useState(0);
     const [chordData, setChordData] = useState<ChordDictionary | undefined>(undefined);
     const abcRef = useRef<ABC | null>(null);
-    const canvasRef = useRef<HTMLDivElement | null>(null);
+    const [canvasEl, setCanvasEl] = useState<HTMLButtonElement | null>(null);
     const fingeringRef = useRef<string | undefined>(undefined);
 
     useEffect(() => {
@@ -41,15 +42,26 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
     }, []);
 
     useEffect(() => {
-        if (canvasRef.current && fingeringRef.current) {
-            canvasRef.current.innerHTML = '';
+        if (canvasEl && fingeringRef.current) {
+            canvasEl.innerHTML = '';
             const size = 5;
             // Canvas fillStyle cannot resolve CSS variables, so read the computed colour.
-            const color = getComputedStyle(canvasRef.current).color || '#333';
+            const color = getComputedStyle(canvasEl).color || '#333';
             const diagram = new Chord('', fingeringRef.current).getDiagram(size, { color });
-            canvasRef.current.appendChild(diagram);
+            canvasEl.appendChild(diagram);
         }
-    }, [displayIdx, chordData]);
+    }, [canvasEl, displayIdx, chordData]);
+
+    const anchorEl = useMemo(
+        () => ({
+            getBoundingClientRect: () => {
+                const x = selected_chord.pageX - window.scrollX;
+                const y = selected_chord.pageY + 2 - window.scrollY;
+                return { x, y, left: x, top: y, right: x, bottom: y, width: 0, height: 0, toJSON: () => ({}) };
+            },
+        }),
+        [selected_chord.pageX, selected_chord.pageY],
+    );
 
     const play_chord = () => {
         if (!fingeringRef.current) return;
@@ -107,27 +119,38 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
     fingeringRef.current = fingerings[normalizedIdx];
 
     return (
-        <div {...props} className="chord-popup" style={{ top: selected_chord.pageY + 2, left: selected_chord.pageX }}>
-            <h4>{selected_chord.display_chord}</h4>
-            <div ref={canvasRef} onClick={play_chord} />
+        <Popper open anchorEl={anchorEl} placement="bottom" sx={(theme) => ({ zIndex: theme.zIndex.appBar - 1, '@media print': { display: 'none' } })}>
+            <Paper {...props} elevation={0} className="chord-popup">
+                <Typography component="h4" variant="inherit">
+                    {selected_chord.display_chord}
+                </Typography>
+                <ButtonBase ref={setCanvasEl} type="button" className="chord-popup-diagram" onClick={play_chord} aria-label={selected_chord.display_chord} />
 
-            {fingerings.length > 1 && (
-                <div className="chord-popup-nav">
-                    <IconButton onClick={prev_chord} aria-label="Previous fingering">
-                        <Icon.Prev />
-                    </IconButton>
-                    <div className="chord-popup-index">
-                        {normalizedIdx + 1}/{fingerings.length}
-                    </div>
-                    <IconButton onClick={next_chord} aria-label="Next fingering">
-                        <Icon.Next />
-                    </IconButton>
-                </div>
-            )}
+                {fingerings.length > 1 && (
+                    <Box className="chord-popup-nav">
+                        <IconButton onClick={prev_chord} aria-label={t`Previous`} title={t`Previous`}>
+                            <Icon.Prev />
+                        </IconButton>
+                        <Box className="chord-popup-index">
+                            {normalizedIdx + 1}/{fingerings.length}
+                        </Box>
+                        <IconButton onClick={next_chord} aria-label={t`Next`} title={t`Next`}>
+                            <Icon.Next />
+                        </IconButton>
+                    </Box>
+                )}
 
-            <Button fullWidth color="primary" onClick={play_chord} className="chord-popup-play">
-                <Icon.Play />
-            </Button>
-        </div>
+                <Button
+                    fullWidth
+                    color="primary"
+                    onClick={play_chord}
+                    className="chord-popup-play"
+                    aria-label={selected_chord.display_chord}
+                    title={selected_chord.display_chord}
+                >
+                    <Icon.Play />
+                </Button>
+            </Paper>
+        </Popper>
     );
 });

@@ -12,6 +12,7 @@ import {
     Select,
     ToggleButton,
     ToggleButtonGroup,
+    Typography,
 } from '@mui/material';
 import * as Comlink from 'comlink';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -488,7 +489,9 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                         )}
                         {loadState === 'empty' && (
                             <div className="print-songbook-overlay">
-                                <p>{t`No songs currently in book. Please drag a song from the list into this area to add.`}</p>
+                                <Typography component="p" variant="inherit" sx={{ margin: '1em 0' }}>
+                                    {t`No songs currently in book. Please drag a song from the list into this area to add.`}
+                                </Typography>
                             </div>
                         )}
                         {loadState === 'error' && (

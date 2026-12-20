@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router';
-import { Spinner } from '../component/lock-screen';
+import { Spinner } from '../component/spinner';
 import { DB, DB_AVAILABLE, on_dbload_failed } from '../db';
 import { get_db_chosen_langs, save_db_chosen_langs } from '../db/common';
 import { is_firsttime } from '../globals';

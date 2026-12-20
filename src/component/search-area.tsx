@@ -4,8 +4,8 @@ import clsx from 'clsx';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate } from 'react-router';
 import { create } from 'zustand';
-import { DropDownIcon } from '../component/basic';
 import { DelayedDBInput } from '../component/delayed-db-input';
+import { DropDownIcon } from '../component/dropdown-icon';
 import { useSearchStore } from '../db-search';
 import { DEBUG } from '../globals';
 

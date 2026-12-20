@@ -1,4 +1,5 @@
 import { t } from '@lingui/core/macro';
+import { Box, ButtonBase, Popover } from '@mui/material';
 import clsx from 'clsx';
 import { useState, type CSSProperties } from 'react';
 
@@ -47,31 +48,44 @@ interface ChordColorPickerProps {
 }
 
 export function ChordColorPicker({ color, onChange }: ChordColorPickerProps) {
-    const [open, setOpen] = useState(false);
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+    const open = !!anchorEl;
 
     const handleSelectColor = (newColor: string) => {
         onChange('#' + newColor);
-        setOpen(false);
+        setAnchorEl(null);
     };
 
     return (
         <div className="chord-color-picker">
-            <button
+            <ButtonBase
                 type="button"
                 className="view-options-color-row"
-                onClick={() => setOpen((isOpen) => !isOpen)}
+                onClick={(e) => setAnchorEl(open ? null : e.currentTarget)}
                 aria-expanded={open}
+                aria-haspopup="true"
+                aria-controls={open ? 'chord-color-grid' : undefined}
                 aria-label={t`Chord colour`}
             >
                 <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} />
                 <span>
                     {t`Chord colour`}: {color}
                 </span>
-            </button>
-            {open ? (
-                <div className="chord-color-grid" role="group" aria-label={t`Chord colour`}>
+            </ButtonBase>
+            <Popover
+                open={open}
+                anchorEl={anchorEl}
+                onClose={() => setAnchorEl(null)}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
+                transformOrigin={{ vertical: 'top', horizontal: 'left' }}
+                slotProps={{
+                    root: { sx: (theme) => ({ zIndex: theme.zIndex.modal + 3 }) },
+                    paper: { id: 'chord-color-grid' },
+                }}
+            >
+                <Box className="chord-color-grid" role="group" aria-label={t`Chord colour`}>
                     {PREDEFINED_COLORS.map((c) => (
-                        <button
+                        <ButtonBase
                             type="button"
                             key={c}
                             data-testid={`color-swatch-${c}`}
@@ -79,10 +93,11 @@ export function ChordColorPicker({ color, onChange }: ChordColorPickerProps) {
                             className={clsx('chord-color-swatch', color === '#' + c && 'selected')}
                             style={{ '--swatch-color': '#' + c } as CSSProperties}
                             aria-label={'#' + c}
+                            aria-pressed={color === '#' + c}
                         />
                     ))}
-                </div>
-            ) : null}
+                </Box>
+            </Popover>
         </div>
     );
 }

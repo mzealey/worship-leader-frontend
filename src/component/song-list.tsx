@@ -1,5 +1,16 @@
 import { t } from '@lingui/core/macro';
-import { Avatar, CircularProgress, IconButton, List, ListItem, ListItemAvatar, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
+import {
+    Avatar,
+    CircularProgress,
+    IconButton,
+    List,
+    ListItem,
+    ListItemAvatar,
+    ListItemButton,
+    ListItemSecondaryAction,
+    ListItemText,
+    Typography,
+} from '@mui/material';
 import clsx from 'clsx';
 import debounce from 'lodash/debounce';
 import React, { Fragment, lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
@@ -131,7 +142,11 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
                                 {alts}
                             </TextDirection>
                         ) : null}
-                        {key_items.length > 0 && <p>{key_items.join(', ')}</p>}
+                        {key_items.length > 0 && (
+                            <Typography component="p" variant="inherit" sx={{ margin: 0 }}>
+                                {key_items.join(', ')}
+                            </Typography>
+                        )}
                     </Fragment>
                 }
                 slotProps={{ secondary: { color: 'initial' } }}
@@ -459,7 +474,11 @@ export function SongList({ container, active_song_id }: SongListProps) {
         <Fragment>
             <PagerElem current_search={current_search} on_change={scroll_to_top} />
 
-            {!is_loading && on_first_page && items.length == 0 ? <p style={{ fontWeight: 'bold' }}>{t`No results found`}</p> : null}
+            {!is_loading && on_first_page && items.length == 0 ? (
+                <Typography component="p" variant="inherit" sx={{ fontWeight: 'bold', margin: '1em 0' }}>
+                    {t`No results found`}
+                </Typography>
+            ) : null}
             {(infinite_scroll || !show_spinner) && items.length > 0 ? (
                 <List ref={set_songlist} disablePadding>
                     {items.map((item, idx: number) =>

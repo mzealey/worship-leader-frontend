@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { ImageButton, ThinPage } from '../component/basic';
 import * as Icon from '../component/icons';
@@ -70,9 +70,9 @@ const SettingsPageVersion = () => {
     return (
         <div className="settings-version">
             {Object.keys(lines).map((line) => (
-                <div key={line}>
+                <Typography key={line} component="div" variant="inherit">
                     {line}: {lines[line].replace(/,/g, ', ')}
-                </div>
+                </Typography>
             ))}
         </div>
     );

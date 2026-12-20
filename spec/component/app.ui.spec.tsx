@@ -83,9 +83,8 @@ describe('App', () => {
         vi.doMock('../../src/component/container', () => ({
             PagesContainer: ({ children }: any) => <div data-testid="pages-container">{children}</div>,
         }));
-        vi.doMock('../../src/component/lock-screen', () => ({
+        vi.doMock('../../src/component/spinner', () => ({
             Spinner: () => <div data-testid="spinner" />,
-            LockScreen: () => <div data-testid="lock-screen" />,
         }));
         vi.doMock('../../src/page/firsttime-welcome', () => ({
             PageFirsttimeWelcome: () => <div data-testid="firsttime-welcome" />,

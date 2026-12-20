@@ -124,6 +124,20 @@ describe('ChordPopup extended', () => {
         expect(abcInstances[1].toggle_playing).toHaveBeenLastCalledWith(false);
     });
 
+    it('renders the diagram as an accessible button that plays the chord', async () => {
+        await loadPopup();
+        renderWithProviders(<ChordPopup selected_chord={selectedChord()} />);
+        await waitFor(() => expect(document.querySelector('.chord-popup-diagram')).toBeInTheDocument());
+
+        const diagram = document.querySelector('.chord-popup-diagram') as HTMLButtonElement;
+        expect(diagram.tagName).toBe('BUTTON');
+        expect(diagram).toHaveAttribute('aria-label', 'Am');
+        expect(document.querySelector('.chord-popup')).toHaveClass('MuiPaper-root');
+
+        fireEvent.click(diagram);
+        expect(abcInstances).toHaveLength(1);
+    });
+
     it('filters invalid fingering notes before generating audio', async () => {
         chordData.am = ['x y 1'];
         await loadPopup();
@@ -142,8 +156,8 @@ describe('ChordPopup extended', () => {
         await waitFor(() => expect(document.querySelector('.chord-popup-index')).toBeInTheDocument());
         expect(document.querySelector('.chord-popup-index')?.textContent).toBe('1/2');
 
-        const next = document.querySelector('button[aria-label="Next fingering"]')!;
-        const prev = document.querySelector('button[aria-label="Previous fingering"]')!;
+        const next = document.querySelector('button[aria-label="Next"]')!;
+        const prev = document.querySelector('button[aria-label="Previous"]')!;
 
         fireEvent.click(next);
         expect(document.querySelector('.chord-popup-index')?.textContent).toBe('2/2');

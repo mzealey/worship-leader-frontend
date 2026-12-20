@@ -38,4 +38,18 @@ describe('ChordColorPicker', () => {
         expect(onChange).toHaveBeenCalledWith('#FF0000');
         expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
     });
+
+    it('closes the color grid on Escape', async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<ChordColorPicker color="#000000" onChange={vi.fn()} />);
+
+        const button = screen.getByRole('button', { name: 'Chord colour' });
+        await user.click(button);
+        expect(screen.getByTestId('color-swatch-FF0000')).toBeInTheDocument();
+
+        await user.keyboard('{Escape}');
+
+        expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
+        expect(button).toHaveAttribute('aria-expanded', 'false');
+    });
 });

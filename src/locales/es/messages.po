@@ -246,6 +246,7 @@ msgstr "Re"
 msgid "Most Popular"
 msgstr "Más populares"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "Corregir Canción"
 msgid "Update Song Languages"
 msgstr "Actualizar Idiomas de Canciones"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "Tamaño de letra de acordes"
 msgid "Choose presentation device"
 msgstr "Escoge dispositivo de presentación"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Inicializando..."
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "Compartir Colección en Vivo"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "Cerrar"
 

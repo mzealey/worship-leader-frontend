@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button } from '@mui/material';
+import { Button, Typography } from '@mui/material';
 import type { ErrorInfo, ReactNode } from 'react';
 import { Component, useEffect, useMemo } from 'react';
 import { useRouteError } from 'react-router';
@@ -30,15 +30,19 @@ function ErrorFallback({ error, onRetry, onReload, className }: ErrorFallbackPro
         <div className={className ? `error-boundary ${className}` : 'error-boundary'}>
             <Icon.Logo color="primary" className="error-logo" />
 
-            <h1>{t`Something Went Wrong`}</h1>
+            <Typography component="h1" variant="inherit">
+                {t`Something Went Wrong`}
+            </Typography>
 
-            <p className="error-message">{t`Something went wrong. Please try again, or reload the app if the problem persists.`}</p>
+            <Typography component="p" variant="inherit" className="error-message">
+                {t`Something went wrong. Please try again, or reload the app if the problem persists.`}
+            </Typography>
 
             {DEBUG && error ? (
-                <pre className="error-stack">
+                <Typography component="pre" variant="inherit" className="error-stack" sx={{ fontFamily: 'monospace' }}>
                     {error.message}
                     {error.stack ? `\n\n${error.stack}` : null}
-                </pre>
+                </Typography>
             ) : null}
 
             <div className="error-actions">

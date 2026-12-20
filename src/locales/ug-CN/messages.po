@@ -246,6 +246,7 @@ msgstr "رې"
 msgid "Most Popular"
 msgstr "ئەڭ ناملىق"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -370,6 +371,7 @@ msgstr "ناخشىنى تۈزىتىش"
 msgid "Update Song Languages"
 msgstr "ناخشا تىللىرىنى يېڭىلاش"
 
+#: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -478,7 +480,7 @@ msgstr "ئاككورد خەت رازمېرى"
 msgid "Choose presentation device"
 msgstr "كۆرسىتىش ئۈسكۈنىسىنى تاللاڭ"
 
-#: src/component/lock-screen.tsx
+#: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "دەسلەپلەشتۈرۈۋاتىدۇ…"
 
@@ -878,6 +880,7 @@ msgid "Share Live Set"
 msgstr "جانلىق توپلانمىنى ھەمبەھىرلەش"
 
 #: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Close"
 msgstr "تاقاش"
 
