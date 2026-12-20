@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { AppBar, IconButton, Popover, Toolbar } from '@mui/material';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { useSetting } from '../settings-store';
 import * as Icon from './icons';
@@ -51,6 +51,9 @@ interface TopBarProps {
 
 export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, documentTitle, title, children }: TopBarProps) {
     const [hide_toolbar_btn] = useSetting('hide-toolbar-btn');
+    const toolbarRef = useRef<HTMLDivElement | null>(null);
+    const actionsRef = useRef<HTMLDivElement | null>(null);
+    const [actions_collapsed, set_actions_collapsed] = useState(false);
 
     const doc_title = documentTitle || (typeof title === 'string' ? title : '') || '';
 
@@ -62,14 +65,59 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
         document.documentElement.classList.toggle('no-header-btn-text', !!hide_toolbar_btn);
     }, [hide_toolbar_btn]);
 
-    const show_menu = !noMenu && (children || menuOnly);
+    const has_menu_only = !!menuOnly;
+    const measure_actions = () => {
+        const toolbar = toolbarRef.current;
+        const actions = actionsRef.current;
+        if (noMenu || !toolbar || !actions) {
+            set_actions_collapsed(false);
+            return;
+        }
+        const appbar = toolbar.parentElement;
+        const appbar_width = appbar?.getBoundingClientRect().width ?? toolbar.getBoundingClientRect().width;
+        const before_width = toolbar.querySelector<HTMLElement>('.topbar-before')?.getBoundingClientRect().width ?? 0;
+        const actions_width = actions.getBoundingClientRect().width || actions.scrollWidth;
+        const padding_left = parseFloat(getComputedStyle(toolbar).paddingLeft) || 0;
+        const right_padding = has_menu_only ? 50 : window.matchMedia?.('(min-width: 600px)').matches ? 24 : 16;
+        const required_width = before_width + 16 + actions_width;
+        const available_width = appbar_width - padding_left - right_padding;
+        set_actions_collapsed(required_width > available_width + 0.5);
+    };
+
+    // Measure after every render so changes to the title, actions or icon-only
+    // setting immediately reflect whether the options still fit.
+    useLayoutEffect(() => {
+        measure_actions();
+    });
+
+    useEffect(() => {
+        const toolbar = toolbarRef.current;
+        const appbar = toolbar?.parentElement;
+        window.addEventListener('resize', measure_actions);
+        let observer: ResizeObserver | undefined;
+        if (typeof ResizeObserver !== 'undefined' && appbar) {
+            observer = new ResizeObserver(() => measure_actions());
+            observer.observe(appbar);
+            if (toolbar) observer.observe(toolbar);
+        }
+        return () => {
+            window.removeEventListener('resize', measure_actions);
+            observer?.disconnect();
+        };
+    });
+
+    const show_menu = !noMenu && (has_menu_only || (!!children && actions_collapsed));
     const has_content = !!before || !!title || !!children || show_menu;
 
     return (
         <div className="topbar">
             {has_content ? (
                 <AppBar color="default" elevation={0} position={noSpacer ? 'static' : undefined} className={clsx('app-topbar', className)} style={style}>
-                    <Toolbar disableGutters={true} className={clsx('topbar-toolbar', show_menu ? 'has-menu' : 'no-menu', !before && 'no-before')}>
+                    <Toolbar
+                        ref={toolbarRef}
+                        disableGutters={true}
+                        className={clsx('topbar-toolbar', show_menu ? 'has-menu' : 'no-menu', !before && 'no-before')}
+                    >
                         <div className="topbar-before">
                             {before}
 
@@ -77,7 +125,11 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
                         </div>
 
                         <div className="topbar-spacer" />
-                        {children}
+                        {children ? (
+                            <div ref={actionsRef} className={clsx('topbar-actions', actions_collapsed && 'is-collapsed')}>
+                                {children}
+                            </div>
+                        ) : null}
                     </Toolbar>
                     {show_menu ? (
                         <div className="topbar-menu">

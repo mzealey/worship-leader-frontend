@@ -218,10 +218,12 @@ describe('PagePrintSongbook', () => {
         expect(spinner).toBeInTheDocument();
     });
 
-    it('renders back button', () => {
+    it('renders an icon-only back button', () => {
         renderWithRouter(<PagePrintSongbook set_id={1} />);
 
-        expect(screen.getByText('Back')).toBeInTheDocument();
+        const back = screen.getByRole('link', { name: 'Back' });
+        expect(back).toHaveAttribute('href', '/set-view/1');
+        expect(back).not.toHaveTextContent('Back');
     });
 
     it('loads missing songs using the ajax fallback', async () => {

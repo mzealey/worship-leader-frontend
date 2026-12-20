@@ -55,6 +55,19 @@
             min-width: 16px;
         }
 
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            flex: 0 0 auto;
+            width: max-content;
+
+            &.is-collapsed {
+                position: absolute;
+                visibility: hidden;
+                pointer-events: none;
+            }
+        }
+
         .topbar-menu {
             position: absolute;
             right: 0;

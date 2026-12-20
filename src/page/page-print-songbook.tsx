@@ -301,9 +301,17 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
         <div className="print-songbook-page">
             <TopBar
                 before={
-                    <ImageButton component={Link} to={`/set-view/${set_id}`} icon={Icon.Back}>
-                        {t`Back`}
-                    </ImageButton>
+                    <IconButton
+                        nativeButton={false}
+                        color="inherit"
+                        title={t`Back`}
+                        aria-label={t`Back`}
+                        component={Link}
+                        to={`/set-view/${set_id}`}
+                        size="large"
+                    >
+                        <Icon.Back />
+                    </IconButton>
                 }
                 title={t`Print Songbook`}
             >
