@@ -90,10 +90,6 @@ msgstr "Уучлаарай, зохиогчийн эрхийн шалтгаана
 msgid "Translation of"
 msgstr "Орчуулга"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Жижиг"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Зохиогчийн эрх"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Аппыг ашиглаж байх үед дэлгэцийг бүү унтраа"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Фонтын хэмжээг нэмэгдүүлэх"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Дунд"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Дууны ном хэвлэх"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Аккордын фонтын хэмжээг нэмэгдүүлэх"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Том"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Эрэмбэлэх: Өгөгдмөл"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Аккордын фонтын хэмжээг багасгах"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Бичигдсэн он"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Аккордын фонтын хэмжээ"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Тэмдэглэгээ"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Фонтын хэмжээг багасгах"
 

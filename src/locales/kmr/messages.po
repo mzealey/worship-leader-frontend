@@ -90,10 +90,6 @@ msgstr "Mixabin, ji ber mafên çapkirinê ev lavij nayê raberkirin."
 msgid "Translation of"
 msgstr "Wergera"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Biçûk"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Mafê Afirînerî"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Dema ku tu programê bikar tînî, nehêle ku ekran bê vemirandin"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Mezinahiya tîpan zêde bike"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Medyûm"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Pirtûka Lavijan Çap Bike"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Qebareya tîpên akordan zêde bike"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Mezin"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Rêzşêwe: Standard"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Qebareya tîpên akordan kêm bike"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Sala nivîsandinê"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Qebareya tîpên akordan"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Nîşanan"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Mezinahiya tîpan kêm bike"
 

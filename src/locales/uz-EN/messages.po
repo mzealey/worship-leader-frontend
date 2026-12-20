@@ -90,10 +90,6 @@ msgstr "Afsuski, mualliflik huquqi sababli ushbu qo'shiqni namoyish qilib bo'lma
 msgid "Translation of"
 msgstr "Tarjimasi"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Kichkina"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Mualliflik huquqi"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Dastur ishlatayotganda ekran o'chishiga yo'l qo'ymaslik"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Shrift o'lchamini kattalashtirish"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "O'rta"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Qo'shiq kitobini chop etish"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord shrift o'lchamini kattalashtirish"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Katta"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Saralash tartibi: Standart"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akkord shrift o'lchamini kichraytirish"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Yozilgan yili"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akkord shrift o'lchami"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Teglar"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Shrift o'lchamini kichraytirish"
 

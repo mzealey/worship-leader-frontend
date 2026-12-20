@@ -90,10 +90,6 @@ msgstr "Leider kann aufgrund des Urheberrechts dieser Song nicht angezeigt werde
 msgid "Translation of"
 msgstr "Übersetzung von"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Klein"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Urheberrecht"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Bildschirm nicht ausschalten während der Verwendung der App"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Schriftgröße erhöhen"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Mittel"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Liederbuch drucken"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkordschriftgröße erhöhen"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Groß"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Sortierung: Standard"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akkordschriftgröße verkleinern"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Geschrieben im Jahr"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akkordschriftgröße"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Tags"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Schriftgröße verkleinern"
 

@@ -90,10 +90,6 @@ msgstr "Тəəссүф ки, мүəллиф һүгуглары горундуғ�
 msgid "Translation of"
 msgstr "Маһнын тəрҹүмəси"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Кичик"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Мүəллиф һүгуглары"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Програмы ишлəтдијиниз заман арха ишыг јанылы галсын?"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Шрифт өлчүсүнү артыр"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Орта"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Маһны китабыны чап ет"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Аккорд шрифтинин өлчүсүнү артыр"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Бөјүк"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Сыралама: Стандарт"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Аккорд шрифтинин өлчүсүнү азалт"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Јазылма или"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Аккорд шрифтинин өлчүсү"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Категоријалар"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Шрифт өлчүсүнү азалт"
 

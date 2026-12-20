@@ -90,10 +90,6 @@ msgstr "ئەپسۇس، نەشر ھوقۇقى سەۋەبىدىن بۇ ناخشى�
 msgid "Translation of"
 msgstr "تەرجىمىسى:"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "كىچىك"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "نەشر ھوقۇقى"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "ئەپ ئىشلەۋاتقاندا ئېكراننىڭ ئۆچۈشىگە يول بەرمەڭ"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "خەت رازمېرىنى چوڭايتىش"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "ئوتتۇراھال"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "ناخشا كىتابىنى بېسىش"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "ئاككورد خەت رازمېرىنى چوڭايتىش"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "چوڭ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "تەرتىپلەش تەرتىپى: كۆڭۈلدىكى"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "ئاككورد خەت رازمېرىنى كىچىكلىتىش"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "يېزىلغان يىلى"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "ئاككورد خەت رازمېرى"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "خەتكۈشلەر"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "خەت رازمېرىنى كىچىكلىتىش"
 

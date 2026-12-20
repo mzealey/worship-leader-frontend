@@ -90,10 +90,6 @@ msgstr "К сожалению, по причинам, обусловленным
 msgid "Translation of"
 msgstr "Перевод"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Мелкий"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Авторское право"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Не отключать подсветку экрана во время использования приложения"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Увеличить размер шрифта"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Средний"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Печать песенника"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Увеличить размер шрифта аккордов"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Большой"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Порядок сортировки: по умолчанию"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Уменьшить размер шрифта аккордов"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Год написания"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Размер шрифта аккордов"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Теги"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Уменьшить размер шрифта"
 

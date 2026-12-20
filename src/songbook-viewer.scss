@@ -9,11 +9,12 @@
 
 :root {
     --songbook-font-size: 10pt;
+    --songbook-chord-size: 80%;
     --songbook-columns: 1;
 }
 
 .showchords .chord > .chord-inner {
-    font-size: 80%;
+    font-size: var(--songbook-chord-size);
     font-weight: bold;
 }
 
@@ -98,10 +99,6 @@ body {
 }
 
 // Visual separator in preview (screen) mode to indicate page break
-
-body.orientation-landscape #songbook {
-    max-width: none;
-}
 
 .song {
     break-inside: avoid-column;
@@ -308,26 +305,41 @@ body.orientation-landscape #songbook {
         margin: 15mm;
     }
 
-    body.paper-a5 {
-        @page {
-            size: A5;
-        }
+    // @page cannot be nested inside a selector in CSS, so use named pages
+    // selected by the body classes applied in applyConfigStyles().
+    @page a5 {
+        size: A5;
     }
 
-    body.orientation-landscape {
-        @page {
-            size: landscape;
-        }
+    @page twoside:left {
+        margin-left: 20mm;
+        margin-right: 10mm;
+    }
+    @page twoside:right {
+        margin-left: 10mm;
+        margin-right: 20mm;
+    }
+
+    @page a5-twoside:left {
+        size: A5;
+        margin-left: 20mm;
+        margin-right: 10mm;
+    }
+    @page a5-twoside:right {
+        size: A5;
+        margin-left: 10mm;
+        margin-right: 20mm;
+    }
+
+    body.paper-a5 {
+        page: a5;
     }
 
     body.twoside {
-        @page :left {
-            margin-left: 20mm;
-            margin-right: 10mm;
-        }
-        @page :right {
-            margin-left: 10mm;
-            margin-right: 20mm;
-        }
+        page: twoside;
+    }
+
+    body.paper-a5.twoside {
+        page: a5-twoside;
     }
 }

@@ -90,10 +90,6 @@ msgstr "Hélas, pour des raisons de copyright, il n'est pas possible d'afficher 
 msgid "Translation of"
 msgstr "Traduction de"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Petit"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Copyright"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Empêcher l'écran de s'éteindre pendant l'utilisation du programme"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Augmenter la taille de police"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Moyen"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Imprimer le recueil de chants"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Augmenter la taille de police des accords"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Grand"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Ordre d'affichage : Par défaut"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Diminuer la taille de police des accords"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Année de rédaction"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Taille de police des accords"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Étiquettes"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Diminuer la taille de police"
 

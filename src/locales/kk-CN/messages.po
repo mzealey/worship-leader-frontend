@@ -90,10 +90,6 @@ msgstr "وكىنىشكە قاراي، اۆتورلىق قۇقىق سەبەبىم
 msgid "Translation of"
 msgstr "اۋدارماسى"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "ۇساق"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "اۆتورلىق قۇقىق"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "قوسىمشانى قولدانۋ كەزىندە ەكراننىڭ جارىعىنىڭ وشپەۋى"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "ٴارىپ ولشەمىن ۇلكەيتۋ"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "ورتاشا"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "ٴان كىتابىن باسۋ"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "اككورد ٴارىپ ولشەمىن ۇلكەيتۋ"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "ۇلكەن"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "سۇرىپتاۋ تارتىبى: ادەپكى"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "اككورد ٴارىپ ولشەمىن كىشىرەيتۋ"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "جازىلعان جىلى"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "اككورد ٴارىپ ولشەمى"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "تەگتەر"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "ٴارىپ ولشەمىن كىشىرەيتۋ"
 

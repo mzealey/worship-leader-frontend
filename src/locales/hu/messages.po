@@ -90,10 +90,6 @@ msgstr "Sajnos szerzői jogi okok miatt a dal nem jeleníthető meg"
 msgid "Translation of"
 msgstr "Fordítás:"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Kicsi"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Szerzői jog"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Képernyő kikapcsolásának megakadályozása, amíg a program fut"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Betűméret növelése"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Közepes"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Dalos könyv nyomtatása"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord betűméret növelése"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Nagy"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Rendezés sorrendje: Alapértelmezett"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akkord betűméret csökkentése"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Dal szerzésének éve"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akkord betűmérete"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Címkék"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Betűméret csökkentése"
 

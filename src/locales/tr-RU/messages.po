@@ -90,10 +90,6 @@ msgstr "Маалесеф, телиф хаккъ неденийле бу илах
 msgid "Translation of"
 msgstr "Чевири"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Кючюк"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Телиф Хаккъ"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Уйгуламайъ кулланъркен екран капанмасън"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Язъ бойутуну бюйют"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Орта"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Илахи Китабънъ Яздър"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Акор язъ бойутуну бюйют"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Бюйюк"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Съра: Нормал"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Акор язъ бойутуну кючюлт"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Язълдъъ Йъл"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Акор язъ бойуту"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Етикетлер"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Язъ бойутуну кючюлт"
 

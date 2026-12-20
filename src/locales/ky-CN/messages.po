@@ -90,10 +90,6 @@ msgstr "تىلەككە قارشى، اۆتوردۇق ۇقۇقتار ماسەلە
 msgid "Translation of"
 msgstr "تۅمۅنكۉدۅن قوتورۇلعان"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "كىچىنە"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "اۆتوردۇق ۇقۇق"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "تىركەمەنى قولدونۇپ جاتقاندا ەكراندىن ۅچۉشۉنۅ ۇرۇقسات بەربۅۅ"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "شرئفت ۅلچۅمۉن چوڭويتۇۇ"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "ورتوچو"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "ىر كىتەبىن باسىپ چىعارۇۇ"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "اككورد شرئفتىنىن ۅلچۅمۉن چوڭويتۇۇ"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "چوڭ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "ىلعوو ىرەتى: دەمەيكى"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "اككورد شرئفتىنىن ۅلچۅمۉن كىچىرەيتۉۉ"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "جازىلعان جىلى"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "اككورد شرئفتىنىن ۅلچۅمۉ"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "بەلگىلەر"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "شرئفت ۅلچۅمۉن كىچىرەيتۉۉ"
 

@@ -90,10 +90,6 @@ msgstr "llạ̉sf, lạ ymkn ʿrḍ hdẖh ạltrnymẗ lạ̉sbạb ttʿlq bḥ
 msgid "Translation of"
 msgstr "trjmẗ l"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "ṣgẖyr"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "ḥqwq ạlnsẖr"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "lạ tsmḥ bạ̹ṭfạʾ ạlsẖạsẖẗ ạ̉tẖnạʾ ạstkẖdạm ạlbrnạmj"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "zyạdẗ ḥjm ạlkẖṭ"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "wsṭ"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "ṭbạʿẗ ktạb ạltrạnym"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "zyạdẗ ḥjm kẖṭ ạlkordạt"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "kbyr"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "trtyb ạlfrz: ạftrạḍy"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "tṣgẖyr ḥjm kẖṭ ạlkordạt"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "snẗ ạlktạbẗ"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "ḥjm kẖṭ ạlkordạt"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "dlạlạt"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "tqlyl ḥjm ạlkẖṭ"
 

@@ -90,10 +90,6 @@ msgstr "Ókinishke oraı, avtorlyq quqyqpen qorǵalǵandyqtan bul án kórsetilm
 msgid "Translation of"
 msgstr "Ánderdiń aýdarmasy..."
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Usaq"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Avtorlyq quqyq"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Qosymshany qoldaný kezinde krannyń jaryǵynyń óshpeýi"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Árip ólshemin úlkeıtu"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Ortasha"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Án jınaǵyn basyp shyǵarý"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord áriptiń ólshemin úlkeıtu"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Úlken"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Suryptaý reti: Ádepki"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akkord áriptiń ólshemin kishireıtu"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Jazylǵan jyly"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akkord áriptiń ólshemi"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Kiltsózder"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Árip ólshemin kishireıtu"
 

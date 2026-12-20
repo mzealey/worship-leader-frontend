@@ -90,10 +90,6 @@ msgstr "مْخابْن، ژْه بَر مافِن چاپكْرْنِه أڤ لا
 msgid "Translation of"
 msgstr "وَرگَرا"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "بْچووك"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "مافِه آفْرینَري"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "دَما بْكارانینا پروگرامِه، نَهِلَه كۇ أكران بْتَمْرَه"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "مَدیووم"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "پْرتووكا لاڤْژان چاپ بْكَه"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "قَبارَیا تیپِن كوردان زێدَه بْكَه"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "مَزْن"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "رِزشِوَه: ستاندارد"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "قَبارَیا تیپِن كوردان كێم بْكَه"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "سالا نْڤیساندْنِه"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "قَبارَیا تیپِن كوردان"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "نیشانان"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "مَه‌زناهییا تیپان كێم بْكَه"
 

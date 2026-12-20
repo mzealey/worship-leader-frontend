@@ -90,10 +90,6 @@ msgstr "للأسف، لا يمكن عرض هذه الترنيمة لأسباب �
 msgid "Translation of"
 msgstr "ترجمة لـ"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "صغير"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "حقوق النشر"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "لا تسمح بإطفاء الشاشة أثناء استخدام البرنامج"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "زيادة حجم الخط"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "وسط"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "طباعة كتاب الترانيم"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "زيادة حجم خط الكوردات"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "كبير"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "ترتيب الفرز: افتراضي"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "تصغير حجم خط الكوردات"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "سنة الكتابة"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "حجم خط الكوردات"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "الوسوم"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "تقليل حجم الخط"
 

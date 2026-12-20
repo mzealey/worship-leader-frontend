@@ -90,10 +90,6 @@ msgstr "Тилекке каршы, автордук укуктар маселе�
 msgid "Translation of"
 msgstr "Котормосу"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Кичине"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Автордук укук"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Тиркемени колдонуп жатканда экрандын өчүшүнө уруксат бербөө"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Шрифт өлчөмүн чоңойтуу"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Орточо"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Ыр китебин басып чыгаруу"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Аккорд шрифтинин өлчөмүн чоңойтуу"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Чоң"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Ирээттөө тартиби: демейки"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Аккорд шрифтинин өлчөмүн кичирейтүү"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Жазылган жылы"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Аккорд шрифтинин өлчөмү"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Белгилер"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Шрифт өлчөмүн кичирейтүү"
 

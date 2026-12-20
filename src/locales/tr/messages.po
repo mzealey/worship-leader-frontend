@@ -90,10 +90,6 @@ msgstr "Maalesef, telif hakkı nedeniyle bu ilahi gösterilemiyor"
 msgid "Translation of"
 msgstr "Çeviri"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Küçük"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Telif Hakkı"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Uygulamayı kullanırken ekran kapanmasın"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Yazı boyutunu büyüt"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Orta"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "İlahi Kitabını Yazdır"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akor yazı boyutunu büyüt"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Büyük"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Sıralama: Varsayılan"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akor yazı boyutunu küçült"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Yazıldığı Yıl"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akor yazı boyutu"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Etiketler"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Yazı boyutunu küçült"
 

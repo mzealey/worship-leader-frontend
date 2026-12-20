@@ -25,6 +25,7 @@ function config(overrides: Record<string, unknown> = {}): any {
     return {
         paperSize: 'a4',
         fontSize: 12,
+        chordFontSize: 100,
         columns: 2,
         twoside: false,
         wantChords: true,
@@ -143,6 +144,7 @@ describe('songbook viewer', () => {
         expect(document.body.classList.contains('paper-a4')).toBe(true);
         expect(document.body.classList.contains('twoside')).toBe(false);
         expect(document.documentElement.style.getPropertyValue('--songbook-font-size')).toBe('12pt');
+        expect(document.documentElement.style.getPropertyValue('--songbook-chord-size')).toBe('80%');
         expect(document.getElementById('loading')!.style.display).toBe('none');
 
         const songbook = document.getElementById('songbook')!;
@@ -192,6 +194,7 @@ describe('songbook viewer', () => {
             config: config({
                 paperSize: 'a5',
                 fontSize: 10,
+                chordFontSize: 150,
                 columns: 1,
                 twoside: true,
                 wantChords: false,
@@ -215,6 +218,7 @@ describe('songbook viewer', () => {
 
         expect(document.body.classList.contains('paper-a5')).toBe(true);
         expect(document.body.classList.contains('twoside')).toBe(true);
+        expect(document.documentElement.style.getPropertyValue('--songbook-chord-size')).toBe('120%');
         expect(document.body.dir).toBe('rtl');
         expect(document.getElementById('print-btn')!.textContent).toBeTruthy();
         expect(document.querySelector('.front-page')).toBeNull();

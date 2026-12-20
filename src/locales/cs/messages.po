@@ -90,10 +90,6 @@ msgstr "Bohužel tuto píseň nelze z důvodu autorských práv zobrazit."
 msgid "Translation of"
 msgstr "Překlad písně"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Malé"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Autorská práva"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Zabránit vypnutí obrazovky během používání programu"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Zvětšit velikost písma"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Střední"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Tisknout zpěvník"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Zvětšit velikost písma akordů"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Velké"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Řazení: výchozí"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Zmenšit velikost písma akordů"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Rok vzniku"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Velikost písma akordů"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Štítky"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Zmenšit velikost písma"
 

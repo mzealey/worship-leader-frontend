@@ -90,10 +90,6 @@ msgstr "아쉽게도 저작권 문제로 이 찬양을 표시할 수 없습니�
 msgid "Translation of"
 msgstr "번역 원곡"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "작게"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "저작권"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "프로그램 사용 중 화면이 꺼지지 않도록 함"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "글꼴 크기 늘리기"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "보통"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "찬양집 인쇄"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "코드 글꼴 크기 늘리기"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "크게"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "정렬 순서: 기본"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "코드 글꼴 크기 줄이기"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "작곡 연도"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "코드 글꼴 크기"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "태그"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "글꼴 크기 줄이기"
 

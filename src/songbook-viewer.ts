@@ -13,12 +13,21 @@ import { format_html_chords, render_chord, songxml_to_divs, split_songxml_chords
 import { is_rtl, is_vertical } from './util';
 
 export type PaperSize = 'a4' | 'a5';
-export type FontSize = 10 | 11 | 12;
+export const SONGBOOK_FONT_SIZE_MIN = 8;
+export const SONGBOOK_FONT_SIZE_MAX = 16;
+export const SONGBOOK_FONT_SIZE_STEP = 1;
+export const SONGBOOK_FONT_SIZE_DEFAULT = 10;
+export type FontSize = number;
+export const SONGBOOK_CHORD_SIZE_MIN = 50;
+export const SONGBOOK_CHORD_SIZE_MAX = 200;
+export const SONGBOOK_CHORD_SIZE_STEP = 10;
+export const SONGBOOK_CHORD_SIZE_DEFAULT = 100;
 export type Columns = 1 | 2 | 3 | 4;
 
 export interface SongbookConfig {
     paperSize: PaperSize;
     fontSize: FontSize;
+    chordFontSize: number;
     columns: Columns;
     twoside: boolean;
     wantChords: boolean;
@@ -231,7 +240,9 @@ function markSectionsWithChords(): void {
 
 function applyConfigStyles(config: SongbookConfig): void {
     const root = document.documentElement;
+    const chordFontSize = Number.isFinite(config.chordFontSize) ? config.chordFontSize : SONGBOOK_CHORD_SIZE_DEFAULT;
     root.style.setProperty('--songbook-font-size', `${config.fontSize}pt`);
+    root.style.setProperty('--songbook-chord-size', `${chordFontSize * 0.8}%`);
     root.style.setProperty('--songbook-columns', String(config.columns));
 
     document.body.classList.remove('paper-a4', 'paper-a5');

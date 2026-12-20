@@ -1,5 +1,18 @@
 import { t } from '@lingui/core/macro';
-import { Alert, Button, CircularProgress, NativeSelect } from '@mui/material';
+import {
+    Alert,
+    Button,
+    Checkbox,
+    CircularProgress,
+    FormControl,
+    FormControlLabel,
+    IconButton,
+    InputLabel,
+    MenuItem,
+    Select,
+    ToggleButton,
+    ToggleButtonGroup,
+} from '@mui/material';
 import * as Comlink from 'comlink';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -14,12 +27,23 @@ import { lang_name, LOCALES, sorted_language_codes, useAppLang } from '../i18n';
 
 import { on_set_db_update, SET_DB } from '../set-db';
 import type { Song, SongShortData } from '../song';
-import type { Columns, FontSize, PaperSize, SongbookConfig, SongbookViewerApi } from '../songbook-viewer';
+import type { Columns, PaperSize, SongbookConfig, SongbookViewerApi } from '../songbook-viewer';
+import {
+    SONGBOOK_CHORD_SIZE_DEFAULT,
+    SONGBOOK_CHORD_SIZE_MAX,
+    SONGBOOK_CHORD_SIZE_MIN,
+    SONGBOOK_CHORD_SIZE_STEP,
+    SONGBOOK_FONT_SIZE_DEFAULT,
+    SONGBOOK_FONT_SIZE_MAX,
+    SONGBOOK_FONT_SIZE_MIN,
+    SONGBOOK_FONT_SIZE_STEP,
+} from '../songbook-viewer';
 import { timeout } from '../util';
 
 const defaultConfig = (appLang: string): SongbookConfig => ({
     paperSize: 'a4',
-    fontSize: 10,
+    fontSize: SONGBOOK_FONT_SIZE_DEFAULT,
+    chordFontSize: SONGBOOK_CHORD_SIZE_DEFAULT,
     columns: 2,
     twoside: false,
     wantChords: true,
@@ -231,73 +255,100 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
             <div className="print-songbook-layout">
                 <div className="print-songbook-settings">
                     <div className="print-songbook-field">
-                        <label htmlFor="songbook-paper-size">{t`Paper Size`}</label>
-                        <NativeSelect
-                            id="songbook-paper-size"
+                        <span className="print-songbook-field-label">{t`Paper Size`}</span>
+                        <ToggleButtonGroup
+                            exclusive
+                            size="small"
                             value={config.paperSize}
-                            onChange={(e) => updateConfig({ paperSize: e.target.value as PaperSize })}
+                            onChange={(_e, value) => {
+                                if (value) updateConfig({ paperSize: value as PaperSize });
+                            }}
+                            aria-label={t`Paper Size`}
                         >
-                            <option value="a4">A4</option>
-                            <option value="a5">A5</option>
-                        </NativeSelect>
+                            <ToggleButton value="a4">A4</ToggleButton>
+                            <ToggleButton value="a5">A5</ToggleButton>
+                        </ToggleButtonGroup>
+                    </div>
+
+                    <StepperSetting
+                        label={t`Font size`}
+                        value={config.fontSize}
+                        min={SONGBOOK_FONT_SIZE_MIN}
+                        max={SONGBOOK_FONT_SIZE_MAX}
+                        step={SONGBOOK_FONT_SIZE_STEP}
+                        format={(value) => `${value}pt`}
+                        decreaseLabel={t`Decrease font size`}
+                        increaseLabel={t`Increase font size`}
+                        onChange={(value) => updateConfig({ fontSize: value })}
+                    />
+
+                    <StepperSetting
+                        label={t`Chord font size`}
+                        value={config.chordFontSize}
+                        min={SONGBOOK_CHORD_SIZE_MIN}
+                        max={SONGBOOK_CHORD_SIZE_MAX}
+                        step={SONGBOOK_CHORD_SIZE_STEP}
+                        format={(value) => `${value}%`}
+                        decreaseLabel={t`Decrease chord font size`}
+                        increaseLabel={t`Increase chord font size`}
+                        onChange={(value) => updateConfig({ chordFontSize: value })}
+                    />
+
+                    <div className="print-songbook-field">
+                        <span className="print-songbook-field-label">{t`Columns`}</span>
+                        <ToggleButtonGroup
+                            exclusive
+                            size="small"
+                            value={String(config.columns)}
+                            onChange={(_e, value) => {
+                                if (value) updateConfig({ columns: parseInt(value, 10) as Columns });
+                            }}
+                            aria-label={t`Columns`}
+                        >
+                            <ToggleButton value="1">1</ToggleButton>
+                            <ToggleButton value="2">2</ToggleButton>
+                            <ToggleButton value="3">3</ToggleButton>
+                            <ToggleButton value="4">4</ToggleButton>
+                        </ToggleButtonGroup>
                     </div>
 
                     <div className="print-songbook-field">
-                        <label htmlFor="songbook-font-size">{t`Font size`}</label>
-                        <NativeSelect
-                            id="songbook-font-size"
-                            value={config.fontSize}
-                            onChange={(e) => updateConfig({ fontSize: parseInt(e.target.value, 10) as FontSize })}
-                        >
-                            <option value="10">{t`Small`}</option>
-                            <option value="11">{t`Medium`}</option>
-                            <option value="12">{t`Large`}</option>
-                        </NativeSelect>
+                        <FormControl fullWidth size="small">
+                            <InputLabel id="songbook-language-label">{t`Language to use for text in the songbook`}</InputLabel>
+                            <Select
+                                labelId="songbook-language-label"
+                                id="songbook-language"
+                                value={config.songbookLanguage}
+                                label={t`Language to use for text in the songbook`}
+                                onChange={(e) => updateConfig({ songbookLanguage: e.target.value })}
+                            >
+                                {songbookLanguages.map((lang) => (
+                                    <MenuItem key={lang} value={lang}>
+                                        {lang_name(lang)}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
                     </div>
 
                     <div className="print-songbook-field">
-                        <label htmlFor="songbook-columns">{t`Columns`}</label>
-                        <NativeSelect
-                            id="songbook-columns"
-                            value={config.columns}
-                            onChange={(e) => updateConfig({ columns: parseInt(e.target.value, 10) as Columns })}
-                        >
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                            <option value="4">4</option>
-                        </NativeSelect>
-                    </div>
-
-                    <div className="print-songbook-field">
-                        <label htmlFor="songbook-language">{t`Language to use for text in the songbook`}</label>
-                        <NativeSelect
-                            id="songbook-language"
-                            value={config.songbookLanguage}
-                            onChange={(e) => updateConfig({ songbookLanguage: e.target.value })}
-                        >
-                            {songbookLanguages.map((lang) => (
-                                <option key={lang} value={lang}>
-                                    {lang_name(lang)}
-                                </option>
-                            ))}
-                        </NativeSelect>
-                    </div>
-
-                    <div className="print-songbook-field">
-                        <label htmlFor="songbook-sidebyside">{t`Add in song translations?`}</label>
-                        <NativeSelect
-                            id="songbook-sidebyside"
-                            value={config.songbookSideBySide}
-                            onChange={(e) => updateConfig({ songbookSideBySide: e.target.value })}
-                        >
-                            <option value="">{t`None`}</option>
-                            {sideBySideLanguages.map((lang) => (
-                                <option key={lang} value={lang}>
-                                    {lang_name(lang)}
-                                </option>
-                            ))}
-                        </NativeSelect>
+                        <FormControl fullWidth size="small">
+                            <InputLabel id="songbook-sidebyside-label">{t`Add in song translations?`}</InputLabel>
+                            <Select
+                                labelId="songbook-sidebyside-label"
+                                id="songbook-sidebyside"
+                                value={config.songbookSideBySide}
+                                label={t`Add in song translations?`}
+                                onChange={(e) => updateConfig({ songbookSideBySide: e.target.value })}
+                            >
+                                <MenuItem value="">{t`None`}</MenuItem>
+                                {sideBySideLanguages.map((lang) => (
+                                    <MenuItem key={lang} value={lang}>
+                                        {lang_name(lang)}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
                     </div>
 
                     <div className="print-songbook-checkboxes">
@@ -387,9 +438,36 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     );
 };
 
-// Simple boolean toggle for the include-* checkboxes
+interface StepperSettingProps {
+    label: string;
+    value: number;
+    min: number;
+    max: number;
+    step: number;
+    format: (value: number) => string;
+    decreaseLabel: string;
+    increaseLabel: string;
+    onChange: (value: number) => void;
+}
+
+const StepperSetting = ({ label, value, min, max, step, format, decreaseLabel, increaseLabel, onChange }: StepperSettingProps) => (
+    <div className="print-songbook-field">
+        <span className="print-songbook-field-label">{label}</span>
+        <div className="print-songbook-stepper">
+            <IconButton onClick={() => onChange(Math.max(min, value - step))} title={decreaseLabel} aria-label={decreaseLabel} disabled={value <= min}>
+                <Icon.Remove />
+            </IconButton>
+            <span className="print-songbook-stepper-value" aria-live="polite">
+                {format(value)}
+            </span>
+            <IconButton onClick={() => onChange(Math.min(max, value + step))} title={increaseLabel} aria-label={increaseLabel} disabled={value >= max}>
+                <Icon.Add />
+            </IconButton>
+        </div>
+    </div>
+);
+
+// Simple boolean toggle for the include-* options
 const BoolSetting = ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) => (
-    <label>
-        <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /> {label}
-    </label>
+    <FormControlLabel label={label} control={<Checkbox size="small" checked={checked} onChange={(e) => onChange(e.target.checked)} />} />
 );

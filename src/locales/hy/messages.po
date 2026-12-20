@@ -90,10 +90,6 @@ msgstr "Ցավոք, հեղինակային իրավունքի պատճառով �
 msgid "Translation of"
 msgstr "Թարգմանությունը՝"
 
-#: src/page/page-print-songbook.tsx
-msgid "Small"
-msgstr "Փոքր"
-
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Հեղինակային իրավունք"
@@ -172,12 +168,9 @@ msgid "Don't allow screen to turn off while using program"
 msgstr "Թույլ չտալ էկրանի անջատումը ծրագիրը օգտագործելիս"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase font size"
 msgstr "Մեծացնել տառաչափը"
-
-#: src/page/page-print-songbook.tsx
-msgid "Medium"
-msgstr "Միջին"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
@@ -442,12 +435,9 @@ msgid "Print Songbook"
 msgstr "Տպել երգարանը"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Մեծացնել ակորդների տառաչափը"
-
-#: src/page/page-print-songbook.tsx
-msgid "Large"
-msgstr "Մեծ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -458,6 +448,7 @@ msgid "Sort Order: Default"
 msgstr "Դասավորություն՝ լռելյայն"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Փոքրացնել ակորդների տառաչափը"
 
@@ -475,6 +466,7 @@ msgid "Year written"
 msgstr "Գրման տարին"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Ակորդների տառաչափ"
 
@@ -573,6 +565,7 @@ msgid "Tags"
 msgstr "Պիտակներ"
 
 #: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
 msgstr "Փոքրացնել տառաչափը"
 

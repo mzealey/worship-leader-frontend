@@ -93,7 +93,43 @@ describe('PagePrintSongbook', () => {
     it('renders language selector', () => {
         renderWithRouter(<PagePrintSongbook set_id={1} />);
 
-        expect(screen.getByText('Language to use for text in the songbook')).toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: 'Language to use for text in the songbook' })).toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: 'Add in song translations?' })).toBeInTheDocument();
+    });
+
+    it('uses toggle button groups for paper size and columns', () => {
+        renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        const a4 = screen.getByRole('button', { name: 'A4' });
+        const a5 = screen.getByRole('button', { name: 'A5' });
+        expect(a4).toHaveAttribute('aria-pressed', 'true');
+        expect(a5).toHaveAttribute('aria-pressed', 'false');
+        fireEvent.click(a5);
+        expect(a4).toHaveAttribute('aria-pressed', 'false');
+        expect(a5).toHaveAttribute('aria-pressed', 'true');
+
+        const cols2 = screen.getByRole('button', { name: '2' });
+        const cols4 = screen.getByRole('button', { name: '4' });
+        expect(cols2).toHaveAttribute('aria-pressed', 'true');
+        fireEvent.click(cols4);
+        expect(cols2).toHaveAttribute('aria-pressed', 'false');
+        expect(cols4).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    it('adjusts font size and chord size with increment buttons', () => {
+        renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        expect(screen.getByText('10pt')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
+        expect(screen.getByText('11pt')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Decrease font size' }));
+        expect(screen.getByText('10pt')).toBeInTheDocument();
+
+        expect(screen.getByText('100%')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Increase chord font size' }));
+        expect(screen.getByText('110%')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Decrease chord font size' }));
+        expect(screen.getByText('100%')).toBeInTheDocument();
     });
 
     it('renders boolean setting checkboxes', () => {
@@ -101,6 +137,7 @@ describe('PagePrintSongbook', () => {
 
         expect(screen.getByText('Include Chords?')).toBeInTheDocument();
         expect(screen.getByText('Include Front Page')).toBeInTheDocument();
+        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).toBeChecked();
     });
 
     it('renders an iframe for the songbook viewer', () => {
