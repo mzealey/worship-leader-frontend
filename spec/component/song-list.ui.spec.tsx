@@ -89,13 +89,17 @@ describe('song-list', () => {
         vi.doMock('../../src/resize-watcher', () => ({
             on_resize: vi.fn(() => ({ unsubscribe: vi.fn() })),
         }));
-        vi.doMock('../../src/util', () => ({
-            is_rtl: () => false,
-            is_vertical_lang: () => false,
-            ensure_visible: vi.fn(),
-            format_string: (s: string, ..._args: any[]) => s,
-            scroll_to: vi.fn(),
-        }));
+        vi.doMock('../../src/util', async (importOriginal) => {
+            const actual = await importOriginal<typeof import('../../src/util')>();
+            return {
+                ...actual,
+                is_rtl: () => false,
+                is_vertical_lang: () => false,
+                ensure_visible: vi.fn(),
+                format_string: (s: string, ..._args: any[]) => s,
+                scroll_to: vi.fn(),
+            };
+        });
         vi.doMock('../../src/song-utils', () => ({
             get_text_title: vi.fn(() => ''),
         }));

@@ -1,4 +1,3 @@
-import * as StackTrace from 'stacktrace-js';
 import { DB_AVAILABLE } from './db';
 import { eventSocket } from './event-socket';
 import { APP_VERSION, BUILD_TYPE, DEBUG } from './globals';
@@ -43,16 +42,18 @@ export function send_error_report(type: string, error_obj: ErrorObject, error_re
     }
 
     if (error_obj) {
-        StackTrace.fromError(error_obj as Error).then(
-            (frames) => {
-                error_report.frames = frames.map((f) => f.toString());
-                send_report(error_report);
-            },
-            (err) => {
-                error_report.failure_msg = err.toString();
-                send_report(error_report);
-            },
-        );
+        void import('stacktrace-js')
+            .then((StackTrace) => StackTrace.fromError(error_obj as Error))
+            .then(
+                (frames) => {
+                    error_report.frames = frames.map((f) => f.toString());
+                    send_report(error_report);
+                },
+                (err) => {
+                    error_report.failure_msg = String(err);
+                    send_report(error_report);
+                },
+            );
     } else send_report(error_report);
 }
 

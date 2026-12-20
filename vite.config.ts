@@ -302,11 +302,8 @@ export default defineConfig(({ command, mode }) => {
                 registerType: 'autoUpdate',
                 injectRegister: false,
                 workbox: {
-                    globIgnores: [
-                        // Ignore legacy polyfills
-                        '**/*legacy*.js',
-                        '**/song_templ*',
-                    ],
+                    // Ignore legacy browser bundles (including legacy CSS/other assets)
+                    globIgnores: ['**/*legacy*', '**/song_templ*'],
 
                     globPatterns: [
                         // The default which we now overrode.

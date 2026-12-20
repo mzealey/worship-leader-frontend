@@ -1,6 +1,5 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, CircularProgress, IconButton } from '@mui/material';
-import isEqual from 'lodash/isEqual';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
 import type { AbcRenderRequest } from '../abc2svg-renderer';
@@ -9,7 +8,7 @@ import { file_feedback, song_feedback } from '../feedback';
 import { on_resize } from '../resize-watcher';
 import type { Song, SongFile } from '../song';
 import type { TransposeDetails } from '../transpose-details';
-import { ensure_visible } from '../util';
+import { ensure_visible, is_equal } from '../util';
 import * as Icon from './icons';
 import { SongXMLDisplay } from './songxml';
 
@@ -114,7 +113,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         if (transpose) renderParams.delta = transpose.get_total_delta();
 
         // Avoid lots of unnecessary work
-        if (isEqual(lastRequestRef.current, renderParams)) return;
+        if (is_equal(lastRequestRef.current, renderParams)) return;
         lastRequestRef.current = renderParams;
         const request_id = ++renderRequestIdRef.current;
 

@@ -45,10 +45,14 @@ describe('db search', () => {
                 setObj: vi.fn((key: string, value: unknown) => storage.set(key, JSON.stringify(value))),
             },
         }));
-        vi.doMock('../src/util', () => ({
-            is_mobile_browser: () => mobile,
-            prepare_search_string: (value: string) => value.trim(),
-        }));
+        vi.doMock('../src/util', async (importOriginal) => {
+            const actual = await importOriginal<typeof import('../src/util')>();
+            return {
+                ...actual,
+                is_mobile_browser: () => mobile,
+                prepare_search_string: (value: string) => value.trim(),
+            };
+        });
         vi.doMock('../src/unidecode', () => ({
             unidecode: (value: string) => Promise.resolve(value),
         }));

@@ -4,12 +4,14 @@ import { describe, expect, it, vi } from 'vitest';
 import {
     clear_object,
     date_as_utc,
+    debounce,
     deferred_promise,
     ensure_visible,
     fetch_json,
     format_string,
     generate_search_params,
     get_youtube_id,
+    is_equal,
     is_mobile_browser,
     is_rtl,
     is_vertical,
@@ -22,6 +24,79 @@ import {
 } from '../src/util';
 
 describe('util functions', function () {
+    describe('is_equal', function () {
+        it('compares primitives and nullish values', function () {
+            expect(is_equal(1, 1)).toBe(true);
+            expect(is_equal(1, 2)).toBe(false);
+            expect(is_equal(NaN, NaN)).toBe(true);
+            expect(is_equal(null, undefined)).toBe(false);
+            expect(is_equal('a', 'a')).toBe(true);
+        });
+
+        it('compares nested arrays and plain objects', function () {
+            expect(is_equal({ a: 1, b: { c: [1, 2] } }, { a: 1, b: { c: [1, 2] } })).toBe(true);
+            expect(is_equal({ a: 1, b: { c: [1, 2] } }, { a: 1, b: { c: [1, 3] } })).toBe(false);
+            expect(is_equal({ a: 1 }, { a: 1, b: undefined })).toBe(false);
+        });
+
+        it('compares dates and regexps', function () {
+            expect(is_equal(new Date(1000), new Date(1000))).toBe(true);
+            expect(is_equal(new Date(1000), new Date(2000))).toBe(false);
+            expect(is_equal(/a/i, /a/i)).toBe(true);
+            expect(is_equal(/a/i, /b/i)).toBe(false);
+        });
+    });
+
+    describe('debounce', function () {
+        it('invokes the trailing call once after the wait', function () {
+            vi.useFakeTimers();
+            try {
+                const fn = vi.fn();
+                const debounced = debounce(fn, 100);
+                debounced('a');
+                debounced('b');
+                expect(fn).not.toHaveBeenCalled();
+                vi.advanceTimersByTime(99);
+                expect(fn).not.toHaveBeenCalled();
+                vi.advanceTimersByTime(1);
+                expect(fn).toHaveBeenCalledTimes(1);
+                expect(fn).toHaveBeenCalledWith('b');
+            } finally {
+                vi.useRealTimers();
+            }
+        });
+
+        it('supports leading and trailing invocations', function () {
+            vi.useFakeTimers();
+            try {
+                const fn = vi.fn();
+                const debounced = debounce(fn, 100, { leading: true, trailing: true });
+                debounced('a');
+                expect(fn).toHaveBeenCalledWith('a');
+                debounced('b');
+                vi.advanceTimersByTime(100);
+                expect(fn).toHaveBeenCalledTimes(2);
+                expect(fn).toHaveBeenLastCalledWith('b');
+            } finally {
+                vi.useRealTimers();
+            }
+        });
+
+        it('can cancel a pending invocation', function () {
+            vi.useFakeTimers();
+            try {
+                const fn = vi.fn();
+                const debounced = debounce(fn, 100);
+                debounced('a');
+                debounced.cancel();
+                vi.advanceTimersByTime(100);
+                expect(fn).not.toHaveBeenCalled();
+            } finally {
+                vi.useRealTimers();
+            }
+        });
+    });
+
     describe('prepare_search_string', function () {
         it('removes special characters', function () {
             expect(prepare_search_string('hello!@#$%world')).toBe('hello@world');

@@ -153,12 +153,16 @@ async function loadSongList(options: { chosenLangs?: string[]; currentSearch?: a
             return { unsubscribe: onResizeUnsubscribe };
         }),
     }));
-    vi.doMock('../../src/util', () => ({
-        is_rtl: () => rtl,
-        is_vertical_lang: () => vertical,
-        ensure_visible: ensureVisible,
-        scroll_to: scrollTo,
-    }));
+    vi.doMock('../../src/util', async (importOriginal) => {
+        const actual = await importOriginal<typeof import('../../src/util')>();
+        return {
+            ...actual,
+            is_rtl: () => rtl,
+            is_vertical_lang: () => vertical,
+            ensure_visible: ensureVisible,
+            scroll_to: scrollTo,
+        };
+    });
     vi.doMock('../../src/song-utils', () => ({
         get_text_title: (song: any) => song.title,
     }));

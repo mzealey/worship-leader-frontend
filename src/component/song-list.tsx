@@ -12,7 +12,6 @@ import {
     Typography,
 } from '@mui/material';
 import clsx from 'clsx';
-import debounce from 'lodash/debounce';
 import React, { Fragment, lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import unknown_album_icon from '../../img/unknown_album_icon.png';
@@ -29,7 +28,7 @@ import { useSetting } from '../settings-store';
 import type { Album, MaybeLoadedSong, RelatedSong, Song, SongShortData, SongSource } from '../song';
 import { get_text_title } from '../song-utils';
 import type { UnknownArgs } from '../util';
-import { ensure_visible, is_rtl, is_vertical_lang, scroll_to } from '../util';
+import { debounce, ensure_visible, is_rtl, is_vertical_lang, scroll_to } from '../util';
 import * as Icon from './icons';
 
 const LazyDialogAddToSet = lazy(() => import('../page/add-to-set').then((m) => ({ default: m.DialogAddToSet })));

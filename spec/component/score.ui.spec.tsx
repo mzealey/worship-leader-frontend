@@ -57,9 +57,13 @@ describe('SheetMusicDisplay', () => {
         vi.doMock('../../src/resize-watcher', () => ({
             on_resize: vi.fn(() => ({ unsubscribe: vi.fn() })),
         }));
-        vi.doMock('../../src/util', () => ({
-            ensure_visible: ensureVisible,
-        }));
+        vi.doMock('../../src/util', async (importOriginal) => {
+            const actual = await importOriginal<typeof import('../../src/util')>();
+            return {
+                ...actual,
+                ensure_visible: ensureVisible,
+            };
+        });
         vi.doMock('../../src/component/songxml', () => ({
             SongXMLDisplay: () => <div data-testid="songxml-display" />,
         }));

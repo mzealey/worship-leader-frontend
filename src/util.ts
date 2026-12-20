@@ -51,6 +51,66 @@ export function ensure_visible(elem: HTMLElement, parent?: HTMLElement, animate_
     }
 }
 
+export function is_equal(a: unknown, b: unknown): boolean {
+    if (a === b) return true;
+    if (typeof a === 'number' && typeof b === 'number' && Number.isNaN(a) && Number.isNaN(b)) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+
+    if (a instanceof Date || b instanceof Date) {
+        return a instanceof Date && b instanceof Date && a.getTime() === b.getTime();
+    }
+    if (a instanceof RegExp || b instanceof RegExp) {
+        return a instanceof RegExp && b instanceof RegExp && String(a) === String(b);
+    }
+    if (Array.isArray(a) || Array.isArray(b)) {
+        if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+        for (let i = 0; i < a.length; i++) {
+            if (!is_equal(a[i], b[i])) return false;
+        }
+        return true;
+    }
+
+    const a_obj = a as Record<string, unknown>;
+    const b_obj = b as Record<string, unknown>;
+    const a_keys = Object.keys(a_obj);
+    const b_keys = Object.keys(b_obj);
+    if (a_keys.length !== b_keys.length) return false;
+    for (const key of a_keys) {
+        if (!Object.prototype.hasOwnProperty.call(b_obj, key)) return false;
+        if (!is_equal(a_obj[key], b_obj[key])) return false;
+    }
+    return true;
+}
+
+export function debounce<Args extends unknown[]>(func: (...args: Args) => void, wait = 0, options: { leading?: boolean; trailing?: boolean } = {}) {
+    const leading = !!options.leading;
+    const trailing = options.trailing ?? true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let last_args: Args | undefined;
+
+    const invoke = () => {
+        const args = last_args;
+        last_args = undefined;
+        if (args) func(...args);
+    };
+    const on_timeout = () => {
+        timer = undefined;
+        if (trailing && last_args) invoke();
+        else last_args = undefined;
+    };
+    const debounced = (...args: Args) => {
+        last_args = args;
+        if (leading && timer === undefined) invoke();
+        if (timer === undefined) timer = setTimeout(on_timeout, wait);
+    };
+    debounced.cancel = () => {
+        if (timer !== undefined) clearTimeout(timer);
+        timer = undefined;
+        last_args = undefined;
+    };
+    return debounced;
+}
+
 // Stop-gap to make porting jquery $.Deferred() code easier to port. Difficult to kill unfortunately
 export type RejectReason = unknown;
 export interface DeferredPromise<T> {

@@ -1,4 +1,3 @@
-import isEqual from 'lodash/isEqual';
 import { Subject } from 'rxjs';
 import { create } from 'zustand';
 import type { CommonDB, DBBaseFilters, DBFilters } from './db/common';
@@ -6,7 +5,7 @@ import { eventSocket } from './event-socket';
 import { persistentStorage } from './persistent-storage.es5';
 import type { Album, SongShortData, SongSource } from './song';
 import { unidecode } from './unidecode';
-import { is_mobile_browser, prepare_search_string } from './util';
+import { is_equal, is_mobile_browser, prepare_search_string } from './util';
 
 export type SourceFilterMap = Record<number, 0 | 1 | undefined>;
 export type TagFilterMap = DBFilters['advanced_tags'];
@@ -309,7 +308,7 @@ export class DBSearch {
 
     // Is a new query needed on the given page for the specified db type?
     isEqual(cur_db: CommonDB<unknown>): boolean {
-        return cur_db.query_validity() == this.query_validity && isEqual(get_filters(), this.filters);
+        return cur_db.query_validity() == this.query_validity && is_equal(get_filters(), this.filters);
     }
 
     // Returns true if this search object is the one that should be active on
