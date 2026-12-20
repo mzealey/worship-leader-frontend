@@ -166,10 +166,44 @@ export function convert_to_elvanto(songxml: string, without_chords = false): str
  * spacing. CSS Ruby (https://github.com/mzealey/worship-leader-frontend/pull/14)
  * may be a potential alternative in the future.
  */
-function _fixup_chord_rendering(elem: HTMLElement | null): void {
+const CHORD_WRAP_BREAK_CLASS = 'chord-wrap-break';
+const CHORD_WRAP_FIX_CLASS = 'chord-wrap-fix';
+
+function clear_chord_wrap_fixes(elem: HTMLElement | null): void {
+    elem?.querySelectorAll<HTMLElement>(`.${CHORD_WRAP_BREAK_CLASS}`).forEach((br) => br.remove());
+    elem?.querySelectorAll<HTMLElement>(`.${CHORD_WRAP_FIX_CLASS}`).forEach((chord) => {
+        chord.classList.remove(CHORD_WRAP_FIX_CLASS);
+        chord.style.removeProperty('transform');
+    });
+}
+
+function px(value: string): number {
+    return parseFloat(value) || 0;
+}
+
+function isWordAtLineStart(word: HTMLElement, parent: HTMLElement, vertical: boolean, rtl: boolean): boolean {
+    const parentRect = parent.getBoundingClientRect();
+    const style = getComputedStyle(parent);
+    const rect = word.getBoundingClientRect();
+    if (vertical) {
+        const top = parentRect.top + px(style.borderTopWidth) + px(style.paddingTop);
+        return rect.top <= top + 1;
+    }
+    if (rtl) {
+        const right = parentRect.right - px(style.borderRightWidth) - px(style.paddingRight);
+        return rect.right >= right - 1;
+    }
+    const left = parentRect.left + px(style.borderLeftWidth) + px(style.paddingLeft);
+    return rect.left <= left + 1;
+}
+
+function _fixup_chord_rendering(elem: HTMLElement | null, wrap_pass = 0): void {
     if (!elem) return;
     const chords = Array.from(elem.getElementsByClassName('chord')) as HTMLElement[];
-    if (!chords.length) return;
+    if (!chords.length) {
+        elem.classList.remove('in-progress');
+        return;
+    }
 
     let last_offset_top = 0;
     let last_right_pos = 0;
@@ -181,6 +215,9 @@ function _fixup_chord_rendering(elem: HTMLElement | null): void {
     Array.from(elem.getElementsByClassName('gapfill')).forEach((gapfill) => gapfill.parentElement?.removeChild(gapfill));
 
     const dimension: 'height' | 'width' = vertical ? 'height' : 'width';
+    const elemRect = elem.getBoundingClientRect();
+    const wrapBreaks = new Set<HTMLElement>();
+    const wrapFallbacks = new Map<HTMLElement, number>();
 
     // Think of the algo as doing ltr standard script and then rotating
     // this for different cases eg vertical or rtl
@@ -239,12 +276,62 @@ function _fixup_chord_rendering(elem: HTMLElement | null): void {
         }
 
         last_right_pos = offset_left + (rtl ? -1 : 1) * chord_width;
+
+        // Chords are zero-width and overflow visually, so a chord near the end
+        // of a line can spill past the column/container edge. Break before the
+        // word containing the chord so the word and chord wrap onto the next
+        // line together. If the word is already at the start of a line there is
+        // nowhere left to wrap, so shift the chord inner back inside instead.
+        if (elemRect.width > 0) {
+            const inner = chordElem.querySelector<HTMLElement>('.chord-inner') ?? chordElem;
+            const innerRect = inner.getBoundingClientRect();
+            if (innerRect.width > 0) {
+                const overflow = vertical ? innerRect.bottom - elemRect.bottom : rtl ? elemRect.left - innerRect.left : innerRect.right - elemRect.right;
+
+                if (overflow > 0.5) {
+                    const word = chordElem.closest<HTMLElement>('.word-with-chord') ?? chordElem.parentElement;
+                    if (word) {
+                        const parent = word.parentElement ?? elem;
+                        const alreadyBroken = word.previousElementSibling?.classList.contains(CHORD_WRAP_BREAK_CLASS);
+                        if (!alreadyBroken && !isWordAtLineStart(word, parent, vertical, rtl)) {
+                            wrapBreaks.add(word);
+                        } else {
+                            const existing = wrapFallbacks.get(chordElem);
+                            wrapFallbacks.set(chordElem, Math.max(existing ?? 0, overflow));
+                        }
+                    }
+                }
+            }
+        }
     }
+
+    for (const word of wrapBreaks) {
+        const br = word.ownerDocument.createElement('br');
+        br.className = CHORD_WRAP_BREAK_CLASS;
+        word.parentElement?.insertBefore(br, word);
+    }
+
+    for (const [chord, overflow] of wrapFallbacks) {
+        const shift = Math.ceil(overflow + 1);
+        const current = /translate[XY]\((-?[\d.]+)px\)/.exec(chord.style.transform || '')?.[1];
+        const existingShift = current ? parseFloat(current) : 0;
+        // LTR/vertical overflow is on the right/bottom so move back left/up;
+        // RTL overflow is on the left so move right.
+        const nextShift = existingShift + (rtl && !vertical ? shift : -shift);
+        chord.style.transform = vertical ? `translateY(${nextShift}px)` : `translateX(${nextShift}px)`;
+        chord.classList.add(CHORD_WRAP_FIX_CLASS);
+    }
+
+    const madeAdjustments = wrapBreaks.size > 0 || wrapFallbacks.size > 0;
 
     // many of the chords offsets were set to 0 - the browser didn't render
     // the page yet so wait a bit and try again.
-    if (zero_chord_position_count > chords.length / 3) setTimeout(() => _fixup_chord_rendering(elem), 20);
-    else {
+    if (zero_chord_position_count > chords.length / 3) {
+        setTimeout(() => _fixup_chord_rendering(elem, wrap_pass), 20);
+    } else if (madeAdjustments && wrap_pass < 8) {
+        // Recompute chord positions and gapfills after any line breaks/wraps.
+        setTimeout(() => _fixup_chord_rendering(elem, wrap_pass + 1), 10);
+    } else {
         elem.classList.add('rendered');
         elem.classList.remove('in-progress');
     }
@@ -256,6 +343,9 @@ function _fixup_chord_rendering(elem: HTMLElement | null): void {
 export function format_html_chords(elem: HTMLElement | null): void {
     if (!elem || elem.classList.contains('in-progress')) return;
 
+    // Remove any wrap fixes from a previous pass so font/size changes are
+    // recomputed from the natural line layout.
+    clear_chord_wrap_fixes(elem);
     elem.classList.remove('rendered'); // only add the invisible large background to chord fingerings after spacing has been done correctly.
     elem.classList.add('in-progress');
     setTimeout(() => _fixup_chord_rendering(elem), 10);

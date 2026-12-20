@@ -186,6 +186,127 @@ describe('songxml-util extended', () => {
             vi.advanceTimersByTime(20);
             vi.useRealTimers();
         });
+
+        const rect = (left: number, top: number, right: number, bottom: number): DOMRect =>
+            ({
+                left,
+                top,
+                right,
+                bottom,
+                width: right - left,
+                height: bottom - top,
+                x: left,
+                y: top,
+                toJSON: () => ({}),
+            }) as DOMRect;
+
+        it('breaks before a word whose chord overflows the container edge', () => {
+            vi.useFakeTimers();
+            const elem = document.createElement('div');
+            elem.innerHTML = '<span class="word-with-chord">fo<span class="chord"><span class="chord-inner">Csus2</span></span>rgiven</span>';
+            const word = elem.querySelector('.word-with-chord') as HTMLElement;
+            const chord = elem.querySelector('.chord') as HTMLElement;
+            const inner = elem.querySelector('.chord-inner') as HTMLElement;
+            Object.defineProperty(chord, 'offsetLeft', { configurable: true, value: 20 });
+            Object.defineProperty(chord, 'offsetTop', { configurable: true, value: 0 });
+            Object.defineProperty(chord, 'scrollWidth', { configurable: true, value: 24 });
+            elem.getBoundingClientRect = () => rect(0, 0, 100, 100);
+            const wordLeft = () => (word.previousElementSibling?.classList.contains('chord-wrap-break') ? 0 : 60);
+            word.getBoundingClientRect = () => rect(wordLeft(), 0, wordLeft() + 40, 20);
+            // Chord sticks out past the container unless the word wraps to the next line.
+            inner.getBoundingClientRect = () => rect(wordLeft() + 20, 0, wordLeft() + 68, 20);
+
+            format_html_chords(elem);
+            vi.advanceTimersByTime(10);
+
+            const br = word.previousElementSibling as HTMLElement;
+            expect(br.tagName).toBe('BR');
+            expect(br.classList.contains('chord-wrap-break')).toBe(true);
+            expect(chord.style.transform).toBe('');
+
+            vi.advanceTimersByTime(10);
+            expect(elem.classList.contains('rendered')).toBe(true);
+
+            // A later render removes the break and only re-adds it if still needed.
+            elem.getBoundingClientRect = () => rect(0, 0, 200, 100);
+            format_html_chords(elem);
+            expect(elem.querySelectorAll('.chord-wrap-break')).toHaveLength(0);
+            vi.advanceTimersByTime(20);
+            expect(elem.querySelectorAll('.chord-wrap-break')).toHaveLength(0);
+            expect(elem.classList.contains('rendered')).toBe(true);
+            vi.useRealTimers();
+        });
+
+        it('shifts a chord back inside when its word is already at the start of a line', () => {
+            vi.useFakeTimers();
+            const elem = document.createElement('div');
+            elem.innerHTML = '<span class="word-with-chord">fo<span class="chord"><span class="chord-inner">Csus2</span></span>rgiven</span>';
+            const word = elem.querySelector('.word-with-chord') as HTMLElement;
+            const chord = elem.querySelector('.chord') as HTMLElement;
+            const inner = elem.querySelector('.chord-inner') as HTMLElement;
+            Object.defineProperty(chord, 'offsetLeft', { configurable: true, value: 10 });
+            Object.defineProperty(chord, 'offsetTop', { configurable: true, value: 0 });
+            Object.defineProperty(chord, 'scrollWidth', { configurable: true, value: 24 });
+            elem.getBoundingClientRect = () => rect(0, 0, 100, 100);
+            word.getBoundingClientRect = () => rect(0, 0, 40, 20);
+            const innerRect = () => {
+                const shift = parseFloat(/translate[XY]\((-?[\d.]+)px\)/.exec(chord.style.transform)?.[1] || '0');
+                return rect(20 + shift, 0, 128 + shift, 20);
+            };
+            inner.getBoundingClientRect = innerRect;
+
+            format_html_chords(elem);
+            vi.advanceTimersByTime(10);
+
+            expect(elem.querySelectorAll('.chord-wrap-break')).toHaveLength(0);
+            expect(chord.style.transform).toBe('translateX(-29px)');
+            expect(chord.classList.contains('chord-wrap-fix')).toBe(true);
+
+            vi.advanceTimersByTime(10);
+            expect(elem.classList.contains('rendered')).toBe(true);
+
+            // Once the container is wide enough a later render clears the transform.
+            elem.getBoundingClientRect = () => rect(0, 0, 200, 100);
+            format_html_chords(elem);
+            expect(chord.style.transform).toBe('');
+            expect(chord.classList.contains('chord-wrap-fix')).toBe(false);
+            vi.advanceTimersByTime(20);
+            expect(elem.classList.contains('rendered')).toBe(true);
+            vi.useRealTimers();
+        });
+
+        it('shifts RTL chords right and vertical chords up when already at line start', () => {
+            vi.useFakeTimers();
+            for (const [text, expected, wordRect, innerBaseRect, axis] of [
+                ['مرحبا', 'translateX(29px)', rect(60, 0, 100, 20), rect(-28, 0, 20, 20), 'x'],
+                ['ᠮᠣᠩᠭᠣᠯ', 'translateY(-29px)', rect(0, 0, 40, 20), rect(10, 80, 30, 128), 'y'],
+            ] as const) {
+                const elem = document.createElement('div');
+                elem.innerHTML = `<span class="word-with-chord">${text}<span class="chord"><span class="chord-inner">C</span></span></span>`;
+                const word = elem.querySelector('.word-with-chord') as HTMLElement;
+                const chord = elem.querySelector('.chord') as HTMLElement;
+                const inner = elem.querySelector('.chord-inner') as HTMLElement;
+                Object.defineProperty(chord, 'offsetLeft', { configurable: true, value: 50 });
+                Object.defineProperty(chord, 'offsetTop', { configurable: true, value: 50 });
+                Object.defineProperty(chord, 'scrollWidth', { configurable: true, value: 20 });
+                Object.defineProperty(chord, 'scrollHeight', { configurable: true, value: 20 });
+                elem.getBoundingClientRect = () => rect(0, 0, 100, 100);
+                word.getBoundingClientRect = () => wordRect;
+                inner.getBoundingClientRect = () => {
+                    const shift = parseFloat(/translate[XY]\((-?[\d.]+)px\)/.exec(chord.style.transform)?.[1] || '0');
+                    return axis === 'x'
+                        ? rect(innerBaseRect.left + shift, innerBaseRect.top, innerBaseRect.right + shift, innerBaseRect.bottom)
+                        : rect(innerBaseRect.left, innerBaseRect.top + shift, innerBaseRect.right, innerBaseRect.bottom + shift);
+                };
+
+                format_html_chords(elem);
+                vi.advanceTimersByTime(10);
+
+                expect(chord.style.transform).toBe(expected);
+                vi.advanceTimersByTime(30);
+            }
+            vi.useRealTimers();
+        });
     });
 
     describe('other helpers', () => {
