@@ -364,6 +364,17 @@ describe('OfflineSQLiteDB', () => {
             }
         });
 
+        it('filtering by source does not duplicate songs that have multiple sources', async () => {
+            const query = testDB._prepare_query({ search: '', source_id: '110', order_by: 'default', advanced_tags: {} });
+            const result = await testDB._run_search(query, { start: 0, size: 10000 });
+            const ids = result.data.map((s) => s.id);
+
+            expect(ids).toContain(1472);
+            expect(ids.filter((id) => id === 1472).length).toBe(1);
+            expect(new Set(ids).size).toBe(ids.length);
+            expect(await testDB._get_total(query)).toBe(ids.length);
+        });
+
         it('filtering by language', async () => {
             const query = testDB._prepare_query({ search: '', order_by: 'default', advanced_tags: {}, lang: 'en' });
             const total = await testDB._get_total(query);

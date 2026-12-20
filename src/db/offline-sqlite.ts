@@ -22,6 +22,7 @@ function _generate_in_placeholders(count: number): string {
 
 interface DBQuery {
     from: string;
+    from_params?: BindParams;
     where: string;
     params: BindParams;
     order_by: string;
@@ -633,6 +634,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
     _prepare_query(_filters: DBFilters): DBQuery {
         const q: DBQuery = {
             from: 'FROM songs',
+            from_params: [],
             where: '1=1',
             params: [],
             order_by: _filters.order_by,
@@ -733,9 +735,22 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             // NOTE: This will strip any songs that dont have a track
             q.from += ' JOIN album_songs ON songs.id = album_songs.song_id';
         } else if (/^song_source/.test(q.order_by)) {
-            // NOTE: This may produce some songs multiple times (if they have
-            // multiple references).
-            q.from += ' JOIN song_source ON songs.id = song_source.song_id';
+            // Group by song so songs with multiple sources only appear once.
+            // When filtering by source, restrict to those sources so the
+            // number and ordering come from the selected source(s).
+            if (filters.source_id) {
+                const source_ids = filters.source_id.split(/,/);
+                const placeholders = source_ids.map(() => '?').join(',');
+                q.from +=
+                    ` JOIN ( SELECT song_id, MIN(number) AS number FROM song_source` +
+                    ` WHERE song_source_info_id IN (${placeholders}) GROUP BY song_id ) AS song_source` +
+                    ` ON songs.id = song_source.song_id`;
+                q.from_params!.push(...source_ids);
+            } else {
+                q.from +=
+                    ' JOIN ( SELECT song_id, MIN(number) AS number FROM song_source' +
+                    ' GROUP BY song_id ) AS song_source ON songs.id = song_source.song_id';
+            }
         } else if (/^usage_stat\./.test(q.order_by)) {
             q.from += ' JOIN usage_stat ON songs.id = usage_stat.song_id';
         } else if (/sort_title/i.test(q.order_by)) {
@@ -778,8 +793,11 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         return q;
     }
 
-    async _get_total(q: { from: string; where: string; params: BindParams }): Promise<number> {
-        const rows = await this.single_query<{ total: number }>(`SELECT COUNT(*) AS total ${q.from} WHERE ${q.where}`, q.params);
+    async _get_total(q: { from: string; from_params?: BindParams; where: string; params: BindParams }): Promise<number> {
+        const rows = await this.single_query<{ total: number }>(`SELECT COUNT(*) AS total ${q.from} WHERE ${q.where}`, [
+            ...(q.from_params || []),
+            ...q.params,
+        ]);
         return rows[0].total;
     }
 
@@ -791,7 +809,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                         songs.has_chord, songs.has_mp3, songs.has_sheet, songs.year, songs.songkey, songs.info` +
             ` ${q.from} WHERE ${q.where} ORDER BY ${q.order_by} LIMIT ${pager.start},${pager.size}`;
 
-        const params = [...q.params, ...q.order_params];
+        const params = [...(q.from_params || []), ...q.params, ...q.order_params];
         console.log(sql, params);
 
         const rows = await this.single_query<any[]>(sql, params);

@@ -773,7 +773,7 @@ describe('OfflineSQLiteDB extended', () => {
         it('handles joins for special order_by prefixes and sort_title de-duplication', () => {
             const db = createDB();
             expect(db._prepare_query({ search: '', order_by: 'album_songs.track ASC', advanced_tags: {} }).from).toContain('JOIN album_songs');
-            expect(db._prepare_query({ search: '', order_by: 'song_source.number DESC', advanced_tags: {} }).from).toContain('JOIN song_source');
+            expect(db._prepare_query({ search: '', order_by: 'song_source.number DESC', advanced_tags: {} }).from).toContain('AS song_source');
             expect(db._prepare_query({ search: '', order_by: 'usage_stat.last_view DESC', advanced_tags: {} }).from).toContain('JOIN usage_stat');
             const sortTitle = db._prepare_query({ search: '', order_by: 'sort_title DESC', advanced_tags: {} });
             expect(sortTitle.from).toBe('FROM songs');
