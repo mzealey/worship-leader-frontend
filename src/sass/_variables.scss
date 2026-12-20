@@ -1,0 +1,14 @@
+// Shared Sass variables and mixins. Colours use the CSS variables generated
+// by src/themes.tsx.
+
+$song-info-rhs-breakpoint: 1000px;
+
+$font-family-primary: 'Poppins', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+$font-family-mono: 'Deja Vu Sans Mono', 'Droid Sans Mono', 'Monaco', 'Courier New', Courier, mono, monospace;
+
+@mixin typography($size, $weight, $line-height) {
+    font-family: $font-family-primary;
+    font-size: $size;
+    font-weight: $weight;
+    line-height: $line-height;
+}

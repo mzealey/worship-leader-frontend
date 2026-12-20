@@ -1,0 +1,80 @@
+// page/settings.tsx
+
+.settings-page {
+    .settings-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 8px;
+    }
+
+    .settings-label {
+        width: 100%;
+        justify-content: space-between;
+
+        .MuiFormControlLabel-label {
+            margin-right: 12px;
+        }
+    }
+
+    .settings-field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .settings-field-label {
+        font-weight: 500;
+    }
+
+    .settings-control {
+        flex-grow: 1;
+    }
+
+    .settings-field .settings-control {
+        width: 100%;
+    }
+
+    .settings-field .MuiToggleButton-root {
+        flex: 1;
+        min-width: 0;
+        font-size: 12px;
+        line-height: 1.3;
+        padding: 4px 6px;
+        text-align: center;
+    }
+
+    .settings-list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        > .MuiList-root {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+
+        .MuiListItemButton-root {
+            padding-left: 0;
+            padding-right: 0;
+        }
+    }
+
+    .settings-reload {
+        width: 100%;
+        text-align: center;
+    }
+
+    .settings-progress {
+        margin-top: 8px;
+    }
+
+    .settings-alert {
+        margin-top: 8px;
+    }
+
+    .settings-version {
+        max-width: 100%;
+    }
+}

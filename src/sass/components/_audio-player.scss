@@ -1,0 +1,113 @@
+// audio-player.tsx
+
+.audio-player {
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    font-size: 12px;
+    color: var(--mui-palette-text-primary);
+
+    &.sticky {
+        @media (max-width: 599.95px) {
+            position: fixed;
+            left: 0;
+            right: 0;
+            z-index: calc(var(--mui-zIndex-appBar) + 1);
+            background-color: var(--mui-palette-background-default);
+            border-top: 1px solid var(--mui-palette-border-main);
+        }
+    }
+
+    .text {
+        margin-left: 7px;
+        margin-right: 7px;
+    }
+
+    .playBtn {
+        background-color: var(--mui-palette-primary-main);
+        color: var(--mui-palette-primary-contrastText);
+        transition: background-color 0.3s;
+
+        &:hover,
+        &.playing {
+            background-color: rgba(var(--mui-palette-primary-mainChannel) / 0.5);
+        }
+    }
+
+    .audio-slider-wrap {
+        position: relative;
+        flex-grow: 1;
+        margin-left: 8px;
+        margin-right: 8px;
+        padding-top: 18px;
+        padding-bottom: 24px;
+
+        .MuiSlider-root {
+            padding: 0;
+            height: 6px;
+        }
+
+        .MuiSlider-track {
+            height: 6px;
+            border: none;
+            background-color: var(--mui-palette-audio-track);
+        }
+
+        .MuiSlider-rail {
+            height: 6px;
+            opacity: 1;
+            border-radius: 2px;
+            background-color: var(--mui-palette-audio-trackBg);
+        }
+
+        .slider-buffered {
+            position: absolute;
+            height: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 0;
+            border-radius: 2px;
+            background-color: var(--mui-palette-audio-trackBuffered);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slider-buffering {
+            position: absolute;
+            height: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 0;
+            right: 0;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 1;
+            animation: buffering-stripes 2s linear infinite;
+            background: linear-gradient(
+                -45deg,
+                var(--mui-palette-audio-trackBuffering) 25%,
+                transparent 25%,
+                transparent 50%,
+                var(--mui-palette-audio-trackBuffering) 50%,
+                var(--mui-palette-audio-trackBuffering) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 15px 15px;
+        }
+
+        .MuiSlider-thumb {
+            color: var(--mui-palette-audio-track);
+        }
+    }
+}
+
+@keyframes buffering-stripes {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 30px 0;
+    }
+}

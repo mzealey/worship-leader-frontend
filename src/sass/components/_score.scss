@@ -1,0 +1,92 @@
+// score.tsx / songxml.tsx
+
+.score-loading {
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+
+    @media only print {
+        display: none;
+    }
+}
+
+.score-error {
+    padding: 16px;
+    text-align: center;
+
+    @media only print {
+        display: none;
+    }
+
+    .MuiAlert-root {
+        margin-bottom: 8px;
+        display: inline-flex;
+        text-align: left;
+    }
+}
+
+.score-play {
+    @media only print {
+        display: none;
+    }
+}
+
+.sheet-music {
+    svg {
+        margin-bottom: 15px;
+        color: var(--mui-palette-text-highlight);
+
+        .overlay {
+            fill: var(--mui-palette-primary-main);
+            fill-opacity: 0;
+
+            @media only print {
+                display: none;
+            }
+        }
+    }
+}
+
+.songxml {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: var(--mui-palette-text-highlight);
+
+    @media only screen {
+        &:not(.vertical-lr) {
+            overflow-x: clip;
+        }
+    }
+
+    @media only print {
+        color: #000;
+    }
+
+    &.presentation {
+        .chorus,
+        .bridge,
+        .prechorus {
+            padding-left: 0;
+        }
+
+        text-align: center;
+        font-size: 20pt;
+
+        @media (min-width: 600px) {
+            font-size: 30pt;
+        }
+
+        @media (min-width: 900px) {
+            font-size: 40pt;
+        }
+    }
+
+    &.presentationNormalLang {
+        // overscroll
+        padding-bottom: 500px;
+    }
+
+    &.presentationVertLang {
+        margin-right: 500px;
+    }
+}

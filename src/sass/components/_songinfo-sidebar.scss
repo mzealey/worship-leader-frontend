@@ -1,0 +1,184 @@
+// songinfo-sidebar.tsx & songinfo-other.tsx
+.songinfo-sidebar {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    width: 320px;
+    border-right: 1px solid var(--mui-palette-border-main);
+
+    @media only print {
+        display: none;
+    }
+
+    .songinfo-sidebar-scroll-wrap {
+        position: relative;
+        flex-grow: 1;
+    }
+
+    .songinfo-sidebar-scroll {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+}
+
+// song info sidebar panel
+.songinfo-side-panel {
+    padding: 16px;
+    border-top: 1px solid var(--mui-palette-border-main);
+
+    @media only screen {
+        background-color: var(--mui-palette-background-default);
+    }
+
+    @media only screen and (min-width: 1000px) {
+        border-right: 1px solid var(--mui-palette-border-main);
+        margin-right: -1px;
+        margin-top: -1px;
+    }
+
+    .sidebar-header {
+        @media print {
+            display: none;
+        }
+    }
+
+    .sidebar-header-toggle {
+        display: inline-block;
+
+        @media only print {
+            display: none;
+        }
+
+        &.two-line {
+            float: right;
+        }
+
+        &.one-line {
+            float: left;
+            vertical-align: middle;
+        }
+    }
+
+    .sidebar-header-title {
+        border-bottom: 1px solid var(--mui-palette-border-main);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 1em 0;
+    }
+
+    .sidebar-header-content.one-line {
+        display: inline;
+    }
+
+    .sidebar-header-content.partial-collapsed {
+        height: 21px;
+        overflow: hidden;
+    }
+
+    .sidebar-header-content {
+        display: block;
+    }
+
+    .sidebar-album-link {
+        margin-bottom: 5px;
+        vertical-align: top;
+        text-decoration: none;
+        color: var(--mui-palette-primary-main);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .sidebar-album-row {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    .sidebar-album-img {
+        max-width: 100%;
+        max-height: 100%;
+        padding-right: 1em;
+    }
+
+    .sidebar-album-img-wrap {
+        flex: 0 0 25%;
+    }
+
+    .sidebar-album-text {
+        flex: 1;
+    }
+
+    .search-link {
+        font-weight: normal;
+        cursor: pointer;
+
+        @media only print {
+            color: black;
+        }
+    }
+
+    .sidebar-info-line {
+        .info-label {
+            font-weight: 500;
+        }
+    }
+
+    .sidebar-top-image {
+        margin: auto;
+        width: 100%;
+        max-width: 400px;
+        display: block;
+        height: auto;
+
+        @media only print {
+            display: none;
+        }
+    }
+
+    .sidebar-logo-image {
+        background-color: var(--mui-palette-primary-main);
+        color: var(--mui-palette-primary-contrastText);
+        display: block;
+    }
+
+    .songinfo-side-title h5 {
+        @include typography(1.28571rem, 400, 1.334);
+        margin: 0;
+    }
+
+    .songinfo-side-title h6 {
+        @include typography(1.07143rem, 500, 1.6);
+        margin: 0;
+    }
+}
+
+.top-image-hidden {
+    display: none !important;
+}
+
+.no-print {
+    @media print {
+        display: none;
+    }
+}
+
+.print-capo {
+    display: none;
+
+    @media print {
+        display: block;
+    }
+}
+
+.rating-section {
+    @media print {
+        display: none;
+    }
+}

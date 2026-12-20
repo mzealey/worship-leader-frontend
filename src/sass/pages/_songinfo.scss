@@ -1,0 +1,38 @@
+// page/songinfo.tsx
+
+.songinfo-page {
+    min-height: calc(100vh - var(--page-padding, 0px));
+    display: flex;
+    flex-direction: column;
+
+    &.with-sidebar {
+        @media only screen {
+            margin-left: 321px;
+        }
+    }
+
+    @media only print {
+        min-height: auto;
+        display: block;
+    }
+
+    .songinfo-print-title {
+        display: none;
+
+        @media only print {
+            display: block;
+        }
+
+        h4 {
+            @include typography(1.82143rem, 400, 1.235);
+            margin: 0;
+            text-align: center;
+        }
+
+        h6 {
+            @include typography(1.07143rem, 500, 1.6);
+            margin: 0;
+            text-align: center;
+        }
+    }
+}

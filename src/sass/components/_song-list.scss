@@ -1,0 +1,72 @@
+// song-list.tsx
+
+.song-list-item {
+    color: var(--mui-palette-text-primary);
+
+    .MuiListItemButton-root {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    &.stripe {
+        background-color: var(--mui-palette-background-stripe);
+
+        &:hover {
+            background-color: var(--mui-palette-background-stripe_active);
+        }
+    }
+
+    &.with-icons {
+        .MuiListItemButton-root {
+            padding-right: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+    }
+}
+
+.song-list-item.song-meta-album {
+    background-color: var(--mui-palette-searchChip-album-background);
+    border-color: var(--mui-palette-searchChip-album-border);
+
+    &:hover {
+        background-color: var(--mui-palette-searchChip-album-hover);
+    }
+}
+
+.song-list-item.song-meta-source {
+    background-color: var(--mui-palette-searchChip-source-background);
+    border-color: var(--mui-palette-searchChip-source-border);
+
+    &:hover {
+        background-color: var(--mui-palette-searchChip-source-hover);
+    }
+}
+
+.song-list-children {
+    margin-left: 8px;
+}
+
+.song-list-item .song-list-secondary {
+    position: static;
+    transform: none;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+}
+
+.song-list-loader {
+    text-align: center;
+}
+
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .pager-label {
+        flex-grow: 1;
+        text-align: center;
+    }
+}

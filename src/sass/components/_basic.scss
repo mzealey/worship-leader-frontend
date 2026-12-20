@@ -1,0 +1,90 @@
+// basic.tsx
+
+.image-button {
+    min-height: 44px;
+
+    .icon {
+        color: var(--icon-color, var(--mui-palette-primary-main));
+    }
+
+    &.icon-color-primary .icon {
+        color: var(--mui-palette-primary-main);
+    }
+
+    &.icon-color-secondary .icon {
+        color: var(--mui-palette-secondary-main);
+    }
+
+    &.icon-color-inherit .icon {
+        color: inherit;
+    }
+}
+
+.dialog-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+
+    .dialog-close {
+        margin-left: 16px;
+    }
+}
+
+.list-checkbox {
+    padding: 3px 9px;
+
+    &:hover {
+        background-color: transparent;
+    }
+}
+
+.thin-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding-left: 8px;
+    padding-right: 8px;
+    box-sizing: border-box;
+}
+
+// file-download.tsx
+.download-button {
+    &.active {
+        color: var(--mui-palette-secondary-main);
+    }
+
+    &.loading {
+        animation: download-loading 2s linear infinite;
+    }
+}
+
+@keyframes download-loading {
+    0% {
+        color: var(--mui-palette-primary-main);
+    }
+    50% {
+        color: var(--mui-palette-secondary-main);
+    }
+    100% {
+        color: var(--mui-palette-primary-main);
+    }
+}
+
+// content-editable.tsx
+.content-editable {
+    user-select: text;
+    cursor: text;
+    font-family: $font-family-mono;
+}
+
+// spinner / lock screen
+.full-height-center {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner {
+    text-align: center;
+}

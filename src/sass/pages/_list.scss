@@ -1,0 +1,72 @@
+// page/list.tsx
+
+.list-page {
+    .side-section {
+        display: none;
+
+        @media (min-width: 900px) {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        width: 25vw;
+        position: fixed;
+        overflow: hidden;
+
+        @media print {
+            display: none;
+        }
+
+        .side-image {
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .side-image {
+                display: none;
+            }
+        }
+
+        .side-icon {
+            position: relative;
+            z-index: 1;
+            color: var(--mui-palette-primary-contrastText);
+            margin-left: 5vw;
+            width: 5vw;
+            height: 5vw;
+        }
+    }
+
+    @media (min-width: 900px) {
+        .list-main {
+            margin-left: 25vw;
+        }
+    }
+
+    .list-header {
+        position: sticky;
+        z-index: var(--mui-zIndex-appBar);
+
+        @media print {
+            display: none;
+        }
+
+        @media (min-width: 900px) {
+            left: 25vw;
+        }
+    }
+}
+
+[data-theme='dark'] .list-page .side-image {
+    display: none;
+}

@@ -1,0 +1,31 @@
+// page/edit.tsx
+
+.edit-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+
+    .edit-type-chooser {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .edit-content {
+        margin-top: 16px;
+        margin-bottom: 16px;
+    }
+
+    .edit-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+}
+
+.edit-loading {
+    display: flex;
+    justify-content: center;
+    padding-top: 64px;
+    padding-bottom: 64px;
+}

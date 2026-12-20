@@ -1,0 +1,72 @@
+// container.tsx
+
+.pages-container {
+    .desktop-header {
+        position: fixed;
+        display: flex;
+        align-items: center;
+        z-index: var(--mui-zIndex-appBar);
+        height: 60px;
+        width: 100%;
+        background-color: var(--mui-palette-background-default);
+
+        .desktop-logo {
+            display: flex;
+            cursor: pointer;
+            color: var(--mui-palette-primary-main);
+
+            svg {
+                width: auto;
+                height: 36px;
+                margin-left: 30px;
+            }
+        }
+
+        .desktop-nav {
+            display: flex;
+            margin-left: auto;
+
+            .top-button {
+                margin-left: 8px;
+                margin-right: 8px;
+            }
+        }
+    }
+
+    .desktop-header-spacer {
+        height: 60px;
+    }
+
+    .mobile-bottom-spacer {
+        height: 50px;
+    }
+
+    .mobile-bottom-nav {
+        position: fixed;
+        z-index: calc(var(--mui-zIndex-modal) + 1);
+        bottom: 0;
+        height: 50px;
+        width: 100%;
+
+        .mobile-bottom-buttons {
+            height: 50px;
+        }
+    }
+
+    .bottom-button {
+        .bottom-icon {
+            font-size: calc(24px * var(--icon-scale, 1));
+            opacity: 0.5;
+            transition:
+                opacity 0.5s linear,
+                transform 0.5s linear;
+            transform: scale(1);
+            will-change: transform;
+        }
+
+        &.active .bottom-icon {
+            opacity: 1;
+            transform: scale(1.5);
+        }
+    }
+}

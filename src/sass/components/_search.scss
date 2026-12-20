@@ -1,0 +1,76 @@
+// search-area.tsx / search-filters.tsx
+
+.search-area {
+    background: var(--mui-palette-background-gradient);
+    padding-left: 10px;
+    padding-right: 10px;
+
+    .search-options-btn.has-custom-value {
+        background-color: rgba(255, 255, 255, 0.15);
+        animation: filter_pulse 2s ease-in-out infinite;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.35);
+            animation: none;
+        }
+    }
+}
+
+@keyframes filter_pulse {
+    0% {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+    100% {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+// search-filters.tsx
+.search-filters {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 4px;
+
+    .filter-item {
+        grid-column: span 12;
+    }
+
+    @media (min-width: 600px) {
+        .filter-item {
+            grid-column: span 6;
+        }
+    }
+
+    @media (min-width: 900px) {
+        .filter-item {
+            grid-column: span 4;
+        }
+    }
+
+    &.thin .filter-item {
+        grid-column: span 12;
+    }
+
+    .filter-select select {
+        text-align: center;
+    }
+
+    .filter-select-language.has-selection .MuiNativeSelect-root {
+        background-color: blue;
+    }
+
+    .tags-group {
+        .MuiButton-root {
+            color: var(--mui-palette-text-link);
+            flex-grow: 1;
+        }
+
+        .tags-clear {
+            flex-grow: 0;
+        }
+    }
+}

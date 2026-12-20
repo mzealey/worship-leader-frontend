@@ -1,0 +1,32 @@
+// set-view.tsx & set-list.tsx
+
+.set-view-loading {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+}
+
+.set-view-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    gap: 16px;
+}
+
+.set-list-item {
+    .set-list-link {
+        padding-right: 160px;
+    }
+
+    .set-list-actions {
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .set-list-buttons {
+        margin-left: 12px;
+    }
+}

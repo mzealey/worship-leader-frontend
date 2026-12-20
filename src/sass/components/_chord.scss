@@ -1,0 +1,77 @@
+// chord popup & color picker
+
+.chord-popup {
+    border: 1px solid var(--mui-palette-border-main);
+    z-index: calc(var(--mui-zIndex-appBar) - 1);
+    position: absolute;
+    background-color: var(--mui-palette-background-paper);
+    color: var(--mui-palette-text-highlight);
+    text-align: center;
+    transform: translateX(-50%);
+
+    @media only print {
+        display: none;
+    }
+
+    h4 {
+        margin: 5px 0 0;
+    }
+
+    .chord-popup-nav {
+        display: flex;
+        align-items: center;
+    }
+
+    .chord-popup-index {
+        flex: 1;
+        text-align: center;
+    }
+
+    .chord-popup-play {
+        border-top: 1px solid var(--mui-palette-border-main);
+    }
+}
+
+.chord-color-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.chord-color-circle {
+    display: block;
+    background-color: var(--swatch-color);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.chord-color-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 25px);
+    gap: 2px;
+    padding: 4px 0;
+    align-self: flex-start;
+}
+
+.chord-color-swatch {
+    background-color: var(--swatch-color);
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+
+    &.selected {
+        border: 2px solid #000;
+    }
+
+    &:hover {
+        border: 2px solid #000;
+    }
+}

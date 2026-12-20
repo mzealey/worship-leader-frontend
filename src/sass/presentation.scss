@@ -50,3 +50,53 @@
         }
     }
 }
+
+// Full screen presentation
+html.presentation-active {
+    background-color: black;
+
+    ::-webkit-scrollbar {
+        height: 12px !important;
+        width: 12px !important;
+        background-color: black !important;
+    }
+
+    ::-webkit-scrollbar-track {
+        background-color: black !important;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--mui-palette-text-secondary) !important;
+    }
+}
+
+.presentation-screen {
+    color: white;
+    background-color: black;
+    overflow: auto;
+
+    .presentation-mover-btn {
+        position: fixed;
+        cursor: pointer;
+        color: var(--mui-palette-text-secondary);
+
+        &:hover {
+            color: var(--mui-palette-text-highlight);
+        }
+
+        &.pos-left {
+            left: 0;
+            top: 0;
+        }
+
+        &.pos-right {
+            right: 0;
+            top: 0;
+        }
+
+        &.pos-bottom {
+            right: 0;
+            bottom: 0;
+        }
+    }
+}

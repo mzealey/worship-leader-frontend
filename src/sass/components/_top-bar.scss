@@ -1,0 +1,89 @@
+// top-bar.tsx
+
+.topbar {
+    .app-topbar.topbar-with-sidebar {
+        left: 320px;
+        width: auto;
+    }
+
+    @media only print {
+        display: none;
+    }
+
+    .app-topbar {
+        top: auto;
+        background-color: var(--mui-palette-background-topbar);
+
+        .topbar-toolbar {
+            flex-wrap: wrap;
+            overflow: hidden;
+
+            &.has-menu {
+                margin-right: 50px;
+            }
+
+            &.no-menu {
+                padding-right: 16px;
+
+                @media (min-width: 600px) {
+                    padding-right: 24px;
+                }
+            }
+
+            &.no-before {
+                padding-left: 16px;
+
+                @media (min-width: 600px) {
+                    padding-left: 24px;
+                }
+            }
+        }
+
+        .topbar-before {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .topbar-title {
+            @include typography(1.07143rem, 500, 1.6);
+            margin: 0;
+        }
+
+        .topbar-spacer {
+            flex-grow: 1;
+            min-width: 16px;
+        }
+
+        .topbar-menu {
+            position: absolute;
+            right: 0;
+        }
+
+        @media (max-width: 599.95px) {
+            .MuiButton-root {
+                min-width: 36px;
+
+                .text {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+// top-bar.tsx MenuButton popover (portals outside .topbar)
+.menu-popover-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-width: 180px;
+
+    > * {
+        padding-left: 16px;
+        padding-right: 16px;
+        justify-content: flex-start;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

@@ -1,0 +1,140 @@
+// song-display.tsx / songinfo-other.tsx
+
+.song-display {
+    position: relative;
+    display: flex;
+    flex-grow: 1;
+    min-width: 0;
+    max-width: 100%;
+
+    @media only print {
+        display: block;
+    }
+
+    .song-display-loading {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+    }
+
+    .print-source-note {
+        display: none;
+
+        @media only print {
+            display: block;
+        }
+    }
+
+    .song-and-details {
+        flex-grow: 1;
+        min-width: 0;
+        max-width: 100%;
+
+        &.loading {
+            opacity: 0;
+        }
+    }
+
+    .songs,
+    .flex,
+    .song-controls,
+    .presentation-area {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .song-tabs {
+        @media only print {
+            display: none;
+        }
+    }
+
+    .song-tab-label {
+        flex-grow: 1;
+        text-align: center;
+    }
+
+    .song-controls {
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+
+    .song-controls-buttons {
+        display: flex;
+        justify-content: space-evenly;
+        gap: 16px;
+
+        @media only print {
+            display: none;
+        }
+    }
+
+    .sidebyside-panel {
+        margin-left: 8px;
+        margin-right: 8px;
+
+        @media print {
+            display: none;
+        }
+    }
+}
+
+.set-prev-next {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .set-prev-next-btn {
+        @media print {
+            display: none;
+        }
+    }
+
+    .set-prev-next-title {
+        flex-grow: 1;
+        text-align: center;
+
+        h6 {
+            @include typography(1.07143rem, 500, 1.6);
+            margin: 0;
+        }
+    }
+}
+
+.mobile-scroller {
+    position: relative;
+
+    @media print {
+        display: none;
+    }
+
+    .mobile-scroller-bar {
+        position: fixed;
+        z-index: var(--mui-zIndex-appBar);
+        height: 40px;
+        width: 100%;
+        background-color: var(--mui-palette-background-paper);
+
+        .mobile-scroller-buttons {
+            height: 40px;
+            display: flex;
+        }
+    }
+
+    .mobile-scroller-spacer {
+        height: 40px;
+    }
+
+    .scroll-button {
+        transition: opacity 0.5s linear;
+        white-space: nowrap;
+        width: auto;
+        flex-grow: 1;
+
+        &:not(.active) {
+            opacity: 0.5;
+        }
+    }
+}
