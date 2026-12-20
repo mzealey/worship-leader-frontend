@@ -171,21 +171,34 @@ describe('PagePrintSongbook', () => {
         expect(screen.getByText('Back')).toBeInTheDocument();
     });
 
-    it('prints through the viewer api from the main app print button', async () => {
+    it('loads missing songs using the ajax fallback', async () => {
+        setSongsMock.mockReturnValue([{ song_id: 10 }, { song_id: 11 }]);
+        getSongMock.mockImplementation((id: number) => Promise.resolve({ id, title: `Song ${id}`, related_songs: [] }));
+        renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        await waitFor(() => expect(getSongMock).toHaveBeenCalledTimes(2));
+        expect(getSongMock).toHaveBeenCalledWith(10, true);
+        expect(getSongMock).toHaveBeenCalledWith(11, true);
+    });
+
+    it('prints through the viewer api from both print buttons', async () => {
         const song = { id: 10, title: 'Song', related_songs: [] };
         setSongsMock.mockReturnValue([{ song_id: 10 }]);
         getSongMock.mockResolvedValue(song);
         const { container } = renderWithRouter(<PagePrintSongbook set_id={1} />);
 
-        const printButton = screen.getByRole('button', { name: 'Print' });
-        expect(printButton).toBeDisabled();
+        const printButtons = screen.getAllByRole('button', { name: 'Print' });
+        expect(printButtons).toHaveLength(2);
+        for (const button of printButtons) expect(button).toBeDisabled();
 
         fireEvent.load(container.querySelector('iframe')!);
         await waitFor(() => expect(setSongbookDataMock).toHaveBeenCalled(), { timeout: 1000 });
 
-        expect(printButton).toBeEnabled();
-        fireEvent.click(printButton);
-        expect(printMock).toHaveBeenCalled();
+        for (const button of printButtons) {
+            expect(button).toBeEnabled();
+            fireEvent.click(button);
+        }
+        expect(printMock).toHaveBeenCalledTimes(2);
     });
 
     it('stops loading and shows an empty state for an empty set', async () => {

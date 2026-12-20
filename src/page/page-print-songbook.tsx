@@ -74,12 +74,13 @@ async function loadBaseSongbookData(setId: number, db: CommonDB<unknown>): Promi
 
     const setName = await SET_DB.get_set_title(setId);
     const songIds = setSongs.map((s) => s.song_id);
-    // Fetch the full song detail individually; the short get_songs() doesn't carry the songxml/etc data
-    const songs = (await Promise.all(songIds.map((id) => db.get_song(id)))).filter((s): s is Song => !!s);
+    // Fetch the full song detail individually; the short get_songs() doesn't carry the songxml/etc data.
+    // Use the ajax fallback so songs outside the downloaded offline languages are still included.
+    const songs = (await Promise.all(songIds.map((id) => db.get_song(id, true)))).filter((s): s is Song => !!s);
 
     // Related songs flagged as "pri" (original-source) need a short fetch so the viewer can render original-titles etc
     const otherSongIds = songs.flatMap((song) => song.related_songs.filter((s) => s.type === 'pri').map((s) => s.id));
-    const otherSongs = (await db.get_songs(otherSongIds, false)).filter((s): s is SongShortData => !('not_loaded' in s));
+    const otherSongs = (await db.get_songs(otherSongIds, false, true)).filter((s): s is SongShortData => !('not_loaded' in s));
 
     return { songs, setName, otherSongs };
 }
@@ -243,6 +244,10 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
         setConfig((prev) => ({ ...prev, ...changes }));
     }, []);
 
+    const printSongbook = () => {
+        viewerApiRef.current?.print();
+    };
+
     return (
         <div className="print-songbook-page">
             <TopBar
@@ -253,7 +258,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                 }
                 title={t`Print Songbook`}
             >
-                <ImageButton icon={Icon.Print} onClick={() => viewerApiRef.current?.print()} disabled={!viewerReady}>
+                <ImageButton icon={Icon.Print} onClick={printSongbook} disabled={!viewerReady}>
                     {t`Print`}
                 </ImageButton>
                 <ImageButton icon={Icon.Set} onClick={() => navigate(`/set-view/${set_id}`)}>
@@ -393,6 +398,10 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                         <BoolSetting label={t`Include Authors`} checked={config.includeAuthors} onChange={(v) => updateConfig({ includeAuthors: v })} />
                         <BoolSetting label={t`Include song IDs`} checked={config.includeId} onChange={(v) => updateConfig({ includeId: v })} />
                     </div>
+
+                    <Button variant="contained" color="primary" fullWidth startIcon={<Icon.Print />} onClick={printSongbook} disabled={!viewerReady}>
+                        {t`Print`}
+                    </Button>
                 </div>
 
                 <div className="print-songbook-viewer-column">
