@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Asl)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Nusxalandı"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Eng yangi qo'shilgan"
@@ -616,6 +620,10 @@ msgstr "Qo'shiqni yuklash"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Qo'shiq ma'lumotlar bazalarini yuklab olishda yoki o'rnatishda xatolik yuz berdi. Qurilmangizda joy tugagan yoki internetga ulanishda muammo bo'lishi mumkin. Iltimos, tekshirib, qaytadan urinib ko'ring."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Xato ma'lumotlarini nusxalash"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

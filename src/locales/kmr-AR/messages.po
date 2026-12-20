@@ -132,6 +132,10 @@ msgstr "یوۇتۇبَه"
 msgid "(Original)"
 msgstr "رَسَن"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "كوپي بوو"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "یِن ڤِه داوْیِه هاتْنَه لِزِدَكْرْن"
@@ -616,6 +620,10 @@ msgstr "لاڤْژَكِه بار بْكَه"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "دْه داخْستْن آن سازكْرْنا آگاهیدانكِن لاڤْژان دَه خَلَتي چِبْو. آن جِهێ ئامێرێ تَه قَدیایَه یان ژی پْرْسگیرێك بْه پَیوَندْییا اْنتَرنَتِه رَه هَیَه. ژْه كَرَما خوَه كَنْترول بْكَه أوو دیسا هَول بْدَه."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "هوورگيليێن چەوتیێ كوپي بْكَه"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

@@ -132,6 +132,10 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(دەسلەپكى)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "كۆچۈرۈلدى"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "ئەڭ يېقىندا قوشۇلغان"
@@ -616,6 +620,10 @@ msgstr "ناخشىنى يۈكلەڭ"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ناخشا ساندانلىرىنى چۈشۈرۈش ياكى قاچىلاشتا خاتالىق كۆرۈلدى. ئۈسكۈنىڭىزنىڭ ساقلاش بوشلۇقى توشۇپ قالغان ياكى ئىنتېرنېت ئۇلىنىشىڭىزدا مەسىلە بولۇشى مۇمكىن. تەكشۈرۈپ قايتا سىناپ بېقىڭ."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "خاتالىق تەپسىلاتلىرىنى كۆچۈرۈش"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

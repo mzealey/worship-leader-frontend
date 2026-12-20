@@ -132,6 +132,10 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(eredeti hangnem)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Másolva"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Legutóbb hozzáadott"
@@ -616,6 +620,10 @@ msgstr "Dal feltöltése"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Hiba történt a dal-adatbázisok letöltése vagy telepítése közben. Lehetséges, hogy az eszközön elfogyott a tárhely, vagy probléma akadt az internetkapcsolattal. Kérlek, ellenőrizd, és próbáld újra."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Hiba részleteinek másolása"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

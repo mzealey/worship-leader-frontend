@@ -132,6 +132,10 @@ msgstr "Йоутубе"
 msgid "(Original)"
 msgstr "(Орижинал)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Копяландъ"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Йени екленмиш илахилер"
@@ -616,6 +620,10 @@ msgstr "Илахи Йюкле"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Илахи веритабанънъ индирме вея курма сърасънда бир хата олушту. Интернет балантънъз да бир съкънтъ олушту вея джихазънъзън йетерли деполама йери мевджут деил. Лютфен контрол един ве текрар денейин."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Хата Айрынтыларыны Копяла"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

@@ -349,11 +349,11 @@ export function SongList({ container, active_song_id }: SongListProps) {
     current_search_ref.current = current_search;
 
     const scroll_to_active_id = useCallback(() => {
-        if (!songlist_ref.current) return;
+        if (!songlist_ref.current || !container) return;
 
         const active = songlist_ref.current.querySelector(`.songid-${active_song_id}`) as HTMLElement | null;
         if (active) {
-            const parent = container === document || !container ? undefined : (container as HTMLElement);
+            const parent = container === document ? undefined : (container as HTMLElement);
             ensure_visible(active, parent, 500);
         }
     }, [active_song_id, container]);

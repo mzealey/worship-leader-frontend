@@ -474,6 +474,24 @@ describe('song-list extended', () => {
             expect(ensureVisible).toHaveBeenCalledWith(expect.any(HTMLElement), undefined, 500);
         });
 
+        it('does not scroll the document before a custom scroll container is ready', () => {
+            items = [createSong({ id: 1, title: 'Song One' })];
+            requestedItems = { start: 0 };
+            setSharedState();
+            const container = document.createElement('div');
+            document.body.appendChild(container);
+
+            const { rerender } = renderWithRouter(<SongList active_song_id={1} />);
+            expect(ensureVisible).not.toHaveBeenCalled();
+
+            rerender(
+                <MemoryRouter>
+                    <SongList container={container} active_song_id={1} />
+                </MemoryRouter>,
+            );
+            expect(ensureVisible).toHaveBeenCalledWith(expect.any(HTMLElement), container, 500);
+        });
+
         it('updates loading state from search subscription and renders spinner', () => {
             vi.useFakeTimers();
             const current = createCurrentSearch();

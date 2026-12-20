@@ -132,6 +132,10 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(원곡)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "복사됨"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "최근에 추가된 순"
@@ -616,6 +620,10 @@ msgstr "찬양 업로드"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "찬양 데이터베이스를 다운로드하거나 설치하는 중 오류가 발생했습니다. 기기 저장 공간이 부족하거나 인터넷 연결에 문제가 있을 수 있습니다. 확인 후 다시 시도하세요."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "오류 세부정보 복사"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

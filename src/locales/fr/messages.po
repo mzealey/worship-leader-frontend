@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Original)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Copié"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Ajoutés dernièrement"
@@ -616,6 +620,10 @@ msgstr "Téléverser le chant"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Une erreur s'est produite lors du téléchargement ou de l'installation des bases de données de chants. Il se peut que votre appareil manque d'espace libre, ou bien que votre connexion internet présente un problème. Vérifiez ceci puis réessayez."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Copier les détails de l'erreur"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { useEffect } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -24,7 +25,7 @@ describe('ErrorBoundary', () => {
         consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
         vi.doMock('../../src/error-catcher', () => ({ send_error_report: sendErrorReport }));
         vi.doMock('../../src/globals', () => ({ DEBUG: debugValue }));
-        vi.doMock('../../src/component/icons', () => ({ Logo: () => <svg data-testid="logo" /> }));
+        vi.doMock('../../src/component/icons', () => ({ Logo: () => <svg data-testid="logo" />, Copy: () => <svg data-testid="copy-icon" /> }));
         ({ ErrorBoundary, RouteErrorBoundary } = await import('../../src/component/error-boundary'));
     });
 
@@ -79,6 +80,92 @@ describe('ErrorBoundary', () => {
         expect(reload).toHaveBeenCalled();
 
         Object.defineProperty(window, 'location', { configurable: true, value: originalLocation });
+    });
+
+    it('clears an error when resetKey changes without remounting healthy children', () => {
+        let mounts = 0;
+        function Healthy() {
+            useEffect(() => {
+                mounts++;
+            }, []);
+            return <div>Healthy</div>;
+        }
+
+        const { rerender } = render(
+            <ErrorBoundary resetKey="/a">
+                <Bomb />
+            </ErrorBoundary>,
+        );
+        expect(screen.getByText('Something Went Wrong')).toBeInTheDocument();
+
+        shouldThrow = false;
+        rerender(
+            <ErrorBoundary resetKey="/b">
+                <Healthy />
+            </ErrorBoundary>,
+        );
+        expect(screen.getByText('Healthy')).toBeInTheDocument();
+        expect(mounts).toBe(1);
+
+        rerender(
+            <ErrorBoundary resetKey="/c">
+                <Healthy />
+            </ErrorBoundary>,
+        );
+        expect(mounts).toBe(1);
+    });
+
+    it('copies the debug backtrace to the clipboard', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        const original_clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+
+        try {
+            const { container } = render(
+                <ErrorBoundary>
+                    <Bomb />
+                </ErrorBoundary>,
+            );
+            const debug_text = container.querySelector('.error-stack')?.textContent ?? '';
+            expect(debug_text).toContain('boom');
+
+            fireEvent.click(screen.getByText('Copy Error Details'));
+
+            await waitFor(() => expect(writeText).toHaveBeenCalledWith(debug_text));
+            expect(await screen.findByText('Copied')).toBeInTheDocument();
+        } finally {
+            if (original_clipboard) Object.defineProperty(navigator, 'clipboard', original_clipboard);
+            else delete (navigator as { clipboard?: Clipboard }).clipboard;
+        }
+    });
+
+    it('falls back to execCommand when the clipboard API fails', async () => {
+        const writeText = vi.fn().mockRejectedValue(new Error('denied'));
+        const execCommand = vi.fn().mockReturnValue(true);
+        const original_clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+        const original_exec_command = Object.getOwnPropertyDescriptor(document, 'execCommand');
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+        Object.defineProperty(document, 'execCommand', { configurable: true, value: execCommand });
+
+        try {
+            render(
+                <ErrorBoundary>
+                    <Bomb />
+                </ErrorBoundary>,
+            );
+
+            fireEvent.click(screen.getByText('Copy Error Details'));
+
+            await waitFor(() => expect(execCommand).toHaveBeenCalledWith('copy'));
+            expect(writeText).toHaveBeenCalled();
+            expect(document.querySelectorAll('textarea')).toHaveLength(0);
+            expect(await screen.findByText('Copied')).toBeInTheDocument();
+        } finally {
+            if (original_clipboard) Object.defineProperty(navigator, 'clipboard', original_clipboard);
+            else delete (navigator as { clipboard?: Clipboard }).clipboard;
+            if (original_exec_command) Object.defineProperty(document, 'execCommand', original_exec_command);
+            else delete (document as { execCommand?: typeof document.execCommand }).execCommand;
+        }
     });
 
     it('renders a route error boundary for router render errors and reports them', async () => {

@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Button, Typography } from '@mui/material';
 import type { ErrorInfo, ReactNode } from 'react';
-import { Component, useEffect, useMemo } from 'react';
+import { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouteError } from 'react-router';
 import { send_error_report } from '../error-catcher';
 import { DEBUG } from '../globals';
@@ -11,6 +11,8 @@ import * as Icon from './icons';
 interface ErrorBoundaryProps {
     children: ReactNode;
     className?: string;
+    /** Change this when navigating so a previous page error is cleared without remounting healthy pages. */
+    resetKey?: string | number;
 }
 
 interface ErrorBoundaryState {
@@ -25,7 +27,56 @@ interface ErrorFallbackProps {
     className?: string;
 }
 
+async function copy_to_clipboard(text: string): Promise<boolean> {
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+    } catch {
+        // Fall through to the legacy clipboard path.
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+        return typeof document.execCommand === 'function' ? document.execCommand('copy') : false;
+    } catch {
+        return false;
+    } finally {
+        textarea.remove();
+    }
+}
+
 function ErrorFallback({ error, onRetry, onReload, className }: ErrorFallbackProps) {
+    const [copied, setCopied] = useState(false);
+    const copy_reset_ref = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const debug_text = error ? `${error.message}${error.stack ? `\n\n${error.stack}` : ''}` : '';
+
+    useEffect(() => {
+        return () => {
+            if (copy_reset_ref.current) clearTimeout(copy_reset_ref.current);
+        };
+    }, []);
+
+    const copy_debug = async () => {
+        if (!debug_text) return;
+        const ok = await copy_to_clipboard(debug_text);
+        if (!ok) return;
+
+        setCopied(true);
+        if (copy_reset_ref.current) clearTimeout(copy_reset_ref.current);
+        copy_reset_ref.current = setTimeout(() => {
+            copy_reset_ref.current = null;
+            setCopied(false);
+        }, 2000);
+    };
+
     return (
         <div className={className ? `error-boundary ${className}` : 'error-boundary'}>
             <Icon.Logo color="primary" className="error-logo" />
@@ -40,8 +91,7 @@ function ErrorFallback({ error, onRetry, onReload, className }: ErrorFallbackPro
 
             {DEBUG && error ? (
                 <Typography component="pre" variant="inherit" className="error-stack" sx={{ fontFamily: 'monospace' }}>
-                    {error.message}
-                    {error.stack ? `\n\n${error.stack}` : null}
+                    {debug_text}
                 </Typography>
             ) : null}
 
@@ -52,6 +102,11 @@ function ErrorFallback({ error, onRetry, onReload, className }: ErrorFallbackPro
                 <Button variant="outlined" onClick={onReload}>
                     {t`Reload App`}
                 </Button>
+                {DEBUG && error ? (
+                    <Button variant="outlined" onClick={copy_debug} startIcon={<Icon.Copy />}>
+                        {copied ? t`Copied` : t`Copy Error Details`}
+                    </Button>
+                ) : null}
             </div>
         </div>
     );
@@ -71,6 +126,12 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         send_error_report('react-error-boundary', error, {
             componentStack: info.componentStack ?? undefined,
         });
+    }
+
+    componentDidUpdate(prevProps: ErrorBoundaryProps): void {
+        if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+            this.setState({ hasError: false, error: null });
+        }
     }
 
     handleRetry = () => {

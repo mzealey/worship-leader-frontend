@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Оригинална)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Копирано"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Наскоро добавени"
@@ -616,6 +620,10 @@ msgstr "Качи песен"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Възникна грешка при свалянето или инсталирането на базите данни с песни. Или на устройството ви няма достатъчно място, или имате проблем с интернет връзката. Моля, проверете и опитайте отново."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Копирай подробностите за грешката"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

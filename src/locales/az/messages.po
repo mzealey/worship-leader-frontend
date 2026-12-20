@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Orijinal)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Kopyalandı"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Yeni əlavə olunanlar"
@@ -616,6 +620,10 @@ msgstr "Mahnını yüklə"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Mahnı verilənlər bazalarını yükləmək və ya quraşdırmaq zamanı xəta baş verdi. Ya cihazınızda yer qalmayıb, ya da internet bağlantınızda problem var. Zəhmət olmasa yoxlayın və yenidən cəhd edin."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Xəta təfərrüatlarını kopyala"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

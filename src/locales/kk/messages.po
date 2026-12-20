@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Түпнұсқа)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Көшірілді"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Қосылған күніне байланысты сұрыптау"
@@ -616,6 +620,10 @@ msgstr "Әнді жүктеу"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Әндер дерекқорларын жүктеу немесе орнату кезінде қателік орын алды. Құрылғыңызда орын жетіспеуі мүмкін немесе интернет байланысында мәселе бар. Тексеріп, қайталап көріңіз."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Қате мәліметтерін көшіру"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

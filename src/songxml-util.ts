@@ -396,7 +396,7 @@ export function songxml_to_divs(songxml: string | null | undefined, without_chor
         // correct point.
         result = result
             .replace(
-                /<chord([^>]*)>/gi,
+                /<chord((?:[^>"']|"[^"]*"|'[^']*')*)>/gi,
                 '<span class="chord"' + (chord_color ? ` style="color: ${chord_color}"` : '') + '$1><span class="chord-inner">&#x202D;',
             )
             .replace(/<\/chord>/gi, '</span></span>');

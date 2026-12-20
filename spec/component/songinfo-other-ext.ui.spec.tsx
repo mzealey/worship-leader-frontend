@@ -475,6 +475,12 @@ describe('songinfo-other extended', () => {
             expect(document.querySelector('.song-display')).toBeInTheDocument();
         });
 
+        it('keeps the current song visible while loading the next one', () => {
+            const { container } = renderWithProviders(<SongsDisplay song={mockSong} song_loading update_item_refs={vi.fn()} />);
+            expect(container.querySelector('.song-display-loading')).toBeInTheDocument();
+            expect(container.querySelector('.song-and-details')).not.toHaveClass('loading');
+        });
+
         it('renders loading state without a song and handles no-chord songs', () => {
             isVertical = false;
             const { container } = renderWithProviders(<SongsDisplay song_loading update_item_refs={vi.fn()} />);

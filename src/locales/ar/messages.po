@@ -132,6 +132,10 @@ msgstr "يوتيوب"
 msgid "(Original)"
 msgstr "(الأصلي)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "تم النسخ"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "الأكثر مضافة حديثاً"
@@ -616,6 +620,10 @@ msgstr "ارفع الترنيمة"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "حدث خطأ أثناء تنزيل أو تثبيت قواعد بيانات الترانيم. إما أن جهازك قد نفدت مساحته أو أنك تواجه مشكلة في اتصالك بالإنترنت. يرجى التحقق والمحاولة مرة أخرى."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "نسخ تفاصيل الخطأ"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

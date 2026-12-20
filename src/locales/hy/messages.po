@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Բնօրինակ)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Պատճենվել է"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Վերջերս ավելացվածները"
@@ -616,6 +620,10 @@ msgstr "Վերբեռնել երգը"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Սխալ առաջացավ երգերի տվյալների բազաները ներբեռնելիս կամ տեղադրելիս։ Կամ սարքի հիշողությունը լցված է, կամ ինտերնետ կապի խնդիր կա։ Խնդրում ենք ստուգել և փորձել կրկին։"
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Պատճենել սխալի մանրամասները"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

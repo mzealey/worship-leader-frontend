@@ -132,6 +132,10 @@ msgstr "ywtywb"
 msgid "(Original)"
 msgstr "(ạlạ̉ṣly)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "tm nskẖh"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "ạlạ̉ktẖr mḍạfẗ ḥdytẖạaⁿ"
@@ -616,6 +620,10 @@ msgstr "ạrfʿ ạltrnymẗ"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ḥdtẖ kẖṭạ̉ ạ̉tẖnạʾ tnzyl ạ̉w ttẖbyt qwạʿd byạnạt ạltrạnym. ạ̹mạ ạ̉n jhạzk qd nfdt msạḥth ạ̉w ạ̉nk twạjh msẖklẗ fy ạtṣạlk bạlạ̹ntrnt. yrjạ ạltḥqq wạlmḥạwlẗ mrẗ ạ̉kẖrạ."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "nskẖ tfạṣyl ạlkẖṭạ"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

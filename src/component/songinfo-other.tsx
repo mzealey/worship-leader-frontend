@@ -373,7 +373,7 @@ export const SongsDisplay = ({
                 {t`Printed from https://worshipleaderapp.com`}
             </div>
 
-            <div className={clsx('song-and-details', (!song || song_loading) && 'loading')}>
+            <div className={clsx('song-and-details', !song && song_loading && 'loading')}>
                 <div className="songs">
                     <div className="song-tabs">
                         {!is_copyright_restrict && has_score() && (

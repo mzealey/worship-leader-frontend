@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Túpnusqa)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Kóshirildi"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Eń sońǵy qosylǵandar"
@@ -616,6 +620,10 @@ msgstr "Ándi júkteý"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Ánder derekqoryn júkteý nemese ornatý kezinde qatelik boldy. Qurylǵyńyzda bos oryn jetpeýi nemese internet baılanysynda másele boluy múmkin. Tekserip, qaıta áreket jasap kórińiz."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Qate málimetterin kóshirý"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

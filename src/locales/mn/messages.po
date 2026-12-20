@@ -132,6 +132,10 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(Эх хувь)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Хуулагдсан"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Сүүлд нэмэгдсэн"
@@ -616,6 +620,10 @@ msgstr "Дуу байршуулах"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Дууны санг татаж эсвэл суулгахад алдаа гарлаа. Төхөөрөмжийнхөө багтаамж хүрэлцэхгүй эсвэл интернэт холболтонд асуудал гарсан байж магадгүй. Шалгаад дахин оролдоно уу."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Алдааны дэлгэрэнгүйг хуулах"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

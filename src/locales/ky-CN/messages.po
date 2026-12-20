@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(تۉپ نۇسقاسى)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "كۅچۉرۉلدى"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "ەڭ جاقىندا قوشۇلعاندار"
@@ -616,6 +620,10 @@ msgstr "ىردى جۉكتۅپ جۅنۅتۉۉ"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ىرلاردىن بازاسىن جۉكتۅۅ جە ورنوتۇۇ ۇچۇرۇندا قاتا پايدا بولدۇ. سىزدىن تۉزمۅگۉڭۉزدۅ ورۇن جەتىشپەيت جە ىنتەرنەت بايلانىشىڭىزدا پىروبلەما بار. تەكشەرىپ قايرا اراكەت قىلىپ كۅرۉڭۉز."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "قاتا مالىماتتارىن كۅچۉرۉۉ"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

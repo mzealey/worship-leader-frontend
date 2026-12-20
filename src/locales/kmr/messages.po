@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "Resen"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Kopî bû"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Yên Vê Dawiyê Hatine Lêzêdekirin"
@@ -616,6 +620,10 @@ msgstr "Lavijekê Bar Bike"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Di daxistin an sazkirina agahîdankên lavijan de xeletî çêbû. An cihê amûrê te qediya ye an jî pirsgirêkek bi peywendiya înternetê re heye. Ji kerema xwe kontrol bike û dîsa hewl bide."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Hûrgiliyên çewtiyê kopî bike"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

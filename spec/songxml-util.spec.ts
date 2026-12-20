@@ -271,6 +271,11 @@ describe('songxml', function () {
                 '<div class="verse"><span class=\'word-with-chord\'><span class="chord"><span class="chord-inner">&#x202D;Am7</span></span>Test</span></div>',
             );
         });
+
+        it('handles quoted > characters in chord attributes', function () {
+            const result = songxml_to_divs('<verse><chord data-chord="->">-></chord>Hello</verse>');
+            expect(result).toContain('<span class="chord" data-chord="->"><span class="chord-inner">&#x202D;-></span></span>');
+        });
     });
 
     describe('split_songxml_chords', function () {

@@ -132,6 +132,10 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(Orijinal)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Kopyalandı"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Yeni eklenmiş ilahiler"
@@ -616,6 +620,10 @@ msgstr "İlahi Yükle"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "İlahi veritabanlarını indirme veya kurma sırasında bir hata oluştu. Cihazınızın depolama alanı dolmuş veya internet bağlantınızda bir sorun olabilir. Lütfen kontrol edin ve tekrar deneyin."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Hata Ayrıntılarını Kopyala"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"

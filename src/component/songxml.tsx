@@ -22,6 +22,20 @@ interface SelectedChord {
     pageY: number;
 }
 
+function decode_html_entities(value: string): string {
+    return value
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+        .replace(/&nbsp;/g, '\u00a0')
+        .replace(/&amp;/g, '&');
+}
+
+function escape_html_attr(value: string): string {
+    return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 interface SongXMLContentProps {
     content: string;
     songLang: string | undefined;
@@ -134,7 +148,9 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
             el.dataset.cur_chord = chord; // for fingering to use
 
             // Ensure each chord has 1 and 1 only utf8 ltr forcer
-            el.children[0].textContent = '\u202D' + display_chord(chord);
+            const inner = el.children[0];
+            if (!inner) return;
+            inner.textContent = '\u202D' + display_chord(chord);
         });
 
         rerender();
@@ -159,7 +175,10 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
                     .replace(/\u202D/g, '') // Hopefully no zwj's in here yet.
                     .replace(/^\s+|\s+$/g, '') // kill spacing
                     .split(/\s+/)
-                    .map((chord: string) => `${open_tag} data-chord="${chord}"${open_tag_end}${chord}${close_tag}`)
+                    .map((chord: string) => {
+                        const attr = escape_html_attr(decode_html_entities(chord));
+                        return `${open_tag} data-chord="${attr}"${open_tag_end}${chord}${close_tag}`;
+                    })
                     .join('');
             });
         }

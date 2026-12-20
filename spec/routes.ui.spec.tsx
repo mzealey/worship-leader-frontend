@@ -1,10 +1,13 @@
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
+import { useEffect } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 let createSetFromUrl: ReturnType<typeof vi.fn>;
 let parseSearch: ReturnType<typeof vi.fn>;
 let routes: typeof import('../src/routes').routes;
+let songInfoMounts = 0;
+let songInfoUnmounts = 0;
 
 async function importRoutes() {
     vi.resetModules();
@@ -12,14 +15,22 @@ async function importRoutes() {
 
     createSetFromUrl = vi.fn();
     parseSearch = vi.fn(() => ({}));
+    songInfoMounts = 0;
+    songInfoUnmounts = 0;
 
     vi.doMock('../src/page/list', () => ({
         PageList: () => <div data-testid="page-list" />,
     }));
     vi.doMock('../src/page/songinfo', () => ({
-        PageSongInfo: ({ requested_song_id, set_id }: { requested_song_id?: number; set_id?: number }) => (
-            <div data-testid="song-info" data-song={requested_song_id} data-set={set_id} />
-        ),
+        PageSongInfo: ({ requested_song_id, set_id }: { requested_song_id?: number; set_id?: number }) => {
+            useEffect(() => {
+                songInfoMounts++;
+                return () => {
+                    songInfoUnmounts++;
+                };
+            }, []);
+            return <div data-testid="song-info" data-song={requested_song_id} data-set={set_id} />;
+        },
     }));
     vi.doMock('../src/page/settings', () => ({
         PageSettings: () => <div data-testid="settings" />,
@@ -98,6 +109,24 @@ describe('routes', () => {
         const withSet = await screen.findByTestId('song-info');
         expect(withSet).toHaveAttribute('data-song', '456');
         expect(withSet).toHaveAttribute('data-set', '789');
+    });
+
+    it('keeps the song page mounted when navigating between songs', async () => {
+        const router = createMemoryRouter(routes, { initialEntries: ['/song/123'] });
+        render(<RouterProvider router={router} />);
+        const first = await screen.findByTestId('song-info');
+        expect(first).toHaveAttribute('data-song', '123');
+        await waitFor(() => expect(songInfoMounts).toBe(1));
+
+        await act(async () => {
+            await router.navigate('/song/456');
+        });
+
+        const second = await screen.findByTestId('song-info');
+        expect(second).toBe(first);
+        expect(second).toHaveAttribute('data-song', '456');
+        expect(songInfoMounts).toBe(1);
+        expect(songInfoUnmounts).toBe(0);
     });
 
     it('renders settings, set list and set view routes', async () => {

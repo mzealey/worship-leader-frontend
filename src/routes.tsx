@@ -30,7 +30,7 @@ function AppShell() {
         <GATracker>
             <NativePrompterGate />
             <PagesContainer>
-                <ErrorBoundary key={location.pathname + location.search} className="page-error-boundary">
+                <ErrorBoundary resetKey={location.pathname + location.search} className="page-error-boundary">
                     <Suspense fallback={null}>
                         <Outlet />
                     </Suspense>

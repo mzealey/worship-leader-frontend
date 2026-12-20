@@ -132,6 +132,10 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(původní tónina)"
 
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Zkopírováno"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Nedávno přidané"
@@ -616,6 +620,10 @@ msgstr "Odeslat píseň"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Při stahování nebo instalaci databází písní došlo k chybě. Buď se ve vašem zařízení nedostává místa, nebo máte problém s připojením k internetu. Zkontrolujte to prosím a zkuste to znovu."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Zkopírovat podrobnosti chyby"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
