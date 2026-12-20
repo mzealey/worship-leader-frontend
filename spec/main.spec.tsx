@@ -10,7 +10,7 @@ let errorReport: ReturnType<typeof vi.fn>;
 let setupCalls: Record<string, ReturnType<typeof vi.fn>>;
 let appElement: HTMLDivElement | null;
 
-async function loadMain() {
+async function loadMain({ wait_for_render = true }: { wait_for_render?: boolean } = {}) {
     vi.resetModules();
     vi.clearAllMocks();
     errorReport = vi.fn();
@@ -75,6 +75,9 @@ async function loadMain() {
     vi.doMock('../src/song-languages', () => ({ load_song_languages: setupCalls.load_song_languages }));
 
     const mod = await import('../src/main');
+    if (wait_for_render) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+    }
     const storage = (await import('../src/persistent-storage.es5')).persistentStorage as unknown as { __store: Record<string, unknown> };
     return { mod, presentation, storage };
 }
@@ -132,6 +135,14 @@ describe('main entry point', () => {
         expect(screen.getByTestId('error-boundary')).toBeInTheDocument();
         expect(screen.getByTestId('app')).toBeInTheDocument();
         expect(screen.getByTestId('notifications')).toBeInTheDocument();
+    });
+
+    it('defers the initial render out of module evaluation', async () => {
+        await loadMain({ wait_for_render: false });
+
+        expect(rootRender).not.toHaveBeenCalled();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(rootRender).toHaveBeenCalledTimes(1);
     });
 
     it('reuses an existing React root on the app element', async () => {

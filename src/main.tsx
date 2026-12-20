@@ -90,7 +90,10 @@ function main_setup() {
         (elem as Element & { _reactRoot?: ReturnType<typeof createRoot> })._reactRoot = root;
     }
 
-    root.render(<Root />);
+    // Preact's compat createRoot().render() renders synchronously. Deferring it
+    // to a new task avoids extending the main module-evaluation task with the
+    // initial render/layout, which otherwise shows up as extra total blocking time.
+    setTimeout(() => root.render(<Root />), 0);
 
     update_usage_counter();
 }
