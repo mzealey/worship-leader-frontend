@@ -198,6 +198,10 @@ msgstr "인쇄"
 msgid "Add to Set"
 msgstr "세트에 추가"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "기본값으로 재설정"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "앱 언어"

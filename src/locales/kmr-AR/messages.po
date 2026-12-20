@@ -198,6 +198,10 @@ msgstr "چاپكْرْن"
 msgid "Add to Set"
 msgstr "لْه كومِه زِدَه بْكَه"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "ڤەگەراندنەوە بۆ ستاندارد"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "زْمانِه آپپ"

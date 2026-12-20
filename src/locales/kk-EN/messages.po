@@ -198,6 +198,10 @@ msgstr "Baspa"
 msgid "Add to Set"
 msgstr "Jınaqqa qosý"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Ádepki mánlerge qaıtarý"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Qosymshanyń tili"

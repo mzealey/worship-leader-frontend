@@ -198,6 +198,10 @@ msgstr "Տպել"
 msgid "Add to Set"
 msgstr "Ավելացնել ցանկում"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Վերականգնել լռելյայն արժեքները"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Հավելվածի լեզուն"

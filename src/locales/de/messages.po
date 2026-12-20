@@ -198,6 +198,10 @@ msgstr "Drucken"
 msgid "Add to Set"
 msgstr "Zum Set hinzufügen"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Auf Standard zurücksetzen"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "App-Sprache"

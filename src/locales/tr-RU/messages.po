@@ -198,6 +198,10 @@ msgstr "Яздър"
 msgid "Add to Set"
 msgstr "Листейе Екле"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Варсайъланларга сфырла"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Уйгулама Дили"

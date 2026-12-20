@@ -198,6 +198,10 @@ msgstr "Imprimer"
 msgid "Add to Set"
 msgstr "Ajouter à l'agenda"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Rétablir les valeurs par défaut"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Langue de l'application"

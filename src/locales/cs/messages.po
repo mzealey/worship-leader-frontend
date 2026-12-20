@@ -198,6 +198,10 @@ msgstr "Tisknout"
 msgid "Add to Set"
 msgstr "Přidat do sestavy"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Obnovit výchozí nastavení"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Jazyk aplikace"

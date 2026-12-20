@@ -198,6 +198,10 @@ msgstr "Bosib chiqarish"
 msgid "Add to Set"
 msgstr "To'plamga qo'shish"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Standart holatga qaytarish"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Ilova tili"

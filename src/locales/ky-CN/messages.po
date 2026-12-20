@@ -198,6 +198,10 @@ msgstr "باسىپ چىعارۇۇ"
 msgid "Add to Set"
 msgstr "جىيناققا قوشۇۇ"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "دەمەيكى ماعاندارعا قايتارۇۇ"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "تىركەمەنىن تىلى"

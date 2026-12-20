@@ -198,6 +198,10 @@ msgstr "باسۋ"
 msgid "Add to Set"
 msgstr "جيناققا قوسۋ"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "باپتاۋلى ماندەرگە قايتارۋ"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "قوسىمشانىڭ ٴتىلى"

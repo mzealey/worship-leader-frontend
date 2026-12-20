@@ -1,5 +1,6 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { persistentStorage } from '../../src/persistent-storage.es5';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
@@ -16,6 +17,7 @@ describe('PagePrintSongbook', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        persistentStorage.clear();
 
         setSongsMock = vi.fn(() => []);
         getSongMock = vi.fn().mockResolvedValue({ id: 10, title: 'Song', related_songs: [] });
@@ -147,6 +149,57 @@ describe('PagePrintSongbook', () => {
 
         expect(screen.getByText('Include Chords?')).toBeInTheDocument();
         expect(screen.getByText('Include Front Page')).toBeInTheDocument();
+        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).toBeChecked();
+    });
+
+    it('persists layout settings and resets them to defaults', () => {
+        const first = renderWithRouter(<PagePrintSongbook set_id={1} />);
+        fireEvent.click(screen.getByRole('button', { name: 'A5' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: 'Include Chords?' }));
+        fireEvent.click(screen.getByRole('button', { name: '3' }));
+
+        expect(JSON.parse(persistentStorage.get('print-songbook-config')!)).toMatchObject({
+            paperSize: 'a5',
+            fontSize: 11,
+            columns: 3,
+            wantChords: false,
+        });
+        first.unmount();
+
+        renderWithRouter(<PagePrintSongbook set_id={1} />);
+        expect(screen.getByRole('button', { name: 'A5' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByText('11pt')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '3' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).not.toBeChecked();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
+        expect(screen.getByRole('button', { name: 'A4' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByText('10pt')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '2' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).toBeChecked();
+        expect(JSON.parse(persistentStorage.get('print-songbook-config')!)).toMatchObject({
+            paperSize: 'a4',
+            fontSize: 10,
+            columns: 2,
+            wantChords: true,
+        });
+    });
+
+    it('sanitises invalid stored layout settings', () => {
+        persistentStorage.setObj('print-songbook-config', {
+            paperSize: 'letter',
+            fontSize: 999,
+            chordFontSize: 1,
+            columns: 9,
+            wantChords: 'no',
+        });
+        renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        expect(screen.getByRole('button', { name: 'A4' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByText('16pt')).toBeInTheDocument();
+        expect(screen.getByText('50%')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '2' })).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).toBeChecked();
     });
 

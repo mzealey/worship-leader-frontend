@@ -198,6 +198,10 @@ msgstr "Чап"
 msgid "Add to Set"
 msgstr "Сијаһыја əлавə ет"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Стандарт дәјәрләрә сыфырла"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Програмын дили"

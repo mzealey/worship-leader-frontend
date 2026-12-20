@@ -198,6 +198,10 @@ msgstr "Yazdır"
 msgid "Add to Set"
 msgstr "Listeye Ekle"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Varsayılanlara sıfırla"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Uygulama Dili"

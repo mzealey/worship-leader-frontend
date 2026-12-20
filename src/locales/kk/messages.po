@@ -198,6 +198,10 @@ msgstr "Басып шығару"
 msgid "Add to Set"
 msgstr "Жинаққа қосу"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Әдепкі мәндерге қайтару"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Қосымшаның тілі"

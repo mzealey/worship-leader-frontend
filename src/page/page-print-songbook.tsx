@@ -24,7 +24,7 @@ import { DB } from '../db';
 import type { CommonDB } from '../db/common';
 import { get_db_chosen_langs } from '../db/common';
 import { lang_name, LOCALES, sorted_language_codes, useAppLang } from '../i18n';
-
+import { persistentStorage } from '../persistent-storage.es5';
 import { on_set_db_update, SET_DB } from '../set-db';
 import type { Song, SongShortData } from '../song';
 import type { Columns, PaperSize, SongbookConfig, SongbookViewerApi } from '../songbook-config';
@@ -39,6 +39,8 @@ import {
     SONGBOOK_FONT_SIZE_STEP,
 } from '../songbook-config';
 import { timeout } from '../util';
+
+const SONGBOOK_CONFIG_STORAGE_KEY = 'print-songbook-config';
 
 const defaultConfig = (appLang: string): SongbookConfig => ({
     paperSize: 'a4',
@@ -61,6 +63,50 @@ const defaultConfig = (appLang: string): SongbookConfig => ({
     songbookLanguage: appLang || 'en',
     songbookSideBySide: '',
 });
+
+const boolConfigKeys = [
+    'twoside',
+    'wantChords',
+    'doubleSpace',
+    'includeFrontPage',
+    'includeCapo',
+    'includeTranslationSource',
+    'includeSources',
+    'includeTranslationSourceIndex',
+    'includeKeyIndex',
+    'includeAlbums',
+    'includeSrefs',
+    'includeAuthors',
+    'includeId',
+] as const satisfies readonly (keyof SongbookConfig)[];
+
+function clampNumber(value: unknown, min: number, max: number, fallback: number): number {
+    if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+    return Math.min(max, Math.max(min, Math.round(value)));
+}
+
+function loadStoredConfig(appLang: string): SongbookConfig {
+    const defaults = defaultConfig(appLang);
+    let stored: Partial<SongbookConfig> | undefined;
+    try {
+        stored = persistentStorage.getObj<Partial<SongbookConfig>>(SONGBOOK_CONFIG_STORAGE_KEY, undefined);
+    } catch {
+        stored = undefined;
+    }
+    if (!stored || typeof stored !== 'object') return defaults;
+
+    const config: SongbookConfig = { ...defaults };
+    if (stored.paperSize === 'a4' || stored.paperSize === 'a5') config.paperSize = stored.paperSize;
+    config.fontSize = clampNumber(stored.fontSize, SONGBOOK_FONT_SIZE_MIN, SONGBOOK_FONT_SIZE_MAX, defaults.fontSize);
+    config.chordFontSize = clampNumber(stored.chordFontSize, SONGBOOK_CHORD_SIZE_MIN, SONGBOOK_CHORD_SIZE_MAX, defaults.chordFontSize);
+    if (stored.columns === 1 || stored.columns === 2 || stored.columns === 3 || stored.columns === 4) config.columns = stored.columns;
+    for (const key of boolConfigKeys) {
+        if (typeof stored[key] === 'boolean') config[key] = stored[key];
+    }
+    if (typeof stored.songbookLanguage === 'string' && stored.songbookLanguage) config.songbookLanguage = stored.songbookLanguage;
+    if (typeof stored.songbookSideBySide === 'string') config.songbookSideBySide = stored.songbookSideBySide;
+    return config;
+}
 
 interface BaseSongbookData {
     songs: Song[];
@@ -129,7 +175,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     const [viewerReady, setViewerReady] = useState(false);
     const [iframeKey, setIframeKey] = useState(0);
     const [iframeError, setIframeError] = useState(false);
-    const [config, setConfig] = useState<SongbookConfig>(() => defaultConfig(appLang || 'en'));
+    const [config, setConfig] = useState<SongbookConfig>(() => loadStoredConfig(appLang || 'en'));
 
     const baseDataRef = useRef(baseData);
     const translationMapRef = useRef(translationMap);
@@ -142,6 +188,9 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     }, [translationMap]);
     useEffect(() => {
         configRef.current = config;
+    }, [config]);
+    useEffect(() => {
+        persistentStorage.setObj(SONGBOOK_CONFIG_STORAGE_KEY, config);
     }, [config]);
 
     const sideBySideLanguages = sorted_language_codes(get_db_chosen_langs([]));
@@ -401,6 +450,15 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
 
                     <Button variant="contained" color="primary" fullWidth startIcon={<Icon.Print />} onClick={printSongbook} disabled={!viewerReady}>
                         {t`Print`}
+                    </Button>
+                    <Button
+                        variant="outlined"
+                        color="primary"
+                        fullWidth
+                        startIcon={<Icon.ReloadSong />}
+                        onClick={() => setConfig(defaultConfig(appLang || 'en'))}
+                    >
+                        {t`Reset to defaults`}
                     </Button>
                 </div>
 

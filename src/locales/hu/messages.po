@@ -198,6 +198,10 @@ msgstr "Nyomtatás"
 msgid "Add to Set"
 msgstr "Hozzáadás Set-hez"
 
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Visszaállítás alapértelmezett értékekre"
+
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "App nyelve"
