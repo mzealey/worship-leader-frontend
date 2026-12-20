@@ -7,6 +7,7 @@ import { renderWithProviders } from '../helpers/render';
 let SongViewOptions: typeof import('../../src/component/song-view-options').SongViewOptions;
 let settingValues: Record<string, unknown>;
 let settingSetters: Record<string, ReturnType<typeof vi.fn>>;
+let resetSettingsMock: ReturnType<typeof vi.fn>;
 
 describe('SongViewOptions', () => {
     beforeEach(async () => {
@@ -18,10 +19,12 @@ describe('SongViewOptions', () => {
             'chord-color': '#000000',
             'display-chords': true,
             'show-fingering': false,
+            'use-h-notation': false,
             'use-solfege': false,
             sidebyside: false,
         };
         settingSetters = Object.fromEntries(Object.keys(settingValues).map((key) => [key, vi.fn()]));
+        resetSettingsMock = vi.fn();
 
         vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/page-padding', () => ({
@@ -29,6 +32,7 @@ describe('SongViewOptions', () => {
         }));
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (key: string) => [settingValues[key], settingSetters[key]],
+            resetSettings: resetSettingsMock,
             normalize_song_zoom: (value: number) => Math.min(400, Math.max(60, Math.round(value))),
             normalize_chord_font_size: (value: number) => Math.min(200, Math.max(50, Math.round(value))),
             SONG_ZOOM_MIN: 60,
@@ -58,6 +62,8 @@ describe('SongViewOptions', () => {
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
         expect(screen.queryByRole('switch', { name: 'Do side-by-side display of translated songs' })).toBeNull();
     });
@@ -125,6 +131,9 @@ describe('SongViewOptions', () => {
         await user.click(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' }));
         expect(settingSetters['show-fingering']).toHaveBeenCalledWith(true);
 
+        await user.click(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' }));
+        expect(settingSetters['use-h-notation']).toHaveBeenCalledWith(true);
+
         await user.click(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' }));
         expect(settingSetters['use-solfege']).toHaveBeenCalledWith(true);
     });
@@ -134,6 +143,7 @@ describe('SongViewOptions', () => {
         renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
 
         expect(screen.queryByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeNull();
+        expect(screen.queryByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeNull();
         expect(screen.queryByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeNull();
         expect(screen.queryByText(/Chord colour/)).toBeNull();
     });
@@ -147,5 +157,21 @@ describe('SongViewOptions', () => {
 
         await user.click(screen.getByTestId('color-swatch-FF0000'));
         expect(settingSetters['chord-color']).toHaveBeenCalledWith('#FF0000');
+    });
+
+    it('resets view options to defaults', async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        await user.click(screen.getByRole('button', { name: 'Reset to defaults' }));
+        expect(resetSettingsMock).toHaveBeenCalledWith([
+            'song-zoom',
+            'chord-font-size',
+            'chord-color',
+            'display-chords',
+            'show-fingering',
+            'use-h-notation',
+            'use-solfege',
+        ]);
     });
 });

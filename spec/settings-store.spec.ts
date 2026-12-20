@@ -42,6 +42,7 @@ describe('settings-store', function () {
             expect(settings['observe-copyright']).toBe(false);
             expect(settings['show-fingering']).toBe(true);
             expect(settings['song-zoom']).toBe(140);
+            expect(settings['use-h-notation']).toBeUndefined();
             expect(settings['use-solfege']).toBe(false);
             expect(settings.poweron).toBe(false);
             expect(settings.sidebyside).toBe(false);
@@ -85,6 +86,37 @@ describe('settings-store', function () {
             expect(settingsStoreMod.getSetting('display-lyrics')).toBe(true);
             expect(settingsStoreMod.getSetting('theme')).toBe('');
         });
+
+        it('defaults H notation from the UI language until explicitly set', function () {
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(false);
+
+            settingsStoreMod.updateSetting('lang', 'de');
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(true);
+
+            settingsStoreMod.updateSetting('lang', 'ru');
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(true);
+
+            settingsStoreMod.updateSetting('lang', 'en');
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(false);
+
+            settingsStoreMod.updateSetting('lang', 'az-RU');
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(true);
+
+            settingsStoreMod.updateSetting('lang', 'tr-RU');
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(false);
+        });
+
+        it('uses an explicit H notation setting over the UI language default', function () {
+            settingsStoreMod.updateSetting('lang', 'de');
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(true);
+
+            settingsStoreMod.updateSetting('use-h-notation', false);
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(false);
+
+            settingsStoreMod.updateSetting('lang', 'en');
+            settingsStoreMod.updateSetting('use-h-notation', true);
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(true);
+        });
     });
 
     describe('updateSetting', function () {
@@ -92,6 +124,33 @@ describe('settings-store', function () {
             settingsStoreMod.updateSetting('hide-toolbar-btn', true);
 
             expect(settingsStoreMod.getSetting('hide-toolbar-btn')).toBe(true);
+        });
+    });
+
+    describe('resetSettings', function () {
+        it('resets the given settings and unsets H notation', function () {
+            settingsStoreMod.updateSetting('lang', 'de');
+            settingsStoreMod.updateSetting('song-zoom', 200);
+            settingsStoreMod.updateSetting('use-h-notation', false);
+
+            settingsStoreMod.resetSettings(['song-zoom', 'use-h-notation']);
+
+            expect(settingsStoreMod.getSetting('song-zoom')).toBe(140);
+            expect(settingsStoreMod.useSettingsStore.getState().settings['use-h-notation']).toBeUndefined();
+            expect(settingsStoreMod.getSetting('use-h-notation')).toBe(true);
+        });
+    });
+
+    describe('resolve_use_h_notation', function () {
+        it('defaults to H for H-using languages and Western otherwise', function () {
+            expect(settingsStoreMod.resolve_use_h_notation(undefined, 'de')).toBe(true);
+            expect(settingsStoreMod.resolve_use_h_notation(undefined, 'ru')).toBe(true);
+            expect(settingsStoreMod.resolve_use_h_notation(undefined, 'cs')).toBe(true);
+            expect(settingsStoreMod.resolve_use_h_notation(undefined, 'en')).toBe(false);
+            expect(settingsStoreMod.resolve_use_h_notation(undefined, 'fr')).toBe(false);
+            expect(settingsStoreMod.resolve_use_h_notation(undefined, undefined)).toBe(false);
+            expect(settingsStoreMod.resolve_use_h_notation(false, 'de')).toBe(false);
+            expect(settingsStoreMod.resolve_use_h_notation(true, 'en')).toBe(true);
         });
     });
 

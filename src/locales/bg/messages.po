@@ -202,6 +202,7 @@ msgstr "Разпечатай"
 msgid "Add to Set"
 msgstr "Добави в Списък"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Възстанови по подразбиране"
@@ -641,6 +642,10 @@ msgstr "Акорди в солфеж (до ре ми)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Песен от Водач на поклонение"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Акорди в немска/руска нотация (H вместо B)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

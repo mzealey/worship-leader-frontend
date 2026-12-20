@@ -15,6 +15,7 @@ import clsx from 'clsx';
 import React, { Fragment, lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import unknown_album_icon from '../../img/unknown_album_icon.png';
+import { convert_chord_notation } from '../chord-notation-util';
 import { DB, on_db_languages_update } from '../db';
 import { DBSearch, useSearchStore, useSongListStore } from '../db-search';
 import { FAVOURITE_DB, useFavouriteVersion } from '../favourite-db';
@@ -69,6 +70,7 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
     const { appLang } = useAppLang();
     const [display_chords] = useSetting('display-chords');
     const [showKeyInList] = useSetting('show-key-in-list');
+    const [use_h_notation] = useSetting('use-h-notation');
 
     const stopClicks = useCallback((e: React.MouseEvent) => {
         e.stopPropagation();
@@ -118,7 +120,7 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
 
     const key_items: string[] = [];
     if (showKeyInList) {
-        if (fullSong.songkey) key_items.push(t`Key` + ': ' + fullSong.songkey);
+        if (fullSong.songkey) key_items.push(t`Key` + ': ' + convert_chord_notation(fullSong.songkey, !!use_h_notation));
 
         if (fullSong.info) {
             const timesig = fullSong.info.find((d) => d.type === 'timesignature');

@@ -801,6 +801,11 @@ describe('OfflineSQLiteDB extended', () => {
             expect(q.where).toContain('AND lang=?');
             expect(q.where).not.toContain('has_mp3');
             expect(q.params).toEqual(['5', '6', '1', '2', 'en', 'c', 1]);
+
+            const hQuery = db._prepare_query({ search: '', order_by: 'default', advanced_tags: {}, songkey: 'H' });
+            expect(hQuery.params).toEqual(['b']);
+            const hbQuery = db._prepare_query({ search: '', order_by: 'default', advanced_tags: {}, songkey: 'Hb' });
+            expect(hbQuery.params).toEqual(['bb']);
         });
 
         it('rejects invalid parameter types', () => {

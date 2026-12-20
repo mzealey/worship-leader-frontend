@@ -202,6 +202,7 @@ msgstr "Տպել"
 msgid "Add to Set"
 msgstr "Ավելացնել ցանկում"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Վերականգնել լռելյայն արժեքները"
@@ -641,6 +642,10 @@ msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Երգ Worship Leader-ից"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Ակորդները գերմանական/ռուսական նշագրությամբ (B-ի փոխարեն H)։"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

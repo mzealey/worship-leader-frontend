@@ -202,6 +202,7 @@ msgstr "Print"
 msgid "Add to Set"
 msgstr "Add to Set"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Reset to defaults"
@@ -641,6 +642,10 @@ msgstr "Chords in Solfège (do re mi)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "A song from Worship Leader"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Chords in German/Russian notation (H instead of B)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

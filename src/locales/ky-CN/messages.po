@@ -202,6 +202,7 @@ msgstr "باسىپ چىعارۇۇ"
 msgid "Add to Set"
 msgstr "جىيناققا قوشۇۇ"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "دەمەيكى ماعاندارعا قايتارۇۇ"
@@ -641,6 +642,10 @@ msgstr "اققورددور سولفەدجئو تۉرۉندۅ (دو، رە، مى
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "تابىنۇۇ جەتەكچئسىنەن ىر"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "اققورددور نەمىس/ورۇس جازۇۇسۇندا (B ورنۇنا H)؟"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

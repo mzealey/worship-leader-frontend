@@ -88,6 +88,21 @@ describe('db search', () => {
         expect(mod.get_filters()).toEqual({ order_by: 'default', search: '', advanced_tags: {} });
     });
 
+    it('normalises H notation and lower-case songkey filters', () => {
+        mod.useSearchStore.setState({
+            filters: { order_by: 'default', lang: 'all', search: '', songkey: 'H' },
+            tags: {},
+            sources: {},
+        });
+        expect(mod.get_filters().songkey).toBe('B');
+
+        mod.useSearchStore.setState({ filters: { order_by: 'default', lang: 'all', search: '', songkey: 'hm' } });
+        expect(mod.get_filters().songkey).toBe('Bm');
+
+        mod.useSearchStore.setState({ filters: { order_by: 'default', lang: 'all', search: '', songkey: 'Hb' } });
+        expect(mod.get_filters().songkey).toBe('Bb');
+    });
+
     it('updates additional store actions and persists source selections', () => {
         mod.useSearchStore.getState().setFilters({ lang: 'fr', order_by: 'rating' });
         mod.useSearchStore.getState().updateSourceFilter({ 1: 1 });

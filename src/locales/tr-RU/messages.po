@@ -202,6 +202,7 @@ msgstr "Яздър"
 msgid "Add to Set"
 msgstr "Листейе Екле"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Варсайъланларга сфырла"
@@ -641,6 +642,10 @@ msgstr "Акорларъ Солфеж'де гьостер (до ре ми)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Тапънма ЬОндеринден бир илахи"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Акорларъ Алманджа/Русча язмада (B еринә H)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

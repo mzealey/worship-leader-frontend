@@ -5,7 +5,9 @@ import { locale_dir } from './i18n/locales';
 import { song_info_label } from './i18n/messages';
 import { i18n } from './i18n/runtime';
 
+import { convert_chord_notation } from './chord-notation-util';
 import { handlePrint } from './print-util';
+import { getSetting } from './settings-store';
 import type { Song, SongShortData } from './song';
 import { load_song_languages } from './song-languages';
 import { SONGBOOK_CHORD_SIZE_DEFAULT, type SongbookConfig, type SongbookData, type SongbookViewerApi } from './songbook-config';
@@ -114,7 +116,7 @@ function renderSongMetadata(song: Song, config: SongbookConfig): HTMLElement | n
     if (config.includeAlbums) metadataItems.push(...getAlbums(song));
     if (config.includeSrefs) metadataItems.push(...getScriptureRefs(song));
     if (config.includeTranslationSource) metadataItems.push(...getOriginalSongTitle(song));
-    if (config.includeCapo && song.songkey) metadataItems.push(`${t`Key`}: ${song.songkey}`);
+    if (config.includeCapo && song.songkey) metadataItems.push(`${t`Key`}: ${convert_chord_notation(song.songkey, !!getSetting('use-h-notation'))}`);
     if (config.includeCapo && song.capo) metadataItems.push(`${t`Capo`}: ${song.capo}`);
     if (config.includeId) metadataItems.push(`${t`ID`}: i${song.id}`);
 
@@ -300,7 +302,7 @@ function buildKeyIndex(songs: Song[]): KeyGroup[] {
 
     songs.forEach((song, idx) => {
         if (!song.songxml || !song.songkey) return;
-        const key = song.songkey;
+        const key = convert_chord_notation(song.songkey, !!getSetting('use-h-notation'));
         if (!keyGroups.has(key)) keyGroups.set(key, []);
 
         [...song.alternative_titles, song.title]

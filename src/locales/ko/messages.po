@@ -202,6 +202,7 @@ msgstr "인쇄"
 msgid "Add to Set"
 msgstr "세트에 추가"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "기본값으로 재설정"
@@ -641,6 +642,10 @@ msgstr "솔페즈(도 레 미)로 코드 표시?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Worship Leader의 찬양"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "독일/러시아 표기법의 코드 (B 대신 H)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

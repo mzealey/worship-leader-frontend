@@ -4,6 +4,7 @@ import type { SvgIconProps } from '@mui/material/SvgIcon';
 import clsx from 'clsx';
 import type { ComponentType, ReactNode, SyntheticEvent } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { convert_chord_notation } from '../chord-notation-util';
 import { AudioPlayer } from '../component/audio-player';
 import { DropDownIcon, ImageButton } from '../component/basic';
 import { TagsSection } from '../component/tags-section';
@@ -57,6 +58,7 @@ function InfoLine({ label, children }: InfoLineProps) {
 }
 
 export const PrintCapoDisplay = ({ transpose }: { transpose?: TransposeDetails | null }) => {
+    const [use_h_notation] = useSetting('use-h-notation');
     const [capo, setCapo] = useState(0);
     const [key, setKey] = useState<TransposeDetails['key'] | undefined>(undefined);
     const [is_minor, setIsMinor] = useState(false);
@@ -88,7 +90,7 @@ export const PrintCapoDisplay = ({ transpose }: { transpose?: TransposeDetails |
             {capo > 0 && <InfoLine label={t`Capo`}>{capo}</InfoLine>}
             {key ? (
                 <InfoLine label={t`Key`}>
-                    {maybe_convert_solfege(key.name)}
+                    {convert_chord_notation(maybe_convert_solfege(key.name), !!use_h_notation)}
                     {is_minor ? 'm' : ''}
                 </InfoLine>
             ) : null}

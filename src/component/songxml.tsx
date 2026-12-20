@@ -5,6 +5,7 @@ import type { ComponentType, CSSProperties } from 'react';
 import { Fragment, memo, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 
+import { convert_chord_notation } from '../chord-notation-util';
 import { on_resize } from '../resize-watcher';
 import { useSetting } from '../settings-store';
 import { maybe_convert_solfege } from '../solfege-util';
@@ -104,6 +105,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const [setting_zoom] = useSetting('song-zoom');
     const [chord_font_size] = useSetting('chord-font-size');
     const [chord_color] = useSetting('chord-color');
+    const [use_h_notation] = useSetting('use-h-notation');
     const [use_solfege] = useSetting('use-solfege');
     const [observe_copyright] = useSetting('observe-copyright');
 
@@ -122,9 +124,11 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const display_chord = useCallback(
         (chord: string) => {
             // Map # and &/b into sharp/flat symbols
-            return maybe_convert_solfege(chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F'), use_solfege);
+            const with_symbols = chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F');
+            // Apply solfege before H notation so Bb keeps its flat when converted to solfege
+            return convert_chord_notation(maybe_convert_solfege(with_symbols, use_solfege), !!use_h_notation);
         },
-        [use_solfege],
+        [use_solfege, use_h_notation],
     );
 
     const rerender = useCallback(() => {

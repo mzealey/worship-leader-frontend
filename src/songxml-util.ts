@@ -1,4 +1,6 @@
 import GraphemeSplitter from 'grapheme-splitter';
+import { convert_chord_notation } from './chord-notation-util';
+import { getSetting } from './settings-store';
 import { maybe_convert_solfege } from './solfege-util';
 import { is_rtl, is_vertical } from './util';
 
@@ -428,5 +430,5 @@ export function render_chord(chord: string): string {
     chord = chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F');
 
     // Ensure each chord has 1 and 1 only utf8 ltr forcer
-    return '\u202D' + maybe_convert_solfege(chord);
+    return '\u202D' + convert_chord_notation(maybe_convert_solfege(chord), !!getSetting('use-h-notation'));
 }

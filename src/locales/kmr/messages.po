@@ -202,6 +202,7 @@ msgstr "Çapkirin"
 msgid "Add to Set"
 msgstr "Li Komê Zêde Bike"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Vegerandina standardan"
@@ -641,6 +642,10 @@ msgstr "Kordan bi awayê Solfêjê (do re mi)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Lavijek ji Rêvebera Perestinê"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Kordan bi notasyona Almanî/Rûsî (H li şûna B)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

@@ -202,6 +202,7 @@ msgstr "Печать"
 msgid "Add to Set"
 msgstr "Добавить в список"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Сбросить до значений по умолчанию"
@@ -641,6 +642,10 @@ msgstr "Аккорды в сольфеджио (до ре ми)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Песня из приложения Песни Прославления"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Аккорды в немецкой/русской нотации (H вместо B)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

@@ -202,6 +202,7 @@ msgstr "چاپكْرْن"
 msgid "Add to Set"
 msgstr "لْه كومِه زِدَه بْكَه"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "ڤەگەراندنەوە بۆ ستاندارد"
@@ -641,6 +642,10 @@ msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "لاڤْژَكِه ژْه رِڤَبَرا پَرَستْنِه"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "كوردان ب نۆتاسیۆنا ئەلمانی/ڕووسی (H ل جهێ B)؟"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

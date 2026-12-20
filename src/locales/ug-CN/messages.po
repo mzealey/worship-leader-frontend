@@ -202,6 +202,7 @@ msgstr "باس"
 msgid "Add to Set"
 msgstr "توپلانمىغا قوشۇڭ"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "كۆڭۈلدىكىگە قايتۇرۇش"
@@ -641,6 +642,10 @@ msgstr "ئاككوردلار سولفېژ بىلەن (دو رې مى)؟"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "مەدھىيە يېتەكچىدىن بىر ناخشا"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "ئاككوردلار گېرمان/رۇسچە يېزىلىشىدا (B ئورنىغا H)؟"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

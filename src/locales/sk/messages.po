@@ -202,6 +202,7 @@ msgstr "Tlačiť"
 msgid "Add to Set"
 msgstr "Pridať do zoznamu"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Obnoviť predvolené hodnoty"
@@ -641,6 +642,10 @@ msgstr "Akordy v solmizačných slabikách (do re mi)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Pieseň z programu Worship Leader - Spevník chvál."
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Akordy v nemeckom/ruskom zápise (H namiesto B)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

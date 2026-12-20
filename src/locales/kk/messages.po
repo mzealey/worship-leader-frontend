@@ -202,6 +202,7 @@ msgstr "Басып шығару"
 msgid "Add to Set"
 msgstr "Жинаққа қосу"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Әдепкі мәндерге қайтару"
@@ -641,6 +642,10 @@ msgstr "Сольфеджио бойынша аккордтар (до ре ми)?
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Мадақтау жетекшісі қосымшасының әні"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Аккордтар неміс/орыс нотациясында (B орнына H)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

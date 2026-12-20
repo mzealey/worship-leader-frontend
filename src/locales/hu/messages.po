@@ -202,6 +202,7 @@ msgstr "Nyomtatás"
 msgid "Add to Set"
 msgstr "Hozzáadás Set-hez"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Visszaállítás alapértelmezett értékekre"
@@ -641,6 +642,10 @@ msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Egy dal a Worship Leader alkalmazásból"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Akkordok német/orosz jelöléssel (H a B helyett)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

@@ -202,6 +202,7 @@ msgstr "Imprimer"
 msgid "Add to Set"
 msgstr "Ajouter à l'agenda"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Rétablir les valeurs par défaut"
@@ -641,6 +642,10 @@ msgstr "Accords en Do Ré Mi ?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Un chant de Worship Leader"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Accords en notation allemande/russe (H au lieu de B) ?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

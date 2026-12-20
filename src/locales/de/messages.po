@@ -202,6 +202,7 @@ msgstr "Drucken"
 msgid "Add to Set"
 msgstr "Zum Set hinzufügen"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Auf Standard zurücksetzen"
@@ -641,6 +642,10 @@ msgstr "Akkorde in Solmisation (Do Re Mi)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Ein Song von Worship Leader"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Akkorde in deutscher/russischer Notation (H statt B)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

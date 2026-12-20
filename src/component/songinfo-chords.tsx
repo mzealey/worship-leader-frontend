@@ -3,8 +3,10 @@ import { FormControlLabel, NativeSelect } from '@mui/material';
 import type { ReactElement } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 
+import { convert_chord_notation } from '../chord-notation-util';
 import { SET_DB } from '../set-db';
 import type { SetSwitcher } from '../set-switcher';
+import { useSetting } from '../settings-store';
 import { maybe_convert_solfege } from '../solfege-util';
 import type { Song } from '../song';
 import { Transpose } from '../transpose';
@@ -13,6 +15,7 @@ import type { TransposeDetails } from '../transpose-details';
 const trans = new Transpose();
 
 export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; transpose: TransposeDetails; set_switcher?: SetSwitcher }) => {
+    const [use_h_notation] = useSetting('use-h-notation');
     const [key, setKey] = useState<string | number>('');
     const [options, setOptions] = useState<ReactElement[]>([]);
     const [hasKey, setHasKey] = useState(false);
@@ -36,7 +39,7 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
                 .filter((item) => item.name == startKey || (!item.hidden && (transpose.is_minor ? 'minor' : 'major') in item))
                 .map((item) => item.name)
                 .map((val) => {
-                    const opttext = maybe_convert_solfege(val) + (transpose.is_minor ? 'm' : '');
+                    const opttext = convert_chord_notation(maybe_convert_solfege(val), !!use_h_notation) + (transpose.is_minor ? 'm' : '');
 
                     newOptions.push(
                         <option key={val} value={val}>
@@ -59,7 +62,7 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
         setOptions(newOptions);
         setHasKey(!!startKey);
         update_key_changer(newKey);
-    }, [transpose, update_key_changer]);
+    }, [transpose, update_key_changer, use_h_notation]);
 
     const refresh_from_set = useCallback(() => {
         if (SET_DB && set_switcher) {

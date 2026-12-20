@@ -61,6 +61,7 @@ export interface Settings {
     'show-fingering': boolean;
     'show-key-in-list'?: boolean;
     'song-zoom': number;
+    'use-h-notation'?: boolean;
     'use-solfege': boolean;
     lang?: string;
     poweron: boolean;
@@ -77,15 +78,29 @@ const default_settings: Settings = {
     'observe-copyright': BUILD_TYPE == 'www' ? false : true,
     'show-fingering': true,
     'song-zoom': SONG_ZOOM_DEFAULT,
+    'use-h-notation': undefined,
     'use-solfege': false,
     poweron: false,
     sidebyside: false,
     theme: '',
 };
 
+// Languages whose music notation traditionally uses H for B natural and B for B-flat.
+const H_NOTATION_LANGUAGES = new Set(['az', 'bg', 'cs', 'de', 'hu', 'kk', 'ky', 'mn', 'ru', 'sk', 'uz']);
+
+export function language_uses_h_notation(lang?: string): boolean {
+    if (!lang) return false;
+    return H_NOTATION_LANGUAGES.has(lang.toLowerCase().split(/[-_]/)[0]);
+}
+
+export function resolve_use_h_notation(value: boolean | undefined, lang?: string): boolean {
+    return value !== undefined ? value : language_uses_h_notation(lang);
+}
+
 interface SettingsStore {
     settings: Settings;
     updateSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
+    resetSettings: (keys: readonly (keyof Settings)[]) => void;
 }
 
 // Migration function to migrate from old persistentStorage to new Zustand store
@@ -115,7 +130,10 @@ function migrateFromPersistentStorage(): Settings {
             const defaultValue = default_settings[setting];
 
             // Coerce based on the type of the default value
-            if (typeof defaultValue === 'boolean') {
+            if (setting === 'use-h-notation') {
+                const coerced = coerceBoolean(storedValue);
+                if (coerced !== undefined) setMigratedValue(setting, coerced);
+            } else if (typeof defaultValue === 'boolean') {
                 const coerced = coerceBoolean(storedValue);
                 if (coerced !== undefined) setMigratedValue(setting, coerced as Settings[typeof setting]);
             } else if (setting === 'song-zoom') {
@@ -165,6 +183,16 @@ export const useSettingsStore = create<SettingsStore>()(
                     // Handle special case for poweron setting
                     if (key === 'poweron') update_poweron();
                 },
+                resetSettings: (keys) => {
+                    set((state) => {
+                        const updated: Settings = { ...state.settings };
+                        const applyDefault = <K extends keyof Settings>(key: K) => {
+                            updated[key] = default_settings[key];
+                        };
+                        for (const key of keys) applyDefault(key);
+                        return { settings: updated };
+                    });
+                },
             };
         },
         {
@@ -193,19 +221,31 @@ export const useSettingsStore = create<SettingsStore>()(
 // Export a hook for individual settings
 export function useSetting<K extends keyof Settings>(key: K): [Settings[K], (value: Settings[K]) => void] {
     const setting = useSettingsStore((state) => state.settings[key]);
+    const lang = useSettingsStore((state) => state.settings.lang);
     const updateSetting = useSettingsStore((state) => state.updateSetting);
 
-    return [setting, (value: Settings[K]) => updateSetting(key, value)];
+    const resolved = (key === 'use-h-notation' ? resolve_use_h_notation(setting as boolean | undefined, lang) : setting) as Settings[K];
+    return [resolved, (value: Settings[K]) => updateSetting(key, value)];
 }
 
 // Non-hook function to get a setting value (for use outside React components)
 export function getSetting<K extends keyof Settings>(key: K): Settings[K] {
-    return useSettingsStore.getState().settings[key];
+    const settings = useSettingsStore.getState().settings;
+    if (key === 'use-h-notation') {
+        return resolve_use_h_notation(settings['use-h-notation'], settings.lang) as Settings[K];
+    }
+    return settings[key];
 }
 
 // Non-hook function to update a setting (for use outside React components)
 export function updateSetting<K extends keyof Settings>(key: K, value: Settings[K]): void {
     useSettingsStore.getState().updateSetting(key, value);
+}
+
+// Reset settings to their defaults. For use-h-notation the default is unset,
+// which means it follows the current UI language.
+export function resetSettings(keys: readonly (keyof Settings)[]): void {
+    useSettingsStore.getState().resetSettings(keys);
 }
 
 // TODO: Belongs in cordova-setup.ts but would cause a cyclic dependency

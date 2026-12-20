@@ -76,7 +76,7 @@ function createSong(overrides: Record<string, any> = {}) {
 async function loadSongList(options: { chosenLangs?: string[]; currentSearch?: any } = {}) {
     vi.resetModules();
     vi.clearAllMocks();
-    settings = { 'display-chords': true, 'show-key-in-list': true };
+    settings = { 'display-chords': true, 'show-key-in-list': true, 'use-h-notation': false };
     rtl = false;
     vertical = false;
     favourites = {};
@@ -304,6 +304,16 @@ describe('song-list extended', () => {
             renderWithRouter(<SongListLink song={createSong({ info: [{ type: 'other', value: 'x' }] })} />);
             expect(document.body.textContent).toContain('Key: G');
             expect(document.body.textContent).not.toContain('Tempo');
+        });
+
+        it('renders the song key in H notation when enabled', () => {
+            settings['use-h-notation'] = true;
+            const first = renderWithRouter(<SongListLink song={createSong({ songkey: 'Bb', info: [] })} />);
+            expect(first.container.textContent).toContain('Key: B');
+            first.unmount();
+
+            const second = renderWithRouter(<SongListLink song={createSong({ songkey: 'B', info: [] })} />);
+            expect(second.container.textContent).toContain('Key: H');
         });
 
         it('renders unknown songs without children and stops secondary clicks propagating', () => {

@@ -1,3 +1,4 @@
+import { normalize_songkey } from '../chord-notation-util';
 import type { DBRequestedItems, DBSearchRunResult } from '../db-search';
 import type { DBLangCode } from '../lang-types';
 import { persistentStorage } from '../persistent-storage.es5';
@@ -783,7 +784,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             let val = obj as string;
             if (key == 'songkey') {
                 q.where += ' AND LOWER(' + key + ')';
-                val = val.toLowerCase();
+                val = normalize_songkey(val).toLowerCase();
             } else q.where += ' AND ' + key;
 
             q.where += add_item(val);

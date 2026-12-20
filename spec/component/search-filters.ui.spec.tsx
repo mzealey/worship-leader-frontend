@@ -7,6 +7,9 @@ let SearchFilters: typeof import('../../src/component/search-filters').SearchFil
 let mockSources: Record<number, number>;
 let mockTags: Record<number, number>;
 let mockSourceList: { id: number; name: string }[];
+let mockFilters: { search: string; order_by: string; lang?: string; songkey?: string };
+let mockSetFilters: ReturnType<typeof vi.fn>;
+let mockUseHNotation: boolean;
 let mockMetaDb: {
     tag_groups: Record<string, unknown>;
     tag_mappings: Record<number, unknown>;
@@ -24,6 +27,9 @@ describe('SearchFilters', () => {
         mockSources = {};
         mockTags = {};
         mockSourceList = [];
+        mockFilters = { search: '', order_by: '', lang: undefined };
+        mockSetFilters = vi.fn();
+        mockUseHNotation = false;
         mockMetaDb = { tag_groups: {}, tag_mappings: {}, tags: {}, sources: {}, languages: {} };
 
         vi.doMock('../../src/event-socket', () => ({
@@ -51,17 +57,18 @@ describe('SearchFilters', () => {
         vi.doMock('../../src/db-search', () => ({
             useSearchStore: Object.assign(
                 vi.fn((selector: (...args: any[]) => any) => {
+                    const state = { filters: mockFilters, tags: mockTags, sources: mockSources };
                     if (typeof selector === 'function') {
-                        return selector({ filters: { search: '', order_by: '', lang: undefined }, tags: mockTags, sources: mockSources });
+                        return selector(state);
                     }
-                    return { filters: { search: '', order_by: '', lang: undefined }, tags: mockTags, sources: mockSources };
+                    return state;
                 }),
                 {
                     getState: vi.fn(() => ({
-                        filters: { search: '', order_by: '', lang: undefined },
+                        filters: mockFilters,
                         tags: mockTags,
                         sources: mockSources,
-                        setFilters: vi.fn(),
+                        setFilters: mockSetFilters,
                         updateTagFilter: vi.fn(),
                         updateSourceFilter: vi.fn(),
                         resetSourceFilter: resetSourceFilterMock,
@@ -74,7 +81,7 @@ describe('SearchFilters', () => {
             get_meta_db: vi.fn(() => Promise.resolve(mockMetaDb)),
         }));
         vi.doMock('../../src/settings-store', () => ({
-            useSetting: vi.fn(() => [undefined, vi.fn()]),
+            useSetting: (key: string) => [key === 'use-h-notation' ? mockUseHNotation : undefined, vi.fn()],
         }));
         vi.doMock('../../src/page/source-select', () => ({
             PageSourceSelect: () => <div data-testid="source-select" />,
@@ -132,5 +139,58 @@ describe('SearchFilters', () => {
 
         expect(resetTagFilterMock).toHaveBeenCalledTimes(1);
         expect(resetSourceFilterMock).toHaveBeenCalledTimes(1);
+    });
+
+    function getKeySelect(): HTMLSelectElement {
+        const title = screen.getByTitle('Select Key');
+        const select = title.tagName === 'SELECT' ? title : title.querySelector('select');
+        expect(select).not.toBeNull();
+        expect(select!.tagName).toBe('SELECT');
+        return select as HTMLSelectElement;
+    }
+
+    it('renders the song key as a dropdown and preserves the selected key', () => {
+        mockFilters.songkey = 'Bb';
+        renderWithProviders(<SearchFilters />);
+
+        const keySelect = getKeySelect();
+        expect(keySelect.value).toBe('Bb');
+
+        fireEvent.change(keySelect, { target: { value: 'B' } });
+        expect(mockSetFilters).toHaveBeenCalledWith({ songkey: 'B' });
+
+        fireEvent.change(keySelect, { target: { value: '' } });
+        expect(mockSetFilters).toHaveBeenCalledWith({ songkey: undefined });
+    });
+
+    it('accepts H keys and shows H labels when H notation is enabled', () => {
+        mockUseHNotation = true;
+        mockFilters.songkey = 'H';
+        renderWithProviders(<SearchFilters />);
+
+        const keySelect = getKeySelect();
+        expect(keySelect.value).toBe('B');
+        const options = [...keySelect.options].map((option) => [option.value, option.textContent]);
+        expect(options).toContainEqual(['B', 'H']);
+        expect(options).toContainEqual(['Bb', 'B']);
+        expect(options).toContainEqual(['Bm', 'Hm']);
+        expect(options).toContainEqual(['Bbm', 'Bm']);
+
+        fireEvent.change(keySelect, { target: { value: 'Bb' } });
+        expect(mockSetFilters).toHaveBeenCalledWith({ songkey: 'Bb' });
+    });
+
+    it('includes theoretical keys and a previously entered custom key', () => {
+        mockFilters.songkey = 'G#m';
+        const { unmount } = renderWithProviders(<SearchFilters />);
+        const keySelect = getKeySelect();
+        expect(keySelect.value).toBe('G#m');
+        expect([...keySelect.options].map((option) => option.value)).toContain('Abm');
+        unmount();
+
+        mockFilters.songkey = 'Cb';
+        renderWithProviders(<SearchFilters />);
+        const customSelect = getKeySelect();
+        expect(customSelect.value).toBe('Cb');
     });
 });

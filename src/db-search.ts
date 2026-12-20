@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { normalize_songkey } from './chord-notation-util';
 import type { CommonDB, DBBaseFilters, DBFilters } from './db/common';
 import { eventSocket } from './event-socket';
 import { Subject } from './observable';
@@ -144,6 +145,7 @@ export function get_filters(): DBFilters {
         return '';
     });
     filters.search = filters.search.replace(/^\s+|\s+$/g, '');
+    if (filters.songkey) filters.songkey = normalize_songkey(filters.songkey);
 
     const sources = Object.keys(state.sources);
     if (sources.length) filters.source_id = sources.join(',');

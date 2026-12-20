@@ -10,8 +10,10 @@ let FavouriteButton: typeof import('../../src/component/songinfo-sidebar').Favou
 let SongInfoSide: typeof import('../../src/component/songinfo-sidebar').SongInfoSide;
 const setFilterSourceMock = vi.fn();
 const setSearchTextMock = vi.fn();
+let useHNotation = false;
 
 function setupStandardMocks() {
+    useHNotation = false;
     vi.doMock('../../src/event-socket', createEventSocketMock);
     vi.doMock('../../src/favourite-db', () => ({
         FAVOURITE_DB: {
@@ -37,6 +39,7 @@ function setupStandardMocks() {
     vi.doMock('../../src/i18n', createI18nMock);
     vi.doMock('../../src/settings-store', () => ({
         useSetting: (key: string) => {
+            if (key === 'use-h-notation') return [useHNotation, vi.fn()];
             if (key === 'observe-copyright') return [false, vi.fn()];
             return [false, vi.fn()];
         },
@@ -157,6 +160,19 @@ describe('PrintCapoDisplay', () => {
         renderWithProviders(<PrintCapoDisplay transpose={transpose as any} />);
         // key name + 'm' suffix
         expect(screen.getByText('Key')).toBeInTheDocument();
+    });
+
+    it('shows keys in H notation when enabled', () => {
+        useHNotation = true;
+        const transpose = {
+            capo: 0,
+            key: { name: 'B' },
+            is_minor: false,
+            subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })),
+        };
+
+        const { container } = renderWithProviders(<PrintCapoDisplay transpose={transpose as any} />);
+        expect(container.textContent).toContain('Key: H');
     });
 });
 

@@ -3,7 +3,7 @@ import { Button, ButtonGroup, FormControl, InputBase, NativeSelect } from '@mui/
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { DelayedDBInput } from '../component/delayed-db-input';
+import { convert_chord_notation, normalize_songkey } from '../chord-notation-util';
 import { TristateCheckbox } from '../component/tristate-checkbox';
 import * as DBFns from '../db';
 import { useSearchStore } from '../db-search';
@@ -11,6 +11,8 @@ import { get_db_chosen_langs } from '../db/common';
 import { lang_name, sorted_language_codes, useAppLang } from '../i18n';
 
 import { get_meta_db, type MetaDb } from '../meta-db';
+import { useSetting } from '../settings-store';
+import { Transpose } from '../transpose';
 import * as Icon from './icons';
 
 const LazyPageSourceSelect = lazy(() => import('../page/source-select').then((m) => ({ default: m.PageSourceSelect })));
@@ -63,10 +65,31 @@ export interface SearchFiltersProps {
     thin?: boolean;
 }
 
-function SongKeyInput(props: React.ComponentProps<typeof DelayedDBInput>) {
-    const { ...restProps } = props;
+// Keys are taken from the transpose engine in Western notation. Values stay
+// canonical while labels are converted for the H notation setting.
+const trans = new Transpose();
+const SONGKEY_OPTIONS = trans.keys.filter((key) => !key.hidden).flatMap((key) => [key.name, `${key.name}m`]);
 
-    return <DelayedDBInput {...restProps} placeholder={t`Select Key`} title={t`Select Key`} />;
+function SongKeySelect({ value, onChange }: { value?: string; onChange: (value?: string) => void }) {
+    const [use_h_notation] = useSetting('use-h-notation');
+    const selected_key = normalize_songkey(value || '');
+    const options = selected_key && !SONGKEY_OPTIONS.includes(selected_key) ? [selected_key, ...SONGKEY_OPTIONS] : SONGKEY_OPTIONS;
+
+    return (
+        <FilterSelect
+            fullWidth
+            title={t`Select Key`}
+            value={selected_key}
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => onChange(e.target.value || undefined)}
+        >
+            <option value="">{t`Select Key`}</option>
+            {options.map((key) => (
+                <option key={key} value={key}>
+                    {convert_chord_notation(key, !!use_h_notation)}
+                </option>
+            ))}
+        </FilterSelect>
+    );
 }
 
 export function SearchFilters(props: SearchFiltersProps) {
@@ -211,7 +234,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                 />
             </FilterGridItem>
             <FilterGridItem thin={thin}>
-                <SongKeyInput fullWidth onChange={(v: string) => updateFilter({ songkey: v == '' ? undefined : v })} />
+                <SongKeySelect value={filters.songkey} onChange={(v?: string) => updateFilter({ songkey: v })} />
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <TristateCheckbox state={filters.has_mp3} onChange={(state?: 1 | 0) => updateFilter({ has_mp3: state })}>

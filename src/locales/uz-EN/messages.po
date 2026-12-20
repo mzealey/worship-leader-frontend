@@ -202,6 +202,7 @@ msgstr "Bosib chiqarish"
 msgid "Add to Set"
 msgstr "To'plamga qo'shish"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Standart holatga qaytarish"
@@ -641,6 +642,10 @@ msgstr "Solfegedagi akkordlar (do re mi)?"
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Worship Leaderdan qo'shiq"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Akkordlar nemis/rus yozuvida (B o'rniga H)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"

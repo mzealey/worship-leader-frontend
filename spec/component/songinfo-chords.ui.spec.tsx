@@ -4,18 +4,23 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 let ChordSelect: typeof import('../../src/component/songinfo-chords').ChordSelect;
 let CapoChange: typeof import('../../src/component/songinfo-chords').CapoChange;
 let getSongSetDetails = vi.fn();
+let useHNotation = false;
 
 describe('songinfo chord controls', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
         getSongSetDetails = vi.fn();
+        useHNotation = false;
 
         vi.doMock('../../src/set-db', () => ({
             SET_DB: { get_song_set_details: getSongSetDetails },
         }));
+        vi.doMock('../../src/settings-store', () => ({
+            useSetting: (key: string) => [key === 'use-h-notation' ? useHNotation : false, vi.fn()],
+        }));
         vi.doMock('../../src/solfege-util', () => ({
-            maybe_convert_solfege: (v: string) => `sol:${v}`,
+            maybe_convert_solfege: (v: string) => v,
         }));
         vi.doMock('../../src/transpose', () => ({
             Transpose: class {
@@ -24,6 +29,8 @@ describe('songinfo chord controls', () => {
                     { name: 'Am', minor: {} },
                     { name: 'D', hidden: true, major: {} },
                     { name: 'E', major: {} },
+                    { name: 'B', major: {} },
+                    { name: 'Bb', major: {} },
                 ];
             },
         }));
@@ -49,10 +56,19 @@ describe('songinfo chord controls', () => {
         render(<ChordSelect song={song} transpose={transpose as any} />);
         expect(screen.getByText('Select Key')).toBeInTheDocument();
         const select = document.querySelector('select') as HTMLSelectElement;
-        expect([...select.options].map((o) => o.textContent)).toEqual(['sol:C (Original)', 'sol:E']);
+        expect([...select.options].map((o) => o.textContent)).toEqual(['C (Original)', 'E', 'B', 'Bb']);
         expect(transpose.update_key).toHaveBeenCalledWith('C', undefined);
         fireEvent.change(select, { target: { value: 'E' } });
         expect(transpose.update_key).toHaveBeenCalledWith('E', true);
+    });
+
+    it('shows key options in H notation while keeping Western values', () => {
+        useHNotation = true;
+        const transpose = mockTranspose();
+        render(<ChordSelect song={song} transpose={transpose as any} />);
+        const select = document.querySelector('select') as HTMLSelectElement;
+        expect([...select.options].map((o) => o.textContent)).toEqual(['C (Original)', 'E', 'H', 'B']);
+        expect([...select.options].map((o) => o.value)).toEqual(['C', 'E', 'B', 'Bb']);
     });
 
     it('shows minor keys and semitone options when no key is known', () => {

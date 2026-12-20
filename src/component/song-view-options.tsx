@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Drawer, FormControlLabel, IconButton, Switch, Typography, useMediaQuery } from '@mui/material';
+import { Button, Drawer, FormControlLabel, IconButton, Switch, Typography, useMediaQuery } from '@mui/material';
 import { usePagePadding } from '../page-padding';
 import {
     CHORD_FONT_SIZE_MAX,
@@ -7,6 +7,7 @@ import {
     CHORD_FONT_SIZE_STEP,
     normalize_chord_font_size,
     normalize_song_zoom,
+    resetSettings,
     SONG_ZOOM_MAX,
     SONG_ZOOM_MIN,
     SONG_ZOOM_STEP,
@@ -49,6 +50,10 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
 
     const changeChordFontSize = (delta: number) => {
         setChordFontSize(normalize_chord_font_size(chordFontSize + delta));
+    };
+
+    const resetViewOptions = () => {
+        resetSettings(['song-zoom', 'chord-font-size', 'chord-color', 'display-chords', 'show-fingering', 'use-h-notation', 'use-solfege']);
     };
 
     const paperStyle = isMobile ? { maxHeight: `calc(70vh - ${pagePaddingBottom}px)` } : { top: pagePaddingTop, bottom: pagePaddingBottom, height: 'auto' };
@@ -135,6 +140,7 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
                 {displayChords ? (
                     <>
                         <ViewOptionSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} />
+                        <ViewOptionSwitch setting="use-h-notation" label={t`Chords in German/Russian notation (H instead of B)?`} />
                         <ViewOptionSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} />
 
                         <div className="view-options-field">
@@ -142,6 +148,10 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
                         </div>
                     </>
                 ) : null}
+
+                <Button variant="outlined" color="primary" fullWidth onClick={resetViewOptions}>
+                    {t`Reset to defaults`}
+                </Button>
             </div>
         </Drawer>
     );

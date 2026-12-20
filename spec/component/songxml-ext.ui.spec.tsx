@@ -42,6 +42,7 @@ async function loadDisplay() {
         'song-zoom': 140,
         'chord-color': '#ff0000',
         'observe-copyright': false,
+        'use-h-notation': false,
         'use-solfege': false,
     };
     rtlValue = false;
@@ -319,5 +320,23 @@ describe('SongXMLDisplay extended', () => {
         const { container } = renderWithProviders(<SongXMLDisplay song={baseSong} transpose={transposeInstance as any} />);
         const inner = container.querySelector('.chord-inner')!;
         expect(inner.textContent).toBe('\u202DD\u266D\u266F');
+    });
+
+    it('displays B natural as H and Bb as B when H notation is enabled', () => {
+        settings['use-h-notation'] = true;
+        newChordImpl = () => 'B';
+        const first = renderWithProviders(<SongXMLDisplay song={baseSong} transpose={transposeInstance as any} />);
+        expect((first.container.querySelector('.chord-inner') as HTMLElement).textContent).toBe('\u202DH');
+        first.unmount();
+
+        newChordImpl = () => 'Bb';
+        const second = renderWithProviders(<SongXMLDisplay song={baseSong} transpose={transposeInstance as any} />);
+        expect((second.container.querySelector('.chord-inner') as HTMLElement).textContent).toBe('\u202DB');
+    });
+
+    it('displays H notation chords as B in Western notation', () => {
+        newChordImpl = () => 'H';
+        const { container } = renderWithProviders(<SongXMLDisplay song={baseSong} transpose={transposeInstance as any} />);
+        expect((container.querySelector('.chord-inner') as HTMLElement).textContent).toBe('\u202DB');
     });
 });

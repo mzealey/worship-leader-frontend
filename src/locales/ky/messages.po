@@ -202,6 +202,7 @@ msgstr "Басып чыгаруу"
 msgid "Add to Set"
 msgstr "Жыйнакка кошуу"
 
+#: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
 msgstr "Демейки маанилерге кайтаруу"
@@ -641,6 +642,10 @@ msgstr "Аккорддор сольфеджио түрүндө (до, ре, ми
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Табынуу лидеринен ыр"
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Немис/орус нотациясындагы аккорддор (B ордуна H)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
