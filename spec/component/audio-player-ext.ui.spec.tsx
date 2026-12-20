@@ -187,12 +187,12 @@ describe('AudioPlayer extended', () => {
 
         // seek when not ready stores _start_position
         const slider = container.querySelector('input[type="range"]') as HTMLInputElement;
-        fireEvent.change(slider, { target: { value: '30' } });
+        fireEvent.input(slider, { target: { value: '30' } });
         expect((audio as any)._start_position).toBe(30);
 
         // when ready, seek updates currentTime directly
         defineAudioProps(audio, { readyState: 1, currentTime: 0 });
-        fireEvent.change(slider, { target: { value: '40' } });
+        fireEvent.input(slider, { target: { value: '40' } });
         expect(audio.currentTime).toBe(40);
 
         // progressUpdate resolves a pending start position
@@ -213,7 +213,7 @@ describe('AudioPlayer extended', () => {
             readyState: 0,
         });
         const slider = container.querySelector('input[type="range"]') as HTMLInputElement;
-        fireEvent.change(slider, { target: { value: '6' } });
+        fireEvent.input(slider, { target: { value: '6' } });
         expect(container.querySelector('.trackBuffering')).toBeInTheDocument();
     });
 

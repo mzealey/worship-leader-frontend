@@ -51,7 +51,8 @@ describe('ErrorBoundary', () => {
         expect(screen.getByText(/Something went wrong\. Please try again/)).toBeInTheDocument();
         expect(screen.getByText(/boom/)).toBeInTheDocument();
         expect(sendErrorReport).toHaveBeenCalledWith('react-error-boundary', expect.objectContaining({ message: 'boom' }), {
-            componentStack: expect.any(String),
+            // Preact only populates componentStack when preact/debug is loaded.
+            componentStack: undefined,
         });
 
         shouldThrow = false;

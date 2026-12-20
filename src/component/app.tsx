@@ -53,7 +53,9 @@ export const App = () => {
 
     // Track startup process and set the state of the view accordingly
     useEffect(() => {
+        let cancelled = false;
         const dbload_failed_sub = on_dbload_failed.subscribe(() => {
+            if (cancelled) return;
             failedRef.current = true;
             setAppState(AppState.DbLoadFailed);
         });
@@ -79,29 +81,33 @@ export const App = () => {
             // Ensure UI language pack is loaded
             const first_valid_lang = get_app_languages().find((lang) => is_locale(lang));
             await setLanguage(first_valid_lang || 'en');
+            if (cancelled) return;
 
             // Wait for async bot detection so the first screen and the database
             // choice are consistent (bots must always use the online DB).
             const bot = await detect_bot();
+            if (cancelled) return;
 
             // Figure out the state we need to set. Don't show firsttime page to bots
             if (!bot && is_firsttime) {
                 setAppState(AppState.FirsttimeScreenRequired);
                 hide_splash();
                 await firsttime_shown;
+                if (cancelled) return;
             }
             console.log('firsttime shown');
 
             setAppState(AppState.DbInitializing);
 
             const db = await DB_AVAILABLE;
-            if (failedRef.current) return;
+            if (cancelled || failedRef.current) return;
             console.log('db available');
             setAppState(AppState.DbInitialized);
             if (get_db_chosen_langs().length) {
                 // Run a background check to ensure the database items are up-to-date, but without blocking the UI
                 db.populate_db(true).catch((e) => {
                     console.error('Failed to populate database:', e);
+                    if (cancelled) return;
                     failedRef.current = true;
                     setAppState(AppState.DbLoadFailed);
                 });
@@ -112,6 +118,7 @@ export const App = () => {
                 if (bot || is_bot()) {
                     save_db_chosen_langs(get_default_db_languages());
                     await db.populate_db(true);
+                    if (cancelled) return;
                 } else {
                     // Default case on first load is to show db-langs page so user can select them. Once the languages are
                     // selected, populate_db() will be called from that page and app initialization sequence will continue.
@@ -121,16 +128,18 @@ export const App = () => {
             }
             console.log('db initialized');
             await DB; // This blocks until the user has chosen DB languages and the DB is correctly populated
-            if (failedRef.current) return;
+            if (cancelled || failedRef.current) return;
             setAppState(AppState.Running);
             hide_splash();
         })().catch((e) => {
             console.error('Failed to initialise app:', e);
+            if (cancelled) return;
             failedRef.current = true;
             setAppState(AppState.DbLoadFailed);
         });
 
         return () => {
+            cancelled = true;
             dbload_failed_sub.unsubscribe();
         };
     }, [setLanguage]);

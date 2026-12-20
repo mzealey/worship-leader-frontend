@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
 import type { PaperProps } from '@mui/material';
 import { Box, Button, ButtonBase, IconButton, Paper, Popper, Typography } from '@mui/material';
-import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
 import { Chord } from '../chord';
 import { fetch_json } from '../util';
@@ -41,7 +41,7 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
         };
     }, []);
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         if (canvasEl && fingeringRef.current) {
             canvasEl.innerHTML = '';
             const size = 5;

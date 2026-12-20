@@ -109,7 +109,7 @@ describe('SearchArea', () => {
         renderWithProviders(<SearchArea />);
 
         const input = screen.getByRole('textbox') as HTMLInputElement;
-        fireEvent.change(input, { target: { value: 'nocopyright' } });
+        fireEvent.input(input, { target: { value: 'nocopyright' } });
 
         expect(mockUpdateSetting).toHaveBeenCalledWith('observe-copyright', false);
         expect(mockSetFilters).toHaveBeenCalledWith({ search: '' });
@@ -120,7 +120,7 @@ describe('SearchArea', () => {
         renderWithProviders(<SearchArea />);
 
         const input = screen.getByRole('textbox') as HTMLInputElement;
-        fireEvent.change(input, { target: { value: 'forcecopyright' } });
+        fireEvent.input(input, { target: { value: 'forcecopyright' } });
 
         expect(mockUpdateSetting).toHaveBeenCalledWith('observe-copyright', true);
         expect(mockSetFilters).toHaveBeenCalledWith({ search: '' });
@@ -131,7 +131,7 @@ describe('SearchArea', () => {
         renderWithProviders(<SearchArea />);
 
         const input = screen.getByRole('textbox') as HTMLInputElement;
-        fireEvent.change(input, { target: { value: 'https://songs.worshipleaderapp.com/?song_id=90343' } });
+        fireEvent.input(input, { target: { value: 'https://songs.worshipleaderapp.com/?song_id=90343' } });
 
         expect(mockSetFilters).toHaveBeenCalledWith({ search: 'i90343' });
         expect(input.value).toBe('i90343');
@@ -142,7 +142,7 @@ describe('SearchArea', () => {
         renderWithRouter(<SearchArea />);
 
         const input = screen.getByRole('textbox') as HTMLInputElement;
-        fireEvent.change(input, { target: { value: 'https://songs.worshipleaderapp.com/#page-set-list?new_set=Test&song_ids=1,2' } });
+        fireEvent.input(input, { target: { value: 'https://songs.worshipleaderapp.com/#page-set-list?new_set=Test&song_ids=1,2' } });
 
         await waitFor(() => expect(mockCreateSetFromUrl).toHaveBeenCalled());
         expect(mockSetFilters).toHaveBeenCalledWith({ search: '' });
@@ -155,7 +155,7 @@ describe('SearchArea', () => {
         renderWithRouter(<SearchArea />);
 
         const input = screen.getByRole('textbox') as HTMLInputElement;
-        fireEvent.change(input, { target: { value: 'https://songs.worshipleaderapp.com/#page-set-list?new_set=Test&song_ids=1,2' } });
+        fireEvent.input(input, { target: { value: 'https://songs.worshipleaderapp.com/#page-set-list?new_set=Test&song_ids=1,2' } });
 
         await waitFor(() => expect(errorSpy).toHaveBeenCalled());
         errorSpy.mockRestore();

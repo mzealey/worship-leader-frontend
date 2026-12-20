@@ -37,7 +37,11 @@ export const SearchInput = ({ onChange, endAdornment, value, ...props }: SearchI
         if (handled === true) {
             // The immediate handler consumed the input. Reset to the parent value
             // (which may have changed, e.g. to i123, and will sync via the effect).
-            setCurValue(value ?? '');
+            // Preact does not restore a controlled input's DOM value when the state
+            // value is unchanged (e.g. clearing back to ''), so update it directly.
+            const next_value = value ?? '';
+            setCurValue(next_value);
+            if (inputRef.current) inputRef.current.value = next_value;
         } else {
             setCurValue(e.target.value);
         }

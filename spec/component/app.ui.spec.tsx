@@ -1,5 +1,4 @@
 import { act, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 
@@ -127,12 +126,20 @@ describe('App', () => {
     });
 
     it('renders the app shell', () => {
-        const { container } = render(
-            <MemoryRouter>
-                <App />
-            </MemoryRouter>,
-        );
+        const { container } = render(<App />);
         expect(container).toBeTruthy();
+    });
+
+    it('stops initialising after unmount', async () => {
+        isBot = true;
+        chosenLangs = [];
+
+        const { unmount } = render(<App />);
+        unmount();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        expect(saveChosenLangs).not.toHaveBeenCalled();
+        expect(populateDb).not.toHaveBeenCalled();
     });
 
     it('populates the database for bots that have no chosen languages', async () => {

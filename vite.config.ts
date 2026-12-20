@@ -5,10 +5,10 @@
 import { lingui } from '@lingui/vite-plugin';
 import { viteCommonjs } from '@originjs/vite-plugin-commonjs';
 import legacy from '@vitejs/plugin-legacy';
-import react from '@vitejs/plugin-react';
 import { execSync } from 'child_process';
 import { copyFileSync, existsSync, renameSync } from 'fs';
 import { posix } from 'path';
+import { fileURLToPath } from 'url';
 import { defineConfig, type Plugin, type PluginOption, type UserConfig } from 'vite';
 import { DynamicPublicDirectory } from 'vite-multiple-assets';
 import circleDependency from 'vite-plugin-circular-dependency';
@@ -138,10 +138,20 @@ export default defineConfig(({ command, mode }) => {
             },
         },
 
-        plugins: [react({}), lingui({ macroTransform: true }), viteCommonjs()],
+        plugins: [lingui({ macroTransform: true }), viteCommonjs(mode === 'test' ? { include: ['abc2svg'] } : {})],
 
         resolve: {
             tsconfigPaths: true,
+            alias: [
+                { find: /^react$/, replacement: fileURLToPath(new URL('./src/preact-compat.mjs', import.meta.url)) },
+                { find: /^react\/jsx-runtime$/, replacement: 'preact/compat/jsx-runtime' },
+                { find: /^react\/jsx-dev-runtime$/, replacement: 'preact/compat/jsx-dev-runtime' },
+                { find: /^react\/compiler-runtime$/, replacement: 'preact/compat/compiler-runtime' },
+                { find: /^react-dom$/, replacement: 'preact/compat' },
+                { find: /^react-dom\/client$/, replacement: 'preact/compat/client' },
+                { find: /^react-dom\/test-utils$/, replacement: 'preact/compat/test-utils' },
+                { find: /^react-dom\/server$/, replacement: 'preact/compat/server' },
+            ],
         },
     };
 

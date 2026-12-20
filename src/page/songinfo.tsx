@@ -126,12 +126,16 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
         }
     }, [song]);
 
+    const onprinthandler_ref = useRef(onprinthandler);
+    onprinthandler_ref.current = onprinthandler;
+    const legacy_onprinthandler = useCallback(() => onprinthandler_ref.current(), []);
+
     const setup_track_prints = useCallback(() => {
         // Track song prints. From https://www.tjvantoll.com/2012/06/15/detecting-print-requests-with-javascript/
         print_watcher_ref.current = match_media_watcher('print', (mql: MediaQueryList) => {
             if (mql.matches) {
                 // before print
-                onprinthandler();
+                onprinthandler_ref.current();
             } else {
                 // after print — restore the non-print view
                 setIsPrinting(false);
@@ -140,8 +144,8 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
 
         if (!print_watcher_ref.current && window.onbeforeprint)
             // legacy patch
-            window.onbeforeprint = onprinthandler;
-    }, [onprinthandler]);
+            window.onbeforeprint = legacy_onprinthandler;
+    }, [legacy_onprinthandler]);
 
     // Trigger a print from the button on the page
     const _do_print = useCallback(() => {
