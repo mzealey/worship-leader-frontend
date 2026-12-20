@@ -24,6 +24,17 @@
 
         @media only print {
             display: block;
+            margin: 10px 0 0 20px;
+            float: right;
+
+            &.vertical {
+                writing-mode: vertical-lr;
+            }
+
+            &.rtl {
+                float: left;
+                margin: 10px 20px 0 0;
+            }
         }
     }
 

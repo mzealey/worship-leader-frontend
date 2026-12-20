@@ -1,4 +1,16 @@
 .presentation {
+    &,
+    body {
+        background-color: black;
+        color: white;
+    }
+
+    .chord,
+    .gapfill,
+    .chordsonly {
+        display: none !important;
+    }
+
     .show-score {
         background-color: #f6f6f6;
     }

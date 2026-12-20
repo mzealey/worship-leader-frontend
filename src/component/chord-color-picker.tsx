@@ -67,10 +67,10 @@ export function ChordColorPicker({ color, onChange }: ChordColorPickerProps) {
                 aria-controls={open ? 'chord-color-grid' : undefined}
                 aria-label={t`Chord colour`}
             >
-                <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} />
                 <span>
                     {t`Chord colour`}: {color}
                 </span>
+                <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} />
             </ButtonBase>
             <Popover
                 open={open}

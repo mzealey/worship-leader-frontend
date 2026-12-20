@@ -8,8 +8,11 @@ describe('ChordColorPicker', () => {
     it('renders a color circle and shows the current color', () => {
         renderWithProviders(<ChordColorPicker color="#FF0000" onChange={vi.fn()} />);
 
+        const button = screen.getByRole('button', { name: 'Chord colour' });
+        const label = screen.getByText('Chord colour: #FF0000');
         expect(screen.getByTestId('chord-color-circle')).toBeInTheDocument();
-        expect(screen.getByText('Chord colour: #FF0000')).toBeInTheDocument();
+        expect(button.children[0]).toBe(label);
+        expect(button.children[1]).toBe(screen.getByTestId('chord-color-circle'));
         expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
     });
 

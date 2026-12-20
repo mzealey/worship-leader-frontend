@@ -80,6 +80,7 @@
     .view-options-color-row {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
         min-height: 44px;
         cursor: pointer;

@@ -58,22 +58,27 @@
     gap: 2px;
     padding: 4px 0;
     align-self: flex-start;
-}
 
-.chord-color-swatch {
-    background-color: var(--swatch-color);
-    width: 25px;
-    height: 25px;
-    padding: 0;
-    cursor: pointer;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
+    // Nest under .chord-color-grid so these rules win over MUI ButtonBase's
+    // injected styles (background-color/border/Padding resets).
+    .chord-color-swatch {
+        background-color: var(--swatch-color);
+        width: 25px;
+        height: 25px;
+        min-width: 0;
+        padding: 0;
+        cursor: pointer;
+        border: 1px solid #ccc;
+        border-radius: 0;
+        box-sizing: border-box;
 
-    &.selected {
-        border: 2px solid #000;
-    }
+        &.selected,
+        &[aria-pressed='true'] {
+            border: 2px solid #000;
+        }
 
-    &:hover {
-        border: 2px solid #000;
+        &:hover {
+            border: 2px solid #000;
+        }
     }
 }

@@ -748,8 +748,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                 q.from_params!.push(...source_ids);
             } else {
                 q.from +=
-                    ' JOIN ( SELECT song_id, MIN(number) AS number FROM song_source' +
-                    ' GROUP BY song_id ) AS song_source ON songs.id = song_source.song_id';
+                    ' JOIN ( SELECT song_id, MIN(number) AS number FROM song_source' + ' GROUP BY song_id ) AS song_source ON songs.id = song_source.song_id';
             }
         } else if (/^usage_stat\./.test(q.order_by)) {
             q.from += ' JOIN usage_stat ON songs.id = usage_stat.song_id';
@@ -794,10 +793,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
     }
 
     async _get_total(q: { from: string; from_params?: BindParams; where: string; params: BindParams }): Promise<number> {
-        const rows = await this.single_query<{ total: number }>(`SELECT COUNT(*) AS total ${q.from} WHERE ${q.where}`, [
-            ...(q.from_params || []),
-            ...q.params,
-        ]);
+        const rows = await this.single_query<{ total: number }>(`SELECT COUNT(*) AS total ${q.from} WHERE ${q.where}`, [...(q.from_params || []), ...q.params]);
         return rows[0].total;
     }
 

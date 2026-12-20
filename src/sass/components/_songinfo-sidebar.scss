@@ -35,6 +35,12 @@
         background-color: var(--mui-palette-background-default);
     }
 
+    @media only print {
+        padding: 0;
+        color: #000;
+        background-color: #fff;
+    }
+
     @media only screen and (min-width: 1000px) {
         border-right: 1px solid var(--mui-palette-border-main);
         margin-right: -1px;
@@ -43,7 +49,7 @@
 
     .sidebar-header {
         @media print {
-            display: none;
+            margin: 10px 0;
         }
     }
 
@@ -71,6 +77,10 @@
         justify-content: flex-start;
         gap: 4px;
         margin: 1em 0;
+
+        @media print {
+            display: none;
+        }
     }
 
     .sidebar-header-content.one-line {
@@ -84,6 +94,12 @@
 
     .sidebar-header-content {
         display: block;
+
+        @media print {
+            display: block !important;
+            height: auto !important;
+            overflow: visible !important;
+        }
     }
 
     .sidebar-album-link {
@@ -148,16 +164,22 @@
         max-width: 400px;
         display: block;
         height: auto;
-
-        @media only print {
-            display: none;
-        }
     }
 
     .sidebar-logo-image {
         background-color: var(--mui-palette-primary-main);
         color: var(--mui-palette-primary-contrastText);
         display: block;
+    }
+
+    @media only print {
+        .sidebar-top-image {
+            display: none;
+        }
+
+        .songinfo-side-title {
+            display: none;
+        }
     }
 
     .songinfo-side-title h5 {

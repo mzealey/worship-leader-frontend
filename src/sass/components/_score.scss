@@ -62,7 +62,8 @@
         color: #000;
     }
 
-    &.presentation {
+    &.presentation,
+    .presentation & {
         .chorus,
         .bridge,
         .prechorus {
@@ -70,6 +71,8 @@
         }
 
         text-align: center;
+        padding-bottom: 500px;
+        color: #fff;
         font-size: 20pt;
 
         @media (min-width: 600px) {
@@ -78,6 +81,19 @@
 
         @media (min-width: 900px) {
             font-size: 40pt;
+        }
+
+        .chordsonly {
+            display: none;
+        }
+
+        .has-chords {
+            line-height: 140% !important;
+        }
+
+        &.vertical-lr {
+            padding-bottom: 0;
+            margin-right: 500px;
         }
     }
 
