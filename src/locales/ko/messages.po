@@ -189,8 +189,8 @@ msgstr "문제가 발생했습니다. 다시 시도하거나 문제가 계속되
 msgid "Ti"
 msgstr "시"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "인쇄"
 

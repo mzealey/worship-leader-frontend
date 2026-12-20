@@ -189,8 +189,8 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu, nebo pokud problém přetrv�
 msgid "Ti"
 msgstr "Si"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Tisknout"
 

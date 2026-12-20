@@ -189,8 +189,8 @@ msgstr "Ինչ-որ բան սխալ գնաց։ Խնդրում ենք փորձե�
 msgid "Ti"
 msgstr "Սի"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Տպել"
 

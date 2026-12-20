@@ -189,8 +189,8 @@ msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى، أو إ�
 msgid "Ti"
 msgstr "سي"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "طباعة"
 

@@ -189,8 +189,8 @@ msgstr "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder laden Sie d
 msgid "Ti"
 msgstr "Ti"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Drucken"
 

@@ -189,8 +189,8 @@ msgstr "Nəsə səhv getdi. Yenidən cəhd edin və ya problem davam edərsə, p
 msgid "Ti"
 msgstr "Si"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Çap"
 

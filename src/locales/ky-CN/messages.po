@@ -189,8 +189,8 @@ msgstr "بئر نەرسە قاتا كەتتى. قايرا اراكەت قىلى�
 msgid "Ti"
 msgstr "سى"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "باسىپ چىعارۇۇ"
 

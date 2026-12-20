@@ -8,6 +8,8 @@ let setSongsMock: ReturnType<typeof vi.fn>;
 let getSongMock: ReturnType<typeof vi.fn>;
 let getSongsMock: ReturnType<typeof vi.fn>;
 let pingMock: ReturnType<typeof vi.fn>;
+let printMock: ReturnType<typeof vi.fn>;
+let setSongbookDataMock: ReturnType<typeof vi.fn>;
 let timeoutMock: ReturnType<typeof vi.fn>;
 
 describe('PagePrintSongbook', () => {
@@ -19,9 +21,16 @@ describe('PagePrintSongbook', () => {
         getSongMock = vi.fn().mockResolvedValue({ id: 10, title: 'Song', related_songs: [] });
         getSongsMock = vi.fn().mockResolvedValue([]);
         pingMock = vi.fn().mockResolvedValue(true);
+        printMock = vi.fn();
+        setSongbookDataMock = vi.fn().mockResolvedValue(undefined);
         timeoutMock = vi.fn((promise: Promise<unknown>) => promise);
 
         vi.doMock('../../src/i18n', createI18nMock);
+        // The viewer module pulls in viewer-only CSS and DOM setup; the page
+        // must use the shared config module instead.
+        vi.doMock('../../src/songbook-viewer', () => {
+            throw new Error('PagePrintSongbook must not import the iframe-only songbook viewer module');
+        });
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 get_song: getSongMock,
@@ -45,7 +54,8 @@ describe('PagePrintSongbook', () => {
         vi.doMock('comlink', () => ({
             wrap: vi.fn(() => ({
                 ping: pingMock,
-                setSongbookData: vi.fn().mockResolvedValue(undefined),
+                print: printMock,
+                setSongbookData: setSongbookDataMock,
                 updateConfig: vi.fn(),
             })),
             windowEndpoint: vi.fn(),
@@ -159,6 +169,23 @@ describe('PagePrintSongbook', () => {
         renderWithRouter(<PagePrintSongbook set_id={1} />);
 
         expect(screen.getByText('Back')).toBeInTheDocument();
+    });
+
+    it('prints through the viewer api from the main app print button', async () => {
+        const song = { id: 10, title: 'Song', related_songs: [] };
+        setSongsMock.mockReturnValue([{ song_id: 10 }]);
+        getSongMock.mockResolvedValue(song);
+        const { container } = renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        const printButton = screen.getByRole('button', { name: 'Print' });
+        expect(printButton).toBeDisabled();
+
+        fireEvent.load(container.querySelector('iframe')!);
+        await waitFor(() => expect(setSongbookDataMock).toHaveBeenCalled(), { timeout: 1000 });
+
+        expect(printButton).toBeEnabled();
+        fireEvent.click(printButton);
+        expect(printMock).toHaveBeenCalled();
     });
 
     it('stops loading and shows an empty state for an empty set', async () => {

@@ -189,8 +189,8 @@ msgstr "Nimadir xato ketdi. Iltimos, qaytadan urinib ko'ring yoki muammo davom e
 msgid "Ti"
 msgstr "Si"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Bosib chiqarish"
 

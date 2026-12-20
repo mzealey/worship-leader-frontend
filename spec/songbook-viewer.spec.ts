@@ -52,7 +52,7 @@ describe('songbook viewer', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
-        document.body.innerHTML = '<div id="songbook"></div><button id="print-btn"></button><div id="loading">Loading</div><div class="chord-inner">G</div>';
+        document.body.innerHTML = '<div id="songbook"></div><div id="loading">Loading</div><div class="chord-inner">G</div>';
         document.body.className = '';
         document.documentElement.removeAttribute('style');
 
@@ -77,7 +77,10 @@ describe('songbook viewer', () => {
         songbookViewerApi = mod.songbookViewerApi;
     });
 
-    afterEach(() => {
+    afterEach(async () => {
+        // Allow the deferred chord layout pass scheduled by renderSongbook to
+        // run before the jsdom environment is torn down.
+        await new Promise((resolve) => setTimeout(resolve, 60));
         vi.useRealTimers();
     });
 
@@ -172,8 +175,7 @@ describe('songbook viewer', () => {
         expect(document.querySelector('.chord-inner')!.textContent).toBe('<b>G</b>');
         expect(formatHtmlChords).toHaveBeenCalled();
 
-        const printBtn = document.getElementById('print-btn')!;
-        printBtn.click();
+        songbookViewerApi.print();
         expect(handlePrint).toHaveBeenCalled();
     });
 
@@ -220,7 +222,6 @@ describe('songbook viewer', () => {
         expect(document.body.classList.contains('twoside')).toBe(true);
         expect(document.documentElement.style.getPropertyValue('--songbook-chord-size')).toBe('120%');
         expect(document.body.dir).toBe('rtl');
-        expect(document.getElementById('print-btn')!.textContent).toBeTruthy();
         expect(document.querySelector('.front-page')).toBeNull();
         expect(document.querySelector('.song-metadata')).toBeNull();
         expect(document.querySelector('.songxml')!.className).not.toContain('showchords');

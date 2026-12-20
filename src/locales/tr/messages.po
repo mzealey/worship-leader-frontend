@@ -189,8 +189,8 @@ msgstr "Bir şeyler ters gitti. Lütfen tekrar deneyin veya sorun devam ederse u
 msgid "Ti"
 msgstr "Si"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Yazdır"
 

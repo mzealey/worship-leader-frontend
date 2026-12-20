@@ -189,8 +189,8 @@ msgstr "Tiştek çewt çû. Ji kerema xwe dîsa hewl bike, an jî heke pirsgirê
 msgid "Ti"
 msgstr "Si"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Çapkirin"
 

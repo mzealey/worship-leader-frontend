@@ -189,8 +189,8 @@ msgstr "نېمىدۇر خاتالىق كۆرۈلدى. قايتا سىناڭ، ي
 msgid "Ti"
 msgstr "تى"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "باس"
 

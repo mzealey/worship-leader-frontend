@@ -189,8 +189,8 @@ msgstr "Une erreur s'est produite. Veuillez réessayer ou recharger l'applicatio
 msgid "Ti"
 msgstr "Si"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Imprimer"
 

@@ -189,8 +189,8 @@ msgstr "Нещо се обърка. Моля, опитайте отново ил
 msgid "Ti"
 msgstr "Си"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Разпечатай"
 

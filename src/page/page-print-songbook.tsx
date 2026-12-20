@@ -27,7 +27,7 @@ import { lang_name, LOCALES, sorted_language_codes, useAppLang } from '../i18n';
 
 import { on_set_db_update, SET_DB } from '../set-db';
 import type { Song, SongShortData } from '../song';
-import type { Columns, PaperSize, SongbookConfig, SongbookViewerApi } from '../songbook-viewer';
+import type { Columns, PaperSize, SongbookConfig, SongbookViewerApi } from '../songbook-config';
 import {
     SONGBOOK_CHORD_SIZE_DEFAULT,
     SONGBOOK_CHORD_SIZE_MAX,
@@ -37,7 +37,7 @@ import {
     SONGBOOK_FONT_SIZE_MAX,
     SONGBOOK_FONT_SIZE_MIN,
     SONGBOOK_FONT_SIZE_STEP,
-} from '../songbook-viewer';
+} from '../songbook-config';
 import { timeout } from '../util';
 
 const defaultConfig = (appLang: string): SongbookConfig => ({
@@ -125,6 +125,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     const [loadAttempt, setLoadAttempt] = useState(0);
     const [translationMap, setTranslationMap] = useState<Record<number, Song>>({});
     const [iframeReady, setIframeReady] = useState(false);
+    const [viewerReady, setViewerReady] = useState(false);
     const [iframeKey, setIframeKey] = useState(0);
     const [iframeError, setIframeError] = useState(false);
     const [config, setConfig] = useState<SongbookConfig>(() => defaultConfig(appLang || 'en'));
@@ -180,6 +181,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
         if (!iframeReady) return;
         let cancelled = false;
         setIframeError(false);
+        setViewerReady(false);
 
         (async () => {
             // Tiny delay to ensure the script inside the iframe has registered its Comlink endpoint
@@ -196,9 +198,13 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                 if (data) {
                     await api.setSongbookData({ ...data, translationMap: translationMapRef.current, config: configRef.current });
                 }
+                if (!cancelled) setViewerReady(true);
             } catch (e) {
                 console.error('Failed to connect to songbook viewer:', e);
-                if (!cancelled) setIframeError(true);
+                if (!cancelled) {
+                    setIframeError(true);
+                    setViewerReady(false);
+                }
             }
         })();
 
@@ -247,6 +253,9 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                 }
                 title={t`Print Songbook`}
             >
+                <ImageButton icon={Icon.Print} onClick={() => viewerApiRef.current?.print()} disabled={!viewerReady}>
+                    {t`Print`}
+                </ImageButton>
                 <ImageButton icon={Icon.Set} onClick={() => navigate(`/set-view/${set_id}`)}>
                     {t`Set`}
                 </ImageButton>
@@ -422,6 +431,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                                     variant="contained"
                                     onClick={() => {
                                         viewerApiRef.current = null;
+                                        setViewerReady(false);
                                         setIframeError(false);
                                         setIframeReady(false);
                                         setIframeKey((k) => k + 1);

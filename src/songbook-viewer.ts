@@ -8,50 +8,12 @@ import { i18n } from './i18n/runtime';
 import { handlePrint } from './print-util';
 import type { Song, SongShortData } from './song';
 import { load_song_languages } from './song-languages';
+import { SONGBOOK_CHORD_SIZE_DEFAULT, type SongbookConfig, type SongbookData, type SongbookViewerApi } from './songbook-config';
 import './songbook-viewer.scss';
 import { format_html_chords, render_chord, songxml_to_divs, split_songxml_chords } from './songxml-util';
 import { is_rtl, is_vertical } from './util';
 
-export type PaperSize = 'a4' | 'a5';
-export const SONGBOOK_FONT_SIZE_MIN = 8;
-export const SONGBOOK_FONT_SIZE_MAX = 16;
-export const SONGBOOK_FONT_SIZE_STEP = 1;
-export const SONGBOOK_FONT_SIZE_DEFAULT = 10;
-export type FontSize = number;
-export const SONGBOOK_CHORD_SIZE_MIN = 50;
-export const SONGBOOK_CHORD_SIZE_MAX = 200;
-export const SONGBOOK_CHORD_SIZE_STEP = 10;
-export const SONGBOOK_CHORD_SIZE_DEFAULT = 100;
-export type Columns = 1 | 2 | 3 | 4;
-
-export interface SongbookConfig {
-    paperSize: PaperSize;
-    fontSize: FontSize;
-    chordFontSize: number;
-    columns: Columns;
-    twoside: boolean;
-    wantChords: boolean;
-    doubleSpace: boolean;
-    includeFrontPage: boolean;
-    includeCapo: boolean;
-    includeTranslationSource: boolean;
-    includeSources: boolean;
-    includeTranslationSourceIndex: boolean;
-    includeKeyIndex: boolean;
-    includeAlbums: boolean;
-    includeSrefs: boolean;
-    includeAuthors: boolean;
-    includeId: boolean;
-    songbookLanguage: string;
-    songbookSideBySide: string;
-}
-export interface SongbookData {
-    songs: Song[];
-    config: SongbookConfig;
-    setName: string;
-    otherSongs: SongShortData[]; // Related songs etc that shouldnt be in by default but may be needed for titles etc
-    translationMap: Record<number, Song>; // For side-by-side translations, the map of original song ID to translation song
-}
+export * from './songbook-config';
 
 interface IndexEntry {
     id: number;
@@ -494,12 +456,6 @@ async function renderSongbook(data: SongbookData): Promise<void> {
         currentLanguage = data.config.songbookLanguage;
         document.body.dir = locale_dir(i18n.locale);
         document.body.lang = currentLanguage;
-
-        // Update print button text with new language
-        const printBtn = document.getElementById('print-btn');
-        if (printBtn) {
-            printBtn.textContent = t`Print`;
-        }
     }
 
     currentData = data;
@@ -549,7 +505,7 @@ async function updateConfig(config: SongbookConfig): Promise<void> {
     }
 }
 
-export const songbookViewerApi = {
+export const songbookViewerApi: SongbookViewerApi = {
     async setSongbookData(data: SongbookData): Promise<void> {
         await renderSongbook(data);
     },
@@ -561,22 +517,11 @@ export const songbookViewerApi = {
     ping(): string {
         return 'pong';
     },
+
+    print(): void {
+        handlePrint();
+    },
 };
-
-export type SongbookViewerApi = typeof songbookViewerApi;
-
-function setupPrintButton(): void {
-    const printBtn = document.getElementById('print-btn');
-    if (printBtn) {
-        // Localize the button text
-        printBtn.textContent = t`Print`;
-
-        // Add click handler
-        printBtn.addEventListener('click', () => {
-            handlePrint();
-        });
-    }
-}
 
 function init(): void {
     // Expose API for both popup window (window.opener) and iframe (window.parent) scenarios
@@ -586,9 +531,7 @@ function init(): void {
         Comlink.expose(songbookViewerApi, Comlink.windowEndpoint(window.parent));
     }
 
-    (window as unknown as { songbookViewerApi: typeof songbookViewerApi }).songbookViewerApi = songbookViewerApi;
-
-    setupPrintButton();
+    (window as unknown as { songbookViewerApi: SongbookViewerApi }).songbookViewerApi = songbookViewerApi;
 }
 
 if (document.readyState === 'loading') {

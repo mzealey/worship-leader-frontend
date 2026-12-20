@@ -189,8 +189,8 @@ msgstr "ٴبىر نەرسە قاتە بولدى. ٴوتىنىش، قايتا ا�
 msgid "Ti"
 msgstr "سي"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "باسۋ"
 

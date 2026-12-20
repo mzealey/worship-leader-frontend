@@ -189,8 +189,8 @@ msgstr "Something went wrong. Please try again, or reload the app if the problem
 msgid "Ti"
 msgstr "Ti"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Print"
 

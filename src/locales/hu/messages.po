@@ -189,8 +189,8 @@ msgstr "Valami hiba történt. Kérlek, próbáld újra, vagy töltsd újra az a
 msgid "Ti"
 msgstr "Ti"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Nyomtatás"
 

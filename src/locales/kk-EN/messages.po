@@ -189,8 +189,8 @@ msgstr "Birdeńe durys bolmady. Ótinish, qaıta áreket jasap kórińiz nemese 
 msgid "Ti"
 msgstr "sı"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Baspa"
 

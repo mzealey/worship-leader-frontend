@@ -189,8 +189,8 @@ msgstr "خَلَتَك روی دا. ژْه كَرَما خوَه دیسا هَو
 msgid "Ti"
 msgstr "سيه"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "چاپكْرْن"
 

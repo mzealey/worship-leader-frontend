@@ -189,8 +189,8 @@ msgstr "Бірдеңе дұрыс болмады. Қайталап көріңі�
 msgid "Ti"
 msgstr "си"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Басып шығару"
 

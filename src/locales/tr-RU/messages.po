@@ -189,8 +189,8 @@ msgstr "Бир шейлер янлъш гитти. Лютфен текрар д�
 msgid "Ti"
 msgstr "Си"
 
+#: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
-#: src/songbook-viewer.ts
 msgid "Print"
 msgstr "Яздър"
 
