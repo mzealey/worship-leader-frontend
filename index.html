@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="show-splash splash-available">
+<html lang="<%= htmlWebpackPlugin.options.build == 'live' ? '{{ html_lang }}' : 'en' %>" class="show-splash splash-available">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -73,6 +73,7 @@
         </script>
         <% } %> <% if( htmlWebpackPlugin.options.build == 'live' ) { %>
         <meta name="description" content="{{ lyrics_text }}" />
+        <link rel="canonical" href="{{ our_url }}" />
 
         <meta property="og:url" content="{{ our_url }}" />
         <meta property="og:type" content="music.song" />
@@ -90,6 +91,18 @@
         <meta property="og:locale:alternate" content="ru_RU" />
 
         <title>{{ song.title if song else '' }} - {{ langpack.get('worship-leader', '') }}</title>
+        <% } else { %>
+        <title>Worship Leader</title>
+        <meta name="description" content="Worship Leader - search and share worship songs with lyrics, chords, sheet music and set lists." />
+        <link rel="canonical" href="https://songs.worshipleaderapp.com/" />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://songs.worshipleaderapp.com/" />
+        <meta property="og:title" content="Worship Leader" />
+        <meta property="og:description" content="Worship Leader - search and share worship songs with lyrics, chords, sheet music and set lists." />
+        <meta property="og:site_name" content="Worship Leader" />
+        <meta vite-ignore property="og:image" content="https://songs.worshipleaderapp.com/splashscreens/en.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
         <% } %>
 
         <!-- Initial splash screen; localized text is filled in by splash.es5 below -->

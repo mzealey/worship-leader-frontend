@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Internal / non-indexable pages
+Disallow: /presentor.html
+Disallow: /songbook-viewer.html
+Disallow: /song.html
+Disallow: /index.html
+Disallow: /static/editor/
+
+Sitemap: https://songs.worshipleaderapp.com/sitemap.xml
