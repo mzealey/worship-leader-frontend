@@ -15,6 +15,10 @@ msgstr "Kóru parametrlerin jabý"
 msgid "A set from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshalarynyń jınaǵy"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Dybysyn joǵarylatý"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Faıl sátti júkteldi"
@@ -35,6 +39,10 @@ msgstr "Silteme kóshirilmedi - kóshirý úshin qazir Ctrl+C basyńyz"
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Kıeli kitap siltemelerin qosý"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ukulele"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "sol"
 msgid "Name"
 msgstr "Ataýy"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Durys kúide"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Árip ólshemin úlkeıtu"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Ándi aýystyrý"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Mikrofon ruqsaty kútilude..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Silteme kóshirildi"
 msgid "Favourites Only"
 msgstr "Tek tańdaýlylar"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Kúıge keltirgishti kidirtý"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Indeks"
@@ -298,6 +318,10 @@ msgstr "Sózder men akkordtar"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Kórsetý"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Bas"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Aýdarma derekkózi ánderiniń indeksin qosý"
 msgid "Most Recently Viewed By Me"
 msgstr "Meniń sońǵy qaraǵandarym"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Etalondyq dybys biiktigi"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Jergilikli qosymsha qoljetimdi"
@@ -362,6 +390,10 @@ msgstr "Jınaqtar"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Jınaqtyń kóshirmesin nemese tikeleı jınaqty bólisýdi qalaiysyz ba? Ony tek siz ózgerte alasyz jáne siz ózgertkende (internetke qosylǵan bolsańyz) ol barlyǵyna avtomatty túrde jańartylady."
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Mikrofondy iske qosý múmkin bolmady. Qaıtalap kórińiz."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Aýdarmashy"
 msgid "Print Songbook"
 msgstr "Án jınaǵyn basyp shyǵarý"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Dybysyn tómendetý"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord áriptiń ólshemin úlkeıtu"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Skripka"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Aýdarmalar"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Suryptaý reti: Ádepki"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} sent"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Akkord áriptiń ólshemin kishireıtu"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Ánder tiziminde tonaldyq, ólshem jáne tempti kórsetý"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Kúıge keltirgish"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz. Árbir bette ekrandyń tómengi bóliginde qysqasha kómek habarlamasy paıda bolady. Tolyq kómekti kórý úshin habarlamany basyńyz. Bul habarlamalardy óshirý úshin baptaýlar betine ótińiz."
@@ -479,6 +528,10 @@ msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz. Árbir bette ekrandyń
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Jazylǵan jyly"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Etalondyq dybys biiktigin tómendetý"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Eń joǵary baǵalanǵan"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Án aýdarmalaryn qosý kerek pe?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Kúıge keltirgishke mikrofon men dybysty qoldaıtyn braýzer qajet."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Elektrondyq poşta"
 msgid "Include Translation Source Title"
 msgstr "Aýdarma derekkóziniń ataýyn qosý"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Kúıge keltirgishti jalǵastyrý"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Árip ólshemin kishireıtu"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrýmentaldy jazbalar"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Bir nota oınatyńyz"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Ándi júkteý"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Ánder derekqoryn júkteý nemese ornatý kezinde qatelik boldy. Qurylǵyńyzda bos oryn jetpeýi nemese internet baılanysynda másele boluy múmkin. Tekserip, qaıta áreket jasap kórińiz."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Bul qurylǵyda mikrofon tabylmady."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Qate málimetterin kóshirý"
@@ -633,6 +702,10 @@ msgstr "Qate málimetterin kóshirý"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Aýdarma emes"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Aspabyńyzdy mikrofonǵa jaqyn ustap, ishekterdi bir-birlep shertińiz. Eń jaqsy nátije úshin bólmeni tynysh ustańyz."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "do"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Bul án osy jınaqta bar. Ándi ekinshi ret qosý múmkin emes."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Mikrofondy basqa qosymsha paıdalanyp tur."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Qosylystyń qateligi"
@@ -787,9 +864,17 @@ msgstr "Áriptiń ólshemi"
 msgid "Download App"
 msgstr "Qosymshany júkteý"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Kúıge keltirgishti bastaý"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Siz qazir bul qosymshany braýzerde qoldanyp otyrsyz. Dúkennen qoljetimdi jergilikli qosymshany paıdalaný álde de ońaı. Ony qazir júktep alasız ba?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Hromatikalyq"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Kıeli kitapqa silteme"
 msgid "Share Live Set"
 msgstr "Aǵymdaǵy jınaqpen bólisý"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Etalondyq dybys biiktigin joǵarylatý"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Reıtıng"
 msgid "Share"
 msgstr "Bólisý"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Mikrofonǵa ruqsat berilmedi. Braýzer nemese qurylǵy baptaýlarynda mikrofonǵa ruqsat berip, qaıtalap kórińiz."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Gitara"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "Jaraıdy"
@@ -927,6 +1024,10 @@ msgstr "Basty betti qosý"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Ánniń ataýy, sóz tirkesi nemese nómiri boıynsha izdeý"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Aspap"
 
 #: src/i18n/messages.ts
 msgid "La"

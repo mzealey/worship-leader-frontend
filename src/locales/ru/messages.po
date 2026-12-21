@@ -15,6 +15,10 @@ msgstr "Закрыть параметры просмотра"
 msgid "A set from Worship Leader"
 msgstr "Список песен из приложения Песни Прославления"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Повысить тон"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Файл успешно скачан"
@@ -35,6 +39,10 @@ msgstr "Ссылка не может быть скопирована — наж�
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Включить ссылки на Писание"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Укулеле"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Соль"
 msgid "Name"
 msgstr "Название"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Настроено"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Увеличить размер шрифта"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Переключение песен"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Ожидание разрешения на доступ к микрофону..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Ссылка скопирована"
 msgid "Favourites Only"
 msgstr "Только избранное"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Приостановить тюнер"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Индекс"
@@ -298,6 +318,10 @@ msgstr "Слова и аккорды"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Показать"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Бас-гитара"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Включить указатель песен, с которых был
 msgid "Most Recently Viewed By Me"
 msgstr "Недавно просмотренное мной"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Опорный тон"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Доступно нативное приложение"
@@ -362,6 +390,10 @@ msgstr "Списки"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Вы хотите поделиться копией списка или живым списком, изменения в котором можете вносить только вы, а у всех остальных он будет автоматически обновляться при ваших изменениях (при подключении к интернету)?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Не удалось запустить микрофон. Попробуйте ещё раз."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Переводчик"
 msgid "Print Songbook"
 msgstr "Печать песенника"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Понизить тон"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Увеличить размер шрифта аккордов"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Скрипка"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Переводы"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Порядок сортировки: по умолчанию"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} центов"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Уменьшить размер шрифта аккордов"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Показывать тональность, размер и темп в списке песен"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Тюнер"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Добро пожаловать в приложение Песни Прославления (Worship Leader). На каждой странице внизу экрана будет появляться краткая справка. Чтобы увидеть полную справку, коснитесь сообщения. Чтобы отключить эти сообщения, перейдите на страницу настроек."
@@ -479,6 +528,10 @@ msgstr "Добро пожаловать в приложение Песни Пр�
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Год написания"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Уменьшить опорный тон"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Сортировать по рейтингу"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Добавить переводы песен?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Для работы тюнера нужен браузер с поддержкой микрофона и аудио."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Электронная почта"
 msgid "Include Translation Source Title"
 msgstr "Включить название исходной песни"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Возобновить тюнер"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Уменьшить размер шрифта"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Инструментальные записи"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Сыграйте одну ноту"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Загрузить песню"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Произошла ошибка при скачивании или установке баз данных песен. Возможно, на устройстве закончилось место или есть проблемы с интернет-соединением. Проверьте и попробуйте снова."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "На этом устройстве не найден микрофон."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Копировать подробности ошибки"
@@ -633,6 +702,10 @@ msgstr "Копировать подробности ошибки"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Не перевод"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Держите инструмент близко к микрофону и защипывайте по одной струне за раз. Для лучшего результата в комнате должно быть тихо."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "До"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Эта песня уже в списке. Невозможно добавить песню дважды."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Микрофон уже используется другим приложением."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Ошибка соединения"
@@ -787,9 +864,17 @@ msgstr "Размер шрифта песни"
 msgid "Download App"
 msgstr "Скачать приложение"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Запустить тюнер"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Вы сейчас используете это приложение в браузере. Намного удобнее пользоваться нативным приложением, доступным в магазине приложений. Хотите скачать его сейчас?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Хроматический"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Ссылка на Писание"
 msgid "Share Live Set"
 msgstr "Поделиться живым списком"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Увеличить опорный тон"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Рейтинг"
 msgid "Share"
 msgstr "Поделиться"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Доступ к микрофону запрещён. Разрешите доступ к микрофону в настройках браузера или устройства и попробуйте ещё раз."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Гитара"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "ОК"
@@ -927,6 +1024,10 @@ msgstr "Включить титульную страницу"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Поиск по названию, номеру или фразе из песни"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Инструмент"
 
 #: src/i18n/messages.ts
 msgid "La"

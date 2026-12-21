@@ -15,6 +15,10 @@ msgstr "Megjelenítési beállítások bezárása"
 msgid "A set from Worship Leader"
 msgstr "Egy Set a Worship Leader alkalmazásból"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Felfelé hangolás"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "A fájl sikeresen letöltve"
@@ -35,6 +39,10 @@ msgstr "A hivatkozás nem másolható – nyomd meg most a Ctrl+C-t a másolásh
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Szentírási hivatkozások megjelenítése"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ukulele"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Szó"
 msgid "Name"
 msgstr "Név"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Hangolt"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Betűméret növelése"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Dalok váltása"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Várakozás a mikrofonengedélyre..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Hivatkozás másolva"
 msgid "Favourites Only"
 msgstr "Csak a kedvenceim"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Hangoló szüneteltetése"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Tartalomjegyzék"
@@ -298,6 +318,10 @@ msgstr "Dalszöveg és akkordok"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Vetítés"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Basszusgitár"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "A fordítás forrásdalai jegyzékének megjelenítése"
 msgid "Most Recently Viewed By Me"
 msgstr "Legutóbb általam megtekintett"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Referencia hangmagasság"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "App elérhető a készülékedre"
@@ -362,6 +390,10 @@ msgstr "Set-ek"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Megosztod a Set másolatát, vagy egy \"élő\" Set-et? A Set-et csak te szerkesztheted, viszont a megosztottaknál automatikusan frissül (internet kapcsolat szükséges)."
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Nem sikerült elindítani a mikrofont. Próbáld újra."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Fordította"
 msgid "Print Songbook"
 msgstr "Dalos könyv nyomtatása"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Lefelé hangolás"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord betűméret növelése"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Hegedű"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Fordítások"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Rendezés sorrendje: Alapértelmezett"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} cent"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Akkord betűméret csökkentése"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Hangnem, ütemjelzés és tempó megjelenítése a dallistában"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Hangoló"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Üdvözöl a Worship Leader. Minden oldal alján egy kis segítség panel jelenik meg. A teljes használati segítséghez nyomj rá az említett panelre. A megjelenő panelek kikapcsolását a beállításokban tudod elvégezni."
@@ -479,6 +528,10 @@ msgstr "Üdvözöl a Worship Leader. Minden oldal alján egy kis segítség pane
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Dal szerzésének éve"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Referencia hangmagasság csökkentése"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Legjobb értékelésű"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Dalok fordításainak hozzáadása?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "A hangolóhoz mikrofon- és hangtámogatással rendelkező böngésző szükséges."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "E-mail"
 msgid "Include Translation Source Title"
 msgstr "A fordítás forrásának címének megjelenítése"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Hangoló folytatása"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Betűméret csökkentése"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Hangszeres felvételek"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Játssz egy hangot"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Dal feltöltése"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Hiba történt a dal-adatbázisok letöltése vagy telepítése közben. Lehetséges, hogy az eszközön elfogyott a tárhely, vagy probléma akadt az internetkapcsolattal. Kérlek, ellenőrizd, és próbáld újra."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Nem található mikrofon ezen az eszközön."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Hiba részleteinek másolása"
@@ -633,6 +702,10 @@ msgstr "Hiba részleteinek másolása"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Eredeti nyelvű (nem fordítás)"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Tartsd a hangszert közel a mikrofonhoz, és egyszerre csak egy húrt pengetts meg. A legjobb eredmény érdekében legyen csendes a szoba."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "Dó"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Ez a dal már a Set tagja. Nem tudod még egyszer hozzáadni."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "A mikrofont már egy másik alkalmazás használja."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Hálózati hiba"
@@ -787,9 +864,17 @@ msgstr "Dalszöveg betűmérete"
 msgid "Download App"
 msgstr "App letöltése"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Hangoló indítása"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Jelenleg a webes böngésző alapú alkalmazást használod. A jobb felhasználói élményért használd az app-ot eszközödön. Szeretnéd letölteni az app-ot?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Kromatikus"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Szentírási hivatkozás"
 msgid "Share Live Set"
 msgstr "Élő Set megosztása"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Referencia hangmagasság növelése"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Értékelés"
 msgid "Share"
 msgstr "Megosztás"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "A mikrofonhoz való hozzáférés megtagadva. Engedélyezd a mikrofonhasználatot a böngésző vagy az eszköz beállításaiban, majd próbáld újra."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Gitár"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "OK"
@@ -927,6 +1024,10 @@ msgstr "Címlap megjelenítése"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Keresés cím, kifejezés vagy dalszám alapján"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Hangszer"
 
 #: src/i18n/messages.ts
 msgid "La"

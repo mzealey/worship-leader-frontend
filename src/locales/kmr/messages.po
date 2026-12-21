@@ -15,6 +15,10 @@ msgstr "Vebijarkên dîmendê bigire"
 msgid "A set from Worship Leader"
 msgstr "Komek ji Rêvebera Perestinê"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Deng bilind bike"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Dosye bi serkeftî hate daxistin"
@@ -35,6 +39,10 @@ msgstr "Girêdan nayê kopî kirin - niha Ctrl+C bitepisîne ji bo ku were kopî
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Referansên Kitêba Pîroz Zêde Bike"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ukulele"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Nav"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Deng rast e"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Mezinahiya tîpan zêde bike"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Lavijan Biguherîne"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Li benda destûra mîkrofonê..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Girêdan hate kopî kirin"
 msgid "Favourites Only"
 msgstr "Yên bijare bi tenê"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Tûnerê rawestîne"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Nimînok"
@@ -298,6 +318,10 @@ msgstr "Peyv û Kord"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Raberkirin"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Bas"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Nimînoka Lavijên Çavkaniya Wergerê Zêde Bike"
 msgid "Most Recently Viewed By Me"
 msgstr "Lavijên ku Vê Dawiyê ji Aliyê Min ve Hatine Dîtin"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Dengê referansê"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Appa Xwecihî Berdest e"
@@ -362,6 +390,10 @@ msgstr "Koman"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Tu dixwazî kopiyekê ji vê komê parve bikî, an jî komeke zindî ku tenê tu dikarî tê de biguherînî û dema ku tu guhartinan çêbikî (eger tu bi înternetê ve girêdayî bî) wê bixweber ji bo her kesî were nûjenkirin?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Mîkrofon nayê destpêkirin. Ji kerema xwe dîsa hewl bike."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Wergêr"
 msgid "Print Songbook"
 msgstr "Pirtûka Lavijan Çap Bike"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Deng nizim bike"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Qebareya tîpên akordan zêde bike"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Keman"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Werger"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Rêzşêwe: Standard"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} sent"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Qebareya tîpên akordan kêm bike"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Ton, îmzeya demê û tempo di lîsteya lavijan de xuya bike"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Tûner"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Bi xêr hatî Worship Leader. Li her rûpelê peyamek kurt a alîkarî li binê ekrana te xuya dibe. Ji bo dîtina alîkariya temam, peyamê bitepisîne. Ji bo ku ev peyam bên girtin, here rûpela eyarkirinan."
@@ -479,6 +528,10 @@ msgstr "Bi xêr hatî Worship Leader. Li her rûpelê peyamek kurt a alîkarî l
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Sala nivîsandinê"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Dengê referansê kêm bike"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Yên Herî Binirx"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Wergerên lavijan lê zêde bikî?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Tûner gerokekê hewce dike ku mîkrofon û deng piştgirî bike."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Sernavê Çavkaniya Wergerê Zêde Bike"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Tûnerê bidomîne"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Mezinahiya tîpan kêm bike"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Rîkordên bê peyv"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Tenê notekê bilîze"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Lavijekê Bar Bike"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Di daxistin an sazkirina agahîdankên lavijan de xeletî çêbû. An cihê amûrê te qediya ye an jî pirsgirêkek bi peywendiya înternetê re heye. Ji kerema xwe kontrol bike û dîsa hewl bide."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Li vê amûrê mîkrofon nehat dîtin."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Hûrgiliyên çewtiyê kopî bike"
@@ -633,6 +702,10 @@ msgstr "Hûrgiliyên çewtiyê kopî bike"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Ne werger e"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Amûra xwe nêzîkî mîkrofonê bigire û her carê têlekê bilîze. Ji bo encamên herî baş, odeyê bêdeng bihêle."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "Do"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Ev lavij berê di vê komê de ye. Careke din nayê lêzêdekirin."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Mîkrofon jixwe ji aliyê appeke din ve tê bikaranîn."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Xeletiya Peywendiyê"
@@ -787,9 +864,17 @@ msgstr "Qebareya tîpên lavijan"
 msgid "Download App"
 msgstr "App daxe"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Tûnerê dest pê bike"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Tu niha vê appê di gerokekê malperê de bikar tînî. Bikaranîna appa xwecihî ya ku li firoşgehê berdest e pir hêsantir e. Tu dixwazî niha wê bidaxî?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Kromatîk"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Referensa Kitêba Pîroz"
 msgid "Share Live Set"
 msgstr "Koma Zindî Parve Bike"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Dengê referansê zêde bike"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Nirxandin"
 msgid "Share"
 msgstr "Parve Bike"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Gihîştina mîkrofonê hate red kirin. Di eyarkirinên gerok an amûra xwe de destûra gihîştina mîkrofonê bide û dîsa hewl bike."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Gîtar"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "Baş e"
@@ -927,6 +1024,10 @@ msgstr "Rûpela Pêşiyê Zêde Bike"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Li gorî sernav, hevok an hejmara lavijê bigere"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Amûra muzîkê"
 
 #: src/i18n/messages.ts
 msgid "La"

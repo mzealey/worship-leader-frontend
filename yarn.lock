@@ -4799,6 +4799,11 @@ fdir@^6.5.0:
   resolved "https://registry.yarnpkg.com/fdir/-/fdir-6.5.0.tgz#ed2ab967a331ade62f18d077dae192684d50d350"
   integrity sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==
 
+fft.js@^4.0.4:
+  version "4.0.4"
+  resolved "https://registry.yarnpkg.com/fft.js/-/fft.js-4.0.4.tgz#ffed83a397e58039141c804c1dbe1910dced8e6e"
+  integrity sha512-f9c00hphOgeQTlDyavwTtu6RiK8AIFjD6+jvXkNkpeQ7rirK3uFWVpalkoS4LAwbdX7mfZ8aoBfFVQX1Re/8aw==
+
 "file-entry-cache@11.1.5 || >11.1.6 <12":
   version "11.1.7"
   resolved "https://registry.yarnpkg.com/file-entry-cache/-/file-entry-cache-11.1.7.tgz#8ed6d5fa4ed5c3f789ced863f039998acfd04323"
@@ -6761,6 +6766,13 @@ picomatch@^4.0.4, picomatch@^4.0.7:
   version "4.0.7"
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-4.0.7.tgz#6313360034ccb36b3dc61ecbdff78121f90fe21f"
   integrity sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==
+
+pitchy@4.1.0:
+  version "4.1.0"
+  resolved "https://registry.yarnpkg.com/pitchy/-/pitchy-4.1.0.tgz#d67e8ef14512db7d2d0ab8ab51b8a7f6d3dc712b"
+  integrity sha512-E8nQ8svBroGSMcc3qu2KvLHIuRYAIfrSkqDKWhjgj3WizseqWQXjQ+Q5t4g1CU73R5Euk+DAinyNFDK+KZw7zA==
+  dependencies:
+    fft.js "^4.0.4"
 
 playwright-core@1.66.1:
   version "1.66.1"

@@ -15,6 +15,10 @@ msgstr "보기 옵션 닫기"
 msgid "A set from Worship Leader"
 msgstr "Worship Leader의 세트"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "음 올리기"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "파일이 성공적으로 다운로드되었습니다"
@@ -35,6 +39,10 @@ msgstr "링크를 복사할 수 없습니다 - 지금 Ctrl+C를 눌러 복사하
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "성경 구절 포함"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "우쿨렐레"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "솔"
 msgid "Name"
 msgstr "이름"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "음정 맞음"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "글꼴 크기 늘리기"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "찬양 전환"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "마이크 권한을 기다리는 중..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "링크가 복사되었습니다"
 msgid "Favourites Only"
 msgstr "즐겨찾기만"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "튜너 일시정지"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "색인"
@@ -298,6 +318,10 @@ msgstr "가사와 코드"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "표시"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "베이스"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "번역 원곡 색인 포함"
 msgid "Most Recently Viewed By Me"
 msgstr "내가 최근에 본 순"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "기준 음높이"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "네이티브 앱 사용 가능"
@@ -362,6 +390,10 @@ msgstr "세트"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "세트의 사본을 공유하시겠습니까, 아니면 회원님만 변경할 수 있고 변경 시 (인터넷에 연결되어 있다면) 모든 사람에게 자동으로 업데이트되는 라이브 세트를 공유하시겠습니까?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "마이크를 시작할 수 없습니다. 다시 시도하세요."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "번역자"
 msgid "Print Songbook"
 msgstr "찬양집 인쇄"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "음 내리기"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "코드 글꼴 크기 늘리기"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "바이올린"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "번역"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "정렬 순서: 기본"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} 센트"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "코드 글꼴 크기 줄이기"
 msgid "Show key, time signature and tempo in song list"
 msgstr "찬양 목록에 조, 박자표, 템포 표시"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "튜너"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Worship Leader에 오신 것을 환영합니다. 각 페이지 화면 하단에 짧은 도움말이 표시됩니다. 전체 도움말을 보려면 메시지를 터치하세요. 이 메시지를 끄려면 설정 페이지로 이동하세요."
@@ -479,6 +528,10 @@ msgstr "Worship Leader에 오신 것을 환영합니다. 각 페이지 화면 �
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "작곡 연도"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "기준 음높이 낮추기"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "높은 평점순"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "찬양 번역도 추가?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "튜너는 마이크와 오디오를 지원하는 브라우저가 필요합니다."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "이메일"
 msgid "Include Translation Source Title"
 msgstr "번역 원곡 제목 포함"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "튜너 계속"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "글꼴 크기 줄이기"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "연주 녹음"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "한 음만 연주하세요"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "찬양 업로드"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "찬양 데이터베이스를 다운로드하거나 설치하는 중 오류가 발생했습니다. 기기 저장 공간이 부족하거나 인터넷 연결에 문제가 있을 수 있습니다. 확인 후 다시 시도하세요."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "이 기기에서 마이크를 찾을 수 없습니다."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "오류 세부정보 복사"
@@ -633,6 +702,10 @@ msgstr "오류 세부정보 복사"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "번역이 아님"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "악기를 마이크 가까이 대고 한 번에 한 현씩 뜯으세요. 최상의 결과를 위해 조용한 방에서 사용하세요."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "도"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "이 찬양은 이미 이 세트에 있습니다. 두 번 추가할 수 없습니다."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "마이크가 다른 앱에서 이미 사용 중입니다."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "연결 오류"
@@ -787,9 +864,17 @@ msgstr "찬양 글꼴 크기"
 msgid "Download App"
 msgstr "앱 다운로드"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "튜너 시작"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "현재 웹 브라우저에서 이 앱을 사용하고 있습니다. 스토어에서 제공되는 네이티브 앱이 훨씬 사용하기 편리합니다. 지금 다운로드하시겠습니까?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "크로매틱"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "성경 구절"
 msgid "Share Live Set"
 msgstr "라이브 세트 공유"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "기준 음높이 높이기"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "평점"
 msgid "Share"
 msgstr "공유"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "마이크 접근이 거부되었습니다. 브라우저 또는 기기 설정에서 마이크 접근을 허용한 후 다시 시도하세요."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "기타"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "확인"
@@ -927,6 +1024,10 @@ msgstr "앞표지 포함"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "제목, 가사 또는 곡 번호로 검색"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "악기"
 
 #: src/i18n/messages.ts
 msgid "La"

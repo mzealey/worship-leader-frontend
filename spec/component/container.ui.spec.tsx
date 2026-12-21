@@ -54,6 +54,14 @@ describe('PagesContainer', () => {
             expect(screen.getByTestId('theme-Bottom')).toBeInTheDocument();
         });
 
+        it('renders the bottom nav entries in the expected order', () => {
+            renderWithRouter(<PagesContainer />);
+            const links = screen.getAllByRole('link');
+            expect(links.map((link) => link.getAttribute('href'))).toEqual(['/set-list', '/tuner', '/', '/add-song', '/settings']);
+            expect(screen.getByRole('link', { name: 'Tuner' })).toHaveAttribute('href', '/tuner');
+            expect(screen.queryByRole('link', { name: 'Song list' })).not.toBeInTheDocument();
+        });
+
         it('renders children content', () => {
             renderWithRouter(
                 <PagesContainer>

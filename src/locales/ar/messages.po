@@ -15,6 +15,10 @@ msgstr "إغلاق خيارات العرض"
 msgid "A set from Worship Leader"
 msgstr "مجموعة من تطبيق قائد التسبيح"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "ارفع النغمة"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "تم تنزيل الملف بنجاح"
@@ -35,6 +39,10 @@ msgstr "تعذر نسخ الرابط - اضغط Ctrl+C الآن لنسخه"
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "تضمين مراجع الكتاب المقدس"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "أوكوليلا"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "صول"
 msgid "Name"
 msgstr "اسم"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "النغمة مضبوطة"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "زيادة حجم الخط"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "تبديل الترانيم"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "في انتظار إذن الميكروفون..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "تم نسخ الرابط"
 msgid "Favourites Only"
 msgstr "المفضلات فقط"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "إيقاف الموالف مؤقتاً"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "الفهرس"
@@ -298,6 +318,10 @@ msgstr "الكلمات والكوردات"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "عرض"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "غيتار الباص"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "تضمين فهرس الترانيم المصدر للترجمة"
 msgid "Most Recently Viewed By Me"
 msgstr "الأكثر مشاهدة حديثاً من قبلي"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "درجة الصوت المرجعية"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "التطبيق الأصلي متاح"
@@ -362,6 +390,10 @@ msgstr "المجموعات"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "هل تريد مشاركة نسخة من المجموعة، أم مجموعة مباشرة لا يمكنك إلا أنت إجراء تغييرات عليها وستُحدَّث تلقائياً للجميع عند إجراء تغييرات (إذا كنت متصلاً بالإنترنت)؟"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "تعذر تشغيل الميكروفون. يرجى المحاولة مرة أخرى."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "مترجم"
 msgid "Print Songbook"
 msgstr "طباعة كتاب الترانيم"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "اخفض النغمة"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "زيادة حجم خط الكوردات"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "كمان"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "الترجمات"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "ترتيب الفرز: افتراضي"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} سنت"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "تصغير حجم خط الكوردات"
 msgid "Show key, time signature and tempo in song list"
 msgstr "إظهار المقام والميزان الزمني والإيقاع في قائمة الترانيم"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "الموالف"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "مرحباً بك في Worship Leader. ستظهر في كل صفحة رسالة مساعدة قصيرة في أسفل شاشتك. لمشاهدة المساعدة الكاملة، المس الرسالة. لإيقاف هذه الرسائل، انتقل إلى صفحة الإعدادات."
@@ -479,6 +528,10 @@ msgstr "مرحباً بك في Worship Leader. ستظهر في كل صفحة ر�
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "سنة الكتابة"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "خفض درجة الصوت المرجعية"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "الأعلى تقييماً"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "إضافة ترجمات الترانيم؟"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "يحتاج الموالف إلى متصفح يدعم الميكروفون والصوت."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "البريد الإلكتروني"
 msgid "Include Translation Source Title"
 msgstr "تضمين عنوان ترنيمة المصدر"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "استئناف الموالف"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "تقليل حجم الخط"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "تسجيلات آلية"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "اعزف نغمة واحدة"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "ارفع الترنيمة"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "حدث خطأ أثناء تنزيل أو تثبيت قواعد بيانات الترانيم. إما أن جهازك قد نفدت مساحته أو أنك تواجه مشكلة في اتصالك بالإنترنت. يرجى التحقق والمحاولة مرة أخرى."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "لم يتم العثور على ميكروفون على هذا الجهاز."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "نسخ تفاصيل الخطأ"
@@ -633,6 +702,10 @@ msgstr "نسخ تفاصيل الخطأ"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "ليست مترجمة"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "قرّب آلتك الموسيقية من الميكروفون واعزف وتراً واحداً في كل مرة. للحصول على أفضل النتائج، حافظ على هدوء الغرفة."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "دو"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "هذه الترنيمة موجودة مسبقاً في هذه المجموعة. لا يمكن الإضافة مرة ثانية."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "الميكروفون قيد الاستخدام من قبل تطبيق آخر."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "خطأ في الاتصال"
@@ -787,9 +864,17 @@ msgstr "حجم خط الترنيمة"
 msgid "Download App"
 msgstr "تحميل التطبيق"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "تشغيل الموالف"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "أنت تستخدم هذا التطبيق حالياً في متصفح ويب. من الأسهل بكثير استخدام التطبيق الأصلي المتاح من المتجر. هل تريد تنزيله الآن؟"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "كروماتيكي"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "المرجع الكتابي"
 msgid "Share Live Set"
 msgstr "مشاركة المجموعة المباشرة"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "رفع درجة الصوت المرجعية"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "تقييم"
 msgid "Share"
 msgstr "مشاركة"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "تم رفض الوصول إلى الميكروفون. اسمح بالوصول إلى الميكروفون في إعدادات المتصفح أو الجهاز وحاول مرة أخرى."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "غيتار"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "حسناً"
@@ -927,6 +1024,10 @@ msgstr "تضمين الصفحة الأمامية"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "البحث بالعنوان أو العبارة أو رقم الترنيمة"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "الآلة الموسيقية"
 
 #: src/i18n/messages.ts
 msgid "La"

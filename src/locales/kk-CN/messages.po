@@ -15,6 +15,10 @@ msgstr "كورۋ پارامەترلەرىن جابۋ"
 msgid "A set from Worship Leader"
 msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنان جيناق"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "دىبىسىن جوعارىلاتۋ"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "فايل ٴساتتى جۇكتەلدى"
@@ -35,6 +39,10 @@ msgstr "سىلتەمەنى كوشىرۋ مۇمكىن بولمادى - ەندى �
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "قاسيەتتى جازبا سىلتەمەلەرىن قوسۋ"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "ۋكۋلەلە"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "سو"
 msgid "Name"
 msgstr "اتاۋى"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "دۇرىس كۇيدە"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "ٴارىپ ولشەمىن ۇلكەيتۋ"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "اندەردى اۋىستىرۋ"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "ميكروفون رۇقساتى كۇتىلۋدە..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "سىلتەمە كوشىرىلدى"
 msgid "Favourites Only"
 msgstr "تەك تاڭداۋلىسى"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "كۇيگە كەلتىرگىشتى كىدىرتۋ"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "كورسەتكىش"
@@ -298,6 +318,10 @@ msgstr "سوزدەر مەن اككوردتار"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "كورسەتۋ"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "باس"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "اۋدارما تۇپنۇسقا اندەرىنىڭ كورسەتكىشى�
 msgid "Most Recently Viewed By Me"
 msgstr "وزىم جۋىردا قاراعاندار"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "ەتالوندىق دىبىس بيىكتىگى"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "جەرگىلىكتى قوسىمشا بار"
@@ -362,6 +390,10 @@ msgstr "جيناقتار"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "جيناقتىڭ كوشىرمەسىن ٴبولىسۋدى، نەمەسە تەك وزىڭىز وزگەرتە الاتىن، ال وزگەرتسەڭىز (عالامتورعا قوسىلعان بولسا) بارلىق ادامدا اۆتوماتتى جاڭاراتىن تىكەلەي جيناقتى ٴبولىسۋدى قالايسىز با؟"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "ميكروفوندى ىسكە قوسۋ مۇمكىن بولمادى. قايتالاپ كورىڭىز."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "اۋدارماشى"
 msgid "Print Songbook"
 msgstr "ٴان كىتابىن باسۋ"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "دىبىسىن تومەندەتۋ"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "اككورد ٴارىپ ولشەمىن ۇلكەيتۋ"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "سكريپكا"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "اۋدارمالار"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "سۇرىپتاۋ تارتىبى: ادەپكى"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} سەنت"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "اككورد ٴارىپ ولشەمىن كىشىرەيتۋ"
 msgid "Show key, time signature and tempo in song list"
 msgstr "ٴان ٴتىزىمىندە ۇندەستىلىك، تاكتىق ولشەم جانە قارقىندى كورسەتۋ"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "كۇيگە كەلتىرگىش"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنا قوش كەلدىڭىز. ٴاربىر بەتتە ەكرانىڭىزدىڭ تومەنگى جاعىندا قىسقا كومەك حابارى شىعادى. تولىق كومەكتى كورۋ ٴۇشىن حابارعا قول تيگىزىڭىز. بۇل حابارلاردى وشىرۋ ٴۇشىن باپتاۋلار بەتىنە وتىڭىز."
@@ -479,6 +528,10 @@ msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنا قوش كەل
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "جازىلعان جىلى"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "ەتالوندىق دىبىس بيىكتىگىن تومەندەتۋ"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "دەرەجەگە بايلانىستى سۇرىپتاۋ"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "ٴان اۋدارمالارىن قوسايىق پا؟"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "كۇيگە كەلتىرگىشكە ميكروفون مەن دىبىستى قولدايتىن براۋزەر قاجەت."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "اۋدارما تۇپنۇسقا اتاۋىن قوسۋ"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "كۇيگە كەلتىرگىشتى جالعاستىرۋ"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "ٴارىپ ولشەمىن كىشىرەيتۋ"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "ينسترۋمەنتالدى جازبا"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "ٴبىر نوتا ويناتىڭىز"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "ٴاندى كىرگىزۋ"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ٴان دەرەكقورلارىن جۇكتەۋ نەمەسە ورناتۋ كەزىندە قاتەلىك بولدى. قۇرعىڭىزدىڭ ورنى جەتپەۋى مۇمكىن نەمەسە ينترنەت قوسىلىسىندا ماسەلە بار. ٴوتىنىش، تەكسەرىپ قايتا ٴبولىپ كورىڭىز."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "بۇل قۇرعىدا ميكروفون تابىلمادى."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "قاتە مالىمەتتەرىن كوشىرۋ"
@@ -633,6 +702,10 @@ msgstr "قاتە مالىمەتتەرىن كوشىرۋ"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "اۋدارما ەمەس"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "اسپابىڭىزدى ميكروفونعا جاقىن ۇستاپ، ىشەكتەردى بىر-بىرلەپ شەرتىڭىز. ەڭ جاقسى ناتيجە ٴۇشىن بولمەنى تىنىش ۇستاڭىز."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "دو"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "بۇل ٴان وسى جيناقتا بار. ٴاندى ەكى رەت قوسۋ مۇمكىن ەمەس."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "ميكروفوندى باسقا قوسىمشا پايدالانىپ تۇر."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "قوسىلىستىڭ قاتەلىگى"
@@ -787,9 +864,17 @@ msgstr "ٴارىپتىڭ ولشەمى"
 msgid "Download App"
 msgstr "قوسىمشانى جۇكتەپ الۋ"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "كۇيگە كەلتىرگىشتى باستاۋ"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ٴسىز قازىر بۇل قوسىمشانى عالامتور شولعىشىندا قولدانىپ جاتىرسىز. دۇكاندا بار جەرگىلىكتى قوسىمشا ارقىلى قولدانۋ ٴتيىمدىرەك. ونى قازىر جۇكتەپ الايىن با؟"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "حروماتيكالىق"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "قاسيەتتى جازبالارغا سىلتەمە"
 msgid "Share Live Set"
 msgstr "تىكەلەي جيناقتى ٴبولىسۋ"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "ەتالوندىق دىبىس بيىكتىگىن جوعارىلاتۋ"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "دەرەجە"
 msgid "Share"
 msgstr "ٴبولىسۋ"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "ميكروفونعا رۇقسات بەرىلمەدى. براۋزەر نەمەسە قۇرعى باپتاۋلارىندا ميكروفونعا رۇقسات بەرىپ، قايتالاپ كورىڭىز."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "گيتارا"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "OK"
@@ -927,6 +1024,10 @@ msgstr "مۇقابا بەتىن قوسۋ"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "ٴاننىڭ اتاۋى، سۆز تىركەسى نەمەسە نومىرى بويىنشا ىزدەۋ"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "اسپاپ"
 
 #: src/i18n/messages.ts
 msgid "La"

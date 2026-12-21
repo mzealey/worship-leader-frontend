@@ -109,6 +109,13 @@ export const routes: RouteObject[] = [
                 },
             },
             {
+                path: 'tuner',
+                lazy: async () => {
+                    const { PageTuner } = await import('./page/tuner');
+                    return { Component: withLocale(PageTuner) };
+                },
+            },
+            {
                 path: 'set-list',
                 lazy: async () => {
                     const { PageSetList } = await import('./page/set-list');

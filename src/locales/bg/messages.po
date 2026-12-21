@@ -15,6 +15,10 @@ msgstr "Затваряне на опциите за преглед"
 msgid "A set from Worship Leader"
 msgstr "Списък от Водач на поклонение"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Повиши тона"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Файлът е свален успешно."
@@ -35,6 +39,10 @@ msgstr "Връзката не можа да бъде копирана – нат
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Включи библейски препратки"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Укулеле"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Сол"
 msgid "Name"
 msgstr "Име"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "В тон"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Увеличи размера на шрифта"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Размени песните"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Изчакване на разрешение за микрофона..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Връзката е копирана"
 msgid "Favourites Only"
 msgstr "Само любимите"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Постави тунера на пауза"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Индекс"
@@ -298,6 +318,10 @@ msgstr "Текст и акорди"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Презентирай"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Бас китара"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Включи индекс на песните източници на п
 msgid "Most Recently Viewed By Me"
 msgstr "Най-скоро гледани от мен"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Референтен тон"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Налично е приложение за тази операционна система"
@@ -362,6 +390,10 @@ msgstr "Списъци"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Искате ли да споделите копие на списъка или списък на живо, в който само вие можете да правите промени и който автоматично ще се обновява за всички, когато направите промяна (ако имате интернет връзка)?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Неуспешно стартиране на микрофона. Моля, опитайте отново."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Преводач"
 msgid "Print Songbook"
 msgstr "Разпечатай сборника с песни"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Понижи тона"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Увеличи размера на шрифта на акордите"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Цигулка"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Преводи"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Подредба: по подразбиране"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} цента"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Намали размера на шрифта на акордите"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Покажи тоналността, музикалния размер и темпото в списъка с песни"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Тунер"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Добре дошли в програмата „Водач на поклонение“. На всяка страница в долния край на екрана ще се появява кратко съобщение с помощ. За да видите цялата помощ, докоснете съобщението. За да изключите тези съобщения, отидете на страницата с настройки."
@@ -479,6 +528,10 @@ msgstr "Добре дошли в програмата „Водач на пок�
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Година на написване"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Намали референтния тон"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Най-високо оценени"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Добави преводи на песните?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Тунерът изисква браузър с поддръжка на микрофон и аудио."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Електронна поща"
 msgid "Include Translation Source Title"
 msgstr "Включи заглавието на източника на превода"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Възобнови тунера"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Намали размера на шрифта"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Записи на инструментал"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Изсвири една нота"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Качи песен"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Възникна грешка при свалянето или инсталирането на базите данни с песни. Или на устройството ви няма достатъчно място, или имате проблем с интернет връзката. Моля, проверете и опитайте отново."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "На това устройство не е намерен микрофон."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Копирай подробностите за грешката"
@@ -633,6 +702,10 @@ msgstr "Копирай подробностите за грешката"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Не е превод"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Дръжте инструмента близо до микрофона и свирете по една струна наведнъж. За най-добър резултат пазете стаята тиха."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "До"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Тази песен вече е в списъка. Не може да бъде добавена втори път."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Микрофонът вече се използва от друго приложение."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Грешка с връзката"
@@ -787,9 +864,17 @@ msgstr "Размер на шрифта на песента"
 msgid "Download App"
 msgstr "Свали приложение"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Стартирай тунера"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "В момента използвате тази програма в уеб браузър. Много по-лесно е да използвате програма за тази операционна система от магазина.  Искате ли да я изтеглите сега?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Хроматичен"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Препратка към стих от Словото"
 msgid "Share Live Set"
 msgstr "Сподели списък на живо"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Увеличи референтния тон"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Рейтинг"
 msgid "Share"
 msgstr "Сподели"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Достъпът до микрофона беше отказан. Разрешете достъп до микрофона в настройките на браузъра или устройството и опитайте отново."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Китара"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "ОК"
@@ -927,6 +1024,10 @@ msgstr "Включи заглавната страница"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Търси по заглавие, фраза или номер на песен"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Инструмент"
 
 #: src/i18n/messages.ts
 msgid "La"

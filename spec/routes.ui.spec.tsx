@@ -38,6 +38,9 @@ async function importRoutes() {
     vi.doMock('../src/page/set-list', () => ({
         PageSetList: () => <div data-testid="set-list" />,
     }));
+    vi.doMock('../src/page/tuner', () => ({
+        PageTuner: () => <div data-testid="tuner" />,
+    }));
     vi.doMock('../src/page/set-view', () => ({
         PageSetView: ({ set_id }: { set_id: number }) => <div data-testid="set-view" data-set={set_id} />,
     }));
@@ -138,6 +141,9 @@ describe('routes', () => {
 
         renderRoute('/set-view/42');
         expect(await screen.findByTestId('set-view')).toHaveAttribute('data-set', '42');
+
+        renderRoute('/tuner');
+        expect(await screen.findByTestId('tuner')).toBeInTheDocument();
     });
 
     it('renders print songbook, add song and edit song routes', async () => {

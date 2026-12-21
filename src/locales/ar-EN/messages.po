@@ -15,6 +15,10 @@ msgstr "ạlgẖlạq kẖyạrạt ạlʿrḍ"
 msgid "A set from Worship Leader"
 msgstr "mjmwʿẗ mn tṭbyq qạỷd ạltsbyḥ"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "ạrfʿ ạlngẖmẗ"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "tm tnzyl ạlmlf bnjạḥ"
@@ -35,6 +39,10 @@ msgstr "tʿdẖr nskẖ ạlrạbṭ - ạḍgẖṭ Ctrl+C ạlạn lnskẖh"
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "tḍmyn mrạjʿ ạlktạb ạlmqds"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "ạ̉wkwlylạ"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "ṣwl"
 msgid "Name"
 msgstr "ạsm"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "ạlngẖmẗ mḍbwṭẗ"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "zyạdẗ ḥjm ạlkẖṭ"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "tbdyl ạltrạnym"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "fy ạntẓạr ạ̹dẖn ạlmykrwfwn..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "tm nskẖ ạlrạbṭ"
 msgid "Favourites Only"
 msgstr "ạlmfḍlạt fqṭ"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "ạ̹yqạf ạlmwạlf mwʾqtạaⁿ"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "ạlfhrs"
@@ -298,6 +318,10 @@ msgstr "ạlklmạt wạlkwrdạt"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "ʿrḍ"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "gẖytạr ạlbạṣ"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "tḍmyn fhrs ạltrạnym ạlmṣdr lltrjmẗ"
 msgid "Most Recently Viewed By Me"
 msgstr "ạlạ̉ktẖr msẖạhdẗ ḥdytẖạaⁿ mn qbly"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "drjẗ ạlṣwt ạlmrjʿyẗ"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "ạltṭbyq ạlạ̉ṣly mtạḥ"
@@ -362,6 +390,10 @@ msgstr "ạlmjmwʿạt"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "hl tryd msẖạrkẗ nskẖẗ mn ạlmjmwʿẗ, ạ̉m mjmwʿẗ mbạsẖrẗ lạ ymknk ạ̹lạ ạ̉nt ạ̹jrạʾ tgẖyyrạt ʿlyhạ wstḥdtẖ tlqạỷyạaⁿ lljmyʿ ʿnd ạ̹jrạʾ tgẖyyrạt (ạ̹dẖạ knt mtṣlạaⁿ bạlạ̹ntrnt)?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "tʿdẖr tsẖgẖyl ạlmykrwfwn. yrjạ ạlmḥạwlẗ mrẗ ạ̉kẖrạ."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "mtrjm"
 msgid "Print Songbook"
 msgstr "ṭbạʿẗ ktạb ạltrạnym"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "ạkẖfḍ ạlngẖmẗ"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "zyạdẗ ḥjm kẖṭ ạlkordạt"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "kmạn"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "ạltrjmạt"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "trtyb ạlfrz: ạftrạḍy"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} snt"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "tṣgẖyr ḥjm kẖṭ ạlkordạt"
 msgid "Show key, time signature and tempo in song list"
 msgstr "ạ̹ẓhạr ạlmqạm wạlmyzạn ạlzmny wạlạ̹yqạʿ fy qạỷmẗ ạltrạnym"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "ạlmwạlf"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "mrḥbạaⁿ bk fy Worship Leader. stẓhr fy kl ṣfḥẗ rsạlẗ msạʿdẗ qṣyrẗ fy ạ̉sfl sẖạsẖtk. lmsẖạhdẗ ạlmsạʿdẗ ạlkạmlẗ, ạlms ạlrsạlẗ. lạ̹yqạf hdẖh ạlrsạỷl, ạntql ạ̹ly̱ ṣfḥẗ ạlạ̹ʿdạdạt."
@@ -479,6 +528,10 @@ msgstr "mrḥbạaⁿ bk fy Worship Leader. stẓhr fy kl ṣfḥẗ rsạlẗ m
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "snẗ ạlktạbẗ"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "kẖfḍ drjẗ ạlṣwt ạlmrjʿyẗ"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "ạlạ̉ʿly̱ tqyymạaⁿ"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "ạ̹ḍạfẗ trjmạt ạltrạnym?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "yḥtạj ạlmwạlf ạ̹ly̱ mtṣfḥ ydʿm ạlmykrwfwn wạlṣwt."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "ạlbryd ạlạlktrwny"
 msgid "Include Translation Source Title"
 msgstr "tḍmyn ʿnwạn trnymẗ ạlmṣdr"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "ạstỷnạf ạlmwạlf"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "tqlyl ḥjm ạlkẖṭ"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "tsjylạt ạlyẗ"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "ạʿzf ngẖmẗ wạḥdẗ"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "ạrfʿ ạltrnymẗ"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ḥdtẖ kẖṭạ̉ ạ̉tẖnạʾ tnzyl ạ̉w ttẖbyt qwạʿd byạnạt ạltrạnym. ạ̹mạ ạ̉n jhạzk qd nfdt msạḥth ạ̉w ạ̉nk twạjh msẖklẗ fy ạtṣạlk bạlạ̹ntrnt. yrjạ ạltḥqq wạlmḥạwlẗ mrẗ ạ̉kẖrạ."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "lm ytm ạlʿtẖwr ʿly̱ mykrwfwn ʿly̱ hdẖạ ạljhạz."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "nskẖ tfạṣyl ạlkẖṭạ"
@@ -633,6 +702,10 @@ msgstr "nskẖ tfạṣyl ạlkẖṭạ"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "lyst mtrjmẗ"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "qrb ạltk ạlmwsyqyẗ mn ạlmykrwfwn wạʿzf wtrạaⁿ wạḥdạaⁿ fy kl mrẗ. llḥṣwl ʿly̱ ạ̉fḍl ạlntạỷj, ḥạfẓ ʿly̱ hdwʾ ạlgẖrfẗ."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "dw"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "hdẖh ạltrnymẗ mwjwdẗ msbqạaⁿ fy hdẖh ạlmjmwʿẗ. lạ ymkn ạlạ̹ḍạfẗ mrẗ tẖạnyẗ."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "ạlmykrwfwn qyd ạlạstkẖdạm mn qbl tṭbyq ạkẖr."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "kẖṭạ̉ fy ạlạtṣạl"
@@ -787,9 +864,17 @@ msgstr "ḥjm kẖṭ ạltrnymẗ"
 msgid "Download App"
 msgstr "tḥmyl ạltṭbyq"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "tsẖgẖyl ạlmwạlf"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ạ̉nt tstkẖdm hdẖạ ạltṭbyq ḥạlyạaⁿ fy mtṣfḥ wyb. mn ạlạ̉shl bktẖyr ạstkẖdạm ạltṭbyq ạlạ̉ṣly ạlmtạḥ mn ạlmtjr. hl tryd tnzylh ạlạn?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "krwmạtyky"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "ạlmrjʿ ạlktạby"
 msgid "Share Live Set"
 msgstr "msẖạrkẗ ạlmjmwʿẗ ạlmbạsẖrẗ"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "rfʿ drjẗ ạlṣwt ạlmrjʿyẗ"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "tqyym"
 msgid "Share"
 msgstr "msẖạrkẗ"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "tm rfḍ ạlwṣwl ạ̹ly̱ ạlmykrwfwn. ạsmḥ bạlwṣwl ạ̹ly̱ ạlmykrwfwn fy ạ̹ʿdạdạt ạlmtṣfḥ ạ̉w ạljhạz wḥạwl mrẗ ạ̉kẖrạ."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "gẖytạr"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "ḥsnạaⁿ"
@@ -927,6 +1024,10 @@ msgstr "tḍmyn ạlṣfḥẗ ạlạ̉mạmyẗ"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "ạlbḥtẖ bạlʿnwạn ạ̉w ạlʿbạrẗ ạ̉w rqm ạltrnymẗ"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "ạlạlẗ ạlmwsyqyẗ"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -17,6 +17,7 @@ export function get_analytics_path(pathname: string): string {
 
     if (pathname === '/settings') return '/page-settings';
     if (pathname === '/set-list') return '/page-set-list';
+    if (pathname === '/tuner') return '/page-tuner';
     if (/^\/set-view\/\d+$/.test(pathname)) return '/page-set-view';
     if (/^\/print-songbook\/\d+$/.test(pathname)) return '/page-print-songbook';
     if (pathname === '/add-song' || /^\/edit-song\/\d+$/.test(pathname)) return '/page-edit-textarea';

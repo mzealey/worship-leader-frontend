@@ -15,6 +15,10 @@ msgstr "Փակել դիտման ընտրանքները"
 msgid "A set from Worship Leader"
 msgstr "Ցանկ Worship Leader-ից"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Բարձրացնել տոնը"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Ֆայլը հաջողությամբ ներբեռնվեց"
@@ -35,6 +39,10 @@ msgstr "Հղումը չհաջողվեց պատճենել։ Սեղմեք Ctrl+C՝
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Ներառել Սուրբ Գրքի հղումները"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ուկուլելե"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Սոլ"
 msgid "Name"
 msgstr "Անուն"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Կարգավորված է"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Մեծացնել տառաչափը"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Փոխել երգերը"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Սպասում ենք միկրոֆոնի թույլտվությանը..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Հղումը պատճենվեց"
 msgid "Favourites Only"
 msgstr "Միայն ընտրյալները"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Դադարեցնել լարիչը"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Ցանկ"
@@ -298,6 +318,10 @@ msgstr "Բառեր և ակորդներ"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Ցուցադրել"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Բաս"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Ներառել թարգմանության աղբյուր հանդիսա�
 msgid "Most Recently Viewed By Me"
 msgstr "Վերջերս իմ դիտածները"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Ելակետային տոն"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Հասանելի է բնիկ հավելված"
@@ -362,6 +390,10 @@ msgstr "Ցանկեր"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Ցանկանո՞ւմ եք կիսվել ցանկի պատճենով, թե՞ կենդանի ցանկով, որը միայն դուք կարող եք փոխել և ավտոմատ կթարմացվի բոլորի մոտ, երբ փոփոխություններ կատարեք (եթե միացած եք ինտերնետին)։"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Չհաջողվեց միացնել միկրոֆոնը։ Խնդրում ենք փորձել կրկին։"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Թարգմանիչ"
 msgid "Print Songbook"
 msgstr "Տպել երգարանը"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Իջեցնել տոնը"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Մեծացնել ակորդների տառաչափը"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Ջութակ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Թարգմանություններ"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Դասավորություն՝ լռելյայն"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} ցենտ"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Փոքրացնել ակորդների տառաչափը"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և տեմպն երգերի ցանկում"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Լարիչ"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջի ստորին հատվածում կհայտնվի կարճ օգնության հաղորդագրություն։ Ամբողջ օգնությունը տեսնելու համար հպվեք հաղորդագրությանը։ Այս հաղորդագրություններն անջատելու համար գնացեք կարգավորումների էջ։"
@@ -479,6 +528,10 @@ msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջ
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Գրման տարին"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Նվազեցնել ելակետային տոնը"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Ամենաբարձր գնահատվածները"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Ավելացնե՞լ երգերի թարգմանությունները։"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Լարիչը պահանջում է վեբ զննարկիչ՝ միկրոֆոնի և ձայնի աջակցությամբ։"
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Էլ. փոստ"
 msgid "Include Translation Source Title"
 msgstr "Ներառել թարգմանության աղբյուրի վերնագիրը"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Վերսկսել լարիչը"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Փոքրացնել տառաչափը"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Գործիքային ձայնագրություններ"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Նվագեք մեկ նոտա։"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Վերբեռնել երգը"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Սխալ առաջացավ երգերի տվյալների բազաները ներբեռնելիս կամ տեղադրելիս։ Կամ սարքի հիշողությունը լցված է, կամ ինտերնետ կապի խնդիր կա։ Խնդրում ենք ստուգել և փորձել կրկին։"
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Այս սարքում միկրոֆոն չի հայտնաբերվել։"
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Պատճենել սխալի մանրամասները"
@@ -633,6 +702,10 @@ msgstr "Պատճենել սխալի մանրամասները"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Թարգմանություն չէ"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Պահեք ձեր գործիքը միկրոֆոնի մոտ և հերթով մեկական լար նվագեք։ Լավագույն արդյունքի համար ապահովեք լռություն սենյակում։"
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "Դո"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Այս երգն արդեն այս ցանկում է։ Հնարավոր չէ ավելացնել երկրորդ անգամ։"
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Միկրոֆոնն արդեն օգտագործվում է այլ հավելվածի կողմից։"
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Կապի սխալ"
@@ -787,9 +864,17 @@ msgstr "Երգի տառաչափ"
 msgid "Download App"
 msgstr "Ներբեռնել հավելվածը"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Սկսել լարիչը"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Այս պահին օգտագործում եք այս հավելվածը վեբ զննարկիչում։ Խանութից հասանելի բնիկ հավելվածը շատ ավելի հարմար է օգտագործել։ Ցանկանո՞ւմ եք ներբեռնել այն հիմա։"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Քրոմատիկ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Սուրբ Գրքի հղում"
 msgid "Share Live Set"
 msgstr "Կիսվել կենդանի ցանկով"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Բարձրացնել ելակետային տոնը"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Գնահատական"
 msgid "Share"
 msgstr "Կիսվել"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Միկրոֆոնին հասանելիությունը մերժվել է։ Թույլատրեք միկրոֆոնին հասանելիությունը ձեր զննարկիչի կամ սարքի կարգավորումներում և փորձեք կրկին։"
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Կիթառ"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "Լավ"
@@ -927,6 +1024,10 @@ msgstr "Ներառել տիտղոսաթերթը"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Որոնել ըստ վերնագրի, արտահայտության կամ երգի համարի"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Գործիք"
 
 #: src/i18n/messages.ts
 msgid "La"

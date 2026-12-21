@@ -15,6 +15,10 @@ msgstr "كۆرۈنۈش تاللانمىلىرىنى تاقاش"
 msgid "A set from Worship Leader"
 msgstr "مەدھىيە يېتەكچىدىن بىر توپلانما"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "ئاھاڭنى كۆتۈرۈش"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "ھۆججەت مۇۋەپپەقىيەتلىك چۈشۈرۈلدى"
@@ -35,6 +39,10 @@ msgstr "ئۇلانمىنى كۆچۈرگىلى بولمىدى - ھازىر كۆچ
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "مۇقەددەس كىتاپ ئاياتلىرىنى قوشۇش"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "ئۇكۇلېلې"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "سو"
 msgid "Name"
 msgstr "ئىسمى"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "ئاھاڭى توغرا"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "خەت رازمېرىنى چوڭايتىش"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "ناخشىلارنى ئالماشتۇرۇش"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "مىكروفون رۇخسىتى كۈتۈلمەكتە..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "ئۇلانما كۆچۈرۈلدى"
 msgid "Favourites Only"
 msgstr "پەقەت سۆيۈملۈكلەر"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "ئاھاڭ تەڭشىگۈچنى ۋاقىتلىق توختىتىش"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "ئىندېكس"
@@ -298,6 +318,10 @@ msgstr "سۆزلەر ۋە ئاككوردلار"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "كۆرسىتىش"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "باس گىتار"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "تەرجىمە مەنبە ناخشىلىرى ئىندېكسىنى قوش
 msgid "Most Recently Viewed By Me"
 msgstr "مەن ئەڭ يېقىندا كۆرگەن"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "پايدىلىنىش ئاھاڭى"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "ئۈسكۈنىڭىز ئۈچۈن يەرلىك ئەپ بار"
@@ -362,6 +390,10 @@ msgstr "توپلانمىلار"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "توپلانمىنىڭ نۇسخىسىنى ھەمبەھىرلەمسىز، ياكى پەقەت سىزلا ئۆزگەرتەلەيدىغان، سىز ئۆزگەرتكەندە (ئىنتېرنېتقا ئۇلانغان بولسا) ھەممە ئادەم ئۈچۈن ئاپتوماتىك يېڭىلىنىدىغان جانلىق توپلانمىنىمۇ؟"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "مىكروفوننى باشلىغىلى بولمىدى. قايتا سىناپ بېقىڭ."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "تەرجىمان"
 msgid "Print Songbook"
 msgstr "ناخشا كىتابىنى بېسىش"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "ئاھاڭنى چۈشۈرۈش"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "ئاككورد خەت رازمېرىنى چوڭايتىش"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "سكرىپكا"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "تەرجىمەلەر"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "تەرتىپلەش تەرتىپى: كۆڭۈلدىكى"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} سېنت"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "ئاككورد خەت رازمېرىنى كىچىكلىتىش"
 msgid "Show key, time signature and tempo in song list"
 msgstr "ناخشا تىزىملىكىدە كۈي، ۋاقىت ئۆلچىمى ۋە تىمپونى كۆرسىتىش"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "ئاھاڭ تەڭشىگۈچ"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز! ھەر بىر بەتتە ئېكرانىڭىزنىڭ ئاستىدا قىسقا بىر ياردەم ئۇچۇرى كۆرۈنىدۇ. تولۇق ياردەمنى كۆرۈش ئۈچۈن ئۇچۇرنى بېسىڭ. بۇ ئۇچۇرلارنى ئۆچۈرۈش ئۈچۈن تەڭشەكلەر بېتىگە بېرىڭ."
@@ -479,6 +528,10 @@ msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز! ھەر بى
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "يېزىلغان يىلى"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "پايدىلىنىش ئاھاڭىنى تۆۋەن چۈشۈرۈش"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "ئەڭ يۇقىرى دەرىجەدىكى"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "ناخشا تەرجىمىلىرىنى قوشامسىز؟"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "ئاھاڭ تەڭشىگۈچكە مىكروفون ۋە ئاۋازنى قوللايدىغان تور كۆرگۈچ كېرەك."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "ئېلخەت"
 msgid "Include Translation Source Title"
 msgstr "تەرجىمە مەنبىسى نامىنى قوشۇش"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "ئاھاڭ تەڭشىگۈچنى داۋاملاشتۇرۇش"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "خەت رازمېرىنى كىچىكلىتىش"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "ئەسۋاب مۇزىكىسى خاتىرىلىرى"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "بىر نوتا چېلىڭ"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "ناخشىنى يۈكلەڭ"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ناخشا ساندانلىرىنى چۈشۈرۈش ياكى قاچىلاشتا خاتالىق كۆرۈلدى. ئۈسكۈنىڭىزنىڭ ساقلاش بوشلۇقى توشۇپ قالغان ياكى ئىنتېرنېت ئۇلىنىشىڭىزدا مەسىلە بولۇشى مۇمكىن. تەكشۈرۈپ قايتا سىناپ بېقىڭ."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "بۇ ئۈسكۈنىدە مىكروفون تېپىلمىدى."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "خاتالىق تەپسىلاتلىرىنى كۆچۈرۈش"
@@ -633,6 +702,10 @@ msgstr "خاتالىق تەپسىلاتلىرىنى كۆچۈرۈش"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "تەرجىمە ئەمەس"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "چالغۇڭىزنى مىكروفونغا يېقىن تۇتۇپ، ھەر قېتىمدا بىر تارنى چېلىڭ. ئەڭ ياخشى نەتىجىگە ئېرىشىش ئۈچۈن خانىنى جىمجىت ساقلاڭ."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "دو"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "بۇ ناخشا بۇ توپلانمىدا ئاللىقاچان بار، ئىككىنچى قېتىم قوشقىلى بولمايدۇ."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "مىكروفون باشقا بىر ئەپ تەرىپىدىن ئىشلىتىلىۋاتىدۇ."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "ئۇلىنىش خاتالىقى"
@@ -787,9 +864,17 @@ msgstr "ناخشىنىڭ خەت رازمېرى"
 msgid "Download App"
 msgstr "ئەپ چۈشۈرۈش"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "ئاھاڭ تەڭشىگۈچنى باشلاش"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "سىز ھازىر بۇ ئەپنى تور كۆرگۈچتە ئىشلىتىۋاتىسىز. دۇكاندىن ئېلىشقا بولىدىغان يەرلىك ئەپنى ئىشلىتىش تېخىمۇ ئاسان. بۇنى ھازىر چۈشۈرەمسىز؟"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "خромаتىك"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "مۇقەددەس كىتاپ ئاياتى"
 msgid "Share Live Set"
 msgstr "جانلىق توپلانمىنى ھەمبەھىرلەش"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "پايدىلىنىش ئاھاڭىنى يۇقىرى كۆتۈرۈش"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "دەرىجە"
 msgid "Share"
 msgstr "ھەمبەھىرلەش"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "مىكروفونغا زىيارەت رەت قىلىندى. تور كۆرگۈچ ياكى ئۈسكۈنە تەڭشەكلىرىدە مىكروفونغا زىيارەت قىلىشقا رۇخسەت قىلىپ، قايتا سىناپ بېقىڭ."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "گىتار"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "بولىدۇ"
@@ -927,6 +1024,10 @@ msgstr "ئالدى بەتنى قوشۇش"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "نامى، سۆز بىرىكمىسى ياكى ناخشا نومۇرى بويىچە ئىزدەڭ"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "چالغۇ"
 
 #: src/i18n/messages.ts
 msgid "La"

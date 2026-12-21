@@ -15,6 +15,10 @@ msgstr "Görünüş seçimlərini bağla"
 msgid "A set from Worship Leader"
 msgstr "İlahi mahnılar proqramından mahnılar siyahısı"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Tonu qaldır"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Fayl uğurla yükləndi"
@@ -35,6 +39,10 @@ msgstr "Linki kopyalamaq alınmadı - indi kopyalamaq üçün Ctrl+C basın"
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Müqəddəs Kitab istinadlarını qoş"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ukulele"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Ad"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Ton düzgündür"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Şrift ölçüsünü artır"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Mahnıları dəyiş"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Mikrofon icazəsi gözlənilir..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Link kopyalandı"
 msgid "Favourites Only"
 msgstr "Yalnız seçilmişlər"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Akkordlaşdırıcıya fasilə ver"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "İndeks"
@@ -298,6 +318,10 @@ msgstr "Sözlər və akkordlar"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Təqdim et"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Bas"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Tərcümə mənbəyi olan mahnıların indeksini qoş"
 msgid "Most Recently Viewed By Me"
 msgstr "Ən son baxdıqlarım"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "İstinad tonu"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Yerli tətbiq mövcuddur"
@@ -362,6 +390,10 @@ msgstr "Siyahılar"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Siyahının nüsxəsini, yoxsa yalnız sizin dəyişiklik edə biləcəyiniz və dəyişiklik etdikdə hər kəs üçün avtomatik yenilənən canlı siyahını paylaşmaq istəyirsiniz (internetə qoşulmusunuzsa)?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Mikrofonu işə salmaq mümkün olmadı. Zəhmət olmasa yenidən cəhd edin."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Tərcüməçi"
 msgid "Print Songbook"
 msgstr "Mahnı kitabını çap et"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Tonu aşağı sal"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord şrift ölçüsünü artır"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Skripka"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Tərcümələr"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Sıralama qaydası: Standart"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} sent"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Akkord şrift ölçüsünü azalt"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Mahnı siyahısında tonallığı, takt ölçüsünü və tempi göstər"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Akkordlaşdırıcı"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "İlahi mahnılar (Worship Leader) proqramına xoş gəlmisiniz. Hər səhifədə ekranınızın aşağı hissəsində qısa kömək mesajı görünəcək. Tam köməyi görmək üçün mesaja toxunun. Bu mesajları söndürmək üçün ayarlar səhifəsinə keçin."
@@ -479,6 +528,10 @@ msgstr "İlahi mahnılar (Worship Leader) proqramına xoş gəlmisiniz. Hər sə
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Yazılma ili"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "İstinad tonunu azalt"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Reytinqə əsasən sıralamaq"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Mahnı tərcümələri əlavə edilsin?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Akkordlaşdırıcı üçün mikrofon və səs dəstəyi olan brauzer lazımdır."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "E-poçt"
 msgid "Include Translation Source Title"
 msgstr "Tərcümə mənbəyinin adını qoş"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Akkordlaşdırıcını davam etdir"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Şrift ölçüsünü azalt"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumental səsyazmalar"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Bir not çalın"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Mahnını yüklə"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Mahnı verilənlər bazalarını yükləmək və ya quraşdırmaq zamanı xəta baş verdi. Ya cihazınızda yer qalmayıb, ya da internet bağlantınızda problem var. Zəhmət olmasa yoxlayın və yenidən cəhd edin."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Bu cihazda mikrofon tapılmadı."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Xəta təfərrüatlarını kopyala"
@@ -633,6 +702,10 @@ msgstr "Xəta təfərrüatlarını kopyala"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Tərcümə deyil"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Alətinizi mikrofona yaxın tutun və hər dəfə bir sim çalın. Ən yaxşı nəticə üçün otağı sakit saxlayın."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "Do"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Bu mahnı artıq bu siyahıdadır. İkinci dəfə əlavə etmək mümkün deyil."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Mikrofon artıq başqa tətbiq tərəfindən istifadə olunur."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Əlaqə xətası"
@@ -787,9 +864,17 @@ msgstr "Mahnı şriftinin ölçüsü"
 msgid "Download App"
 msgstr "Proqramı yüklə"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Akkordlaşdırıcını başlat"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Hal-hazırda bu proqramı veb brauzerdə istifadə edirsiniz. Mağazada mövcud olan yerli tətbiqi istifadə etmək daha rahatdır. Bunu indi yükləmək istəyirsiniz?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Xromatik"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Müqəddəs Kitab istinadı"
 msgid "Share Live Set"
 msgstr "Canlı siyahını paylaş"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "İstinad tonunu artır"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Reytinq"
 msgid "Share"
 msgstr "Paylaş"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Mikrofona giriş rədd edildi. Brauzer və ya cihaz ayarlarında mikrofona icazə verin və yenidən cəhd edin."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Gitara"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "OK"
@@ -927,6 +1024,10 @@ msgstr "Ön səhifəni qoş"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Başlıq, ifadə və ya mahnı nömrəsinə görə axtar"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Alət"
 
 #: src/i18n/messages.ts
 msgid "La"

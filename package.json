@@ -68,6 +68,7 @@
     "comlink": "^4.4.2",
     "grapheme-splitter": "^1.0.4",
     "js-cookie": "^3.0.8",
+    "pitchy": "4.1.0",
     "preact": "^11.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

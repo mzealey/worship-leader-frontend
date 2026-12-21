@@ -15,6 +15,10 @@ msgstr "Fechar opções de exibição"
 msgid "A set from Worship Leader"
 msgstr "Uma lista de Worship Leader"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Subir o tom"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Arquivo baixado com sucesso"
@@ -35,6 +39,10 @@ msgstr "O link não pôde ser copiado - pressione Ctrl+C agora para copiá-lo"
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Incluir referências bíblicas"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ukulele"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Nome"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Afinado"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Aumentar tamanho da fonte"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Trocar músicas"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Aguardando permissão para usar o microfone..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Link copiado"
 msgid "Favourites Only"
 msgstr "Somente as favoritas"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Pausar afinador"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Índice"
@@ -298,6 +318,10 @@ msgstr "Letra e Acordes"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Presente"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Baixo"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Incluir índice das músicas de origem da tradução"
 msgid "Most Recently Viewed By Me"
 msgstr "Mais recentes vistas por mim"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Tom de referência"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Aplicativo nativo disponível"
@@ -362,6 +390,10 @@ msgstr "Listas"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Você quer compartilhar uma cópia da lista, ou uma lista ao vivo na qual só você pode fazer alterações e que será atualizada automaticamente para todos quando você fizer alterações (se estiver conectado à internet)?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Não foi possível iniciar o microfone. Tente novamente."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Tradutor"
 msgid "Print Songbook"
 msgstr "Imprimir livro de músicas"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Descer o tom"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Aumentar tamanho da fonte dos acordes"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Violino"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Traduções"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Ordem de classificação: Padrão"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} cents"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Diminuir tamanho da fonte dos acordes"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Mostrar tom, fórmula de compasso e andamento na lista de músicas"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Afinador"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Bem-vindo ao Worship Leader. Em cada página haverá uma pequena mensagem de ajuda na parte de baixo da sua tela. Para ver a ajuda completa, toque na mensagem. Para desativar essas mensagens, vá para a página Configurações."
@@ -479,6 +528,10 @@ msgstr "Bem-vindo ao Worship Leader. Em cada página haverá uma pequena mensage
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Ano de composição"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Diminuir tom de referência"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Com maior nota"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Adicionar traduções das músicas?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "O afinador precisa de um navegador com suporte a microfone e áudio."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Incluir título da fonte da tradução"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Retomar afinador"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Diminuir tamanho da fonte"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Gravações instrumentais"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Toque uma única nota"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Carregar música"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Houve um erro ao baixar ou instalar as bases de dados das músicas. Pode ser que seu dispositivo esteja sem memória ou sua internet esteja com algum problema. Por favor, tente novamente."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Nenhum microfone foi encontrado neste dispositivo."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Copiar detalhes do erro"
@@ -633,6 +702,10 @@ msgstr "Copiar detalhes do erro"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Não é uma tradução"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Segure o instrumento perto do microfone e toque uma corda por vez. Para melhores resultados, mantenha o ambiente silencioso."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "Dó"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Esta música já está em sua lista. Não pode ser adicionada novamente."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "O microfone já está sendo usado por outro aplicativo."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Erro de conexão"
@@ -787,9 +864,17 @@ msgstr "Tamanho da fonte das músicas"
 msgid "Download App"
 msgstr "Baixar aplicativo"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Iniciar afinador"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Atualmente você está utilizando este aplicativo em um navegador. É muito mais fácil utilizar o aplicativo disponível na loja. Você quer baixá-lo agora?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Cromático"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Referência bíblica"
 msgid "Share Live Set"
 msgstr "Compartilhar lista ao vivo"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Aumentar tom de referência"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Avaliação"
 msgid "Share"
 msgstr "Compartilhar"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "O acesso ao microfone foi negado. Permita o acesso ao microfone nas configurações do navegador ou do dispositivo e tente novamente."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Guitarra"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "OK"
@@ -927,6 +1024,10 @@ msgstr "Incluir página de capa"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Procurar por título, frase ou número da música"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Instrumento"
 
 #: src/i18n/messages.ts
 msgid "La"

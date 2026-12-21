@@ -15,6 +15,10 @@ msgstr "Гьөрүнтү сеченеклерини капат"
 msgid "A set from Worship Leader"
 msgstr "Тапънма ЬОндери тарафъндан ьонерилен бир листе"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Тизлештир"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Дося башаръйла индирилди"
@@ -35,6 +39,10 @@ msgstr "Балантъ копяланамадъ - лютфен копялама�
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Кутсал Китап реферанслар дахил ет"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Укулеле"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Сол"
 msgid "Name"
 msgstr "Исим"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Акортлу"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Язъ бойутуну бюйют"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Илахилери деиштир"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Микрофон изни бекленийор..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Балантъ копяландъ"
 msgid "Favourites Only"
 msgstr "Садедже Фавори Илахилерим"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Акорт алетини дураклат"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Ендекс"
@@ -298,6 +318,10 @@ msgstr "Сьозлер ве Акорлар"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Сунуджу Моду"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Бас"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Орижинал илахилерин ендекси екле"
 msgid "Most Recently Viewed By Me"
 msgstr "Ен Сон Гьорюнтюледиим"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Реферанс перде"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Уйгулама вар"
@@ -362,6 +390,10 @@ msgstr "Листелерим"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Листейи джанлъ вея копя оларак пайлашмак истер мисин? Джанлъ оларак пайлашърсанъз, ялнъзджа сенин тарафъндан деиштирилебилир ве отоматикман тюм гюнджеллемелер херкес иле пайлашъладжак (интернет балантъсъ варса)."
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Микрофон башлатъламадъ. Лютфен текрар денейин."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Чевирмен"
 msgid "Print Songbook"
 msgstr "Илахи Китабънъ Яздър"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Песлештир"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Акор язъ бойутуну бюйют"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Кеман"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Чевирилер"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Съра: Нормал"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} сент"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Акор язъ бойутуну кючюлт"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Анахтар, заманлама ве темпо илахи листесинде янсът"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Акорт алети"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Тапънма ЬОндери ситемизе Хош гелдиниз.  Сайфаларън алтънда къса бир ярдъм месажъ булунмакта. Там месажъ гьормек ичин месаж иконуна докунун. Бу месажъ капатмак ичин Аярлар сайфасъна гидиниз."
@@ -479,6 +528,10 @@ msgstr "Тапънма ЬОндери ситемизе Хош гелдиниз. 
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Язълдъъ Йъл"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Реферанс пердейи азалт"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Ен Беенилен илахилер"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Чевирилери дахил ет?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Акорт алети ичин микрофон ве сес дестекли бир тарайъджъ герекир."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Е-поста"
 msgid "Include Translation Source Title"
 msgstr "Орижинал илахи башлък дахил ет"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Акорт алетини девам еттир"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Язъ бойутуну кючюлт"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Енстрюмантал Кайътлар"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Тек бир нота чалън"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Илахи Йюкле"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Илахи веритабанънъ индирме вея курма сърасънда бир хата олушту. Интернет балантънъз да бир съкънтъ олушту вея джихазънъзън йетерли деполама йери мевджут деил. Лютфен контрол един ве текрар денейин."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Бу джихазда микрофон булунамадъ."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Хата Айрынтыларыны Копяла"
@@ -633,6 +702,10 @@ msgstr "Хата Айрынтыларыны Копяла"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Чевири Деил"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Енстрюманънъзъ микрофона йакън тутун ве хер сеферинде бир тели чалън. Ен ийи сонучлар ичин одайъ сессиз тутун."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "До"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Бу илахи затен листеде мевджуттур. Икинджи бир дефа екленемез."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Микрофон башка бир уйгулама тарафъндан кулланълъйор."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Балантъ Хатасъ"
@@ -787,9 +864,17 @@ msgstr "Илахи язъ бойуту"
 msgid "Download App"
 msgstr "Уйгуламайъ Индир"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Акорт алетини башлат"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Бу уйгулама шимди веб тарайъджъсънда кулланмактасънъз, ама уйгулама оларак да индиребилирсиниз. Шимди уйгулама индирилсин ми?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Кроматик"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Кутсал Китап реферансъ"
 msgid "Share Live Set"
 msgstr "Джанлъ Листейи Пайлаш"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Реферанс пердейи артър"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Деерлендирме"
 msgid "Share"
 msgstr "Пайлаш"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Микрофон еришими реддедилди. Тарайъджъ вея джихаз аярларънъздан микрофон еришимине изин верин ве текрар денейин."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Гитар"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "Тамам"
@@ -927,6 +1024,10 @@ msgstr "ЬОн Сайфайъ Дахил Ет"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Башлък, джюмле вея нумара иле арайънъз."
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Енстрюман"
 
 #: src/i18n/messages.ts
 msgid "La"

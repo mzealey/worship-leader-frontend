@@ -117,6 +117,9 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <TopButton to="/set-list" startIcon={<Icon.Set />}>
                                     {t`Set List`}
                                 </TopButton>
+                                <TopButton to="/tuner" startIcon={<Icon.Tuner />}>
+                                    {t`Tuner`}
+                                </TopButton>
                                 <TopButton to="/settings" startIcon={<Icon.Settings />}>
                                     {t`Settings`}
                                 </TopButton>
@@ -139,15 +142,15 @@ export function PagesContainer({ children }: PagesContainerProps) {
                     <nav className="mobile-bottom-nav">
                         <Theme section="Bottom">
                             <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-bottom-buttons">
-                                <BottomButton to="/" title={t`Song list`} icon={Icon.List} />
                                 <BottomButton to="/set-list" title={t`Set List`} icon={Icon.Set} />
+                                <BottomButton to="/tuner" title={t`Tuner`} icon={Icon.Tuner} />
                                 <BottomButton to="/" title="Home" scaleSize={1.6} icon={Icon.Logo} />
-                                <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
                                 <BottomButton
                                     to={lastButtonHandler?.to || '/add-song'}
                                     title={lastButtonHandler ? lastButtonHandler.title() : t`Submit New Song`}
                                     icon={lastButtonHandler?.icon || Icon.NewSong}
                                 />
+                                <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
                             </ButtonGroup>
                         </Theme>
                     </nav>

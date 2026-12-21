@@ -15,6 +15,10 @@ msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ بْگِرَه"
 msgid "A set from Worship Leader"
 msgstr "كومَكِه ژْه رِڤَبَرا پَرَستْنِه"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "دَنگ بْلْند بْكَه"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "دوسیَه سَركَتي هاتَه داخْستْن"
@@ -35,6 +39,10 @@ msgstr "لینک نایِه كوپي كْرْن - نْها Ctrl+C بْتَپْس
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "رَفَرَنسِن كْتِبا پیروز زِدَه بْكَه"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "ئوكولێلێ"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "سول"
 msgid "Name"
 msgstr "ناڤ"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "دَنگ راست هَ"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "لاڤْژان بْگۇهَرینَه"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "لْه بَندا دَستوورا میكروفونێ..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "لینک هات كوپي كْرْن"
 msgid "Favourites Only"
 msgstr "یِن بْژارَه بْه تَنِه"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "توونَرێ راوەستینە"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "نْمینوك"
@@ -298,6 +318,10 @@ msgstr "پَیڤ أوو كورد"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "رابَركْرْن"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "باس"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "نْمینوكا لاڤْژِن چاڤكانیا وَرگَرِه زِد
 msgid "Most Recently Viewed By Me"
 msgstr "لاڤْژِن كۇ ڤِه داوْیِه ژْه آلْیِه مْن ڤَه هاتْنَه دیتْن"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "دَنگێ رَفَرَنسێ"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "آپپا خوَه‌جيهي بَردَست هَ"
@@ -362,6 +390,10 @@ msgstr "كومان"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "تۇ دْخوازي كوپْیَكِه ژْه ڤِه كومِه پارڤَه بْكي، یان ژي كومَكِه زْندي یِه بْه تَنِه تۇ دْكاري بْگۇهْریني أوو وِه ژْه خوَه بَرِه ژْه بو هَركَسي دْن بِه سَروَخت كْرْن وَختا كۇ تۇ تيه گۇهارتْنان چِبْكي (گَر تۇ بْه اْنتَرنَت ڤَه گْرِدایي بي)؟"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "میكروفون نایِه دَستپێكْرْن. ژْه كَرَما خوَه دیسا هَول بْكَه."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "وَرگَرڤان"
 msgid "Print Songbook"
 msgstr "پْرتووكا لاڤْژان چاپ بْكَه"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "دَنگ نْزْم بْكَه"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "قَبارَیا تیپِن كوردان زێدَه بْكَه"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "كَمان"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "وَرگَر"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "رِزشِوَه: ستاندارد"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} سِنت"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "قَبارَیا تیپِن كوردان كێم بْكَه"
 msgid "Show key, time signature and tempo in song list"
 msgstr "كَي، إيمزَیا دَمِه أوو تَمپو دْه لْستَیا لاڤْژان دَه خۇیا بْكَه"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "توونَر"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "تۇ بْه خِر هاتي رِڤَبَرا پَرَستْنِه. لْه هَر رووپَلِه پَیامَك آلیكارییا كورت لْه بْنِه أكرانا تَه خۇیا دْبَه. ژْه بو دیتنا آلیكارییا تَمام، پَیامِه بْتَپْسینَه. ژْه بو كۇ أڤ پَیام بێن گرتن، هَرَه رووپَلا أیاركْرْنَن."
@@ -479,6 +528,10 @@ msgstr "تۇ بْه خِر هاتي رِڤَبَرا پَرَستْنِه. لْ�
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "سالا نْڤیساندْنِه"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "دَنگێ رَفَرَنسێ كێم بْكَه"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "یِن هَري بْنْرخ"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "وَرگَرِن لاڤْژان لِه زِدَه بْكي؟"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "توونَر گَروكَكِه هَوجَه دْكَه كۇ میكروفون أوو دَنگ پْشتگیری بْكَه."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "أماْل"
 msgid "Include Translation Source Title"
 msgstr "سَرناڤا چاڤكانیا وَرگَرِه زِدَه بْكَه"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "توونَرێ بْدومینَه"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "مَه‌زناهییا تیپان كێم بْكَه"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "ریكوردِن آلاڤِن مووزیكي"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "تَنێ نوتَكێ بْلْیزَه"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "لاڤْژَكِه بار بْكَه"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "دْه داخْستْن آن سازكْرْنا آگاهیدانكِن لاڤْژان دَه خَلَتي چِبْو. آن جِهێ ئامێرێ تَه قَدیایَه یان ژی پْرْسگیرێك بْه پَیوَندْییا اْنتَرنَتِه رَه هَیَه. ژْه كَرَما خوَه كَنْترول بْكَه أوو دیسا هَول بْدَه."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "لْه ڤِه ئامێرێ میكروفون نَهاتَه دیتْن."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "هوورگيليێن چەوتیێ كوپي بْكَه"
@@ -633,6 +702,10 @@ msgstr "هوورگيليێن چەوتیێ كوپي بْكَه"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "نَه وَرگَراندي"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "آموورا خوَه نێزیكی میكروفونێ بْگِرَه أوو هَر جارێ تێلَكێ بْلْیزَه. ژْه بو ئَنجامێن هَري باش، ئۆدَیێ بێدَنگ بْهێلَه."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "دو"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "أڤ لاڤْژ بَرِه دْه ڤِه كومِه دَه یَه. جارَكَه دْن نایِه لِزِدَكْرْن."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "میكروفون جْخوَه ژْه آلْیِه آپپَكِه دْن ڤَه تِه بْكارانین."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "خَلَتي دْه پَیوَندْیِه دَه"
@@ -787,9 +864,17 @@ msgstr "قَبارَیا تیپِن لاڤْژان"
 msgid "Download App"
 msgstr "آپپ داخَه"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "توونَرێ دَست پێ بْكَه"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "تۇ نْها ڤِه آپپِه دْه گَروكَكِه مالپَرِه دَه بْكار تینی. بْكارانینا آپپا خوَه‌جيهي یا كۇ لْه فرۆشگەهێ بَردَست هَ پْر هێسانتر هَ. تۇ دْخوازي نْها وێ داخَه؟"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "كروماتیك"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "رَفَرَنسا كْتِبا پیروز"
 msgid "Share Live Set"
 msgstr "كوما زْندي پارڤَه بْكَه"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "دَنگێ رَفَرَنسێ زێدَه بْكَه"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "نْرخاندْن"
 msgid "Share"
 msgstr "پارڤَه بْكَه"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "گِهیشتنا میكروفونێ هاتَه رَد كْرْن. دْه أیاركْرْنێن گَروك آن ئامێرا خوَه دَه دَستوورا گِهیشتنا میكروفونێ بْدَه أوو دیسا هَول بْكَه."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "گیتار"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "باش"
@@ -927,6 +1024,10 @@ msgstr "رووپَلا پِشیِه زِدَه بْكَه"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "لْه گوري سَرناڤ، هَڤوك آن هَژمارا لاڤْژِه بْگَرَه"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "آموورا مووزیكێ"
 
 #: src/i18n/messages.ts
 msgid "La"

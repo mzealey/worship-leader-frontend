@@ -15,6 +15,10 @@ msgstr "Zavřít možnosti zobrazení"
 msgid "A set from Worship Leader"
 msgstr "Sestava z aplikace Worship Leader"
 
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Zvýšit tón"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Soubor byl úspěšně stažen."
@@ -35,6 +39,10 @@ msgstr "Odkaz se nepodařilo zkopírovat – stiskněte nyní Ctrl+C pro jeho zk
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Zahrnout odkazy na biblické texty"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ukulele"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
@@ -149,6 +157,10 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Název"
 
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "V ladu"
+
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -179,6 +191,10 @@ msgstr "Zvětšit velikost písma"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Vyměnit písně"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Čekání na povolení mikrofonu..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -287,6 +303,10 @@ msgstr "Odkaz byl zkopírován"
 msgid "Favourites Only"
 msgstr "Pouze oblíbené"
 
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Pozastavit ladičku"
+
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Rejstřík"
@@ -298,6 +318,10 @@ msgstr "Texty a akordy"
 #: src/component/songinfo-other.tsx
 msgid "Present"
 msgstr "Prezentovat"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Baskytara"
 
 #: src/page/set-view.tsx
 msgid "Sort"
@@ -338,6 +362,10 @@ msgstr "Zahrnout rejstřík zdrojových písní překladů"
 msgid "Most Recently Viewed By Me"
 msgstr "Naposledy zobrazené mnou"
 
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Referenční tón"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "K dispozici je nativní aplikace"
@@ -362,6 +390,10 @@ msgstr "Sestavy"
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
 msgstr "Chcete sdílet kopii sestavy, nebo živou sestavu, kterou můžete měnit jen vy a která se všem automaticky aktualizuje, když v ní provedete změny (pokud jste připojeni k internetu)?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Mikrofon se nepodařilo spustit. Zkuste to prosím znovu."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -449,10 +481,18 @@ msgstr "Překladatel"
 msgid "Print Songbook"
 msgstr "Tisknout zpěvník"
 
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Snížit tón"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Zvětšit velikost písma akordů"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Housle"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Translations"
@@ -461,6 +501,10 @@ msgstr "Překlady"
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Řazení: výchozí"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} centů"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -471,6 +515,11 @@ msgstr "Zmenšit velikost písma akordů"
 msgid "Show key, time signature and tempo in song list"
 msgstr "Zobrazovat tóninu, taktové označení a tempo v seznamu písní"
 
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Ladička"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader). Na každé stránce se ve spodní části obrazovky zobrazí krátká nápověda. Chcete-li zobrazit celou nápovědu, klepněte na zprávu. Chcete-li tyto nápovědy vypnout, přejděte do nastavení."
@@ -479,6 +528,10 @@ msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader). Na každé stránce
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
 msgstr "Rok vzniku"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Snížit referenční tón"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -504,6 +557,10 @@ msgstr "Nejlépe hodnocené"
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
 msgstr "Přidat překlady písní?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Ladička vyžaduje prohlížeč s podporou mikrofonu a zvuku."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -563,6 +620,10 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Zahrnout název zdrojové písně překladu"
 
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Obnovit ladičku"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -587,6 +648,10 @@ msgstr "Zmenšit velikost písma"
 #: src/component/songinfo-sidebar.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumentální nahrávky"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Zahrajte jednu notu"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
@@ -626,6 +691,10 @@ msgstr "Odeslat píseň"
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Při stahování nebo instalaci databází písní došlo k chybě. Buď se ve vašem zařízení nedostává místa, nebo máte problém s připojením k internetu. Zkontrolujte to prosím a zkuste to znovu."
 
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "V tomto zařízení nebyl nalezen mikrofon."
+
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
 msgstr "Zkopírovat podrobnosti chyby"
@@ -633,6 +702,10 @@ msgstr "Zkopírovat podrobnosti chyby"
 #: src/component/search-filters.tsx
 msgid "Not a translation"
 msgstr "Není překladem"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Držte nástroj blízko mikrofonu a brnkejte vždy jen po jedné struně. Pro nejlepší výsledek udržujte místnost v tichu."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -752,6 +825,10 @@ msgstr "Do"
 msgid "This song is already in this set. Can't add a second time."
 msgstr "Tato píseň je už v této sestavě. Nelze ji přidat podruhé."
 
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Mikrofon již používá jiná aplikace."
+
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
 msgstr "Chyba připojení"
@@ -787,9 +864,17 @@ msgstr "Velikost písma písní"
 msgid "Download App"
 msgstr "Stáhnout aplikaci"
 
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Spustit ladičku"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Aktuálně používáte tuto aplikaci ve webovém prohlížeči. Používání nativní aplikace dostupné v obchodě je mnohem jednodušší. Chcete si ji nyní stáhnout?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Chromatická"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -896,6 +981,10 @@ msgstr "Odkaz na biblický text"
 msgid "Share Live Set"
 msgstr "Sdílet živou sestavu"
 
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Zvýšit referenční tón"
+
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Close"
@@ -912,6 +1001,14 @@ msgstr "Hodnocení"
 msgid "Share"
 msgstr "Sdílet"
 
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Přístup k mikrofonu byl zamítnut. Povolte přístup k mikrofonu v nastavení prohlížeče nebo zařízení a zkuste to znovu."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Kytara"
+
 #: src/component/alert.tsx
 msgid "OK"
 msgstr "OK"
@@ -927,6 +1024,10 @@ msgstr "Zahrnout titulní stránku"
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
 msgstr "Hledat podle názvu, fráze nebo čísla písně"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Nástroj"
 
 #: src/i18n/messages.ts
 msgid "La"
