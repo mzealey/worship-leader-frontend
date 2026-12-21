@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Хош ҝəлмишсиниз!"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "ЈоуТубе"
 
@@ -734,6 +735,7 @@ msgstr "Мəтн вə аккордлары ҝөстəр"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Видео"
 
@@ -987,6 +989,7 @@ msgstr "Истинад тонуну артыр"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Бағла"
 

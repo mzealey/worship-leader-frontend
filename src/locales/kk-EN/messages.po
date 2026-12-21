@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Qosh keldińiz!"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -734,6 +735,7 @@ msgstr "Sózder men akkordtardy kórsetý"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Beıne jazba"
 
@@ -987,6 +989,7 @@ msgstr "Etalondyq dybys biiktigin joǵarylatý"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Jabý"
 

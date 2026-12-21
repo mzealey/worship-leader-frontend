@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Vítejte"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -734,6 +735,7 @@ msgstr "Ukázat texty a akordy"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Videa"
 
@@ -987,6 +989,7 @@ msgstr "Zvýšit referenční tón"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Zavřít"
 

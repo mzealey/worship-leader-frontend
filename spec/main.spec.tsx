@@ -45,6 +45,9 @@ async function loadMain({ wait_for_render = true }: { wait_for_render?: boolean 
     vi.doMock('../src/component/notification', () => ({
         NotificationWidget: () => <div data-testid="notifications" />,
     }));
+    vi.doMock('../src/component/youtube-player', () => ({
+        YouTubeMiniPlayer: () => <div data-testid="youtube-mini-player" />,
+    }));
     vi.doMock('../src/component/theme', () => ({
         ThemeApp: ({ children }: any) => <div data-testid="theme-app">{children}</div>,
     }));
@@ -134,6 +137,7 @@ describe('main entry point', () => {
         expect(screen.getByTestId('theme-app')).toBeInTheDocument();
         expect(screen.getByTestId('error-boundary')).toBeInTheDocument();
         expect(screen.getByTestId('app')).toBeInTheDocument();
+        expect(screen.getByTestId('youtube-mini-player')).toBeInTheDocument();
         expect(screen.getByTestId('notifications')).toBeInTheDocument();
     });
 

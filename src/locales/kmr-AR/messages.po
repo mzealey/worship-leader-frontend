@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "تۇ بْه خِر هاتي"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "یوۇتۇبَه"
 
@@ -734,6 +735,7 @@ msgstr "پَیڤ أوو كورد خۇیا بْكَه"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "ڤیدیو"
 
@@ -987,6 +989,7 @@ msgstr "دَنگێ رَفَرَنسێ زێدَه بْكَه"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "بْگِرَه"
 

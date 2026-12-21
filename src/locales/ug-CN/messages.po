@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "قارشى ئالىمىز"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -734,6 +735,7 @@ msgstr "سۆزلەر ۋە ئاككوردلارنى كۆرسىتىش"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "سىنلار"
 
@@ -987,6 +989,7 @@ msgstr "پايدىلىنىش ئاھاڭىنى يۇقىرى كۆتۈرۈش"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "تاقاش"
 

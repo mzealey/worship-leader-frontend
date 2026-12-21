@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "ạ̉hlạ bkm"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "ywtywb"
 
@@ -734,6 +735,7 @@ msgstr "ạẓhr ạlklmạt wạlkwrdạt"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "fydywhạt"
 
@@ -987,6 +989,7 @@ msgstr "rfʿ drjẗ ạlṣwt ạlmrjʿyẗ"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "ạlgẖlạq"
 

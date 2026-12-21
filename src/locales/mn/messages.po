@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Тавтай морилно уу"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -734,6 +735,7 @@ msgstr "Үг, аккорд харуулах"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Видео"
 
@@ -987,6 +989,7 @@ msgstr "Жишиг өнгийг нэмэгдүүлэх"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Хаах"
 

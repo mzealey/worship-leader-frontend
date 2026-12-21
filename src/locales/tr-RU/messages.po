@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Хош Гелдиниз"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "Йоутубе"
 
@@ -734,6 +735,7 @@ msgstr "Сьоз ве Акорларъ Гьостер"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Видеолар"
 
@@ -987,6 +989,7 @@ msgstr "Реферанс пердейи артър"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Капат"
 

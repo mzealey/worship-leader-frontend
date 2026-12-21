@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { IconButton, Slider } from '@mui/material';
 import clsx from 'clsx';
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { create } from 'zustand';
+import { useActivePlayer } from '../active-player';
 import { file_feedback } from '../feedback';
 import { get_downloaded_file, is_local_url_allowed } from '../file-download-utils';
 
@@ -17,15 +17,6 @@ import * as Icon from './icons';
 interface ExtendedHTMLAudioElement extends HTMLAudioElement {
     _start_position?: number;
 }
-
-interface ActivePlayer {
-    activeFileId: number | undefined;
-    setActiveFileId: (fileId?: number) => void;
-}
-const useActivePlayer = create<ActivePlayer>((set) => ({
-    activeFileId: undefined,
-    setActiveFileId: (fileId?: number) => set({ activeFileId: fileId }),
-}));
 
 // Correct way for reading the file locally (when the file://
 // url doesnt work as per wkwebview, although not sure if this

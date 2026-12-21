@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Üdvözlet"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -734,6 +735,7 @@ msgstr "Váltás dalszöveg és akkord nézetre"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Videók"
 
@@ -987,6 +989,7 @@ msgstr "Referencia hangmagasság növelése"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Bezárás"
 

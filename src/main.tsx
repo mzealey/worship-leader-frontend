@@ -11,6 +11,7 @@ import { App } from './component/app';
 import { ErrorBoundary } from './component/error-boundary';
 import { NotificationWidget } from './component/notification';
 import { ThemeApp } from './component/theme';
+import { YouTubeMiniPlayer } from './component/youtube-player';
 import { cordova_setup } from './cordova-setup';
 import { init_db } from './db-init';
 import { get_presentation } from './dual-present';
@@ -109,6 +110,7 @@ function Root() {
                 <ErrorBoundary>
                     <App />
                 </ErrorBoundary>
+                <YouTubeMiniPlayer />
                 <NotificationWidget />
             </ThemeApp>
         </I18nProvider>

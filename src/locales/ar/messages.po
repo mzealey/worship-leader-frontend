@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "أهلا بكم"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "يوتيوب"
 
@@ -734,6 +735,7 @@ msgstr "إظهار الكلمات والكوردات"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "فيديوهات"
 
@@ -987,6 +989,7 @@ msgstr "رفع درجة الصوت المرجعية"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "إغلاق"
 

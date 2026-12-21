@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Добре дошли"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -734,6 +735,7 @@ msgstr "Покажи текста и акордите"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Видеа"
 
@@ -987,6 +989,7 @@ msgstr "Увеличи референтния тон"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Затвори"
 

@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Xoş gəlmişsiniz!"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -734,6 +735,7 @@ msgstr "Sözləri və akkordları göstər"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Videolar"
 
@@ -987,6 +989,7 @@ msgstr "İstinad tonunu artır"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Bağla"
 

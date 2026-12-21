@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "قوش كەلىڭىزدەر!"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -734,6 +735,7 @@ msgstr "ىردىن سۅزدۅرۉن جانا اققورددورۇن كۅرسۅت
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "ۆيدېولور"
 
@@ -987,6 +989,7 @@ msgstr "ەتالوندۇق ۉن بىيىكتىگىن جوعورۇلاتۇۇ"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "جاپۇۇ"
 

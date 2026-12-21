@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Willkommen"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -734,6 +735,7 @@ msgstr "Text und Akkorde anzeigen"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Videos"
 
@@ -987,6 +989,7 @@ msgstr "Referenztonhöhe erhöhen"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Schließen"
 

@@ -19,6 +19,7 @@ let setFavouriteMock: ReturnType<typeof vi.fn>;
 let setRatingMock: ReturnType<typeof vi.fn>;
 let fileFeedbackMock: ReturnType<typeof vi.fn>;
 let songFeedbackMock: ReturnType<typeof vi.fn>;
+let openYoutubeVideoMock: ReturnType<typeof vi.fn>;
 let tryWindowOpenMock: ReturnType<typeof vi.fn>;
 let setFilterSourceMock: ReturnType<typeof vi.fn>;
 let setSearchTextMock: ReturnType<typeof vi.fn>;
@@ -56,6 +57,7 @@ async function loadSidebar() {
     });
     fileFeedbackMock = vi.fn();
     songFeedbackMock = vi.fn();
+    openYoutubeVideoMock = vi.fn();
     tryWindowOpenMock = vi.fn();
     setFilterSourceMock = vi.fn();
     setSearchTextMock = vi.fn();
@@ -109,6 +111,9 @@ async function loadSidebar() {
     }));
     vi.doMock('../../src/component/audio-player', () => ({
         AudioPlayer: ({ song, file }: any) => <div data-testid={`audio-${file.type}-${song.id}-${file.id ?? 'noid'}`} data-path={file.path ?? ''} />,
+    }));
+    vi.doMock('../../src/component/youtube-player', () => ({
+        open_youtube_video: openYoutubeVideoMock,
     }));
     vi.doMock('../../src/component/basic', () => ({
         DropDownIcon: ({ collapsed }: any) => <div data-testid="dropdown-icon" data-collapsed={collapsed ? '1' : '0'} />,
@@ -350,9 +355,10 @@ describe('songinfo-sidebar extended', () => {
 
         const videos = screen.getAllByText('Youtube');
         expect(videos).toHaveLength(1);
-        expect(videos[0].closest('a')).toHaveAttribute('href', 'https://youtube.com/watch?v=yt123');
+        expect(videos[0].closest('a')).toBeNull();
         fireEvent.click(videos[0]);
-        expect(fileFeedbackMock).toHaveBeenCalledWith('watch', 1, 30);
+        expect(openYoutubeVideoMock).toHaveBeenCalledWith(expect.objectContaining({ id: 1 }), expect.objectContaining({ id: 30 }), 'yt123');
+        expect(fileFeedbackMock).not.toHaveBeenCalledWith('watch', 1, 30);
         expect(songFeedbackMock).toHaveBeenCalledWith('download', 1);
         expect(update_refs).toHaveBeenCalledWith('details', expect.anything());
         expect(update_refs).toHaveBeenCalledWith('music', expect.anything());

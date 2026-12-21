@@ -27,6 +27,7 @@ import type { TransposeDetails } from '../transpose-details';
 import { get_youtube_id } from '../util';
 import * as Icon from './icons';
 import { SongListLink, TextDirection } from './song-list';
+import { open_youtube_video } from './youtube-player';
 
 const rating_event = eventSocket.add_queue('rating', 500);
 
@@ -260,18 +261,13 @@ const SheetMusicSection = ({ items }: { items: SheetMusicItem[] }) => {
 };
 
 const VideoSection = ({ items }: { items: VideoSectionItem[] }) => {
-    // change this watch stat when we have inline watching
     return items.map((v) => (
         <Button
-            component="a"
             key={v.file.id ?? `${v.file.type}-${v.song.id}`}
-            target="_blank"
-            href={`https://youtube.com/watch?v=${v.youtube_id}`}
-            rel="noopener noreferrer"
             title={t`Youtube`}
             onClick={() => {
-                file_feedback('watch', v.song.id, v.file.id);
                 song_feedback('download', v.song.id);
+                open_youtube_video(v.song, v.file, v.youtube_id);
             }}
         >
             {t`Youtube`}

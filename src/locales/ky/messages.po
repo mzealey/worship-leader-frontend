@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Кош келиңиздер!"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -734,6 +735,7 @@ msgstr "Ырдын сөздөрүн жана аккорддорун көрсөт
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Видеолор"
 
@@ -987,6 +989,7 @@ msgstr "Эталондук үн бийиктигин жогорулатуу"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Жабуу"
 

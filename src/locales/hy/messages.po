@@ -133,6 +133,7 @@ msgid "Welcome"
 msgstr "Բարի գալուստ"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -734,6 +735,7 @@ msgstr "Ցույց տալ երգի բառերը և ակորդները"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
 msgid "Videos"
 msgstr "Տեսանյութեր"
 
@@ -987,6 +989,7 @@ msgstr "Բարձրացնել ելակետային տոնը"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
 msgid "Close"
 msgstr "Փակել"
 
