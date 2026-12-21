@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { setup_local_backend } from './helpers/local-backend';
 
 /**
  * SQLite WASM Database Tests
@@ -13,6 +14,8 @@ const PERF_MULTIPLIER = Number(process.env.PERF_TIMEOUT_MULTIPLIER) || 2;
 
 test.describe('SQLite WASM Database', () => {
     test.beforeEach(async ({ page }) => {
+        await setup_local_backend(page);
+
         // TODO: Get this from playwright itself
         await page.goto('http://localhost:9123/');
 
