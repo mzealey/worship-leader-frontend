@@ -12,9 +12,7 @@ let updateSetDbOrder: ReturnType<typeof vi.fn>;
 let generateShareLink: ReturnType<typeof vi.fn>;
 let dndProps: any;
 let setDbUpdateCallback: (() => void) | undefined;
-let dbChangeCallback: (() => void) | undefined;
 let dbType: string;
-let dbAvailableReject: boolean;
 let shareSet: any;
 
 const baseSet = {
@@ -31,14 +29,12 @@ function createSong(id: number, title = `Song ${id}`) {
     return { id, title, lang: 'en', songxml: '<verse>x</verse>' } as any;
 }
 
-async function loadSetView(options: { dbAvailableReject?: boolean } = {}) {
+async function loadSetView() {
     vi.resetModules();
     vi.clearAllMocks();
     dbType = 'offline';
-    dbAvailableReject = !!options.dbAvailableReject;
     dndProps = undefined;
     setDbUpdateCallback = undefined;
-    dbChangeCallback = undefined;
     shareSet = { ...baseSet };
     getSetSongsMock = vi.fn(() => [{ song_id: 10 }, { song_id: 20 }]);
     getSongsDetailsMock = vi.fn(async () => [createSong(20), createSong(10)]);
@@ -50,13 +46,8 @@ async function loadSetView(options: { dbAvailableReject?: boolean } = {}) {
     vi.doMock('../../src/i18n', createI18nMock);
     vi.doMock('../../src/db', () => ({
         DB: Promise.resolve({ get_songs: getSongsDetailsMock }),
-        DB_AVAILABLE: dbAvailableReject ? Promise.reject(new Error('no db')) : Promise.resolve({ type: () => dbType }),
-        on_db_change: {
-            subscribe: vi.fn((cb: () => void) => {
-                dbChangeCallback = cb;
-                return { unsubscribe: vi.fn() };
-            }),
-        },
+        DB_AVAILABLE: Promise.resolve({ type: () => dbType }),
+        on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
     }));
     vi.doMock('../../src/set-db', () => ({
         SET_DB: {
@@ -185,12 +176,12 @@ describe('PageSetView extended', () => {
         document.getElementById('dnd-drag-prevents-clicks')?.remove();
     });
 
-    it('renders live sets with the live title and without print when offline', async () => {
+    it('renders live sets with the live title and print button when online', async () => {
         dbType = 'online';
         shareSet = { ...baseSet, live: 1 };
         renderPage();
         expect(await screen.findByTestId('title')).toHaveTextContent('Live Set: My Set');
-        expect(screen.queryByText('Print Songbook')).toBeNull();
+        expect(screen.getByText('Print Songbook')).toBeInTheDocument();
     });
 
     it('sorts songs according to the set order and handles non-live share dialog', async () => {
@@ -230,14 +221,21 @@ describe('PageSetView extended', () => {
         expect(await screen.findByTestId('print-page')).toBeInTheDocument();
     });
 
-    it('hides print when DB_AVAILABLE rejects', async () => {
-        await loadSetView({ dbAvailableReject: true });
-        renderPage();
-        await screen.findByText('Share');
-        expect(screen.queryByText('Print Songbook')).toBeNull();
+    it('shows print without waiting for DB_AVAILABLE to resolve', async () => {
+        vi.doMock('../../src/db', () => ({
+            DB: Promise.resolve({ get_songs: getSongsDetailsMock }),
+            DB_AVAILABLE: new Promise(() => {}),
+            on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+        }));
+        vi.resetModules();
+        const mod = await import('../../src/page/set-view');
+        const PendingPage = mod.PageSetView;
+        renderPage(<PendingPage set_id={1} />);
+        expect(await screen.findByText('Print Songbook')).toBeInTheDocument();
+        expect(screen.getByText('Share')).toBeInTheDocument();
     });
 
-    it('does not update print availability after unmount', async () => {
+    it('does not throw when unmounted before DB_AVAILABLE resolves', async () => {
         let resolveDb!: (value: any) => void;
         const pending = new Promise((resolve) => {
             resolveDb = resolve;
@@ -255,17 +253,6 @@ describe('PageSetView extended', () => {
         resolveDb({ type: () => 'offline' });
         await Promise.resolve();
         expect(view.container).toBeEmptyDOMElement();
-    });
-
-    it('re-checks print availability when the database changes', async () => {
-        renderPage();
-        await screen.findByText('Print Songbook');
-
-        dbType = 'online';
-        act(() => {
-            dbChangeCallback?.();
-        });
-        await waitFor(() => expect(screen.queryByText('Print Songbook')).toBeNull());
     });
 
     it('deletes songs from the set when not read-only', async () => {

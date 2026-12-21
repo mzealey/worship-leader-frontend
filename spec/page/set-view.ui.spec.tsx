@@ -161,11 +161,11 @@ describe('PageSetView', () => {
         expect(screen.getByText('unknown song')).toBeInTheDocument();
     });
 
-    it('hides the print songbook button when using the online database', async () => {
+    it('shows the print songbook button when using the online database', async () => {
         dbType = 'online';
         renderWithRouter(<PageSetView set_id={1} />);
 
-        await screen.findByText('Share');
-        expect(screen.queryByText('Print Songbook')).toBeNull();
+        expect(await screen.findByText('Print Songbook')).toBeInTheDocument();
+        expect(screen.getByText('Share')).toBeInTheDocument();
     });
 });

@@ -11,7 +11,7 @@ import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { SongListLink } from '../component/song-list';
 import { TopBar } from '../component/top-bar';
-import { DB, DB_AVAILABLE, on_db_change } from '../db';
+import { DB } from '../db';
 
 import { on_set_db_update, SET_DB, type SetEntry } from '../set-db';
 import { generate_set_share_link } from '../set-utils';
@@ -129,7 +129,6 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
     const [set, setSet] = useState<SetEntry | null>(null);
     const [shareSetDialog, setShareSetDialog] = useState<boolean>(false);
     const [shareSetLink, setShareSetLink] = useState<string | null>(null);
-    const [canPrint, setCanPrint] = useState<boolean>(false);
 
     const do_update = useCallback(
         async (show_loading: boolean) => {
@@ -176,24 +175,6 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
             subscription.unsubscribe();
         };
     }, [set_id, do_update]);
-
-    useEffect(() => {
-        let cancelled = false;
-        const checkDbType = () => {
-            DB_AVAILABLE.then((db) => {
-                if (!cancelled) setCanPrint(db.type() === 'offline');
-            }).catch(() => {
-                if (!cancelled) setCanPrint(false);
-            });
-        };
-        checkDbType();
-        const subscription = on_db_change.subscribe(checkDbType);
-
-        return () => {
-            cancelled = true;
-            subscription.unsubscribe();
-        };
-    }, []);
 
     const shareSet = () => {
         if (!set) return;
@@ -242,11 +223,9 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
                 documentTitle={set.name}
                 title={(set.live ? t`Live Set` : t`Set`) + ': ' + set.name}
             >
-                {canPrint ? (
-                    <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
-                        {t`Print Songbook`}
-                    </ImageButton>
-                ) : null}
+                <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
+                    {t`Print Songbook`}
+                </ImageButton>
                 <ImageButton icon={Icon.Share} onClick={shareSet}>
                     {t`Share`}
                 </ImageButton>
