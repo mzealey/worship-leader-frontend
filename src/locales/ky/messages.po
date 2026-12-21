@@ -313,6 +313,10 @@ msgstr "Жаңы ыр тапшыруу"
 msgid "Theme"
 msgstr "Тема"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Бардык аккорддордун басуусун жогоруда көрсөтсүнбү?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Ыр китебинде колдонула турган тил"

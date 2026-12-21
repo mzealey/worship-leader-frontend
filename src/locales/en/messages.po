@@ -313,6 +313,10 @@ msgstr "Submit New Song"
 msgid "Theme"
 msgstr "Theme"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Show all chord fingerings at the top?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Language to use for text in the songbook"

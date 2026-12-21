@@ -313,6 +313,10 @@ msgstr "Jańa ándi qosý"
 msgid "Theme"
 msgstr "Taqyryp"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Barlyq akkordtardyń barmaqtyq nusqasyn joǵaryda kórsetý me?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Án jınaǵyndaǵy mátin úshin qoldanylatyn til"

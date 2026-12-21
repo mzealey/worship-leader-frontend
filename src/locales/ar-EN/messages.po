@@ -313,6 +313,10 @@ msgstr "ạ̉ḍf trnymẗ jdydẗ"
 msgid "Theme"
 msgstr "ạlmẓhr"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "ạẓhr jmyʿ ạ̉ṣạbʿ ạlkwrdạt fī ạlạʿlạ?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "ạllgẖẗ ạlmstkẖdmẗ lnṣ ktạb ạltrạnym"

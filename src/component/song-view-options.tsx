@@ -53,7 +53,7 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
     };
 
     const resetViewOptions = () => {
-        resetSettings(['song-zoom', 'chord-font-size', 'chord-color', 'display-chords', 'show-fingering', 'use-h-notation', 'use-solfege']);
+        resetSettings(['song-zoom', 'chord-font-size', 'chord-color', 'display-chords', 'show-fingering', 'show-chord-sheet', 'use-h-notation', 'use-solfege']);
     };
 
     const paperStyle = isMobile ? { maxHeight: `calc(70vh - ${pagePaddingBottom}px)` } : { top: pagePaddingTop, bottom: pagePaddingBottom, height: 'auto' };
@@ -140,6 +140,7 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
                 {displayChords ? (
                     <>
                         <ViewOptionSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} />
+                        <ViewOptionSwitch setting="show-chord-sheet" label={t`Show all chord fingerings at the top?`} />
                         <ViewOptionSwitch setting="use-h-notation" label={t`Chords in German/Russian notation (H instead of B)?`} />
                         <ViewOptionSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} />
 

@@ -19,6 +19,7 @@ describe('SongViewOptions', () => {
             'chord-color': '#000000',
             'display-chords': true,
             'show-fingering': false,
+            'show-chord-sheet': false,
             'use-h-notation': false,
             'use-solfege': false,
             sidebyside: false,
@@ -62,6 +63,7 @@ describe('SongViewOptions', () => {
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
@@ -131,6 +133,9 @@ describe('SongViewOptions', () => {
         await user.click(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' }));
         expect(settingSetters['show-fingering']).toHaveBeenCalledWith(true);
 
+        await user.click(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' }));
+        expect(settingSetters['show-chord-sheet']).toHaveBeenCalledWith(true);
+
         await user.click(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' }));
         expect(settingSetters['use-h-notation']).toHaveBeenCalledWith(true);
 
@@ -143,6 +148,7 @@ describe('SongViewOptions', () => {
         renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
 
         expect(screen.queryByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeNull();
+        expect(screen.queryByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeNull();
         expect(screen.queryByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeNull();
         expect(screen.queryByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeNull();
         expect(screen.queryByText(/Chord colour/)).toBeNull();
@@ -170,6 +176,7 @@ describe('SongViewOptions', () => {
             'chord-color',
             'display-chords',
             'show-fingering',
+            'show-chord-sheet',
             'use-h-notation',
             'use-solfege',
         ]);

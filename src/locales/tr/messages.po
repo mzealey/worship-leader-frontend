@@ -313,6 +313,10 @@ msgstr "Yeni İlahi Gönder"
 msgid "Theme"
 msgstr "Tema"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Tüm akor parmak pozisyonlarını yukarıda göster?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "İlahi kitabındaki metinler için kullanılacak dil"

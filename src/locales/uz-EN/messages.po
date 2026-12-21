@@ -313,6 +313,10 @@ msgstr "Yangi qo'shiqni yuborish"
 msgid "Theme"
 msgstr "Mavzu"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Barcha akkord barmoqlarini yuqorida ko'rsatilsinmi?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Qo'shiq kitobidagi matn tili"

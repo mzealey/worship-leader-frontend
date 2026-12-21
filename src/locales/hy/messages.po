@@ -313,6 +313,10 @@ msgstr "Ուղարկել նոր երգ"
 msgid "Theme"
 msgstr "Թեմա"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Ցույց տա՞լ բոլոր ակորդների մատների դիրքերը վերևում։"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Երգարանի տեքստի լեզուն"

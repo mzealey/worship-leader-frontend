@@ -313,6 +313,10 @@ msgstr "لاڤْژَكِه نوو بْشینَه"
 msgid "Theme"
 msgstr "تَما"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "هَمِه جْهِن تْلْیِن كوردان لِ سەرِ دْیار بْكَه؟"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "زْمانِه كۇ ژْه بو نْڤیسِه دْه پْرتووكا لاڤْژان دَه وَرَه بْكارانین"

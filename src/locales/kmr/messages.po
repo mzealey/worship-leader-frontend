@@ -313,6 +313,10 @@ msgstr "Lavijekê Nû Bişîne"
 msgid "Theme"
 msgstr "Tema"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Hemû cihên tiliyên kordan li jorê diyar bike?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Zimanê ku ji bo nivîsê di pirtûka lavijan de were bikaranîn"

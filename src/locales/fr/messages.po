@@ -313,6 +313,10 @@ msgstr "Proposer un nouveau chant"
 msgid "Theme"
 msgstr "Thème"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Afficher tous les doigtés des accords en haut ?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Langue à utiliser pour le texte du recueil de chants"

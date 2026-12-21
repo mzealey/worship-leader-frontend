@@ -1,0 +1,63 @@
+// Chord fingering sheet shown at the top of a song
+
+.chord-sheet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px 12px;
+    margin: 8px 0 12px;
+}
+
+.chord-sheet-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.chord-sheet-name {
+    font-weight: bold;
+    font-size: 0.9em;
+    line-height: 1.2;
+}
+
+.chord-sheet-diagram {
+    display: block;
+    line-height: 0;
+    max-width: 100%;
+}
+
+.chord-sheet-diagram-cycle {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border-radius: 4px;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+}
+
+.chord-sheet-diagram-canvas {
+    line-height: 0;
+
+    canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+@media only print {
+    .chord-sheet {
+        gap: 6px 10px;
+        margin: 6px 0 10px;
+    }
+}

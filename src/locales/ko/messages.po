@@ -313,6 +313,10 @@ msgstr "새 찬양 제출"
 msgid "Theme"
 msgstr "테마"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "상단에 모든 코드 운지법 표시?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "찬양집 본문에 사용할 언어"

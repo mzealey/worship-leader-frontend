@@ -44,6 +44,7 @@ async function loadDisplay() {
         'observe-copyright': false,
         'use-h-notation': false,
         'use-solfege': false,
+        'show-chord-sheet': false,
     };
     rtlValue = false;
     newChordImpl = (chord) => chord;
@@ -106,6 +107,18 @@ async function loadDisplay() {
                 <button data-testid="popup-enter" onClick={onMouseEnter} />
                 <button data-testid="popup-leave" onClick={onMouseLeave} />
             </div>
+        ),
+    }));
+    vi.doMock('../../src/component/chord-sheet', () => ({
+        ChordSheet: ({ song, transpose, chordColor, useHNotation, useSolfege }: any) => (
+            <div
+                data-testid="chord-sheet"
+                data-song={song?.id ?? ''}
+                data-transpose={transpose ? '1' : '0'}
+                data-color={chordColor}
+                data-h={useHNotation ? '1' : '0'}
+                data-solfege={useSolfege ? '1' : '0'}
+            />
         ),
     }));
 
@@ -338,5 +351,42 @@ describe('SongXMLDisplay extended', () => {
         newChordImpl = () => 'H';
         const { container } = renderWithProviders(<SongXMLDisplay song={baseSong} transpose={transposeInstance as any} />);
         expect((container.querySelector('.chord-inner') as HTMLElement).textContent).toBe('\u202DB');
+    });
+
+    it('does not show the chord fingering sheet by default', () => {
+        const { container } = renderWithProviders(<SongXMLDisplay song={baseSong} />);
+        expect(container.querySelector('[data-testid="chord-sheet"]')).toBeNull();
+    });
+
+    it('shows the chord fingering sheet above the song when enabled, including for print', () => {
+        settings['show-chord-sheet'] = true;
+        settings['use-h-notation'] = true;
+        settings['use-solfege'] = true;
+        const { container } = renderWithProviders(<SongXMLDisplay song={baseSong} transpose={transposeInstance as any} is_printing />);
+
+        const sheet = container.querySelector('[data-testid="chord-sheet"]') as HTMLElement;
+        const songxml = container.querySelector('.songxml') as HTMLElement;
+        expect(sheet).toBeInTheDocument();
+        expect(sheet.nextElementSibling).toBe(songxml.parentElement);
+        expect(sheet).toHaveAttribute('data-song', '1');
+        expect(sheet).toHaveAttribute('data-transpose', '1');
+        expect(sheet).toHaveAttribute('data-color', '#ff0000');
+        expect(sheet).toHaveAttribute('data-h', '1');
+        expect(sheet).toHaveAttribute('data-solfege', '1');
+    });
+
+    it('does not show the chord fingering sheet in presentation/cast or without chords', () => {
+        settings['show-chord-sheet'] = true;
+        const presentation = renderWithProviders(<SongXMLDisplay song={baseSong} in_presentation />);
+        expect(presentation.container.querySelector('[data-testid="chord-sheet"]')).toBeNull();
+        presentation.unmount();
+
+        const noChords = renderWithProviders(<SongXMLDisplay song={baseSong} no_chords />);
+        expect(noChords.container.querySelector('[data-testid="chord-sheet"]')).toBeNull();
+        noChords.unmount();
+
+        settings['display-chords'] = false;
+        const hiddenChords = renderWithProviders(<SongXMLDisplay song={baseSong} />);
+        expect(hiddenChords.container.querySelector('[data-testid="chord-sheet"]')).toBeNull();
     });
 });

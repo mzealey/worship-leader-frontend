@@ -313,6 +313,10 @@ msgstr "Йени Илахи Йюкле"
 msgid "Theme"
 msgstr "Тема"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Тюм акор пармак позиционларънъ юкаръда гьостер?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Илахи китабънда ханги дил кулланайъм"

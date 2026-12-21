@@ -313,6 +313,10 @@ msgstr "Јени маһны јүклəмəк"
 msgid "Theme"
 msgstr "Мөвзу"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Бүтүн аккордларын бармаг дүзүмләри јухарыда ҝөстәрилсин?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Маһны китабында мəтн үчүн истифадə олунаҹаг дил"

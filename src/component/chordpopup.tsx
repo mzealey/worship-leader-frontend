@@ -4,13 +4,8 @@ import { Box, Button, ButtonBase, IconButton, Paper, Popper, Typography } from '
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ABC } from '../abc2svg';
 import { Chord } from '../chord';
-import { fetch_json } from '../util';
+import { load_chord_data, normalize_chord_name, type ChordDictionary } from '../chord-fingerings';
 import * as Icon from './icons';
-
-type ChordFingerings = string[];
-type ChordDictionary = Record<string, ChordFingerings>;
-
-let _chord_data: Promise<ChordDictionary> | undefined;
 
 interface ChordPopupProps extends Omit<PaperProps, 'children'> {
     selected_chord: {
@@ -29,10 +24,7 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
     const fingeringRef = useRef<string | undefined>(undefined);
 
     useEffect(() => {
-        if (!_chord_data) {
-            _chord_data = fetch_json<ChordDictionary>('chords.json');
-        }
-        _chord_data.then((chord_data) => setChordData(chord_data));
+        load_chord_data().then((chord_data) => setChordData(chord_data));
 
         return () => {
             if (abcRef.current) {
@@ -96,12 +88,7 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
 
     if (!chordData) return null;
 
-    const chord = selected_chord.chord
-        .toLowerCase()
-        .replace(/h/g, 'b')
-        .replace(/&/g, 'b') // flats
-        .replace(/min?/, 'm') // Eg Amin or Ami are the same as Am
-        .replace(/[()\s.]/g, ''); // kill useless chars too
+    const chord = normalize_chord_name(selected_chord.chord);
 
     const fingerings = chordData[chord];
     if (!fingerings || fingerings.length === 0) {

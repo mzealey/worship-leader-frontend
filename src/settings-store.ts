@@ -58,6 +58,7 @@ export interface Settings {
     'display-lyrics': boolean;
     'hide-toolbar-btn': boolean;
     'observe-copyright': boolean;
+    'show-chord-sheet': boolean;
     'show-fingering': boolean;
     'show-key-in-list'?: boolean;
     'song-zoom': number;
@@ -76,6 +77,7 @@ const default_settings: Settings = {
     'display-lyrics': true,
     'hide-toolbar-btn': false,
     'observe-copyright': BUILD_TYPE == 'www' ? false : true,
+    'show-chord-sheet': false,
     'show-fingering': true,
     'song-zoom': SONG_ZOOM_DEFAULT,
     'use-h-notation': undefined,

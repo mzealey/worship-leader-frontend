@@ -313,6 +313,10 @@ msgstr "Odeslat novou píseň"
 msgid "Theme"
 msgstr "Téma"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Zobrazit všechny prstoklady akordů nahoře?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Jazyk textu ve zpěvníku"

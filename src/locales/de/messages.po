@@ -313,6 +313,10 @@ msgstr "Neuen Song einreichen"
 msgid "Theme"
 msgstr "Thema"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Alle Akkord-Griffbilder oben anzeigen?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Sprache für den Text im Liederbuch"

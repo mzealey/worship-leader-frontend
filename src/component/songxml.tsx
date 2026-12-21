@@ -14,6 +14,7 @@ import { format_html_chords, songxml_to_divs } from '../songxml-util';
 import { Transpose } from '../transpose';
 import type { TransposeDetails } from '../transpose-details';
 import { is_rtl, is_vertical_lang } from '../util';
+import { ChordSheet } from './chord-sheet';
 import { ChordPopup } from './chordpopup';
 
 interface SelectedChord {
@@ -102,6 +103,7 @@ export interface SongXMLDisplayProps {
 export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, transpose, no_chords, in_presentation }: SongXMLDisplayProps) => {
     const [display_chords] = useSetting('display-chords');
     const [show_fingering] = useSetting('show-fingering');
+    const [show_chord_sheet] = useSetting('show-chord-sheet');
     const [setting_zoom] = useSetting('song-zoom');
     const [chord_font_size] = useSetting('chord-font-size');
     const [chord_color] = useSetting('chord-color');
@@ -327,6 +329,10 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
 
     return (
         <Fragment>
+            {show_chord_sheet && !in_presentation && show_chords && song ? (
+                <ChordSheet song={song} transpose={transpose} chordColor={chord_color} useHNotation={!!use_h_notation} useSolfege={use_solfege} />
+            ) : null}
+
             {/* Nest divs so that language can provide a font adjustment followed by the zoom setting */}
             <SongXMLContent
                 content={content}

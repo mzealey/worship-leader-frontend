@@ -313,6 +313,10 @@ msgstr "يېڭى ناخشا يوللاش"
 msgid "Theme"
 msgstr "تېما"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "بارلىق ئاككورد بارماق ئورۇنلىرىنى ئۈستىدە كۆرسىتىش؟"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "ناخشا كىتابىدىكى تېكىست ئۈچۈن ئىشلىتىلىدىغان تىل"

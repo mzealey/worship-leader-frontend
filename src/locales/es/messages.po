@@ -313,6 +313,10 @@ msgstr "Enviar Canción Nueva"
 msgid "Theme"
 msgstr "Tema"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "¿Mostrar todas las digitaciones de acordes arriba?"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Idioma del texto en el cancionero"

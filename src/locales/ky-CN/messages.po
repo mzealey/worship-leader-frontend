@@ -313,6 +313,10 @@ msgstr "جاڭى ىر تاپشىرۇۇ"
 msgid "Theme"
 msgstr "تەما"
 
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "باردىق اققورددوردۇن قانتئپ باسۇۇسۇن جوعورۇدا كۅرسۅتۉلسۉنبۉ؟"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "ىر كىتەبىندە قولدونۇلا تۇرعان تىل"
