@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { setup_local_backend } from './helpers/local-backend';
 
 declare global {
     interface Window {
@@ -11,7 +12,8 @@ declare global {
  *
  * These tests verify the overall database functionality through the CommonDB interface.
  * Tests are run against both OnlineDB and SQLite implementations to ensure response parity.
- * No mocking is used - we test through the actual application interface.
+ * The network requests are served from local fixtures so the tests are deterministic and
+ * don't depend on the live production server being reachable from CI.
  */
 
 // Helper to initialize database without waiting for population
@@ -85,6 +87,7 @@ for (const { name, type } of dbTypes) {
     test.describe(`${name} - Database Integration`, () => {
         test('comprehensive database functionality test', async ({ page }) => {
             test.setTimeout(120000); // 2 minutes for database population
+            await setup_local_backend(page);
             await page.goto('http://localhost:9123/');
             await page.waitForLoadState('networkidle');
 
@@ -254,6 +257,7 @@ for (const { name, type } of dbTypes) {
 // Additional tests that compare behavior between database types
 test.describe('Database Parity Tests', () => {
     test.beforeEach(async ({ page }) => {
+        await setup_local_backend(page);
         await page.goto('http://localhost:9123/');
         await page.waitForLoadState('networkidle');
     });
