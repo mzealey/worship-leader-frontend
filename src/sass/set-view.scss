@@ -31,3 +31,32 @@
         display: none !important;
     }
 }
+
+#dialog-set-import-export {
+    .ui-content {
+        padding-bottom: 8px;
+    }
+
+    #button-set-import {
+        margin-bottom: 0;
+    }
+
+    #set-import-drop-zone {
+        &.drag-over {
+            outline: 2px dashed #3388cc;
+            outline-offset: 4px;
+        }
+    }
+
+    .set-import-export-status {
+        margin: 8px 0 0;
+
+        &.error {
+            color: #a00;
+        }
+
+        &:empty {
+            display: none;
+        }
+    }
+}

@@ -367,6 +367,38 @@
             </div>
         </div>
 
+        <div data-role="page" id="dialog-set-import-export" data-localize-title="import_export">
+            <div data-role="header" data-theme="b" class="full-width">
+                <h1 data-localize="import_export"></h1>
+            </div>
+            <div class="ui-content">
+                <div class="content-primary">
+                    <p data-localize="export_sets_help"></p>
+                    <a id="button-set-export" class="ui-btn ui-btn-icon-left ui-icon-download ui-btn-b" data-localize="export_sets"></a>
+                    <hr />
+                    <div id="set-import-drop-zone">
+                        <p data-localize="import_sets_help"></p>
+                        <input type="file" id="set-import-file" accept=".json,application/json" data-role="none" style="display: none" />
+                        <a id="button-set-import" class="ui-btn ui-btn-icon-left ui-icon-upload" data-localize="import_sets"></a>
+                    </div>
+                    <p id="set-import-export-status" class="set-import-export-status"></p>
+                </div>
+            </div>
+        </div>
+
+        <div data-role="page" id="dialog-set-import-success" data-localize-title="import_success_title">
+            <div data-role="header" data-theme="b" class="full-width">
+                <h1 data-localize="import_success_title"></h1>
+            </div>
+            <div class="ui-content">
+                <div class="content-primary">
+                    <p id="set-import-success-sets"></p>
+                    <p id="set-import-success-favourites"></p>
+                    <a id="button-set-import-continue" class="ui-btn ui-btn-icon-left ui-icon-check ui-btn-b" data-localize="continue"></a>
+                </div>
+            </div>
+        </div>
+
         <div data-role="page" id="page-print-songbook" data-localize-title="print-songbook">
             <div data-role="header" data-position="fixed" data-tap-toggle="false" data-theme="b">
                 <a class="ui-btn-left ui-btn ui-btn-inline ui-btn-icon-left ui-icon-back" data-rel="back" data-localize="back"></a>
@@ -481,7 +513,12 @@
                 <a class="ui-btn-left ui-btn ui-btn-inline ui-btn-icon-left ui-icon-search nosplitview" href="#page-list" data-localize="songlist"></a>
                 <a class="ui-btn-left ui-btn ui-btn-inline ui-btn-icon-left ui-icon-search widescreen-only-btn" href="#songinfo" data-localize="songlist"></a>
                 <h1 data-localize="sets"></h1>
-                <a href="#page-settings" data-localize="settings" class="ui-btn-right ui-btn ui-btn-inline ui-btn-icon-left ui-icon-gear"></a>
+                <a
+                    href="#dialog-set-import-export"
+                    data-rel="dialog"
+                    data-localize="import_export"
+                    class="ui-btn-right ui-btn ui-btn-inline ui-btn-icon-left ui-icon-action"
+                ></a>
             </div>
 
             <div class="ui-content">

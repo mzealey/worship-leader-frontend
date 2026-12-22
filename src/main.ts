@@ -35,6 +35,7 @@ import { init_db_langs } from './page/db-langs';
 import { init_dbload_failed } from './page/dbload-failed';
 import { init_present_dialog } from './page/dialog-present';
 import { init_dialog_set_delete } from './page/dialog-set-delete';
+import { init_dialog_set_import_export } from './page/dialog-set-import-export';
 import { init_dialog_set_rename } from './page/dialog-set-rename';
 import { init_dialog_set_share } from './page/dialog-set-share';
 import { init_edit_page } from './page/edit';
@@ -86,6 +87,7 @@ function main_setup() {
         init_add_to_set,
         init_set_list,
         init_dialog_set_delete,
+        init_dialog_set_import_export,
         init_dialog_set_share,
         init_page_print_songbook,
         init_present_dialog,

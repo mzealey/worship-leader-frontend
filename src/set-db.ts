@@ -35,6 +35,114 @@ export interface SetEntry {
     total?: number;
 }
 
+export interface ExportedSet {
+    uuid: string;
+    name: string;
+    create: number;
+    update?: number;
+    songs: SetSong[];
+    live?: IntBool;
+    shared_live?: IntBool;
+    ro?: IntBool;
+}
+
+export interface SetExportFile {
+    version: 1;
+    sets: ExportedSet[];
+}
+
+export interface ImportSetsResult {
+    added: number;
+    updated: number;
+    skipped: number;
+}
+
+function is_object(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function parse_export_timestamp(value: unknown): number | undefined {
+    if (value === undefined || value === null) return undefined;
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) throw new Error('Invalid set timestamp');
+    return value;
+}
+
+function parse_export_flag(value: unknown): IntBool | undefined {
+    return value === 1 || value === true ? 1 : undefined;
+}
+
+function parse_exported_song(raw: unknown): SetSong {
+    if (!is_object(raw)) throw new Error('Invalid song in sets file');
+
+    const raw_song_id = raw.song_id;
+    const song_id = typeof raw_song_id === 'number' ? raw_song_id : typeof raw_song_id === 'string' && raw_song_id.trim() !== '' ? Number(raw_song_id) : NaN;
+    if (!Number.isInteger(song_id) || song_id <= 0) throw new Error('Invalid song id in sets file');
+
+    const song: SetSong = { song_id };
+
+    if (raw.song_key !== undefined && raw.song_key !== null) {
+        if (typeof raw.song_key !== 'string' && typeof raw.song_key !== 'number') throw new Error('Invalid song key in sets file');
+        song.song_key = raw.song_key;
+    }
+
+    if (raw.capo !== undefined && raw.capo !== null && raw.capo !== '') {
+        const capo = typeof raw.capo === 'number' ? raw.capo : typeof raw.capo === 'string' && raw.capo.trim() !== '' ? Number(raw.capo) : NaN;
+        if (!Number.isFinite(capo)) throw new Error('Invalid song capo in sets file');
+        song.capo = capo;
+    }
+
+    return song;
+}
+
+function parse_export_file(data: unknown): ExportedSet[] {
+    if (!is_object(data)) throw new Error('Invalid sets file');
+    if (data.version !== 1) throw new Error('Unsupported sets file version');
+    if (!Array.isArray(data.sets)) throw new Error('Invalid sets file');
+
+    const seen_uuids = new Set<string>();
+
+    return data.sets.map((raw) => {
+        if (!is_object(raw)) throw new Error('Invalid set in sets file');
+
+        const uuid = raw.uuid;
+        if (typeof uuid !== 'string' || !uuid) throw new Error('Invalid set uuid');
+        if (seen_uuids.has(uuid)) throw new Error('Duplicate set uuid');
+        seen_uuids.add(uuid);
+
+        const name = raw.name;
+        if (typeof name !== 'string') throw new Error('Invalid set name');
+
+        const raw_songs = raw.songs ?? [];
+        if (!Array.isArray(raw_songs)) throw new Error('Invalid songs in sets file');
+
+        const seen_song_ids = new Set<number>();
+        const songs = raw_songs.map((raw_song) => {
+            const song = parse_exported_song(raw_song);
+            if (seen_song_ids.has(song.song_id)) throw new Error('Duplicate song in set');
+            seen_song_ids.add(song.song_id);
+            return song;
+        });
+
+        const entry: ExportedSet = {
+            uuid,
+            name,
+            create: parse_export_timestamp(raw.create) ?? 0,
+            songs,
+        };
+
+        const update = parse_export_timestamp(raw.update);
+        if (update !== undefined) entry.update = update;
+        const live = parse_export_flag(raw.live);
+        if (live !== undefined) entry.live = live;
+        const shared_live = parse_export_flag(raw.shared_live);
+        if (shared_live !== undefined) entry.shared_live = shared_live;
+        const ro = parse_export_flag(raw.ro);
+        if (ro !== undefined) entry.ro = ro;
+
+        return entry;
+    });
+}
+
 interface SetDBData {
     max_id: number;
     sets: Record<number, SetEntry>;
@@ -292,6 +400,87 @@ export class SetDB {
             .map((set) => ({ ...set, total: set.songs.length }));
 
         return ret;
+    }
+
+    export_sets(): SetExportFile {
+        const sets = Object.values(this._data.sets)
+            .filter((set) => !set.deleted)
+            .sort((a, b) => (b.update ?? b.create) - (a.update ?? a.create))
+            .map((set) => {
+                const entry: ExportedSet = {
+                    uuid: set.uuid,
+                    name: set.name,
+                    create: set.create,
+                    songs: set.songs.map((song) => {
+                        const exported_song: SetSong = { song_id: song.song_id };
+                        if (song.song_key !== undefined) exported_song.song_key = song.song_key;
+                        if (song.capo !== undefined) exported_song.capo = song.capo;
+                        return exported_song;
+                    }),
+                };
+
+                if (set.update !== undefined) entry.update = set.update;
+                if (set.live) entry.live = 1;
+                if (set.shared_live) entry.shared_live = 1;
+                if (set.ro) entry.ro = 1;
+
+                return entry;
+            });
+
+        return { version: 1, sets };
+    }
+
+    async import_sets(data: unknown): Promise<ImportSetsResult> {
+        const entries = parse_export_file(data).sort((a, b) => (a.update ?? a.create) - (b.update ?? b.create));
+        const result: ImportSetsResult = { added: 0, updated: 0, skipped: 0 };
+
+        entries.forEach((entry) => {
+            const existing = this._get_set_by_uuid(entry.uuid);
+
+            if (existing && !existing.deleted) {
+                if (existing.ro) {
+                    result.skipped++;
+                    return;
+                }
+
+                const existing_ts = existing.update ?? existing.create;
+                const imported_ts = entry.update ?? entry.create;
+                if (imported_ts <= existing_ts) {
+                    result.skipped++;
+                    return;
+                }
+
+                existing.name = entry.name;
+                existing.songs = entry.songs.map((song) => ({ ...song }));
+                if (entry.shared_live) existing.shared_live = 1;
+                this._set_changed(existing);
+                result.updated++;
+                return;
+            }
+
+            const set = this._create_set(
+                entry.name,
+                entry.uuid,
+                0,
+                entry.songs.map((song) => ({ ...song })),
+            );
+            if (entry.create) set.create = entry.create;
+            if (entry.update !== undefined) set.update = entry.update;
+            if (entry.live) set.live = 1;
+            if (entry.ro) set.ro = 1;
+            if (entry.shared_live) set.shared_live = 1;
+
+            if (set.ro) {
+                this._save_sets();
+                if (set.live) this._add_watcher(set.uuid, set.id);
+            } else {
+                this._set_changed(set);
+            }
+
+            result.added++;
+        });
+
+        return result;
     }
 
     // Throws if not found
