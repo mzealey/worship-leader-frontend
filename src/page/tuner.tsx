@@ -7,7 +7,7 @@ import * as Icon from '../component/icons';
 import { TopBar } from '../component/top-bar';
 import { TunerGauge } from '../component/tuner-gauge';
 import { get_tuner_instrument, midi_to_note_name, TUNER_A4_MAX, TUNER_A4_MIN, TUNER_INSTRUMENTS, type TunerInstrumentId } from '../tuner';
-import { useTuner, type TunerErrorCode } from '../tuner-audio';
+import { useMicrophonePermission, useTuner, type TunerErrorCode } from '../tuner-audio';
 import { useTunerStore } from '../tuner-store';
 
 function error_message(code: TunerErrorCode | undefined): string {
@@ -32,6 +32,7 @@ export const PageTuner = () => {
     const set_a4 = useTunerStore((state) => state.set_a4);
     const instrument = get_tuner_instrument(instrument_id);
     const { status, error, reading, start, stop } = useTuner(instrument, a4);
+    const permission = useMicrophonePermission();
 
     const auto_started_ref = useRef(false);
     const paused_ref = useRef(false);
@@ -70,6 +71,16 @@ export const PageTuner = () => {
     const is_requesting = status === 'requesting';
     const is_active = is_listening || is_requesting;
     const show_start_button = status === 'error' && error !== 'unsupported';
+    const show_permission_alert =
+        permission !== 'granted' &&
+        status !== 'listening' &&
+        status !== 'error' &&
+        (permission === 'prompt' || permission === 'denied' || status === 'requesting');
+    const show_toggle_button = !show_permission_alert && status !== 'error';
+    const permission_message =
+        permission === 'denied'
+            ? t`Microphone access was denied. Allow microphone access in your browser or device settings and try again.`
+            : t`Waiting for microphone permission...`;
 
     const instrument_labels: Record<TunerInstrumentId, string> = {
         chromatic: t`Chromatic`,
@@ -94,11 +105,9 @@ export const PageTuner = () => {
             : cents !== undefined && cents < 0
               ? t`Tune up`
               : t`Tune down`
-        : is_requesting
-          ? t`Waiting for microphone permission...`
-          : is_listening
-            ? t`Play a single note`
-            : undefined;
+        : is_listening
+          ? t`Play a single note`
+          : undefined;
 
     return (
         <ThinPage>
@@ -120,6 +129,12 @@ export const PageTuner = () => {
                             </ToggleButton>
                         ))}
                     </ToggleButtonGroup>
+
+                    {show_permission_alert ? (
+                        <Alert severity="warning" className="tuner-error tuner-permission">
+                            {permission_message}
+                        </Alert>
+                    ) : null}
 
                     <div className="tuner-stage">
                         <TunerGauge cents={cents} active={is_listening} in_tune={!!reading?.in_tune} />
@@ -213,7 +228,7 @@ export const PageTuner = () => {
                         >
                             {t`Start tuner`}
                         </Button>
-                    ) : status !== 'error' ? (
+                    ) : show_toggle_button ? (
                         <Button
                             variant={is_active ? 'outlined' : 'contained'}
                             color="primary"

@@ -4,6 +4,7 @@ import { median, resolve_tuner_reading, smooth_frequency, TUNER_CLARITY_THRESHOL
 
 type TunerStatus = 'idle' | 'requesting' | 'listening' | 'error';
 export type TunerErrorCode = 'unsupported' | 'permission' | 'not_found' | 'busy' | 'unknown';
+export type MicrophonePermissionState = 'granted' | 'prompt' | 'denied' | 'unknown';
 
 interface TunerState {
     status: TunerStatus;
@@ -65,6 +66,40 @@ function map_audio_error(error: unknown): TunerErrorCode {
         default:
             return 'unknown';
     }
+}
+
+export function useMicrophonePermission(): MicrophonePermissionState {
+    const [permission, setPermission] = useState<MicrophonePermissionState>('unknown');
+
+    useEffect(() => {
+        let cancelled = false;
+        let status: PermissionStatus | undefined;
+        const update = () => {
+            if (!cancelled && status) setPermission(status.state as MicrophonePermissionState);
+        };
+
+        const permissions = typeof navigator !== 'undefined' ? navigator.permissions : undefined;
+        if (!permissions?.query) return;
+
+        permissions
+            .query({ name: 'microphone' as PermissionName })
+            .then((result) => {
+                if (cancelled) return;
+                status = result;
+                update();
+                result.addEventListener?.('change', update);
+            })
+            .catch(() => {
+                if (!cancelled) setPermission('unknown');
+            });
+
+        return () => {
+            cancelled = true;
+            status?.removeEventListener?.('change', update);
+        };
+    }, []);
+
+    return permission;
 }
 
 export function useTuner(instrument: TunerInstrument, a4: number) {

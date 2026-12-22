@@ -8,6 +8,7 @@ import { renderWithRouter } from '../helpers/render';
 const original_audio_context = Object.getOwnPropertyDescriptor(window, 'AudioContext');
 const original_webkit_audio_context = Object.getOwnPropertyDescriptor(window, 'webkitAudioContext');
 const original_media_devices = Object.getOwnPropertyDescriptor(navigator, 'mediaDevices');
+const original_permissions = Object.getOwnPropertyDescriptor(navigator, 'permissions');
 const original_document_hidden = Object.getOwnPropertyDescriptor(document, 'hidden');
 
 // Frequency of the synthetic microphone signal; 0 produces silence.
@@ -96,6 +97,19 @@ function install_media_devices(getUserMedia: (..._args: unknown[]) => Promise<Me
     });
 }
 
+function install_permissions(state: PermissionState) {
+    const status = {
+        state,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+    };
+    Object.defineProperty(navigator, 'permissions', {
+        configurable: true,
+        value: { query: vi.fn(() => Promise.resolve(status)) },
+    });
+    return status;
+}
+
 function create_stream() {
     const track = { stop: vi.fn() };
     const stream = { getTracks: vi.fn(() => [track]) } as unknown as MediaStream;
@@ -125,6 +139,7 @@ beforeEach(() => {
     Object.defineProperty(window, 'AudioContext', { configurable: true, value: undefined });
     Object.defineProperty(window, 'webkitAudioContext', { configurable: true, value: undefined });
     Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: undefined });
+    Object.defineProperty(navigator, 'permissions', { configurable: true, value: undefined });
     Object.defineProperty(document, 'hidden', { configurable: true, value: false });
 });
 
@@ -134,6 +149,7 @@ afterEach(() => {
     restore_property(window, 'AudioContext', original_audio_context);
     restore_property(window, 'webkitAudioContext', original_webkit_audio_context);
     restore_property(navigator, 'mediaDevices', original_media_devices);
+    restore_property(navigator, 'permissions', original_permissions);
     restore_property(document, 'hidden', original_document_hidden);
     localStorage.clear();
 });
@@ -152,6 +168,51 @@ describe('PageTuner', () => {
         expect(screen.queryByRole('button', { name: 'Start tuner' })).not.toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Pause tuner' })).not.toBeInTheDocument();
         expect(screen.queryByText('Play a single note')).not.toBeInTheDocument();
+    });
+
+    it('shows a permission message when permission has not been granted', async () => {
+        install_audio_context();
+        install_raf();
+        install_permissions('prompt');
+        set_document_hidden(true);
+
+        renderWithRouter(<PageTuner />);
+
+        expect(await screen.findByText('Waiting for microphone permission...')).toBeInTheDocument();
+        expect(document.querySelector('.tuner-permission')).toHaveTextContent('Waiting for microphone permission...');
+        expect(screen.queryByRole('button', { name: 'Pause tuner' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Resume tuner' })).not.toBeInTheDocument();
+    });
+
+    it('shows the denied message when permission is denied without starting a request', async () => {
+        install_audio_context();
+        install_raf();
+        install_permissions('denied');
+        set_document_hidden(true);
+
+        renderWithRouter(<PageTuner />);
+
+        expect(
+            await screen.findByText('Microphone access was denied. Allow microphone access in your browser or device settings and try again.'),
+        ).toBeInTheDocument();
+        expect(document.querySelector('.tuner-permission')).toHaveTextContent(
+            'Microphone access was denied. Allow microphone access in your browser or device settings and try again.',
+        );
+        expect(screen.queryByRole('button', { name: 'Pause tuner' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Resume tuner' })).not.toBeInTheDocument();
+    });
+
+    it('does not show a permission message when permission is granted', async () => {
+        install_audio_context();
+        install_raf();
+        install_permissions('granted');
+        set_document_hidden(true);
+
+        renderWithRouter(<PageTuner />);
+
+        await waitFor(() => expect(navigator.permissions.query).toHaveBeenCalledWith({ name: 'microphone' }));
+        expect(screen.queryByText('Waiting for microphone permission...')).not.toBeInTheDocument();
+        expect(document.querySelector('.tuner-permission')).toBeNull();
     });
 
     it('stores the selected instrument and reference pitch in the zustand store and persists them', async () => {
@@ -475,7 +536,9 @@ describe('PageTuner', () => {
 
         const { unmount } = renderWithRouter(<PageTuner />);
         expect(await screen.findByText('Waiting for microphone permission...')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Pause tuner' })).toBeInTheDocument();
+        expect(document.querySelector('.tuner-permission')).toHaveTextContent('Waiting for microphone permission...');
+        expect(screen.queryByRole('button', { name: 'Pause tuner' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Resume tuner' })).not.toBeInTheDocument();
 
         unmount();
         await act(async () => {

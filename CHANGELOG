@@ -1,6 +1,7 @@
 10.2.1 - 22/12/2026
 - Export and import sets and favourites as JSON
 - Add settings sections and show when the offline database will next update
+- Show a microphone permission message in the tuner instead of treating it as active
 
 10.2.0 - 19/12/2026
 - Songbook printing
