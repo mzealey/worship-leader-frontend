@@ -104,7 +104,7 @@ msgstr "Importação concluída"
 
 #: src/i18n/messages.ts
 msgid "Copyright"
-msgstr "Copyright"
+msgstr "Direitos autorais"
 
 #: src/i18n/messages.ts
 msgid "Time Signature"
@@ -120,7 +120,7 @@ msgstr "Demonstrar a montagem do acorde para violão?"
 
 #: src/i18n/messages.ts
 msgid "Words"
-msgstr "Palavras"
+msgstr "Letra"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -330,7 +330,7 @@ msgstr "Letra e Acordes"
 
 #: src/component/songinfo-other.tsx
 msgid "Present"
-msgstr "Presente"
+msgstr "Apresentar"
 
 #: src/page/tuner.tsx
 msgid "Bass"
@@ -441,7 +441,7 @@ msgstr "Próxima"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
-msgstr "Palavras e música"
+msgstr "Letra e música"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
@@ -491,7 +491,7 @@ msgstr "Contato"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
-msgstr "Padrão no modo dispositivo"
+msgstr "Padrão do dispositivo"
 
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
@@ -535,7 +535,7 @@ msgstr "Traduções"
 
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
-msgstr "Ordem de classificação: Padrão"
+msgstr "Ordem de ordenação: Padrão"
 
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
@@ -689,7 +689,7 @@ msgstr "Outros idiomas"
 #: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
-msgstr "Tags"
+msgstr "Etiquetas"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -736,7 +736,7 @@ msgstr "Tamanho da fonte"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
-msgstr "Carregar música"
+msgstr "Enviar música"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
@@ -870,7 +870,7 @@ msgstr "Worship Leader"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"
-msgstr "Meu favorito"
+msgstr "Minha favorita"
 
 #: src/component/container.tsx
 #: src/page/settings.tsx
@@ -954,7 +954,7 @@ msgstr "Idioma"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Criar e adicionar música à lista"
+msgstr "Criar lista e adicionar música"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

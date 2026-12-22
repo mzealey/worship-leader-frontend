@@ -25,7 +25,7 @@ msgstr "Faıl sátti júkteldi"
 
 #: src/page/settings.tsx
 msgid "Rescan for wireless screens"
-msgstr "Symsyz krandardy qaıta skanerleý"
+msgstr "Symsyz ekrandardy qaıta skanerleý"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -66,7 +66,7 @@ msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmki
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Oflaın: oflaında jumys isteý úshin jáne júkteý úshin tildi tańdańyz"
+msgstr "Oflaın: oflaın qoldaný úshin til paketterin júkteńiz"
 
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
@@ -87,7 +87,7 @@ msgstr "Oflaın rejiminde ándi oınatý úshin, Chrome keńeıtilgen baptaýlar
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
-msgstr "Án qoljetimsiz - qaıta kórý úshin Ǵalamtorǵa qosylyńyz ba?"
+msgstr "Án qoljetimsiz - qaıta synap kórý úshin Ǵalamtorǵa qosylyńyz ba?"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
@@ -96,7 +96,7 @@ msgstr "Ókinishke oraı, avtorlyq quqyqpen qorǵalǵandyqtan bul án kórsetilm
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
-msgstr "Ánderdiń aýdarmasy..."
+msgstr "Ánniń aýdarmasy"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
@@ -116,7 +116,7 @@ msgstr "Jınaqlar tizimi"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
-msgstr "Gitara akkordtarynyń barmaqtyq nusqasyn kórsetý me?"
+msgstr "Gitara akkordtarynyń barmaqpen basylýyn kórsetý me?"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -190,7 +190,7 @@ msgstr "Bólisý úshin tásilin tańdańyz"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
-msgstr "Qosymshany qoldaný kezinde krannyń jaryǵynyń óshpeýi"
+msgstr "Qosymshany qoldanǵanda ekrannyń óshpeýine jol bermeý"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -216,7 +216,7 @@ msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
-msgstr "Birdeńe durys bolmady. Ótinish, qaıta áreket jasap kórińiz nemese másele joǵalmasa, qosymshany qaıta júkteńiz."
+msgstr "Birdeńe durys bolmady. Ótinish, qaıta synap kórińiz nemese másele joǵalmasa, qosymshany qaıta júkteńiz."
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -225,7 +225,7 @@ msgstr "sı"
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
-msgstr "Baspa"
+msgstr "Basyp shyǵarý"
 
 #: src/page/songinfo.tsx
 msgid "Add to Set"
@@ -344,7 +344,7 @@ msgstr "Suryptaý"
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
-msgstr "Jańa ándi qosý"
+msgstr "Jańa ándi jiberý"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -352,7 +352,7 @@ msgstr "Taqyryp"
 
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
-msgstr "Barlyq akkordtardyń barmaqtyq nusqasyn joǵaryda kórsetý me?"
+msgstr "Barlyq akkordtardyń barmaqpen basylýyn joǵaryda kórsetý me?"
 
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
@@ -457,11 +457,11 @@ msgstr "Ándi jınaqqa qosý"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
-msgstr "Kóshirmemen bólisý"
+msgstr "Kóshirmeni bólisý"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
-msgstr "Aǵymdaǵy jınaq"
+msgstr "Tikeleı jınaq"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -495,7 +495,7 @@ msgstr "Qurylǵyda ádepki rejim"
 
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
-msgstr "Ataýlardy keńirek kórsetý úshin joǵarydaǵy tetiktiń mátinin jasýyńyz"
+msgstr "Ataýlardy keńirek kórsetý úshin joǵarydaǵy tetiktiń mátinin jasyryńyz"
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -548,7 +548,7 @@ msgstr "Akkord áriptiń ólshemin kishireıtu"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
-msgstr "Ánder tiziminde tonaldyq, ólshem jáne tempti kórsetý"
+msgstr "Ánder tiziminde tonaldyq, taktilik ólshem jáne tempti kórsetý"
 
 #: src/component/container.tsx
 #: src/page/tuner.tsx
@@ -645,7 +645,7 @@ msgstr "Akkordtardy qosý"
 
 #: src/page/settings.tsx
 msgid "Song Database"
-msgstr "Ánderdiń bazalyq deregi"
+msgstr "Án derekqory"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Below, you can choose the language you would like to use the app in."
@@ -689,7 +689,7 @@ msgstr "Basqa tilder"
 #: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
-msgstr "Kiltsózder"
+msgstr "Tegter"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -715,7 +715,7 @@ msgstr "Ándi jańartý"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
-msgstr "Ánniń ID qosý"
+msgstr "Án ID-lerin qosý"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -736,7 +736,7 @@ msgstr "Shrıft ólshemi"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
-msgstr "Ándi júkteý"
+msgstr "Ándi júktep salý"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
@@ -803,7 +803,7 @@ msgstr "Ánderdiń derekqory sátti júkteldi jáne ornatyldy"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
-msgstr "Búıirlik paneldi jabý"
+msgstr "Búıirlik paneldi jasyru"
 
 #: src/page/settings.tsx
 msgid "Light mode"
@@ -899,7 +899,7 @@ msgstr "Qosylystyń qateligi"
 
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
-msgstr "Ekinshi monıtor nemese symsyz kran"
+msgstr "Ekinshi monıtor nemese symsyz ekran"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
@@ -954,11 +954,11 @@ msgstr "Til"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Án qurý jáne jınaqqa qosý"
+msgstr "Jınaq quryp, ándi qosý"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Alǵys bildiremiz, sizdiń ániniz sátti júkteldi. Ótinemiz kúte turyńyz, moderatorymyz bir nemese eki kúnde derekke qosady."
+msgstr "Alǵys bildiremiz, sizdiń ánińiz sátti júkteldi. Ótinemiz kúte turyńyz, moderatorymyz bir nemese eki kúnde derekqorǵa qosady."
 
 #: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
@@ -1007,7 +1007,7 @@ msgstr "Jınaqtar men tańdaýlylardy importtaý"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
-msgstr "Jınaqpen bólisý"
+msgstr "Jınaqty bólisý"
 
 #: src/page/settings.tsx
 msgid "Display"
@@ -1039,7 +1039,7 @@ msgstr "Tildi tańdaý"
 
 #: src/component/search-area.tsx
 msgid "Show more search options"
-msgstr "Kóbirek izdeý nusqasyn kórsetý"
+msgstr "Kóbirek izdeý optsııalaryn kórsetý"
 
 #: src/page/settings.tsx
 msgid "Dark mode"
@@ -1060,7 +1060,7 @@ msgstr "Kıeli kitapqa silteme"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "Aǵymdaǵy jınaqpen bólisý"
+msgstr "Tikeleı jınaqty bólisý"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1098,7 +1098,7 @@ msgstr "Jaraıdy"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Song Sources and Numbers"
-msgstr "Án derekkózin jáne nómirleryn qosý"
+msgstr "Án derekkózderin jáne nómirlerin qosý"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"

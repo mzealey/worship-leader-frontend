@@ -96,7 +96,7 @@ msgstr "تىلەككە قارشى، اۆتوردۇق ۇقۇقتار ماسەلە
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
-msgstr "تۅمۅنكۉدۅن قوتورۇلعان"
+msgstr "قوتورموسۇ"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
@@ -108,7 +108,7 @@ msgstr "اۆتوردۇق ۇقۇق"
 
 #: src/i18n/messages.ts
 msgid "Time Signature"
-msgstr "ۅلچۅمدۉۉلۉك"
+msgstr "تاقتىق ۅلچۅم"
 
 #: src/component/container.tsx
 msgid "Set List"
@@ -170,7 +170,7 @@ msgstr "كۉۉسۉ تۇۇرا"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "توندۇۇلۇق"
+msgstr "تونالدۇۇلۇق"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
@@ -186,7 +186,7 @@ msgstr "ىر كىتەپتەرىن تانداڭىز"
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
-msgstr "مۇنۇ مەنەن قانتئپ بۅلۉشۅيۉن دەپ جاتاسىز؟"
+msgstr "مۇنۇ قانتئپ بۅلۉشكۉڭۉز كەلەت؟"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -234,7 +234,7 @@ msgstr "جىيناققا قوشۇۇ"
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
-msgstr "دەمەيكى ماعاندارعا قايتارۇۇ"
+msgstr "دەمەيكى ماانىلەرگە قايتارۇۇ"
 
 #: src/page/settings.tsx
 msgid "App language"
@@ -278,7 +278,7 @@ msgstr "رە"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
-msgstr "ەڭ كۅپ قاراعاندار"
+msgstr "ەڭ كۅپ قولدونۇلعاندار"
 
 #: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
@@ -292,7 +292,7 @@ msgstr "Facebook"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "قاپوداستر مەنەن توندۇۇلۇقتۇ قوشۇۇ"
+msgstr "قاپوداستر مەنەن تونالدۇۇلۇقتۇ قوشۇۇ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -410,7 +410,7 @@ msgstr "جىيناقتار"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "جىيناقتىن جە جاندۇۇ جىيناقتىن كۅچۉرمۅسۉ مەنەن بۅلۉشۅيۉن دەپ جاتاسىزبى؟ ال جىيناقتى سىز عانا ۅزگۅرتۅ الاسىز جانا ۅزگۅرتۉۉلۅر باشقالارعا دا اۆتوماتتىق تۉردۅ ۅتۅت (ىنتەرنەتتكە بايلانىش بار بولسو)."
+msgstr "جىيناقتىن كۅچۉرمۅسۉن بۅلۉشكۉڭۉز كەلەبى، جە جاندۇۇ جىيناقتى بۅلۉشكۉڭۉز كەلەبى؟ جاندۇۇ جىيناقتى سىز عانا ۅزگۅرتۅ الاسىز جانا ۅزگۅرتۉۉلۅر باشقالارعا دا اۆتوماتتىق تۉردۅ ۅتۅت (ىنتەرنەت بايلانىشى بار بولسو)."
 
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
@@ -422,7 +422,7 @@ msgstr "مى"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "ىر توندۇۇلۇقتارىنىن ىندەكسىن قوشۇۇ"
+msgstr "ىر تونالدۇۇلۇقتارىنىن ىندەكسىن قوشۇۇ"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -457,7 +457,7 @@ msgstr "ىردى جىيناققا قوشۇۇ"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
-msgstr "كۅچۉرمۅسۉ مەنەن بۅلۉشۉۉ"
+msgstr "كۅچۉرمۅنۉ بۅلۉشۉۉ"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -491,7 +491,7 @@ msgstr "قونتاقت"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
-msgstr "تۉزمۅكتۉن دەمەيكى ۉلگۉسۉ"
+msgstr "تۉزمۅكتۉن دەمەيكى رەجىمى"
 
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
@@ -548,7 +548,7 @@ msgstr "اككورد شرئفتىنىن ۅلچۅمۉن كىچىرەيتۉۉ"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
-msgstr "ىرلاردىن تىزمەسىندە توندۇۇلۇقتۇ، ۅلچۅمدۉۉلۉكتۉ جانا تەمپتى كۅرسۅتۉۉ"
+msgstr "ىرلاردىن تىزمەسىندە تونالدۇۇلۇقتۇ، ۅلچۅمدۉۉلۉكتۉ جانا تەمپتى كۅرسۅتۉۉ"
 
 #: src/component/container.tsx
 #: src/page/tuner.tsx
@@ -631,7 +631,7 @@ msgstr "جۉكتۅپ الۇۇ"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-chords.tsx
 msgid "Select Key"
-msgstr "توندۇۇلۇق تاندوو"
+msgstr "تونالدۇۇلۇق تاندوو"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -807,7 +807,7 @@ msgstr "قاپتالداعى پانەلدى جاشىرۇۇ"
 
 #: src/page/settings.tsx
 msgid "Light mode"
-msgstr "جارىق ۉلگۉ"
+msgstr "جارىق رەجىمى"
 
 #: src/page/songinfo.tsx
 msgid "Show Sidebar"
@@ -819,7 +819,7 @@ msgstr "id"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
-msgstr "بۇل جىيناقتى چىن ەلە ۅچۉرۅيۉن دەپ جاتاسىزبى؟"
+msgstr "بۇل جىيناقتى چىن ەلە ۅچۉرۅسىزبى؟"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -870,12 +870,12 @@ msgstr "تابىنۇۇ لئدەرى"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"
-msgstr "تاندالمالار"
+msgstr "مەنىن تاندالمام"
 
 #: src/component/container.tsx
 #: src/page/settings.tsx
 msgid "Settings"
-msgstr "تەسكۅۅلۅر"
+msgstr "ورنوتۇۇلار"
 
 #: src/component/songxml.tsx
 msgid "No Lyrics"
@@ -1007,7 +1007,7 @@ msgstr "جىيناقتار جانا تاندالمالاردى ىمپورتتو�
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
-msgstr "جىيناق مەنەن بۅلۉشۉۉ"
+msgstr "جىيناقتى بۅلۉشۉۉ"
 
 #: src/page/settings.tsx
 msgid "Display"
@@ -1039,15 +1039,15 @@ msgstr "تىلدى تانداڭىز"
 
 #: src/component/search-area.tsx
 msgid "Show more search options"
-msgstr "ىزدۅۅ ۉچۉن كۅبۉرۅۅك تەسكۅۅلۅردۉ كۅرسۅتۉۉ"
+msgstr "ىزدۅۅ پارامەترلەرىن كۅبۉرۅۅك كۅرسۅتۉۉ"
 
 #: src/page/settings.tsx
 msgid "Dark mode"
-msgstr "قاراڭعى ۉلگۉ"
+msgstr "قاراڭعى رەجىمى"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "ىر توندۇۇلۇقتارىنىن ىندەكسى"
+msgstr "ىر تونالدۇۇلۇقتارىنىن ىندەكسى"
 
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
@@ -1060,7 +1060,7 @@ msgstr "ىيىق جازماعا شئلتەمە"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "جاندۇۇ جىيناق مەنەن بۅلۉشۉۉ"
+msgstr "جاندۇۇ جىيناقتى بۅلۉشۉۉ"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"

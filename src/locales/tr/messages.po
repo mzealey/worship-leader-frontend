@@ -58,7 +58,7 @@ msgstr "WhatsApp"
 
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
-msgstr "Ters Başlık"
+msgstr "Başlık (Z-A)"
 
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
@@ -322,7 +322,7 @@ msgstr "Akort aletini duraklat"
 
 #: src/songbook-viewer.ts
 msgid "Index"
-msgstr "Endeks"
+msgstr "Dizin"
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -369,7 +369,7 @@ msgstr "Kağıt boyutu"
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
-msgstr "Orijinal ilahilerin endeksi ekle"
+msgstr "Çeviri kaynağı ilahilerin dizinini dahil et"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Viewed By Me"
@@ -561,7 +561,7 @@ msgstr "Favori İlahiler: {fav_added} eklendi, {fav_skipped} atlandı"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Tapınma Önderi sitemize Hoş geldiniz.  Sayfaların altında kısa bir yardım mesajı bulunmakta. Tam mesajı görmek için mesaj ikonuna dokunun. Bu mesajı kapatmak için Ayarlar sayfasına gidiniz."
+msgstr "Tapınma Önderi'ne hoş geldiniz. Her sayfanın altında kısa bir yardım mesajı görünecek. Tam yardımı görmek için mesaja dokunun. Bu mesajları kapatmak için Ayarlar sayfasına gidin."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -657,7 +657,7 @@ msgstr "Albümler"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Albums"
-msgstr "Albümler dahil et"
+msgstr "Albümleri dahil et"
 
 #: src/component/songinfo-other.tsx
 msgid "Song"
@@ -673,7 +673,7 @@ msgstr "Çeviri kaynağı ilahinin başlığını dahil et"
 
 #: src/page/tuner.tsx
 msgid "Resume tuner"
-msgstr "Akort aletini devam ettir"
+msgstr "Akort işlemine devam et"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -954,7 +954,7 @@ msgstr "Dil"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Oluştur ve İlahiyi listeye ekle"
+msgstr "Liste oluştur ve İlahiyi ekle"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -1098,7 +1098,7 @@ msgstr "Tamam"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Song Sources and Numbers"
-msgstr "İlahi numaralar ve kaynaklar dahil et"
+msgstr "İlahi kaynaklarını ve numaralarını dahil et"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
@@ -1118,4 +1118,4 @@ msgstr "La"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
-msgstr "Yazarlar dahil et"
+msgstr "Yazarları dahil et"

@@ -9,7 +9,7 @@ msgstr ""
 
 #: src/component/song-view-options.tsx
 msgid "Close view options"
-msgstr "Гьөрүнтү сеченеклерини капат"
+msgstr "Гьорюнтю сеченеклерини капат"
 
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
@@ -66,7 +66,7 @@ msgstr "Дил деиштирилемеди. Белки интернете ба�
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Чевримдъшъ: Истедииниз диллери сечип интернет еришими олмадан да чалъшър"
+msgstr "Чевримдъшъ: Интернетсиз кулланмак ичин дил пакетлерини индирин"
 
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
@@ -82,7 +82,7 @@ msgstr "Деиштир"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Интернет олмадан уйгуламадан илахи чалмак ичин лютфен \"Дося УРЛлерин еришимине изин вер\" сеченеини Джхроме екленти аярларында ачън."
+msgstr "Интернет олмадан уйгуламадан илахи чалмак ичин лютфен \"Дося УРЛлерин еришимине изин вер\" сеченеини Джхроме екленти аярларънда ачън."
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
@@ -116,7 +116,7 @@ msgstr "Листелерим"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
-msgstr "Гитар ичин акорларъ гьостер?"
+msgstr "Гитар ичин акор пармак позиционларънъ гьостер?"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -170,11 +170,11 @@ msgstr "Акортлу"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Анахтар"
+msgstr "Тон"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
-msgstr "Веритабанъ, уйгуламайъ ачтыгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме бугюн олмалъдър."
+msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме бугюн олмалъдър."
 
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
@@ -234,7 +234,7 @@ msgstr "Листейе Екле"
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
-msgstr "Варсайъланларга сфырла"
+msgstr "Варсайъланларга сфърла"
 
 #: src/page/settings.tsx
 msgid "App language"
@@ -292,7 +292,7 @@ msgstr "Фаджебоок"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Капо ве анахтар дахил ет"
+msgstr "Капо ве тон дахил ет"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -344,7 +344,7 @@ msgstr "Сърала"
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
-msgstr "Йени Илахи Йюкле"
+msgstr "Йени Илахи Гьондер"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -360,7 +360,7 @@ msgstr "Илахи китабънда ханги дил кулланайъм"
 
 #: src/page/songinfo.tsx
 msgid "View Options"
-msgstr "Гьөрүнтү Сеченеклери"
+msgstr "Гьорюнтю Сеченеклери"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -385,7 +385,7 @@ msgstr "Реферанс перде"
 
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
-msgstr "Уйгулама вар"
+msgstr "Ерли уйгулама мевджут"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -475,7 +475,7 @@ msgstr "Шу ан бир листениз йок. Листе олуштурма�
 
 #: src/component/song-view-options.tsx
 msgid "View options"
-msgstr "Гьөрүнтү сеченеклери"
+msgstr "Гьорюнтю сеченеклери"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
@@ -548,7 +548,7 @@ msgstr "Акор язъ бойутуну кючюлт"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
-msgstr "Анахтар, заманлама ве темпо илахи листесинде янсът"
+msgstr "Тон, заман ишарети ве темпо илахи листесинде янсът"
 
 #: src/component/container.tsx
 #: src/page/tuner.tsx
@@ -599,7 +599,7 @@ msgstr "Башлък, Исим"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
-msgstr "Ен Беенилен илахилер"
+msgstr "Ен Юксек Пуанлъ илахилер"
 
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
@@ -615,7 +615,7 @@ msgstr "Дюзенлейен"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Веритабанъ, уйгуламайъ ачтыгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме {days} гюн ичинде оладжак."
+msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме {days} гюн ичинде оладжак."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -631,7 +631,7 @@ msgstr "Индир"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-chords.tsx
 msgid "Select Key"
-msgstr "Анахтар сечин"
+msgstr "Тон сечин"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -728,7 +728,7 @@ msgstr "Бьолгениздеки ен йайгън диллер"
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
-msgstr "Илахи копялама"
+msgstr "Илахийи копяла"
 
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
@@ -748,7 +748,7 @@ msgstr "Бу джихазда микрофон булунамадъ."
 
 #: src/component/error-boundary.tsx
 msgid "Copy Error Details"
-msgstr "Хата Айрынтыларыны Копяла"
+msgstr "Хата Айрънтъларънъ Копяла"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
@@ -777,7 +777,7 @@ msgstr "Бир досяйъ импорт един вея сюрюклейип б
 
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
-msgstr "Акорларъ Алманджа/Русча язмада (B еринә H)?"
+msgstr "Акорларъ Алманджа/Русча язмада (B ерине H)?"
 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
@@ -785,7 +785,7 @@ msgstr "Акорларъ гьостер?"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
-msgstr "Веритабанъ, уйгуламайъ ачтыгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме йарън оладжак."
+msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме йарън оладжак."
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -803,7 +803,7 @@ msgstr "Илахи веритабанларънъз башаръйла инди�
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
-msgstr "Арамайъ гизле"
+msgstr "Ян панели гизле"
 
 #: src/page/settings.tsx
 msgid "Light mode"
@@ -811,7 +811,7 @@ msgstr "Ачък мод"
 
 #: src/page/songinfo.tsx
 msgid "Show Sidebar"
-msgstr "Арамайъ гьостер"
+msgstr "Ян панели гьостер"
 
 #: src/songbook-viewer.ts
 msgid "ID"
@@ -857,7 +857,7 @@ msgstr "Верилер импорт едилемеди - досянън гече
 
 #: src/component/container.tsx
 msgid "Song list"
-msgstr "Илахи листеси ара"
+msgstr "Илахи листеси"
 
 #: src/page/edit.tsx
 msgid "Opensong"
@@ -938,7 +938,7 @@ msgstr "Листелери ве Фаворилери Дъша Актара"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "Бу уйгулама шимди веб тарайъджъсънда кулланмактасънъз, ама уйгулама оларак да индиребилирсиниз. Шимди уйгулама индирилсин ми?"
+msgstr "Бу уйгуламайъ шу анда веб тарайъджъсънда кулланъйорсунуз. Магъазадан темин едилебилен ерли уйгуламайъ кулланмак чок даха колайдър. Буну шимди индирмек истер мисиниз?"
 
 #: src/page/tuner.tsx
 msgid "Chromatic"
@@ -954,11 +954,11 @@ msgstr "Дил"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Олуштур ве Илахийи листейе екле"
+msgstr "Листе олуштур ве Илахийи екле"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Тешеккюрлер! Илахиниз башаръйла йюкленди ве мюмкюн олан ен къса сюреде веритабанъна екленеджектир."
+msgstr "Тешеккюрлер! Илахиниз таслим едилди, лютфен веритабанъна еклениши ичин бир вея ики гюн беклейин."
 
 #: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
@@ -1011,7 +1011,7 @@ msgstr "Листейи Пайлаш"
 
 #: src/page/settings.tsx
 msgid "Display"
-msgstr "Гьөрүнүм"
+msgstr "Гьорюнюм"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"

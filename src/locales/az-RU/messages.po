@@ -13,7 +13,7 @@ msgstr "Ҝөрүнүш сечимлəрини бағла"
 
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
-msgstr "Илаһи маһнылар програмындан маһнылар сијаһысы"
+msgstr "Илаһи маһнылар програмындан бир сијаһы"
 
 #: src/page/tuner.tsx
 msgid "Tune up"
@@ -66,11 +66,11 @@ msgstr "Дили дəјишмəк олмур - Интернет бағланты
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Интернет олмадан: интернетсиз јүклəнмə вə истифадə үчүн дил сечин"
+msgstr "Интернет олмадан: интернетсиз истифадə үчүн дил пакетлəрини јүклə"
 
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
-msgstr "Маһныларын тəрҹүмəсини бир екранда ҝөстəр"
+msgstr "Тəрҹүмə олунмуш маһнылары јана-јана ҝөстəр"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -92,7 +92,7 @@ msgstr "Маһны мөвҹуд дејил, Интернетə јенидəн г
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
-msgstr "Тəəссүф ки, мүəллиф һүгуглары горундуғу үчүн бу мусиги ҝөрсəдилмир"
+msgstr "Тəəссүф ки, мүəллиф һүгуглары горундуғу үчүн бу маһны ҝөрсəдилмир"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -112,11 +112,11 @@ msgstr "Такт өлчүсү"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Мəним сијаһыларым"
+msgstr "Сијаһылар"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
-msgstr "Гитар үчүн аккордлары ҝөстəрилсин?"
+msgstr "Гитар үчүн аккорд бармаг дүзүмлəри ҝөстəрилсин?"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -179,7 +179,7 @@ msgstr "Мəлумат базасы тəтбиги ачдығынызда һəр
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
-msgstr "Маһны сијаһыларыны сеч"
+msgstr "Маһны китабларыны сеч"
 
 #: src/component/audio-player.tsx
 #: src/page/set-view.tsx
@@ -216,7 +216,7 @@ msgstr "Сијаһылар: {added} əлавə едилди, {updated} јени�
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
-msgstr "Нəсə идисə сəһв олду. Зəһмəт олмаса, јенидəн ҹəһд един вə ја проблем давам едəрсə, програмы јенидəн башладын."
+msgstr "Нəсə идисə сəһв олду. Зəһмəт олмаса, јенидəн ҹəһд един вə ја проблем давам едəрсə, програмы јенидəн башлајын."
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -260,7 +260,7 @@ msgstr "Бүтүн диллəр"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Јүклəмəк истəдијиниз бир вə ја бир нечə мусигинин мəлумат базасыны сечин"
+msgstr "Јүклəмəк истəдијиниз бир вə ја бир нечə маһны мəлумат базасыны сечин"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -373,7 +373,7 @@ msgstr "Тəрҹүмə мəнбəји маһныларынын ҝөстəриҹ�
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Viewed By Me"
-msgstr "Јени излəдиклəрим"
+msgstr "Јени бахдыгларым"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not export data"
@@ -389,7 +389,7 @@ msgstr "Јерли програм мөвҹуддур"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
-msgstr "Ән чох излəдиклəрим"
+msgstr "Ән чох бахдыгларым"
 
 #: src/page/settings.tsx
 msgid "Languages"
@@ -410,7 +410,7 @@ msgstr "Сијаһылар"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Сијаһынын нүсхəси вə ја ҹанлы сијаһы пајлашылсын, буну јалныз сиз редактə едə билəрсиниз, диҝəрлəри исə дəјишиклик һаггында билдириш алаҹаглар ( функсија интернет бағлантысы олдуғу һалда мүмкүндүр)?"
+msgstr "Сијаһынын нүсхəсини вə ја ҹанлы сијаһыны пајлашмаг истəјирсиниз? Ҹанлы сијаһыда дəјишикликлəри јалныз сиз едə билəрсиниз вə сиз дəјишиклик етдикдə о, һəр кəс үчүн (интернет бағлантысы олдуғу һалда) автоматик јенилəнəҹəк."
 
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
@@ -431,7 +431,7 @@ msgstr "Дүзəлиш ет"
 
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
-msgstr "Мусигилəрин диллəрини јенилəмə"
+msgstr "Маһны диллəрини јенилə"
 
 #: src/component/chordpopup.tsx
 #: src/component/song-list.tsx
@@ -453,11 +453,11 @@ msgstr "Программа һаггында мəлумат"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
-msgstr "Сијаһыја мусигини əлавə ет"
+msgstr "Сијаһыја маһныны əлавə ет"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
-msgstr "Нүсхə илə бөлүш"
+msgstr "Нүсхəни бөлүш"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -479,7 +479,7 @@ msgstr "Ҝөрүнүш сечимлəри"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
-msgstr "Јол"
+msgstr "Трек"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -548,7 +548,7 @@ msgstr "Аккорд шрифтинин өлчүсүнү азалт"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
-msgstr "Маһныларда тоналлыг, өлчү вə темпи ҝөстəр"
+msgstr "Маһны сијаһысында тоналлығы, такт өлчүсүнү вə темпи ҝөстəр"
 
 #: src/component/container.tsx
 #: src/page/tuner.tsx
@@ -689,7 +689,7 @@ msgstr "Диҝəр диллəр"
 #: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
-msgstr "Категоријалар"
+msgstr "Етикетлəр"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -715,7 +715,7 @@ msgstr "Маһныны јенилə"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
-msgstr "Маһныларын ЫД'сини гош"
+msgstr "Маһныларын ID-лəрини гош"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -728,7 +728,7 @@ msgstr "Јашадығыныз əразидә ән популјар диллəр
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
-msgstr "Мусигини копјаламаг"
+msgstr "Маһныны копјаламаг"
 
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
@@ -736,11 +736,11 @@ msgstr "Шрифтин өлчүсү"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
-msgstr "Мусигини јүклə"
+msgstr "Маһныны јүклə"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
-msgstr "Бир вə ја бир нечə мусигинин база мəлуматларынын јүклəнмəсиндə хəта баш верди. Интернети јохладыгдан сонра бир даһа ҹəһд един"
+msgstr "Маһны мəлумат базаларынын јүклəнмəсиндə вə ја гурашдырылмасында хəта баш верди. Ја ҹиһазынызда бош јер галмајыб, ја да интернет бағлантысында проблем вар. Зəһмəт олмаса, јохлајын вə јенидəн ҹəһд един."
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -752,7 +752,7 @@ msgstr "Хəта тəфсилатларыны копјала"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
-msgstr "Ориҝинал дил"
+msgstr "Тəрҹүмə дејил"
 
 #: src/page/tuner.tsx
 msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
@@ -773,7 +773,7 @@ msgstr "Илаһи маһнылар програмындан маһны"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "Фајлы импорт един вə ја дашыјан кими бурахын. Мөвҹуд сијаһылар вə сечилмишлəр сахланылыр; ејни ID-ли сијаһылар, əҝəр импорт едилəн нүсхə даһа јенидирсə, јенилəнир."
+msgstr "Фајлы импорт един вə ја сүрүшдүрүб бурахын. Мөвҹуд сијаһылар вə сечилмишлəр сахланылыр; ејни ID-ли сијаһылар, əҝəр импорт едилəн нүсхə даһа јенидирсə, јенилəнир."
 
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -815,7 +815,7 @@ msgstr "Кəнар панели ҝөстəр"
 
 #: src/songbook-viewer.ts
 msgid "ID"
-msgstr "ЫД"
+msgstr "ID"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -887,7 +887,7 @@ msgstr "До"
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
-msgstr "Бу мусиги сијаһыда артыг вар. Икинҹи дəфə əлавə етмəк мүмкүн дејил"
+msgstr "Бу маһны сијаһыда артыг вар. Икинҹи дəфə əлавə етмəк мүмкүн дејил"
 
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
@@ -899,17 +899,17 @@ msgstr "Әлагə хəтасы"
 
 #: src/component/songinfo-other.tsx
 msgid "Second monitor or wireless screen"
-msgstr "Икинҹи монитор вə симсиз екран"
+msgstr "Икинҹи монитор вə ја симсиз екран"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Мəлумат башлатма хəтасы. Зəһмəт олмаса интернетинизи јохлајын вə 'Јенидəн Башлат' дүјмəсини басын"
+msgstr "Мəлумат башлатма хəтасы. Зəһмəт олмаса интернет бағлантынызы активлəшдирин вə ашағыдакы 'Јенидəн ҹəһд ет' дүјмəсини басын"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
-msgstr "Мусигилəрин дилин сечин"
+msgstr "Маһны диллəрини сечин"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -954,15 +954,15 @@ msgstr "Дил"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Маһны јарат вə сијаһыја əлавə ет"
+msgstr "Јени сијаһы јарат вə маһныны əлавə ет"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "Миннəтдарыг, сизин мусигиниз уғурла јүклəнди. Модераторларын мəлумат базасына əлавə етмəсини бир-ики ҝүн ҝөзлəјин"
+msgstr "Миннəтдарыг, сизин маһныныз уғурла јүклəнди. Модераторларын мəлумат базасына əлавə етмəсини бир-ики ҝүн ҝөзлəјин"
 
 #: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
-msgstr "Мəтн ҝөстəрилсин? ( Вəтəндашларын телефонларынын јохланыла билəҹəји өлкəлəрдə еһтијат тəдбири)"
+msgstr "Мəтн ҝөстəрилсин? (телефонларынын јохланыла билəҹəји өлкəлəрдә јашајан инсанлар үчүн еһтијат тəдбири)"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"
@@ -983,11 +983,11 @@ msgstr "Бу монитор"
 
 #: src/page/settings.tsx
 msgid "Update Songs"
-msgstr "Мусигилəри јенилəмəк"
+msgstr "Маһнылары јенилəмəк"
 
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
-msgstr "Мусигини јүклəмəк мүмкүн дејил. Интернет бағлантынызы јохлајын."
+msgstr "Маһныны јүклəмəк мүмкүн дејил. Интернет бағлантынызы јохлајын."
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
@@ -1007,7 +1007,7 @@ msgstr "Сијаһылары вə Сечилмишлəри Импорт Ет"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
-msgstr "Сијаһы илə бөлүш"
+msgstr "Сијаһыны бөлүш"
 
 #: src/page/settings.tsx
 msgid "Display"
@@ -1060,7 +1060,7 @@ msgstr "Мүгəддəс Китабдан истинад"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "Ҹанлы сијаһы илə бөлүш"
+msgstr "Ҹанлы сијаһыны бөлүш"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"

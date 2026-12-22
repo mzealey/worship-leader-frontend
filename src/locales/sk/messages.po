@@ -82,7 +82,7 @@ msgstr "Premenovať"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
-msgstr "Pre prehrávanie skladieb offline, povoľte možnosť \"Allow access to file URLs\" v nastaveniach rozšírenia Chrome"
+msgstr "Pre prehrávanie skladieb offline povoľte možnosť \"Povoliť prístup k URL adresám súborov\" v nastaveniach rozšírenia Chrome"
 
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
@@ -296,7 +296,7 @@ msgstr "Zahrnúť kapodaster a tóninu"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
-msgstr "Zobraziť všetkých {count} prekladov"
+msgstr "Zobraziť všetky preklady ({count})"
 
 #: src/component/delayed-db-input.tsx
 #: src/component/search-filters.tsx
@@ -344,7 +344,7 @@ msgstr "Zoradiť"
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
-msgstr "Pridať novú pieseň"
+msgstr "Odoslať novú pieseň"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -505,7 +505,7 @@ msgstr "Import/Export"
 
 #: src/i18n/messages.ts
 msgid "Translator"
-msgstr "Prekladač"
+msgstr "Prekladateľ"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -539,7 +539,7 @@ msgstr "Poradie zoradenia: predvolené"
 
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
-msgstr "{cents_text} centov"
+msgstr "{cents_text, plural, one {{cents_text} cent} few {{cents_text} centy} many {{cents_text} centa} other {{cents_text} centov}}"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -615,7 +615,7 @@ msgstr "Aranžoval"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Databáza sa automaticky aktualizuje každých 7 dní pri otvorení aplikácie. Ďalšia aktualizácia bude o {days} dní"
+msgstr "Databáza sa automaticky aktualizuje každých 7 dní pri otvorení aplikácie. Ďalšia aktualizácia bude o {days, plural, one {{days} deň} few {{days} dni} many {{days} dňa} other {{days} dní}}"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -752,11 +752,11 @@ msgstr "Kopírovať podrobnosti chyby"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
-msgstr "Bez prekladu"
+msgstr "Nie je prekladom"
 
 #: src/page/tuner.tsx
 msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
-msgstr "Držte nástroj blízko mikrofónu a brnknite vždy iba po jednej strune. Pre najlepší výsledok udržujte miestnosť tichú."
+msgstr "Držte nástroj blízko mikrofónu a brnknite vždy len na jednu strunu. Pre najlepší výsledok udržujte v miestnosti ticho."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -918,7 +918,7 @@ msgstr "Podrobnosti"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
-msgstr "Transponovať po poltónoch"
+msgstr "Transponovať o poltóny"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -954,7 +954,7 @@ msgstr "Jazyk"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Vytvoriť a pridať pieseň do zoznamu"
+msgstr "Vytvoriť zoznam a pridať pieseň"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

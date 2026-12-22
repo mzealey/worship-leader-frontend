@@ -30,7 +30,7 @@ msgstr "Erneut nach kabellosen Bildschirmen suchen"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
-msgstr "Partitur"
+msgstr "Noten"
 
 #: src/page/sharer.tsx
 msgid "Link could not be copied - press Ctrl+C now to copy it"
@@ -203,7 +203,7 @@ msgstr "Songs wechseln"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
-msgstr "Warte auf Mikrofonberechtigung..."
+msgstr "Warten auf Mikrofonberechtigung..."
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -306,7 +306,7 @@ msgstr "Text löschen"
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
-msgstr "Keine"
+msgstr "Ohne"
 
 #: src/page/sharer.tsx
 msgid "Link copied"
@@ -410,7 +410,7 @@ msgstr "Sets"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Möchten Sie eine Kopie des Sets teilen oder eines Live-Sets, das nur Sie ändern können und das automatisch für alle aktualisiert wird, wenn Sie Änderungen vornehmen (sofern eine Internetverbindung besteht)?"
+msgstr "Möchten Sie eine Kopie des Sets oder ein Live-Set teilen, das nur Sie ändern können und das automatisch für alle aktualisiert wird, wenn Sie Änderungen vornehmen (sofern eine Internetverbindung besteht)?"
 
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
@@ -723,7 +723,7 @@ msgstr "Fehler beim Herunterladen dieser Datei"
 
 #: src/page/db-langs.tsx
 msgid "Top languages in your area"
-msgstr "Häufigste Sprachen in deiner Region"
+msgstr "Häufigste Sprachen in Ihrer Region"
 
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
@@ -954,7 +954,7 @@ msgstr "Sprache"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Song erstellen und zum Set hinzufügen"
+msgstr "Set erstellen und Song hinzufügen"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

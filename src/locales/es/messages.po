@@ -373,7 +373,7 @@ msgstr "Incluir Índice de Canciones de Origen de las Traducciones"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Viewed By Me"
-msgstr "Vistas por mí más recientes"
+msgstr "Vistas más recientemente por mí"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not export data"
@@ -954,7 +954,7 @@ msgstr "Idioma"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Crear y añadir canción a la Colección"
+msgstr "Crear una colección y añadir la canción"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

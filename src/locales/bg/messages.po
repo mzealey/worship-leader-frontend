@@ -229,7 +229,7 @@ msgstr "Разпечатай"
 
 #: src/page/songinfo.tsx
 msgid "Add to Set"
-msgstr "Добави в Списък"
+msgstr "Добави в списък"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -306,7 +306,7 @@ msgstr "Изчисти текста"
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
-msgstr "Без"
+msgstr "Няма"
 
 #: src/page/sharer.tsx
 msgid "Link copied"
@@ -453,7 +453,7 @@ msgstr "Информация за приложението"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
-msgstr "Добави песен в Списък"
+msgstr "Добави песен в списък"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
@@ -471,7 +471,7 @@ msgstr "Назад"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Все още нямате никакви списъци – изберете песен и щракнете върху „Добави песен в Списък“, за да създадете такъв."
+msgstr "Все още нямате никакви списъци – изберете песен и щракнете върху „Добави песен в списък“, за да създадете такъв."
 
 #: src/component/song-view-options.tsx
 msgid "View options"
@@ -479,7 +479,7 @@ msgstr "Опции за преглед"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
-msgstr "Номер в албума"
+msgstr "Трак"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -491,7 +491,7 @@ msgstr "Контакт"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
-msgstr "По подразбиране на устройството"
+msgstr "Режим по подразбиране на устройството"
 
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
@@ -707,7 +707,7 @@ msgstr "Изсвири една нота"
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
-msgstr "Преименувай Списък"
+msgstr "Преименувай списък"
 
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
@@ -954,7 +954,7 @@ msgstr "Език"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Създай Списък и добави песен в него"
+msgstr "Създай списък и добави песен в него"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -1007,7 +1007,7 @@ msgstr "Импортиране на списъци и любими"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
-msgstr "Сподели Списък"
+msgstr "Сподели списък"
 
 #: src/page/settings.tsx
 msgid "Display"

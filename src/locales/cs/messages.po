@@ -296,7 +296,7 @@ msgstr "Zahrnout kapodaster a tóninu"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
-msgstr "Zobrazit všech {count} překladů"
+msgstr "Zobrazit všechny překlady ({count})"
 
 #: src/component/delayed-db-input.tsx
 #: src/component/search-filters.tsx
@@ -539,7 +539,7 @@ msgstr "Řazení: výchozí"
 
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
-msgstr "{cents_text} centů"
+msgstr "Odchylka v centech: {cents_text}"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -615,7 +615,7 @@ msgstr "Aranžoval"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 7 dní. Další aktualizace má být za {days} dní"
+msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 7 dní. Další aktualizace proběhne po {days} dnech"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,7 +866,7 @@ msgstr "Opensong"
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
-msgstr "Vedoucí chval"
+msgstr "Worship Leader"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

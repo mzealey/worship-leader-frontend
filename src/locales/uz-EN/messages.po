@@ -74,7 +74,7 @@ msgstr "Tarjima qilingan qo'shiqlarni yonma-yon namoyish qilish"
 
 #: src/page/settings.tsx
 msgid "Database updated"
-msgstr "Ma'lumotlar bazası yangilandi"
+msgstr "Ma'lumotlar bazasi yangilandi"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -116,7 +116,7 @@ msgstr "To'plam ro'yxati"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
-msgstr "Gitara uchun akkord barmoqlari ko'rsatilsinmi?"
+msgstr "Gitara uchun akkord barmoq pozitsiyalari ko'rsatilsinmi?"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -147,7 +147,7 @@ msgstr "(Asl)"
 
 #: src/component/error-boundary.tsx
 msgid "Copied"
-msgstr "Nusxalandı"
+msgstr "Nusxalandi"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
@@ -170,7 +170,7 @@ msgstr "Sozlangan"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Kalit"
+msgstr "Ton"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
@@ -292,7 +292,7 @@ msgstr "Facebook"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Kapo va kalitni kiritish"
+msgstr "Kapo va tonni kiritish"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -352,7 +352,7 @@ msgstr "Mavzu"
 
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
-msgstr "Barcha akkord barmoqlarini yuqorida ko'rsatilsinmi?"
+msgstr "Barcha akkord barmoq pozitsiyalarini yuqorida ko'rsatilsinmi?"
 
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
@@ -422,7 +422,7 @@ msgstr "Mi"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Qo'shiq kalitlari indeksini kiritish"
+msgstr "Qo'shiq tonlari indeksini kiritish"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -548,7 +548,7 @@ msgstr "Akkord shrift o'lchamini kichraytirish"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
-msgstr "Qo'shiqlar ro'yxatida kalit, vaqt imzosi va temponi ko'rsatish"
+msgstr "Qo'shiqlar ro'yxatida ton, vaqt imzosi va temponi ko'rsatish"
 
 #: src/component/container.tsx
 #: src/page/tuner.tsx
@@ -631,7 +631,7 @@ msgstr "Yuklab olish"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-chords.tsx
 msgid "Select Key"
-msgstr "Kalitni tanlash"
+msgstr "Tonni tanlash"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -938,7 +938,7 @@ msgstr "To'plamlar va yoqtirganlarni eksport qilish"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "Siz ushbu ilovani hozirda veb-brauzerda foydalanayapsiz. Do'konda mavjud bo'lgan mahalliy ilovadan foydalanish ancha osonroq. Ushbu ilovani hoziroq yuklab olishni xohlaysizmi?"
+msgstr "Siz ushbu ilovani hozirda veb-brauzerda ishlatmoqdasiz. Do'konda mavjud bo'lgan mahalliy ilovadan foydalanish ancha osonroq. Uni hoziroq yuklab olishni xohlaysizmi?"
 
 #: src/page/tuner.tsx
 msgid "Chromatic"
@@ -954,7 +954,7 @@ msgstr "Til"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Qo'shiq yaratish va to'plamga qo'shish"
+msgstr "To'plam yaratish va qo'shiqni unga qo'shish"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -1047,7 +1047,7 @@ msgstr "Qorong'i rejim"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Qo'shiq kalitlari indeksi"
+msgstr "Qo'shiq tonlari indeksi"
 
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"

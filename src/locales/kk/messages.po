@@ -70,7 +70,7 @@ msgstr "Офлайн: офлайнда пайдалану үшін тіл жин
 
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
-msgstr "Әндердің аудармасы бір экранда көрсетілсін бе?"
+msgstr "Аударылған әндер қатар көрсетілсін бе?"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -130,7 +130,7 @@ msgstr "Сөздер"
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Retry"
-msgstr "Қайталау"
+msgstr "Қайталап көру"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome"
@@ -270,7 +270,7 @@ msgstr "Өтініш, жүктеп алғыңыз келген бір немес
 #: src/page/edit.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
-msgstr "Бас тарту"
+msgstr "Болдырмау"
 
 #: src/i18n/messages.ts
 msgid "Re"
@@ -344,7 +344,7 @@ msgstr "Сұрыптау"
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
-msgstr "Жаңа әнді қосу"
+msgstr "Жаңа ән жіберу"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -427,7 +427,7 @@ msgstr "Ән тональдіктерінің көрсеткішін қосу"
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
-msgstr "Әннің қателігін түзеу"
+msgstr "Әнді түзету"
 
 #: src/page/db-langs.tsx
 msgid "Update Song Languages"
@@ -445,7 +445,7 @@ msgstr "Сөзі мен әні"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Өтініш, төмендегі әнді түзетіңіз немесе өзіңіз жазған әнді қосып, «Жүктеу» түймесін басыңыз. Егер сізде MP3 файлдар болса, оларды <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> мекенжайына электрондық поштамен жіберіңіз."
+msgstr "Өтініш, төмендегі әнді түзетіңіз немесе өзіңіз жазған әнді қосып, «Жүктеп салу» түймесін басыңыз. Егер сізде MP3 файлдар болса, оларды <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> мекенжайына электрондық поштамен жіберіңіз."
 
 #: src/page/settings.tsx
 msgid "App information"
@@ -461,7 +461,7 @@ msgstr "Көшірмесін бөлісу"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
-msgstr "Белсенді жинақ"
+msgstr "Тікелей жинақ"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -689,7 +689,7 @@ msgstr "Басқа тілдер"
 #: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
-msgstr "Кілтсөздер"
+msgstr "Тегтер"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -736,7 +736,7 @@ msgstr "Шрифт өлшемі"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
-msgstr "Әнді жүктеу"
+msgstr "Әнді жүктеп салу"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
@@ -866,7 +866,7 @@ msgstr "Opensong"
 #: src/component/top-bar.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
-msgstr "Мадақтау жетекші"
+msgstr "Мадақтау жетекшісі"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"
@@ -903,7 +903,7 @@ msgstr "Екінші монитор немесе сымсыз экран"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Инициализация деректерін алу кезінде қате шықты. Өтініш, интернет байланысын қосып, төмендегі «Қайталау» түймесін басыңыз."
+msgstr "Инициализация деректерін алу кезінде қате шықты. Өтініш, интернет байланысын қосып, төмендегі «Қайталап көру» түймесін басыңыз."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
@@ -954,7 +954,7 @@ msgstr "Тіл"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Ән құрып, жинаққа қосу"
+msgstr "Жинақ құрып, әнді оған қосу"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -991,7 +991,7 @@ msgstr "Әніңізді жіберу мүмкін болмады — интер
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
-msgstr "Жуырда өзгертілгендері жоғарыда"
+msgstr "Соңғы өзгертілгендер"
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1060,7 +1060,7 @@ msgstr "Киелі кітапқа сілтеме"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "Белсенді жинақты бөлісу"
+msgstr "Тікелей жинақты бөлісу"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1106,7 +1106,7 @@ msgstr "Алғы бетті қосу"
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
-msgstr "Атауы, сөйлемі немесе ән нөмірі бойынша іздеу"
+msgstr "Атауы, сөз тіркесі немесе ән нөмірі бойынша іздеу"
 
 #: src/page/tuner.tsx
 msgid "Instrument"

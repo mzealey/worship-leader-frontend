@@ -70,7 +70,7 @@ msgstr "Bêserhêl: Pakêtên zimanan ji bo bikaranîna bêserhêl daxe"
 
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
-msgstr "Stranên wergerandî li kêleka hev nîşan bide"
+msgstr "Lavijên wergerandî li kêleka hev nîşan bide"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -108,7 +108,7 @@ msgstr "Mafê Afirînerî"
 
 #: src/i18n/messages.ts
 msgid "Time Signature"
-msgstr "Îmzeya Demê"
+msgstr "Pîvana Demê"
 
 #: src/component/container.tsx
 msgid "Set List"
@@ -147,7 +147,7 @@ msgstr "Resen"
 
 #: src/component/error-boundary.tsx
 msgid "Copied"
-msgstr "Kopî bû"
+msgstr "Hate kopî kirin"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
@@ -190,7 +190,7 @@ msgstr "Tu çawa dixwazî ev parve bikî?"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
-msgstr "Dema ku tu programê bikar tînî, nehêle ku ekran bê vemirandin"
+msgstr "Dema ku tu programê bikar tînî, nehêle ku ekran were vemirandin"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -260,7 +260,7 @@ msgstr "Hemû zimanan"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Ji kerema xwe yek an çend databasên stranan ên ku hûn dixwazin daxin hilbijêrin"
+msgstr "Ji kerema xwe yek an çend agahîdankên lavijan ên ku hûn dixwazin daxin hilbijêrin"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -471,7 +471,7 @@ msgstr "Paşve"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Hîna çi kom li ba te tune, lavijekê hilbijêre û li 'Lavijekê li Komê Zêde Bike' bitepisîne da ku yekê çêbikî"
+msgstr "Hîna komeke te tune, lavijekê hilbijêre û li 'Lavijekê li Komê Zêde Bike' bitepisîne da ku yekê çêbikî"
 
 #: src/component/song-view-options.tsx
 msgid "View options"
@@ -799,7 +799,7 @@ msgstr "Vîdyo"
 
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
-msgstr "Databasên te yên stranan bi serkeftî hatin daxistin û sazkirin"
+msgstr "Agahîdankên te yên lavijan bi serkeftî hatin daxistin û sazkirin"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -887,7 +887,7 @@ msgstr "Do"
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
-msgstr "Ev lavij berê di vê komê de ye. Careke din nayê lêzêdekirin."
+msgstr "Ev lavij jixwe di vê komê de ye. Careke din nayê lêzêdekirin."
 
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
@@ -903,7 +903,7 @@ msgstr "Ekranekê din yan jî ekranekê bêtêl"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "Di wergirtina daneyên destpêkê de xeletiyek çêbû. Ji kerema xwe peywendiya înternetê vekin û li jêr 'Ji nû ve hewl bike' bitepisîne."
+msgstr "Di wergirtina daneyên destpêkê de xeletiyek çêbû. Ji kerema xwe peywendiya înternetê vêke û li jêr 'Ji nû ve hewl bike' bitepisîne."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
@@ -954,7 +954,7 @@ msgstr "Ziman"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Lavijekê biafirîne û li komê zêde bike"
+msgstr "Komekê biafirîne û lavijê lê zêde bike"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

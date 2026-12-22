@@ -112,7 +112,7 @@ msgstr "Ütemjelzés"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Set lista"
+msgstr "Setek listája"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
@@ -260,7 +260,7 @@ msgstr "Összes nyelv"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
-msgstr "Válassz ki egy vagy több dal adatbázist, amit le szeretnél tölteni."
+msgstr "Válassz ki egy vagy több daladatbázist, amit le szeretnél tölteni."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -645,7 +645,7 @@ msgstr "Akkordok megjelenítése?"
 
 #: src/page/settings.tsx
 msgid "Song Database"
-msgstr "Dal adatbázis"
+msgstr "Daladatbázis"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Below, you can choose the language you would like to use the app in."
@@ -740,7 +740,7 @@ msgstr "Dal feltöltése"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
-msgstr "Hiba történt a dal-adatbázisok letöltése vagy telepítése közben. Lehetséges, hogy az eszközön elfogyott a tárhely, vagy probléma akadt az internetkapcsolattal. Kérlek, ellenőrizd, és próbáld újra."
+msgstr "Hiba történt a daladatbázisok letöltése vagy telepítése közben. Lehetséges, hogy az eszközön elfogyott a tárhely, vagy probléma akadt az internetkapcsolattal. Kérlek, ellenőrizd, és próbáld újra."
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -756,7 +756,7 @@ msgstr "Eredeti nyelvű (nem fordítás)"
 
 #: src/page/tuner.tsx
 msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
-msgstr "Tartsd a hangszert közel a mikrofonhoz, és egyszerre csak egy húrt pengetts meg. A legjobb eredmény érdekében legyen csendes a szoba."
+msgstr "Tartsd a hangszert közel a mikrofonhoz, és egyszerre csak egy húrt pengess meg. A legjobb eredmény érdekében legyen csendes a szoba."
 
 #: src/page/page-print-songbook.tsx
 msgid "No songs currently in book. Please drag a song from the list into this area to add."
@@ -799,7 +799,7 @@ msgstr "Videók"
 
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
-msgstr "A kiválasztott dal adatbázisok letöltése és telepítése sikeres volt."
+msgstr "A kiválasztott daladatbázisok letöltése és telepítése sikeres volt."
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -954,7 +954,7 @@ msgstr "Nyelv"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Dal létrehozása és hozzáadása Set-hez"
+msgstr "Set létrehozása és a dal hozzáadása"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -962,7 +962,7 @@ msgstr "Köszönjük! A dalt sikeresen beküldted, kérünk várj egy-két napot
 
 #: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
-msgstr "Dalszöveg elrejtése/megjelenítése (biztonsági beállítás azoknak, akik olyan országban vannak ahol a telefonokat ellenőrizhetik és büntetés járhat ilyen tartalom birtoklásáért)"
+msgstr "Dalszöveg megjelenítése? (biztonsági intézkedés azoknak, akik olyan országban élnek, ahol a telefonokat átvizsgálhatják)"
 
 #: src/component/song-list.tsx
 msgid "Displaying results {first} to {last} of {total}"

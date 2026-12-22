@@ -116,7 +116,7 @@ msgstr "qạỷmẗ ạlmjmwʿạt"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
-msgstr "ạẓhr ạ̉ṣạbʿ ạlkwrdạt llgẖytạr?"
+msgstr "ạ̹ẓhạr mwạḍʿ ạ̉ṣạbʿ ạlkwrdạt llgẖytạr?"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -151,7 +151,7 @@ msgstr "tm nskẖh"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
-msgstr "ạlạ̉ktẖr mḍạfẗ ḥdytẖạaⁿ"
+msgstr "ạlmḍạfẗ ḥdytẖạaⁿ"
 
 #: src/i18n/messages.ts
 msgid "So"
@@ -234,7 +234,7 @@ msgstr "ạ̉ḍf ạ̹ly̱ ạlmjmwʿẗ"
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
-msgstr "iʿạdt ạltʿyyn ạlạ ạlạʿdạdạt ạlạftrạḍyẗ"
+msgstr "iʿạdt ạltʿyyn ạ̹ly̱ ạlạʿdạdạt ạlạftrạḍyẗ"
 
 #: src/page/settings.tsx
 msgid "App language"
@@ -352,7 +352,7 @@ msgstr "ạlmẓhr"
 
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
-msgstr "ạẓhr jmyʿ ạ̉ṣạbʿ ạlkwrdạt fī ạlạʿlạ?"
+msgstr "ạ̹ẓhạr jmyʿ mwạḍʿ ạ̉ṣạbʿ ạlkwrdạt fy ạlạʿlạ?"
 
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
@@ -626,7 +626,7 @@ msgstr "kạbw"
 #: src/component/file-download.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Download"
-msgstr "tḥmyl"
+msgstr "tnzyl"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-chords.tsx
@@ -689,7 +689,7 @@ msgstr "lgẖạt ạ̉kẖrạ"
 #: src/component/songinfo-sidebar.tsx
 #: src/page/tag_select.tsx
 msgid "Tags"
-msgstr "dlạlạt"
+msgstr "ạlwswm"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -711,7 +711,7 @@ msgstr "ạ̹ʿạdẗ tsmyẗ ạlmjmwʿẗ"
 
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
-msgstr "tḥdytẖ ạltrạnym"
+msgstr "tḥdytẖ ạltrnymẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
@@ -926,7 +926,7 @@ msgstr "ḥjm kẖṭ ạltrnymẗ"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
-msgstr "tḥmyl ạltṭbyq"
+msgstr "tnzyl ạltṭbyq"
 
 #: src/page/tuner.tsx
 msgid "Start tuner"
@@ -954,7 +954,7 @@ msgstr "lgẖẗ"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "ạ̹nsẖạʾ wạ̹ḍạfẗ trnymẗ ạ̹ly̱ ạlmjmwʿẗ"
+msgstr "ạ̹nsẖạʾ mjmwʿẗ wạ̹ḍạfẗ ạltrnymẗ ạ̹ly̱hạ"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -991,7 +991,7 @@ msgstr "tʿdẖr ạ̹rsạl trnymtk - hl ạ̉nt mtṣl bạlạ̹ntrnt?"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
-msgstr "ạlạ̉ktẖr tḥdytẖạaⁿ mwʾkẖrạaⁿ"
+msgstr "ạlmḥdṯẗ ḥdytẖạaⁿ"
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx

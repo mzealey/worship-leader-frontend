@@ -256,7 +256,7 @@ msgstr "https://worshipleaderapp.com دىن بېسىلغان"
 
 #: src/component/search-filters.tsx
 msgid "All Languages"
-msgstr "ھەممە تىلەر"
+msgstr "ھەممە تىللار"
 
 #: src/page/db-langs.tsx
 msgid "Please select one or more song databases that you wish to download"
@@ -445,7 +445,7 @@ msgstr "سۆز ۋە مۇزىكا"
 
 #: src/page/edit.tsx
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "تۆۋەندىكى ناخشىنى تۈزىتىڭ، ياكى ئۆزىڭىز يازغان بىر ناخشىنى قوشۇپ ئاندىن «يۈكلەش» كۇنۇپكىسىنى بېسىڭ. ئەگەر سىزدا MP3 بولسا، ئۇلارنى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> ئادرېسىغا ئېلخەت قىلىپ ئەۋەتىڭ."
+msgstr "تۆۋەندىكى ناخشىنى تۈزىتىڭ، ياكى ئۆزىڭىز يازغان بىر ناخشىنى قوشۇپ ئاندىن «يۈكلەش» كۇنۇپكىسىنى بېسىڭ. ئەگەر سىزدە MP3 بولسا، ئۇلارنى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> ئادرېسىغا ئېلخەت قىلىپ ئەۋەتىڭ."
 
 #: src/page/settings.tsx
 msgid "App information"
@@ -561,7 +561,7 @@ msgstr "سۆيۈملۈكلەر: {fav_added} قوشۇلدى، {fav_skipped} ئا�
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز! ھەر بىر بەتتە ئېكرانىڭىزنىڭ ئاستىدا قىسقا بىر ياردەم ئۇچۇرى كۆرۈنىدۇ. تولۇق ياردەمنى كۆرۈش ئۈچۈن ئۇچۇرنى بېسىڭ. بۇ ئۇچۇرلارنى ئۆچۈرۈش ئۈچۈن تەڭشەكلەر بېتىگە بېرىڭ."
+msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز! ھەر بىر بەتتە ئېكرانىڭىزنىڭ ئاستىدا قىسقا بىر ياردەم ئۇچۇرى كۆرۈنىدۇ. تولۇق ياردەمنى كۆرۈش ئۈچۈن ئۇچۇرنى بېسىڭ. بۇ ئۇچۇرلارنى تاقاش ئۈچۈن تەڭشەكلەر بېتىگە بېرىڭ."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -954,7 +954,7 @@ msgstr "تىل"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "قۇرۇش ۋە ناخشىنى توپلانمىغا قوشۇش"
+msgstr "توپلانما قۇرۇش ۋە ناخشىنى قوشۇش"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

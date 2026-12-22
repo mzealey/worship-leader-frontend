@@ -611,7 +611,7 @@ msgstr "Լարիչը պահանջում է վեբ զննարկիչ՝ միկրո�
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
-msgstr "Դասավորել է"
+msgstr "Մշակել է"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
@@ -954,7 +954,7 @@ msgstr "Լեզու"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Ստեղծել ցանկ և ավելացնել երգը"
+msgstr "Ստեղծել ցանկ և ավելացնել երգը դրանում"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

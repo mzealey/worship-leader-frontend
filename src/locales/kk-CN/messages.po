@@ -87,7 +87,7 @@ msgstr "عوفلاين ٴان تىڭداۋدى قوسۋ ٴۇشىن، Chrome كە
 #: src/component/song-list.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
-msgstr "ٴان قولجەتىمسىز - قايتا كورۋ ٴۇشىن عالامتورعا قوسىلىڭىز بە؟"
+msgstr "ٴان قولجەتىمسىز - قايتا سىناپ كورۋ ٴۇشىن عالامتورعا قوسىلىڭىز بە؟"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songxml.tsx
@@ -130,7 +130,7 @@ msgstr "سوزدەر"
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
 msgid "Retry"
-msgstr "قايتا ٴبولىپ كورۋ"
+msgstr "قايتا سىناپ كورۋ"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome"
@@ -155,7 +155,7 @@ msgstr "قوسىلعان كۇنىنە بايلانىستى سۇرىپتاۋ"
 
 #: src/i18n/messages.ts
 msgid "So"
-msgstr "سو"
+msgstr "سول"
 
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-rename.tsx
@@ -216,7 +216,7 @@ msgstr "جيناقتار: {added} قوسىلدى، {updated} جاڭارتىلد�
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
-msgstr "ٴبىر نەرسە قاتە بولدى. ٴوتىنىش، قايتا ارەكەت جاساپ كورىڭىز، نەمەسە ماسەلە ساقتالسا قوسىمشانى جاڭادان جۇكتەڭىز."
+msgstr "ٴبىر نەرسە قاتە بولدى. ٴوتىنىش، قايتا سىناپ كورىڭىز، نەمەسە ماسەلە ساقتالسا قوسىمشانى جاڭادان جۇكتەڭىز."
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -234,7 +234,7 @@ msgstr "جيناققا قوسۋ"
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
-msgstr "باپتاۋلى ماندەرگە قايتارۋ"
+msgstr "ادەپكى ماندەرگە قايتارۋ"
 
 #: src/page/settings.tsx
 msgid "App language"
@@ -314,7 +314,7 @@ msgstr "سىلتەمە كوشىرىلدى"
 
 #: src/component/search-filters.tsx
 msgid "Favourites Only"
-msgstr "تەك تاڭداۋلىسى"
+msgstr "تەك تاڭداۋلىلار"
 
 #: src/page/tuner.tsx
 msgid "Pause tuner"
@@ -491,7 +491,7 @@ msgstr "بايلانىس"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
-msgstr "قۇرعىداعى باپتاۋلى رەجىم"
+msgstr "قۇرعىداعى ادەپكى رەجىم"
 
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
@@ -740,7 +740,7 @@ msgstr "ٴاندى كىرگىزۋ"
 
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
-msgstr "ٴان دەرەكقورلارىن جۇكتەۋ نەمەسە ورناتۋ كەزىندە قاتەلىك بولدى. قۇرعىڭىزدىڭ ورنى جەتپەۋى مۇمكىن نەمەسە ينترنەت قوسىلىسىندا ماسەلە بار. ٴوتىنىش، تەكسەرىپ قايتا ٴبولىپ كورىڭىز."
+msgstr "ٴان دەرەكقورلارىن جۇكتەۋ نەمەسە ورناتۋ كەزىندە قاتەلىك بولدى. قۇرعىڭىزدىڭ ورنى جەتپەۋى مۇمكىن نەمەسە ينترنەت قوسىلىسىندا ماسەلە بار. ٴوتىنىش، تەكسەرىپ قايتا سىناپ كورىڭىز."
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -844,7 +844,7 @@ msgstr "ٴسىزدىڭ ەلەكتروندى پوشتاڭىز"
 
 #: src/page/sharer.tsx
 msgid "SMS"
-msgstr "قىسقاشا حابار قىزمەتى"
+msgstr "SMS"
 
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
@@ -903,7 +903,7 @@ msgstr "ەكىنشى مونيتور نەمەسە سىمسىز ەكران"
 
 #: src/page/dbload-failed.tsx
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
-msgstr "ٴباستاپقى دەرەكتەردى جۇكتەۋ قاتەلىگى. ٴوتىنىش، ينترنەت قوسىلىسىن قوسىپ، تومەندەگى «قايتا ٴبولىپ كورۋ» باتىرماسىن باسىڭىز."
+msgstr "ٴباستاپقى دەرەكتەردى جۇكتەۋ قاتەلىگى. ٴوتىنىش، ينترنەت قوسىلىسىن قوسىپ، تومەندەگى «قايتا سىناپ كورۋ» باتىرماسىن باسىڭىز."
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
@@ -938,7 +938,7 @@ msgstr "جيناقتار مەن تاڭداۋلىلاردى شىعارۋ"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "ٴسىز قازىر بۇل قوسىمشانى عالامتور شولعىشىندا قولدانىپ جاتىرسىز. دۇكاندا بار جەرگىلىكتى قوسىمشا ارقىلى قولدانۋ ٴتيىمدىرەك. ونى قازىر جۇكتەپ الايىن با؟"
+msgstr "ٴسىز قازىر بۇل قوسىمشانى عالامتور شولعىشىندا قولدانىپ جاتىرسىز. دۇكاندا بار جەرگىلىكتى قوسىمشا ارقىلى قولدانۋ ٴتيىمدىرەك. ونى قازىر جۇكتەپ العىڭىز كەلە مە؟"
 
 #: src/page/tuner.tsx
 msgid "Chromatic"
@@ -958,7 +958,7 @@ msgstr "جيناق قۇرىپ، ٴاندى قوسۋ"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
-msgstr "العىس بىلدىرەمىز، ٴسىزدىڭ ٴانىنىز ٴساتتى جۇكتەلدى. وتىنەمىز كۇتە تۇرىڭىز، مودەراتورىمىز ٴبىر نەمەسە ەكى كۇندە دەرەككە قوسادى."
+msgstr "العىس بىلدىرەمىز، ٴسىزدىڭ ٴانىڭىز ٴساتتى جۇكتەلدى. وتىنەمىز كۇتە تۇرىڭىز، مودەراتورىمىز ٴبىر نەمەسە ەكى كۇندە دەرەكقورعا قوسادى."
 
 #: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"

@@ -116,7 +116,7 @@ msgstr "قائمة المجموعات"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
-msgstr "إظهار أصابع الكوردات للغيتار؟"
+msgstr "إظهار مواضع أصابع الكوردات للغيتار؟"
 
 #: src/i18n/messages.ts
 msgid "Words"
@@ -151,7 +151,7 @@ msgstr "تم النسخ"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
-msgstr "الأكثر مضافة حديثاً"
+msgstr "المضافة حديثاً"
 
 #: src/i18n/messages.ts
 msgid "So"
@@ -352,7 +352,7 @@ msgstr "المظهر"
 
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
-msgstr "إظهار جميع أصابع الكوردات في الأعلى؟"
+msgstr "إظهار جميع مواضع أصابع الكوردات في الأعلى؟"
 
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
@@ -626,7 +626,7 @@ msgstr "كابو"
 #: src/component/file-download.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Download"
-msgstr "تحميل"
+msgstr "تنزيل"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-chords.tsx
@@ -926,7 +926,7 @@ msgstr "حجم خط الترنيمة"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
-msgstr "تحميل التطبيق"
+msgstr "تنزيل التطبيق"
 
 #: src/page/tuner.tsx
 msgid "Start tuner"
@@ -954,7 +954,7 @@ msgstr "لغة"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "إنشاء ترنيمة وإضافتها إلى المجموعة"
+msgstr "إنشاء مجموعة وإضافة الترنيمة إليها"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -991,7 +991,7 @@ msgstr "تعذر إرسال ترنيمتك - هل أنت متصل بالإنتر
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
-msgstr "الأكثر تحديثاً مؤخراً"
+msgstr "المحدثة حديثاً"
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx

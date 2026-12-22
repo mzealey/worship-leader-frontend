@@ -46,7 +46,7 @@ msgstr "Укулеле"
 
 #: src/page/settings.tsx
 msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Тилдердин бардыгы, бирок интернет байланышын талап кылат жана жайыраак иштейт"
+msgstr "Онлайн: Бардык тилдер, бирок интернет байланышын талап кылат жана жайыраак"
 
 #: src/page/edit.tsx
 msgid "Format: "
@@ -66,11 +66,11 @@ msgstr "Тилди өзгөртүү мүмкүн эмес. Интернетке 
 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
-msgstr "Жүктөп алуу жана оффлайн иштөө үчүн тилдерди тандаңыз"
+msgstr "Оффлайн: Оффлайн колдонуу үчүн тил пакеттерин жүктөп алыңыз"
 
 #: src/page/settings.tsx
 msgid "Do side-by-side display of translated songs"
-msgstr "Которулган ырлар карама каршы түрдө көрсөтүлсүн"
+msgstr "Которулган ырларды катар-катар көрсөтүү"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -170,7 +170,7 @@ msgstr "Күүсү туура"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Тондуулук"
+msgstr "Тоналдуулук"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
@@ -270,7 +270,7 @@ msgstr "Жүктөп алгыңыз келген ыр базаларын тан�
 #: src/page/edit.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
-msgstr "Четке кагуу"
+msgstr "Жокко чыгаруу"
 
 #: src/i18n/messages.ts
 msgid "Re"
@@ -292,7 +292,7 @@ msgstr "Facebook"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Каподастр менен тондуулукту кошуу"
+msgstr "Каподастр менен тоналдуулукту кошуу"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -318,7 +318,7 @@ msgstr "Тандалмалар гана"
 
 #: src/page/tuner.tsx
 msgid "Pause tuner"
-msgstr "Күү жөндөгүчтү тындыруу"
+msgstr "Күү жөндөгүчтү тындырып туруу"
 
 #: src/songbook-viewer.ts
 msgid "Index"
@@ -410,11 +410,11 @@ msgstr "Жыйнактар"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Жыйнактын же жандуу жыйнактын көчүрмөсү менен бөлүшөйүн деп жатасызбы? Ал жыйнакты сиз гана өзгөртө аласыз жана өзгөртүүлөр башкаларга да автоматтык түрдө өтөт (интернеттке байланыш бар болсо)."
+msgstr "Жыйнактын көчүрмөсүн бөлүшөсүзбү же жандуу жыйнакты бөлүшөсүзбү? Жандуу жыйнакты сиз гана өзгөртө аласыз жана сиз өзгөрткөндө, ал (интернетке байланыш бар болсо) башкаларда автоматтык түрдө жаңыланат."
 
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
-msgstr "Микрофонду иштете албады. Кайра аракет кылыңыз."
+msgstr "Микрофонду иштете албадык. Кайра аракет кылыңыз."
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -422,7 +422,7 @@ msgstr "Ми"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Ыр тондуулуктарынын индексин кошуу"
+msgstr "Ыр тоналдуулуктарынын индексин кошуу"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -457,7 +457,7 @@ msgstr "Ырды жыйнакка кошуу"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
-msgstr "Көчүрмөсү менен бөлүшүү"
+msgstr "Көчүрмөнү бөлүшүү"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -495,7 +495,7 @@ msgstr "Түзмөктүн демейки режими"
 
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
-msgstr "Аттарды чоңураак кылыш үчүн жогору жактагы баскычтын текстин жашыруу"
+msgstr "Аталыштарды кененирээк кылыш үчүн жогору жактагы баскычтын текстин жашыруу"
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -548,7 +548,7 @@ msgstr "Аккорд шрифтинин өлчөмүн кичирейтүү"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
-msgstr "Ырлар тизмесинде тондуулукту, такттык өлчөмдү жана темпти көрсөтүү"
+msgstr "Ырлар тизмесинде тоналдуулукту, такттык өлчөмдү жана темпти көрсөтүү"
 
 #: src/component/container.tsx
 #: src/page/tuner.tsx
@@ -631,7 +631,7 @@ msgstr "Жүктөп алуу"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-chords.tsx
 msgid "Select Key"
-msgstr "Тондуулукту тандоо"
+msgstr "Тоналдуулукту тандоо"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -819,7 +819,7 @@ msgstr "ID"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
-msgstr "Бул жыйнакты чын эле өчүрөйүн деп жатасызбы?"
+msgstr "Бул жыйнакты чын эле өчүрөсүзбү?"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1007,7 +1007,7 @@ msgstr "Жыйнактарды жана тандалмаларды импорт�
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
-msgstr "Жыйнак менен бөлүшүү"
+msgstr "Жыйнакты бөлүшүү"
 
 #: src/page/settings.tsx
 msgid "Display"
@@ -1047,7 +1047,7 @@ msgstr "Караңгы режими"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Ыр тондуулуктарынын индекси"
+msgstr "Ыр тоналдуулуктарынын индекси"
 
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
@@ -1060,7 +1060,7 @@ msgstr "Ыйык Жазмага шилтеме"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "Жандуу жыйнак менен бөлүшүү"
+msgstr "Жандуу жыйнакты бөлүшүү"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"

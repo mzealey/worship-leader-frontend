@@ -170,7 +170,7 @@ msgstr "Тохирсон"
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
-msgstr "Түлхүүр"
+msgstr "Тональ"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
@@ -292,7 +292,7 @@ msgstr "Фэйсбүүк"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Capo and Key"
-msgstr "Капо болон түлхүүр оруулах"
+msgstr "Капо болон тональ оруулах"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
@@ -318,7 +318,7 @@ msgstr "Зөвхөн дуртай"
 
 #: src/page/tuner.tsx
 msgid "Pause tuner"
-msgstr "Чиглүүрийг түр зогсоох"
+msgstr "Хөглүүрийг түр зогсоох"
 
 #: src/songbook-viewer.ts
 msgid "Index"
@@ -381,11 +381,11 @@ msgstr "Өгөгдлийг экспортлох боломжгүй"
 
 #: src/page/tuner.tsx
 msgid "Reference pitch"
-msgstr "Жишиг өнгө"
+msgstr "Жишиг хөг"
 
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
-msgstr "Уугуул апп байгаа"
+msgstr "Натив апп боломжтой"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -422,7 +422,7 @@ msgstr "Ми"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
-msgstr "Дууны түлхүүрүүдийн жагсаалт оруулах"
+msgstr "Дууны тональ жагсаалт оруулах"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -548,12 +548,12 @@ msgstr "Аккордын фонтын хэмжээг багасгах"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
-msgstr "Дууны жагсаалтад түлхүүр, тактын хэмжээ, темп харуулах"
+msgstr "Дууны жагсаалтад тональ, тактын хэмжээ, темп харуулах"
 
 #: src/component/container.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
-msgstr "Чиглүүр"
+msgstr "Хөглүүр"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
@@ -570,7 +570,7 @@ msgstr "Бичигдсэн он"
 
 #: src/page/tuner.tsx
 msgid "Decrease reference pitch"
-msgstr "Жишиг өнгийг бууруулах"
+msgstr "Жишиг хөгийг бууруулах"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -607,7 +607,7 @@ msgstr "Дууны орчуулгууд нэмэх үү?"
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
-msgstr "Чиглүүрт микрофон болон дууны дэмжлэгтэй хөтөч шаардлагатай."
+msgstr "Хөглүүрт микрофон болон дууны дэмжлэгтэй хөтөч шаардлагатай."
 
 #: src/i18n/messages.ts
 msgid "Arranged By"
@@ -631,7 +631,7 @@ msgstr "Татах"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-chords.tsx
 msgid "Select Key"
-msgstr "Түлхүүр сонгох"
+msgstr "Тональ сонгох"
 
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
@@ -673,7 +673,7 @@ msgstr "Орчуулгын эх дууны нэрийг оруулах"
 
 #: src/page/tuner.tsx
 msgid "Resume tuner"
-msgstr "Чиглүүрийг үргэлжлүүлэх"
+msgstr "Хөглүүрийг үргэлжлүүлэх"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -875,7 +875,7 @@ msgstr "Миний дуртай дуу"
 #: src/component/container.tsx
 #: src/page/settings.tsx
 msgid "Settings"
-msgstr "Тохируулга"
+msgstr "Тохиргоо"
 
 #: src/component/songxml.tsx
 msgid "No Lyrics"
@@ -930,7 +930,7 @@ msgstr "Апп татах"
 
 #: src/page/tuner.tsx
 msgid "Start tuner"
-msgstr "Чиглүүрийг эхлүүлэх"
+msgstr "Хөглүүрийг эхлүүлэх"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -938,7 +938,7 @@ msgstr "Багц болон дуртай дуунуудыг экспортлох
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
-msgstr "Та одоогоор энэ аппыг вэб хөтчөөр ашиглаж байна. Дэлгүүрээс татаж авах боломжтой уугуул аппыг ашиглах нь хамаагүй хялбар. Одоо татах уу?"
+msgstr "Та одоогоор энэ аппыг вэб хөтчөөр ашиглаж байна. Дэлгүүрээс татаж авах боломжтой натив аппыг ашиглах нь хамаагүй хялбар. Одоо татах уу?"
 
 #: src/page/tuner.tsx
 msgid "Chromatic"
@@ -1047,7 +1047,7 @@ msgstr "Харанхуй горим"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
-msgstr "Дууны түлхүүрүүдийн жагсаалт"
+msgstr "Дууны тональ жагсаалт"
 
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
@@ -1064,7 +1064,7 @@ msgstr "Лайв багц хуваалцах"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
-msgstr "Жишиг өнгийг нэмэгдүүлэх"
+msgstr "Жишиг хөгийг нэмэгдүүлэх"
 
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx

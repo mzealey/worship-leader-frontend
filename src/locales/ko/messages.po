@@ -954,7 +954,7 @@ msgstr "언어"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "찬양을 만들어 세트에 추가"
+msgstr "세트를 만들어 찬양 추가"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."

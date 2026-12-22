@@ -112,7 +112,7 @@ msgstr "Indication de mesure"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Mes sélections"
+msgstr "Liste des sélections"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
@@ -248,7 +248,7 @@ msgstr "Supprimer"
 
 #: src/component/search-filters.tsx
 msgid "Song Number"
-msgstr "Numéro"
+msgstr "Numéro de chant"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -373,7 +373,7 @@ msgstr "Inclure l'index des chants sources des traductions"
 
 #: src/component/search-filters.tsx
 msgid "Most Recently Viewed By Me"
-msgstr "Consultés récemment par moi"
+msgstr "Mes chants consultés récemment"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not export data"
@@ -389,7 +389,7 @@ msgstr "Il existe une version native de l'application"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
-msgstr "Consultés le plus souvent par moi"
+msgstr "Mes chants les plus consultés"
 
 #: src/page/settings.tsx
 msgid "Languages"
@@ -603,7 +603,7 @@ msgstr "Les mieux évalués"
 
 #: src/page/page-print-songbook.tsx
 msgid "Add in song translations?"
-msgstr "Ajouter des traductions du chant ?"
+msgstr "Ajouter des traductions de chants ?"
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -752,7 +752,7 @@ msgstr "Copier les détails de l'erreur"
 
 #: src/component/search-filters.tsx
 msgid "Not a translation"
-msgstr "Chant non traduit"
+msgstr "Pas une traduction"
 
 #: src/page/tuner.tsx
 msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
