@@ -7,8 +7,10 @@ import { createSettingsStoreMock } from '../helpers/mocks/settings-store';
 import { renderWithRouter } from '../helpers/render';
 
 let PageSettings: typeof import('../../src/page/settings').PageSettings;
+let days_until: typeof import('../../src/page/settings').days_until;
 let currentDbType = 'offline';
 let currentVersion = '1.0';
+let nextUpdateTs: number | null = null;
 let dbChangeSubscribers: (() => void)[] = [];
 let switchDbApiMock: ReturnType<typeof vi.fn>;
 
@@ -18,6 +20,7 @@ describe('PageSettings', () => {
         vi.clearAllMocks();
         currentDbType = 'offline';
         currentVersion = '1.0';
+        nextUpdateTs = Date.now();
         dbChangeSubscribers = [];
         switchDbApiMock = vi.fn().mockResolvedValue({});
 
@@ -36,6 +39,7 @@ describe('PageSettings', () => {
             DB_AVAILABLE: Promise.resolve({
                 type: () => currentDbType,
                 get_version_string: () => currentVersion,
+                get_next_db_update_ts: () => nextUpdateTs,
                 refresh_languages: vi.fn((_force, _sync, cb) => {
                     cb(1);
                     return Promise.resolve();
@@ -89,17 +93,71 @@ describe('PageSettings', () => {
                 </div>
             ),
         }));
+        vi.doMock('../../src/page/dialog-set-import-export', () => ({
+            PageSetImportExport: ({ onClose }: { onClose?: () => void }) => (
+                <div data-testid="set-import-export-dialog">
+                    <button onClick={onClose}>close-import-export</button>
+                </div>
+            ),
+        }));
         vi.doMock('../../src/component/notify', () => ({
             send_ui_notification: vi.fn(),
         }));
 
         const mod = await import('../../src/page/settings');
         PageSettings = mod.PageSettings;
+        days_until = mod.days_until;
     });
 
     it('renders settings page with title', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getByText('Settings')).toBeInTheDocument();
+    });
+
+    it('renders section headings in order', () => {
+        renderWithRouter(<PageSettings />);
+        expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['App', 'Languages', 'Display', 'Database', 'App information']);
+    });
+
+    it('calculates days until the next update using calendar days', () => {
+        const now = new Date(2026, 11, 22, 15, 30).getTime();
+        expect(days_until(new Date(2026, 11, 20, 12, 0).getTime(), now)).toBe(0);
+        expect(days_until(new Date(2026, 11, 22, 23, 59).getTime(), now)).toBe(0);
+        expect(days_until(new Date(2026, 11, 23, 0, 1).getTime(), now)).toBe(1);
+        expect(days_until(new Date(2026, 11, 27, 12, 0).getTime(), now)).toBe(5);
+    });
+
+    it('shows when the next automatic database update will happen when offline', async () => {
+        const today = new Date();
+        today.setHours(12, 0, 0, 0);
+        nextUpdateTs = today.getTime();
+
+        renderWithRouter(<PageSettings />);
+
+        const info = await screen.findByText('The database automatically updates every 7 days when you open the app. The next update will be due today');
+        const updateButton = await screen.findByRole('button', { name: 'Update Songs' });
+        expect(info.compareDocumentPosition(updateButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('shows tomorrow and future days for the next update', async () => {
+        const date = new Date();
+        date.setDate(date.getDate() + 1);
+        date.setHours(12, 0, 0, 0);
+        nextUpdateTs = date.getTime();
+        const { unmount } = renderWithRouter(<PageSettings />);
+
+        expect(
+            await screen.findByText('The database automatically updates every 7 days when you open the app. The next update will be due tomorrow'),
+        ).toBeInTheDocument();
+        unmount();
+
+        date.setDate(date.getDate() + 4);
+        nextUpdateTs = date.getTime();
+        renderWithRouter(<PageSettings />);
+
+        expect(
+            await screen.findByText('The database automatically updates every 7 days when you open the app. The next update will be due in 5 days'),
+        ).toBeInTheDocument();
     });
 
     it('renders language and theme selectors', () => {
@@ -168,6 +226,16 @@ describe('PageSettings', () => {
         expect(screen.queryByTestId('db-langs-dialog')).toBeNull();
     });
 
+    it('opens and closes the import/export dialog', () => {
+        renderWithRouter(<PageSettings />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Import/Export' }));
+        expect(screen.getByTestId('set-import-export-dialog')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('close-import-export'));
+        expect(screen.queryByTestId('set-import-export-dialog')).toBeNull();
+    });
+
     it('reloads the offline database and reports progress', async () => {
         renderWithRouter(<PageSettings />);
         await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
@@ -192,6 +260,7 @@ describe('PageSettings', () => {
         expect(await screen.findByText(/db: 2.0/)).toBeInTheDocument();
         await waitFor(() => expect(getDbButton(/Online:/)).toHaveAttribute('aria-pressed', 'true'));
         await waitFor(() => expect(screen.queryByText('Update Songs')).toBeNull());
+        expect(screen.queryByText(/The database automatically updates/)).toBeNull();
     });
 
     it('switches database type through db-init', async () => {

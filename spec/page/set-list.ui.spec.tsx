@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
@@ -37,6 +37,13 @@ describe('SetList', () => {
         }));
         vi.doMock('../../src/page/dialog-set-rename', () => ({
             PageSetRename: () => <div data-testid="set-rename-dialog" />,
+        }));
+        vi.doMock('../../src/page/dialog-set-import-export', () => ({
+            PageSetImportExport: ({ onClose }: { onClose?: () => void }) => (
+                <div data-testid="set-import-export-dialog">
+                    <button onClick={onClose}>close-import-export</button>
+                </div>
+            ),
         }));
 
         const mod = await import('../../src/page/set-list');
@@ -84,6 +91,19 @@ describe('SetList', () => {
     describe('PageSetList component', () => {
         it('is exported as a function', () => {
             expect(typeof PageSetList).toBe('function');
+        });
+
+        it('opens and closes the import/export dialog', async () => {
+            renderWithProviders(<PageSetList />);
+
+            const button = await screen.findByRole('button', { name: 'Import/Export' });
+            expect(screen.queryByTestId('set-import-export-dialog')).toBeNull();
+
+            fireEvent.click(button);
+            expect(screen.getByTestId('set-import-export-dialog')).toBeInTheDocument();
+
+            fireEvent.click(screen.getByText('close-import-export'));
+            expect(screen.queryByTestId('set-import-export-dialog')).toBeNull();
         });
     });
 });

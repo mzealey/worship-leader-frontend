@@ -1,3 +1,7 @@
+10.2.1 - 22/12/2026
+- Export and import sets and favourites as JSON
+- Add settings sections and show when the offline database will next update
+
 10.2.0 - 19/12/2026
 - Songbook printing
 - Fix some transposition and capo issues

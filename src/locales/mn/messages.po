@@ -98,6 +98,10 @@ msgstr "Уучлаарай, зохиогчийн эрхийн шалтгаана
 msgid "Translation of"
 msgstr "Орчуулга"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Импорт дууссан"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Зохиогчийн эрх"
@@ -168,6 +172,10 @@ msgstr "Тохирсон"
 msgid "Key"
 msgstr "Түлхүүр"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн шинэчлэл өнөөдөр хийгдэнэ"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Микрофоны зөвшөөрлийг хүлээж байна..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Олдсонгүй"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Багцууд: {added} нэмэгдсэн, {updated} шинэчлэгдсэн, {skipped} алгасагдсан"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Орчуулгын эх дууны жагсаалт оруулах"
 msgid "Most Recently Viewed By Me"
 msgstr "Миний хамгийн сүүлд үзсэн"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Өгөгдлийг экспортлох боломжгүй"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Жишиг өнгө"
@@ -374,6 +390,10 @@ msgstr "Уугуул апп байгаа"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Миний хамгийн их үзсэн"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Хэлнүүд"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Үг, ая"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Доорх дууг засаж, эсвэл өөрөө бичсэн дууг нэмээд \"Байршуулах\" товчийг дарна уу. Хэрэв танд MP3 байгаа бол <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> руу илгээнэ үү."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Аппын мэдээлэл"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Дууг багцад нэмэх"
@@ -473,6 +497,12 @@ msgstr "Төхөөрөмжийн өгөгдмөл горим"
 msgid "Hide top button text to make titles wider"
 msgstr "Дууны нэр илүү өргөн болгохын тулд дээд товчны текстийг нуух"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Импорт/Экспорт"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Орчуулагч"
@@ -490,6 +520,10 @@ msgstr "Доошлуулах"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Аккордын фонтын хэмжээг нэмэгдүүлэх"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Өгөгдлийн сан"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Дууны жагсаалтад түлхүүр, тактын хэмжэ�
 msgid "Tuner"
 msgstr "Чиглүүр"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Дуртай: {fav_added} нэмэгдсэн, {fav_skipped} алгасагдсан"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Worship Leader-т тавтай морил. Хуудас болгоны доод талд тусламж мэдээлэл гарч ирэх ба мэдээлэл дээр дарж бүтнээр харж болно. Мэдээлэл хэсгийг хаах бол тохиргоо хэсэгт орж унтраана уу."
@@ -539,6 +577,10 @@ msgstr "Жишиг өнгийг бууруулах"
 msgid "Chord font size"
 msgstr "Аккордын фонтын хэмжээ"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Апп"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Үзүүлэх төхөөрөмж сонгох"
@@ -546,6 +588,10 @@ msgstr "Үзүүлэх төхөөрөмж сонгох"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Ачааллаж байна..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Бүх багц болон дуртай дуугаа өөр төхөөрөмж дээр импортлох боломжтой файл болгон татаж аваарай."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Чиглүүрт микрофон болон дууны дэмжлэгт
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аяыг зохицуулсан"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн шинэчлэл {days} өдрийн дараа болно"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Аккордыг сольфеджиогоор (до ре ми) хару�
 msgid "A song from Worship Leader"
 msgstr "Worship Leader-ийн дуу"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Файлыг импортлох эсвэл чирж тавина уу. Одоо байгаа багц болон дуртай дуунууд хадгалагдана; ижил ID-тай багцууд нь импортолсон хуулбар нь илүү шинэ байвал шинэчлэгдэнэ."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Аккордыг герман/орос тэмдэглэгээгээр (B-ийн оронд H) харуулах уу?"
@@ -728,6 +782,10 @@ msgstr "Аккордыг герман/орос тэмдэглэгээгээр (B
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Аккордыг харуулах уу?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн шинэчлэл маргааш болно"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "Мессеж"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Темп"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Өгөгдлийг импортлож чадсангүй - файл зөв экспорт мөн эсэхийг шалгана уу"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Апп татах"
 msgid "Start tuner"
 msgstr "Чиглүүрийг эхлүүлэх"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Багц болон дуртай дуунуудыг экспортлох"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Та одоогоор энэ аппыг вэб хөтчөөр ашиглаж байна. Дэлгүүрээс татаж авах боломжтой уугуул аппыг ашиглах нь хамаагүй хялбар. Одоо татах уу?"
@@ -877,6 +943,10 @@ msgstr "Та одоогоор энэ аппыг вэб хөтчөөр ашигл
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматик"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Татагдлаа"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Дууг оруулж чадсангүй - интернэтэд холб
 msgid "Most Recently Updated"
 msgstr "Сүүлд шинэчлэгдсэн"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Сүүлд шинэчлэгдсэн"
 msgid "Continue"
 msgstr "Үргэлжлүүлэх"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Багц болон дуртай дуунуудыг импортлох"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Багц хуваалцах"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Харагдах байдал"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Жишиг өнгийг нэмэгдүүлэх"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Хаах"
 

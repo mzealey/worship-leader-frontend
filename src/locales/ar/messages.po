@@ -98,6 +98,10 @@ msgstr "للأسف، لا يمكن عرض هذه الترنيمة لأسباب �
 msgid "Translation of"
 msgstr "ترجمة لـ"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "اكتمل الاستيراد"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "حقوق النشر"
@@ -168,6 +172,10 @@ msgstr "النغمة مضبوطة"
 msgid "Key"
 msgstr "المقام"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أيام عند فتح التطبيق. التحديث التالي مستحق اليوم"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "في انتظار إذن الميكروفون..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "لا توجد نتائج"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "المجموعات: {added} مضافة، {updated} محدثة، {skipped} متجاوزة"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "تضمين فهرس الترانيم المصدر للترجمة"
 msgid "Most Recently Viewed By Me"
 msgstr "الأكثر مشاهدة حديثاً من قبلي"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "تعذر تصدير البيانات"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "درجة الصوت المرجعية"
@@ -374,6 +390,10 @@ msgstr "التطبيق الأصلي متاح"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "الأكثر مشاهدة من قبلي"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "اللغات"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "الكلمات والموسيقى"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "يرجى تصحيح الترنيمة أدناه، أو إضافة واحدة كتبتها بنفسك ثم انقر على زر 'رفع'. إذا كانت لديك ملفات MP3، يرجى إرسالها بالبريد الإلكتروني إلى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "معلومات التطبيق"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "إضافة ترنيمة إلى المجموعة"
@@ -473,6 +497,12 @@ msgstr "الوضع الافتراضي على الجهاز"
 msgid "Hide top button text to make titles wider"
 msgstr "إخفاء نص الزر العلوي لجعل العناوين أعرض"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "استيراد/تصدير"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "مترجم"
@@ -490,6 +520,10 @@ msgstr "اخفض النغمة"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "زيادة حجم خط الكوردات"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "قاعدة البيانات"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "إظهار المقام والميزان الزمني والإيقاع �
 msgid "Tuner"
 msgstr "الموالف"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "المفضلات: {fav_added} مضافة، {fav_skipped} متجاوزة"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "مرحباً بك في Worship Leader. ستظهر في كل صفحة رسالة مساعدة قصيرة في أسفل شاشتك. لمشاهدة المساعدة الكاملة، المس الرسالة. لإيقاف هذه الرسائل، انتقل إلى صفحة الإعدادات."
@@ -539,6 +577,10 @@ msgstr "خفض درجة الصوت المرجعية"
 msgid "Chord font size"
 msgstr "حجم خط الكوردات"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "التطبيق"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "اختر جهاز العرض"
@@ -546,6 +588,10 @@ msgstr "اختر جهاز العرض"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "جارٍ التهيئة..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "تنزيل جميع مجموعاتك ومفضلاتك كملف يمكن استيراده على جهاز آخر."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "يحتاج الموالف إلى متصفح يدعم الميكروفو�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "توزيع"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أيام عند فتح التطبيق. التحديث التالي مستحق خلال {days} أيام"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "كوردات صولفيج (دو ري مي)؟"
 msgid "A song from Worship Leader"
 msgstr "ترنيمة من تطبيق قائد التسبيح"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "استيراد ملف أو سحبه وإفلاته. يتم الاحتفاظ بالمجموعات والمفضلات الموجودة؛ وتُحدَّث المجموعات ذات المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "كوردات بالتدوين الألماني/الروسي (H بدلاً من B)؟"
@@ -728,6 +782,10 @@ msgstr "كوردات بالتدوين الألماني/الروسي (H بدلا�
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "إظهار الكوردات؟"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أيام عند فتح التطبيق. التحديث التالي مستحق غداً"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "رسائل قصيرة"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "الإيقاع"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "تعذر استيراد البيانات - تحقق من أن الملف تصدير صالح"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "تحميل التطبيق"
 msgid "Start tuner"
 msgstr "تشغيل الموالف"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "تصدير المجموعات والمفضلات"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "أنت تستخدم هذا التطبيق حالياً في متصفح ويب. من الأسهل بكثير استخدام التطبيق الأصلي المتاح من المتجر. هل تريد تنزيله الآن؟"
@@ -877,6 +943,10 @@ msgstr "أنت تستخدم هذا التطبيق حالياً في متصفح �
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتيكي"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "تم التنزيل"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "تعذر إرسال ترنيمتك - هل أنت متصل بالإنتر
 msgid "Most Recently Updated"
 msgstr "الأكثر تحديثاً مؤخراً"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "الأكثر تحديثاً مؤخراً"
 msgid "Continue"
 msgstr "استمر"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "استيراد المجموعات والمفضلات"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "مشاركة المجموعة"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "العرض"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "رفع درجة الصوت المرجعية"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "إغلاق"
 

@@ -98,6 +98,10 @@ msgstr "مْخابْن، ژْه بَر مافِن چاپكْرْنِه أڤ لا
 msgid "Translation of"
 msgstr "وَرگَرا"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "ئیمپۆرت تَمام بوو"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "مافِه آفْرینَري"
@@ -168,6 +172,10 @@ msgstr "دَنگ راست هَ"
 msgid "Key"
 msgstr "كَي"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "آگاهیدانك هَر 7 رۆژان ژْه خوَه سَروَخت دْبِت وَختا كۇ تۇ آپپ ڤَه دْكَه. سَروَختكرْنا پِشڤَه ئیرۆ دْبِت"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "لْه بَندا دَستوورا میكروفونێ..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "تۇ أنجام نَهاتَه دیتْن"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "كومان: {added} زِدَه كْر، {updated} سَروَخت كْر، {skipped} دَرْباس كْر"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "نْمینوكا لاڤْژِن چاڤكانیا وَرگَرِه زِد
 msgid "Most Recently Viewed By Me"
 msgstr "لاڤْژِن كۇ ڤِه داوْیِه ژْه آلْیِه مْن ڤَه هاتْنَه دیتْن"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "دانە نایِه ئێكسپۆرت كْرْن"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "دَنگێ رَفَرَنسێ"
@@ -374,6 +390,10 @@ msgstr "آپپا خوَه‌جيهي بَردَست هَ"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "یِن گَلَك جاران ژْه آلْیِه مْن ڤَه هاتْنَه دیتْن"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "زْمانان"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "پَیڤ أوو مووزیك"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "ژْه كَرَما خوَه لاڤْژا لْه ژِر راست بْكَه، یان ژی یا كۇ تَه بْه خوَه نْڤیساندْیَه لِه زِدَه بْكَه أوو پْشترَه بْشكوكا 'بار بْكَه' بْتَپْسینَه. هَكَه MP3 لْه با تَه هَبِن، ژْه كَرَما خوَه وان بْه أماْلِه بْشینَه <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "آگهیێن آپپ"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "لاڤْژَكِه لْه كومِه زِدَه بْكَه"
@@ -473,6 +497,12 @@ msgstr "ستاندارد بْپێی دۆخا ئامێر"
 msgid "Hide top button text to make titles wider"
 msgstr "نْڤیسارا بْشكوكا ژورین ڤَشِرَه دا كۇ سَرناڤ بَرفْرَهتْر بْبْن"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "ئیمپۆرت/ئێكسپۆرت"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "وَرگَرڤان"
@@ -490,6 +520,10 @@ msgstr "دَنگ نْزْم بْكَه"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "قَبارَیا تیپِن كوردان زێدَه بْكَه"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "آگاهیدانك"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "كَي، إيمزَیا دَمِه أوو تَمپو دْه لْستَی
 msgid "Tuner"
 msgstr "توونَر"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "بْژارَه: {fav_added} زِدَه كْر، {fav_skipped} دَرْباس كْر"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "تۇ بْه خِر هاتي رِڤَبَرا پَرَستْنِه. لْه هَر رووپَلِه پَیامَك آلیكارییا كورت لْه بْنِه أكرانا تَه خۇیا دْبَه. ژْه بو دیتنا آلیكارییا تَمام، پَیامِه بْتَپْسینَه. ژْه بو كۇ أڤ پَیام بێن گرتن، هَرَه رووپَلا أیاركْرْنَن."
@@ -539,6 +577,10 @@ msgstr "دَنگێ رَفَرَنسێ كێم بْكَه"
 msgid "Chord font size"
 msgstr "قَبارَیا تیپِن كوردان"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "آپپ"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "آموورَكَه پِشكِشكْرْنِه هْلبْژِرَه"
@@ -546,6 +588,10 @@ msgstr "آموورَكَه پِشكِشكْرْنِه هْلبْژِرَه"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "دَست پِه كْرْن..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "هَموو كومان أوو بْژارَیێن خوَه وەك دوسیَه‌یِهك داخَه كۇ لْ ئامێرَكِه دی دْشێت ئیمپۆرت بْبِت."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "توونَر گَروكَكِه هَوجَه دْكَه كۇ میكرو�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "هاتْیَه دامَزراندْن ژْه آلْیِه"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "آگاهیدانك هَر 7 رۆژان ژْه خوَه سَروَخت دْبِت وَختا كۇ تۇ آپپ ڤَه دْكَه. سَروَختكرْنا پِشڤَه دْه {days} رۆژان دَه دْبِت"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
 msgid "A song from Worship Leader"
 msgstr "لاڤْژَكِه ژْه رِڤَبَرا پَرَستْنِه"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "دوسیَه‌یِهك ئیمپۆرت بْكَه یان بْكیشینَه أوو بَرْدَه. كومان أوو بْژارَیێن هَیِه دْمێنِن؛ كومانێن هَمان ئایدی، گَر كوپیا ئیمپۆرت‌كْری نووژَنتر بْبِت، سَروَخت دْبْن."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "كوردان ب نۆتاسیۆنا ئەلمانی/ڕووسی (H ل جهێ B)؟"
@@ -728,6 +782,10 @@ msgstr "كوردان ب نۆتاسیۆنا ئەلمانی/ڕووسی (H ل جه�
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "كوردان خۇیا بْكَه؟"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "آگاهیدانك هَر 7 رۆژان ژْه خوَه سَروَخت دْبِت وَختا كۇ تۇ آپپ ڤَه دْكَه. سَروَختكرْنا پِشڤَه سبێ دْبِت"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "سمس"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "تَمپو"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "دانە نایِه ئیمپۆرت كْرْن - كَنْترول بْكَه كۇ دوسیَه ئێكسپۆرتەكا راست هَ"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "آپپ داخَه"
 msgid "Start tuner"
 msgstr "توونَرێ دَست پێ بْكَه"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "كومان أوو بْژارَه ئێكسپۆرت بْكَه"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "تۇ نْها ڤِه آپپِه دْه گَروكَكِه مالپَرِه دَه بْكار تینی. بْكارانینا آپپا خوَه‌جيهي یا كۇ لْه فرۆشگەهێ بَردَست هَ پْر هێسانتر هَ. تۇ دْخوازي نْها وێ داخَه؟"
@@ -877,6 +943,10 @@ msgstr "تۇ نْها ڤِه آپپِه دْه گَروكَكِه مالپَرِ
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتیك"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "هاتَه داخْستْن"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "لاڤْژا تَه نایِه شاندْن - تۇ بْه إينتَرن
 msgid "Most Recently Updated"
 msgstr "یِن هَري نووژَن"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "یِن هَري نووژَن"
 msgid "Continue"
 msgstr "دوماندْن"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "كومان أوو بْژارَه ئیمپۆرت بْكَه"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "كومِه پارڤَه بْكَه"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "نیشاندان"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "دَنگێ رَفَرَنسێ زێدَه بْكَه"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "بْگِرَه"
 

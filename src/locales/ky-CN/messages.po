@@ -98,6 +98,10 @@ msgstr "تىلەككە قارشى، اۆتوردۇق ۇقۇقتار ماسەلە
 msgid "Translation of"
 msgstr "تۅمۅنكۉدۅن قوتورۇلعان"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "ىمپورت بۉتتى"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "اۆتوردۇق ۇقۇق"
@@ -168,6 +172,10 @@ msgstr "كۉۉسۉ تۇۇرا"
 msgid "Key"
 msgstr "توندۇۇلۇق"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "بازا تىركەمەنى اشقاندا ار 7 كۉندۅ اۆتوماتتىق تۉردۅ جاڭىلانات. كىيىنكى جاڭىلۇۇ بۉگۉن"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "مىكروفونعو ۇرۇقسات كۉتۉلۉۉدۅ..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "ناتىيجا بولعون جوق"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "جىيناقتار: {added} قوشۇلدۇ، {updated} جاڭىلاندى، {skipped} اتتالدى"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "قوتورمو جاسالعان ىرلاردىن بۇلاقتارىنى�
 msgid "Most Recently Viewed By Me"
 msgstr "مەن ەڭ جاقىندا قاراعاندار"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "ماالىماتتاردى ەكسپورتتوو مۉمكۉن ەمەس"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "ەتالوندۇق ۉن بىيىكتىگى"
@@ -374,6 +390,10 @@ msgstr "تۉپكۉ قولدونمو جەتكىلىكتۉۉ"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "مەن ەڭ كۅپ قاراعاندار"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "تىلدەر"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "سۅزدۅر مەنەن مۇزىقا"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "تۅمۅنكۉ ىردى تۇۇرالاڭىز جە ۅزۉڭۉز جازعان ىردى قوشۇڭۇز. اندان كىيىن \"جۉكتۅپ جۅنۅتۉۉ\" تۉيمۅگۉنۅ باسىڭىز. MP3لەرىڭىز بار بولسو، الاردى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> جىبەرىڭىز."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "تىركەمە ماالىماتى"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "ىردى جىيناققا قوشۇۇ"
@@ -473,6 +497,12 @@ msgstr "تۉزمۅكتۉن دەمەيكى ۉلگۉسۉ"
 msgid "Hide top button text to make titles wider"
 msgstr "اتتاردى چوڭۇرااق قىلىش ۉچۉن جوعورۇ جاقتاعى باسقىچتىن تەكستىن جاشىرۇۇ"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "ىمپورت/ەكسپورت"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "قوتورموچۇ"
@@ -490,6 +520,10 @@ msgstr "تۅمۅن كۉۉلۅۅ"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "اككورد شرئفتىنىن ۅلچۅمۉن چوڭويتۇۇ"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "بازا"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "ىرلاردىن تىزمەسىندە توندۇۇلۇقتۇ، ۅلچۅ�
 msgid "Tuner"
 msgstr "كۉۉ جۅندۅگۉچ"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "تاندالمالار: {fav_added} قوشۇلدۇ، {fav_skipped} اتتالدى"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "\"تابىنۇۇ لئدەرى\" قولدونموسۇنا قوش كەلىڭىز! ەكرانىڭىزدى ىلدىي جاعىندا جاردامچى بىلدىرۉۉلۅردۉ كۅرۅ الاسىز. جاردام ماالىماتىن تولۇعۇ مەنەن الىش ۉچۉن، بىلدىرۉۉنۉ باسىڭىز. بۇل بىلدىرۉۉلۅرۉ الىپ سالىش ۉچۉن، ورنوتۇۇلار بەتىن اچىڭىز."
@@ -539,6 +577,10 @@ msgstr "ەتالوندۇق ۉن بىيىكتىگىن تۅمۅندۅتۉۉ"
 msgid "Chord font size"
 msgstr "اككورد شرئفتىنىن ۅلچۅمۉ"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "تىركەمە"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "كۅرسۅتۉۉ ۉچۉن تۉزمۅكتۉ تانداڭىز"
@@ -546,6 +588,10 @@ msgstr "كۅرسۅتۉۉ ۉچۉن تۉزمۅكتۉ تانداڭىز"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "العاچقى داياردوو..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "باردىق جىيناقتارىڭىزدى جانا تاندالمالارىڭىزنى باشقا تۉزمۅكتۅ ىمپورت قىلسا بولوت فايل رەتىندە جۉكتۅپ الىڭىز."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "كۉۉ جۅندۅگۉچ ۉچۉن مىكروفوندۇ جانا اۇدى�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "ارانجىرلوعان"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "بازا تىركەمەنى اشقاندا ار 7 كۉندۅ اۆتوماتتىق تۉردۅ جاڭىلانات. كىيىنكى جاڭىلۇۇ {days} كۉندۅن كىيىن"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "اققورددور سولفەدجئو تۉرۉندۅ (دو، رە، مى
 msgid "A song from Worship Leader"
 msgstr "تابىنۇۇ جەتەكچئسىنەن ىر"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "فايلدى ىمپورت قىلىڭىز جە تارتىپ تاشتاڭىز. بار جىيناقتار جانا تاندالمالار ساقتالات؛ ەلە ۅڭدۅي ID بار جىيناقتار، ىمپورتتالعان نۇسقا جاڭىرااق بولسو، جاڭىلانات."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "اققورددور نەمىس/ورۇس جازۇۇسۇندا (B ورنۇنا H)؟"
@@ -728,6 +782,10 @@ msgstr "اققورددور نەمىس/ورۇس جازۇۇسۇندا (B ورنۇ�
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "اققورددور كۅرسۅتۉلسۉنبۉ؟"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "بازا تىركەمەنى اشقاندا ار 7 كۉندۅ اۆتوماتتىق تۉردۅ جاڭىلانات. كىيىنكى جاڭىلۇۇ ەرتىڭ"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "تەمپ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "ماالىماتتاردى ىمپورت قىلۇۇ مۉمكۉن ەمەس - فايل ەكسپورت ۉچۉن توۇرا ەكەندىگىن تەكشەرىڭىز"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "قولدونمونۇ جۉكتۅپ الۇۇ"
 msgid "Start tuner"
 msgstr "كۉۉ جۅندۅگۉچتۉ باشتوو"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "جىيناقتار جانا تاندالمالاردى ەكسپورتتوو"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ازىرقى ۇچۇردا بۇل قولدونمونۇ براۇزەرىڭىزدە قولدونۇپ جاتاسىز. قولدونمولور دۉكۅنۉندۅگۉ قولدونمو مەنەن پايدالانساڭىز الدا قانچا ىڭعايلۇۇرااق. انى ازىر جۉكتۅپ العىڭىز كەلەبى؟"
@@ -877,6 +943,10 @@ msgstr "ازىرقى ۇچۇردا بۇل قولدونمونۇ براۇزەرىڭ
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "حروماتىقالىق"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "جۉكتۅلۉپ الىندى"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "ىرىڭىزدى جىبەرە البادىق. ىنتەرنەتكە با�
 msgid "Most Recently Updated"
 msgstr "جاقىندا جاڭىلانعاندار"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "جاقىندا جاڭىلانعاندار"
 msgid "Continue"
 msgstr "ۇلانتۇۇ"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "جىيناقتار جانا تاندالمالاردى ىمپورتتوو"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "جىيناق مەنەن بۅلۉشۉۉ"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "كۅرسۅتۉۉ"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "ەتالوندۇق ۉن بىيىكتىگىن جوعورۇلاتۇۇ"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "جاپۇۇ"
 

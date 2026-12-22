@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ImageButton, ThinPage } from '../component/basic';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
@@ -18,6 +18,7 @@ import type { Settings } from '../settings-store';
 import { useSetting } from '../settings-store';
 import { date_as_utc, is_cordova } from '../util';
 import { DialogDbLangs } from './db-langs';
+import { PageSetImportExport } from './dialog-set-import-export';
 
 interface VersionOptions {
     db?: string;
@@ -133,24 +134,64 @@ const ReloadDBBtn = (props: ReloadDBBtnProps) => {
     );
 };
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function days_until(ts: number, now = Date.now()): number {
+    const start_of_day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    return Math.max(0, Math.round((start_of_day(new Date(ts)) - start_of_day(new Date(now))) / DAY_MS));
+}
+
+const SettingsSection = ({ title, children }: { title: string; children: ReactNode }) => (
+    <section className="settings-section">
+        <Typography component="h2" variant="subtitle1" className="settings-section-heading">
+            {title}
+        </Typography>
+        <div className="settings-section-content">{children}</div>
+    </section>
+);
+
+function DatabaseAutoUpdateInfo({ next_update_ts }: { next_update_ts: number | null }) {
+    if (next_update_ts === null) return null;
+    const days = days_until(next_update_ts);
+    let text: string;
+    if (days <= 0) text = t`The database automatically updates every 7 days when you open the app. The next update will be due today`;
+    else if (days === 1) text = t`The database automatically updates every 7 days when you open the app. The next update will be due tomorrow`;
+    else text = t`The database automatically updates every 7 days when you open the app. The next update will be due in ${days} days`;
+    return (
+        <Typography component="p" variant="body2" color="text.secondary" className="settings-db-update-info">
+            {text}
+        </Typography>
+    );
+}
+
 export const PageSettings = () => {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
     const [display_lyrics] = useSetting('display-lyrics');
     const [theme, setTheme] = useSetting('theme');
     const [dbType, setDbType] = useState<string>('');
+    const [nextUpdateTs, setNextUpdateTs] = useState<number | null>(null);
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
+    const [showImportExport, setShowImportExport] = useState<boolean>(false);
     const [switchingDb, setSwitchingDb] = useState<boolean>(false);
     const [switchProgress, setSwitchProgress] = useState<number>(0);
     const [failedDbSwitch, setFailedDbSwitch] = useState<string | undefined>(undefined);
 
     useEffect(() => {
-        dbModule.DB_AVAILABLE.then((db) => setDbType(db.type()));
+        const updateDbInfo = () => {
+            dbModule.DB_AVAILABLE.then((db) => {
+                setDbType(db.type());
+                setNextUpdateTs(db.get_next_db_update_ts());
+            });
+        };
 
-        const subscription = dbModule.on_db_change.subscribe(() => {
-            dbModule.DB_AVAILABLE.then((db) => setDbType(db.type()));
-        });
+        updateDbInfo();
+        const dbChangeSubscription = dbModule.on_db_change.subscribe(updateDbInfo);
+        const dbLangsSubscription = dbModule.on_db_languages_update.subscribe(updateDbInfo);
 
-        return () => subscription.unsubscribe();
+        return () => {
+            dbChangeSubscription.unsubscribe();
+            dbLangsSubscription.unsubscribe();
+        };
     }, []);
 
     const switch_db_type = useCallback(async (newDbType: string) => {
@@ -176,98 +217,116 @@ export const PageSettings = () => {
                     </ImageButton>
                 </TopBar>
                 <div className="settings-content">
-                    <FormControlLabel
-                        className="settings-label"
-                        label={t`App language`}
-                        labelPlacement="start"
-                        control={<UILanguageChooser className="settings-control" />}
-                    />
-
-                    <div className="settings-field">
-                        <span className="settings-field-label">{t`Theme`}</span>
-                        <ToggleButtonGroup
-                            exclusive
-                            size="small"
-                            value={theme}
-                            onChange={(_e, value) => {
-                                if (value !== null) setTheme(value as Settings['theme']);
-                            }}
-                            className="settings-control"
-                            aria-label={t`Theme`}
-                        >
-                            <ToggleButton value="">{t`Default on device mode`}</ToggleButton>
-                            <ToggleButton value="light">{t`Light mode`}</ToggleButton>
-                            <ToggleButton value="dark">{t`Dark mode`}</ToggleButton>
-                        </ToggleButtonGroup>
-                    </div>
-
-                    {showDbLang ? <DialogDbLangs onClose={() => setShowDbLang(false)} /> : null}
-                    <Button color="primary" variant="contained" onClick={() => setShowDbLang(true)} fullWidth>
-                        {t`Choose Song Languages`}
-                    </Button>
-
-                    <div className="settings-list">
-                        <SettingSwitch
-                            setting="display-lyrics"
-                            label={t`Display Lyrics? (security measure for people in countries where phones may be searched)`}
+                    <SettingsSection title={t`App`}>
+                        <FormControlLabel
+                            className="settings-label"
+                            label={t`App language`}
+                            labelPlacement="start"
+                            control={<UILanguageChooser className="settings-control" />}
                         />
 
-                        <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
-                        <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
-
-                        {display_lyrics ? <SettingSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} /> : null}
-
-                        {is_cordova() && window.plugins && window.plugins.insomnia ? (
-                            <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />
-                        ) : null}
-                    </div>
-
-                    {may_support_offline() && (
                         <div className="settings-field">
-                            <span className="settings-field-label">{t`Song Database`}</span>
+                            <span className="settings-field-label">{t`Theme`}</span>
                             <ToggleButtonGroup
                                 exclusive
                                 size="small"
-                                value={dbType}
-                                disabled={switchingDb}
+                                value={theme}
                                 onChange={(_e, value) => {
-                                    if (value && value !== dbType) switch_db_type(value);
+                                    if (value !== null) setTheme(value as Settings['theme']);
                                 }}
                                 className="settings-control"
-                                aria-label={t`Song Database`}
+                                aria-label={t`Theme`}
                             >
-                                <ToggleButton value="online">{t`Online: All languages, but requires internet connection and is slower`}</ToggleButton>
-                                <ToggleButton value="offline">{t`Offline: Download language packs for offline usage`}</ToggleButton>
+                                <ToggleButton value="">{t`Default on device mode`}</ToggleButton>
+                                <ToggleButton value="light">{t`Light mode`}</ToggleButton>
+                                <ToggleButton value="dark">{t`Dark mode`}</ToggleButton>
                             </ToggleButtonGroup>
-                            {switchingDb ? (
-                                <LinearProgress className="settings-progress" variant="determinate" value={Math.round(switchProgress * 100)} />
-                            ) : null}
-                            {failedDbSwitch ? (
-                                <Alert
-                                    severity="error"
-                                    className="settings-alert"
-                                    action={
-                                        <Button color="inherit" size="small" disabled={switchingDb} onClick={() => switch_db_type(failedDbSwitch)}>
-                                            {t`Retry`}
-                                        </Button>
-                                    }
-                                >
-                                    {t`Database update failed, please check your internet connection`}
-                                </Alert>
+                        </div>
+
+                        {show_cast_scan ? (
+                            <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
+                                {t`Rescan for wireless screens`}
+                            </Button>
+                        ) : null}
+
+                        <Button color="primary" variant="contained" fullWidth startIcon={<Icon.ImportExport />} onClick={() => setShowImportExport(true)}>
+                            {t`Import/Export`}
+                        </Button>
+                    </SettingsSection>
+
+                    <SettingsSection title={t`Languages`}>
+                        {showDbLang ? <DialogDbLangs onClose={() => setShowDbLang(false)} /> : null}
+                        <Button color="primary" variant="contained" onClick={() => setShowDbLang(true)} fullWidth>
+                            {t`Choose Song Languages`}
+                        </Button>
+                    </SettingsSection>
+
+                    <SettingsSection title={t`Display`}>
+                        <div className="settings-list">
+                            <SettingSwitch
+                                setting="display-lyrics"
+                                label={t`Display Lyrics? (security measure for people in countries where phones may be searched)`}
+                            />
+
+                            <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
+                            <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
+
+                            {display_lyrics ? <SettingSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} /> : null}
+
+                            {is_cordova() && window.plugins && window.plugins.insomnia ? (
+                                <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />
                             ) : null}
                         </div>
+                    </SettingsSection>
+
+                    {may_support_offline() && (
+                        <SettingsSection title={t`Database`}>
+                            <div className="settings-field">
+                                <span className="settings-field-label">{t`Song Database`}</span>
+                                <ToggleButtonGroup
+                                    exclusive
+                                    size="small"
+                                    value={dbType}
+                                    disabled={switchingDb}
+                                    onChange={(_e, value) => {
+                                        if (value && value !== dbType) switch_db_type(value);
+                                    }}
+                                    className="settings-control"
+                                    aria-label={t`Song Database`}
+                                >
+                                    <ToggleButton value="online">{t`Online: All languages, but requires internet connection and is slower`}</ToggleButton>
+                                    <ToggleButton value="offline">{t`Offline: Download language packs for offline usage`}</ToggleButton>
+                                </ToggleButtonGroup>
+                                {switchingDb ? (
+                                    <LinearProgress className="settings-progress" variant="determinate" value={Math.round(switchProgress * 100)} />
+                                ) : null}
+                                {failedDbSwitch ? (
+                                    <Alert
+                                        severity="error"
+                                        className="settings-alert"
+                                        action={
+                                            <Button color="inherit" size="small" disabled={switchingDb} onClick={() => switch_db_type(failedDbSwitch)}>
+                                                {t`Retry`}
+                                            </Button>
+                                        }
+                                    >
+                                        {t`Database update failed, please check your internet connection`}
+                                    </Alert>
+                                ) : null}
+                            </div>
+
+                            {dbType === 'offline' ? <DatabaseAutoUpdateInfo next_update_ts={nextUpdateTs} /> : null}
+
+                            {dbType === 'offline' && <ReloadDBBtn fullWidth />}
+                        </SettingsSection>
                     )}
 
-                    {dbType === 'offline' && <ReloadDBBtn fullWidth />}
-
-                    {show_cast_scan ? (
-                        <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
-                            {t`Rescan for wireless screens`}
-                        </Button>
-                    ) : null}
-
-                    <SettingsPageVersion />
+                    <SettingsSection title={t`App information`}>
+                        <SettingsPageVersion />
+                    </SettingsSection>
                 </div>
+
+                {showImportExport ? <PageSetImportExport onClose={() => setShowImportExport(false)} /> : null}
             </div>
         </ThinPage>
     );

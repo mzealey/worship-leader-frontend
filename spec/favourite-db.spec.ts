@@ -164,6 +164,78 @@ describe('favourite-db functions', function () {
         });
     });
 
+    describe('export_favourites and import_favourites', function () {
+        it('exports only active favourite ids as a sorted array', function () {
+            FAVOURITE_DB._data = {
+                3: { favourite: 1, rating: 4 },
+                2: { favourite: 0 },
+                5: { rating: 3 },
+                1: {},
+                10: { favourite: 1 },
+            };
+
+            expect(FAVOURITE_DB.export_favourites()).toEqual([3, 10]);
+        });
+
+        it('imports favourite ids without removing existing data', async function () {
+            FAVOURITE_DB._data = {
+                1: { favourite: 1, rating: 3 },
+                2: { rating: 4 },
+            };
+
+            const result = await FAVOURITE_DB.import_favourites([1, 2, 3]);
+
+            expect(result).toEqual({ added: 2, skipped: 1 });
+            expect(FAVOURITE_DB._data).toEqual({
+                1: { favourite: 1, rating: 3 },
+                2: { favourite: 1, rating: 4 },
+                3: { favourite: 1 },
+            });
+            expect(persistentStorage.getObj('favourites')).toEqual(FAVOURITE_DB._data);
+            expect(mockDb.set_favourite).toHaveBeenCalledWith(2, 1);
+            expect(mockDb.set_favourite).toHaveBeenCalledWith(3, 1);
+            expect(mockDb.set_favourite).not.toHaveBeenCalledWith(1, 1);
+        });
+
+        it('skips duplicate ids in the imported file', async function () {
+            FAVOURITE_DB._data = { 1: { favourite: 1, rating: 3 } };
+
+            const result = await FAVOURITE_DB.import_favourites([1, 2, 2]);
+
+            expect(result).toEqual({ added: 1, skipped: 1 });
+            expect(FAVOURITE_DB._data).toEqual({ 1: { favourite: 1, rating: 3 }, 2: { favourite: 1 } });
+            expect(mockDb.set_favourite).toHaveBeenCalledTimes(1);
+        });
+
+        it('does nothing when imported favourites already match', async function () {
+            FAVOURITE_DB._data = { 1: { favourite: 1, rating: 3 } };
+
+            const result = await FAVOURITE_DB.import_favourites([1]);
+
+            expect(result).toEqual({ added: 0, skipped: 1 });
+            expect(mockDb.set_favourite).not.toHaveBeenCalled();
+        });
+
+        it('handles empty and missing data', async function () {
+            FAVOURITE_DB._data = { 1: { favourite: 1 } };
+
+            expect(await FAVOURITE_DB.import_favourites(undefined)).toEqual({ added: 0, skipped: 0 });
+            expect(await FAVOURITE_DB.import_favourites([])).toEqual({ added: 0, skipped: 0 });
+            expect(FAVOURITE_DB._data).toEqual({ 1: { favourite: 1 } });
+        });
+
+        it('rejects invalid favourites without changing existing data', async function () {
+            FAVOURITE_DB._data = { 1: { favourite: 1 } };
+
+            await expect(FAVOURITE_DB.import_favourites({ 1: { favourite: 1 } })).rejects.toThrow();
+            await expect(FAVOURITE_DB.import_favourites([2, 'bad'])).rejects.toThrow();
+            await expect(FAVOURITE_DB.import_favourites([0])).rejects.toThrow();
+
+            expect(FAVOURITE_DB._data).toEqual({ 1: { favourite: 1 } });
+            expect(mockDb.set_favourite).not.toHaveBeenCalled();
+        });
+    });
+
     describe('_save method', function () {
         it('removes empty song entries', function () {
             FAVOURITE_DB._data = {

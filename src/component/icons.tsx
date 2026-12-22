@@ -1,4 +1,4 @@
-import { mdiDotsHorizontal as _Menu, mdiMonitor as _Present, mdiYoutube as _Video } from '@mdi/js';
+import { mdiSwapHorizontal as _ImportExport, mdiDotsHorizontal as _Menu, mdiMonitor as _Present, mdiYoutube as _Video } from '@mdi/js';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import SvgIcon from '@mui/material/SvgIcon';
 const _genMDIIcon = (path: string, default_props: Partial<SvgIconProps> = {}) => {
@@ -21,6 +21,7 @@ export { default as ScrollUp } from '@mui/icons-material/ArrowUpward';
 export { default as Clear } from '@mui/icons-material/Clear';
 export { default as BlankScreen, default as Close } from '@mui/icons-material/Close';
 export { default as Download } from '@mui/icons-material/CloudDownload';
+export { default as Upload } from '@mui/icons-material/CloudUpload';
 export { default as Delete } from '@mui/icons-material/Delete';
 export { default as Drag } from '@mui/icons-material/DragIndicator';
 export { default as EditSong, default as Rename } from '@mui/icons-material/Edit';
@@ -53,6 +54,7 @@ export { default as ZoomIn } from '@mui/icons-material/ZoomIn';
 export { default as ZoomOut } from '@mui/icons-material/ZoomOut';
 export const Video = _genMDIIcon(_Video);
 export const Present = _genMDIIcon(_Present);
+export const ImportExport = _genMDIIcon(_ImportExport);
 export const Menu = _genMDIIcon(_Menu);
 
 // Shares

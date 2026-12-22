@@ -98,6 +98,10 @@ msgstr "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgid "Translation of"
 msgstr "Translation of"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Import Complete"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Copyright"
@@ -168,6 +172,10 @@ msgstr "In tune"
 msgid "Key"
 msgstr "Key"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "The database automatically updates every 7 days when you open the app. The next update will be due today"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Waiting for microphone permission..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "No results found"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Sets: {added} added, {updated} updated, {skipped} skipped"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Include Index of Translation Source Songs"
 msgid "Most Recently Viewed By Me"
 msgstr "Most Recently Viewed By Me"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Could not export data"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Reference pitch"
@@ -374,6 +390,10 @@ msgstr "Native App Available"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Most Viewed By Me"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Languages"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Words and Music"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "App information"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Add Song to Set"
@@ -473,6 +497,12 @@ msgstr "Default on device mode"
 msgid "Hide top button text to make titles wider"
 msgstr "Hide top button text to make titles wider"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Import/Export"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Translator"
@@ -490,6 +520,10 @@ msgstr "Tune down"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Increase chord font size"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Database"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Show key, time signature and tempo in song list"
 msgid "Tuner"
 msgstr "Tuner"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Favourites: {fav_added} added, {fav_skipped} skipped"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
@@ -539,6 +577,10 @@ msgstr "Decrease reference pitch"
 msgid "Chord font size"
 msgstr "Chord font size"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "App"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Choose presentation device"
@@ -546,6 +588,10 @@ msgstr "Choose presentation device"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Initializing..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Download all your sets and favourites as a file which can be imported on another device."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "The tuner needs a browser with microphone and audio support."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Arranged By"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Chords in Solfège (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "A song from Worship Leader"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Chords in German/Russian notation (H instead of B)?"
@@ -728,6 +782,10 @@ msgstr "Chords in German/Russian notation (H instead of B)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Display Chords?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Could not import data - check that the file is a valid export"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Download App"
 msgid "Start tuner"
 msgstr "Start tuner"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Export Sets and Favourites"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -877,6 +943,10 @@ msgstr "You are currently using this app in a web browser. It's much easier to u
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Chromatic"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Downloaded"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Could not submit your song - are you connected to the internet?"
 msgid "Most Recently Updated"
 msgstr "Most Recently Updated"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Most Recently Updated"
 msgid "Continue"
 msgstr "Continue"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Import Sets and Favourites"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Share Set"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Display"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Increase reference pitch"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Close"
 

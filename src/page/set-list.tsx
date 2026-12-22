@@ -1,12 +1,14 @@
 import { t } from '@lingui/core/macro';
 import { IconButton, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText, Typography } from '@mui/material';
 import { Fragment, useEffect, useState } from 'react';
+import { ImageButton } from '../component/basic';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { TopBar } from '../component/top-bar';
 
 import { SET_DB, on_set_db_update } from '../set-db';
 import { PageSetDelete } from './dialog-set-delete';
+import { PageSetImportExport } from './dialog-set-import-export';
 import { PageSetRename } from './dialog-set-rename';
 
 interface SetItem {
@@ -117,9 +119,17 @@ export const SetList = ({ withActions, noEmptyText, maxItems, divider }: SetList
 };
 
 export const PageSetList = () => {
+    const [showImportExport, setShowImportExport] = useState(false);
+
     return (
         <div>
-            <TopBar title={t`Sets`} />
+            <TopBar title={t`Sets`}>
+                <ImageButton icon={Icon.ImportExport} onClick={() => setShowImportExport(true)}>
+                    {t`Import/Export`}
+                </ImageButton>
+            </TopBar>
+
+            {showImportExport ? <PageSetImportExport onClose={() => setShowImportExport(false)} /> : null}
 
             <SetList withActions divider />
         </div>

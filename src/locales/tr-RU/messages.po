@@ -98,6 +98,10 @@ msgstr "Маалесеф, телиф хаккъ неденийле бу илах
 msgid "Translation of"
 msgstr "Чевири"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Импорт Тамамландъ"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Телиф Хаккъ"
@@ -168,6 +172,10 @@ msgstr "Акортлу"
 msgid "Key"
 msgstr "Анахтар"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Веритабанъ, уйгуламайъ ачтыгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме бугюн олмалъдър."
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Микрофон изни бекленийор..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Сонуч йок"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Листелер: {added} екленди, {updated} гюнджелленди, {skipped} атландъ"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Орижинал илахилерин ендекси екле"
 msgid "Most Recently Viewed By Me"
 msgstr "Ен Сон Гьорюнтюледиим"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Верилер дъша актараламадъ"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Реферанс перде"
@@ -374,6 +390,10 @@ msgstr "Уйгулама вар"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Ен Чок Гьорюнтюледиим"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Диллер"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Сьозлер ве Мюзик"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ашаъдаки илахийи дюзелтин вея кенди яздъънъзъ еклейин. Даха сонра 'Илахи Йюкле' дюмесине басън. МП3лер варса, лютфен <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>'е гьондерин."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Уйгулама Билгиси"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Илахийи Листейе Екле"
@@ -473,6 +497,12 @@ msgstr "Джихаз модунда варсайълан"
 msgid "Hide top button text to make titles wider"
 msgstr "Башлъкларъ даха гениш япмак ичин йукаръдаки дюме метнини гизле"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Импорт/Експорт"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Чевирмен"
@@ -490,6 +520,10 @@ msgstr "Песлештир"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Акор язъ бойутуну бюйют"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Веритабанъ"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Анахтар, заманлама ве темпо илахи листе
 msgid "Tuner"
 msgstr "Акорт алети"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Фаворилер: {fav_added} екленди, {fav_skipped} атландъ"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Тапънма ЬОндери ситемизе Хош гелдиниз.  Сайфаларън алтънда къса бир ярдъм месажъ булунмакта. Там месажъ гьормек ичин месаж иконуна докунун. Бу месажъ капатмак ичин Аярлар сайфасъна гидиниз."
@@ -539,6 +577,10 @@ msgstr "Реферанс пердейи азалт"
 msgid "Chord font size"
 msgstr "Акор язъ бойуту"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Уйгулама"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Сунуджу моду ичин бир екран сечин"
@@ -546,6 +588,10 @@ msgstr "Сунуджу моду ичин бир екран сечин"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Башлатълъйор..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Тюм листелеринизи ве фаворилеринизи башка бир джихазда импорт едилебилен бир дося оларак индирин."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Акорт алети ичин микрофон ве сес дестек
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Дюзенлейен"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Веритабанъ, уйгуламайъ ачтыгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме {days} гюн ичинде оладжак."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Акорларъ Солфеж'де гьостер (до ре ми)?"
 msgid "A song from Worship Leader"
 msgstr "Тапънма ЬОндеринден бир илахи"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Бир досяйъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ID'йе сахип листелер, импорт едилен копя даха йенисе гюнджелленир."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Акорларъ Алманджа/Русча язмада (B еринә H)?"
@@ -728,6 +782,10 @@ msgstr "Акорларъ Алманджа/Русча язмада (B еринә 
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Акорларъ гьостер?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Веритабанъ, уйгуламайъ ачтыгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме йарън оладжак."
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "СМС месажъ иле"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Темпо"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Верилер импорт едилемеди - досянън гечерли бир експорт олдугъну контрол един."
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Уйгуламайъ Индир"
 msgid "Start tuner"
 msgstr "Акорт алетини башлат"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Листелери ве Фаворилери Дъша Актара"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Бу уйгулама шимди веб тарайъджъсънда кулланмактасънъз, ама уйгулама оларак да индиребилирсиниз. Шимди уйгулама индирилсин ми?"
@@ -877,6 +943,10 @@ msgstr "Бу уйгулама шимди веб тарайъджъсънда к�
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Кроматик"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Индирилди"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Илахи йюкленемеди - Интернет балантънъ�
 msgid "Most Recently Updated"
 msgstr "Йени Гюнджелленмиш илахилер"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Йени Гюнджелленмиш илахилер"
 msgid "Continue"
 msgstr "Девам един"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Листелери ве Фаворилери Импорт Ет"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Листейи Пайлаш"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Гьөрүнүм"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Реферанс пердейи артър"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Капат"
 

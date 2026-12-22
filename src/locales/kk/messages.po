@@ -98,6 +98,10 @@ msgstr "Өкінішке орай, авторлық құқықпен қорға�
 msgid "Translation of"
 msgstr "Аудармасы"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Импорттау аяқталды"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Авторлық құқық"
@@ -168,6 +172,10 @@ msgstr "Дұрыс күйде"
 msgid "Key"
 msgstr "Тональдік"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Дерекқор қосымшаны ашқан кезде әр 7 күн сайын автоматты түрде жаңартылады. Келесі жаңарту бүгін болады."
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Микрофон рұқсаты күтілуде..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Ештеңе табылмады"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Жинақтар: {added} қосылды, {updated} жаңартылды, {skipped} өткізіп жіберілді"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Аударма көзі болған әндердің көрсеткіш
 msgid "Most Recently Viewed By Me"
 msgstr "Менің соңғы қарағандарым"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Деректерді экспорттау мүмкін болмады"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Эталондық дыбыс биіктігі"
@@ -374,6 +390,10 @@ msgstr "Жергілікті қосымша қолжетімді"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Менің жиі қарайтындарым"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Тілдер"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Сөзі мен әні"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Өтініш, төмендегі әнді түзетіңіз немесе өзіңіз жазған әнді қосып, «Жүктеу» түймесін басыңыз. Егер сізде MP3 файлдар болса, оларды <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> мекенжайына электрондық поштамен жіберіңіз."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Қосымша туралы ақпарат"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Әнді жинаққа қосу"
@@ -473,6 +497,12 @@ msgstr "Құрылғы режимі бойынша әдепкі"
 msgid "Hide top button text to make titles wider"
 msgstr "Тақырыптар кеңірек болуы үшін жоғарғы түйменің мәтінін жасырыңыз"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Импорттау/Экспорттау"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Аудармашы"
@@ -490,6 +520,10 @@ msgstr "Дыбысын төмендету"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Аккорд қаріп өлшемін үлкейту"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Дерекқор"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Әндер тізімінде тональдікті, тактілік �
 msgid "Tuner"
 msgstr "Күйге келтіргіш"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Таңдаулылар: {fav_added} қосылды, {fav_skipped} өткізіп жіберілді"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Мадақтау жетекшісі қосымшасына қош келдіңіз. Әр бетте экраныңыздың төменгі жағында қысқаша көмек хабарламасы пайда болады. Толық көмекті көру үшін хабарламаны түртіңіз. Бұл хабарламаларды өшіру үшін баптаулар бетіне өтіңіз."
@@ -539,6 +577,10 @@ msgstr "Эталондық дыбыс биіктігін төмендету"
 msgid "Chord font size"
 msgstr "Аккорд қаріп өлшемі"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Қосымша"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Көрсету құрылғысын таңдаңыз"
@@ -546,6 +588,10 @@ msgstr "Көрсету құрылғысын таңдаңыз"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Инициализациялануда..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Барлық жинақтарыңыз бен таңдаулыларыңызды басқа құрылғыда импорттауға болатын файл ретінде жүктеп алыңыз."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Күйге келтіргішке микрофон мен дыбысты
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аранжирлеген"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Дерекқор қосымшаны ашқан кезде әр 7 күн сайын автоматты түрде жаңартылады. Келесі жаңарту {days} күннен кейін болады."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Сольфеджио бойынша аккордтар (до ре ми)?
 msgid "A song from Worship Leader"
 msgstr "Мадақтау жетекшісі қосымшасының әні"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Файлды импорттаңыз немесе сүйреп тастаңыз. Бар жинақтар мен таңдаулылар сақталады; бірдей ID-мен жинақтар импортталған көшірме жаңарақ болса жаңартылады."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Аккордтар неміс/орыс нотациясында (B орнына H)?"
@@ -728,6 +782,10 @@ msgstr "Аккордтар неміс/орыс нотациясында (B ор�
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Аккордтарды көрсету керек пе?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Дерекқор қосымшаны ашқан кезде әр 7 күн сайын автоматты түрде жаңартылады. Келесі жаңарту ертең болады."
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Темп"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Деректерді импорттау мүмкін болмады — файлдың жарамды экспорт екенін тексеріңіз"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Қосымшаны жүктеу"
 msgid "Start tuner"
 msgstr "Күйге келтіргішті бастау"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Жинақтар мен таңдаулыларды экспорттау"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Сіз қазір бұл қосымшаны веб-браузерде пайдаланып отырсыз. Дүкеннен қолжетімді жергілікті қосымшаны пайдалану әлдеқайда ыңғайлы. Оны қазір жүктеп алғыңыз келе ме?"
@@ -877,6 +943,10 @@ msgstr "Сіз қазір бұл қосымшаны веб-браузерде п
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматикалық"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Жүктелді"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Әніңізді жіберу мүмкін болмады — интер
 msgid "Most Recently Updated"
 msgstr "Жуырда өзгертілгендері жоғарыда"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Жуырда өзгертілгендері жоғарыда"
 msgid "Continue"
 msgstr "Жалғастыру"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Жинақтар мен таңдаулыларды импорттау"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Жинақты бөлісу"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Көрсетілім"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Эталондық дыбыс биіктігін жоғарылату"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Жабу"
 

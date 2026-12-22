@@ -98,6 +98,10 @@ msgstr "К сожалению, по причинам, обусловленным
 msgid "Translation of"
 msgstr "Перевод"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Импорт завершён"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Авторское право"
@@ -168,6 +172,10 @@ msgstr "Настроено"
 msgid "Key"
 msgstr "Тональность"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "База данных автоматически обновляется каждые 7 дней при открытии приложения. Следующее обновление будет сегодня"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Ожидание разрешения на доступ к микроф�
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Ничего не найдено"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Списки: добавлено {added}, обновлено {updated}, пропущено {skipped}"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Включить указатель песен, с которых был
 msgid "Most Recently Viewed By Me"
 msgstr "Недавно просмотренное мной"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Не удалось экспортировать данные"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Опорный тон"
@@ -374,6 +390,10 @@ msgstr "Доступно нативное приложение"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Наиболее часто просматриваемое мной"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Языки"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Слова и музыка"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Пожалуйста, исправьте песню ниже или добавьте свою собственную песню и нажмите кнопку «Загрузить». Если у вас есть MP3-файлы, пришлите их на <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Информация о приложении"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Добавить песню в список"
@@ -473,6 +497,12 @@ msgstr "По умолчанию на устройстве"
 msgid "Hide top button text to make titles wider"
 msgstr "Скройте текст верхней кнопки, чтобы сделать заголовки шире"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Импорт/Экспорт"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Переводчик"
@@ -490,6 +520,10 @@ msgstr "Понизить тон"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Увеличить размер шрифта аккордов"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "База данных"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Показывать тональность, размер и темп в
 msgid "Tuner"
 msgstr "Тюнер"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Избранное: добавлено {fav_added}, пропущено {fav_skipped}"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Добро пожаловать в приложение Песни Прославления (Worship Leader). На каждой странице внизу экрана будет появляться краткая справка. Чтобы увидеть полную справку, коснитесь сообщения. Чтобы отключить эти сообщения, перейдите на страницу настроек."
@@ -539,6 +577,10 @@ msgstr "Уменьшить опорный тон"
 msgid "Chord font size"
 msgstr "Размер шрифта аккордов"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Приложение"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Выберите устройство для показа"
@@ -546,6 +588,10 @@ msgstr "Выберите устройство для показа"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Инициализация..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Скачайте все ваши списки и избранное в виде файла, который можно импортировать на другом устройстве."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Для работы тюнера нужен браузер с подде
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аранжировка"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "База данных автоматически обновляется каждые 7 дней при открытии приложения. Следующее обновление будет через {days} дней"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Аккорды в сольфеджио (до ре ми)?"
 msgid "A song from Worship Leader"
 msgstr "Песня из приложения Песни Прославления"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Импортируйте или перетащите файл. Существующие списки и избранное сохраняются; списки с тем же ID обновляются, если импортированная копия новее."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Аккорды в немецкой/русской нотации (H вместо B)?"
@@ -728,6 +782,10 @@ msgstr "Аккорды в немецкой/русской нотации (H вм
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Отображать аккорды?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "База данных автоматически обновляется каждые 7 дней при открытии приложения. Следующее обновление будет завтра"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Темп"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Не удалось импортировать данные - проверьте, что файл является корректным экспортом"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Скачать приложение"
 msgid "Start tuner"
 msgstr "Запустить тюнер"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Экспорт списков и избранного"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Вы сейчас используете это приложение в браузере. Намного удобнее пользоваться нативным приложением, доступным в магазине приложений. Хотите скачать его сейчас?"
@@ -877,6 +943,10 @@ msgstr "Вы сейчас используете это приложение в 
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматический"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Скачано"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Не удалось отправить песню — вы подклю�
 msgid "Most Recently Updated"
 msgstr "Недавно обновленные"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Недавно обновленные"
 msgid "Continue"
 msgstr "Продолжить"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Импорт списков и избранного"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Поделиться списком"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Отображение"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Увеличить опорный тон"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Закрыть"
 

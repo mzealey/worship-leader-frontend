@@ -98,6 +98,10 @@ msgstr "Sajnos szerzői jogi okok miatt a dal nem jeleníthető meg"
 msgid "Translation of"
 msgstr "Fordítás:"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Az importálás befejeződött"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Szerzői jog"
@@ -168,6 +172,10 @@ msgstr "Hangolt"
 msgid "Key"
 msgstr "Hangnem"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Az adatbázis 7 naponta automatikusan frissül, amikor megnyitod az alkalmazást. A következő frissítésre ma kerül sor."
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Várakozás a mikrofonengedélyre..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Nincs találat"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Set-ek: {added} hozzáadva, {updated} frissítve, {skipped} kihagyva"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "A fordítás forrásdalai jegyzékének megjelenítése"
 msgid "Most Recently Viewed By Me"
 msgstr "Legutóbb általam megtekintett"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Nem sikerült exportálni az adatokat"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referencia hangmagasság"
@@ -374,6 +390,10 @@ msgstr "App elérhető a készülékedre"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Általam legtöbbször megtekintett"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Nyelvek"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Szöveg és zene"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Kérlek, javítsd az alábbi dalt, vagy adj hozzá egy olyat, amit te magad írtál, és nyomd meg a \"Dal feltöltése\" gombot. Ha van MP3 hanganyagod hozzá, kérlek, küldd el emailben a <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> címre."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Alkalmazás adatai"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Dal hozzáadása Set-hez"
@@ -473,6 +497,12 @@ msgstr "Az eszköz alapértelmezett módja"
 msgid "Hide top button text to make titles wider"
 msgstr "Felső gomb szövegének elrejtése, hogy a címek szélesebbek legyenek"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Importálás/Exportálás"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Fordította"
@@ -490,6 +520,10 @@ msgstr "Lefelé hangolás"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord betűméret növelése"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Adatbázis"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Hangnem, ütemjelzés és tempó megjelenítése a dallistában"
 msgid "Tuner"
 msgstr "Hangoló"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Kedvencek: {fav_added} hozzáadva, {fav_skipped} kihagyva"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Üdvözöl a Worship Leader. Minden oldal alján egy kis segítség panel jelenik meg. A teljes használati segítséghez nyomj rá az említett panelre. A megjelenő panelek kikapcsolását a beállításokban tudod elvégezni."
@@ -539,6 +577,10 @@ msgstr "Referencia hangmagasság csökkentése"
 msgid "Chord font size"
 msgstr "Akkord betűmérete"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "App"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Válassz megjelenítő eszközt"
@@ -546,6 +588,10 @@ msgstr "Válassz megjelenítő eszközt"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Inicializálás..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Töltsd le az összes Set-ed és kedvenced egyetlen fájlként, amelyet egy másik eszközön importálhatsz."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "A hangolóhoz mikrofon- és hangtámogatással rendelkező böngésző s
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Hangszerelte"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Az adatbázis 7 naponta automatikusan frissül, amikor megnyitod az alkalmazást. A következő frissítésre {days} nap múlva kerül sor."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 msgid "A song from Worship Leader"
 msgstr "Egy dal a Worship Leader alkalmazásból"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Importálj egy fájlt, vagy húzz ide egyet. A meglévő Set-ek és kedvencek megmaradnak; az azonos ID-vel rendelkező Set-ek frissülnek, ha az importált példány újabb."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Akkordok német/orosz jelöléssel (H a B helyett)?"
@@ -728,6 +782,10 @@ msgstr "Akkordok német/orosz jelöléssel (H a B helyett)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Akkordok megjelenítése?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Az adatbázis 7 naponta automatikusan frissül, amikor megnyitod az alkalmazást. A következő frissítésre holnap kerül sor."
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempó"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Nem sikerült importálni az adatokat – ellenőrizd, hogy a fájl érvényes export-e"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "App letöltése"
 msgid "Start tuner"
 msgstr "Hangoló indítása"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Set-ek és kedvencek exportálása"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Jelenleg a webes böngésző alapú alkalmazást használod. A jobb felhasználói élményért használd az app-ot eszközödön. Szeretnéd letölteni az app-ot?"
@@ -877,6 +943,10 @@ msgstr "Jelenleg a webes böngésző alapú alkalmazást használod. A jobb felh
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatikus"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Letöltve"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Nem sikerült a dalt beküldeni – csatlakoztál az internethez?"
 msgid "Most Recently Updated"
 msgstr "Legutoljára frissült"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Legutoljára frissült"
 msgid "Continue"
 msgstr "Tovább"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Set-ek és kedvencek importálása"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Set megosztása"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Megjelenítés"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Referencia hangmagasság növelése"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Bezárás"
 

@@ -30,3 +30,42 @@
         margin-left: 12px;
     }
 }
+
+// page/dialog-set-import-export.tsx
+
+.set-import-export,
+.set-import-result {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .MuiDialogContentText-root {
+        margin-bottom: 0;
+    }
+}
+
+.set-import-result p {
+    margin: 0;
+}
+
+.set-import-export-divider {
+    width: 100%;
+    margin: 4px 0;
+    border: 0;
+    border-top: 1px solid var(--mui-palette-divider);
+}
+
+.set-import-drop-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 8px;
+    margin: -8px;
+    border-radius: 4px;
+    outline: 2px dashed transparent;
+    outline-offset: 2px;
+
+    &.drag-over {
+        outline-color: var(--mui-palette-primary-main);
+    }
+}

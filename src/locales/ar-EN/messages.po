@@ -98,6 +98,10 @@ msgstr "llạ̉sf, lạ ymkn ʿrḍ hdẖh ạltrnymẗ lạ̉sbạb ttʿlq bḥ
 msgid "Translation of"
 msgstr "trjmẗ l"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "ạktml ạlạstyrạd"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "ḥqwq ạlnsẖr"
@@ -168,6 +172,10 @@ msgstr "ạlngẖmẗ mḍbwṭẗ"
 msgid "Key"
 msgstr "ạlmqạm"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "tḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạỷyạm ʿnd fth ạltṭbyq. ạltḥdytẖ ạltạly mstḥq ạlywm"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "fy ạntẓạr ạ̹dẖn ạlmykrwfwn..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "lạ ywjd ntạỷj"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "ạlmjmwʿạt: {added} mḍạfẗ, {updated} mḥdṯẗ, {skipped} mtjạwzẗ"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "tḍmyn fhrs ạltrạnym ạlmṣdr lltrjmẗ"
 msgid "Most Recently Viewed By Me"
 msgstr "ạlạ̉ktẖr msẖạhdẗ ḥdytẖạaⁿ mn qbly"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "tʿdẖr tṣdyr ạlbyạnạt"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "drjẗ ạlṣwt ạlmrjʿyẗ"
@@ -374,6 +390,10 @@ msgstr "ạltṭbyq ạlạ̉ṣly mtạḥ"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "ạlạ̉ktẖr msẖạhdẗ mn qbly"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "ạllgẖạt"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "ạlklmạt wạlmwsyqạ"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "yrjạ tṣḥyḥ ạltrnymẗ ạ̉dnạh, ạ̉w ạ̹ḍạfẗ wạḥdẗ ktbthạ bnfsk tẖm ạnqr ʿly̱ zr 'rfʿ'. ạ̹dẖạ kạnt ldyk mlfạt MP3, yrjạ ạ̹rsạlhạ bạlbryd ạlạ̹lktrwny ạ̹ly̱ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "mʿlwmạt ạltṭbyq"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "ạ̹ḍạfẗ trnymẗ ạ̹ly̱ ạlmjmwʿẗ"
@@ -473,6 +497,12 @@ msgstr "ạlwḍʿ ạlạftrạḍy ʿly̱ ạljhạz"
 msgid "Hide top button text to make titles wider"
 msgstr "ạ̹kẖfạʾ nṣ ạlzr ạlʿlwy ljʿl ạlʿnạwyn ạ̉ʿrḍ"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "ạstyrạd/tṣdyr"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "mtrjm"
@@ -490,6 +520,10 @@ msgstr "ạkẖfḍ ạlngẖmẗ"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "zyạdẗ ḥjm kẖṭ ạlkordạt"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "qạʿdẗ ạlbyạnạt"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "ạ̹ẓhạr ạlmqạm wạlmyzạn ạlzmny wạlạ̹yqạʿ fy qạ
 msgid "Tuner"
 msgstr "ạlmwạlf"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "ạlmfḍlạt: {fav_added} mḍạfẗ, {fav_skipped} mtjạwzẗ"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "mrḥbạaⁿ bk fy Worship Leader. stẓhr fy kl ṣfḥẗ rsạlẗ msạʿdẗ qṣyrẗ fy ạ̉sfl sẖạsẖtk. lmsẖạhdẗ ạlmsạʿdẗ ạlkạmlẗ, ạlms ạlrsạlẗ. lạ̹yqạf hdẖh ạlrsạỷl, ạntql ạ̹ly̱ ṣfḥẗ ạlạ̹ʿdạdạt."
@@ -539,6 +577,10 @@ msgstr "kẖfḍ drjẗ ạlṣwt ạlmrjʿyẗ"
 msgid "Chord font size"
 msgstr "ḥjm kẖṭ ạlkordạt"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "ạltṭbyq"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "ạkẖtr jhạz ạlʿrḍ"
@@ -546,6 +588,10 @@ msgstr "ạkẖtr jhạz ạlʿrḍ"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "jạriⁿ ạlthyỷẗ..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "tnzyl jmyʿ mjmwʿạtk wmfḍlạtk kmlf ymkn ạstyrạdh ʿly̱ jhạz ạ̉kẖr."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "yḥtạj ạlmwạlf ạ̹ly̱ mtṣfḥ ydʿm ạlmykrwfwn wạlṣwt.
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "twzyʿ"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "tḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạỷyạm ʿnd fth ạltṭbyq. ạltḥdytẖ ạltạly mstḥq kẖlạl {days} ạỷyạm"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "kwrdạt ṣwlfyj (dw ry my)?"
 msgid "A song from Worship Leader"
 msgstr "trnymẗ mn tṭbyq qạỷd ạltsbyḥ"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "ạstyrạd mlf ạ̉w ạ̹sqạṭh. ytm ạlḥfạẓ ʿly̱ ạlmjmwʿạt wạlmfḍlạt ạlmwjwdẗ; wtḥdytẖ ạlmjmwʿạt ạlty lhạ nfs ạlmʿrf ạ̹dẖạ kạnt ạlnskẖẗ ạlmstwrdẗ ạ̉ḥdṯ."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "kwrdạt bạltđwyn ạlạ̹lmạny/ạlrwsy (H bdlạً mn B)؟"
@@ -728,6 +782,10 @@ msgstr "kwrdạt bạltđwyn ạlạ̹lmạny/ạlrwsy (H bdlạً mn B)؟"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "ạ̹ẓhạr ạlkwrdạt?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "tḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạỷyạm ʿnd fth ạltṭbyq. ạltḥdytẖ ạltạly mstḥq gẖdạaⁿ"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "rsạỷl qṣyrẗ"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "ạlạ̹yqạʿ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "tʿdẖr ạstyrạd ạlbyạnạt - tḥqq mn ạn ạlmlf tṣdyr ṣạlḥ"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "tḥmyl ạltṭbyq"
 msgid "Start tuner"
 msgstr "tsẖgẖyl ạlmwạlf"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "tṣdyr ạlmjmwʿạt wạlmfḍlạt"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ạ̉nt tstkẖdm hdẖạ ạltṭbyq ḥạlyạaⁿ fy mtṣfḥ wyb. mn ạlạ̉shl bktẖyr ạstkẖdạm ạltṭbyq ạlạ̉ṣly ạlmtạḥ mn ạlmtjr. hl tryd tnzylh ạlạn?"
@@ -877,6 +943,10 @@ msgstr "ạ̉nt tstkẖdm hdẖạ ạltṭbyq ḥạlyạaⁿ fy mtṣfḥ wyb.
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "krwmạtyky"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "tm ạltnzyl"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "tʿdẖr ạ̹rsạl trnymtk - hl ạ̉nt mtṣl bạlạ̹ntrnt?"
 msgid "Most Recently Updated"
 msgstr "ạlạ̉ktẖr tḥdytẖạaⁿ mwʾkẖrạaⁿ"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "ạlạ̉ktẖr tḥdytẖạaⁿ mwʾkẖrạaⁿ"
 msgid "Continue"
 msgstr "ạstmr"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "ạstyrạd ạlmjmwʿạt wạlmfḍlạt"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "msẖạrkẗ ạlmjmwʿẗ"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "ạlʿrḍ"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "rfʿ drjẗ ạlṣwt ạlmrjʿyẗ"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "ạlgẖlạq"
 

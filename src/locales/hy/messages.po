@@ -98,6 +98,10 @@ msgstr "Ցավոք, հեղինակային իրավունքի պատճառով �
 msgid "Translation of"
 msgstr "Թարգմանությունը՝"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Ներմուծումն ավարտված է"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Հեղինակային իրավունք"
@@ -108,7 +112,7 @@ msgstr "Չափի նշան"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Երգացանկ"
+msgstr "Իմ ցանկերը"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
@@ -168,6 +172,10 @@ msgstr "Կարգավորված է"
 msgid "Key"
 msgstr "Տոնայնություն"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվում է 7 օրը մեկ, երբ բացում եք հավելվածը։ Հաջորդ թարմացումը նախատեսված է այսօր։"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Սպասում ենք միկրոֆոնի թույլտվությանը...
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Արդյունքներ չեն գտնվել"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Ցանկեր՝ {added} ավելացված, {updated} թարմացված, {skipped} բաց թողնված"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Ներառել թարգմանության աղբյուր հանդիսա�
 msgid "Most Recently Viewed By Me"
 msgstr "Վերջերս իմ դիտածները"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Չհաջողվեց արտահանել տվյալները"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Ելակետային տոն"
@@ -374,6 +390,10 @@ msgstr "Հասանելի է բնիկ հավելված"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Իմ ամենաշատ դիտածները"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Լեզուներ"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Բառեր և երաժշտություն"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Խնդրում ենք ուղղել ստորև նշված երգը կամ ավելացնել ձեր հեղինակած երգը, ապա սեղմել «Վերբեռնել» կոճակը։ Եթե ունեք MP3 ֆայլեր, խնդրում ենք ուղարկել դրանք էլեկտրոնային փոստով՝ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>։"
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Հավելվածի մասին"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Ավելացնել երգը ցանկում"
@@ -473,6 +497,12 @@ msgstr "Լռելյայն՝ ըստ սարքի ռեժիմի"
 msgid "Hide top button text to make titles wider"
 msgstr "Թաքցնել վերին կոճակների տեքստը՝ վերնագրերը լայնացնելու համար"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Ներմուծում/Արտահանում"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Թարգմանիչ"
@@ -490,6 +520,10 @@ msgstr "Իջեցնել տոնը"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Մեծացնել ակորդների տառաչափը"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Տվյալների բազա"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և �
 msgid "Tuner"
 msgstr "Լարիչ"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Ընտրյալներ՝ {fav_added} ավելացված, {fav_skipped} բաց թողնված"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջի ստորին հատվածում կհայտնվի կարճ օգնության հաղորդագրություն։ Ամբողջ օգնությունը տեսնելու համար հպվեք հաղորդագրությանը։ Այս հաղորդագրություններն անջատելու համար գնացեք կարգավորումների էջ։"
@@ -539,6 +577,10 @@ msgstr "Նվազեցնել ելակետային տոնը"
 msgid "Chord font size"
 msgstr "Ակորդների տառաչափ"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Հավելված"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Ընտրել ցուցադրման սարքը"
@@ -546,6 +588,10 @@ msgstr "Ընտրել ցուցադրման սարքը"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Նախնականացում..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Ներբեռնեք ձեր բոլոր ցանկերն ու ընտրյալները որպես ֆայլ, որը կարող է ներմուծվել այլ սարքում։"
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Լարիչը պահանջում է վեբ զննարկիչ՝ միկրո�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Դասավորել է"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվում է 7 օրը մեկ, երբ բացում եք հավելվածը։ Հաջորդ թարմացումը կլինի {days} օրից։"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 msgid "A song from Worship Leader"
 msgstr "Երգ Worship Leader-ից"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Ներմուծեք ֆայլ կամ քաշեք և գցեք այն։ Առկա ցանկերը և ընտրյալները պահպանվում են։ Նույն ID ունեցող ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Ակորդները գերմանական/ռուսական նշագրությամբ (B-ի փոխարեն H)։"
@@ -728,6 +782,10 @@ msgstr "Ակորդները գերմանական/ռուսական նշագրու�
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Ցուցադրե՞լ ակորդները։"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվում է 7 օրը մեկ, երբ բացում եք հավելվածը։ Հաջորդ թարմացումը կլինի վաղը։"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Տեմպ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Չհաջողվեց ներմուծել տվյալները։ Ստուգեք, որ ֆայլը վավեր արտահանում է։"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Ներբեռնել հավելվածը"
 msgid "Start tuner"
 msgstr "Սկսել լարիչը"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Արտահանել ցանկերն ու ընտրյալները"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Այս պահին օգտագործում եք այս հավելվածը վեբ զննարկիչում։ Խանութից հասանելի բնիկ հավելվածը շատ ավելի հարմար է օգտագործել։ Ցանկանո՞ւմ եք ներբեռնել այն հիմա։"
@@ -877,6 +943,10 @@ msgstr "Այս պահին օգտագործում եք այս հավելվածը 
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Քրոմատիկ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Ներբեռնվել է"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Չհաջողվեց ուղարկել ձեր երգը։ Միացա՞ծ ե�
 msgid "Most Recently Updated"
 msgstr "Վերջերս թարմացվածները"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Վերջերս թարմացվածները"
 msgid "Continue"
 msgstr "Շարունակել"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Ներմուծել ցանկերն ու ընտրյալները"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Կիսվել ցանկով"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Ցուցադրում"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Բարձրացնել ելակետային տոնը"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Փակել"
 

@@ -98,6 +98,10 @@ msgstr "Infelizmente, devido a razões de direitos autorais, esta música não p
 msgid "Translation of"
 msgstr "Tradução de"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Importação concluída"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Copyright"
@@ -168,6 +172,10 @@ msgstr "Afinado"
 msgid "Key"
 msgstr "Tom"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "A base de dados é atualizada automaticamente a cada 7 dias quando você abre o aplicativo. A próxima atualização será hoje"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Aguardando permissão para usar o microfone..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Nenhum resultado encontrado"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Listas: {added} adicionadas, {updated} atualizadas, {skipped} ignoradas"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Incluir índice das músicas de origem da tradução"
 msgid "Most Recently Viewed By Me"
 msgstr "Mais recentes vistas por mim"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Não foi possível exportar os dados"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Tom de referência"
@@ -374,6 +390,10 @@ msgstr "Aplicativo nativo disponível"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Mais visualizadas por mim"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Idiomas"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Palavras e música"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Por favor, corrija a música abaixo, ou adicione uma que você mesmo escreveu e clique no botão \"Enviar\". Se você possui MP3s, por favor, envie-os para <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Informações do aplicativo"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Adicionar música à lista"
@@ -473,6 +497,12 @@ msgstr "Padrão no modo dispositivo"
 msgid "Hide top button text to make titles wider"
 msgstr "Ocultar o texto dos botões superiores para deixar os títulos mais largos"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Importar/Exportar"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Tradutor"
@@ -490,6 +520,10 @@ msgstr "Descer o tom"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Aumentar tamanho da fonte dos acordes"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Base de dados"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Mostrar tom, fórmula de compasso e andamento na lista de músicas"
 msgid "Tuner"
 msgstr "Afinador"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Favoritas: {fav_added} adicionadas, {fav_skipped} ignoradas"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Bem-vindo ao Worship Leader. Em cada página haverá uma pequena mensagem de ajuda na parte de baixo da sua tela. Para ver a ajuda completa, toque na mensagem. Para desativar essas mensagens, vá para a página Configurações."
@@ -539,6 +577,10 @@ msgstr "Diminuir tom de referência"
 msgid "Chord font size"
 msgstr "Tamanho da fonte dos acordes"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Aplicativo"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Escolha o dispositivo de apresentação"
@@ -546,6 +588,10 @@ msgstr "Escolha o dispositivo de apresentação"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Inicializando..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Baixe todas as suas listas e favoritas em um arquivo que pode ser importado em outro dispositivo."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "O afinador precisa de um navegador com suporte a microfone e áudio."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Arranjado por"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "A base de dados é atualizada automaticamente a cada 7 dias quando você abre o aplicativo. A próxima atualização será em {days} dias"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Acordes em solfejo (dó ré mi)?"
 msgid "A song from Worship Leader"
 msgstr "Uma música do Worship Leader"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Importe ou arraste e solte um arquivo. As listas e favoritas existentes são mantidas; listas com o mesmo ID são atualizadas se a cópia importada for mais recente."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Acordes em notação alemã/russa (H em vez de B)?"
@@ -728,6 +782,10 @@ msgstr "Acordes em notação alemã/russa (H em vez de B)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Exibir acordes?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "A base de dados é atualizada automaticamente a cada 7 dias quando você abre o aplicativo. A próxima atualização será amanhã"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Andamento"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Não foi possível importar os dados - verifique se o arquivo é uma exportação válida"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Baixar aplicativo"
 msgid "Start tuner"
 msgstr "Iniciar afinador"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Exportar listas e favoritas"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Atualmente você está utilizando este aplicativo em um navegador. É muito mais fácil utilizar o aplicativo disponível na loja. Você quer baixá-lo agora?"
@@ -877,6 +943,10 @@ msgstr "Atualmente você está utilizando este aplicativo em um navegador. É mu
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Cromático"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Baixado"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Não foi possível enviar sua música - você está conectado na interne
 msgid "Most Recently Updated"
 msgstr "Atualizadas recentemente"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Atualizadas recentemente"
 msgid "Continue"
 msgstr "Continuar"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Importar listas e favoritas"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Compartilhar lista"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Exibição"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Aumentar tom de referência"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Fechar"
 

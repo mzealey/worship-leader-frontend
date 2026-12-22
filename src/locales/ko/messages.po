@@ -98,6 +98,10 @@ msgstr "아쉽게도 저작권 문제로 이 찬양을 표시할 수 없습니�
 msgid "Translation of"
 msgstr "번역 원곡"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "가져오기 완료"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "저작권"
@@ -168,6 +172,10 @@ msgstr "음정 맞음"
 msgid "Key"
 msgstr "조"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 업데이트는 오늘 예정입니다"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "마이크 권한을 기다리는 중..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "검색 결과가 없습니다"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "세트: {added}개 추가됨, {updated}개 업데이트됨, {skipped}개 건너뜀"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "번역 원곡 색인 포함"
 msgid "Most Recently Viewed By Me"
 msgstr "내가 최근에 본 순"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "데이터를 내보낼 수 없습니다"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "기준 음높이"
@@ -374,6 +390,10 @@ msgstr "네이티브 앱 사용 가능"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "내가 가장 많이 본 순"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "언어"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "작사 및 작곡"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "아래 찬양을 수정하거나 직접 작성한 찬양을 추가한 후 '업로드' 버튼을 클릭하세요. MP3 파일이 있으시면 <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>으로 이메일로 보내 주세요."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "앱 정보"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "세트에 찬양 추가"
@@ -473,6 +497,12 @@ msgstr "기기 모드 기본값"
 msgid "Hide top button text to make titles wider"
 msgstr "제목이 더 넓게 보이도록 상단 버튼 텍스트 숨기기"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "가져오기/내보내기"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "번역자"
@@ -490,6 +520,10 @@ msgstr "음 내리기"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "코드 글꼴 크기 늘리기"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "데이터베이스"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "찬양 목록에 조, 박자표, 템포 표시"
 msgid "Tuner"
 msgstr "튜너"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "즐겨찾기: {fav_added}개 추가됨, {fav_skipped}개 건너뜀"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Worship Leader에 오신 것을 환영합니다. 각 페이지 화면 하단에 짧은 도움말이 표시됩니다. 전체 도움말을 보려면 메시지를 터치하세요. 이 메시지를 끄려면 설정 페이지로 이동하세요."
@@ -539,6 +577,10 @@ msgstr "기준 음높이 낮추기"
 msgid "Chord font size"
 msgstr "코드 글꼴 크기"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "앱"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "표시 기기 선택"
@@ -546,6 +588,10 @@ msgstr "표시 기기 선택"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "초기화 중..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "모든 세트와 즐겨찾기를 다른 기기에서 가져올 수 있는 파일로 다운로드합니다."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "튜너는 마이크와 오디오를 지원하는 브라우저가 필요�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "편곡"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 업데이트는 {days}일 후에 예정입니다"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "솔페즈(도 레 미)로 코드 표시?"
 msgid "A song from Worship Leader"
 msgstr "Worship Leader의 찬양"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "파일을 가져오거나 끌어다 놓으세요. 기존 세트와 즐겨찾기는 유지되며, 가져온 사본이 더 최신인 경우 같은 ID의 세트가 업데이트됩니다."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "독일/러시아 표기법의 코드 (B 대신 H)?"
@@ -728,6 +782,10 @@ msgstr "독일/러시아 표기법의 코드 (B 대신 H)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "코드 표시?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 업데이트는 내일 예정입니다"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "템포"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "데이터를 가져올 수 없습니다 - 파일이 유효한 내보내기인지 확인하세요"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "앱 다운로드"
 msgid "Start tuner"
 msgstr "튜너 시작"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "세트 및 즐겨찾기 내보내기"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "현재 웹 브라우저에서 이 앱을 사용하고 있습니다. 스토어에서 제공되는 네이티브 앱이 훨씬 사용하기 편리합니다. 지금 다운로드하시겠습니까?"
@@ -877,6 +943,10 @@ msgstr "현재 웹 브라우저에서 이 앱을 사용하고 있습니다. 스�
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "크로매틱"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "다운로드됨"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "찬양을 제출할 수 없습니다 - 인터넷에 연결되어 있습�
 msgid "Most Recently Updated"
 msgstr "최근에 수정된 순"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "최근에 수정된 순"
 msgid "Continue"
 msgstr "계속"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "세트 및 즐겨찾기 가져오기"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "세트 공유"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "화면"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "기준 음높이 높이기"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "닫기"
 

@@ -98,6 +98,10 @@ msgstr "Žiaľ, z dôvodu ochrany autorských práv túto pieseň nemožno zobra
 msgid "Translation of"
 msgstr "Preklad z"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Import dokončený"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Autorské práva"
@@ -108,7 +112,7 @@ msgstr "Taktové označenie"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Zoznam piesní"
+msgstr "Zoznamy"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
@@ -168,6 +172,10 @@ msgstr "V lade"
 msgid "Key"
 msgstr "Tónina"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Databáza sa automaticky aktualizuje každých 7 dní pri otvorení aplikácie. Ďalšia aktualizácia bude dnes"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Čaká sa na povolenie mikrofónu..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Nebol nájdený žiadny výsledok"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Zoznamy: pridané {added}, aktualizované {updated}, preskočené {skipped}"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Zahrnúť zoznam zdrojových piesní prekladov"
 msgid "Most Recently Viewed By Me"
 msgstr "Naposledy mnou zobrazené"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Nepodarilo sa exportovať údaje"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referenčný tón"
@@ -374,6 +390,10 @@ msgstr "Dostupná natívna aplikácia"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Mnou najčastejšie zobrazené"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Jazyky"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Slová a hudba"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Nižšie opravte pieseň, alebo pridajte vlastnú, ktorú ste napísali, a potom kliknite na tlačidlo \"Nahrať pieseň\". Ak máte MP3 súbory, pošlite nám ich prosím na <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Informácie o aplikácii"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Pridať pieseň do zoznamu"
@@ -473,6 +497,12 @@ msgstr "Predvolené podľa zariadenia"
 msgid "Hide top button text to make titles wider"
 msgstr "Skryť text horných tlačidiel, aby boli názvy širšie"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Import/Export"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Prekladač"
@@ -490,6 +520,10 @@ msgstr "Znížiť tón"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Zväčšiť veľkosť písma akordov"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Databáza"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Ukázať tóninu, taktové označenie a tempo v zozname piesní"
 msgid "Tuner"
 msgstr "Ladička"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Obľúbené: pridané {fav_added}, preskočené {fav_skipped}"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Vitajte v programe Worship Leader - Spevník chvál. Na každej stránke sa v spodnej časti obrazovky zobrazí krátka pomocná správa. Pre zobrazenie úplnej pomoci sa jej dotknite. Tieto správy môžete vypnúť na stránke nastavení."
@@ -539,6 +577,10 @@ msgstr "Znížiť referenčný tón"
 msgid "Chord font size"
 msgstr "Veľkosť písma akordov"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Aplikácia"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Vyber zariadenie na premietanie"
@@ -546,6 +588,10 @@ msgstr "Vyber zariadenie na premietanie"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Inicializuje sa..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Stiahnite si všetky svoje zoznamy a obľúbené ako súbor, ktorý možno importovať na ďalšom zariadení."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Ladička vyžaduje prehliadač s podporou mikrofónu a zvuku."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranžoval"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Databáza sa automaticky aktualizuje každých 7 dní pri otvorení aplikácie. Ďalšia aktualizácia bude o {days} dní"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Akordy v solmizačných slabikách (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Pieseň z programu Worship Leader - Spevník chvál."
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Importujte alebo presuňte súbor myšou. Existujúce zoznamy a obľúbené zostávajú zachované; zoznamy s rovnakým ID sa aktualizujú, ak je importovaná kópia novšia."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Akordy v nemeckom/ruskom zápise (H namiesto B)?"
@@ -728,6 +782,10 @@ msgstr "Akordy v nemeckom/ruskom zápise (H namiesto B)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Zobraziť akordy?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Databáza sa automaticky aktualizuje každých 7 dní pri otvorení aplikácie. Ďalšia aktualizácia bude zajtra"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Nepodarilo sa importovať údaje - skontrolujte, či je súbor platným exportom"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Stiahnuť aplikáciu"
 msgid "Start tuner"
 msgstr "Spustiť ladičku"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Exportovať zoznamy a obľúbené"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Momentálne používate túto aplikáciu v internetovom prehliadači. Oveľa jednoduchšie je používať natívnu aplikáciu dostupnú v obchode s aplikáciami. Chcete si ju teraz stiahnuť?"
@@ -877,6 +943,10 @@ msgstr "Momentálne používate túto aplikáciu v internetovom prehliadači. Ov
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Chromatická"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Stiahnuté"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Nepodarilo sa odoslať vašu pieseň - ste pripojení na internet?"
 msgid "Most Recently Updated"
 msgstr "Nedávno aktualizované"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Nedávno aktualizované"
 msgid "Continue"
 msgstr "Pokračovať"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Importovať zoznamy a obľúbené"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Zdieľať zoznam"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Zobrazenie"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Zvýšiť referenčný tón"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Zavrieť"
 

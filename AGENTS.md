@@ -25,8 +25,11 @@ database or other browser-only functionality specifically covered by those tests
 Once you have completed any changes, run `yarn build:test:chrome` as well to try a full build which may catch
 additional errors or issues.
 
-You can test the app using playwright MCP and going to http://localhost:5174/. Initially you will likely need to set up
-the database by choosing a language and choosing some song languages to download - try English and Turkish.
+You can test the app using the browse or playwright mcps if available - ask the user if not. Initially you will likely
+need to set up the database by choosing a language and choosing some song languages to download - try English and
+Turkish.
+
+Add any significant functionality improvements etc at the top of the CHANGELOG file as part of your work
 
 ## TypeScript Conversion Rules
 

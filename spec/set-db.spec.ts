@@ -557,6 +557,237 @@ describe('set-db module', function () {
         });
     });
 
+    describe('export_sets and import_sets', function () {
+        it('exports all non-deleted sets with uuids and songs', function () {
+            SET_DB._data.sets[1] = {
+                id: 1,
+                name: 'Set A',
+                uuid: 'uuid-a',
+                create: 1000,
+                update: 2000,
+                v: 2,
+                songs: [{ song_id: 1, song_key: 'C', capo: 0 }],
+                shared_live: 1,
+            };
+            SET_DB._data.sets[2] = {
+                id: 2,
+                name: 'Deleted Set',
+                uuid: 'uuid-deleted',
+                create: 1000,
+                v: 0,
+                songs: [],
+                deleted: 1,
+            };
+            SET_DB._data.sets[3] = {
+                id: 3,
+                name: 'Live Set',
+                uuid: 'uuid-live',
+                create: 3000,
+                v: 1,
+                songs: [{ song_id: 2 }],
+                live: 1,
+                ro: 1,
+            };
+
+            const exported = SET_DB.export_sets();
+
+            expect(exported).toEqual({
+                version: 1,
+                sets: [
+                    {
+                        uuid: 'uuid-live',
+                        name: 'Live Set',
+                        create: 3000,
+                        songs: [{ song_id: 2 }],
+                        live: 1,
+                        ro: 1,
+                    },
+                    {
+                        uuid: 'uuid-a',
+                        name: 'Set A',
+                        create: 1000,
+                        update: 2000,
+                        songs: [{ song_id: 1, song_key: 'C', capo: 0 }],
+                        shared_live: 1,
+                    },
+                ],
+            });
+
+            // Export should not share song objects with the live database
+            exported.sets[1].songs[0].song_id = 999;
+            expect(SET_DB._data.sets[1].songs[0].song_id).toBe(1);
+        });
+
+        it('imports new sets alongside existing sets, preserving uuids', async function () {
+            SET_DB._data.sets[1] = {
+                id: 1,
+                name: 'Existing',
+                uuid: 'existing-uuid',
+                create: 100,
+                v: 0,
+                songs: [{ song_id: 10 }],
+            };
+            SET_DB._data.max_id = 2;
+
+            const result = await SET_DB.import_sets({
+                version: 1,
+                sets: [
+                    { uuid: 'new-uuid-1', name: 'Imported 1', create: 500, songs: [{ song_id: 1, song_key: 'G', capo: 2 }] },
+                    { uuid: 'new-uuid-2', name: 'Imported 2', create: 600, songs: [] },
+                ],
+            });
+
+            expect(result).toEqual({ added: 2, updated: 0, skipped: 0 });
+            expect(Object.keys(SET_DB._data.sets)).toHaveLength(3);
+
+            const existing = SET_DB._get_set_by_uuid('existing-uuid');
+            expect(existing).toMatchObject({ id: 1, name: 'Existing', songs: [{ song_id: 10 }] });
+
+            const imported1 = SET_DB._get_set_by_uuid('new-uuid-1');
+            expect(imported1).toMatchObject({
+                name: 'Imported 1',
+                uuid: 'new-uuid-1',
+                create: 500,
+                songs: [{ song_id: 1, song_key: 'G', capo: 2 }],
+            });
+
+            const imported2 = SET_DB._get_set_by_uuid('new-uuid-2');
+            expect(imported2).toMatchObject({ name: 'Imported 2', uuid: 'new-uuid-2', create: 600, songs: [] });
+        });
+
+        it('updates an existing set when the imported copy has the same uuid and is newer', async function () {
+            SET_DB._data.sets[1] = {
+                id: 1,
+                name: 'Original',
+                uuid: 'same-uuid',
+                create: 100,
+                update: 500,
+                v: 3,
+                songs: [{ song_id: 1 }],
+            };
+            SET_DB._data.max_id = 2;
+
+            const result = await SET_DB.import_sets({
+                version: 1,
+                sets: [
+                    {
+                        uuid: 'same-uuid',
+                        name: 'Updated',
+                        create: 100,
+                        update: 1000,
+                        songs: [{ song_id: 2, song_key: 'D', capo: 1 }],
+                    },
+                ],
+            });
+
+            expect(result).toEqual({ added: 0, updated: 1, skipped: 0 });
+            expect(Object.keys(SET_DB._data.sets)).toHaveLength(1);
+            expect(SET_DB._data.sets[1]).toMatchObject({
+                id: 1,
+                name: 'Updated',
+                uuid: 'same-uuid',
+                create: 100,
+                v: 4,
+                songs: [{ song_id: 2, song_key: 'D', capo: 1 }],
+            });
+        });
+
+        it('skips an existing set when the imported copy is older', async function () {
+            SET_DB._data.sets[1] = {
+                id: 1,
+                name: 'Local',
+                uuid: 'same-uuid',
+                create: 100,
+                update: 1000,
+                v: 3,
+                songs: [{ song_id: 1 }],
+            };
+            SET_DB._data.max_id = 2;
+
+            const result = await SET_DB.import_sets({
+                version: 1,
+                sets: [{ uuid: 'same-uuid', name: 'Older', create: 100, update: 500, songs: [{ song_id: 2 }] }],
+            });
+
+            expect(result).toEqual({ added: 0, updated: 0, skipped: 1 });
+            expect(SET_DB._data.sets[1]).toMatchObject({ name: 'Local', songs: [{ song_id: 1 }] });
+        });
+
+        it('skips read-only sets with matching uuids', async function () {
+            SET_DB._data.sets[1] = {
+                id: 1,
+                name: 'Live',
+                uuid: 'live-uuid',
+                create: 100,
+                update: 100,
+                v: 1,
+                songs: [{ song_id: 1 }],
+                live: 1,
+                ro: 1,
+            };
+            SET_DB._data.max_id = 2;
+
+            const result = await SET_DB.import_sets({
+                version: 1,
+                sets: [{ uuid: 'live-uuid', name: 'Changed', create: 100, update: 2000, songs: [] }],
+            });
+
+            expect(result).toEqual({ added: 0, updated: 0, skipped: 1 });
+            expect(SET_DB._data.sets[1]).toMatchObject({ name: 'Live', songs: [{ song_id: 1 }] });
+        });
+
+        it('imports new live/read-only sets and registers a watcher', async function () {
+            const result = await SET_DB.import_sets({
+                version: 1,
+                sets: [{ uuid: 'live-import', name: 'Imported Live', create: 100, update: 200, songs: [], live: 1, ro: 1 }],
+            });
+
+            expect(result).toEqual({ added: 1, updated: 0, skipped: 0 });
+            expect(SET_DB._data.sets[1]).toMatchObject({
+                name: 'Imported Live',
+                uuid: 'live-import',
+                live: 1,
+                ro: 1,
+            });
+            expect(mockEventSocket.register_listener).toHaveBeenCalledWith('sets/live-import', expect.any(Function), { v: 0 });
+        });
+
+        it('rejects invalid files without changing the database', async function () {
+            SET_DB._data.sets[1] = {
+                id: 1,
+                name: 'Existing',
+                uuid: 'existing-uuid',
+                create: 100,
+                v: 0,
+                songs: [],
+            };
+            SET_DB._data.max_id = 2;
+
+            await expect(SET_DB.import_sets({ version: 2, sets: [] })).rejects.toThrow('Unsupported sets file version');
+            await expect(
+                SET_DB.import_sets({
+                    version: 1,
+                    sets: [
+                        { uuid: 'ok', name: 'OK', songs: [] },
+                        { uuid: 'bad', name: 'Bad', songs: [{ song_id: 'nope' }] },
+                    ],
+                }),
+            ).rejects.toThrow();
+            await expect(
+                SET_DB.import_sets({
+                    version: 1,
+                    sets: [
+                        { uuid: 'dup', name: 'One', songs: [] },
+                        { uuid: 'dup', name: 'Two', songs: [] },
+                    ],
+                }),
+            ).rejects.toThrow('Duplicate set uuid');
+
+            expect(Object.keys(SET_DB._data.sets)).toEqual(['1']);
+            expect(SET_DB._data.sets[1].name).toBe('Existing');
+        });
+    });
+
     describe('utility methods', function () {
         describe('get_set_title', function () {
             it('returns set name', async function () {

@@ -98,6 +98,10 @@ msgstr "За съжаление, поради авторски права таз
 msgid "Translation of"
 msgstr "Превод на"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Импортирането е завършено"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Авторско право"
@@ -108,7 +112,7 @@ msgstr "Музикален размер"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Списък с песни"
+msgstr "Списъци"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
@@ -168,6 +172,10 @@ msgstr "В тон"
 msgid "Key"
 msgstr "Тоналност"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Базата данни се обновява автоматично на всеки 7 дни, когато отворите приложението. Следващото обновяване е днес"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Изчакване на разрешение за микрофона..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Няма намерени резултати"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Списъци: {added} добавени, {updated} обновени, {skipped} пропуснати"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Включи индекс на песните източници на п
 msgid "Most Recently Viewed By Me"
 msgstr "Най-скоро гледани от мен"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Данните не можаха да се експортират"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Референтен тон"
@@ -374,6 +390,10 @@ msgstr "Налично е приложение за тази операцион�
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Най-гледани от мен"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Езици"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Текст и музика"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Моля, коригирайте песента по-долу или добавете песен, която сте написали сами, и след това натиснете бутона „Качи“. Ако имате MP3 файлове, моля, изпратете ги на <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Информация за приложението"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Добави песен в Списък"
@@ -473,6 +497,12 @@ msgstr "По подразбиране на устройството"
 msgid "Hide top button text to make titles wider"
 msgstr "Скрий текста на горните бутони, за да станат заглавията по-широки"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Импорт/Експорт"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Преводач"
@@ -490,6 +520,10 @@ msgstr "Понижи тона"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Увеличи размера на шрифта на акордите"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "База данни"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Покажи тоналността, музикалния размер �
 msgid "Tuner"
 msgstr "Тунер"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Любими: {fav_added} добавени, {fav_skipped} пропуснати"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Добре дошли в програмата „Водач на поклонение“. На всяка страница в долния край на екрана ще се появява кратко съобщение с помощ. За да видите цялата помощ, докоснете съобщението. За да изключите тези съобщения, отидете на страницата с настройки."
@@ -539,6 +577,10 @@ msgstr "Намали референтния тон"
 msgid "Chord font size"
 msgstr "Размер на шрифта на акордите"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Приложение"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Избери устройство за презентиране"
@@ -546,6 +588,10 @@ msgstr "Избери устройство за презентиране"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Инициализиране..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Свалете всичките си списъци и любими като файл, който може да бъде импортиран на друго устройство."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Тунерът изисква браузър с поддръжка на 
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аранжимент от"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Базата данни се обновява автоматично на всеки 7 дни, когато отворите приложението. Следващото обновяване е след {days} дни"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Акорди в солфеж (до ре ми)?"
 msgid "A song from Worship Leader"
 msgstr "Песен от Водач на поклонение"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Импортирайте или плъзнете и пуснете файл. Съществуващите списъци и любими се запазват; списъци с едно и също ID се обновяват, ако импортираното копие е по-ново."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Акорди в немска/руска нотация (H вместо B)?"
@@ -728,6 +782,10 @@ msgstr "Акорди в немска/руска нотация (H вместо B
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Покажи акордите?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Базата данни се обновява автоматично на всеки 7 дни, когато отворите приложението. Следващото обновяване е утре"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Темпо"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Данните не можаха да се импортират – проверете дали файлът е валиден експорт"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Свали приложение"
 msgid "Start tuner"
 msgstr "Стартирай тунера"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Експортиране на списъци и любими"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "В момента използвате тази програма в уеб браузър. Много по-лесно е да използвате програма за тази операционна система от магазина.  Искате ли да я изтеглите сега?"
@@ -877,6 +943,10 @@ msgstr "В момента използвате тази програма в уе
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматичен"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Свалено"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Песента не можа да бъде изпратена – свъ
 msgid "Most Recently Updated"
 msgstr "Най-скоро обновени"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Най-скоро обновени"
 msgid "Continue"
 msgstr "Продължи"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Импортиране на списъци и любими"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Сподели Списък"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Показване"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Увеличи референтния тон"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Затвори"
 

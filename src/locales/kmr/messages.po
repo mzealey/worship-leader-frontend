@@ -98,6 +98,10 @@ msgstr "Mixabin, ji ber mafên çapkirinê ev lavij nayê raberkirin."
 msgid "Translation of"
 msgstr "Wergera"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Import qediya"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Mafê Afirînerî"
@@ -168,6 +172,10 @@ msgstr "Deng rast e"
 msgid "Key"
 msgstr "Ton"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina paşê dê îro be."
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Li benda destûra mîkrofonê..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Ti encam nehatin dîtin"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Koman: {added} hate zêdekirin, {updated} hate nûjenkirin, {skipped} hate derbaskirin"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Nimînoka Lavijên Çavkaniya Wergerê Zêde Bike"
 msgid "Most Recently Viewed By Me"
 msgstr "Lavijên ku Vê Dawiyê ji Aliyê Min ve Hatine Dîtin"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Dane nayên eksportkirin"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Dengê referansê"
@@ -374,6 +390,10 @@ msgstr "Appa Xwecihî Berdest e"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Yên Gelek Caran ji Aliyê Min ve Hatine Dîtin"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Ziman"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Peyv û Mûzîk"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ji kerema xwe lavija li jêr rast bike, an jî ya ku te bi xwe nivîsandiye lê zêde bike û piştre bişkoka 'Bar Bike' bitepisîne. Heke MP3 li ba te hebin, ji kerema xwe wan bi emailê bişîne <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Agahiya App"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Lavijekê li Komê Zêde Bike"
@@ -473,6 +497,12 @@ msgstr "Modeya standard a amûrê"
 msgid "Hide top button text to make titles wider"
 msgstr "Nivîsara bişkoka jorîn veşêre da ku sernav berfirehtir bibin"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Import/Eksport"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Wergêr"
@@ -490,6 +520,10 @@ msgstr "Deng nizim bike"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Qebareya tîpên akordan zêde bike"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Agahîdank"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Ton, îmzeya demê û tempo di lîsteya lavijan de xuya bike"
 msgid "Tuner"
 msgstr "Tûner"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Bijare: {fav_added} hate zêdekirin, {fav_skipped} hate derbaskirin"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Bi xêr hatî Worship Leader. Li her rûpelê peyamek kurt a alîkarî li binê ekrana te xuya dibe. Ji bo dîtina alîkariya temam, peyamê bitepisîne. Ji bo ku ev peyam bên girtin, here rûpela eyarkirinan."
@@ -539,6 +577,10 @@ msgstr "Dengê referansê kêm bike"
 msgid "Chord font size"
 msgstr "Qebareya tîpên akordan"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "App"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Amûreke pêşkêşkirinê hilbijêre"
@@ -546,6 +588,10 @@ msgstr "Amûreke pêşkêşkirinê hilbijêre"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Tê destpêkirin..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Hemû koman û bijareyên xwe wekî dosyeyekê ku dikare li amûrekî din were importkirin daxe."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Tûner gerokekê hewce dike ku mîkrofon û deng piştgirî bike."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Rêzkirin ji aliyê"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina paşê dê di {days} rojan de be."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Kordan bi awayê Solfêjê (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Lavijek ji Rêvebera Perestinê"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Dosyeyekê import bike an jî bikişîne û berde. Koman û bijareyên heyî têne parastin; komanên ku ID-ya wan heman e, eger kopiya importkirî nûtir be, têne nûjenkirin."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Kordan bi notasyona Almanî/Rûsî (H li şûna B)?"
@@ -728,6 +782,10 @@ msgstr "Kordan bi notasyona Almanî/Rûsî (H li şûna B)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Kordan xuya bike?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina paşê dê sibê be."
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Dane nayên importkirin - kontrol bike ku dosye eksporteke derbasdar e"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "App daxe"
 msgid "Start tuner"
 msgstr "Tûnerê dest pê bike"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Koman û Bijareyan Eksport Bike"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Tu niha vê appê di gerokekê malperê de bikar tînî. Bikaranîna appa xwecihî ya ku li firoşgehê berdest e pir hêsantir e. Tu dixwazî niha wê bidaxî?"
@@ -877,6 +943,10 @@ msgstr "Tu niha vê appê di gerokekê malperê de bikar tînî. Bikaranîna app
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatîk"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Hate daxistin"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Lavija te nayê şandin - tu bi înternetê ve girêdayî yî?"
 msgid "Most Recently Updated"
 msgstr "Yên Vê Dawiyê Hatine Nûjenkirin"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Yên Vê Dawiyê Hatine Nûjenkirin"
 msgid "Continue"
 msgstr "Bidomîne"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Koman û Bijareyan Import Bike"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Komê parve bike"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Dîmend"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Dengê referansê zêde bike"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Bigire"
 

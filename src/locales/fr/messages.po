@@ -13,7 +13,7 @@ msgstr "Fermer les options d'affichage"
 
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
-msgstr "Un agenda de Worship Leader"
+msgstr "Une sélection de Worship Leader"
 
 #: src/page/tuner.tsx
 msgid "Tune up"
@@ -98,6 +98,10 @@ msgstr "Hélas, pour des raisons de copyright, il n'est pas possible d'afficher 
 msgid "Translation of"
 msgstr "Traduction de"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Importation terminée"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Copyright"
@@ -108,7 +112,7 @@ msgstr "Indication de mesure"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "Liste des agendas"
+msgstr "Mes sélections"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
@@ -168,6 +172,10 @@ msgstr "Accordé"
 msgid "Key"
 msgstr "Tonalité"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "La base de données se met automatiquement à jour tous les 7 jours lorsque vous ouvrez l'application. La prochaine mise à jour est prévue aujourd'hui"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -201,6 +209,10 @@ msgstr "En attente de l'autorisation du microphone..."
 msgid "No results found"
 msgstr "Aucun résultat"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Sélections : {added} ajoutées, {updated} mises à jour, {skipped} ignorées"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -217,7 +229,7 @@ msgstr "Imprimer"
 
 #: src/page/songinfo.tsx
 msgid "Add to Set"
-msgstr "Ajouter à l'agenda"
+msgstr "Ajouter à la sélection"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -363,6 +375,10 @@ msgstr "Inclure l'index des chants sources des traductions"
 msgid "Most Recently Viewed By Me"
 msgstr "Consultés récemment par moi"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Impossible d'exporter les données"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Hauteur de référence"
@@ -375,6 +391,10 @@ msgstr "Il existe une version native de l'application"
 msgid "Most Viewed By Me"
 msgstr "Consultés le plus souvent par moi"
 
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Langues"
+
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Titre du chant"
@@ -386,11 +406,11 @@ msgstr "Musique"
 
 #: src/page/set-list.tsx
 msgid "Sets"
-msgstr "Agendas"
+msgstr "Sélections"
 
 #: src/page/dialog-set-share.tsx
 msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
-msgstr "Voulez-vous partager une copie de l'agenda, ou l'agenda en cours que vous seul pouvez modifier et qui sera automatiquement mis à jour pour tout le monde dès que vous effectuez des modifications (une connexion à internet est requise) ?"
+msgstr "Voulez-vous partager une copie de la sélection, ou une sélection en direct que vous seul pouvez modifier et qui sera automatiquement mise à jour pour tout le monde dès que vous effectuez des modifications (une connexion à internet est requise) ?"
 
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
@@ -427,9 +447,13 @@ msgstr "Paroles et musique"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Corrigez le chant ci-dessous ou ajoutez-en un dont vous êtes l'auteur, puis cliquez sur le bouton « Téléverser le chant ». Dans le cas où vous avez des MP3 de ce chant, envoyez-les par e-mail à <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Informations sur l'application"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
-msgstr "Ajouter le chant à l'agenda"
+msgstr "Ajouter le chant à la sélection"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
@@ -437,7 +461,7 @@ msgstr "Partager une copie"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
-msgstr "Agenda en cours"
+msgstr "Sélection en direct"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -447,7 +471,7 @@ msgstr "Retour"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
-msgstr "Il n'y a pas d'agenda pour le moment. Sélectionnez un chant et cliquez sur « Ajouter le chant à l'agenda » pour créer un agenda du même coup"
+msgstr "Il n'y a pas encore de sélection. Sélectionnez un chant et cliquez sur « Ajouter le chant à la sélection » pour en créer une"
 
 #: src/component/song-view-options.tsx
 msgid "View options"
@@ -473,6 +497,12 @@ msgstr "Par défaut (mode de l'appareil)"
 msgid "Hide top button text to make titles wider"
 msgstr "Masquer le texte des boutons du haut pour laisser plus de place pour les titres"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Importer/Exporter"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Traducteur"
@@ -490,6 +520,10 @@ msgstr "Accorder plus bas"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Augmenter la taille de police des accords"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Base de données"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Afficher la tonalité, l'indication de mesure et le tempo dans la liste 
 msgid "Tuner"
 msgstr "Accordeur"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Favoris : {fav_added} ajoutés, {fav_skipped} ignorés"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Bienvenue dans Worship Leader. Sur chaque page, vous trouverez un court message d'aide au bas de votre écran. Pour afficher l'aide complète, tapotez ce message. Vous pouvez désactiver ces messages dans les paramètres."
@@ -539,6 +577,10 @@ msgstr "Baisser la hauteur de référence"
 msgid "Chord font size"
 msgstr "Taille de police des accords"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Application"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Sélectionner le dispositif de présentation"
@@ -546,6 +588,10 @@ msgstr "Sélectionner le dispositif de présentation"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Initialisation..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Téléchargez toutes vos sélections et favoris dans un fichier pouvant être importé sur un autre appareil."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -567,6 +613,10 @@ msgstr "L'accordeur nécessite un navigateur prenant en charge le microphone et 
 msgid "Arranged By"
 msgstr "Arrangé par"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "La base de données se met automatiquement à jour tous les 7 jours lorsque vous ouvrez l'application. La prochaine mise à jour est prévue dans {days} jours"
+
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/songbook-viewer.ts
@@ -587,7 +637,7 @@ msgstr "Sélectionnez la tonalité"
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
-msgstr "Agenda"
+msgstr "Sélection"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -657,7 +707,7 @@ msgstr "Jouez une seule note"
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
-msgstr "Renommer l'agenda"
+msgstr "Renommer la sélection"
 
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
@@ -721,6 +771,10 @@ msgstr "Accords en Do Ré Mi ?"
 msgid "A song from Worship Leader"
 msgstr "Un chant de Worship Leader"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Importez un fichier ou glissez-déposez-le. Les sélections et favoris existants sont conservés ; les sélections ayant le même identifiant sont mises à jour si la copie importée est plus récente."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Accords en notation allemande/russe (H au lieu de B) ?"
@@ -728,6 +782,10 @@ msgstr "Accords en notation allemande/russe (H au lieu de B) ?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Afficher les accords ?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "La base de données se met automatiquement à jour tous les 7 jours lorsque vous ouvrez l'application. La prochaine mise à jour est prévue demain"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -761,7 +819,7 @@ msgstr "ID"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
-msgstr "Voulez-vous vraiment supprimer cet agenda ?"
+msgstr "Voulez-vous vraiment supprimer cette sélection ?"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -770,7 +828,7 @@ msgstr "Enregistrements vocaux"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
-msgstr "Supprimer l'agenda ?"
+msgstr "Supprimer la sélection ?"
 
 #: src/component/error-boundary.tsx
 msgid "Reload App"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Impossible d'importer les données - vérifiez que le fichier est une exportation valide"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -825,7 +887,7 @@ msgstr "Do"
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
-msgstr "Ce chant se trouve déjà dans l'agenda. Il est impossible de l'ajouter une seconde fois."
+msgstr "Ce chant se trouve déjà dans la sélection. Il est impossible de l'ajouter une seconde fois."
 
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
@@ -870,6 +932,10 @@ msgstr "Télécharger l'application"
 msgid "Start tuner"
 msgstr "Démarrer l'accordeur"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Exporter les sélections et favoris"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "L'application s'exécute en ce moment dans un navigateur web. Il est beaucoup plus facile d'utiliser l'application native disponible dans le Store. Vous voulez la télécharger maintenant ?"
@@ -878,13 +944,17 @@ msgstr "L'application s'exécute en ce moment dans un navigateur web. Il est bea
 msgid "Chromatic"
 msgstr "Chromatique"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Téléchargé"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Langue"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
-msgstr "Créer un agenda et y ajouter le chant"
+msgstr "Créer une sélection et y ajouter le chant"
 
 #: src/page/edit.tsx
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
@@ -923,6 +993,7 @@ msgstr "Un problème s'est produit lors de l'envoi de votre chant. Êtes-vous co
 msgid "Most Recently Updated"
 msgstr "Mis à jour récemment"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Mis à jour récemment"
 msgid "Continue"
 msgstr "Poursuivre"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Importer les sélections et favoris"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
-msgstr "Partager l'agenda"
+msgstr "Partager la sélection"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Affichage"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -940,7 +1019,7 @@ msgstr "Afficher la partition"
 
 #: src/page/songinfo.tsx
 msgid "Exit Set"
-msgstr "Quitter l'agenda"
+msgstr "Quitter la sélection"
 
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
@@ -981,7 +1060,7 @@ msgstr "Référence biblique"
 
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
-msgstr "Partager l'agenda en cours"
+msgstr "Partager la sélection en direct"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -990,6 +1069,7 @@ msgstr "Monter la hauteur de référence"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Fermer"
 

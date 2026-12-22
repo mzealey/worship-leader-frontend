@@ -98,6 +98,10 @@ msgstr "Afsuski, mualliflik huquqi sababli ushbu qo'shiqni namoyish qilib bo'lma
 msgid "Translation of"
 msgstr "Tarjimasi"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Import yakunlandi"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Mualliflik huquqi"
@@ -168,6 +172,10 @@ msgstr "Sozlangan"
 msgid "Key"
 msgstr "Kalit"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Ma'lumotlar bazasi ilovani ochganingizda har 7 kunda avtomatik yangilanadi. Keyingi yangilanish bugun amalga oshirilishi kerak"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Mikrofon ruxsati kutilmoqda..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Natijalar topilmadi"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "To'plamlar: {added} qo'shildi, {updated} yangilandi, {skipped} o'tkazib yuborildi"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Tarjima manbasi qo'shiqlari indeksini kiritish"
 msgid "Most Recently Viewed By Me"
 msgstr "Eng so'ngi ko'rganim"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Ma'lumotlarni eksport qilib bo'lmadi"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Etalon tovush balandligi"
@@ -374,6 +390,10 @@ msgstr "Mahalliy ilova mavjud"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Eng ko'p ko'rganim"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Tillar"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "So'zlar va musiqa"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Iltimos, quyidagi qo'shiqni to'g'irlang yoki o'zingiz yozgan qo'shiqni qo'shing va so'ngra \"Yuklash\" tugmasini bosing. Agar sizda MP3 fayllar bo'lsa, iltimos ularni <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> manziliga yuboring."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Ilova haqida ma'lumot"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "To'plamga qo'shiq qo'shish"
@@ -473,6 +497,12 @@ msgstr "Qurilma rejimida standart"
 msgid "Hide top button text to make titles wider"
 msgstr "Sarlavhalarni yanada kengroq qilish uchun yuqori tugmadagi matnni yashirish"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Import/Eksport"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Tarjimon"
@@ -490,6 +520,10 @@ msgstr "Pastga sozlash"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord shrift o'lchamini kattalashtirish"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Ma'lumotlar bazasi"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Qo'shiqlar ro'yxatida kalit, vaqt imzosi va temponi ko'rsatish"
 msgid "Tuner"
 msgstr "Tyuner"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Yoqtirganlar: {fav_added} qo'shildi, {fav_skipped} o'tkazib yuborildi"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Worship Leader ilovasiga xush kelibsiz. Har bir sahifada ekranning pastki qismida qisqa yordam xabari paydo bo'ladi. To'liq yordamni ko'rish uchun xabarga bosing. Ushbu xabarlarni o'chirish uchun sozlamalar sahifasiga o'ting."
@@ -539,6 +577,10 @@ msgstr "Etalon tovush balandligini kamaytirish"
 msgid "Chord font size"
 msgstr "Akkord shrift o'lchami"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Ilova"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Namoyish etish qurilmasini tanlang"
@@ -546,6 +588,10 @@ msgstr "Namoyish etish qurilmasini tanlang"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Ishga tushirilmoqda..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Barcha to'plamlaringiz va yoqtirganlaringizni boshqa qurilmada import qilish mumkin bo'lgan fayl sifatida yuklab oling."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Tyuner mikrofon va audio qo'llab-quvvatlaydigan brauzerni talab qiladi."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Tartibga solgan"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Ma'lumotlar bazasi ilovani ochganingizda har 7 kunda avtomatik yangilanadi. Keyingi yangilanish {days} kundan keyin amalga oshirilishi kerak"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Solfegedagi akkordlar (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Worship Leaderdan qo'shiq"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Faylni import qiling yoki bu yerga tortib tashlang. Mavjud to'plamlar va yoqtirganlar saqlanadi; bir xil IDga ega to'plamlar, agar import qilingan nusxa yangiroq bo'lsa, yangilanadi."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Akkordlar nemis/rus yozuvida (B o'rniga H)?"
@@ -728,6 +782,10 @@ msgstr "Akkordlar nemis/rus yozuvida (B o'rniga H)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Akkordlar namoyish qilinsinmi?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Ma'lumotlar bazasi ilovani ochganingizda har 7 kunda avtomatik yangilanadi. Keyingi yangilanish ertaga amalga oshirilishi kerak"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Ma'lumotlarni import qilib bo'lmadi - fayl to'g'ri eksport ekanligini tekshiring"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Ilovani yuklab olish"
 msgid "Start tuner"
 msgstr "Tyunerni boshlash"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "To'plamlar va yoqtirganlarni eksport qilish"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Siz ushbu ilovani hozirda veb-brauzerda foydalanayapsiz. Do'konda mavjud bo'lgan mahalliy ilovadan foydalanish ancha osonroq. Ushbu ilovani hoziroq yuklab olishni xohlaysizmi?"
@@ -877,6 +943,10 @@ msgstr "Siz ushbu ilovani hozirda veb-brauzerda foydalanayapsiz. Do'konda mavjud
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Xromatik"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Yuklab olindi"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Qo'shig'ingizni yuborib bo'lmadi - internetga ulanganmisiz?"
 msgid "Most Recently Updated"
 msgstr "Eng so'ngi yangilangan"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Eng so'ngi yangilangan"
 msgid "Continue"
 msgstr "Davom etish"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "To'plamlar va yoqtirganlarni import qilish"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "To'plamni ulashish"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Ko'rsatish"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Etalon tovush balandligini oshirish"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Yopish"
 

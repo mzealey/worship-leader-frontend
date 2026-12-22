@@ -171,6 +171,35 @@ describe('OfflineDBCommon', () => {
         });
     });
 
+    describe('get_next_db_update_ts', () => {
+        it('returns the earliest weekly update time across chosen languages and dbmeta', async () => {
+            const mod = await loadModules();
+            getChosenLangs.mockReturnValue(['en', 'tr']);
+            const db = createDB(mod);
+            const now = 1_000_000;
+            persistentStorage.setObj('fake-update', {
+                en: now + 5000,
+                tr: now + 1000,
+                dbmeta: now + 3000,
+            });
+
+            expect(db.get_next_db_update_ts()).toBe(now + 1000 + db.MAX_DB_AGE);
+        });
+
+        it('returns a due time in the past when a language has never been updated', async () => {
+            const mod = await loadModules();
+            getChosenLangs.mockReturnValue(['en', 'tr']);
+            const db = createDB(mod);
+            const now = 1_000_000;
+            persistentStorage.setObj('fake-update', {
+                en: now,
+                dbmeta: now,
+            });
+
+            expect(db.get_next_db_update_ts()).toBe(db.MAX_DB_AGE);
+        });
+    });
+
     describe('_populate_db', () => {
         it('rejects if no languages are selected', async () => {
             const mod = await loadModules();

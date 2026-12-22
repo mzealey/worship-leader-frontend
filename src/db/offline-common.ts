@@ -93,6 +93,12 @@ export abstract class OfflineDBCommon<PreparedQuery> extends CommonDB<PreparedQu
         return `${this._type} (${this._offline_type}) db version: ${this.DB_VERSION}. DB Last updated: ${last_update}`;
     }
 
+    get_next_db_update_ts(): number {
+        const last_update = persistentStorage.getObj<Record<DBLangCode, number>>(this._last_update_key, {});
+        const langs = [...get_db_chosen_langs(), 'dbmeta' as DBLangCode];
+        return Math.min(...langs.map((lang) => (last_update[lang] ?? 0) + this.MAX_DB_AGE));
+    }
+
     async _populate_db(in_background: boolean, progress_tracker?: ProgressTracker): Promise<void> {
         const languages_to_load = get_db_chosen_langs();
         if (!languages_to_load.length) throw 'No languages to load selected';

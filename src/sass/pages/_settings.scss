@@ -4,8 +4,30 @@
     .settings-content {
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 24px;
         padding-top: 8px;
+    }
+
+    .settings-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .settings-section-heading {
+        font-weight: 600;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--mui-palette-divider);
+    }
+
+    .settings-section-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .settings-db-update-info {
+        margin: 0;
     }
 
     .settings-label {

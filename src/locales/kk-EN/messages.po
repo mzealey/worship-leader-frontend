@@ -98,6 +98,10 @@ msgstr "Ókinishke oraı, avtorlyq quqyqpen qorǵalǵandyqtan bul án kórsetilm
 msgid "Translation of"
 msgstr "Ánderdiń aýdarmasy..."
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Import aıaqtaldy"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Avtorlyq quqyq"
@@ -168,6 +172,10 @@ msgstr "Durys kúide"
 msgid "Key"
 msgstr "Tonaldyq"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańartylady. Kelesi jańartym búgin bolady."
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Mikrofon ruqsaty kútilude..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Eshteńe tabylmady"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip jiberildi"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Aýdarma derekkózi ánderiniń indeksin qosý"
 msgid "Most Recently Viewed By Me"
 msgstr "Meniń sońǵy qaraǵandarym"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Derekterdi eksporttaý múmkin bolmady"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Etalondyq dybys biiktigi"
@@ -374,6 +390,10 @@ msgstr "Jergilikli qosymsha qoljetimdi"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Meniń jıi qaraıtyndarym"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Tilder"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Sózi men áni"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ótinish, tómendegi ándi túzetińiz nemese ózińiz jazǵan ándi qosyp, «Júkteý» tetigin basyńyz. Eger sizde MP3 faıldar bolsa, olardy <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> poshtasyna jiberińiz."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Qosymsha turaly málimet"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "Ándi jınaqqa qosý"
@@ -473,6 +497,12 @@ msgstr "Qurylǵyda ádepki rejim"
 msgid "Hide top button text to make titles wider"
 msgstr "Ataýlardy keńirek kórsetý úshin joǵarydaǵy tetiktiń mátinin jasýyńyz"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Import/Eksport"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Aýdarmashy"
@@ -490,6 +520,10 @@ msgstr "Dybysyn tómendetý"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akkord áriptiń ólshemin úlkeıtu"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Derekqor"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "Ánder tiziminde tonaldyq, ólshem jáne tempti kórsetý"
 msgid "Tuner"
 msgstr "Kúıge keltirgish"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Tańdaýlylar: {fav_added} qosyldy, {fav_skipped} ótkizilip jiberildi"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz. Árbir bette ekrandyń tómengi bóliginde qysqasha kómek habarlamasy paıda bolady. Tolyq kómekti kórý úshin habarlamany basyńyz. Bul habarlamalardy óshirý úshin baptaýlar betine ótińiz."
@@ -539,6 +577,10 @@ msgstr "Etalondyq dybys biiktigin tómendetý"
 msgid "Chord font size"
 msgstr "Akkord áriptiń ólshemi"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Qosymsha"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Kórsetilim quralyn tańdańyz"
@@ -546,6 +588,10 @@ msgstr "Kórsetilim quralyn tańdańyz"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Inıtsıalızatsııa"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Barlyq jınaqtaryńyz men tańdaýlylaryńyzdy basqa qurylǵyda importtatyn faıl retinde júkteńiz."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Kúıge keltirgishke mikrofon men dybysty qoldaıtyn braýzer qajet."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranjırlegen"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańartylady. Kelesi jańartym {days} kúnnen keıin bolady."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 msgid "A song from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Faıldy importtańyz nemese sürlep tastańyz. Bar jınaqtar men tańdaýlylar saqtalady; ID-leri birdeı jınaqtar, importtalǵan kóshirme jańaraq bolsa jańartylady."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Akkordtar némis/orys jazýynda (B ornyna H)?"
@@ -728,6 +782,10 @@ msgstr "Akkordtar némis/orys jazýynda (B ornyna H)?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Akkordtardy kórsetý me?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańartylady. Kelesi jańartym erten bolady."
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempi"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Derekterdi importtaý múmkin bolmady - faıldyń jaramdy eksport ekenin tekserińiz"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Qosymshany júkteý"
 msgid "Start tuner"
 msgstr "Kúıge keltirgishti bastaý"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Jınaqtar men tańdaýlylardy eksporttaý"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Siz qazir bul qosymshany braýzerde qoldanyp otyrsyz. Dúkennen qoljetimdi jergilikli qosymshany paıdalaný álde de ońaı. Ony qazir júktep alasız ba?"
@@ -877,6 +943,10 @@ msgstr "Siz qazir bul qosymshany braýzerde qoldanyp otyrsyz. Dúkennen qoljetim
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Hromatikalyq"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Júkteldi"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "Ándi júkteý múmkin emes. Jelige qosylýyńyzdy tekserińiz."
 msgid "Most Recently Updated"
 msgstr "Eń sońǵy jańartylǵandar"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Eń sońǵy jańartylǵandar"
 msgid "Continue"
 msgstr "Jalǵastyrý"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Jınaqtar men tańdaýlylardy importtaý"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Jınaqpen bólisý"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Kórsetilim"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Etalondyq dybys biiktigin joǵarylatý"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Jabý"
 

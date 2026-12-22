@@ -166,6 +166,11 @@ export abstract class CommonDB<PreparedQuery> {
     // otherwise it will be run in foreground with a spinner
     async refresh_languages(_background: boolean, _force?: boolean, _progress_tracker?: (progress: number) => void): Promise<void> {}
 
+    // When the next automatic background database update is due, or null if the database does not auto-update
+    get_next_db_update_ts(): number | null {
+        return null;
+    }
+
     // If the database updated or the type changed then tell any queries that
     // they are invalid
     query_validity(): string {

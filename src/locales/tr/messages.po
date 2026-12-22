@@ -98,6 +98,10 @@ msgstr "Maalesef, telif hakkı nedeniyle bu ilahi gösterilemiyor"
 msgid "Translation of"
 msgstr "Çeviri"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "İçe Aktarma Tamamlandı"
+
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Telif Hakkı"
@@ -108,7 +112,7 @@ msgstr "Ölçü İşareti"
 
 #: src/component/container.tsx
 msgid "Set List"
-msgstr "İlahi Listesi"
+msgstr "Listelerim"
 
 #: src/component/song-view-options.tsx
 msgid "Show chord fingering for guitar?"
@@ -168,6 +172,10 @@ msgstr "Akortlu"
 msgid "Key"
 msgstr "Ton"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Veritabanı, uygulamayı açtığınızda her 7 günde bir otomatik olarak güncellenir. Sonraki güncelleme bugün yapılacak"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
@@ -200,6 +208,10 @@ msgstr "Mikrofon izni bekleniyor..."
 #: src/component/song-list.tsx
 msgid "No results found"
 msgstr "Sonuç yok"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Listeler: {added} eklendi, {updated} güncellendi, {skipped} atlandı"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -363,6 +375,10 @@ msgstr "Orijinal ilahilerin endeksi ekle"
 msgid "Most Recently Viewed By Me"
 msgstr "En Son Görüntülediğim"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Veriler dışa aktarılamadı"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referans perde"
@@ -374,6 +390,10 @@ msgstr "Yerel Uygulama Mevcut"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "En Çok Görüntülediğim"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Diller"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -427,6 +447,10 @@ msgstr "Sözler ve Müzik"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Aşağıdaki ilahiyi düzeltin veya kendi yazdığınızı ekleyin. Daha sonra 'İlahi Yükle' düğmesine basın. MP3'leriniz varsa, lütfen <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> adresine gönderin."
 
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Uygulama bilgileri"
+
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
 msgstr "İlahiyi Listeye Ekleyin."
@@ -473,6 +497,12 @@ msgstr "Cihaz modunda varsayılan"
 msgid "Hide top button text to make titles wider"
 msgstr "Başlıkları genişletmek için üst düğme metnini gizle"
 
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "İçe/Dışa Aktar"
+
 #: src/i18n/messages.ts
 msgid "Translator"
 msgstr "Çevirmen"
@@ -490,6 +520,10 @@ msgstr "Pesleştir"
 #: src/page/page-print-songbook.tsx
 msgid "Increase chord font size"
 msgstr "Akor yazı boyutunu büyüt"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Veritabanı"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -521,6 +555,10 @@ msgstr "İlahi listesinde ton, ölçü işareti ve tempoyu göster"
 msgid "Tuner"
 msgstr "Akort aleti"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Favori İlahiler: {fav_added} eklendi, {fav_skipped} atlandı"
+
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
 msgstr "Tapınma Önderi sitemize Hoş geldiniz.  Sayfaların altında kısa bir yardım mesajı bulunmakta. Tam mesajı görmek için mesaj ikonuna dokunun. Bu mesajı kapatmak için Ayarlar sayfasına gidiniz."
@@ -539,6 +577,10 @@ msgstr "Referans perdeyi azalt"
 msgid "Chord font size"
 msgstr "Akor yazı boyutu"
 
+#: src/page/settings.tsx
+msgid "App"
+msgstr "Uygulama"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Sunum cihazını seçin"
@@ -546,6 +588,10 @@ msgstr "Sunum cihazını seçin"
 #: src/component/spinner.tsx
 msgid "Initializing..."
 msgstr "Başlatılıyor..."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Tüm listelerinizi ve favori ilahilerinizi başka bir cihazda içe aktarılabilecek bir dosya olarak indirin."
 
 #: src/component/search-filters.tsx
 msgid "Title"
@@ -566,6 +612,10 @@ msgstr "Akort aleti için mikrofon ve ses destekli bir tarayıcı gerekir."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Düzenleyen"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
+msgstr "Veritabanı, uygulamayı açtığınızda her 7 günde bir otomatik olarak güncellenir. Sonraki güncelleme {days} gün sonra yapılacak"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -721,6 +771,10 @@ msgstr "Akorlar solfej (do re mi) olarak gösterilsin mi?"
 msgid "A song from Worship Leader"
 msgstr "Tapınma Önderinden bir ilahi"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Bir dosyayı içe aktarın ya da sürükleyip bırakın. Mevcut listeler ve favori ilahiler korunur; aynı ID'ye sahip listeler, içe aktarılan kopya daha yeniyse güncellenir."
+
 #: src/component/song-view-options.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Akorlar Almanca/Rusça notasyonla (B yerine H) gösterilsin mi?"
@@ -728,6 +782,10 @@ msgstr "Akorlar Almanca/Rusça notasyonla (B yerine H) gösterilsin mi?"
 #: src/component/song-view-options.tsx
 msgid "Display Chords?"
 msgstr "Akorlar gösterilsin mi?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Veritabanı, uygulamayı açtığınızda her 7 günde bir otomatik olarak güncellenir. Sonraki güncelleme yarın yapılacak"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Lyrics and Chords"
@@ -792,6 +850,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Veriler içe aktarılamadı - dosyanın geçerli bir dışa aktarma olduğunu kontrol edin"
 
 #: src/component/container.tsx
 msgid "Song list"
@@ -870,6 +932,10 @@ msgstr "Uygulamayı İndir"
 msgid "Start tuner"
 msgstr "Akort aletini başlat"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Listeleri ve Favori İlahileri Dışa Aktar"
+
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Bu uygulamayı şu anda web tarayıcısında kullanıyorsunuz. Mağazadan indirebileceğiniz yerel uygulamayı kullanmak çok daha kolay. Şimdi indirmek ister misiniz?"
@@ -877,6 +943,10 @@ msgstr "Bu uygulamayı şu anda web tarayıcısında kullanıyorsunuz. Mağazada
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatik"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "İndirildi"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
@@ -923,6 +993,7 @@ msgstr "İlahiniz gönderilemedi - internete bağlı mısınız?"
 msgid "Most Recently Updated"
 msgstr "Yeni Güncellenmiş ilahiler"
 
+#: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/native-prompter.tsx
 #: src/page/source-select.tsx
@@ -930,9 +1001,17 @@ msgstr "Yeni Güncellenmiş ilahiler"
 msgid "Continue"
 msgstr "Devam edin"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Listeleri ve Favori İlahileri İçe Aktar"
+
 #: src/page/dialog-set-share.tsx
 msgid "Share Set"
 msgstr "Listeyi Paylaş"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Görünüm"
 
 #: src/component/songinfo-other.tsx
 msgid "Show Sheet Music"
@@ -990,6 +1069,7 @@ msgstr "Referans perdeyi artır"
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Kapat"
 
