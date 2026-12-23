@@ -366,6 +366,10 @@ msgstr "Options d'affichage"
 msgid "Paper Size"
 msgstr "Taille du papier"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Présentation"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Il n'y a pas encore de sélection. Sélectionnez un chant et cliquez sur « Ajouter le chant à la sélection » pour en créer une"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Options d'affichage"
 
@@ -838,6 +843,10 @@ msgstr "Recharger l'application"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Afficher les couplets séparément"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Votre adresse email"
@@ -1024,6 +1033,10 @@ msgstr "Quitter la sélection"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Une erreur s'est produite"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Afficher les accords en présentation"
 
 #: src/i18n/messages.ts
 msgid "Fa"

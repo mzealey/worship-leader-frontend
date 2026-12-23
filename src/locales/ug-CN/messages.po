@@ -366,6 +366,10 @@ msgstr "كۆرۈنۈش تاللانمىلىرى"
 msgid "Paper Size"
 msgstr "قەغەز چوڭلۇقى"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "كۆرسىتىش"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "سىزدە تېخى ھېچقانداق توپلانما يوق، بىر ناخشا تاللاپ «بۇ ناخشىنى توپلانمىغا قوشۇڭ» نى بېسىپ توپلانما قۇرۇڭ."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "كۆرۈنۈش تاللانمىلىرى"
 
@@ -838,6 +843,10 @@ msgstr "ئەپنى قايتا يۈكلەش"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "مىسرالارنى ئايرىم كۆرسىتىش"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "ئېلخەت ئادرېسىڭىز"
@@ -1024,6 +1033,10 @@ msgstr "توپلانمىدىن چىقىڭ"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "نېمىدۇر خاتالىق كۆرۈلدى"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "كۆرسىتىشتە ئاككوردلارنى كۆرسىتىش"
 
 #: src/i18n/messages.ts
 msgid "Fa"

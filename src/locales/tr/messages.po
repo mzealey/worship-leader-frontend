@@ -366,6 +366,10 @@ msgstr "Görüntü Seçenekleri"
 msgid "Paper Size"
 msgstr "Kağıt boyutu"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Sunum"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Şu an bir listeniz yok. Liste oluşturmak için, bir ilahi seçin ve \"İlahiyi Listeye Ekle\" ikonuna tıklayın."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Görüntü seçenekleri"
 
@@ -838,6 +843,10 @@ msgstr "Uygulamayı Yeniden Yükle"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Kıtaları ayrı göster"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "E-posta Adresiniz"
@@ -1024,6 +1033,10 @@ msgstr "Listeden Çık"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Bir Şeyler Ters Gitti"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Sunumda akorları göster"
 
 #: src/i18n/messages.ts
 msgid "Fa"

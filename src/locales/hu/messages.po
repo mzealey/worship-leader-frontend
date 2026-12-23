@@ -366,6 +366,10 @@ msgstr "Megjelenítési beállítások"
 msgid "Paper Size"
 msgstr "Papírméret"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Vetítés"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Még nincs egy Set sem létrehozva. Válassz egy dalt és nyomd meg a \"Dal hozzáadása Set-hez\" gombot."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Megjelenítési beállítások"
 
@@ -838,6 +843,10 @@ msgstr "Alkalmazás újratöltése"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Versszakok külön megjelenítése"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "E-mail-címed"
@@ -1024,6 +1033,10 @@ msgstr "Kilépés a Set-ből"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Valami hiba történt"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Akkordok megjelenítése vetítéskor"
 
 #: src/i18n/messages.ts
 msgid "Fa"

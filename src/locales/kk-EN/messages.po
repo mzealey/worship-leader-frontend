@@ -366,6 +366,10 @@ msgstr "Kóru parametrleri"
 msgid "Paper Size"
 msgstr "Paraqsha formaty"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Kórsetilim"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Sizde birde-bir jınaq joq, ándi tańdap «Ándi jınaqqa qosý» basyńyz"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Kóru parametrleri"
 
@@ -838,6 +843,10 @@ msgstr "Qosymshany qaıta júkteý"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Shumaqtardy bólek kórsetý"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Sizdiń elektrondyq poştańyz"
@@ -1024,6 +1033,10 @@ msgstr "Jınaqtan shyǵý"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Birdeńe durys bolmady"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Kórsetilimde akkordtardy kórsetý"
 
 #: src/i18n/messages.ts
 msgid "Fa"

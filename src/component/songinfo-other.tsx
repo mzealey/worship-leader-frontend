@@ -15,7 +15,7 @@ import {
     Typography,
 } from '@mui/material';
 import clsx from 'clsx';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { can_do_worker } from '../abc2svg';
 import { AppDialog } from '../component/app-dialog';
 import { ImageButton } from '../component/basic';
@@ -38,6 +38,7 @@ import type { SetSwitcher } from '../set-switcher';
 import { useSetting } from '../settings-store';
 import type { Song, SongShortData } from '../song';
 import { get_text_title } from '../song-utils';
+import { split_songxml_sections } from '../songxml-util';
 import type { TransposeDetails } from '../transpose-details';
 import { useDialog } from '../use-dialog';
 import { is_rtl, is_vertical_lang, scroll_to } from '../util';
@@ -177,9 +178,16 @@ export const SetPrevNext = ({ song_id: _song_id, set_switcher }: { song_id: numb
 interface PresentationMoverProps {
     set_switcher?: SetSwitcher;
     exit_single_presentor_mode?: () => void;
+    onPrevSection?: () => void;
+    onNextSection?: () => void;
 }
 
-const PresentationMover: React.FC<PresentationMoverProps> = ({ set_switcher, exit_single_presentor_mode }: PresentationMoverProps) => {
+const PresentationMover: React.FC<PresentationMoverProps> = ({
+    set_switcher,
+    exit_single_presentor_mode,
+    onPrevSection,
+    onNextSection,
+}: PresentationMoverProps) => {
     useEffect(() => {
         document.documentElement.classList.add('presentation-active');
         return () => document.documentElement.classList.remove('presentation-active');
@@ -187,7 +195,11 @@ const PresentationMover: React.FC<PresentationMoverProps> = ({ set_switcher, exi
 
     return (
         <Fragment>
-            {set_switcher && set_switcher.can_prev() ? (
+            {onPrevSection ? (
+                <IconButton onClick={onPrevSection} className="presentation-mover-btn pos-left" aria-label={t`Previous`}>
+                    <Icon.Prev />
+                </IconButton>
+            ) : set_switcher && set_switcher.can_prev() ? (
                 <IconButton
                     nativeButton={false}
                     component={Link}
@@ -198,7 +210,11 @@ const PresentationMover: React.FC<PresentationMoverProps> = ({ set_switcher, exi
                     <Icon.Prev />
                 </IconButton>
             ) : null}
-            {set_switcher && set_switcher.can_next() ? (
+            {onNextSection ? (
+                <IconButton onClick={onNextSection} className="presentation-mover-btn pos-right" aria-label={t`Next`}>
+                    <Icon.Next />
+                </IconButton>
+            ) : set_switcher && set_switcher.can_next() ? (
                 <IconButton
                     nativeButton={false}
                     component={Link}
@@ -298,9 +314,24 @@ export const SongsDisplay = ({
 }: SongsDisplayProps) => {
     const [setting_sidebyside] = useSetting('sidebyside');
     const [observe_copyright] = useSetting('observe-copyright');
+    const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
+    const [show_verses_separately] = useSetting('show-verses-separately');
     const [sec_id, setSecId] = useState<number | undefined>(undefined);
     const [sec_song, setSecSong] = useState<Song | null>(null);
     const [prefer_score, setPreferScore] = useState<number>(0);
+    const [section_index, setSectionIndex] = useState<number>(0);
+
+    const separate_verses = !!(in_presentation && show_verses_separately);
+    const sections = useMemo(() => (separate_verses && song ? split_songxml_sections(song.songxml) : []), [separate_verses, song]);
+    const active_section_index = sections.length ? Math.min(section_index, sections.length - 1) : 0;
+    const display_song = useMemo(
+        () => (separate_verses && sections.length > 1 && song ? { ...song, songxml: sections[active_section_index] } : song),
+        [separate_verses, sections, active_section_index, song],
+    );
+
+    useEffect(() => {
+        setSectionIndex(0);
+    }, [song?.id, show_verses_separately]);
 
     // Some helper functions...
     const abc_file = () => (song ? song.files || [] : []).find((file: Song['files'][number]) => file.type == 'abccache');
@@ -341,6 +372,28 @@ export const SongsDisplay = ({
         scroll_to(document.documentElement, 0, 500);
     }, [prefer_score]);
 
+    useEffect(() => {
+        if (!separate_verses || sections.length <= 1) return;
+
+        const handler = (e: KeyboardEvent) => {
+            if (e.altKey) return;
+            const target = e.target as HTMLElement | null;
+            if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.hasAttribute('contenteditable'))) return;
+
+            if (e.keyCode === 37 && active_section_index > 0) {
+                e.preventDefault();
+                e.stopPropagation();
+                setSectionIndex(active_section_index - 1);
+            } else if (e.keyCode === 39 && active_section_index < sections.length - 1) {
+                e.preventDefault();
+                e.stopPropagation();
+                setSectionIndex(active_section_index + 1);
+            }
+        };
+        window.addEventListener('keydown', handler, true);
+        return () => window.removeEventListener('keydown', handler, true);
+    }, [separate_verses, sections.length, active_section_index]);
+
     const sec_change = (e: React.ChangeEvent<HTMLSelectElement>) => update_sec_display(parseInt(e.target.value, 10));
     const tab_change = (_event: React.SyntheticEvent, value: number) => setPreferScore(value);
 
@@ -350,15 +403,16 @@ export const SongsDisplay = ({
     const abc_file_obj = abc_file(); // TODO: In future can change this to a chooser somehow if there are multiple musics
 
     const setup_chord_boxes = !!song?.songxml && (has_score() || /<chord>/i.test(song.songxml));
+    const no_chords = !!(in_presentation && !show_chords_in_presentation);
 
     const primary_song_display = is_copyright_restrict ? (
         <Typography component="b" variant="inherit">
             {t`Unfortunately, due to copyright reasons this song cannot be displayed`}
         </Typography>
     ) : show_score ? (
-        <SheetMusicDisplay song={song} transpose={transpose} is_printing={is_printing} abc_file={abc_file_obj} in_presentation={in_presentation} />
+        <SheetMusicDisplay song={display_song} transpose={transpose} is_printing={is_printing} abc_file={abc_file_obj} in_presentation={in_presentation} />
     ) : (
-        <SongXMLDisplay song={song} transpose={transpose} is_printing={is_printing} no_chords={in_presentation} in_presentation={in_presentation} />
+        <SongXMLDisplay song={display_song} transpose={transpose} is_printing={is_printing} no_chords={no_chords} in_presentation={in_presentation} />
     );
 
     return (
@@ -408,7 +462,18 @@ export const SongsDisplay = ({
                                 {in_presentation ? (
                                     <MouseHider>
                                         <div className="presentation-screen">
-                                            <PresentationMover set_switcher={set_switcher} exit_single_presentor_mode={exit_single_presentor_mode} />
+                                            <PresentationMover
+                                                set_switcher={set_switcher}
+                                                exit_single_presentor_mode={exit_single_presentor_mode}
+                                                onPrevSection={
+                                                    separate_verses && active_section_index > 0 ? () => setSectionIndex(active_section_index - 1) : undefined
+                                                }
+                                                onNextSection={
+                                                    separate_verses && active_section_index < sections.length - 1
+                                                        ? () => setSectionIndex(active_section_index + 1)
+                                                        : undefined
+                                                }
+                                            />
 
                                             {primary_song_display}
                                         </div>

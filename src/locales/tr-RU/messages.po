@@ -366,6 +366,10 @@ msgstr "Гьорюнтю Сеченеклери"
 msgid "Paper Size"
 msgstr "Каът бойуту"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Сунум"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Шу ан бир листениз йок. Листе олуштурмак ичин, бир илахи сечин ве \"Илахийи Листейе Екле\" иконуна тъклайън."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Гьорюнтю сеченеклери"
 
@@ -838,6 +843,10 @@ msgstr "Уйгуламайъ Йениден Башлат"
 msgid "VK"
 msgstr "ВК"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Къыталары айры гьостер"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Е-поста Адресиниз"
@@ -1024,6 +1033,10 @@ msgstr "Листеден Чък"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Бир Шей Янлъш Гитти"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Сунумда акорларъ гьостер"
 
 #: src/i18n/messages.ts
 msgid "Fa"

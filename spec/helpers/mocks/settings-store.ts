@@ -1,20 +1,41 @@
 import { vi } from 'vitest';
 
 export function createSettingsStoreMock(overrides: Record<string, unknown> = {}) {
-    return {
-        useSetting: (setting: string) => {
-            const defaults: Record<string, unknown> = {
-                'display-lyrics': true,
-                'display-chords': true,
-                'chord-color': [255, 0, 0],
-                theme: '',
-                'song-zoom': 140,
-                'chord-font-size': 100,
-                'observe-copyright': true,
-            };
+    const defaults: Record<string, unknown> = {
+        'chord-color': '#000000',
+        'chord-font-size': 100,
+        'display-chords': true,
+        'display-lyrics': true,
+        'observe-copyright': true,
+        'show-chord-sheet': false,
+        'show-chords-in-presentation': false,
+        'show-fingering': true,
+        'show-verses-separately': false,
+        'song-zoom': 140,
+        'use-h-notation': false,
+        'use-solfege': false,
+        sidebyside: false,
+        theme: '',
+    };
+    const settingSetters: Record<string, ReturnType<typeof vi.fn>> = {};
 
-            return [overrides[setting] ?? defaults[setting] ?? undefined, vi.fn()];
-        },
+    const getSetter = (setting: string) => {
+        settingSetters[setting] ??= vi.fn();
+        return settingSetters[setting];
+    };
+
+    return {
+        useSetting: (setting: string) => [setting in overrides ? overrides[setting] : defaults[setting], getSetter(setting)],
         updateSetting: vi.fn(),
+        resetSettings: vi.fn(),
+        normalize_song_zoom: (value: number) => Math.min(400, Math.max(60, Math.round(value))),
+        normalize_chord_font_size: (value: number) => Math.min(200, Math.max(50, Math.round(value))),
+        SONG_ZOOM_MIN: 60,
+        SONG_ZOOM_MAX: 400,
+        SONG_ZOOM_STEP: 10,
+        CHORD_FONT_SIZE_MIN: 50,
+        CHORD_FONT_SIZE_MAX: 200,
+        CHORD_FONT_SIZE_STEP: 10,
+        settingSetters,
     };
 }

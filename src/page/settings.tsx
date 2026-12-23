@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ImageButton, ThinPage } from '../component/basic';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
+import { SongViewOptionsContent } from '../component/song-view-options';
 import { TopBar } from '../component/top-bar';
 import { UILanguageChooser } from '../component/uilanguagechooser';
 import * as dbModule from '../db';
@@ -276,6 +277,17 @@ export const PageSettings = () => {
                             {is_cordova() && window.plugins && window.plugins.insomnia ? (
                                 <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />
                             ) : null}
+                        </div>
+                    </SettingsSection>
+
+                    <SettingsSection title={t`View options`}>
+                        <SongViewOptionsContent />
+                    </SettingsSection>
+
+                    <SettingsSection title={t`Presentation`}>
+                        <div className="settings-list">
+                            <SettingSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
+                            <SettingSwitch setting="show-verses-separately" label={t`Show verses separately`} />
                         </div>
                     </SettingsSection>
 

@@ -4,6 +4,7 @@ import '../main.scss';
 interface PresentationMessage {
     vertical?: boolean;
     html?: string;
+    showChords?: boolean;
     zoom?: string | number;
     scrollX?: number;
     scrollY?: number;
@@ -49,6 +50,11 @@ function set_html(html: string): void {
 let is_vertical = false;
 function handle_message_common(data: PresentationMessage): void {
     const songxml = document.getElementById('songxml');
+    if (songxml && 'showChords' in data) {
+        songxml.classList.toggle('showchords', !!data.showChords);
+        document.documentElement.classList.toggle('presentation-show-chords', !!data.showChords);
+    }
+
     if (songxml && 'vertical' in data) {
         is_vertical = !!data.vertical;
         songxml.classList.toggle('vertical-lr', !!is_vertical);

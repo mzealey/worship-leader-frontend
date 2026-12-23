@@ -8,6 +8,11 @@ let presentationSubject: Subject<any>;
 let castState: { supported: boolean; available: boolean; active: boolean };
 let resizeCallback: (() => void) | undefined;
 let initialZoom: number;
+let songxmlToDivsMock: ReturnType<typeof vi.fn>;
+let showChordsInPresentation: boolean;
+let showVersesSeparately: boolean;
+let displayChords: boolean;
+let chordColor: string;
 
 describe('PresenterView', () => {
     beforeEach(async () => {
@@ -25,6 +30,21 @@ describe('PresenterView', () => {
         castState = { supported: true, available: true, active: true };
         resizeCallback = undefined;
         initialZoom = 0;
+        showChordsInPresentation = false;
+        showVersesSeparately = false;
+        displayChords = true;
+        chordColor = '#000000';
+        songxmlToDivsMock = vi.fn().mockReturnValue('<div>songxml content</div>');
+
+        vi.doMock('../../src/settings-store', () => ({
+            useSetting: (key: string) => {
+                if (key === 'show-chords-in-presentation') return [showChordsInPresentation, vi.fn()];
+                if (key === 'show-verses-separately') return [showVersesSeparately, vi.fn()];
+                if (key === 'display-chords') return [displayChords, vi.fn()];
+                if (key === 'chord-color') return [chordColor, vi.fn()];
+                return [false, vi.fn()];
+            },
+        }));
 
         vi.doMock('../../src/dual-present', () => ({
             get_presentation: vi.fn().mockResolvedValue(presentation),
@@ -45,8 +65,12 @@ describe('PresenterView', () => {
             }),
         }));
         vi.doMock('../../src/songxml-util', () => ({
-            songxml_to_divs: vi.fn().mockReturnValue('<div>songxml content</div>'),
+            songxml_to_divs: songxmlToDivsMock,
             format_html_chords: vi.fn(),
+            split_songxml_sections: (xml?: string | null) => {
+                if (!xml) return [];
+                return Array.from(xml.matchAll(/<(verse|chorus|bridge|prechorus)\b[^>]*>[\s\S]*?<\/\1>/gi)).map((match) => match[0]);
+            },
         }));
         vi.doMock('../../src/util', () => ({
             is_rtl: () => false,
@@ -67,6 +91,8 @@ describe('PresenterView', () => {
             PresentZoomOut: () => <svg data-testid="icon-zoom-out" />,
             PresentBlank: () => <svg data-testid="icon-blank" />,
             PresentUnBlank: () => <svg data-testid="icon-unblank" />,
+            Prev: () => <svg data-testid="icon-prev" />,
+            Next: () => <svg data-testid="icon-next" />,
         }));
 
         const mod = await import('../../src/component/presenter-view');
@@ -179,6 +205,41 @@ describe('PresenterView', () => {
         fireEvent.click(blankButton);
         fireEvent.click(screen.getByTestId('icon-unblank').closest('button')!);
         expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ html: expect.stringContaining('songxml content') }));
+        unmount();
+    });
+
+    it('splits verses in cast mode and navigates between sections', async () => {
+        showVersesSeparately = true;
+        const song = { id: 2, title: 'Split', lang: 'en', songxml: '<verse>One</verse><chorus>Two</chorus>' } as any;
+        const { unmount } = render(<PresenterView song={song} />);
+
+        await waitFor(() => expect(songxmlToDivsMock).toHaveBeenCalledWith('<verse>One</verse>', true, '#000000'));
+        expect(screen.getByLabelText('Previous section')).toBeDisabled();
+        expect(screen.getByLabelText('Next section')).not.toBeDisabled();
+
+        fireEvent.click(screen.getByLabelText('Next section'));
+        await waitFor(() => expect(songxmlToDivsMock).toHaveBeenLastCalledWith('<chorus>Two</chorus>', true, '#000000'));
+        expect(screen.getByLabelText('Next section')).toBeDisabled();
+        expect(screen.getByLabelText('Previous section')).not.toBeDisabled();
+
+        const left = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+        Object.defineProperty(left, 'keyCode', { value: 37 });
+        act(() => {
+            document.body.dispatchEvent(left);
+        });
+        expect(left.defaultPrevented).toBe(true);
+        await waitFor(() => expect(songxmlToDivsMock).toHaveBeenLastCalledWith('<verse>One</verse>', true, '#000000'));
+        unmount();
+    });
+
+    it('shows chords in cast presentation only when enabled', async () => {
+        showChordsInPresentation = true;
+        chordColor = '#112233';
+        const song = { id: 3, title: 'Chords', lang: 'en', songxml: '<verse><chord>Am</chord>Hello</verse>' } as any;
+        const { unmount } = render(<PresenterView song={song} />);
+
+        await waitFor(() => expect(songxmlToDivsMock).toHaveBeenCalledWith(song.songxml, false, '#112233'));
+        expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ showChords: true }));
         unmount();
     });
 });

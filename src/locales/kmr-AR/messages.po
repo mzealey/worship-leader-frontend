@@ -366,6 +366,10 @@ msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
 msgid "Paper Size"
 msgstr "قَبارَیا كاخَزِه"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "پِشكِشكْرْن"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "هینا چِ كوم لْه با تَه تۇنَه نَه، لاڤْژَكِه هْلبْژِرَه أوو لْه 'لاڤْژَكِه لْه كومِه زِدَه بْكَه' بْتَپْسینَه دا كۇ یَكِه چِبْكي"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
 
@@ -838,6 +843,10 @@ msgstr "آپپ ژْه نوو ڤَه بار بْكَه"
 msgid "VK"
 msgstr "ڤك"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "بِشان جْدا نیشان بكَه"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "أماْلا تَه"
@@ -1024,6 +1033,10 @@ msgstr "ژْه كومِه دَركَڤَه"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "خَلَتَك روی دا"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "دِ پِشكِشكْرْنِه دِ كوردان خۇیا بكَه"
 
 #: src/i18n/messages.ts
 msgid "Fa"

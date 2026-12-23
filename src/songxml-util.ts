@@ -367,6 +367,19 @@ export function add_chord_zwjs(songxml: string): string {
     );
 }
 
+// Split a song into its top-level verse/chorus/bridge/prechorus sections.
+export function split_songxml_sections(songxml: string | null | undefined): string[] {
+    if (!songxml) return [];
+
+    const sections: string[] = [];
+    const section_re = /<(verse|chorus|bridge|prechorus)\b[^>]*>[\s\S]*?<\/\1>/gi;
+    let match: RegExpExecArray | null;
+    while ((match = section_re.exec(songxml))) {
+        sections.push(match[0]);
+    }
+    return sections;
+}
+
 // Transpose <verse> etc to <div class="verse"> for IE etc
 export function songxml_to_divs(songxml: string | null | undefined, without_chords = false, chord_color?: string): string {
     // Transpose <verse> etc to <div class="verse"> for IE etc

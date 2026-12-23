@@ -30,19 +30,11 @@ const ViewOptionSwitch = ({ setting, label }: { setting: keyof Settings; label: 
     );
 };
 
-interface SongViewOptionsProps {
-    open: boolean;
-    onClose: () => void;
-}
-
-export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
+export function SongViewOptionsContent() {
     const [zoom, setZoom] = useSetting('song-zoom');
     const [chordFontSize, setChordFontSize] = useSetting('chord-font-size');
     const [color, setColor] = useSetting('chord-color');
     const [displayChords] = useSetting('display-chords');
-    const pagePaddingTop = usePagePadding((state) => state.top);
-    const pagePaddingBottom = usePagePadding((state) => state.bottom);
-    const isMobile = useMediaQuery('(max-width: 599.95px)');
 
     const changeZoom = (delta: number) => {
         setZoom(normalize_song_zoom(zoom + delta));
@@ -55,6 +47,90 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
     const resetViewOptions = () => {
         resetSettings(['song-zoom', 'chord-font-size', 'chord-color', 'display-chords', 'show-fingering', 'show-chord-sheet', 'use-h-notation', 'use-solfege']);
     };
+
+    return (
+        <div className="view-options-content">
+            <div className="view-options-field">
+                <span className="view-options-field-label">{t`Song font size`}</span>
+                <div className="view-options-zoom">
+                    <IconButton
+                        onClick={() => changeZoom(-SONG_ZOOM_STEP)}
+                        title={t`Decrease font size`}
+                        aria-label={t`Decrease font size`}
+                        disabled={zoom <= SONG_ZOOM_MIN}
+                    >
+                        <Icon.Remove />
+                    </IconButton>
+                    <span className="view-options-zoom-value" aria-live="polite">
+                        {zoom}%
+                    </span>
+                    <IconButton
+                        onClick={() => changeZoom(SONG_ZOOM_STEP)}
+                        title={t`Increase font size`}
+                        aria-label={t`Increase font size`}
+                        disabled={zoom >= SONG_ZOOM_MAX}
+                    >
+                        <Icon.Add />
+                    </IconButton>
+                </div>
+            </div>
+
+            <div className="view-options-field">
+                <span className="view-options-field-label">{t`Chord font size`}</span>
+                <div className="view-options-zoom">
+                    <IconButton
+                        onClick={() => changeChordFontSize(-CHORD_FONT_SIZE_STEP)}
+                        title={t`Decrease chord font size`}
+                        aria-label={t`Decrease chord font size`}
+                        disabled={chordFontSize <= CHORD_FONT_SIZE_MIN}
+                    >
+                        <Icon.Remove />
+                    </IconButton>
+                    <span className="view-options-zoom-value" aria-live="polite">
+                        {chordFontSize}%
+                    </span>
+                    <IconButton
+                        onClick={() => changeChordFontSize(CHORD_FONT_SIZE_STEP)}
+                        title={t`Increase chord font size`}
+                        aria-label={t`Increase chord font size`}
+                        disabled={chordFontSize >= CHORD_FONT_SIZE_MAX}
+                    >
+                        <Icon.Add />
+                    </IconButton>
+                </div>
+            </div>
+
+            <ViewOptionSwitch setting="display-chords" label={t`Display Chords?`} />
+
+            {displayChords ? (
+                <>
+                    <ViewOptionSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} />
+                    <ViewOptionSwitch setting="show-chord-sheet" label={t`Show all chord fingerings at the top?`} />
+                    <ViewOptionSwitch setting="use-h-notation" label={t`Chords in German/Russian notation (H instead of B)?`} />
+                    <ViewOptionSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} />
+
+                    <div className="view-options-field">
+                        <ChordColorPicker color={color} onChange={setColor} />
+                    </div>
+                </>
+            ) : null}
+
+            <Button variant="outlined" color="primary" fullWidth onClick={resetViewOptions}>
+                {t`Reset to defaults`}
+            </Button>
+        </div>
+    );
+}
+
+interface SongViewOptionsProps {
+    open: boolean;
+    onClose: () => void;
+}
+
+export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
+    const pagePaddingTop = usePagePadding((state) => state.top);
+    const pagePaddingBottom = usePagePadding((state) => state.bottom);
+    const isMobile = useMediaQuery('(max-width: 599.95px)');
 
     const paperStyle = isMobile ? { maxHeight: `calc(70vh - ${pagePaddingBottom}px)` } : { top: pagePaddingTop, bottom: pagePaddingBottom, height: 'auto' };
 
@@ -85,74 +161,7 @@ export function SongViewOptions({ open, onClose }: SongViewOptionsProps) {
             </div>
 
             <div className="song-view-options-content">
-                <div className="view-options-field">
-                    <span className="view-options-field-label">{t`Song font size`}</span>
-                    <div className="view-options-zoom">
-                        <IconButton
-                            onClick={() => changeZoom(-SONG_ZOOM_STEP)}
-                            title={t`Decrease font size`}
-                            aria-label={t`Decrease font size`}
-                            disabled={zoom <= SONG_ZOOM_MIN}
-                        >
-                            <Icon.Remove />
-                        </IconButton>
-                        <span className="view-options-zoom-value" aria-live="polite">
-                            {zoom}%
-                        </span>
-                        <IconButton
-                            onClick={() => changeZoom(SONG_ZOOM_STEP)}
-                            title={t`Increase font size`}
-                            aria-label={t`Increase font size`}
-                            disabled={zoom >= SONG_ZOOM_MAX}
-                        >
-                            <Icon.Add />
-                        </IconButton>
-                    </div>
-                </div>
-
-                <div className="view-options-field">
-                    <span className="view-options-field-label">{t`Chord font size`}</span>
-                    <div className="view-options-zoom">
-                        <IconButton
-                            onClick={() => changeChordFontSize(-CHORD_FONT_SIZE_STEP)}
-                            title={t`Decrease chord font size`}
-                            aria-label={t`Decrease chord font size`}
-                            disabled={chordFontSize <= CHORD_FONT_SIZE_MIN}
-                        >
-                            <Icon.Remove />
-                        </IconButton>
-                        <span className="view-options-zoom-value" aria-live="polite">
-                            {chordFontSize}%
-                        </span>
-                        <IconButton
-                            onClick={() => changeChordFontSize(CHORD_FONT_SIZE_STEP)}
-                            title={t`Increase chord font size`}
-                            aria-label={t`Increase chord font size`}
-                            disabled={chordFontSize >= CHORD_FONT_SIZE_MAX}
-                        >
-                            <Icon.Add />
-                        </IconButton>
-                    </div>
-                </div>
-
-                <ViewOptionSwitch setting="display-chords" label={t`Display Chords?`} />
-
-                {displayChords ? (
-                    <>
-                        <ViewOptionSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} />
-                        <ViewOptionSwitch setting="show-chord-sheet" label={t`Show all chord fingerings at the top?`} />
-                        <ViewOptionSwitch setting="use-h-notation" label={t`Chords in German/Russian notation (H instead of B)?`} />
-                        <ViewOptionSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} />
-
-                        <div className="view-options-field">
-                            <ChordColorPicker color={color} onChange={setColor} />
-                        </div>
-                    </>
-                ) : null}
-
-                <Button variant="outlined" color="primary" fullWidth onClick={resetViewOptions}>
-                    {t`Reset to defaults`}
-                </Button>
+                <SongViewOptionsContent />
             </div>
         </Drawer>
     );

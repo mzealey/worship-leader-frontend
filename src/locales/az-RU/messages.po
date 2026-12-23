@@ -366,6 +366,10 @@ msgstr "Ҝөрүнүш Сечимлəри"
 msgid "Paper Size"
 msgstr "Кағыз форматы"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Тəгдимат"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Һеч бир сијаһыныз јохдур, јаратмаг үчүн маһны сечин вə 'Сијаһыја əлавə ет' дүјмəсини басын"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Ҝөрүнүш сечимлəри"
 
@@ -838,6 +843,10 @@ msgstr "Програмы јенидəн башлат"
 msgid "VK"
 msgstr "ВК"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Бəндлəри ајры ҝөстəр"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Сизин електрон үнваныныз"
@@ -1024,6 +1033,10 @@ msgstr "Сијаһыдан чых"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Бир сəһв олду"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Тəгдиматда аккордлары ҝөстəр"
 
 #: src/i18n/messages.ts
 msgid "Fa"

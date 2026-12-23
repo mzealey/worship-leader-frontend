@@ -366,6 +366,10 @@ msgstr "Көрүү параметрлери"
 msgid "Paper Size"
 msgstr "Кагаздын өлчөмү"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Көрсөтүү"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Сизде азырынча эч кандай жыйнак жок, ырды тандап, жыйнак жаратыш үчүн \"Жыйнакка кошуу\" баскычына басыңыз"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Көрүү параметрлери"
 
@@ -838,6 +843,10 @@ msgstr "Колдонмону кайра жүктөө"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Куплеттерди өзүнчө көрсөтүү"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Сиздин электрондук дарегиңиз"
@@ -1024,6 +1033,10 @@ msgstr "Жыйнактан чыгуу"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Бир нерсе туура эмес кетти"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Көрсөтүүдө аккорддорду көрсөтүү"
 
 #: src/i18n/messages.ts
 msgid "Fa"

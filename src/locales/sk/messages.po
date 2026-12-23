@@ -366,6 +366,10 @@ msgstr "Možnosti zobrazenia"
 msgid "Paper Size"
 msgstr "Veľkosť papiera"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Prezentácia"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Zatiaľ nemáte žiadny zoznam piesní, vyberte pieseň a kliknutím na \"Pridať pieseň do zoznamu\" ho vytvoríte."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Možnosti zobrazenia"
 
@@ -838,6 +843,10 @@ msgstr "Znova načítať aplikáciu"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Zobraziť slohy oddelene"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Vaša e-mailová adresa"
@@ -1024,6 +1033,10 @@ msgstr "Odísť zo zoznamu"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Niečo sa pokazilo"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Zobraziť akordy pri prezentácii"
 
 #: src/i18n/messages.ts
 msgid "Fa"

@@ -1,4 +1,7 @@
 10.2.1 - 22/12/2026
+- Add presentation settings for chords and separate verses
+- Fix side-by-side related songs sometimes not appearing
+- Add view options to the settings page
 - Export and import sets and favourites as JSON
 - Add settings sections and show when the offline database will next update
 - Show a microphone permission message in the tuner instead of treating it as active

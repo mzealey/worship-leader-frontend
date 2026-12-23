@@ -366,6 +366,10 @@ msgstr "كورۋ پارامەترلەرى"
 msgid "Paper Size"
 msgstr "قاعاز ولشەمى"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "كورسەتىلىم"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "سىزدە بىردە-ٴبىر جيناق جوق، ٴاندى تاڭداپ «ٴاندى جيناققا قوسۋ» باسىڭىز"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "كورۋ پارامەترلەرى"
 
@@ -838,6 +843,10 @@ msgstr "قوسىمشانى قايتا جۇكتەۋ"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "شۇماقتاردى بولەك كورسەتۋ"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "ٴسىزدىڭ ەلەكتروندى پوشتاڭىز"
@@ -1024,6 +1033,10 @@ msgstr "جيناقتان شىعۋ"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "ٴبىر نەرسە قاتە بولدى"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "كورسەتىلىمدە اككوردتاردى كورسەتۋ"
 
 #: src/i18n/messages.ts
 msgid "Fa"

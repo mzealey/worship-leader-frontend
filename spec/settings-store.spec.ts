@@ -42,6 +42,8 @@ describe('settings-store', function () {
             expect(settings['observe-copyright']).toBe(false);
             expect(settings['show-fingering']).toBe(true);
             expect(settings['show-chord-sheet']).toBe(false);
+            expect(settings['show-chords-in-presentation']).toBe(false);
+            expect(settings['show-verses-separately']).toBe(false);
             expect(settings['song-zoom']).toBe(140);
             expect(settings['use-h-notation']).toBeUndefined();
             expect(settings['use-solfege']).toBe(false);

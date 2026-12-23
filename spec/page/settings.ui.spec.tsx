@@ -13,6 +13,7 @@ let currentVersion = '1.0';
 let nextUpdateTs: number | null = null;
 let dbChangeSubscribers: (() => void)[] = [];
 let switchDbApiMock: ReturnType<typeof vi.fn>;
+let settingsMock: ReturnType<typeof createSettingsStoreMock>;
 
 describe('PageSettings', () => {
     beforeEach(async () => {
@@ -23,10 +24,11 @@ describe('PageSettings', () => {
         nextUpdateTs = Date.now();
         dbChangeSubscribers = [];
         switchDbApiMock = vi.fn().mockResolvedValue({});
+        settingsMock = createSettingsStoreMock();
 
         vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/globals', () => createGlobalsMock());
-        vi.doMock('../../src/settings-store', () => createSettingsStoreMock());
+        vi.doMock('../../src/settings-store', () => settingsMock);
         vi.doMock('../../src/event-socket', createEventSocketMock);
         vi.doMock('../../src/meta-db', () => ({
             get_meta_db_update_ts: () => Date.now(),
@@ -116,7 +118,15 @@ describe('PageSettings', () => {
 
     it('renders section headings in order', () => {
         renderWithRouter(<PageSettings />);
-        expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['App', 'Languages', 'Display', 'Database', 'App information']);
+        expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual([
+            'App',
+            'Languages',
+            'Display',
+            'View options',
+            'Presentation',
+            'Database',
+            'App information',
+        ]);
     });
 
     it('calculates days until the next update using calendar days', () => {
@@ -171,14 +181,65 @@ describe('PageSettings', () => {
         expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
     });
 
-    it('renders display checkboxes without song view options', () => {
+    it('renders display checkboxes', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getByText('Display Lyrics? (security measure for people in countries where phones may be searched)')).toBeInTheDocument();
         expect(screen.getByText('Hide top button text to make titles wider')).toBeInTheDocument();
-        expect(screen.queryByText('Display Chords?')).toBeNull();
-        expect(screen.queryByText('Show chord fingering for guitar?')).toBeNull();
-        expect(screen.queryByText('Chords in Solfège (do re mi)?')).toBeNull();
         expect(screen.getByText('Do side-by-side display of translated songs')).toBeInTheDocument();
+    });
+
+    it('renders and updates presentation settings', () => {
+        renderWithRouter(<PageSettings />);
+
+        const showChords = screen.getByRole('switch', { name: 'Show chords in presentation' });
+        const showVerses = screen.getByRole('switch', { name: 'Show verses separately' });
+        expect(showChords).toBeInTheDocument();
+        expect(showVerses).toBeInTheDocument();
+
+        fireEvent.click(showChords);
+        expect(settingsMock.settingSetters['show-chords-in-presentation']).toHaveBeenCalledWith(true);
+
+        fireEvent.click(showVerses);
+        expect(settingsMock.settingSetters['show-verses-separately']).toHaveBeenCalledWith(true);
+    });
+
+    it('renders and updates song view options', () => {
+        renderWithRouter(<PageSettings />);
+
+        expect(screen.getByText('Song font size')).toBeInTheDocument();
+        expect(screen.getByText('140%')).toBeInTheDocument();
+        expect(screen.getByText('Chord font size')).toBeInTheDocument();
+        expect(screen.getByText('100%')).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeInTheDocument();
+        expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
+        expect(settingsMock.settingSetters['song-zoom']).toHaveBeenCalledWith(150);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Increase chord font size' }));
+        expect(settingsMock.settingSetters['chord-font-size']).toHaveBeenCalledWith(110);
+
+        fireEvent.click(screen.getByRole('switch', { name: 'Display Chords?' }));
+        expect(settingsMock.settingSetters['display-chords']).toHaveBeenCalledWith(false);
+
+        fireEvent.click(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' }));
+        expect(settingsMock.settingSetters['use-solfege']).toHaveBeenCalledWith(true);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
+        expect(settingsMock.resetSettings).toHaveBeenCalledWith([
+            'song-zoom',
+            'chord-font-size',
+            'chord-color',
+            'display-chords',
+            'show-fingering',
+            'show-chord-sheet',
+            'use-h-notation',
+            'use-solfege',
+        ]);
     });
 
     it('renders contact button in topbar', () => {
@@ -202,8 +263,8 @@ describe('PageSettings', () => {
 
         expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
         expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
-        expect(screen.queryByRole('group', { name: 'Song font size' })).toBeNull();
-        expect(screen.queryByText(/Chord colour/)).toBeNull();
+        expect(screen.getByText('Song font size')).toBeInTheDocument();
+        expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
     });
 
     it('updates theme and switches from the settings controls', () => {

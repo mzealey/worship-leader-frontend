@@ -399,6 +399,16 @@ describe('PageSongInfo extended', () => {
         document.body.innerHTML = '';
     });
 
+    it('keeps related songs that resolve just after the song is set', async () => {
+        renderPage({ set_id: 7 });
+        await waitFor(() => expect(getSongsMock).toHaveBeenCalledWith([2, 3]));
+        resolveDefaultGetSongs!([
+            { id: 2, title: 'Turkish', lang: 'tr', is_original: 0 },
+            { id: 3, title: 'Original', lang: 'en', is_original: 1 },
+        ]);
+        await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-related', '3,2'));
+    });
+
     it('loads the song, related songs, sidebar and print title', async () => {
         renderPage({ set_id: 7 });
         await waitForSongLoaded();

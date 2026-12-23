@@ -238,7 +238,6 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
         (newSong?: Song | null) => {
             console.log('new_song', newSong);
             setTranspose(undefined);
-            setRelatedSongs([]);
             update_set_switcher(newSong ?? undefined);
 
             if (newSong) setTranspose(new TransposeDetails(newSong, set_id));
@@ -258,6 +257,7 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
             song_feedback('view', song_id);
             if (in_presentation_ref.current) song_feedback('present', song_id);
             setSong(song || undefined);
+            setRelatedSongs([]);
 
             scroll_to(document.documentElement, 0, 500);
             if (presentation_area_ref.current) scroll_to(presentation_area_ref.current, 0, 500); // for presentation mode

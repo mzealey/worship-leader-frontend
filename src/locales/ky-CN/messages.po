@@ -366,6 +366,10 @@ msgstr "كورۉۉ پارامەترلەرى"
 msgid "Paper Size"
 msgstr "قاعازدىن ۅلچۅمۉ"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "كۅرسۅتۉۉ"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "سىزدە ازىرىنچا ەچ قانداي جىيناق جوق، ىردى تانداپ، جىيناق جاراتىش ۉچۉن \"جىيناققا قوشۇۇ\" باسقىچىنا باسىڭىز"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "كورۉۉ پارامەترلەرى"
 
@@ -838,6 +843,10 @@ msgstr "تىركەمەنى قايرا جۉكتۅۅ"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "كوپلەتتەردى ۅزۉنچۅ كۅرسۅتۉۉ"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "سىزدىن ەلەكتروندۇق دارەگىڭىز"
@@ -1024,6 +1033,10 @@ msgstr "جىيناقتان چىعۇۇ"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "بئر نەرسە قاتا كەتتى"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "كۅرسۅتۉۉدۅ اققورددور كۅرسۅتۉۉ"
 
 #: src/i18n/messages.ts
 msgid "Fa"

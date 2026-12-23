@@ -1,12 +1,13 @@
 import { IconButton } from '@mui/material';
 import clsx from 'clsx';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PresentationCommon } from '../dual-present';
 import { get_presentation, useCast } from '../dual-present';
 import { persistentStorage } from '../persistent-storage.es5';
 import { on_resize } from '../resize-watcher';
+import { useSetting } from '../settings-store';
 import type { Song } from '../song';
-import { songxml_to_divs } from '../songxml-util';
+import { songxml_to_divs, split_songxml_sections } from '../songxml-util';
 import { is_rtl, is_vertical_lang } from '../util';
 import * as Icon from './icons';
 
@@ -23,6 +24,20 @@ interface PresenterViewElementProps {
 const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps) => {
     const [zoom, setZoom] = useState<number>(() => persistentStorage.getObj<number>('dual-zoom', 0));
     const [blanked, setBlanked] = useState<boolean>(false);
+    const [show_verses_separately] = useSetting('show-verses-separately');
+    const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
+    const [display_chords] = useSetting('display-chords');
+    const [chord_color] = useSetting('chord-color');
+    const [section_index, setSectionIndex] = useState<number>(0);
+
+    const sections = useMemo(() => (song && show_verses_separately ? split_songxml_sections(song.songxml) : []), [song, show_verses_separately]);
+    const active_section_index = sections.length ? Math.min(section_index, sections.length - 1) : 0;
+    const songxml = sections.length > 1 ? sections[active_section_index] : song?.songxml;
+    const show_chords = !!(display_chords && show_chords_in_presentation && songxml && /<chord>/i.test(songxml));
+
+    useEffect(() => {
+        setSectionIndex(0);
+    }, [song?.id, song?.songxml, show_verses_separately]);
 
     const containerRef = useRef<HTMLDivElement>(null);
     const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -152,13 +167,14 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
 
         let html = '';
         if (!blanked) {
-            const content = songxml_to_divs(song.songxml, true, undefined);
+            const content = songxml_to_divs(songxml, !show_chords, chord_color);
             html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}">${content}</div>`;
         }
         sendMessageAllDisplays({
             scrollX: 0,
             scrollY: 0,
             html,
+            showChords: show_chords,
             vertical: isVertical(),
             zoom: zoom,
         });
@@ -169,7 +185,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             containerRef.current.scrollLeft = 0;
         }
         updatePresentationViewSize();
-    }, [song, blanked, zoom, isVertical, sendMessageAllDisplays, updatePresentationViewSize]);
+    }, [song, songxml, blanked, show_chords, chord_color, zoom, isVertical, sendMessageAllDisplays, updatePresentationViewSize]);
 
     const setIframe = useCallback(
         (e: HTMLIFrameElement | null) => {
@@ -217,6 +233,28 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         updateSong();
     }, [song, updateSong]);
 
+    useEffect(() => {
+        if (!show_verses_separately || sections.length <= 1) return;
+
+        const handler = (e: KeyboardEvent) => {
+            if (e.altKey) return;
+            const target = e.target as HTMLElement | null;
+            if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.hasAttribute('contenteditable'))) return;
+
+            if (e.keyCode === 37 && active_section_index > 0) {
+                e.preventDefault();
+                e.stopPropagation();
+                setSectionIndex(active_section_index - 1);
+            } else if (e.keyCode === 39 && active_section_index < sections.length - 1) {
+                e.preventDefault();
+                e.stopPropagation();
+                setSectionIndex(active_section_index + 1);
+            }
+        };
+        window.addEventListener('keydown', handler, true);
+        return () => window.removeEventListener('keydown', handler, true);
+    }, [show_verses_separately, sections.length, active_section_index]);
+
     const scrollUp = () => scrollDelta(0, -200);
     const scrollDown = () => scrollDelta(0, 200);
     const scrollLeft = () => scrollDelta(-200, 0);
@@ -249,6 +287,26 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             </div>
 
             <div>
+                {show_verses_separately && sections.length > 1 ? (
+                    <>
+                        <IconButton
+                            onClick={() => setSectionIndex(active_section_index - 1)}
+                            disabled={active_section_index <= 0}
+                            aria-label="Previous section"
+                            title="Previous section"
+                        >
+                            <Icon.Prev />
+                        </IconButton>
+                        <IconButton
+                            onClick={() => setSectionIndex(active_section_index + 1)}
+                            disabled={active_section_index >= sections.length - 1}
+                            aria-label="Next section"
+                            title="Next section"
+                        >
+                            <Icon.Next />
+                        </IconButton>
+                    </>
+                ) : null}
                 {vertical ? (
                     <IconButton onClick={scrollLeft} aria-label="Scroll left" title="Scroll left">
                         <Icon.ScrollLeft />

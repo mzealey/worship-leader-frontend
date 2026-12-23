@@ -366,6 +366,10 @@ msgstr "Харагдах сонголт"
 msgid "Paper Size"
 msgstr "Цаасны хэмжээ"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Үзүүлэх"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Танд одоогоор багц байхгүй байна. Дуу сонгоод \"Багцад нэмэх\" товчийг дарж багц үүсгэнэ үү."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Харагдах сонголт"
 
@@ -838,6 +843,10 @@ msgstr "Аппыг дахин ачаалах"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Шүлгийг тусад нь харуулах"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Таны цахим хаяг"
@@ -1024,6 +1033,10 @@ msgstr "Багцаас гарах"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Алдаа гарлаа"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Үзүүлэхэд аккордыг харуулах"
 
 #: src/i18n/messages.ts
 msgid "Fa"

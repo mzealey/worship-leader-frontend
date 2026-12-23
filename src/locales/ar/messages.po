@@ -366,6 +366,10 @@ msgstr "خيارات العرض"
 msgid "Paper Size"
 msgstr "حجم الورق"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "العرض"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "ليس لديك أي مجموعات بعد، اختر ترنيمة وانقر على 'إضافة ترنيمة إلى المجموعة' لإنشاء واحدة"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "خيارات العرض"
 
@@ -838,6 +843,10 @@ msgstr "إعادة تحميل التطبيق"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "إظهار المقاطع بشكل منفصل"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "بريدك الإلكتروني"
@@ -1024,6 +1033,10 @@ msgstr "خروج من المجموعة"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "حدث خطأ ما"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "إظهار الكوردات في العرض"
 
 #: src/i18n/messages.ts
 msgid "Fa"

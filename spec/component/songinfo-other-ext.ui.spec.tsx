@@ -22,6 +22,8 @@ let dbChangeCallback: (() => void) | undefined;
 let dbChangeUnsubscribe: ReturnType<typeof vi.fn>;
 let sideBySide = false;
 let observeCopyright = false;
+let showChordsInPresentation = false;
+let showVersesSeparately = false;
 let canDoWorker = true;
 let isRtl = false;
 let isVertical = false;
@@ -71,6 +73,8 @@ async function loadOther() {
     dbChangeUnsubscribe = vi.fn();
     sideBySide = false;
     observeCopyright = false;
+    showChordsInPresentation = false;
+    showVersesSeparately = false;
     canDoWorker = true;
     isRtl = false;
     isVertical = false;
@@ -98,6 +102,8 @@ async function loadOther() {
         useSetting: (key: string) => {
             if (key === 'sidebyside') return [sideBySide, vi.fn()];
             if (key === 'observe-copyright') return [observeCopyright, vi.fn()];
+            if (key === 'show-chords-in-presentation') return [showChordsInPresentation, vi.fn()];
+            if (key === 'show-verses-separately') return [showVersesSeparately, vi.fn()];
             return [false, vi.fn()];
         },
     }));
@@ -231,6 +237,7 @@ async function loadOther() {
             <div
                 data-testid="songxml"
                 data-song={song?.id ?? ''}
+                data-songxml={song?.songxml ?? ''}
                 data-transpose={transpose ? '1' : '0'}
                 data-printing={is_printing ? '1' : '0'}
                 data-no-chords={no_chords ? '1' : '0'}
@@ -521,6 +528,72 @@ describe('songinfo-other extended', () => {
             expect(screen.queryByText('Show Sheet Music')).toBeNull();
             expect(screen.queryByTestId('songxml')).toBeNull();
             expect(screen.queryByTestId('sheet-music')).toBeNull();
+        });
+
+        it('shows chords in presentation only when the setting is enabled', () => {
+            const first = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            expect(screen.getByTestId('songxml')).toHaveAttribute('data-no-chords', '1');
+            first.unmount();
+
+            showChordsInPresentation = true;
+            renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            expect(screen.getByTestId('songxml')).toHaveAttribute('data-no-chords', '0');
+        });
+
+        it('shows verses separately in presentation and navigates between them', () => {
+            showVersesSeparately = true;
+            const song = {
+                ...mockSong,
+                songxml: '<verse>First</verse><chorus>Second</chorus><verse>Third</verse>',
+            };
+            renderWithProviders(<SongsDisplay song={song} in_presentation update_item_refs={vi.fn()} />);
+
+            const getSongXML = () => screen.getByTestId('songxml');
+            expect(getSongXML()).toHaveAttribute('data-songxml', '<verse>First</verse>');
+            expect(screen.queryByLabelText('Previous')).toBeNull();
+
+            fireEvent.click(screen.getByLabelText('Next'));
+            expect(getSongXML()).toHaveAttribute('data-songxml', '<chorus>Second</chorus>');
+            expect(screen.getByLabelText('Previous')).toBeInTheDocument();
+
+            fireEvent.click(screen.getByLabelText('Previous'));
+            expect(getSongXML()).toHaveAttribute('data-songxml', '<verse>First</verse>');
+
+            const right = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+            Object.defineProperty(right, 'keyCode', { value: 39 });
+            act(() => {
+                document.body.dispatchEvent(right);
+            });
+            expect(right.defaultPrevented).toBe(true);
+            expect(getSongXML()).toHaveAttribute('data-songxml', '<chorus>Second</chorus>');
+
+            const rightAgain = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+            Object.defineProperty(rightAgain, 'keyCode', { value: 39 });
+            act(() => {
+                document.body.dispatchEvent(rightAgain);
+            });
+            expect(getSongXML()).toHaveAttribute('data-songxml', '<verse>Third</verse>');
+            expect(screen.queryByLabelText('Next')).toBeNull();
+
+            const left = new KeyboardEvent('keydown', { bubbles: true, cancelable: true });
+            Object.defineProperty(left, 'keyCode', { value: 37 });
+            act(() => {
+                document.body.dispatchEvent(left);
+            });
+            expect(left.defaultPrevented).toBe(true);
+            expect(getSongXML()).toHaveAttribute('data-songxml', '<chorus>Second</chorus>');
+        });
+
+        it('keeps the whole song when separate verses are disabled or not presenting', () => {
+            showVersesSeparately = true;
+            const song = { ...mockSong, songxml: '<verse>First</verse><chorus>Second</chorus>' };
+            const normal = renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
+            expect(screen.getByTestId('songxml')).toHaveAttribute('data-songxml', '<verse>First</verse><chorus>Second</chorus>');
+            normal.unmount();
+
+            showVersesSeparately = false;
+            renderWithProviders(<SongsDisplay song={song} in_presentation update_item_refs={vi.fn()} />);
+            expect(screen.getByTestId('songxml')).toHaveAttribute('data-songxml', '<verse>First</verse><chorus>Second</chorus>');
         });
 
         it('runs presentation mode controls and mouse hiding', async () => {

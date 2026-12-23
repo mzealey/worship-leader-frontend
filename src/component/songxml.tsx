@@ -44,6 +44,7 @@ interface SongXMLContentProps {
     isRtlSong: boolean;
     showFingering: boolean;
     showChords: boolean;
+    showChordsInPresentation: boolean;
     inPresentation: boolean | undefined;
     settingZoom: number;
     chordFontSize: number;
@@ -58,6 +59,7 @@ const SongXMLContent = memo(function SongXMLContent({
     isRtlSong,
     showFingering,
     showChords,
+    showChordsInPresentation,
     inPresentation,
     settingZoom,
     chordFontSize,
@@ -78,6 +80,7 @@ const SongXMLContent = memo(function SongXMLContent({
                     inPresentation && (is_vertical_lang(songLang) ? 'presentationVertLang' : 'presentationNormalLang'),
                     showFingering && 'setting-show-fingering',
                     showChords && 'showchords',
+                    inPresentation && showChords && showChordsInPresentation && 'presentation-show-chords',
 
                     // Set the vertical-lr class if mongolian (traditional) and is the song block
                     is_vertical_lang(songLang) && 'vertical-lr vertical-lr-scroll',
@@ -104,6 +107,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const [display_chords] = useSetting('display-chords');
     const [show_fingering] = useSetting('show-fingering');
     const [show_chord_sheet] = useSetting('show-chord-sheet');
+    const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
     const [setting_zoom] = useSetting('song-zoom');
     const [chord_font_size] = useSetting('chord-font-size');
     const [chord_color] = useSetting('chord-color');
@@ -340,6 +344,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
                 isRtlSong={is_rtl_song}
                 showFingering={show_fingering}
                 showChords={show_chords}
+                showChordsInPresentation={show_chords_in_presentation}
                 inPresentation={in_presentation}
                 settingZoom={setting_zoom}
                 chordFontSize={chord_font_size}

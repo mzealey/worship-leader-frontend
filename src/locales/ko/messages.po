@@ -366,6 +366,10 @@ msgstr "보기 옵션"
 msgid "Paper Size"
 msgstr "용지 크기"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "프레젠테이션"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "아직 세트가 없습니다. 찬양을 선택하고 '세트에 찬양 추가'를 클릭하여 만드세요"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "보기 옵션"
 
@@ -838,6 +843,10 @@ msgstr "앱 새로고침"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "절을 따로 표시"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "이메일 주소"
@@ -1024,6 +1033,10 @@ msgstr "세트 나가기"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "문제가 발생했습니다"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "프레젠테이션에서 코드 표시"
 
 #: src/i18n/messages.ts
 msgid "Fa"

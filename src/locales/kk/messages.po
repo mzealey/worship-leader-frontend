@@ -366,6 +366,10 @@ msgstr "Көру параметрлері"
 msgid "Paper Size"
 msgstr "Парақша форматы"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Көрсетілім"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Сізде бірде-бір жинақ жоқ, әнді таңдап «Әнді жинаққа қосу» басыңыз"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Көру параметрлері"
 
@@ -838,6 +843,10 @@ msgstr "Қосымшаны қайта жүктеу"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Шумақтарды бөлек көрсету"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Электрондық пошта мекенжайыңыз"
@@ -1024,6 +1033,10 @@ msgstr "Жинақтан шығу"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Бірдеңе дұрыс болмады"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Көрсетілімде аккордтарды көрсету"
 
 #: src/i18n/messages.ts
 msgid "Fa"

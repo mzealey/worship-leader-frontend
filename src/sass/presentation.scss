@@ -5,10 +5,12 @@
         color: white;
     }
 
-    .chord,
-    .gapfill,
-    .chordsonly {
-        display: none !important;
+    .presentation:not(.presentation-show-chords) {
+        .chord,
+        .gapfill,
+        .chordsonly {
+            display: none !important;
+        }
     }
 
     .show-score {

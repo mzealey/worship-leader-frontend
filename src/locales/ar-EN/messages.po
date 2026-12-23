@@ -366,6 +366,10 @@ msgstr "kẖyạrạt ạlʿrḍ"
 msgid "Paper Size"
 msgstr "ḥjm ạlwrq"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "ạlʿrḍ"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "lys ldyk ạ̉y mjmwʿạt bʿd, ạkẖtr trnymẗ wạnqr ʿly̱ 'ạ̹ḍạfẗ trnymẗ ạ̹ly̱ ạlmjmwʿẗ' lạ̹nsẖạʾ wạḥdẗ"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "kẖyạrạt ạlʿrḍ"
 
@@ -838,6 +843,10 @@ msgstr "ạ̹ʿạdẗ tḥmyl ạltṭbyq"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "ạ̹ẓhạr ạlmqạṭʿ bshkl mnfṣl"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "brydk ạlạlktrwny"
@@ -1024,6 +1033,10 @@ msgstr "kẖrwj mn ạlmjmwʿẗ"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "ḥdtẖ kẖṭạ̉ mạ"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "ạ̹ẓhạr ạlkwrdạt fy ạlʿrḍ"
 
 #: src/i18n/messages.ts
 msgid "Fa"

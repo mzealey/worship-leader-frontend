@@ -59,8 +59,10 @@ export interface Settings {
     'hide-toolbar-btn': boolean;
     'observe-copyright': boolean;
     'show-chord-sheet': boolean;
+    'show-chords-in-presentation': boolean;
     'show-fingering': boolean;
     'show-key-in-list'?: boolean;
+    'show-verses-separately': boolean;
     'song-zoom': number;
     'use-h-notation'?: boolean;
     'use-solfege': boolean;
@@ -78,7 +80,9 @@ const default_settings: Settings = {
     'hide-toolbar-btn': false,
     'observe-copyright': BUILD_TYPE == 'www' ? false : true,
     'show-chord-sheet': false,
+    'show-chords-in-presentation': false,
     'show-fingering': true,
+    'show-verses-separately': false,
     'song-zoom': SONG_ZOOM_DEFAULT,
     'use-h-notation': undefined,
     'use-solfege': false,
@@ -201,7 +205,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 2,
+            version: 3,
             migrate: (persistedState: unknown) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;

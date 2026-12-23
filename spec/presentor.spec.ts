@@ -85,6 +85,14 @@ describe('presentor screen', () => {
         expect(songxml.className).toContain('zoom-2');
         expect(scrollTo).not.toHaveBeenCalled();
 
+        window.dispatchEvent(new MessageEvent('message', { data: JSON.stringify({ showChords: true }) }));
+        expect(songxml.classList.contains('showchords')).toBe(true);
+        expect(document.documentElement.classList.contains('presentation-show-chords')).toBe(true);
+
+        window.dispatchEvent(new MessageEvent('message', { data: JSON.stringify({ showChords: false }) }));
+        expect(songxml.classList.contains('showchords')).toBe(false);
+        expect(document.documentElement.classList.contains('presentation-show-chords')).toBe(false);
+
         vi.advanceTimersByTime(100);
         expect(postMessage).toHaveBeenCalledWith(JSON.stringify({ width: 10000, height: 500 }), '*');
     });

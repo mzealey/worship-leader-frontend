@@ -14,6 +14,7 @@ import {
     render_chord,
     songxml_to_divs,
     split_songxml_chords,
+    split_songxml_sections,
 } from '../src/songxml-util';
 
 describe('songxml', function () {
@@ -297,6 +298,24 @@ describe('songxml', function () {
         it('trims whitespace from chords', function () {
             const result = split_songxml_chords('<verse><chord>  Am  G  </chord>Test</verse>');
             expect(result).toBe('<verse><chord>Am</chord><chord>G</chord>Test</verse>');
+        });
+    });
+
+    describe('split_songxml_sections', function () {
+        it('splits each top-level section', function () {
+            const songxml = '<verse>V1<br />line</verse> <chorus>C1</chorus><bridge>B1</bridge><prechorus>P1</prechorus>';
+            expect(split_songxml_sections(songxml)).toEqual([
+                '<verse>V1<br />line</verse>',
+                '<chorus>C1</chorus>',
+                '<bridge>B1</bridge>',
+                '<prechorus>P1</prechorus>',
+            ]);
+        });
+
+        it('returns no sections for empty or sectionless xml', function () {
+            expect(split_songxml_sections('')).toEqual([]);
+            expect(split_songxml_sections(null)).toEqual([]);
+            expect(split_songxml_sections('plain text')).toEqual([]);
         });
     });
 

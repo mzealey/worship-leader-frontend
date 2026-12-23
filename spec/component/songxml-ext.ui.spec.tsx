@@ -38,6 +38,7 @@ async function loadDisplay() {
     vi.clearAllMocks();
     settings = {
         'display-chords': true,
+        'show-chords-in-presentation': false,
         'show-fingering': true,
         'song-zoom': 140,
         'chord-color': '#ff0000',
@@ -298,7 +299,12 @@ describe('SongXMLDisplay extended', () => {
         const { container } = renderWithProviders(<SongXMLDisplay song={baseSong} in_presentation />);
         const songxml = container.querySelector('.songxml') as HTMLElement;
         expect(songxml).toHaveClass('presentationNormalLang');
+        expect(songxml).not.toHaveClass('presentation-show-chords');
         expect(songxml.style.fontSize).toBe('');
+
+        settings['show-chords-in-presentation'] = true;
+        const presentation = renderWithProviders(<SongXMLDisplay song={baseSong} in_presentation />);
+        expect(presentation.container.querySelector('.songxml')).toHaveClass('presentation-show-chords');
 
         const normal = renderWithProviders(<SongXMLDisplay song={baseSong} />);
         const normalSongxml = normal.container.querySelector('.songxml') as HTMLElement;

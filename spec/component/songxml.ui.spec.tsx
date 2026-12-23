@@ -126,6 +126,53 @@ describe('SongXMLDisplay', () => {
         expect(el).toBeInTheDocument();
     });
 
+    it('marks presentation chords as visible only when enabled', async () => {
+        vi.resetModules();
+        vi.clearAllMocks();
+        vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('../../src/settings-store', () => ({
+            useSetting: (setting: string) => {
+                const defaults: Record<string, any> = {
+                    'display-chords': true,
+                    'show-chords-in-presentation': true,
+                    'show-fingering': false,
+                    'song-zoom': 140,
+                    'chord-font-size': 100,
+                    'chord-color': '#000000',
+                    'observe-copyright': false,
+                };
+                return [defaults[setting], vi.fn()];
+            },
+        }));
+        vi.doMock('../../src/songxml-util', () => ({
+            songxml_to_divs: vi.fn().mockReturnValue('<div class="verse">Amazing grace</div>'),
+            format_html_chords: vi.fn(),
+        }));
+        vi.doMock('../../src/transpose', () => ({
+            Transpose: class {
+                getNewChord(chord: string) {
+                    return chord;
+                }
+            },
+        }));
+        vi.doMock('../../src/solfege-util', () => ({ maybe_convert_solfege: (s: string) => s }));
+        vi.doMock('../../src/util', () => ({
+            is_rtl: () => false,
+            is_vertical_lang: () => false,
+        }));
+        vi.doMock('../../src/resize-watcher', () => ({
+            on_resize: vi.fn(() => ({ unsubscribe: vi.fn() })),
+        }));
+        vi.doMock('../../src/component/chordpopup', () => ({
+            ChordPopup: () => <div data-testid="chord-popup" />,
+        }));
+
+        const mod = await import('../../src/component/songxml');
+        const PresentationDisplay = mod.SongXMLDisplay;
+        render(<PresentationDisplay song={mockSong} in_presentation />);
+        expect(document.querySelector('.songxml')).toHaveClass('presentation', 'showchords', 'presentation-show-chords');
+    });
+
     it('renders copyright restricted message when observe_copyright is true', async () => {
         vi.resetModules();
         vi.clearAllMocks();

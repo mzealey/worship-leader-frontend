@@ -366,6 +366,10 @@ msgstr "Vebijarkên Dîmendê"
 msgid "Paper Size"
 msgstr "Qebareya Kaxezê"
 
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Pêşkêşkirin"
+
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
 msgid "Include Index of Translation Source Songs"
@@ -474,6 +478,7 @@ msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to
 msgstr "Hîna komeke te tune, lavijekê hilbijêre û li 'Lavijekê li Komê Zêde Bike' bitepisîne da ku yekê çêbikî"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "View options"
 msgstr "Vebijarkên dîmendê"
 
@@ -838,6 +843,10 @@ msgstr "Appê Ji Nû Ve Bar Bike"
 msgid "VK"
 msgstr "VK"
 
+#: src/page/settings.tsx
+msgid "Show verses separately"
+msgstr "Beşan cuda xuya bike"
+
 #: src/page/edit.tsx
 msgid "Your Email Address"
 msgstr "Emaila te"
@@ -1024,6 +1033,10 @@ msgstr "Ji Komê Derkeve"
 #: src/component/error-boundary.tsx
 msgid "Something Went Wrong"
 msgstr "Tiştek Çewt Çû"
+
+#: src/page/settings.tsx
+msgid "Show chords in presentation"
+msgstr "Di pêşkêşkirinê de kordan xuya bike"
 
 #: src/i18n/messages.ts
 msgid "Fa"
