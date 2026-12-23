@@ -159,7 +159,7 @@ function DatabaseAutoUpdateInfo({ next_update_ts }: { next_update_ts: number | n
     let text: string;
     if (days <= 0) text = t`The database automatically updates every 7 days when you open the app. The next update will be due today`;
     else if (days === 1) text = t`The database automatically updates every 7 days when you open the app. The next update will be due tomorrow`;
-    else text = t`The database automatically updates every 7 days when you open the app. The next update will be due in ${days} days`;
+    else text = t`The database automatically updates every 7 days when you open the app. The next automatic update will be in ${days} days`;
     return (
         <Typography component="p" variant="body2" color="text.secondary" className="settings-db-update-info">
             {text}

@@ -33,7 +33,7 @@ function MenuButton({ children }: MenuButtonProps) {
     // outside of this so we don't have to keep it mounted all the time
     return (
         <Fragment>
-            <IconButton onClick={on_click} onPointerEnter={prefetch} onFocus={prefetch} aria-label="Menu" title="Menu">
+            <IconButton onClick={on_click} onPointerEnter={prefetch} onFocus={prefetch} aria-label={t`Menu`} title={t`Menu`}>
                 <Icon.Menu />
             </IconButton>
 

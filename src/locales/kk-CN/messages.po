@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "كورۋ پارامەترلەرىن جابۋ"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "كەلەسى بولىم"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنان جيناق"
@@ -60,6 +64,10 @@ msgstr "Whatsapp"
 msgid "Title, Backwards"
 msgstr "اتاۋى، كەرى رەتپەن"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "جوعارى سىرعىتۋ"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تىلدى اۋىستىرۋ مۇمكىن بولمادى - عالامتورعا قوسىلماعان بولۋىڭىز مۇمكىن؟"
@@ -75,6 +83,10 @@ msgstr "اۋدارىلعان اندەردى قاتار كورسەتۋ كەرەك
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "دەرەكقور جاڭارتىلدى"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "جۇلدىز"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "ٴان قولجەتىمسىز - قايتا سىناپ كورۋ ٴۇشى�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "وكىنىشكە قاراي، اۆتورلىق قۇقىق سەبەبىمەن بۇل ٴان كورسەتىلە المايدى"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "ەكراندى كورسەتۋ"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(ٴتۇپنۇسقا)"
 msgid "Copied"
 msgstr "كوشىرىلدى"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "وڭعا سىرعىتۋ"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "قوسىلعان كۇنىنە بايلانىستى سۇرىپتاۋ"
@@ -197,6 +217,10 @@ msgstr "قوسىمشانى قولدانۋ كەزىندە ەكراننىڭ جار
 msgid "Increase font size"
 msgstr "ٴارىپ ولشەمىن ۇلكەيتۋ"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "جىلجىتۋ"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "اندەردى اۋىستىرۋ"
@@ -204,6 +228,10 @@ msgstr "اندەردى اۋىستىرۋ"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "ميكروفون رۇقساتى كۇتىلۋدە..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "جاقىنداتۋ"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "بارلىق {count} اۋدارمانى كورسەتۋ"
 msgid "Clear text"
 msgstr "ٴماتىندى تازالاۋ"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "دەرەكقور قوسىمشانى اشقانىڭىزدا ٴاربىر 7 كۇندە اۆتوماتتى تۇردە جاڭارتىلادى. كەلەسى اۆتوماتتىق جاڭارتىم {days} كۇندەن كەيىن بولادى"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "بارلىق اككوردتاردىڭ بارماقپەن باسۋىن ج
 msgid "Language to use for text in the songbook"
 msgstr "ٴان كىتابىنداعى ٴماتىن ٴۇشىن قولدانىلاتىن تىل"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "الىستاتۋ"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "كورۋ پارامەترلەرى"
@@ -371,6 +407,10 @@ msgstr "قاعاز ولشەمى"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "كورسەتىلىم"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "الدىڭعى بولىم"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "ەتالوندىق دىبىس بيىكتىگى"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "جەرگىلىكتى قوسىمشا بار"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "سولعا سىرعىتۋ"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "كورسەتىلىمنەن شىعۋ"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "ٴسوزى مەن ٴانى"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "ٴوتىنىش، تومەندەگى ٴاندى تۇزەتىڭىز نەمەسە ٴوزىڭىز جازعان اندى قوسىپ، «ٴاندى كىرگىزۋ» باتىرماسىن باسىڭىز. ەگەر سىزدە MP3 فايلدار بولسا، ولاردى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> مەكەنجايىنا جىبەرىڭىز."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "باستى بەت"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "قوسىمشا تۋرالى مالىمەت"
@@ -470,6 +522,12 @@ msgstr "كوشىرمەسىن ٴبولىسۋ"
 msgid "Live Set"
 msgstr "تىكەلەي جيناق"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "كىدىرتۋ"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "اككورد ٴارىپ ولشەمىن ۇلكەيتۋ"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "دەرەكقور"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "ەكراندى جاسىرۋ"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "كۇيگە كەلتىرگىشكە ميكروفون مەن دىبىستى
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "ورنالاستىرعان"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "دەرەكقور قوسىمشانى اشقانىڭىزدا ٴاربىر 7 كۇندە اۆتوماتتى تۇردە جاڭارتىلادى. كەلەسى جاڭارتىم {days} كۇندەن كەيىن"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "شۇماقتاردى بولەك كورسەتۋ"
 msgid "Your Email Address"
 msgstr "ٴسىزدىڭ ەلەكتروندى پوشتاڭىز"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "ويناتۋ"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "كۇيگە كەلتىرگىشتى باستاۋ"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "جيناقتار مەن تاڭداۋلىلاردى شىعارۋ"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "تومەن سىرعىتۋ"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "البوم"
 msgid "Choose Language"
 msgstr "تىلدى تاڭداۋ"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "جۇلدىزدار"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "ىزدەۋ تالدامالارىن كوبىرەك كورسەتۋ"
@@ -1098,6 +1169,7 @@ msgstr "تىكەلەي جيناقتى ٴبولىسۋ"
 msgid "Increase reference pitch"
 msgstr "ەتالوندىق دىبىس بيىكتىگىن جوعارىلاتۋ"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "اسپاپ"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "لا"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "مازىر"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

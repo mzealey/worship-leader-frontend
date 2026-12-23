@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "إغلاق خيارات العرض"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "المقطع التالي"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "مجموعة من تطبيق قائد التسبيح"
@@ -60,6 +64,10 @@ msgstr "واتساب"
 msgid "Title, Backwards"
 msgstr "العنوان، عكسياً"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "التمرير لأعلى"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بالإنترنت؟"
@@ -75,6 +83,10 @@ msgstr "عرض الترانيم المترجمة جنباً إلى جنب"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "تم تحديث قاعدة البيانات"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "نجمة"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "الترنيمة غير متاحة - اتصل بالإنترنت للم�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "للأسف، لا يمكن عرض هذه الترنيمة لأسباب تتعلق بحقوق النشر"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "إظهار الشاشة"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(الأصلي)"
 msgid "Copied"
 msgstr "تم النسخ"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "التمرير لليمين"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "المضافة حديثاً"
@@ -197,6 +217,10 @@ msgstr "لا تسمح بإطفاء الشاشة أثناء استخدام الب
 msgid "Increase font size"
 msgstr "زيادة حجم الخط"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "الانتقال"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "تبديل الترانيم"
@@ -204,6 +228,10 @@ msgstr "تبديل الترانيم"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "في انتظار إذن الميكروفون..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "تكبير"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "عرض جميع الترجمات ({count})"
 msgid "Clear text"
 msgstr "مسح النص"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أيام عند فتح التطبيق. سيكون التحديث التلقائي التالي خلال {days} أيام"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "إظهار جميع مواضع أصابع الكوردات في الأع
 msgid "Language to use for text in the songbook"
 msgstr "اللغة المستخدمة لنص كتاب الترانيم"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "تصغير"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "خيارات العرض"
@@ -371,6 +407,10 @@ msgstr "حجم الورق"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "العرض"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "المقطع السابق"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "درجة الصوت المرجعية"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "التطبيق الأصلي متاح"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "التمرير لليسار"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "الخروج من العرض"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "الكلمات والموسيقى"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "يرجى تصحيح الترنيمة أدناه، أو إضافة واحدة كتبتها بنفسك ثم انقر على زر 'رفع'. إذا كانت لديك ملفات MP3، يرجى إرسالها بالبريد الإلكتروني إلى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "الرئيسية"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "معلومات التطبيق"
@@ -470,6 +522,12 @@ msgstr "مشاركة نسخة"
 msgid "Live Set"
 msgstr "المجموعة المباشرة"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "زيادة حجم خط الكوردات"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "قاعدة البيانات"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "تفريغ الشاشة"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "يحتاج الموالف إلى متصفح يدعم الميكروفو�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "توزيع"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أيام عند فتح التطبيق. التحديث التالي مستحق خلال {days} أيام"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "إظهار المقاطع بشكل منفصل"
 msgid "Your Email Address"
 msgstr "بريدك الإلكتروني"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "تشغيل"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "رسائل قصيرة"
@@ -959,6 +1022,10 @@ msgstr "تشغيل الموالف"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "تصدير المجموعات والمفضلات"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "التمرير لأسفل"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "الألبوم"
 msgid "Choose Language"
 msgstr "اختر اللغة"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "نجوم"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "إظهار المزيد من خيارات البحث"
@@ -1098,6 +1169,7 @@ msgstr "مشاركة المجموعة المباشرة"
 msgid "Increase reference pitch"
 msgstr "رفع درجة الصوت المرجعية"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "الآلة الموسيقية"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "لا"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "القائمة"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

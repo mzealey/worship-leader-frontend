@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Көрүү параметрлерин жабуу"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Кийинки бөлүм"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Табынуу лидеринен жыйнак"
@@ -60,6 +64,10 @@ msgstr "Whatsapp"
 msgid "Title, Backwards"
 msgstr "Аты, тескери"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Жогору сыдыруу"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Тилди өзгөртүү мүмкүн эмес. Интернетке туташпаган болушуңуз мүмкүн?"
@@ -75,6 +83,10 @@ msgstr "Которулган ырларды катар-катар көрсөтү
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "База жаңыланды"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Жылдыз"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Ыр жеткиликтүү эмес - кайра аракет кылы�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Тилекке каршы, автордук укуктар маселесине байланыштуу, бул ырды көрсөтүүгө мүмкүн эмес"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Экранды көрсөтүү"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Түп нускасы)"
 msgid "Copied"
 msgstr "Көчүрүлдү"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Оңго сыдыруу"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Эң жакында кошулгандар"
@@ -197,6 +217,10 @@ msgstr "Тиркемени колдонуп жатканда экрандын ө
 msgid "Increase font size"
 msgstr "Шрифт өлчөмүн чоңойтуу"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Жылдыруу"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Ырларды алмаштыруу"
@@ -204,6 +228,10 @@ msgstr "Ырларды алмаштыруу"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Микрофонго уруксат күтүлүүдө..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Чоңойтуу"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Бардык {count} котормону көрсөтүү"
 msgid "Clear text"
 msgstr "Текстти тазалоо"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "База колдонмону ачканда ар 7 күндө автоматтык түрдө жаңыланат. Кийинки автоматтык жаңылоо {days} күндөн кийин болот"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Бардык аккорддордун басуусун жогоруда 
 msgid "Language to use for text in the songbook"
 msgstr "Ыр китебинде колдонула турган тил"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Кичирейтүү"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Көрүү параметрлери"
@@ -371,6 +407,10 @@ msgstr "Кагаздын өлчөмү"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Көрсөтүү"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Мурунку бөлүм"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Эталондук үн бийиктиги"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Системага тиешелүү колдонмо жеткиликтүү"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Солго сыдыруу"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Көрсөтүүдөн чыгуу"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Сөздөр менен музыка"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Төмөнкү ырды тууралаңыз же өзүңүз жазган ырды кошуңуз. Андан кийин \"Жүктөп жөнөтүү\" түймөгүнө басыңыз. MP3лериңиз бар болсо, аларды <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> жибериңиз."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Башкы бет"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Колдонмо жөнүндө маалымат"
@@ -470,6 +522,12 @@ msgstr "Көчүрмөнү бөлүшүү"
 msgid "Live Set"
 msgstr "Жандуу жыйнак"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Тындыруу"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Аккорд шрифтинин өлчөмүн чоңойтуу"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "База"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Экранды жашыруу"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Күү жөндөгүч үчүн микрофонду жана ауди�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аранжировкалаган"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "База колдонмону ачканда ар 7 күндө автоматтык түрдө жаңыланат. Кийинки жаңылоо {days} күндөн кийин болот"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Куплеттерди өзүнчө көрсөтүү"
 msgid "Your Email Address"
 msgstr "Сиздин электрондук дарегиңиз"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Ойнотуу"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Күү жөндөгүчтү баштоо"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Жыйнактарды жана тандалмаларды экспорттоо"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Төмөн сыдыруу"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Альбом"
 msgid "Choose Language"
 msgstr "Тилди тандаңыз"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Жылдыздар"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Издөө параметрлерин көбүрөөк көрсөтүү"
@@ -1098,6 +1169,7 @@ msgstr "Жандуу жыйнакты бөлүшүү"
 msgid "Increase reference pitch"
 msgstr "Эталондук үн бийиктигин жогорулатуу"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Аспап"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Ля"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Меню"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

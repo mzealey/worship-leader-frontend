@@ -144,7 +144,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
                             <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-bottom-buttons">
                                 <BottomButton to="/set-list" title={t`Set List`} icon={Icon.Set} />
                                 <BottomButton to="/tuner" title={t`Tuner`} icon={Icon.Tuner} />
-                                <BottomButton to="/" title="Home" scaleSize={1.6} icon={Icon.Logo} />
+                                <BottomButton to="/" title={t`Home`} scaleSize={1.6} icon={Icon.Logo} />
                                 <BottomButton
                                     to={lastButtonHandler?.to || '/add-song'}
                                     title={lastButtonHandler ? lastButtonHandler.title() : t`Submit New Song`}

@@ -4,6 +4,7 @@
 - Move display lyrics and side-by-side options into view options
 - Move display settings into the app settings section
 - Show setting descriptions as subtitles in the settings page
+- Update the automatic database update wording and fix remaining untranslated controls
 - Add a Present button on the set view to play through the whole set
 - Fix presentation chord line spacing
 - Fix side-by-side related songs sometimes not appearing

@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Харагдах сонголтыг хаах"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Дараагийн хэсэг"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Worship Leader-ийн багц"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Нэр, гэдрэг"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Дээш гүйлгэх"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Хэлийг солих боломжгүй - интернэтэд холбогдоогүй байж магадгүй?"
@@ -75,6 +83,10 @@ msgstr "Орчуулсан дуунуудыг дэлгэцэнд зэрэгцү�
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Өгөгдлийн сан шинэчлэгдсэн."
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Од"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Дуу боломжгүй байна - дахин оролдохын т�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Уучлаарай, зохиогчийн эрхийн шалтгаанаар энэ дууг үзүүлэх боломжгүй."
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Дэлгэц харуулах"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Эх хувь)"
 msgid "Copied"
 msgstr "Хуулагдсан"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Баруун тийш гүйлгэх"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Сүүлд нэмэгдсэн"
@@ -197,6 +217,10 @@ msgstr "Аппыг ашиглаж байх үед дэлгэцийг бүү ун
 msgid "Increase font size"
 msgstr "Фонтын хэмжээг нэмэгдүүлэх"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Шилжүүлэх"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Дуу солих"
@@ -204,6 +228,10 @@ msgstr "Дуу солих"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Микрофоны зөвшөөрлийг хүлээж байна..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Томруулах"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Бүх {count} орчуулгыг харуулах"
 msgid "Clear text"
 msgstr "Тэкст цэвэрлэх"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн автомат шинэчлэл {days} өдрийн дараа болно"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Бүх аккордын хурууны байрлалыг дээд хэ�
 msgid "Language to use for text in the songbook"
 msgstr "Дууны номын текстэд ашиглах хэл"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Жижигрүүлэх"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Харагдах сонголт"
@@ -371,6 +407,10 @@ msgstr "Цаасны хэмжээ"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Үзүүлэх"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Өмнөх хэсэг"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Жишиг хөг"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Натив апп боломжтой"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Зүүн тийш гүйлгэх"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Үзүүлбэрээс гарах"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Үг, ая"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Доорх дууг засаж, эсвэл өөрөө бичсэн дууг нэмээд \"Байршуулах\" товчийг дарна уу. Хэрэв танд MP3 байгаа бол <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> руу илгээнэ үү."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Нүүр хуудас"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Аппын мэдээлэл"
@@ -470,6 +522,12 @@ msgstr "Хуулбар хуваалцах"
 msgid "Live Set"
 msgstr "Лайв багц"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Түр зогсоох"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Аккордын фонтын хэмжээг нэмэгдүүлэх"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Өгөгдлийн сан"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Дэлгэц нуух"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Хөглүүрт микрофон болон дууны дэмжлэгт
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аяыг зохицуулсан"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн шинэчлэл {days} өдрийн дараа болно"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Шүлгийг тусад нь харуулах"
 msgid "Your Email Address"
 msgstr "Таны цахим хаяг"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Тоглуулах"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "Мессеж"
@@ -959,6 +1022,10 @@ msgstr "Хөглүүрийг эхлүүлэх"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Багц болон дуртай дуунуудыг экспортлох"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Доош гүйлгэх"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Цомог"
 msgid "Choose Language"
 msgstr "Хэл сонгох"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Одод"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Хайлтын нэмэлт сонголтыг харуулах"
@@ -1098,6 +1169,7 @@ msgstr "Лайв багц хуваалцах"
 msgid "Increase reference pitch"
 msgstr "Жишиг хөгийг нэмэгдүүлэх"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Хөгжмийн зэмсэг"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Ля"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Цэс"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

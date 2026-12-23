@@ -457,6 +457,7 @@ describe('songinfo-sidebar extended', () => {
         const song = { ...baseSong, rating: 45 };
         renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={song} on_filter_change={vi.fn()} />);
         expect(screen.getByText(/\(4.5\)/)).toBeInTheDocument();
+        expect(screen.getByLabelText('1 Star')).toBeInTheDocument();
         const star = screen.getByLabelText('2 Stars');
         fireEvent.click(star);
         expect(setRatingMock).toHaveBeenCalledWith(1, 2);

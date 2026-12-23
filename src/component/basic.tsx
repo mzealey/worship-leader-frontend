@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { Button, Checkbox, DialogTitle, IconButton, TextField } from '@mui/material';
 import clsx from 'clsx';
 import { memo } from 'react';
@@ -44,7 +45,7 @@ export function DialogTitleWithClose({ handleClose, children }: { handleClose?: 
         <DialogTitle className="dialog-title">
             <span>{children}</span>
             {handleClose ? (
-                <IconButton color="inherit" onClick={handleClose} aria-label="close" size="small" className="dialog-close">
+                <IconButton color="inherit" onClick={handleClose} aria-label={t`Close`} size="small" className="dialog-close">
                     <Icon.Close />
                 </IconButton>
             ) : null}

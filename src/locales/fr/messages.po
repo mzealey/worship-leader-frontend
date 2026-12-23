@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Fermer les options d'affichage"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Section suivante"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Une sélection de Worship Leader"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Titre, à l'envers"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Défiler vers le haut"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Impossible de changer la langue - vous n'êtes peut-être pas connecté à Internet ?"
@@ -75,6 +83,10 @@ msgstr "Afficher côte à côte les chants traduits"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "La base de données a été mise à jour"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Étoile"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Chant non disponible - connectez-vous à Internet pour réessayer ?"
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Hélas, pour des raisons de copyright, il n'est pas possible d'afficher le chant"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Afficher l'écran"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Original)"
 msgid "Copied"
 msgstr "Copié"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Défiler vers la droite"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Ajoutés dernièrement"
@@ -197,6 +217,10 @@ msgstr "Empêcher l'écran de s'éteindre pendant l'utilisation du programme"
 msgid "Increase font size"
 msgstr "Augmenter la taille de police"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Déplacer"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Changer de chant"
@@ -204,6 +228,10 @@ msgstr "Changer de chant"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "En attente de l'autorisation du microphone..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Zoom avant"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Afficher toutes les {count} traductions"
 msgid "Clear text"
 msgstr "Effacer le texte"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "La base de données se met automatiquement à jour tous les 7 jours lorsque vous ouvrez l'application. La prochaine mise à jour automatique aura lieu dans {days} jours"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Afficher tous les doigtés des accords en haut ?"
 msgid "Language to use for text in the songbook"
 msgstr "Langue à utiliser pour le texte du recueil de chants"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Zoom arrière"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Options d'affichage"
@@ -371,6 +407,10 @@ msgstr "Taille du papier"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Présentation"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Section précédente"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Hauteur de référence"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Il existe une version native de l'application"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Défiler vers la gauche"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Quitter la présentation"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Paroles et musique"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Corrigez le chant ci-dessous ou ajoutez-en un dont vous êtes l'auteur, puis cliquez sur le bouton « Téléverser le chant ». Dans le cas où vous avez des MP3 de ce chant, envoyez-les par e-mail à <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Accueil"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informations sur l'application"
@@ -470,6 +522,12 @@ msgstr "Partager une copie"
 msgid "Live Set"
 msgstr "Sélection en direct"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Pause"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Augmenter la taille de police des accords"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Base de données"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Masquer l'écran"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "L'accordeur nécessite un navigateur prenant en charge le microphone et 
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Arrangé par"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "La base de données se met automatiquement à jour tous les 7 jours lorsque vous ouvrez l'application. La prochaine mise à jour est prévue dans {days} jours"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Afficher les couplets séparément"
 msgid "Your Email Address"
 msgstr "Votre adresse email"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Lecture"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Démarrer l'accordeur"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Exporter les sélections et favoris"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Défiler vers le bas"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Album"
 msgid "Choose Language"
 msgstr "Choisissez la langue"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Étoiles"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Afficher plus d'options de recherche"
@@ -1098,6 +1169,7 @@ msgstr "Partager la sélection en direct"
 msgid "Increase reference pitch"
 msgstr "Monter la hauteur de référence"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Instrument"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Menu"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

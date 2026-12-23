@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Закрыть параметры просмотра"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Следующий раздел"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Список песен из приложения Песни Прославления"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Сортировать по названию в обратном порядке"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Прокрутить вверх"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Не получается изменить язык - возможно, у вас нет подключения к Интернету"
@@ -75,6 +83,10 @@ msgstr "Показать переводы песен на одном экран�
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "База данных обновлена"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Звезда"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Песня недоступна — подключитесь к инте
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "К сожалению, по причинам, обусловленным авторским правом, эта песня не может быть отображена"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Показать экран"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Оригинал)"
 msgid "Copied"
 msgstr "Скопировано"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Прокрутить вправо"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Недавно добавленные"
@@ -197,6 +217,10 @@ msgstr "Не отключать подсветку экрана во время 
 msgid "Increase font size"
 msgstr "Увеличить размер шрифта"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Переместить"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Переключение песен"
@@ -204,6 +228,10 @@ msgstr "Переключение песен"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Ожидание разрешения на доступ к микрофону..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Увеличить"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Показать все переводы ({count})"
 msgid "Clear text"
 msgstr "Очистить текст"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "База данных автоматически обновляется каждые 7 дней при открытии приложения. Следующее автоматическое обновление будет через {days, plural, one {{days} день} few {{days} дня} many {{days} дней} other {{days} дня}}"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Показывать все аппликатуры аккордов вв
 msgid "Language to use for text in the songbook"
 msgstr "Язык текста в песеннике"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Уменьшить"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Параметры просмотра"
@@ -371,6 +407,10 @@ msgstr "Формат листа"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Презентация"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Предыдущий раздел"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Опорный тон"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Доступно нативное приложение"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Прокрутить влево"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Выйти из презентации"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Слова и музыка"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Пожалуйста, исправьте песню ниже или добавьте свою собственную песню и нажмите кнопку «Загрузить». Если у вас есть MP3-файлы, пришлите их на <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Главная"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Информация о приложении"
@@ -470,6 +522,12 @@ msgstr "Поделиться копией"
 msgid "Live Set"
 msgstr "Живой список"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Пауза"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Увеличить размер шрифта аккордов"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "База данных"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Скрыть экран"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Для работы тюнера нужен браузер с подде
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аранжировка"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "База данных автоматически обновляется каждые 7 дней при открытии приложения. Следующее обновление будет через {days, plural, one {{days} день} few {{days} дня} many {{days} дней} other {{days} дня}}"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Показывать куплеты отдельно"
 msgid "Your Email Address"
 msgstr "Ваш адрес электронной почты"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Воспроизвести"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Запустить тюнер"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Экспорт списков и избранного"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Прокрутить вниз"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Альбом"
 msgid "Choose Language"
 msgstr "Выберите язык"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Звёзды"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Показать больше опций поиска"
@@ -1098,6 +1169,7 @@ msgstr "Поделиться живым списком"
 msgid "Increase reference pitch"
 msgstr "Увеличить опорный тон"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Инструмент"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Ля"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Меню"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

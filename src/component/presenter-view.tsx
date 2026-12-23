@@ -1,3 +1,4 @@
+import { t } from '@lingui/core/macro';
 import { IconButton } from '@mui/material';
 import clsx from 'clsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -308,57 +309,63 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                         <IconButton
                             onClick={() => setSectionIndex(active_section_index - 1)}
                             disabled={active_section_index <= 0}
-                            aria-label="Previous section"
-                            title="Previous section"
+                            aria-label={t`Previous section`}
+                            title={t`Previous section`}
                         >
                             <Icon.Prev />
                         </IconButton>
                         <IconButton
                             onClick={() => setSectionIndex(active_section_index + 1)}
                             disabled={active_section_index >= sections.length - 1}
-                            aria-label="Next section"
-                            title="Next section"
+                            aria-label={t`Next section`}
+                            title={t`Next section`}
                         >
                             <Icon.Next />
                         </IconButton>
                     </>
                 ) : null}
                 {vertical ? (
-                    <IconButton onClick={scrollLeft} aria-label="Scroll left" title="Scroll left">
+                    <IconButton onClick={scrollLeft} aria-label={t`Scroll left`} title={t`Scroll left`}>
                         <Icon.ScrollLeft />
                     </IconButton>
                 ) : (
-                    <IconButton onClick={scrollUp} aria-label="Scroll up" title="Scroll up">
+                    <IconButton onClick={scrollUp} aria-label={t`Scroll up`} title={t`Scroll up`}>
                         <Icon.ScrollUp />
                     </IconButton>
                 )}
                 {vertical ? (
-                    <IconButton onClick={scrollRight} aria-label="Scroll right" title="Scroll right">
+                    <IconButton onClick={scrollRight} aria-label={t`Scroll right`} title={t`Scroll right`}>
                         <Icon.ScrollRight />
                     </IconButton>
                 ) : (
-                    <IconButton onClick={scrollDown} aria-label="Scroll down" title="Scroll down">
+                    <IconButton onClick={scrollDown} aria-label={t`Scroll down`} title={t`Scroll down`}>
                         <Icon.ScrollDown />
                     </IconButton>
                 )}
 
-                <IconButton onClick={zoomOut} disabled={zoom <= ZOOM_MIN} aria-label="Zoom out" title="Zoom out">
+                <IconButton onClick={zoomOut} disabled={zoom <= ZOOM_MIN} aria-label={t`Zoom out`} title={t`Zoom out`}>
                     <Icon.ZoomOut />
                 </IconButton>
-                <IconButton onClick={zoomIn} disabled={zoom >= ZOOM_MAX} aria-label="Zoom in" title="Zoom in">
+                <IconButton onClick={zoomIn} disabled={zoom >= ZOOM_MAX} aria-label={t`Zoom in`} title={t`Zoom in`}>
                     <Icon.ZoomIn />
                 </IconButton>
 
                 <IconButton
                     onClick={toggleBlank}
                     color={blanked ? 'secondary' : 'inherit'}
-                    aria-label={blanked ? 'Unblank screen' : 'Blank screen'}
-                    title={blanked ? 'Unblank screen' : 'Blank screen'}
+                    aria-label={blanked ? t`Unblank screen` : t`Blank screen`}
+                    title={blanked ? t`Unblank screen` : t`Blank screen`}
                 >
                     {blanked ? <Icon.UnblankScreen /> : <Icon.BlankScreen />}
                 </IconButton>
 
-                <IconButton onClick={exitPresentation} color="secondary" style={{ float: 'right' }} aria-label="Exit presentation" title="Exit presentation">
+                <IconButton
+                    onClick={exitPresentation}
+                    color="secondary"
+                    style={{ float: 'right' }}
+                    aria-label={t`Exit presentation`}
+                    title={t`Exit presentation`}
+                >
                     <Icon.ExitPresent />
                 </IconButton>
             </div>

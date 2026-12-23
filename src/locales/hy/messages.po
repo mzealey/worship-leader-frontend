@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Փակել դիտման ընտրանքները"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Հաջորդ հատված"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Ցանկ Worship Leader-ից"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Վերնագիր, հակառակ կարգով"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Ոլորել վերև"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետին միացած չե՞ք։"
@@ -75,6 +83,10 @@ msgstr "Ցուցադրել թարգմանված երգերը կողք-կողքի
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Տվյալների բազան թարմացվել է"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Աստղ"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Երգը հասանելի չէ։ Միացե՞ք ինտերնետին՝ �
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Ցավոք, հեղինակային իրավունքի պատճառով այս երգը չի կարող ցուցադրվել"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Ցուցադրել էկրանը"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Բնօրինակ)"
 msgid "Copied"
 msgstr "Պատճենվել է"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Ոլորել աջ"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Վերջերս ավելացվածները"
@@ -197,6 +217,10 @@ msgstr "Թույլ չտալ էկրանի անջատումը ծրագիրը օգ�
 msgid "Increase font size"
 msgstr "Մեծացնել տառաչափը"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Տեղափոխել"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Փոխել երգերը"
@@ -204,6 +228,10 @@ msgstr "Փոխել երգերը"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Սպասում ենք միկրոֆոնի թույլտվությանը..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Մեծացնել"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Ցույց տալ բոլոր {count} թարգմանություններ�
 msgid "Clear text"
 msgstr "Մաքրել տեքստը"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվում է 7 օրը մեկ, երբ բացում եք հավելվածը։ Հաջորդ ավտոմատ թարմացումը կլինի {days} օրից։"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Ցույց տա՞լ բոլոր ակորդների մատների դիր�
 msgid "Language to use for text in the songbook"
 msgstr "Երգարանի տեքստի լեզուն"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Փոքրացնել"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Դիտման ընտրանքներ"
@@ -371,6 +407,10 @@ msgstr "Թղթի չափը"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Ներկայացում"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Նախորդ հատված"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Ելակետային տոն"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Հասանելի է բնիկ հավելված"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Ոլորել ձախ"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Դուրս գալ ներկայացումից"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Բառեր և երաժշտություն"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Խնդրում ենք ուղղել ստորև նշված երգը կամ ավելացնել ձեր հեղինակած երգը, ապա սեղմել «Վերբեռնել» կոճակը։ Եթե ունեք MP3 ֆայլեր, խնդրում ենք ուղարկել դրանք էլեկտրոնային փոստով՝ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>։"
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Գլխավոր"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Հավելվածի մասին"
@@ -470,6 +522,12 @@ msgstr "Կիսվել պատճենով"
 msgid "Live Set"
 msgstr "Կենդանի ցանկ"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Դադար"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Մեծացնել ակորդների տառաչափը"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Տվյալների բազա"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Թաքցնել էկրանը"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Լարիչը պահանջում է վեբ զննարկիչ՝ միկրո�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Մշակել է"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվում է 7 օրը մեկ, երբ բացում եք հավելվածը։ Հաջորդ թարմացումը կլինի {days} օրից։"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Ցուցադրել տները առանձին"
 msgid "Your Email Address"
 msgstr "Ձեր էլեկտրոնային փոստի հասցեն"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Նվագարկել"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Սկսել լարիչը"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Արտահանել ցանկերն ու ընտրյալները"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Ոլորել ներքև"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Ալբոմ"
 msgid "Choose Language"
 msgstr "Ընտրել լեզուն"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Աստղեր"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Ցույց տալ որոնման լրացուցիչ ընտրանքները"
@@ -1098,6 +1169,7 @@ msgstr "Կիսվել կենդանի ցանկով"
 msgid "Increase reference pitch"
 msgstr "Բարձրացնել ելակետային տոնը"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Գործիք"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Լա"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Ընտրացանկ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

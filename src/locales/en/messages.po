@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Close view options"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Next section"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "A set from Worship Leader"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Title, Backwards"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Scroll up"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Could not change the language - perhaps you are not connected to the internet?"
@@ -75,6 +83,10 @@ msgstr "Do side-by-side display of translated songs"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Database updated"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Star"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Song not available - connect to internet to try again?"
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Unfortunately, due to copyright reasons this song cannot be displayed"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Unblank screen"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Original)"
 msgid "Copied"
 msgstr "Copied"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Scroll right"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Most Recently Added"
@@ -197,6 +217,10 @@ msgstr "Don't allow screen to turn off while using program"
 msgid "Increase font size"
 msgstr "Increase font size"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Seek"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Switch Songs"
@@ -204,6 +228,10 @@ msgstr "Switch Songs"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Waiting for microphone permission..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Zoom in"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Show all {count} translations"
 msgid "Clear text"
 msgstr "Clear text"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Show all chord fingerings at the top?"
 msgid "Language to use for text in the songbook"
 msgstr "Language to use for text in the songbook"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Zoom out"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "View Options"
@@ -371,6 +407,10 @@ msgstr "Paper Size"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Presentation"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Previous section"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Reference pitch"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Native App Available"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Scroll left"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Exit presentation"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Words and Music"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Home"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "App information"
@@ -470,6 +522,12 @@ msgstr "Share Copy"
 msgid "Live Set"
 msgstr "Live Set"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Pause"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Increase chord font size"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Database"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Blank screen"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "The tuner needs a browser with microphone and audio support."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Arranged By"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Show verses separately"
 msgid "Your Email Address"
 msgstr "Your Email Address"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Play"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Start tuner"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Export Sets and Favourites"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Scroll down"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Album"
 msgid "Choose Language"
 msgstr "Choose Language"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Stars"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Show more search options"
@@ -1098,6 +1169,7 @@ msgstr "Share Live Set"
 msgid "Increase reference pitch"
 msgstr "Increase reference pitch"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Instrument"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Menu"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

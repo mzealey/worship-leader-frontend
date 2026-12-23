@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "보기 옵션 닫기"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "다음 섹션"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Worship Leader의 세트"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "제목, 역순"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "위로 스크롤"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "언어를 변경할 수 없습니다 - 인터넷에 연결되어 있지 않은 것 같습니다."
@@ -75,6 +83,10 @@ msgstr "번역된 찬양 나란히 표시"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "데이터베이스가 업데이트되었습니다"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "별"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "찬양을 사용할 수 없습니다 - 인터넷에 연결하여 다시 
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "아쉽게도 저작권 문제로 이 찬양을 표시할 수 없습니다"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "화면 표시"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(원곡)"
 msgid "Copied"
 msgstr "복사됨"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "오른쪽으로 스크롤"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "최근에 추가된 순"
@@ -197,6 +217,10 @@ msgstr "프로그램 사용 중 화면이 꺼지지 않도록 함"
 msgid "Increase font size"
 msgstr "글꼴 크기 늘리기"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "이동"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "찬양 전환"
@@ -204,6 +228,10 @@ msgstr "찬양 전환"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "마이크 권한을 기다리는 중..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "확대"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "번역 {count}개 모두 보기"
 msgid "Clear text"
 msgstr "텍스트 지우기"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 자동 업데이트는 {days}일 후입니다"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "상단에 모든 코드 운지법 표시?"
 msgid "Language to use for text in the songbook"
 msgstr "찬양집 본문에 사용할 언어"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "축소"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "보기 옵션"
@@ -371,6 +407,10 @@ msgstr "용지 크기"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "프레젠테이션"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "이전 섹션"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "기준 음높이"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "네이티브 앱 사용 가능"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "왼쪽으로 스크롤"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "프레젠테이션 종료"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "작사 및 작곡"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "아래 찬양을 수정하거나 직접 작성한 찬양을 추가한 후 '업로드' 버튼을 클릭하세요. MP3 파일이 있으시면 <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>으로 이메일로 보내 주세요."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "홈"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "앱 정보"
@@ -470,6 +522,12 @@ msgstr "사본 공유"
 msgid "Live Set"
 msgstr "라이브 세트"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "일시정지"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "코드 글꼴 크기 늘리기"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "데이터베이스"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "화면 숨기기"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "튜너는 마이크와 오디오를 지원하는 브라우저가 필요�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "편곡"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 업데이트는 {days}일 후에 예정입니다"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "절을 따로 표시"
 msgid "Your Email Address"
 msgstr "이메일 주소"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "재생"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "튜너 시작"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "세트 및 즐겨찾기 내보내기"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "아래로 스크롤"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "앨범"
 msgid "Choose Language"
 msgstr "언어 선택"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "별"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "검색 옵션 더 보기"
@@ -1098,6 +1169,7 @@ msgstr "라이브 세트 공유"
 msgid "Increase reference pitch"
 msgstr "기준 음높이 높이기"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "악기"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "라"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "메뉴"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

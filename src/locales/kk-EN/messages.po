@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Kóru parametrlerin jabý"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Kelesi bólim"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshalarynyń jınaǵy"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Ataýy, keri baǵytta"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Joǵary syrǵytý"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmkin."
@@ -75,6 +83,10 @@ msgstr "Aýdarmalar qatar kórsetilsin be?"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Derekqor jańartyldy"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Juldyz"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Án qoljetimsiz - qaıta synap kórý úshin Ǵalamtorǵa qosylyńyz ba?
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Ókinishke oraı, avtorlyq quqyqpen qorǵalǵandyqtan bul án kórsetilmeıdi"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Ekrandy kórsetý"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Túpnusqa)"
 msgid "Copied"
 msgstr "Kóshirildi"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Ońǵa syrǵytý"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Eń sońǵy qosylǵandar"
@@ -197,6 +217,10 @@ msgstr "Qosymshany qoldanǵanda ekrannyń óshpeýine jol bermeý"
 msgid "Increase font size"
 msgstr "Árip ólshemin úlkeıtu"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Jyljytu"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Ándi aýystyrý"
@@ -204,6 +228,10 @@ msgstr "Ándi aýystyrý"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Mikrofon ruqsaty kútilude..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Jaqyndatý"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Barlyq {count} aýdarmany kórsetý"
 msgid "Clear text"
 msgstr "Mátindi tazalaý"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańartylady. Kelesi avtomattyq jańartym {days} kúnnen keıin bolady."
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Barlyq akkordtardyń barmaqpen basylýyn joǵaryda kórsetý me?"
 msgid "Language to use for text in the songbook"
 msgstr "Án jınaǵyndaǵy mátin úshin qoldanylatyn til"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Alystatý"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Kóru parametrleri"
@@ -371,6 +407,10 @@ msgstr "Paraqsha formaty"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Kórsetilim"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Aldyńǵy bólim"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Etalondyq dybys biiktigi"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Jergilikli qosymsha qoljetimdi"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Solǵa syrǵytý"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Kórsetilimnen shyǵý"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Sózi men áni"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ótinish, tómendegi ándi túzetińiz nemese ózińiz jazǵan ándi qosyp, «Júkteý» tetigin basyńyz. Eger sizde MP3 faıldar bolsa, olardy <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> poshtasyna jiberińiz."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Basty bet"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Qosymsha turaly málimet"
@@ -470,6 +522,12 @@ msgstr "Kóshirmeni bólisý"
 msgid "Live Set"
 msgstr "Tikeleı jınaq"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Kidirtý"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Akkord áriptiń ólshemin úlkeıtu"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Derekqor"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Ekrandy jasyru"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Kúıge keltirgishke mikrofon men dybysty qoldaıtyn braýzer qajet."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranjırlegen"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańartylady. Kelesi jańartym {days} kúnnen keıin bolady."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Shumaqtardy bólek kórsetý"
 msgid "Your Email Address"
 msgstr "Sizdiń elektrondyq poştańyz"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Oınatý"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Kúıge keltirgishti bastaý"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Jınaqtar men tańdaýlylardy eksporttaý"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Tómen syrǵytý"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Albom"
 msgid "Choose Language"
 msgstr "Tildi tańdaý"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Juldyzdar"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Kóbirek izdeý optsııalaryn kórsetý"
@@ -1098,6 +1169,7 @@ msgstr "Tikeleı jınaqty bólisý"
 msgid "Increase reference pitch"
 msgstr "Etalondyq dybys biiktigin joǵarylatý"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Aspap"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "lıa"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Mázir"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

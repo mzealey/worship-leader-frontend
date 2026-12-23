@@ -222,7 +222,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
             {!in_presentation && (
                 <div className="score-play">
                     {!isLoading && (
-                        <IconButton onClick={onClick} color="primary" aria-label={playing ? 'Pause' : 'Play'}>
+                        <IconButton onClick={onClick} color="primary" aria-label={playing ? t`Pause` : t`Play`}>
                             {playing ? <Icon.Pause /> : <Icon.Play />}
                         </IconButton>
                     )}

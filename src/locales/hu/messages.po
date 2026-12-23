@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Megjelenítési beállítások bezárása"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Következő szakasz"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Egy Set a Worship Leader alkalmazásból"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Dal címe szerint Z-A"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Görgetés felfelé"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs internetkapcsolatod?"
@@ -75,6 +83,10 @@ msgstr "A lefordított dalok egymás melletti, két hasábos megjelenítése"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Adatbázis sikeresen frissítve"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Csillag"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "A dal nem elérhető – csatlakozz az internethez az újrapróbálásho
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Sajnos szerzői jogi okok miatt a dal nem jeleníthető meg"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Képernyő megjelenítése"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(eredeti hangnem)"
 msgid "Copied"
 msgstr "Másolva"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Görgetés jobbra"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Legutóbb hozzáadott"
@@ -197,6 +217,10 @@ msgstr "Képernyő kikapcsolásának megakadályozása, amíg a program fut"
 msgid "Increase font size"
 msgstr "Betűméret növelése"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Pozíció"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Dalok váltása"
@@ -204,6 +228,10 @@ msgstr "Dalok váltása"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Várakozás a mikrofonengedélyre..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Nagyítás"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Összes {count} fordítás megjelenítése"
 msgid "Clear text"
 msgstr "Szöveg törlése"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Az adatbázis 7 naponta automatikusan frissül, amikor megnyitod az alkalmazást. A következő automatikus frissítésre {days} nap múlva kerül sor."
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Az összes akkord ujjrendjének mutatása felül?"
 msgid "Language to use for text in the songbook"
 msgstr "A dalos könyv szövegének nyelve"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Kicsinyítés"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Megjelenítési beállítások"
@@ -371,6 +407,10 @@ msgstr "Papírméret"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Vetítés"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Előző szakasz"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Referencia hangmagasság"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "App elérhető a készülékedre"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Görgetés balra"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Kilépés a vetítésből"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Szöveg és zene"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Kérlek, javítsd az alábbi dalt, vagy adj hozzá egy olyat, amit te magad írtál, és nyomd meg a \"Dal feltöltése\" gombot. Ha van MP3 hanganyagod hozzá, kérlek, küldd el emailben a <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> címre."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Kezdőlap"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Alkalmazás adatai"
@@ -470,6 +522,12 @@ msgstr "Másolat megosztása"
 msgid "Live Set"
 msgstr "Élő Set"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Szüneteltetés"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Akkord betűméret növelése"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Adatbázis"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Képernyő elrejtése"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "A hangolóhoz mikrofon- és hangtámogatással rendelkező böngésző s
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Hangszerelte"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Az adatbázis 7 naponta automatikusan frissül, amikor megnyitod az alkalmazást. A következő frissítésre {days} nap múlva kerül sor."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Versszakok külön megjelenítése"
 msgid "Your Email Address"
 msgstr "E-mail-címed"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Lejátszás"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Hangoló indítása"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Set-ek és kedvencek exportálása"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Görgetés lefelé"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Album"
 msgid "Choose Language"
 msgstr "Nyelv kiválasztása"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Csillagok"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "További keresési lehetőségek megjelenítése"
@@ -1098,6 +1169,7 @@ msgstr "Élő Set megosztása"
 msgid "Increase reference pitch"
 msgstr "Referencia hangmagasság növelése"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Hangszer"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Lá"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Menü"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

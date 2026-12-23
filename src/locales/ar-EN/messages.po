@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "ạlgẖlạq kẖyạrạt ạlʿrḍ"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "ạlmqṭʿ ạltạly"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "mjmwʿẗ mn tṭbyq qạỷd ạltsbyḥ"
@@ -60,6 +64,10 @@ msgstr "wạtsạb"
 msgid "Title, Backwards"
 msgstr "ạlʿnwạn, ʿksyạaⁿ"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "ạltmryr lạʿlỷ"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "tʿdẖr tgẖyyr ạllgẖẗ - rbmạ ạ̉nt gẖyr mtṣl bạlạ̹ntrnt?"
@@ -75,6 +83,10 @@ msgstr "ʿrḍ ạltrạnym ạlmtrjmẗ jnbạaⁿ ạ̹ly̱ jnb"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "tm tḥdytẖ qạʿdẗ ạlbyạnạt"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "njmẗ"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "ạltrnymẗ gẖyr mtạḥẗ - ạtṣl bạlạ̹ntrnt llmḥạwl�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "llạ̉sf, lạ ymkn ʿrḍ hdẖh ạltrnymẗ lạ̉sbạb ttʿlq bḥqwq ạlnsẖr"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "ạ̹ẓhạr ạlsẖạsẖẗ"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(ạlạ̉ṣly)"
 msgid "Copied"
 msgstr "tm nskẖh"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "ạltmryr llỷmyn"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "ạlmḍạfẗ ḥdytẖạaⁿ"
@@ -197,6 +217,10 @@ msgstr "lạ tsmḥ bạ̹ṭfạʾ ạlsẖạsẖẗ ạ̉tẖnạʾ ạstkẖ
 msgid "Increase font size"
 msgstr "zyạdẗ ḥjm ạlkẖṭ"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "ạlạntqạl"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "tbdyl ạltrạnym"
@@ -204,6 +228,10 @@ msgstr "tbdyl ạltrạnym"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "fy ạntẓạr ạ̹dẖn ạlmykrwfwn..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "tkbyr"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "ʿrḍ jmyʿ ạltrjmạt ({count})"
 msgid "Clear text"
 msgstr "msḥ ạlnṣ"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "tḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạỷyạm ʿnd fth ạltṭbyq. ạltḥdytẖ ạltlqạỷy ạltạly sykwn kẖlạl {days} ạỷyạm"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "ạ̹ẓhạr jmyʿ mwạḍʿ ạ̉ṣạbʿ ạlkwrdạt fy ạlạʿl
 msgid "Language to use for text in the songbook"
 msgstr "ạllgẖẗ ạlmstkẖdmẗ lnṣ ktạb ạltrạnym"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "tṣgẖyr"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "kẖyạrạt ạlʿrḍ"
@@ -371,6 +407,10 @@ msgstr "ḥjm ạlwrq"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "ạlʿrḍ"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "ạlmqṭʿ ạlsạbq"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "drjẗ ạlṣwt ạlmrjʿyẗ"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "ạltṭbyq ạlạ̉ṣly mtạḥ"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "ạltmryr llỷsạr"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "ạlkẖrwj mn ạlʿrḍ"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "ạlklmạt wạlmwsyqạ"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "yrjạ tṣḥyḥ ạltrnymẗ ạ̉dnạh, ạ̉w ạ̹ḍạfẗ wạḥdẗ ktbthạ bnfsk tẖm ạnqr ʿly̱ zr 'rfʿ'. ạ̹dẖạ kạnt ldyk mlfạt MP3, yrjạ ạ̹rsạlhạ bạlbryd ạlạ̹lktrwny ạ̹ly̱ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "ạlrỷysyẗ"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "mʿlwmạt ạltṭbyq"
@@ -470,6 +522,12 @@ msgstr "msẖạrkẗ nskẖẗ"
 msgid "Live Set"
 msgstr "ạlmjmwʿẗ ạlmbạsẖrẗ"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "ạyqạf mwʾt"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "zyạdẗ ḥjm kẖṭ ạlkordạt"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "qạʿdẗ ạlbyạnạt"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "tfrygẖ ạlsẖạsẖẗ"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "yḥtạj ạlmwạlf ạ̹ly̱ mtṣfḥ ydʿm ạlmykrwfwn wạlṣwt.
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "twzyʿ"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "tḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạỷyạm ʿnd fth ạltṭbyq. ạltḥdytẖ ạltạly mstḥq kẖlạl {days} ạỷyạm"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "ạ̹ẓhạr ạlmqạṭʿ bshkl mnfṣl"
 msgid "Your Email Address"
 msgstr "brydk ạlạlktrwny"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "tsẖgẖyl"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "rsạỷl qṣyrẗ"
@@ -959,6 +1022,10 @@ msgstr "tsẖgẖyl ạlmwạlf"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "tṣdyr ạlmjmwʿạt wạlmfḍlạt"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "ạltmryr lạsfl"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "ạlạ̉lbwm"
 msgid "Choose Language"
 msgstr "ạkẖtr ạllgẖẗ"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "njwm"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "ạ̹ẓhạr ạlmzyd mn kẖyạrạt ạlbḥtẖ"
@@ -1098,6 +1169,7 @@ msgstr "msẖạrkẗ ạlmjmwʿẗ ạlmbạsẖrẗ"
 msgid "Increase reference pitch"
 msgstr "rfʿ drjẗ ạlṣwt ạlmrjʿyẗ"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "ạlạlẗ ạlmwsyqyẗ"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "lạ"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "ạlqạỷmẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

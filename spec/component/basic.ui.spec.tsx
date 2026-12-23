@@ -58,7 +58,7 @@ describe('DialogTitleWithClose', () => {
             </div>,
         );
 
-        expect(screen.getByLabelText('close')).toBeInTheDocument();
+        expect(screen.getByLabelText('Close')).toBeInTheDocument();
     });
 
     it('calls handleClose when close button clicked', async () => {
@@ -71,7 +71,7 @@ describe('DialogTitleWithClose', () => {
             </div>,
         );
 
-        await user.click(screen.getByLabelText('close'));
+        await user.click(screen.getByLabelText('Close'));
 
         expect(handleClose).toHaveBeenCalled();
     });
@@ -83,7 +83,7 @@ describe('DialogTitleWithClose', () => {
             </div>,
         );
 
-        expect(screen.queryByLabelText('close')).not.toBeInTheDocument();
+        expect(screen.queryByLabelText('Close')).not.toBeInTheDocument();
     });
 });
 

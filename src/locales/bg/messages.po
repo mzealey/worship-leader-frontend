@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Затваряне на опциите за преглед"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Следващ раздел"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Списък от Водач на поклонение"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Заглавие, обратен ред"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Превъртане нагоре"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Не може да се промени езика - може би не сте свързани с Интернет?"
@@ -75,6 +83,10 @@ msgstr "Показвай преведените песни една до дру�
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Базата данни е обновена"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Звезда"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Песента не е налична – свържете се с ин�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "За съжаление, поради авторски права тази песен не може да бъде показана"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Покажи екрана"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Оригинална)"
 msgid "Copied"
 msgstr "Копирано"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Превъртане надясно"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Наскоро добавени"
@@ -197,6 +217,10 @@ msgstr "Не позволявай екранът да изгасва, докат
 msgid "Increase font size"
 msgstr "Увеличи размера на шрифта"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Позиция"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Размени песните"
@@ -204,6 +228,10 @@ msgstr "Размени песните"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Изчакване на разрешение за микрофона..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Увеличи"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Покажи всички {count} превода"
 msgid "Clear text"
 msgstr "Изчисти текста"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Базата данни се обновява автоматично на всеки 7 дни, когато отворите приложението. Следващото автоматично обновяване ще бъде след {days} дни"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Да се показват ли всички пръстовки на а�
 msgid "Language to use for text in the songbook"
 msgstr "Език за текста в сборника с песни"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Намали"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Опции за преглед"
@@ -371,6 +407,10 @@ msgstr "Размер на хартията"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Представяне"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Предишен раздел"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Референтен тон"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Налично е приложение за тази операционна система"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Превъртане наляво"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Изход от представянето"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Текст и музика"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Моля, коригирайте песента по-долу или добавете песен, която сте написали сами, и след това натиснете бутона „Качи“. Ако имате MP3 файлове, моля, изпратете ги на <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Начало"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Информация за приложението"
@@ -470,6 +522,12 @@ msgstr "Сподели копие"
 msgid "Live Set"
 msgstr "Списък на живо"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Пауза"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Увеличи размера на шрифта на акордите"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "База данни"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Изчисти екрана"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Тунерът изисква браузър с поддръжка на 
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аранжимент от"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Базата данни се обновява автоматично на всеки 7 дни, когато отворите приложението. Следващото обновяване е след {days} дни"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Покажи куплетите отделно"
 msgid "Your Email Address"
 msgstr "Вашият имейл адрес"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Пусни"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Стартирай тунера"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Експортиране на списъци и любими"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Превъртане надолу"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Албум"
 msgid "Choose Language"
 msgstr "Избери език"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Звезди"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Покажи повече опции за търсене"
@@ -1098,6 +1169,7 @@ msgstr "Сподели списък на живо"
 msgid "Increase reference pitch"
 msgstr "Увеличи референтния тон"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Инструмент"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Ла"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Меню"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

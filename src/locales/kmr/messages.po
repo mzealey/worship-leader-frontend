@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Vebijarkên dîmendê bigire"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Beşa pêşve"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Komek ji Rêvebera Perestinê"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Sernav, Berevajkî"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Jor ve bigere"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Ziman nayê guhertin - belkî tu bi înternetê ve girêdayî nînî?"
@@ -75,6 +83,10 @@ msgstr "Lavijên wergerandî li kêleka hev nîşan bide"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Agahîdank hate nûjenkirin"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Stêr"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Lavij nîne - xwe bi internetê ve girê bide û piştre dîsa hewl bide
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Mixabin, ji ber mafên çapkirinê ev lavij nayê raberkirin."
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Ekran nîşan bide"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "Resen"
 msgid "Copied"
 msgstr "Hate kopî kirin"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Rast ve bigere"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Yên Vê Dawiyê Hatine Lêzêdekirin"
@@ -197,6 +217,10 @@ msgstr "Dema ku tu programê bikar tînî, nehêle ku ekran were vemirandin"
 msgid "Increase font size"
 msgstr "Mezinahiya tîpan zêde bike"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Bisepîne"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Lavijan Biguherîne"
@@ -204,6 +228,10 @@ msgstr "Lavijan Biguherîne"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Li benda destûra mîkrofonê..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Mezin bike"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Hemû {count} wergeran nîşan bide"
 msgid "Clear text"
 msgstr "Nivîsê paqij bike"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina xweber a paşê dê di {days} rojan de be."
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Hemû cihên tiliyên kordan li jorê diyar bike?"
 msgid "Language to use for text in the songbook"
 msgstr "Zimanê ku ji bo nivîsê di pirtûka lavijan de were bikaranîn"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Biçûk bike"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Vebijarkên Dîmendê"
@@ -371,6 +407,10 @@ msgstr "Qebareya Kaxezê"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Pêşkêşkirin"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Beşa paşve"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Dengê referansê"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Appa Xwecihî Berdest e"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Çep ve bigere"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Ji pêşkêşkirinê derkeve"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Peyv û Mûzîk"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ji kerema xwe lavija li jêr rast bike, an jî ya ku te bi xwe nivîsandiye lê zêde bike û piştre bişkoka 'Bar Bike' bitepisîne. Heke MP3 li ba te hebin, ji kerema xwe wan bi emailê bişîne <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Destpêk"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Agahiya App"
@@ -470,6 +522,12 @@ msgstr "Kopiyekê parve bike"
 msgid "Live Set"
 msgstr "Koma Zindî"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Rawestîne"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Qebareya tîpên akordan zêde bike"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Agahîdank"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Ekran vala bike"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Tûner gerokekê hewce dike ku mîkrofon û deng piştgirî bike."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Rêzkirin ji aliyê"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina paşê dê di {days} rojan de be."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Beşan cuda xuya bike"
 msgid "Your Email Address"
 msgstr "Emaila te"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Bilîze"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Tûnerê dest pê bike"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Koman û Bijareyan Eksport Bike"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Jêr ve bigere"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Albûm"
 msgid "Choose Language"
 msgstr "Ziman Hilbijêre"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Stêr"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Vebijarkên lêgerînê yên bêtir diyar bike"
@@ -1098,6 +1169,7 @@ msgstr "Koma Zindî Parve Bike"
 msgid "Increase reference pitch"
 msgstr "Dengê referansê zêde bike"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Amûra muzîkê"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Menû"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

@@ -166,7 +166,7 @@ describe('PageSettings', () => {
         renderWithRouter(<PageSettings />);
 
         expect(
-            await screen.findByText('The database automatically updates every 7 days when you open the app. The next update will be due in 5 days'),
+            await screen.findByText('The database automatically updates every 7 days when you open the app. The next automatic update will be in 5 days'),
         ).toBeInTheDocument();
     });
 

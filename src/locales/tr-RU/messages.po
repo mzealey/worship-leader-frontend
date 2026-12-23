@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Гьорюнтю сеченеклерини капат"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Сонраки болюм"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Тапънма ЬОндери тарафъндан ьонерилен бир листе"
@@ -60,6 +64,10 @@ msgstr "Вхатсапп"
 msgid "Title, Backwards"
 msgstr "Терс Башлък"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Юхары кайдыр"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Дил деиштирилемеди. Белки интернете балъ деилсиниз?"
@@ -75,6 +83,10 @@ msgstr "Терджюме едилмиш илахилери ян яна гьос�
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Веритабанъ гюнджелленди"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Йылдыз"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Илахи мевджут деил - текрар денемек ичи�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Маалесеф, телиф хаккъ неденийле бу илахи гьостерилемийор"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Екраны гьостер"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Орижинал)"
 msgid "Copied"
 msgstr "Копяландъ"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Саға кайдыр"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Йени екленмиш илахилер"
@@ -197,6 +217,10 @@ msgstr "Уйгуламайъ кулланъркен екран капанмас�
 msgid "Increase font size"
 msgstr "Язъ бойутуну бюйют"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Ара"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Илахилери деиштир"
@@ -204,6 +228,10 @@ msgstr "Илахилери деиштир"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Микрофон изни бекленийор..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Якынлаштър"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Тюм {count} чевирийи гьостер"
 msgid "Clear text"
 msgstr "Метни темизле"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки отоматик гюнджеллеме {days} гюн ичинде оладжак."
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Тюм акор пармак позиционларънъ юкаръда
 msgid "Language to use for text in the songbook"
 msgstr "Илахи китабънда ханги дил кулланайъм"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Узаклаштър"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Гьорюнтю Сеченеклери"
@@ -371,6 +407,10 @@ msgstr "Каът бойуту"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Сунум"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "ЬОнджеки болюм"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Реферанс перде"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Ерли уйгулама мевджут"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Сола кайдыр"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Сунумдан чък"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Сьозлер ве Мюзик"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ашаъдаки илахийи дюзелтин вея кенди яздъънъзъ еклейин. Даха сонра 'Илахи Йюкле' дюмесине басън. МП3лер варса, лютфен <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>'е гьондерин."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Ана саифа"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Уйгулама Билгиси"
@@ -470,6 +522,12 @@ msgstr "Копяйъ Пайлаш"
 msgid "Live Set"
 msgstr "Джанлъ Листе"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Дураклат"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Акор язъ бойутуну бюйют"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Веритабанъ"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Екраны гизле"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Акорт алети ичин микрофон ве сес дестек
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Дюзенлейен"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме {days} гюн ичинде оладжак."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Къыталары айры гьостер"
 msgid "Your Email Address"
 msgstr "Е-поста Адресиниз"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Чал"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "СМС месажъ иле"
@@ -959,6 +1022,10 @@ msgstr "Акорт алетини башлат"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Листелери ве Фаворилери Дъша Актара"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Ашағы кайдыр"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Албюм"
 msgid "Choose Language"
 msgstr "Дил Сечиниз"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Йылдыздар"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Даха фазла арама сеченеклери гьостер"
@@ -1098,6 +1169,7 @@ msgstr "Джанлъ Листейи Пайлаш"
 msgid "Increase reference pitch"
 msgstr "Реферанс пердейи артър"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Енстрюман"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Ла"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Меню"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Ko'rish variantlarini yopish"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Keyingi bo'lim"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Worship Leaderdan to'plam"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Sarlavha, teskari"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Yuqoriga surish"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Tilni o'zgartirishning imkoni yo'q - balki internetga ulanmagandirsiz?"
@@ -75,6 +83,10 @@ msgstr "Tarjima qilingan qo'shiqlarni yonma-yon namoyish qilish"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Ma'lumotlar bazasi yangilandi"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Yulduz"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Qo'shiq mavjud emas - qayta urinish uchun internetga ulansinmi?"
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Afsuski, mualliflik huquqi sababli ushbu qo'shiqni namoyish qilib bo'lmaydi"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Ekranni ko'rsatish"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(Asl)"
 msgid "Copied"
 msgstr "Nusxalandi"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "O'ngga surish"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Eng yangi qo'shilgan"
@@ -197,6 +217,10 @@ msgstr "Dastur ishlatayotganda ekran o'chishiga yo'l qo'ymaslik"
 msgid "Increase font size"
 msgstr "Shrift o'lchamini kattalashtirish"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Harakatlantirish"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Qo'shiqlarni almashtirish"
@@ -204,6 +228,10 @@ msgstr "Qo'shiqlarni almashtirish"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Mikrofon ruxsati kutilmoqda..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Yaqinlashtirish"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Barcha {count} ta tarjimani ko'rsatish"
 msgid "Clear text"
 msgstr "Matnni tozalash"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Ma'lumotlar bazasi ilovani ochganingizda har 7 kunda avtomatik yangilanadi. Keyingi avtomatik yangilanish {days} kundan keyin amalga oshiriladi"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Barcha akkord barmoq pozitsiyalarini yuqorida ko'rsatilsinmi?"
 msgid "Language to use for text in the songbook"
 msgstr "Qo'shiq kitobidagi matn tili"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Uzoqlashtirish"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Ko'rish variantlari"
@@ -371,6 +407,10 @@ msgstr "Qog'oz o'lchami"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Namoyish"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Avvalgi bo'lim"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Etalon tovush balandligi"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Mahalliy ilova mavjud"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Chapga surish"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Namoyishdan chiqish"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "So'zlar va musiqa"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Iltimos, quyidagi qo'shiqni to'g'irlang yoki o'zingiz yozgan qo'shiqni qo'shing va so'ngra \"Yuklash\" tugmasini bosing. Agar sizda MP3 fayllar bo'lsa, iltimos ularni <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> manziliga yuboring."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Bosh sahifa"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Ilova haqida ma'lumot"
@@ -470,6 +522,12 @@ msgstr "Nusxani ulashish"
 msgid "Live Set"
 msgstr "Jonli to'plam"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "To'xtatib turish"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Akkord shrift o'lchamini kattalashtirish"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Ma'lumotlar bazasi"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Ekranni yashirish"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Tyuner mikrofon va audio qo'llab-quvvatlaydigan brauzerni talab qiladi."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Tartibga solgan"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Ma'lumotlar bazasi ilovani ochganingizda har 7 kunda avtomatik yangilanadi. Keyingi yangilanish {days} kundan keyin amalga oshirilishi kerak"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Bandlarni alohida ko'rsatish"
 msgid "Your Email Address"
 msgstr "Sizning e-pochta manzilingiz"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Ijro etish"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Tyunerni boshlash"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "To'plamlar va yoqtirganlarni eksport qilish"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Pastga surish"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Albom"
 msgid "Choose Language"
 msgstr "Tilni tanlang"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Yulduzlar"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Ko'proq qidiruv imkoniyatlarini ko'rsatish"
@@ -1098,6 +1169,7 @@ msgstr "Jonli to'plamni ulashish"
 msgid "Increase reference pitch"
 msgstr "Etalon tovush balandligini oshirish"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Cholg'u asbobi"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Lya"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Menyu"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

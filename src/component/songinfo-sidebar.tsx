@@ -332,11 +332,13 @@ const RatingSection = ({ song }: { song: Song }) => {
         setMyRating(new_rating);
     };
 
+    const get_label_text = (value: number) => `${value} ${value === 1 ? t`Star` : t`Stars`}`;
+
     return (
         <div className="rating-section">
             <div className="rating-inner">
                 {t`Rating`}
-                <Rating name="rating" value={my_rating} onChange={rating_update} />
+                <Rating name="rating" value={my_rating} onChange={rating_update} getLabelText={get_label_text} />
                 {song.rating > 0 && ` (${song.rating / 10})`}
             </div>
         </div>

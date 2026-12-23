@@ -66,7 +66,7 @@ export function PresentationPreview() {
                     >
                         <Icon.Prev />
                     </IconButton>
-                    <span className="presentation-preview-section">
+                    <span className="presentation-preview-section" dir="ltr">
                         {active_section_index + 1} / {sections.length}
                     </span>
                     <IconButton

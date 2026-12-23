@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "كورۉۉ پارامەترلەرىن جاپۇۇ"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "كىيىنكى بۅلۉم"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "تابىنۇۇ لئدەرىنەن جىيناق"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "اتى، تەسكەرى"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "جوعورۇ سىدىرۇۇ"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "تىلدى ۅزگۅرتۉۉگۅ مۉمكۉن ەمەس. ىنتەرنەت بايلانىشىڭىز ىشتەپ جاتابى؟"
@@ -75,6 +83,10 @@ msgstr "قوتورۇلعان ىرلار قاتار تۉردۅ كۅرسۅتۉلس
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "بازا جاڭىلاندى"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "جىلدىز"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "ىر جەتكىلىكتۉۉ ەمەس - قايرا اراكەت قىلى�
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "تىلەككە قارشى، اۆتوردۇق ۇقۇقتار ماسەلەسىنە بايلانىشتۇۇ، بۇل ىردى كۅرسۅتۉۉگۅ مۉمكۉن ەمەس"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "ەكراندى كۅرسۅتۉۉ"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(تۉپ نۇسقاسى)"
 msgid "Copied"
 msgstr "كۅچۉرۉلدى"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "وڭعو سىدىرۇۇ"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "ەڭ جاقىندا قوشۇلعاندار"
@@ -197,6 +217,10 @@ msgstr "تىركەمەنى قولدونۇپ جاتقاندا ەكراندىن ۅ
 msgid "Increase font size"
 msgstr "شرئفت ۅلچۅمۉن چوڭويتۇۇ"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "جىلدىرۇۇ"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "ىرلاردى الماشتىرۇۇ"
@@ -204,6 +228,10 @@ msgstr "ىرلاردى الماشتىرۇۇ"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "مىكروفونعو ۇرۇقسات كۉتۉلۉۉدۅ..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "چوڭويتۇۇ"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "باردىق {count} قوتورمونۇ كۅرسۅتۉۉ"
 msgid "Clear text"
 msgstr "تەكستتى تازالوو"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "بازا تىركەمەنى اشقاندا ار 7 كۉندۅ اۆتوماتتىق تۉردۅ جاڭىلانات. كىيىنكى اۆتوماتتىق جاڭىلۇۇ {days} كۉندۅن كىيىن بولوت"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "باردىق اققورددوردۇن قانتئپ باسۇۇسۇن جو
 msgid "Language to use for text in the songbook"
 msgstr "ىر كىتەبىندە قولدونۇلا تۇرعان تىل"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "كىچىرەيتۉۉ"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "كورۉۉ پارامەترلەرى"
@@ -371,6 +407,10 @@ msgstr "قاعازدىن ۅلچۅمۉ"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "كۅرسۅتۉۉ"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "مۇرۇنقۇ بۅلۉم"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "ەتالوندۇق ۉن بىيىكتىگى"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "تۉپكۉ قولدونمو جەتكىلىكتۉۉ"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "سولعو سىدىرۇۇ"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "كۅرسۅتۉۉدۅن چىعۇۇ"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "سۅزدۅر مەنەن مۇزىقا"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "تۅمۅنكۉ ىردى تۇۇرالاڭىز جە ۅزۉڭۉز جازعان ىردى قوشۇڭۇز. اندان كىيىن \"جۉكتۅپ جۅنۅتۉۉ\" تۉيمۅگۉنۅ باسىڭىز. MP3لەرىڭىز بار بولسو، الاردى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> جىبەرىڭىز."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "باشقى بەت"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "تىركەمە ماالىماتى"
@@ -470,6 +522,12 @@ msgstr "كۅچۉرمۅنۉ بۅلۉشۉۉ"
 msgid "Live Set"
 msgstr "جاندۇۇ جىيناق"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "تىندىرۇۇ"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "اككورد شرئفتىنىن ۅلچۅمۉن چوڭويتۇۇ"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "بازا"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "ەكراندى جاشىرۇۇ"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "كۉۉ جۅندۅگۉچ ۉچۉن مىكروفوندۇ جانا اۇدى�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "ارانجىرلوعان"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "بازا تىركەمەنى اشقاندا ار 7 كۉندۅ اۆتوماتتىق تۉردۅ جاڭىلانات. كىيىنكى جاڭىلۇۇ {days} كۉندۅن كىيىن"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "كوپلەتتەردى ۅزۉنچۅ كۅرسۅتۉۉ"
 msgid "Your Email Address"
 msgstr "سىزدىن ەلەكتروندۇق دارەگىڭىز"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "وينوتۇۇ"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "كۉۉ جۅندۅگۉچتۉ باشتوو"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "جىيناقتار جانا تاندالمالاردى ەكسپورتتوو"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "تۅمۅن سىدىرۇۇ"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "البوم"
 msgid "Choose Language"
 msgstr "تىلدى تانداڭىز"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "جىلدىزدار"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "ىزدۅۅ پارامەترلەرىن كۅبۉرۅۅك كۅرسۅتۉۉ"
@@ -1098,6 +1169,7 @@ msgstr "جاندۇۇ جىيناقتى بۅلۉشۉۉ"
 msgid "Increase reference pitch"
 msgstr "ەتالوندۇق ۉن بىيىكتىگىن جوعورۇلاتۇۇ"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "اسپاپ"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "ليا"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "مەنيۉ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

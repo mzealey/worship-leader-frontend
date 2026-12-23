@@ -233,8 +233,8 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
                 size="small"
                 className={clsx('playBtn', playing && 'playing')}
                 onClick={() => togglePlay()}
-                aria-label={playing ? 'Pause' : 'Play'}
-                title={playing ? 'Pause' : 'Play'}
+                aria-label={playing ? t`Pause` : t`Play`}
+                title={playing ? t`Pause` : t`Play`}
             >
                 {playing ? <Icon.Pause /> : <Icon.Play />}
             </IconButton>
@@ -249,7 +249,7 @@ export const AudioPlayer = ({ song, file }: AudioPlayerProps) => {
                     step={0.1}
                     value={sliderValue}
                     disabled={!finalDuration}
-                    aria-label="Seek"
+                    aria-label={t`Seek`}
                     onChange={(_e, value) => seekTo(Array.isArray(value) ? value[0] : value)}
                 />
             </div>

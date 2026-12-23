@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "Zavřít možnosti zobrazení"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Další část"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Sestava z aplikace Worship Leader"
@@ -60,6 +64,10 @@ msgstr "WhatsApp"
 msgid "Title, Backwards"
 msgstr "Název (od konce)"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Posunout nahoru"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "Nepodařilo se změnit jazyk – možná nejste připojeni k internetu?"
@@ -75,6 +83,10 @@ msgstr "Zobrazovat překlady písní vedle sebe"
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Databáze aktualizována"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Hvězda"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "Píseň není dostupná – chcete se připojit k internetu a zkusit to 
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "Bohužel tuto píseň nelze z důvodu autorských práv zobrazit."
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Obnovit obrazovku"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "(původní tónina)"
 msgid "Copied"
 msgstr "Zkopírováno"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Posunout doprava"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Nedávno přidané"
@@ -197,6 +217,10 @@ msgstr "Zabránit vypnutí obrazovky během používání programu"
 msgid "Increase font size"
 msgstr "Zvětšit velikost písma"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "Posunout"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Vyměnit písně"
@@ -204,6 +228,10 @@ msgstr "Vyměnit písně"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Čekání na povolení mikrofonu..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Přiblížit"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "Zobrazit všechny překlady ({count})"
 msgid "Clear text"
 msgstr "Vymazat text"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 7 dní. Další automatická aktualizace proběhne za {days} dní"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "Zobrazit všechny prstoklady akordů nahoře?"
 msgid "Language to use for text in the songbook"
 msgstr "Jazyk textu ve zpěvníku"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Oddálit"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Možnosti zobrazení"
@@ -371,6 +407,10 @@ msgstr "Velikost papíru"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Prezentace"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Předchozí část"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "Referenční tón"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "K dispozici je nativní aplikace"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Posunout doleva"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Ukončit prezentaci"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "Slova a hudba"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Prosím, opravte píseň níže, nebo přidejte píseň, kterou jste sami napsali, a poté klikněte na tlačítko „Odeslat píseň“. Pokud máte MP3, pošlete je prosím e-mailem na <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Domů"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informace o aplikaci"
@@ -470,6 +522,12 @@ msgstr "Sdílet kopii"
 msgid "Live Set"
 msgstr "Živá sestava"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "Pozastavit"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "Zvětšit velikost písma akordů"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Databáze"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Ztmavit obrazovku"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "Ladička vyžaduje prohlížeč s podporou mikrofonu a zvuku."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranžoval"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 7 dní. Další aktualizace proběhne po {days} dnech"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "Zobrazit sloky odděleně"
 msgid "Your Email Address"
 msgstr "Vaše e-mailová adresa"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "Přehrát"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -959,6 +1022,10 @@ msgstr "Spustit ladičku"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "Exportovat sestavy a oblíbené"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Posunout dolů"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "Album"
 msgid "Choose Language"
 msgstr "Vyberte jazyk"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Hvězdy"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "Zobrazit více možností vyhledávání"
@@ -1098,6 +1169,7 @@ msgstr "Sdílet živou sestavu"
 msgid "Increase reference pitch"
 msgstr "Zvýšit referenční tón"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "Nástroj"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Nabídka"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

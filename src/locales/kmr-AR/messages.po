@@ -11,6 +11,10 @@ msgstr ""
 msgid "Close view options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ بْگِرَه"
 
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "بِشا پِشڤَه"
+
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "كومَكِه ژْه رِڤَبَرا پَرَستْنِه"
@@ -60,6 +64,10 @@ msgstr "وهاتساپپ"
 msgid "Title, Backwards"
 msgstr "سَرناڤ، بَرَڤاژكي"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "بْسِپینَه بۆ ژوور"
+
 #: src/i18n/index.ts
 msgid "Could not change the language - perhaps you are not connected to the internet?"
 msgstr "زْمان نایِه گۇهَرتْن - بَلكي تۇ بْه اْنتَرنَتِه ڤَه گرِدایي ني؟"
@@ -75,6 +83,10 @@ msgstr "لاڤْژِن وَرگَراندي لْه كِلَكا هَڤ نیشا�
 #: src/page/settings.tsx
 msgid "Database updated"
 msgstr "آگاهیدانك سَروَخت هَ"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "ستێر"
 
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
@@ -93,6 +105,10 @@ msgstr "لاڤْژ نینَه - خوَه بْه اْنتَرنَتِه ڤَه گ
 #: src/component/songxml.tsx
 msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
 msgstr "مْخابْن، ژْه بَر مافِن چاپكْرْنِه أڤ لاڤْژ نایِه رابَركْرْن."
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "شاشە نیشان بكَه"
 
 #: src/songbook-viewer.ts
 msgid "Translation of"
@@ -149,6 +165,10 @@ msgstr "رَسَن"
 msgid "Copied"
 msgstr "كوپي بوو"
 
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "بْسِپینَه بۆ راست"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "یِن ڤِه داوْیِه هاتْنَه لِزِدَكْرْن"
@@ -197,6 +217,10 @@ msgstr "دَما بْكارانینا پروگرامِه، نَهِلَه كۇ �
 msgid "Increase font size"
 msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
 
+#: src/component/audio-player.tsx
+msgid "Seek"
+msgstr "بْسِپینَه"
+
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "لاڤْژان بْگۇهَرینَه"
@@ -204,6 +228,10 @@ msgstr "لاڤْژان بْگۇهَرینَه"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "لْه بَندا دَستوورا میكروفونێ..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "مەزن بكَه"
 
 #: src/component/song-list.tsx
 msgid "No results found"
@@ -304,6 +332,10 @@ msgstr "هَموو {count} وَرگَرانان نیشان بْدَه"
 msgid "Clear text"
 msgstr "پَیڤان پاقژ بْكَه"
 
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "آگاهیدانك هَر 7 رۆژان ژْه خوَه سَروَخت دْبِت وَختا كۇ تۇ آپپ ڤَه دْكَه. سَروَختكرْنا خوَهسَروَختا پِشڤَه دْه {days} رۆژان دَه دْبِت"
+
 #: src/component/songinfo-chords.tsx
 #: src/page/page-print-songbook.tsx
 msgid "None"
@@ -360,6 +392,10 @@ msgstr "هَمِه جْهِن تْلْیِن كوردان لِ سەرِ دْیا
 msgid "Language to use for text in the songbook"
 msgstr "زْمانِه كۇ ژْه بو نْڤیسِه دْه پْرتووكا لاڤْژان دَه وَرَه بْكارانین"
 
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "بچووک بكَه"
+
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
@@ -371,6 +407,10 @@ msgstr "قَبارَیا كاخَزِه"
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "پِشكِشكْرْن"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "بِشا پاشڤَه"
 
 #: src/page/page-print-songbook.tsx
 #: src/songbook-viewer.ts
@@ -392,6 +432,14 @@ msgstr "دَنگێ رَفَرَنسێ"
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "آپپا خوَه‌جيهي بَردَست هَ"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "بْسِپینَه بۆ چەپ"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "ژْ پِشكِشكْرْنێ دَركَڤَه"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -454,6 +502,10 @@ msgstr "پَیڤ أوو مووزیك"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "ژْه كَرَما خوَه لاڤْژا لْه ژِر راست بْكَه، یان ژی یا كۇ تَه بْه خوَه نْڤیساندْیَه لِه زِدَه بْكَه أوو پْشترَه بْشكوكا 'بار بْكَه' بْتَپْسینَه. هَكَه MP3 لْه با تَه هَبِن، ژْه كَرَما خوَه وان بْه أماْلِه بْشینَه <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/component/container.tsx
+msgid "Home"
+msgstr "دَستپێك"
+
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "آگهیێن آپپ"
@@ -470,6 +522,12 @@ msgstr "كوپْیَكِه پارڤَه بْكَه"
 msgid "Live Set"
 msgstr "كوما زْندي"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Pause"
+msgstr "راوەستینە"
+
+#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
@@ -532,6 +590,10 @@ msgstr "قَبارَیا تیپِن كوردان زێدَه بْكَه"
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "آگاهیدانك"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "شاشە ڤَشِرَه"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -624,10 +686,6 @@ msgstr "توونَر گَروكَكِه هَوجَه دْكَه كۇ میكرو�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "هاتْیَه ڕێکخستْن ژْه آلْیِه"
-
-#: src/page/settings.tsx
-msgid "The database automatically updates every 7 days when you open the app. The next update will be due in {days} days"
-msgstr "آگاهیدانك هَر 7 رۆژان ژْه خوَه سَروَخت دْبِت وَختا كۇ تۇ آپپ ڤَه دْكَه. سَروَختكرْنا پِشڤَه دْه {days} رۆژان دَه دْبِت"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -866,6 +924,11 @@ msgstr "بِشان جْدا نیشان بكَه"
 msgid "Your Email Address"
 msgstr "أماْلا تَه"
 
+#: src/component/audio-player.tsx
+#: src/component/score.tsx
+msgid "Play"
+msgstr "بْلْیزَه"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "سمس"
@@ -959,6 +1022,10 @@ msgstr "توونَرێ دَست پێ بْكَه"
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
 msgstr "كومان أوو بْژارَه ئێكسپۆرت بْكَه"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "بْسِپینَه بۆ ژێر"
 
 #: src/page/native-prompter.tsx
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
@@ -1069,6 +1136,10 @@ msgstr "آلبوم"
 msgid "Choose Language"
 msgstr "زْمان هْلبْژِرَه"
 
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "ستێر"
+
 #: src/component/search-area.tsx
 msgid "Show more search options"
 msgstr "ڤَبْژاركِن لِگَرینِه یِن بِتْر دْیار بْكَه"
@@ -1098,6 +1169,7 @@ msgstr "كوما زْندي پارڤَه بْكَه"
 msgid "Increase reference pitch"
 msgstr "دَنگێ رَفَرَنسێ زێدَه بْكَه"
 
+#: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/youtube-player.tsx
@@ -1147,6 +1219,10 @@ msgstr "آموورا مووزیكێ"
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "لا"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "مێنیو"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

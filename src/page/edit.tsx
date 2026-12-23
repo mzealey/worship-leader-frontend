@@ -167,7 +167,7 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
             <TopBar
                 title={type === 'new' ? t`Submit New Song` : t`Correct Song`}
                 before={
-                    <IconButton onClick={handleClose} aria-label="back">
+                    <IconButton onClick={handleClose} aria-label={t`Back`}>
                         <Icon.Back />
                     </IconButton>
                 }
