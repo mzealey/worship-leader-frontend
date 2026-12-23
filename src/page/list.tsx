@@ -1,5 +1,7 @@
 import { Box } from '@mui/material';
+import clsx from 'clsx';
 import { useEffect } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import * as Icon from '../component/icons';
 import { SearchArea } from '../component/search-area';
 import { SongList } from '../component/song-list';
@@ -26,6 +28,7 @@ useSearchStore.subscribe((state) => {
 });
 
 export const PageList = () => {
+    const isPlayer = useIsPlayerMode();
     const verticalPagePadding = usePagePadding((state) => state.bottom + state.top);
     const pagePaddingTop = usePagePadding((state) => state.top);
 
@@ -39,11 +42,13 @@ export const PageList = () => {
     }, []);
 
     return (
-        <div className="list-page">
-            <div className="side-section" style={{ height: `calc(100vh - ${verticalPagePadding}px)` }}>
-                <Box component="img" src="img/search-page-side-img.svg" width={350} height={611} alt="" className="side-image" loading="eager" />
-                <Icon.Search className="side-icon" />
-            </div>
+        <div className={clsx('list-page', isPlayer && 'player-list-page')}>
+            {!isPlayer ? (
+                <div className="side-section" style={{ height: `calc(100vh - ${verticalPagePadding}px)` }}>
+                    <Box component="img" src="img/search-page-side-img.svg" width={350} height={611} alt="" className="side-image" loading="eager" />
+                    <Icon.Search className="side-icon" />
+                </div>
+            ) : null}
 
             <div className="list-main">
                 <div className="list-header" style={{ top: pagePaddingTop }}>

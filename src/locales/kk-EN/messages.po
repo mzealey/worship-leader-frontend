@@ -15,6 +15,7 @@ msgstr "Kóru parametrlerin jabý"
 msgid "Next section"
 msgstr "Kelesi bólim"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshalarynyń jınaǵy"
@@ -92,11 +93,16 @@ msgstr "Juldyz"
 msgid "Rename"
 msgstr "Atyn ózgertý"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "Tańdaýly jazba"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "Oflaın rejiminde ándi oınatý úshin, Chrome keńeıtilgen baptaýlaryndaǵy \"Faıl URL-derine qosymsha ruqsat berý\" optsııasyn iske qosyńyz"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "Án qoljetimsiz - qaıta synap kórý úshin Ǵalamtorǵa qosylyńyz ba?"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "sol"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "Ataýy"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "Án jınaqtaryn tańdaý"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "Qosymshany qoldanǵanda ekrannyń óshpeýine jol bermeý"
 msgid "Increase font size"
 msgstr "Árip ólshemin úlkeıtu"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "Izdeý"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "Jyljytu"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Ándi aýystyrý"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "Oınatylıp jatqan án joq"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "Eshteńe tabylmady"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip jiberildi"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "Mátindi jasyru"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "Qosymshanyń tili"
 msgid "Delete"
 msgstr "Óshirý"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "Barlyq {0} aýdarmany kórsetý"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Ánniń nómiri"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "Barlyq tilder"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "Eń tanymal"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "Barlyq {count} aýdarmany kórsetý"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Mátindi tazalaý"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "Jınaqtar men tańdaýlylardy eksporttaý"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "Kúıge keltirgishti kidirtý"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Indeks"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Faıldy importtańyz nemese sürlep tastańyz. Bar jınaqtar men tańdaýlylar saqtalady; ID-leri birdeı jınaqtar, importtalǵan kóshirme jańaraq bolsa jańartylady."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "Barlyq akkordtardyń barmaqpen basylýyn joǵaryda kórsetý me?"
 msgid "Language to use for text in the songbook"
 msgstr "Án jınaǵyndaǵy mátin úshin qoldanylatyn til"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "Jınaqtar"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Alystatý"
@@ -395,6 +438,10 @@ msgstr "Alystatý"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Kóru parametrleri"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip jiberildi"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "Jergilikli qosymsha qoljetimdi"
 msgid "Scroll left"
 msgstr "Solǵa syrǵytý"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "Ándi jınaqqa qosý"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Kórsetilimnen shyǵý"
@@ -454,6 +505,11 @@ msgstr "Ánniń ataýy"
 msgid "Music"
 msgstr "Mýzyka"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "Aralastyrý"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "Jınaqtar"
@@ -465,6 +521,10 @@ msgstr "Jınaqtyń kóshirmesin nemese tikeleı jınaqty bólisýdi qalaiysyz ba
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "Mikrofondy iske qosý múmkin bolmady. Qaıtalap kórińiz."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "Jınaqqa qosý"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "Ánniń qateligin túzeý"
 msgid "Update Song Languages"
 msgstr "Ánderdiń tilin jańartý"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "Negizgi navigatsııa"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "Kelesi"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "Qurý"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "Tikeleı jınaq"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "Kidirtý"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Artqa (keri)"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "Siz osy jınaqty óshirip tastaǵyńyz keledi me?"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "Kóru parametrleri"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Trek"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "Jınaqtyń atyn ózgertý"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "Qurylǵyda ádepki rejim"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Ataýlardy keńirek kórsetý úshin joǵarydaǵy tetiktiń mátinin jasyryńyz"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "Sizde ázirshe eşqandaı jınaq joq. Jınaq qurý úshin án betinen ánder qosyńyz."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "Skripka"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "Aýdarmalar"
 
@@ -606,6 +692,11 @@ msgstr "Suryptaý reti: Ádepki"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} sent"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "Jańa jınaq"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "Jazylǵan jyly"
 msgid "Decrease reference pitch"
 msgstr "Etalondyq dybys biiktigin tómendetý"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "Jınaq"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akkord áriptiń ólshemi"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "Albomdardy izdeý"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "Barlyq jınaqtaryńyz men tańdaýlylaryńyzdy basqa qurylǵyda importta
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Ataýy"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "Barlyq jınaqtaryńyz men tańdaýlylaryńyzdy basqa qurylǵyda importtatyn faıl retinde júkteńiz."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "Albomdardy qosý"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "Án"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "Jınaq quryp, ándi qosý"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "Elektrondyq poşta"
 msgid "Include Translation Source Title"
 msgstr "Aýdarma derekkóziniń ataýyn qosý"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "Worship Leader qosymshasynyń jınaǵy"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "Qosymsha rejimi"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Kúıge keltirgishti jalǵastyrý"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "Jınaqty óshirip tastaý ma?"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "Ándi jańartý"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Án ID-lerin qosý"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "Bul án osy jınaqta bar. Ándi ekinshi ret qosý múmkin emes."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
@@ -900,6 +1026,10 @@ msgstr "Siz jınaqty óshirip tastaǵyńyz keledi me?"
 msgid "Song Recordings"
 msgstr "Án jazbalary"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "Albomdy tańdaý"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Jınaqty óshirip tastaý ma?"
@@ -907,6 +1037,10 @@ msgstr "Jınaqty óshirip tastaý ma?"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Qosymshany qaıta júkteý"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "Jınaqtar men tańdaýlylardy importtaý"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "Sizdiń elektrondyq poştańyz"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "Oınatý"
 
@@ -946,7 +1084,12 @@ msgstr "Ánderdiń tizimi"
 msgid "Opensong"
 msgstr "OpenSong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "Albom muqabasy"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Madaqtaý jetekshi"
@@ -988,6 +1131,10 @@ msgstr "Ekinshi monıtor nemese symsyz ekran"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "Inıtsıalızatsııa derekterin alýda qatelik boldy. Ótinish, Ǵalamtorǵa qosylýyńyzdy iske qosyp, tómendegi «Qaıta synap kórińiz» tetigin basyńyz."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "Án tańdalmaǵan"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "Tolyq aqparat"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Jarty tonǵa ózgertý"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "Jazbalar"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "Siz qazir bul qosymshany braýzerde qoldanyp otyrsyz. Dúkennen qoljetim
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Hromatikalyq"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "Oınatqysh"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "Kórsetilim"
 msgid "Show Sheet Music"
 msgstr "Notalardy kórsetý"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "Jazba"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Jınaqtan shyǵý"
@@ -1124,6 +1283,7 @@ msgstr "Kórsetilimde akkordtardy kórsetý"
 msgid "Fa"
 msgstr "fa"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Albom"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "Reıtıng"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

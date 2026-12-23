@@ -1,0 +1,203 @@
+// component/player-bar.tsx & Player mode layout
+
+.player-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 50px;
+    z-index: calc(var(--mui-zIndex-appBar) + 1);
+    height: 86px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px 12px;
+    background-color: var(--mui-palette-background-paper);
+    border-top: 1px solid var(--mui-palette-border-main);
+    color: var(--mui-palette-text-primary);
+
+    .player-bar-main {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .player-bar-art-wrap {
+        flex: 0 0 auto;
+    }
+
+    .player-bar-art {
+        display: block;
+        width: 42px;
+        height: 42px;
+        border-radius: 4px;
+        object-fit: cover;
+    }
+
+    .player-bar-art-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        box-sizing: border-box;
+        background-color: var(--mui-palette-primary-main);
+        color: var(--mui-palette-primary-contrastText);
+
+        svg {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    .player-bar-info {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        line-height: 1.2;
+    }
+
+    .player-bar-title,
+    .player-bar-subtitle {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .player-bar-title {
+        font-weight: 600;
+    }
+
+    .player-bar-actions {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+
+        .song-actions {
+            gap: 0;
+        }
+
+        .MuiIconButton-root {
+            padding: 4px;
+        }
+
+        .MuiSvgIcon-root {
+            font-size: 18px;
+        }
+    }
+
+    .player-bar-controls {
+        display: flex;
+        align-items: center;
+        flex: 0 0 auto;
+        gap: 2px;
+    }
+
+    .player-bar-shuffle.active {
+        color: var(--mui-palette-secondary-main);
+    }
+
+    .player-bar-play {
+        padding: 4px;
+    }
+
+    .player-bar-progress {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 20px;
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .player-bar-time {
+        flex: 0 0 auto;
+        min-width: 30px;
+        text-align: center;
+    }
+
+    .player-bar-slider-wrap {
+        position: relative;
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 20px;
+        display: flex;
+        align-items: center;
+
+        .player-bar-slider-buffered {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            border-radius: 2px;
+            background-color: var(--mui-palette-audio-trackBuffered);
+            pointer-events: none;
+        }
+
+        .player-bar-slider-buffering {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            pointer-events: none;
+            opacity: 0.7;
+            background: linear-gradient(
+                -45deg,
+                var(--mui-palette-audio-trackBuffering) 25%,
+                transparent 25%,
+                transparent 50%,
+                var(--mui-palette-audio-trackBuffering) 50%,
+                var(--mui-palette-audio-trackBuffering) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 12px 12px;
+            animation: buffering-stripes 2s linear infinite;
+        }
+
+        .MuiSlider-root {
+            padding: 0;
+            height: 4px;
+            z-index: 1;
+        }
+
+        .MuiSlider-rail,
+        .MuiSlider-track {
+            height: 4px;
+        }
+
+        .MuiSlider-rail {
+            opacity: 1;
+            background-color: var(--mui-palette-audio-trackBg);
+        }
+    }
+}
+
+.player-mode {
+    .player-bottom-nav {
+        .bottom-button {
+            display: flex;
+            flex-direction: column;
+            padding: 2px 4px;
+            min-width: 0;
+            line-height: 1;
+        }
+    }
+
+    .player-bottom-spacer {
+        height: 136px;
+    }
+}
+
+@media only screen and (min-width: 900px) {
+    .player-bar {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}

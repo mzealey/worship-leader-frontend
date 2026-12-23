@@ -11,9 +11,9 @@ export const SQL = {
             song_usage, rating, real_song_usage,
             song_ts, favourite, search_title, alternative_search_titles, search_text, search_meta, sort_title, is_original,
             copyright_restricted, has_mp3, has_sheet, has_chord,
-            year
+            year, has_quality_mp3s
         ) VALUES (
-            ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
+            ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?
         )
         ON CONFLICT(id) DO UPDATE SET
             lang = excluded.lang,
@@ -41,7 +41,8 @@ export const SQL = {
             has_mp3 = excluded.has_mp3,
             has_sheet = excluded.has_sheet,
             has_chord = excluded.has_chord,
-            year = excluded.year
+            year = excluded.year,
+            has_quality_mp3s = excluded.has_quality_mp3s
         `,
 
     add_song_album: 'INSERT OR IGNORE INTO album_songs (song_id, album_id, track) VALUES (?,?,?)',

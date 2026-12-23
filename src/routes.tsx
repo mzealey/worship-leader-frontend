@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { RouteObject } from 'react-router';
 import { Navigate, Outlet, useLocation, useParams, useSearchParams } from 'react-router';
+import { useIsPlayerMode } from './app-mode';
 import { GATracker } from './component/analytics';
 import { PagesContainer } from './component/container';
 import { ErrorBoundary, RouteErrorBoundary } from './component/error-boundary';
@@ -112,7 +113,13 @@ export const routes: RouteObject[] = [
                 path: 'tuner',
                 lazy: async () => {
                     const { PageTuner } = await import('./page/tuner');
-                    return { Component: withLocale(PageTuner) };
+                    return {
+                        Component: withLocale(function PageTunerRoute() {
+                            const isPlayer = useIsPlayerMode();
+                            if (isPlayer) return <Navigate to="/" replace />;
+                            return <PageTuner />;
+                        }),
+                    };
                 },
             },
             {
@@ -142,6 +149,8 @@ export const routes: RouteObject[] = [
                     return {
                         Component: withLocale(function PagePrintSongbookRoute() {
                             const { set_id: sid } = useParams();
+                            const isPlayer = useIsPlayerMode();
+                            if (isPlayer) return <Navigate to={`/set-view/${sid ? parseInt(sid) : 0}`} replace />;
                             return <P set_id={sid ? parseInt(sid) : 0} />;
                         }),
                     };
@@ -153,6 +162,8 @@ export const routes: RouteObject[] = [
                     const m = await import('./page/edit');
                     return {
                         Component: withLocale(function PageNewSongRoute() {
+                            const isPlayer = useIsPlayerMode();
+                            if (isPlayer) return <Navigate to="/" replace />;
                             return <m.PageEditTextarea type="new" />;
                         }),
                     };
@@ -162,7 +173,13 @@ export const routes: RouteObject[] = [
                 path: 'edit-song/:song_id',
                 lazy: async () => {
                     const m = await import('./page/edit');
-                    return { Component: withLocale(m.PageEditSong) };
+                    return {
+                        Component: withLocale(function PageEditSongRoute() {
+                            const isPlayer = useIsPlayerMode();
+                            if (isPlayer) return <Navigate to="/" replace />;
+                            return <m.PageEditSong />;
+                        }),
+                    };
                 },
             },
             { path: 'songinfo', Component: OldSongInfo },

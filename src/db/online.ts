@@ -4,7 +4,7 @@ import { useAppLang } from '../i18n';
 import { get_browser_languages } from '../langdetect.es5';
 
 import { persistentStorage } from '../persistent-storage.es5';
-import type { Song, SongShortData, SongSource } from '../song';
+import type { Album, Song, SongShortData, SongSource } from '../song';
 import { fetch_json, generate_search_params, type AbortablePromise } from '../util';
 import { CommonDB, get_db_chosen_langs, type DBFilters, type _SearchMetaResult } from './common';
 
@@ -27,6 +27,7 @@ type GridQuery = BaseQuery & {
 export class OnlineDB extends CommonDB<BaseQuery> {
     private search_query: AbortablePromise<{ data: SongShortData | SongShortData[]; total?: number }> | null = null;
     private count_query: AbortablePromise<{ total: number }> | null = null;
+    private _albums_promise?: Promise<{ albums?: Album[] }>; // Need to store the promise so that multiple calls while in-flight will not cause multiple requests
     //song_query = null;
     _type = 'online';
     _instant_total_query = true; // Don't rely on RTT to figure out if we should do a slower total query
@@ -157,6 +158,27 @@ export class OnlineDB extends CommonDB<BaseQuery> {
     }
 
     _sources_promise?: Promise<{ song_source_info: SongSource[] }>; // Need to store the promise so that multiple calls while in-flight will not cause multiple requests
+    async get_albums(): Promise<Album[]> {
+        if (!this._albums_promise) {
+            // Cache in localStorage for a week (same as song sources)
+            const cur_obj = persistentStorage.getObj<{ albums?: Album[] }>('albumdb');
+            const lastTs = persistentStorage.getObj<number>('albumdb-ts', 0);
+            if (!cur_obj || lastTs + 7 * 24 * 60 * 60 * 1000 < Date.now()) {
+                this._albums_promise = fetch_json(`${DB_PATH}.dbmeta.json`, { cache: 'no-store' });
+
+                this._albums_promise.then((albumdb) => {
+                    persistentStorage.setObj('albumdb', albumdb);
+                    persistentStorage.setObj('albumdb-ts', Date.now());
+                });
+            } else {
+                this._albums_promise = Promise.resolve(cur_obj);
+            }
+        }
+
+        const albumdb = await this._albums_promise;
+        return albumdb?.albums || [];
+    }
+
     async get_song_sources(): Promise<SongSource[]> {
         if (!this._sources_promise) {
             // Cache in localStorage for a week

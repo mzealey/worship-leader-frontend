@@ -7,7 +7,11 @@ let SearchFilters: typeof import('../../src/component/search-filters').SearchFil
 let mockSources: Record<number, number>;
 let mockTags: Record<number, number>;
 let mockSourceList: { id: number; name: string }[];
-let mockFilters: { search: string; order_by: string; lang?: string; songkey?: string };
+let mockFilters: { search: string; order_by: string; lang?: string; songkey?: string; album_id?: string };
+let mockPlayerMode: boolean;
+let mockAlbums: Array<{ id: number; title: string; lang?: string }>;
+let mockAlbumFetch: (() => Promise<any>) | undefined;
+let mockChosenLangs: string[];
 let mockSetFilters: ReturnType<typeof vi.fn>;
 let mockUseHNotation: boolean;
 let mockMetaDb: {
@@ -30,6 +34,10 @@ describe('SearchFilters', () => {
         mockFilters = { search: '', order_by: '', lang: undefined };
         mockSetFilters = vi.fn();
         mockUseHNotation = false;
+        mockPlayerMode = false;
+        mockAlbums = [];
+        mockAlbumFetch = undefined;
+        mockChosenLangs = [];
         mockMetaDb = { tag_groups: {}, tag_mappings: {}, tags: {}, sources: {}, languages: {} };
 
         vi.doMock('../../src/event-socket', () => ({
@@ -48,6 +56,7 @@ describe('SearchFilters', () => {
                 ideal_debounce: () => 300,
                 type: () => 'offline',
                 get_song_sources: vi.fn(() => Promise.resolve(mockSourceList)),
+                get_albums: () => (mockAlbumFetch ? mockAlbumFetch() : Promise.resolve(mockAlbums)),
                 db_suggest: vi.fn().mockResolvedValue([]),
             }),
             on_db_change: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
@@ -87,10 +96,26 @@ describe('SearchFilters', () => {
             PageSourceSelect: () => <div data-testid="source-select" />,
         }));
         vi.doMock('../../src/page/tag_select', () => ({
-            PageTagSelect: () => <div data-testid="tag-select" />,
+            PageTagSelect: ({ onClose }: any) => (
+                <div data-testid="tag-select">
+                    <button onClick={onClose}>close-tag-select</button>
+                </div>
+            ),
+        }));
+        vi.doMock('../../src/page/album_select', () => ({
+            PageAlbumSelect: ({ onClose }: any) => (
+                <div data-testid="album-select">
+                    <button onClick={onClose}>close-album-select</button>
+                </div>
+            ),
+        }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => mockPlayerMode,
+            useAppMode: () => (mockPlayerMode ? 'player' : 'worship'),
+            getAppMode: () => (mockPlayerMode ? 'player' : 'worship'),
         }));
         vi.doMock('../../src/db/common', () => ({
-            get_db_chosen_langs: vi.fn(() => []),
+            get_db_chosen_langs: vi.fn(() => mockChosenLangs),
         }));
 
         const mod = await import('../../src/component/search-filters');
@@ -192,5 +217,71 @@ describe('SearchFilters', () => {
         renderWithProviders(<SearchFilters />);
         const customSelect = getKeySelect();
         expect(customSelect.value).toBe('Cb');
+    });
+
+    it('renders only the Player mode filters', async () => {
+        mockPlayerMode = true;
+        renderWithProviders(<SearchFilters />);
+
+        expect(screen.getByTitle('Choose Song Languages')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Tags' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Album' })).toBeInTheDocument();
+        expect(screen.queryByTitle('Sort Order: Default')).toBeNull();
+        expect(screen.queryByTitle('Select Key')).toBeNull();
+        expect(screen.queryByText('Choose Song Books')).toBeNull();
+        expect(screen.queryByText('Has Chords')).toBeNull();
+        expect(document.querySelector('.player-search-filters')).toBeTruthy();
+    });
+
+    it('updates language, tags and albums in Player mode', async () => {
+        mockPlayerMode = true;
+        mockAlbums = [
+            { id: 5, title: 'Album Five', lang: 'en' },
+            { id: 6, title: 'Album Six', lang: 'en' },
+        ];
+        mockMetaDb = {
+            tag_groups: {},
+            tag_mappings: { 1: { id: 1, tag_group: 'theme', tag_code: 'praise' } },
+            tags: { praise: { en: 'Praise' } },
+            sources: {},
+            languages: {},
+        };
+        mockTags = { 1: 1 };
+        mockChosenLangs = ['en', 'tr'];
+        mockFilters.album_id = '5,6';
+        renderWithProviders(<SearchFilters />);
+
+        const select = document.querySelector('.player-search-filters select') as HTMLSelectElement;
+        fireEvent.change(select, { target: { value: 'tr' } });
+        expect(mockSetFilters).toHaveBeenCalledWith({ lang: 'tr' });
+
+        expect(await screen.findByText('Tags: Praise')).toBeInTheDocument();
+        expect(await screen.findByText('Album: Album Five, Album Six')).toBeInTheDocument();
+
+        const tagsButton = screen.getByText('Tags: Praise');
+        fireEvent.click(tagsButton);
+        expect(await screen.findByTestId('tag-select')).toBeInTheDocument();
+        fireEvent.click(screen.getByText('close-tag-select'));
+        expect(screen.queryByTestId('tag-select')).toBeNull();
+
+        const albumButton = screen.getByText('Album: Album Five, Album Six');
+        fireEvent.click(albumButton);
+        expect(await screen.findByTestId('album-select')).toBeInTheDocument();
+        fireEvent.click(screen.getByText('close-album-select'));
+        expect(screen.queryByTestId('album-select')).toBeNull();
+
+        const clearButtons = screen.getAllByTitle('Clear text');
+        fireEvent.click(clearButtons[0]);
+        fireEvent.click(clearButtons[1]);
+        expect(resetTagFilterMock).toHaveBeenCalledTimes(1);
+        expect(mockSetFilters).toHaveBeenCalledWith({ album_id: undefined });
+    });
+
+    it('handles Player album load failures without crashing', async () => {
+        mockPlayerMode = true;
+        mockAlbumFetch = vi.fn().mockRejectedValue(new Error('no albums'));
+        renderWithProviders(<SearchFilters />);
+        expect(await screen.findByRole('button', { name: 'Album' })).toBeInTheDocument();
+        expect(screen.getByTitle('Choose Song Languages')).toBeInTheDocument();
     });
 });

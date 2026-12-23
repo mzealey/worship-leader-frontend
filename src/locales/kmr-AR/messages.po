@@ -15,6 +15,7 @@ msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ بْگِرَه"
 msgid "Next section"
 msgstr "بِشا پِشڤَه"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "كومَكِه ژْه رِڤَبَرا پَرَستْنِه"
@@ -92,11 +93,16 @@ msgstr "ستێر"
 msgid "Rename"
 msgstr "ژْه نوو ڤَه بْناڤكْرْن"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "ریكوردا بْژارَه"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "ژْه بو كۇ تۇ لێدانا لاڤْژان بْه ئاوایێ بێ‌سَرهێل بْكار بیني، ژْه كَرَما خوَه ڤَبْژِركا “Allow access to file URLs” دْه أیاركْرْنا درێژكَرا Chrome دَه گَنگاز بْكَه"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "لاڤْژ نینَه - خوَه بْه اْنتَرنَتِه ڤَه گْرِه بْدَه أوو پْشترَه دیسا هَول بْدَه؟"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "سول"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "ناڤ"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "پْرتووكِن لاڤْژان بْبْژِرَه"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "دَما بْكارانینا پروگرامِه، نَهِلَه كۇ �
 msgid "Increase font size"
 msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "بْگَرَه"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "بْسِپینَه"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "لاڤْژان بْگۇهَرینَه"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "تۇ لاڤْژ نایِه لێدان"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "تۇ أنجام نَهاتَه دیتْن"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "كومان: {added} زِدَه كْر، {updated} سَروَخت كْر، {skipped} دَرْباس كْر"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "پَیڤان ڤَشِرَه"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "زْمانِه آپپ"
 msgid "Delete"
 msgstr "ژِبْبَه"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "هَموو {0} وَرگَرانان نیشان بْدَه"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "هَژمارا لاڤْژِه"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "هَموو زْمانان"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "یِن هَري بْه ناڤ أوو دَنگ"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "هَموو {count} وَرگَرانان نیشان بْدَه"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "پَیڤان پاقژ بْكَه"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "لیستَیێن لێدانێ أوو بْژارَه ئێكسپۆرت بْكَه"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "توونَرێ راوەستینە"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "نْمینوك"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "دوسیَه‌یِهك ئیمپۆرت بْكَه یان بْكیشینَه أوو بَرْدَه. لیستَیێن لێدانێ أوو بْژارَیێن هَیِه دْمێنِن؛ لیستَیێن لێدانێ یێن هَمان ئایدی، گَر كوپیا ئیمپۆرت‌كْری نووژَنتر بْبِت، سَروَخت دْبْن."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "هَمِه جْهِن تْلْیِن كوردان لِ سەرِ دْیا
 msgid "Language to use for text in the songbook"
 msgstr "زْمانِه كۇ ژْه بو نْڤیسِه دْه پْرتووكا لاڤْژان دَه وَرَه بْكارانین"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "لیستَیێن لێدانێ"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "بچووک بكَه"
@@ -395,6 +438,10 @@ msgstr "بچووک بكَه"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "لیستَیێن لێدانێ: {added} زِدَه كْر، {updated} سَروَخت كْر، {skipped} دَرْباس كْر"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "آپپا خوَه‌جيهي بَردَست هَ"
 msgid "Scroll left"
 msgstr "بْسِپینَه بۆ چەپ"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "لاڤْژَكِه لْه لیستَیا لێدانێ زِدَه بْكَه"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "ژْ پِشكِشكْرْنێ دَركَڤَه"
@@ -454,6 +505,11 @@ msgstr "سَرناڤا لاڤْژِه"
 msgid "Music"
 msgstr "مووزیك"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "تَڤلْحَڤ بْلْیزَه"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "كومان"
@@ -465,6 +521,10 @@ msgstr "تۇ دْخوازي كوپْیَكِه ژْه ڤِه كومِه پارڤ
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "میكروفون نایِه دَستپێكْرْن. ژْه كَرَما خوَه دیسا هَول بْكَه."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "لْه لیستَیا لێدانێ زِدَه بْكَه"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "لاڤْژِه راست بْكَه"
 msgid "Update Song Languages"
 msgstr "زْمانِن لاڤْژان سَروَخت بْكَه"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "ناڤیگاسیۆنا سَرَكِه"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "پِشڤَه"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "بْافْرینَه"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "كوما زْندي"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "راوەستینە"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "پاشڤَه"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "تۇ بْه راستي دْخوازي ڤِه لیستَیا لێدانێ ژِبْبي؟"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "پارچَیا مۇزیكِه"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "لیستَیا لێدانێ ژْه نوو ڤَه بْناڤ بْكَه"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "ستاندارد بْپێی دۆخا ئامێر"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "نْڤیسارا بْشكوكا ژورین ڤَشِرَه دا كۇ سَرناڤ بَرفْرَهتْر بْبْن"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "هینا لیستَیَكِه تَه یا لێدانێ تۇنَه نَه. ژْه بو یَكِه چِبْكي، ژْه رووپَلا لاڤْژان لاڤْژ لێ زِدَه بْكَه."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "كَمان"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "وَرگَر"
 
@@ -606,6 +692,11 @@ msgstr "رِزشِوَه: ستاندارد"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} سِنت"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "لیستَیا لێدانێ یا نوو"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "سالا نْڤیساندْنِه"
 msgid "Decrease reference pitch"
 msgstr "دَنگێ رَفَرَنسێ كێم بْكَه"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "لیستَیا لێدانێ"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "قَبارَیا تیپِن كوردان"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "لْه آلبومان بْگَرَه"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "هَموو كومان أوو بْژارَیێن خوَه وەك دوسی
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "سَرناڤ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "هَموو لیستَیێن خوَه یێن لێدانێ أوو بْژارَیێن خوَه وەك دوسیَه‌یِهك داخَه كۇ لْ ئامێرَكِه دی دْشێت ئیمپۆرت بْبِت."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "آلبومان زِدَه بْكَه"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "لاڤْژ"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "لیستَیَكِه لێدانێ بْافْرینَه أوو لاڤْژِه لْه لیستَیا لێدانێ زِدَه بْكَه"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "أماْل"
 msgid "Include Translation Source Title"
 msgstr "سَرناڤا چاڤكانیا وَرگَرِه زِدَه بْكَه"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "لیستَیَكِه لێدانێ ژْه رِڤَبَرا پَرَستْنِه"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "دۆخا آپپ"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "توونَرێ بْدومینَه"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "لیستَیا لێدانێ ژِبْبَه؟"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "لاڤْژِه سَروَخت بْكَه"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "ئایدیێن لاڤْژان زِدَه بْكَه"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "أڤ لاڤْژ بَرِه دْه ڤِه لیستَیا لێدانێ دَه یَه. جارَكَه دْن نایِه لِزِدَكْرْن."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "لاڤْژَكِه ژْه رِڤَبَرا پَرَستْنِه"
@@ -900,6 +1026,10 @@ msgstr "تۇ بْه راستي دْخوازي أڤ كوم ژِبْبي؟"
 msgid "Song Recordings"
 msgstr "ریكوردِن لاڤژِه"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "آلبومێ هْلبْژِرَه"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "كومِه ژِبْبَه؟"
@@ -907,6 +1037,10 @@ msgstr "كومِه ژِبْبَه؟"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "آپپ ژْه نوو ڤَه بار بْكَه"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "لیستَیێن لێدانێ أوو بْژارَه ئیمپۆرت بْكَه"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "أماْلا تَه"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "بْلْیزَه"
 
@@ -946,7 +1084,12 @@ msgstr "لیستَیا لاڤْژان"
 msgid "Opensong"
 msgstr "ٲوپَنسونگ"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "وێنَیا آلبومێ"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "رِڤَبَرا پَرَستْنِه"
@@ -988,6 +1131,10 @@ msgstr "أكرانَكِه دْن یان ژي أكرانَكِه بِتِل"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "خَلَتي دْه وَرگرتنا دانەیێن دَستپِه‌كِه دَه هَیَه. ژْه كَرَما خوَه پَیوَندْیا اْنتَرنَتِه ڤَه‌كَه أوو لْه ژِر 'ژْه نوو ڤَه هَول بْكَه' بْتَپْسینَه."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "تۇ لاڤْژ نَهاتِیَه هْلبْژارتْن"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "هوورگيلي"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "ڤَگۇهاستْنا بْه سَمیتونان"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "ریكورد"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "تۇ نْها ڤِه آپپِه دْه گَروكَكِه مالپَرِ
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتیك"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "لێدَر"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "نیشاندان"
 msgid "Show Sheet Music"
 msgstr "پَلا مووزیكِه دْیار بْكَه"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "ریكورد"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "ژْه كومِه دَركَڤَه"
@@ -1124,6 +1283,7 @@ msgstr "دِ پِشكِشكْرْنِه دِ كوردان خۇیا بكَه"
 msgid "Fa"
 msgstr "فا"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "آلبوم"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "نْرخاندْن"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

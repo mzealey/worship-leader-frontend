@@ -377,4 +377,60 @@ describe('PageSettings', () => {
         });
         expect(switchDbApiMock).toHaveBeenLastCalledWith(false, true, expect.any(Function));
     });
+
+    it('defaults to Worship Leader mode and switches to Player mode from the first setting', () => {
+        renderWithRouter(<PageSettings />);
+
+        const appSection = screen.getByRole('heading', { name: 'App' }).closest('section')!;
+        const modeGroup = within(appSection).getByRole('group', { name: 'App mode' });
+        expect(within(modeGroup).getByRole('button', { name: 'Worship Leader' })).toHaveAttribute('aria-pressed', 'true');
+        expect(within(modeGroup).getByRole('button', { name: 'Player' })).toHaveAttribute('aria-pressed', 'false');
+
+        const labels = [...appSection.querySelectorAll('.settings-field-label, .settings-label')].map((el) => el.textContent);
+        expect(labels[0]).toBe('App mode');
+
+        fireEvent.click(within(modeGroup).getByRole('button', { name: 'Player' }));
+        expect(settingsMock.settingSetters['app-mode']).toHaveBeenCalledWith('player');
+    });
+
+    it('renders simplified Player mode settings', async () => {
+        settingsMock.settingValues['app-mode'] = 'player';
+        renderWithRouter(<PageSettings />);
+
+        expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['App', 'Languages', 'Database', 'App information']);
+        const appSection = screen.getByRole('heading', { name: 'App' }).closest('section')!;
+        const modeGroup = within(appSection).getByRole('group', { name: 'App mode' });
+        expect(within(modeGroup).getByRole('button', { name: 'Player' })).toHaveAttribute('aria-pressed', 'true');
+        expect(within(appSection).getByText('App language')).toBeInTheDocument();
+        expect(within(appSection).getByText('Theme')).toBeInTheDocument();
+        expect(within(appSection).getByRole('switch', { name: 'Hide lyrics' })).toBeInTheDocument();
+
+        // Worship-only controls are hidden
+        expect(screen.queryByText('View options')).toBeNull();
+        expect(screen.queryByText('Presentation')).toBeNull();
+        expect(screen.queryByText('Show key, time signature and tempo in song list')).toBeNull();
+        expect(screen.queryByText('Hide top button text to make titles wider')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Import/Export' })).toBeNull();
+        expect(screen.queryByText(/Song font size/)).toBeNull();
+        expect(screen.queryByText(/Display Lyrics\?/)).toBeNull();
+
+        // Shared database and languages settings remain
+        expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
+        await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
+        expect(screen.getByText('Update Songs')).toBeInTheDocument();
+    });
+
+    it('toggles Hide lyrics in Player mode through display-lyrics', () => {
+        settingsMock.settingValues['app-mode'] = 'player';
+        renderWithRouter(<PageSettings />);
+
+        const hideLyrics = screen.getByRole('switch', { name: 'Hide lyrics' });
+        expect(hideLyrics).not.toBeChecked();
+        fireEvent.click(hideLyrics);
+        expect(settingsMock.settingSetters['display-lyrics']).toHaveBeenCalledWith(false);
+
+        settingsMock.settingValues['display-lyrics'] = false;
+        renderWithRouter(<PageSettings />);
+        expect(screen.getAllByRole('switch', { name: 'Hide lyrics' })[1]).toBeChecked();
+    });
 });

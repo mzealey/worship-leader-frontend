@@ -6,6 +6,7 @@ import { t } from '@lingui/core/macro';
 import { Alert, Button, CircularProgress, IconButton, List } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
+import { useIsPlayerMode } from '../app-mode';
 import { ImageButton } from '../component/basic';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
@@ -13,6 +14,7 @@ import { SongListLink } from '../component/song-list';
 import { TopBar } from '../component/top-bar';
 import { DB } from '../db';
 
+import { usePlayerStore } from '../player-store';
 import { on_set_db_update, SET_DB, type SetEntry } from '../set-db';
 import { generate_set_share_link } from '../set-utils';
 import type { MaybeLoadedSong } from '../song';
@@ -25,9 +27,10 @@ interface SongListSortableProps {
     song: MaybeLoadedSong;
     set: SetEntry;
     onDeleteItem: () => void;
+    onPlay?: (song: MaybeLoadedSong) => void;
 }
 
-const SongListSortable = ({ id, index, song, set, onDeleteItem }: SongListSortableProps) => {
+const SongListSortable = ({ id, index, song, set, onDeleteItem, onPlay }: SongListSortableProps) => {
     const { setNodeRef, transform, attributes, listeners, transition } = useSortable({
         id: id,
     });
@@ -39,7 +42,7 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem }: SongListSortab
 
     return (
         <div ref={setNodeRef} style={style}>
-            <SongListLink withStripe={index % 2 == 1} song={song} set_id={set?.id} noAddToSet>
+            <SongListLink withStripe={index % 2 == 1} song={song} set_id={set?.id} noAddToSet onPlay={onPlay ? () => onPlay(song) : undefined}>
                 {!set.ro && (
                     <IconButton onClick={onDeleteItem} size="large" title={t`Delete`} aria-label={t`Delete`}>
                         <Icon.Delete />
@@ -60,6 +63,7 @@ interface SetViewSortableProps {
     set: SetEntry;
     onSortEnd: (oldIndex: number, newIndex: number) => void;
     onDeleteItem: (song_id: number) => void;
+    onPlay?: (song: MaybeLoadedSong) => void;
 }
 
 const DRAG_STYLE_ID = 'dnd-drag-prevents-clicks';
@@ -78,7 +82,7 @@ const removeDragPreventionStyle = () => {
     }, 0);
 };
 
-const SetViewSortable = ({ songs, set, onSortEnd, onDeleteItem }: SetViewSortableProps) => {
+const SetViewSortable = ({ songs, set, onSortEnd, onDeleteItem, onPlay }: SetViewSortableProps) => {
     const [activeSong, setActiveSong] = useState<number | string | null>(null);
     const sensors = useSensors(useSensor(MouseSensor), useSensor(TouchSensor));
     return (
@@ -109,7 +113,15 @@ const SetViewSortable = ({ songs, set, onSortEnd, onDeleteItem }: SetViewSortabl
             <List component="div" disablePadding>
                 <SortableContext strategy={verticalListSortingStrategy} items={songs}>
                     {songs.map((song, idx) => (
-                        <SongListSortable id={song.id} key={song.id} index={idx} song={song} set={set} onDeleteItem={() => onDeleteItem(song.id)} />
+                        <SongListSortable
+                            id={song.id}
+                            key={song.id}
+                            index={idx}
+                            song={song}
+                            set={set}
+                            onDeleteItem={() => onDeleteItem(song.id)}
+                            onPlay={onPlay}
+                        />
                     ))}
                 </SortableContext>
             </List>
@@ -123,6 +135,7 @@ export interface PageSetViewProps {
 
 export const PageSetView = ({ set_id }: PageSetViewProps) => {
     const navigate = useNavigate();
+    const isPlayer = useIsPlayerMode();
     const [songs, setSongs] = useState<MaybeLoadedSong[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [loadError, setLoadError] = useState<boolean>(false);
@@ -178,7 +191,9 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
 
     const shareSet = () => {
         if (!set) return;
-        if (set.live) {
+        if (isPlayer) {
+            setShareSetLink(generate_set_share_link(set, false));
+        } else if (set.live) {
             setShareSetLink(generate_set_share_link(set, true));
         } else {
             setShareSetDialog(true);
@@ -194,7 +209,7 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
                             <Icon.Back />
                         </IconButton>
                     }
-                    title={t`Set`}
+                    title={isPlayer ? t`Playlist` : t`Set`}
                 />
                 {isLoading ? (
                     <div className="set-view-loading">
@@ -221,31 +236,63 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
                     </IconButton>
                 }
                 documentTitle={set.name}
-                title={(set.live ? t`Live Set` : t`Set`) + ': ' + set.name}
+                title={(isPlayer ? t`Playlist` : set.live ? t`Live Set` : t`Set`) + ': ' + set.name}
             >
-                <ImageButton
-                    icon={Icon.Present}
-                    onClick={() => {
-                        if (songs[0]) navigate(`/song/${songs[0].id}/${set.id}?present=1`);
-                    }}
-                    disabled={!songs.length}
-                >
-                    {t`Present`}
-                </ImageButton>
-                <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
-                    {t`Print Songbook`}
-                </ImageButton>
+                {!isPlayer ? (
+                    <>
+                        <ImageButton
+                            icon={Icon.Present}
+                            onClick={() => {
+                                if (songs[0]) navigate(`/song/${songs[0].id}/${set.id}?present=1`);
+                            }}
+                            disabled={!songs.length}
+                        >
+                            {t`Present`}
+                        </ImageButton>
+                        <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
+                            {t`Print Songbook`}
+                        </ImageButton>
+                    </>
+                ) : null}
                 <ImageButton icon={Icon.Share} onClick={shareSet}>
                     {t`Share`}
                 </ImageButton>
             </TopBar>
+
+            {isPlayer ? (
+                <div className="player-set-actions">
+                    <Button
+                        variant="contained"
+                        color="primary"
+                        startIcon={<Icon.Play />}
+                        disabled={!songs.length}
+                        onClick={() => {
+                            const first = songs.find((song) => !('not_loaded' in song));
+                            if (first && !('not_loaded' in first)) void usePlayerStore.getState().playFromSet(set.id, first.id);
+                        }}
+                    >
+                        {t`Play`}
+                    </Button>
+                    <Button
+                        variant="outlined"
+                        color="primary"
+                        startIcon={<Icon.Shuffle />}
+                        disabled={!songs.length}
+                        onClick={() => {
+                            void usePlayerStore.getState().playFromSet(set.id, undefined, { shuffle: true, random_start: true });
+                        }}
+                    >
+                        {t`Shuffle`}
+                    </Button>
+                </div>
+            ) : null}
 
             {shareSetDialog ? <PageSetShare set={set} onClose={() => setShareSetDialog(false)} onShare={setShareSetLink} /> : null}
             {shareSetLink ? (
                 <PageSharer
                     url={shareSetLink}
                     title={t`How do you want to share this?`}
-                    subject={t`A set from Worship Leader`}
+                    subject={isPlayer ? t`A playlist from Worship Leader` : t`A set from Worship Leader`}
                     onClose={() => setShareSetLink(null)}
                 />
             ) : null}
@@ -255,6 +302,13 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
             <SetViewSortable
                 songs={songs || []}
                 set={set}
+                onPlay={
+                    isPlayer
+                        ? (song) => {
+                              if (!('not_loaded' in song)) void usePlayerStore.getState().playFromSet(set.id, song.id);
+                          }
+                        : undefined
+                }
                 onSortEnd={(oldIndex, newIndex) => {
                     // Have to update a new copy of the array...
                     const newSongs = [...(songs || [])];

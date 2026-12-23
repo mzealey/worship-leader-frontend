@@ -9,11 +9,13 @@ let mockSET_DB: {
     rename_set: ReturnType<typeof vi.fn>;
     get_set_title: ReturnType<typeof vi.fn>;
 };
+let playerMode = false;
 
 describe('PageSetRename', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        playerMode = false;
 
         mockSET_DB = {
             rename_set: vi.fn().mockResolvedValue(undefined),
@@ -23,6 +25,10 @@ describe('PageSetRename', () => {
         vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/set-db', () => ({
             SET_DB: mockSET_DB,
+        }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
         }));
 
         const mod = await import('../../src/page/dialog-set-rename');
@@ -34,6 +40,12 @@ describe('PageSetRename', () => {
 
         expect(screen.getByText('Rename Set')).toBeInTheDocument();
         expect(screen.getByText('Cancel')).toBeInTheDocument();
+    });
+
+    it('uses playlist wording in Player mode', () => {
+        playerMode = true;
+        renderWithRouter(<PageSetRename set_id={1} />);
+        expect(screen.getByText('Rename Playlist')).toBeInTheDocument();
     });
 
     it('loads current set name', async () => {

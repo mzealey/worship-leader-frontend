@@ -8,6 +8,7 @@ let parseSearch: ReturnType<typeof vi.fn>;
 let routes: typeof import('../src/routes').routes;
 let songInfoMounts = 0;
 let songInfoUnmounts = 0;
+let playerMode = false;
 
 async function importRoutes() {
     vi.resetModules();
@@ -17,6 +18,7 @@ async function importRoutes() {
     parseSearch = vi.fn(() => ({}));
     songInfoMounts = 0;
     songInfoUnmounts = 0;
+    playerMode = false;
 
     vi.doMock('../src/page/list', () => ({
         PageList: () => <div data-testid="page-list" />,
@@ -73,6 +75,11 @@ async function importRoutes() {
     vi.doMock('../src/splash-util.es5', () => ({
         is_bot: vi.fn(() => false),
         parse_search: parseSearch,
+    }));
+    vi.doMock('../src/app-mode', () => ({
+        useIsPlayerMode: () => playerMode,
+        useAppMode: () => (playerMode ? 'player' : 'worship'),
+        getAppMode: () => (playerMode ? 'player' : 'worship'),
     }));
 
     ({ routes } = await import('../src/routes'));
@@ -204,6 +211,40 @@ describe('routes', () => {
             createSetFromUrl.mockRejectedValueOnce(new Error('server error'));
             renderRoute('/page-set-list?set_uuid=abc');
             await vi.waitFor(() => expect(errorSpy).toHaveBeenCalledWith('Failed to create set from URL', expect.any(Error)));
+        });
+    });
+
+    describe('Player mode redirects', () => {
+        it('redirects worship-only routes back to search', async () => {
+            playerMode = true;
+            renderRoute('/tuner');
+            expect(await screen.findByTestId('page-list')).toBeInTheDocument();
+
+            renderRoute('/add-song');
+            expect(await screen.findByTestId('page-list')).toBeInTheDocument();
+
+            renderRoute('/edit-song/55');
+            expect(await screen.findByTestId('page-list')).toBeInTheDocument();
+            expect(screen.queryByTestId('edit-song')).toBeNull();
+        });
+
+        it('redirects print songbook to the playlist', async () => {
+            playerMode = true;
+            renderRoute('/print-songbook/7');
+            expect(await screen.findByTestId('set-view')).toHaveAttribute('data-set', '7');
+            expect(screen.queryByTestId('print-songbook')).toBeNull();
+        });
+
+        it('still renders playlists, song pages and settings', async () => {
+            playerMode = true;
+            renderRoute('/set-view/42');
+            expect(await screen.findByTestId('set-view')).toHaveAttribute('data-set', '42');
+
+            renderRoute('/song/12/42');
+            expect(await screen.findByTestId('song-info')).toHaveAttribute('data-set', '42');
+
+            renderRoute('/settings');
+            expect(await screen.findByTestId('settings')).toBeInTheDocument();
         });
     });
 });

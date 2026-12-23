@@ -52,6 +52,8 @@ describe('settings-store', function () {
             expect(settings.poweron).toBe(false);
             expect(settings.sidebyside).toBe(false);
             expect(settings.theme).toBe('');
+            expect(settings['app-mode']).toBe('worship');
+            expect(settings['player-shuffle']).toBe(false);
         });
 
         it('updateSetting changes a setting value', function () {
@@ -278,6 +280,43 @@ describe('settings-store', function () {
             expect(settingsStoreMod.normalize_song_zoom(10)).toBe(60);
             expect(settingsStoreMod.normalize_song_zoom(1000)).toBe(400);
             expect(settingsStoreMod.normalize_song_zoom('invalid')).toBe(140);
+        });
+
+        it('normalizes app mode and player shuffle when migrating persisted settings', async function () {
+            persistentStorage.set(
+                'settings-storage',
+                JSON.stringify({
+                    state: { settings: { 'app-mode': 'invalid', 'player-shuffle': 'yes', theme: 'dark' } },
+                    version: 6,
+                }),
+            );
+
+            vi.resetModules();
+            vi.doMock('../src/splash-util.es5', () => ({ is_bot: () => false }));
+            vi.doMock('../src/util', () => ({ is_cordova: () => false }));
+
+            const freshMod = await import('../src/settings-store');
+            expect(freshMod.getSetting('app-mode')).toBe('worship');
+            expect(freshMod.getSetting('player-shuffle')).toBe(false);
+            expect(freshMod.getSetting('theme')).toBe('dark');
+        });
+
+        it('keeps player mode and shuffle when already valid', async function () {
+            persistentStorage.set(
+                'settings-storage',
+                JSON.stringify({
+                    state: { settings: { 'app-mode': 'player', 'player-shuffle': true } },
+                    version: 6,
+                }),
+            );
+
+            vi.resetModules();
+            vi.doMock('../src/splash-util.es5', () => ({ is_bot: () => false }));
+            vi.doMock('../src/util', () => ({ is_cordova: () => false }));
+
+            const freshMod = await import('../src/settings-store');
+            expect(freshMod.getSetting('app-mode')).toBe('player');
+            expect(freshMod.getSetting('player-shuffle')).toBe(true);
         });
 
         it('normalizes chord font size values', function () {

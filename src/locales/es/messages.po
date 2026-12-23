@@ -15,6 +15,7 @@ msgstr "Cerrar opciones de visualización"
 msgid "Next section"
 msgstr "Sección siguiente"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Una colección de Worship Leader"
@@ -92,11 +93,16 @@ msgstr "Estrella"
 msgid "Rename"
 msgstr "Renombrar"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "Grabación favorita"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "Para permitir la reproducción de canciones sin conexión, por favor activa la opción \"Permitir el acceso a las URL de archivos\" en los ajustes de la extensión de Chrome"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "Canción no disponible: conéctate a internet para volver a intentarlo."
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "Sol"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "Nombre"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "Escoger Libros de Canciones"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "No permitir que se apague la pantalla cuando estás usando el programa"
 msgid "Increase font size"
 msgstr "Aumentar tamaño de letra"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "Buscar"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "Desplazar"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Cambiar canciones"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "No se está reproduciendo ninguna canción"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "No se encontró ningún resultado"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Colecciones: {added} añadidas, {updated} actualizadas, {skipped} omitidas"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "Ocultar letra"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "Idioma de la App"
 msgid "Delete"
 msgstr "Eliminar"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "Mostrar todas las {0} traducciones"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Número de canción"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "Todos los Idiomas"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "Más populares"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "Mostrar todas las {count} traducciones"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Borrar texto"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "Exportar listas de reproducción y favoritos"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "Pausar afinador"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Índice"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Importa un archivo o arrástralo y suéltalo. Las listas de reproducción y favoritos existentes se conservan; las listas de reproducción con el mismo ID se actualizan si la copia importada es más reciente."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "¿Mostrar todas las digitaciones de acordes arriba?"
 msgid "Language to use for text in the songbook"
 msgstr "Idioma del texto en el cancionero"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "Listas de reproducción"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Alejar"
@@ -395,6 +438,10 @@ msgstr "Alejar"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Opciones de visualización"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Listas de reproducción: {added} añadidas, {updated} actualizadas, {skipped} omitidas"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "App Nativa Disponible"
 msgid "Scroll left"
 msgstr "Desplazar a la izquierda"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "Añadir canción a la lista de reproducción"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Salir de la presentación"
@@ -454,6 +505,11 @@ msgstr "Título de la Canción"
 msgid "Music"
 msgstr "Música"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "Aleatorio"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "Colecciones"
@@ -465,6 +521,10 @@ msgstr "¿Quieres compartir una copia de la Colección, o una Colección en Vivo
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "No se pudo iniciar el micrófono. Inténtalo de nuevo."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "Añadir a la lista de reproducción"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "Corregir Canción"
 msgid "Update Song Languages"
 msgstr "Actualizar Idiomas de Canciones"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "Navegación principal"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "Siguiente"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "Crear"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "Colección en vivo"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "Pausar"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Atrás"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "¿Realmente quieres eliminar esta lista de reproducción?"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "Opciones de visualización"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Pista"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "Renombrar lista de reproducción"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "Por defecto según el dispositivo"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Ocultar el texto del botón superior para que los títulos sean más anchos"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "Todavía no tienes ninguna lista de reproducción. Añade canciones desde la página de una canción para crear una."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "Violín"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "Traducciones"
 
@@ -606,6 +692,11 @@ msgstr "Orden: Por defecto"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} cents"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "Nueva lista de reproducción"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "Año en que fue escrito"
 msgid "Decrease reference pitch"
 msgstr "Disminuir tono de referencia"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "Lista de reproducción"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Tamaño de letra de acordes"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "Buscar álbumes"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "Descarga todas tus colecciones y favoritos como un archivo que se puede 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Título"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "Descarga todas tus listas de reproducción y favoritos como un archivo que se puede importar en otro dispositivo."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "Incluir Álbumes"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "Canción"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "Crear lista de reproducción y añadir canción"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "Correo electrónico"
 msgid "Include Translation Source Title"
 msgstr "Incluir Título de la Canción de Origen"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "Una lista de reproducción de Worship Leader"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "Modo de la aplicación"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Reanudar afinador"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "¿Eliminar la lista de reproducción?"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "Actualizar la Canción"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Incluir IDs de canciones"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "Esta canción ya está en esta lista de reproducción. No se puede añadir de nuevo."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "¿Acordes en Solfeo (do re mi)?"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Una canción de Worship Leader"
@@ -900,6 +1026,10 @@ msgstr "¿Realmente quieres eliminar esta Colección?"
 msgid "Song Recordings"
 msgstr "Grabaciones de la Canción"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "Elegir álbum"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "¿Eliminar la Colección?"
@@ -907,6 +1037,10 @@ msgstr "¿Eliminar la Colección?"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Recargar aplicación"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "Importar listas de reproducción y favoritos"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "Tu dirección de correo electrónico"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "Reproducir"
 
@@ -946,7 +1084,12 @@ msgstr "Lista de canciones"
 msgid "Opensong"
 msgstr "Opensong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "Portada del álbum"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -988,6 +1131,10 @@ msgstr "Segundo monitor o pantalla inalámbrica"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "Error al obtener los datos de inicio. Por favor, activa tu conexión a internet y pulsa 'Reintentar' abajo."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "Ninguna canción seleccionada"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "Detalles"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Transportar por semitonos"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "Grabaciones"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "En este momento estás usando la app en un navegador web. Es mucho más 
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Cromático"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "Reproductor"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "Visualización"
 msgid "Show Sheet Music"
 msgstr "Mostrar Partitura"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "Grabación"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Salir de la Colección"
@@ -1124,6 +1283,7 @@ msgstr "Mostrar acordes en la presentación"
 msgid "Fa"
 msgstr "Fa"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Álbum"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "Valoración"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

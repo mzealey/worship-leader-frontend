@@ -2,6 +2,7 @@ import { normalize_songkey } from '../chord-notation-util';
 import type { DBRequestedItems, DBSearchRunResult } from '../db-search';
 import type { DBLangCode } from '../lang-types';
 import { persistentStorage } from '../persistent-storage.es5';
+import { is_quality_mp3 } from '../quality-mp3';
 import type { Album, Song, SongShortData, SongSource } from '../song';
 import type { _SearchMetaResult } from './common';
 import { type DBFilters, type SearchMetaFilters } from './common';
@@ -45,7 +46,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
 
     // monotonically increasing number needs to be bumped every time we want to
     // change the schema in this database.
-    DB_VERSION = 49;
+    DB_VERSION = 50;
 
     // Batch size used for adding songs to the database
     _import_batch_size = 300;
@@ -100,6 +101,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             const favourite = this.FAVOURITE_DB.get_favourite(id) ? 1 : 0;
 
             let has_mp3 = 0;
+            let has_quality_mp3s = 0;
             let has_sheet = 0;
             const filesRaw = get_decompressed_key(compressed, song, 'files');
             const files = maybe_recursive_decompress(compressed, Array.isArray(filesRaw) ? filesRaw : []);
@@ -111,6 +113,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                         if (/mp3$/.test(type)) has_mp3 = 1;
                         if (type === 'abccache' || /^sheet/.test(type)) has_sheet = 1;
                     }
+                    if (is_quality_mp3(fileObj)) has_quality_mp3s = 1;
                 }
             }
 
@@ -148,6 +151,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                 has_sheet,
                 songxml && /<chord>/.test(String(songxml)) ? 1 : 0,
                 get_decompressed_key(compressed, song, 'year') ?? null,
+                has_quality_mp3s,
             ]);
 
             if (this.fts_table) {
@@ -266,7 +270,8 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                             has_chord INTEGER NOT NULL,
                             has_sheet INTEGER NOT NULL,
                             has_mp3 INTEGER NOT NULL,
-                            sort_title TEXT NOT NULL
+                            sort_title TEXT NOT NULL,
+                            has_quality_mp3s INTEGER NOT NULL
                         )
                     `,
                     ],
@@ -803,7 +808,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         // select * can be slow on mobiles so dont fetch everything
         const sql =
             `SELECT songs.id, songs.lang, songs.alternative_titles, songs.copyright_restricted, songs.title, songs.source_title, songs.is_original,
-                        songs.has_chord, songs.has_mp3, songs.has_sheet, songs.year, songs.songkey, songs.info` +
+                        songs.has_chord, songs.has_mp3, songs.has_quality_mp3s, songs.has_sheet, songs.year, songs.songkey, songs.info` +
             ` ${q.from} WHERE ${q.where} ORDER BY ${q.order_by} LIMIT ${pager.start},${pager.size}`;
 
         const params = [...(q.from_params || []), ...q.params, ...q.order_params];
@@ -827,7 +832,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         const do_query = () => {
             const sql =
                 `SELECT songs.id, songs.lang, songs.alternative_titles, songs.copyright_restricted, songs.title, songs.source_title, songs.is_original,
-                            songs.has_chord, songs.has_mp3, songs.has_sheet
+                            songs.has_chord, songs.has_mp3, songs.has_quality_mp3s, songs.has_sheet
                         FROM songs` +
                 ' WHERE id IN ' +
                 _generate_in_placeholders(ids.length);
@@ -858,8 +863,11 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         await this.single_query('UPDATE songs SET favourite = ? WHERE id = ?', [value, song_id], true);
     }
 
-    async get_tag_counts(): Promise<{ [id: number]: number }> {
-        return this.single_query<{ tag_id: number; total: number }>('SELECT tag_id, COUNT(*) AS total FROM song_tags GROUP BY tag_id').then((rows) =>
+    async get_tag_counts(quality_only = false): Promise<{ [id: number]: number }> {
+        const sql = quality_only
+            ? 'SELECT song_tags.tag_id AS tag_id, COUNT(*) AS total FROM song_tags JOIN songs ON songs.id = song_tags.song_id WHERE songs.has_quality_mp3s = 1 GROUP BY song_tags.tag_id'
+            : 'SELECT tag_id, COUNT(*) AS total FROM song_tags GROUP BY tag_id';
+        return this.single_query<{ tag_id: number; total: number }>(sql).then((rows) =>
             rows.reduce(
                 (acc, row) => {
                     acc[row.tag_id] = row.total;
@@ -874,6 +882,23 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         return this.single_query<SongSource>(
             'SELECT * FROM song_source_info WHERE lang IN (SELECT DISTINCT lang FROM songs)', // exclude language databases that were not loaded
         );
+    }
+
+    async get_albums(): Promise<Album[]> {
+        try {
+            const rows = await this.single_query<{ data: string }>('SELECT data FROM albums');
+            return rows
+                .map((row) => {
+                    try {
+                        return JSON.parse(row.data) as Album;
+                    } catch {
+                        return undefined;
+                    }
+                })
+                .filter((album): album is Album => !!album);
+        } catch {
+            return [];
+        }
     }
 
     // Nuke the DB so that the app resets itself

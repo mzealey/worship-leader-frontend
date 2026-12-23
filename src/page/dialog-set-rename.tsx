@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Button } from '@mui/material';
 import { useEffect, useState } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import { AppDialog } from '../component/app-dialog';
 import { AutofocusTextField } from '../component/basic';
 
@@ -13,6 +14,7 @@ interface PageSetRenameProps {
 }
 
 export const PageSetRename = ({ set_id, onClose }: PageSetRenameProps) => {
+    const isPlayer = useIsPlayerMode();
     const { closed, handleClose } = useDialog(onClose);
     const [setName, setSetName] = useState('');
 
@@ -28,7 +30,7 @@ export const PageSetRename = ({ set_id, onClose }: PageSetRenameProps) => {
         <AppDialog
             open={!closed}
             onClose={handleClose}
-            title={t`Rename Set`}
+            title={isPlayer ? t`Rename Playlist` : t`Rename Set`}
             actions={
                 <>
                     <Button onClick={handleClose}>{t`Cancel`}</Button>

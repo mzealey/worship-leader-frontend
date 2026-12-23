@@ -72,7 +72,7 @@ function createDB(mod: typeof import('../src/db/offline-common'), favourite: any
         constructor() {
             super(favourite);
             this._last_update_key = 'fake-update';
-            this.DB_VERSION = 49;
+            this.DB_VERSION = 50;
             this._type = 'offline';
             this._offline_type = 'fake';
         }
@@ -156,7 +156,7 @@ describe('OfflineDBCommon', () => {
             expect(db.full_type()).toBe('offline-fake');
 
             persistentStorage.set('fake-update', '2026-01-01');
-            expect(db.get_version_string()).toContain('offline (fake) db version: 49');
+            expect(db.get_version_string()).toContain('offline (fake) db version: 50');
             expect(db.get_version_string()).toContain('DB Last updated: 2026-01-01');
         });
 

@@ -2,6 +2,8 @@ import { vi } from 'vitest';
 
 export function createSettingsStoreMock(overrides: Record<string, unknown> = {}) {
     const defaults: Record<string, unknown> = {
+        'app-mode': 'worship',
+        'player-shuffle': false,
         'chord-color': '#000000',
         'chord-font-size': 100,
         'display-chords': true,

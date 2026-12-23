@@ -7,6 +7,7 @@ import { renderWithRouter } from '../helpers/render';
 let PageSongInfo: typeof import('../../src/page/songinfo').PageSongInfo;
 const getSongMock = vi.fn();
 const getSongsMock = vi.fn();
+let playerMode = false;
 
 describe('PageSongInfo', () => {
     beforeEach(async () => {
@@ -14,6 +15,7 @@ describe('PageSongInfo', () => {
         vi.clearAllMocks();
         getSongMock.mockReset();
         getSongsMock.mockReset();
+        playerMode = false;
         getSongMock.mockResolvedValue({ id: 1, title: 'Test Song', lang: 'en', songxml: '<song/>', related_songs: [] });
         getSongsMock.mockResolvedValue([]);
 
@@ -149,6 +151,13 @@ describe('PageSongInfo', () => {
         vi.doMock('../../src/page/sharer', () => ({
             PageSharer: () => <div data-testid="sharer" />,
         }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
+        }));
+        vi.doMock('../../src/page/player-songinfo', () => ({
+            PlayerSongInfo: ({ requested_song_id, set_id }: any) => <div data-testid="player-song-info" data-song={requested_song_id} data-set={set_id} />,
+        }));
 
         const mod = await import('../../src/page/songinfo');
         PageSongInfo = mod.PageSongInfo;
@@ -243,5 +252,14 @@ describe('PageSongInfo', () => {
 
         await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-in-presentation', 'true'));
         expect(getSongMock).toHaveBeenCalledTimes(1);
+    });
+
+    it('delegates to the stripped Player song page when Player mode is enabled', async () => {
+        playerMode = true;
+        renderWithRouter(<PageSongInfo requested_song_id={33} set_id={8} />);
+        const player = await screen.findByTestId('player-song-info');
+        expect(player).toHaveAttribute('data-song', '33');
+        expect(player).toHaveAttribute('data-set', '8');
+        expect(getSongMock).not.toHaveBeenCalled();
     });
 });

@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Button, List, ListItem, ListItemButton, ListItemIcon, ListItemSecondaryAction, ListItemText } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import { AppDialog } from '../component/app-dialog';
 import { DropDownIcon, ListCheckbox } from '../component/basic';
 import { DB, on_db_languages_update } from '../db';
@@ -105,6 +106,7 @@ export interface PageTagSelectProps {
 
 export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
     const { appLang } = useAppLang();
+    const isPlayer = useIsPlayerMode();
     const storedFilterTags = useSearchStore((state) => state.tags);
 
     const [filterTags, setFilterTags] = useState<TagFilterMap>({});
@@ -123,7 +125,7 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
 
     const refreshCounts = async () => {
         const db = await DB;
-        const tag_counts = await db.get_tag_counts();
+        const tag_counts = await db.get_tag_counts(isPlayer);
         if (Object.keys(tag_counts).length > 0) {
             setTagCounts(tag_counts);
         }
@@ -136,7 +138,7 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
         return () => {
             watcher.unsubscribe();
         };
-    }, []);
+    }, [isPlayer]);
 
     useEffect(() => {
         // Cache filter_tags so we only execute on close

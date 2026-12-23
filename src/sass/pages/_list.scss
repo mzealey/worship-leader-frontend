@@ -70,3 +70,13 @@
 [data-theme='dark'] .list-page .side-image {
     display: none;
 }
+
+.list-page.player-list-page {
+    .list-main {
+        margin-left: 0;
+    }
+
+    .list-header {
+        left: 0;
+    }
+}

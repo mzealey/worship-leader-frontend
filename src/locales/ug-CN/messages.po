@@ -15,6 +15,7 @@ msgstr "كۆرۈنۈش تاللانمىلىرىنى تاقاش"
 msgid "Next section"
 msgstr "كېيىنكى بۆلۈم"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "مەدھىيە يېتەكچىدىن بىر توپلانما"
@@ -92,11 +93,16 @@ msgstr "يۇلتۇز"
 msgid "Rename"
 msgstr "ئىسمىنى ئۆزگەرتىش"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "سۆيۈملۈك خاتىرە"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "تورسىز ناخشا ئوينىتىشنى قوزغىتىش ئۈچۈن، chrome كېڭەيمە تەڭشەكلىرىدە \"ھۆججەت URL لىرىغا زىيارەت قىلىش\" تاللانمىسىنى قوزغىتىڭ"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "ناخشا تېپىلمىدى - قايتا سىناش ئۈچۈن ئىنتېرنېتقا ئۇلىنىڭمۇ؟"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "سو"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "ئىسمى"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "ناخشا كىتابلىرىنى تاللاڭ"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "ئەپ ئىشلەۋاتقاندا ئېكراننىڭ ئۆچۈشىگە ي
 msgid "Increase font size"
 msgstr "خەت رازمېرىنى چوڭايتىش"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "ئىزدەش"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "يۆتكەش"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "ناخشىلارنى ئالماشتۇرۇش"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "ھازىر ناخشا قويۇلۇۋاتقىنى يوق"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "نەتىجە يوق"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "توپلانمىلار: {added} قوشۇلدى، {updated} يېڭىلاندى، {skipped} ئاتلاپ كېتىلدى"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "سۆزلەرنى يوشۇرۇش"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "ئەپنىڭ تىلى"
 msgid "Delete"
 msgstr "ئۆچۈر"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "{0} تەرجىمىنىڭ ھەممىسىنى كۆرسىتىش"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "ناخشا نومۇرى"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "ھەممە تىللار"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "ئەڭ ناملىق"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "{count} تەرجىمىنىڭ ھەممىسىنى كۆرسىتىش"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "تېكىستنى تازىلاش"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "قويۇش تىزىملىكلىرى ۋە سۆيۈملۈكلەرنى ئېكسپورت قىلىش"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "ئاھاڭ تەڭشىگۈچنى ۋاقىتلىق توختىتىش"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "ئىندېكس"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "ھۆججەتنى ئىمپورت قىلىڭ ياكى سۆرەپ تاشلاڭ. مەۋجۇت قويۇش تىزىملىكلىرى ۋە سۆيۈملۈكلەر ساقلىنىدۇ؛ ئوخشاش ID غا ئىگە قويۇش تىزىملىكلىرى، ئەگەر ئىمپورت قىلىنغان نۇسخا يېڭىراق بولسا، يېڭىلىنىدۇ."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "بارلىق ئاككورد بارماق ئورۇنلىرىنى ئۈست
 msgid "Language to use for text in the songbook"
 msgstr "ناخشا كىتابىدىكى تېكىست ئۈچۈن ئىشلىتىلىدىغان تىل"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "قويۇش تىزىملىكلىرى"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "كىچىكلىتىش"
@@ -395,6 +438,10 @@ msgstr "كىچىكلىتىش"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "كۆرۈنۈش تاللانمىلىرى"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "قويۇش تىزىملىكلىرى: {added} قوشۇلدى، {updated} يېڭىلاندى، {skipped} ئاتلاپ كېتىلدى"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "ئۈسكۈنىڭىز ئۈچۈن يەرلىك ئەپ بار"
 msgid "Scroll left"
 msgstr "سولغا سىيرىش"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "ناخشىنى قويۇش تىزىملىكىگە قوشۇش"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "كۆرسىتىشتىن چىقىش"
@@ -454,6 +505,11 @@ msgstr "ناخشىنىڭ نامى"
 msgid "Music"
 msgstr "مۇزىكا"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "ئارىلاشتۇرۇش"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "توپلانمىلار"
@@ -465,6 +521,10 @@ msgstr "توپلانمىنىڭ نۇسخىسىنى ھەمبەھىرلەمسىز،
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "مىكروفوننى باشلىغىلى بولمىدى. قايتا سىناپ بېقىڭ."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "قويۇش تىزىملىكىگە قوشۇش"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "ناخشىنى تۈزىتىش"
 msgid "Update Song Languages"
 msgstr "ناخشا تىللىرىنى يېڭىلاش"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "ئاساسىي يولباشلاش"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "كېيىنكى"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "قۇرۇش"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "جانلىق توپلانما"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "ۋاقىتلىق توختىتىش"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "قايتىش"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "بۇ قويۇش تىزىملىكىنى راستىنلا ئۆچۈرەمسىز؟"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "كۆرۈنۈش تاللانمىلىرى"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "ئاۋاز يولى"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "قويۇش تىزىملىكى ئىسمىنى ئۆزگەرتىش"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "ئۈسكۈنىنىڭ كۆڭۈلدىكى كۆرۈنۈشى"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "ناملار كەڭرەك كۆرۈنۈشى ئۈچۈن ئۈستىدىكى كۇنۇپكا تېكىستىنى يوشۇرۇش"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "سىزدە تېخى ھېچقانداق قويۇش تىزىملىكى يوق. بىر قويۇش تىزىملىكى قۇرۇش ئۈچۈن ناخشا بېتىدىن ناخشىلارنى قوشۇڭ."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "سكرىپكا"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "تەرجىمەلەر"
 
@@ -606,6 +692,11 @@ msgstr "تەرتىپلەش تەرتىپى: كۆڭۈلدىكى"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} سېنت"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "يېڭى قويۇش تىزىملىكى"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "يېزىلغان يىلى"
 msgid "Decrease reference pitch"
 msgstr "پايدىلىنىش ئاھاڭىنى تۆۋەن چۈشۈرۈش"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "قويۇش تىزىملىكى"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "ئاككورد خەت رازمېرى"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "پلاستىنكا ئىزدەش"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "بارلىق توپلانمىلىرىڭىز ۋە سۆيۈملۈكلىر�
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "نامى"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "بارلىق قويۇش تىزىملىكلىرىڭىز ۋە سۆيۈملۈكلىرىڭىزنى باشقا ئۈسكۈنىدە ئىمپورت قىلغىلى بولىدىغان ھۆججەت قىلىپ چۈشۈرۈڭ."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "پلاستىنكالارنى قوشۇش"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "ناخشا"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "قويۇش تىزىملىكى قۇرۇش ۋە ناخشىنى قوشۇش"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "ئېلخەت"
 msgid "Include Translation Source Title"
 msgstr "تەرجىمە مەنبىسى نامىنى قوشۇش"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "مەدھىيە يېتەكچىدىن بىر قويۇش تىزىملىكى"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "ئەپ ھالىتى"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "ئاھاڭ تەڭشىگۈچنى داۋاملاشتۇرۇش"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "قويۇش تىزىملىكىنى ئۆچۈرەمسىز؟"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "ناخشىنى يېڭىلاش"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "ناخشا ID لىرىنى قوشۇش"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "بۇ ناخشا بۇ قويۇش تىزىملىكىدە ئاللىقاچان بار، ئىككىنچى قېتىم قوشقىلى بولمايدۇ."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "ئاككوردلار سولفېژ بىلەن (دو رې مى)؟"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "مەدھىيە يېتەكچىدىن بىر ناخشا"
@@ -900,6 +1026,10 @@ msgstr "بۇ توپلانما راستىنلا ئۆچۈرەمسىز؟"
 msgid "Song Recordings"
 msgstr "خاتىرىلەنگەن ناخشىلار"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "پلاستىنكىنى تاللاڭ"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "توپلانمىنى ئۆچۈرەمسىز؟"
@@ -907,6 +1037,10 @@ msgstr "توپلانمىنى ئۆچۈرەمسىز؟"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "ئەپنى قايتا يۈكلەش"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "قويۇش تىزىملىكلىرى ۋە سۆيۈملۈكلەرنى ئىمپورت قىلىش"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "ئېلخەت ئادرېسىڭىز"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "چېلىش"
 
@@ -946,7 +1084,12 @@ msgstr "ناخشا تىزىملىكى"
 msgid "Opensong"
 msgstr "Opensong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "پلاستىنكا مۇقاۋىسى"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "مەدھىيە يېتەكچى"
@@ -988,6 +1131,10 @@ msgstr "ئىككىنچى ئېكران ياكى سىمسىز ئېكران"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "دەسلەپلەشتۈرۈش سانلىق مەلۇماتلىرىنى ئېلىشتا خاتالىق كۆرۈلدى. ئىنتېرنېت ئۇلىنىشىڭىزنى ئېچىپ، تۆۋەندىكى «قايتا سىناش» نى بېسىڭ."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "ناخشا تاللانمىدى"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "تەپسىلاتلار"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "يېرىم ئاھاڭ بويىچە ئورۇن ئالماشتۇرۇش"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "خاتىرىلەر"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "سىز ھازىر بۇ ئەپنى تور كۆرگۈچتە ئىشلىتى
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "خромаتىك"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "قويغۇچ"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "كۆرسىتىش"
 msgid "Show Sheet Music"
 msgstr "نوتىلارنى كۆرسىتىش"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "خاتىرە"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "توپلانمىدىن چىقىڭ"
@@ -1124,6 +1283,7 @@ msgstr "كۆرسىتىشتە ئاككوردلارنى كۆرسىتىش"
 msgid "Fa"
 msgstr "فا"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "پلاستىنكا"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "دەرىجە"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

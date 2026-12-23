@@ -15,6 +15,7 @@ import clsx from 'clsx';
 import React, { Fragment, lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import unknown_album_icon from '../../img/unknown_album_icon.png';
+import { useIsPlayerMode } from '../app-mode';
 import { convert_chord_notation } from '../chord-notation-util';
 import { DB, on_db_languages_update } from '../db';
 import { DBSearch, useSearchStore, useSongListStore } from '../db-search';
@@ -22,6 +23,7 @@ import { FAVOURITE_DB, useFavouriteVersion } from '../favourite-db';
 import { set_filter_source } from '../filter-sources';
 import { useAppLang } from '../i18n';
 
+import { usePlayerStore } from '../player-store';
 import { react_get_text } from '../react-get-text';
 import { on_resize } from '../resize-watcher';
 import { set_search_text } from '../search';
@@ -64,9 +66,10 @@ interface SongListLinkHeaderProps {
     prefix?: React.ReactNode;
     song: MaybeLoadedSong | RelatedSong;
     children?: React.ReactNode;
+    player_mode?: boolean;
 }
 
-const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, children }: SongListLinkHeaderProps) {
+const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, children, player_mode }: SongListLinkHeaderProps) {
     const { appLang } = useAppLang();
     const [display_chords] = useSetting('display-chords');
     const [showKeyInList] = useSetting('show-key-in-list');
@@ -87,7 +90,7 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
                         </TextDirection>
                     }
                 />
-                {children ? (
+                {children && !player_mode ? (
                     <ListItemSecondaryAction className="song-list-secondary">
                         <span className="song-list-children">{children}</span>
                     </ListItemSecondaryAction>
@@ -119,7 +122,7 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
     const sec_props = children ? { onClick: stopClicks } : {};
 
     const key_items: string[] = [];
-    if (showKeyInList) {
+    if (showKeyInList && !player_mode) {
         if (fullSong.songkey) key_items.push(t`Key` + ': ' + convert_chord_notation(fullSong.songkey, !!use_h_notation));
 
         if (fullSong.info) {
@@ -153,14 +156,20 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
                 slotProps={{ secondary: { color: 'initial' } }}
             />
 
-            <ListItemSecondaryAction {...sec_props} className="song-list-secondary">
-                <FavouriteSymbol songId={fullSong.id} />
-                {!!fullSong.is_original && <Icon.SymbolOriginal />}
-                {!!fullSong.has_chord && display_chords ? <Icon.SymbolHasChord /> : null}
-                {!!fullSong.has_mp3 && <Icon.SymbolHasMP3 />}
-                {!!fullSong.has_sheet && <Icon.SymbolHasSheet />}
-                {children ? <span className="song-list-children">{children}</span> : null}
-            </ListItemSecondaryAction>
+            {!player_mode || children ? (
+                <ListItemSecondaryAction {...sec_props} className="song-list-secondary">
+                    {!player_mode ? (
+                        <Fragment>
+                            <FavouriteSymbol songId={fullSong.id} />
+                            {!!fullSong.is_original && <Icon.SymbolOriginal />}
+                            {!!fullSong.has_chord && display_chords ? <Icon.SymbolHasChord /> : null}
+                            {!!fullSong.has_mp3 && <Icon.SymbolHasMP3 />}
+                            {!!fullSong.has_sheet && <Icon.SymbolHasSheet />}
+                        </Fragment>
+                    ) : null}
+                    {children ? <span className="song-list-children">{children}</span> : null}
+                </ListItemSecondaryAction>
+            ) : null}
         </Fragment>
     );
 });
@@ -174,11 +183,14 @@ interface SongListLinkProps {
     children?: React.ReactNode;
     set_id?: number;
     noAddToSet?: boolean;
+    onPlay?: (song: MaybeLoadedSong | RelatedSong) => void;
+    disablePlay?: boolean;
 }
 
 export const SongListLink = memo(
-    function SongListLink({ withStripe, realRef, prefix, song, is_active, children, set_id, noAddToSet }: SongListLinkProps) {
+    function SongListLink({ withStripe, realRef, prefix, song, is_active, children, set_id, noAddToSet, onPlay, disablePlay }: SongListLinkProps) {
         const [addToSet, setAddToSet] = useState(false);
+        const isPlayer = useIsPlayerMode();
 
         const handleAddToSet = useCallback(
             (e: React.MouseEvent) => {
@@ -189,6 +201,53 @@ export const SongListLink = memo(
         );
 
         const path = set_id ? `/song/${song.id}/${set_id}` : `/song/${song.id}`;
+        const handlePlay = useCallback(
+            (e: React.MouseEvent) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (onPlay) {
+                    onPlay(song);
+                } else if ('not_loaded' in song && song.not_loaded) {
+                    return;
+                } else {
+                    void usePlayerStore.getState().playFromSearch(song.id);
+                }
+            },
+            [onPlay, song],
+        );
+
+        if (isPlayer) {
+            return (
+                <Fragment>
+                    {addToSet ? (
+                        <Suspense fallback={null}>
+                            <LazyDialogAddToSet song_id={song.id} onClose={() => setAddToSet(false)} />
+                        </Suspense>
+                    ) : null}
+                    <ListItem
+                        disablePadding
+                        ref={realRef}
+                        className={clsx('song-list-item', 'player-song-list-item', withStripe && 'stripe', children && 'with-icons', `songid-${song.id}`)}
+                    >
+                        <ListItemButton component={Link} to={path} selected={is_active}>
+                            <SongListLinkHeader song={song} prefix={prefix} player_mode />
+                        </ListItemButton>
+                        {!disablePlay ? (
+                            <ListItemSecondaryAction className="song-list-secondary player-song-actions">
+                                {children ? <span className="song-list-children">{children}</span> : null}
+                                <IconButton className="player-play-btn" color="primary" aria-label={t`Play`} title={t`Play`} onClick={handlePlay} size="small">
+                                    <Icon.Play />
+                                </IconButton>
+                            </ListItemSecondaryAction>
+                        ) : children ? (
+                            <ListItemSecondaryAction className="song-list-secondary player-song-actions">
+                                <span className="song-list-children">{children}</span>
+                            </ListItemSecondaryAction>
+                        ) : null}
+                    </ListItem>
+                </Fragment>
+            );
+        }
 
         return (
             <Fragment>
@@ -218,7 +277,9 @@ export const SongListLink = memo(
         prevProps.prefix === nextProps.prefix &&
         prevProps.children === nextProps.children &&
         prevProps.set_id === nextProps.set_id &&
-        prevProps.noAddToSet === nextProps.noAddToSet,
+        prevProps.noAddToSet === nextProps.noAddToSet &&
+        prevProps.onPlay === nextProps.onPlay &&
+        prevProps.disablePlay === nextProps.disablePlay,
 );
 
 interface AlbumMetaLinkProps {

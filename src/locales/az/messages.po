@@ -15,6 +15,7 @@ msgstr "Görünüş seçimlərini bağla"
 msgid "Next section"
 msgstr "Növbəti bölmə"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "İlahi mahnılar proqramından mahnılar siyahısı"
@@ -92,11 +93,16 @@ msgstr "Ulduz"
 msgid "Rename"
 msgstr "Adı dəyiş"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "Seçilmiş səsyazma"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "Mahnının oflayn oxunması üçün Chrome uzantısı ayarlarında \"Fayl URL-lərinə girişə icazə ver\" seçimini aktivləşdirin"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "Mahnı mövcud deyil - yenidən cəhd etmək üçün internetə qoşulun?"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "Sol"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "Ad"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "Mahnı kitablarını seç"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "Proqramdan istifadə edərkən ekranın sönməsinə icazə vermə"
 msgid "Increase font size"
 msgstr "Şrift ölçüsünü artır"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "Axtar"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "Mövqeyə keç"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Mahnıları dəyiş"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "Heç bir mahnı çalmır"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "Heç nə tapılmadı"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Siyahılar: {added} əlavə edildi, {updated} yeniləndi, {skipped} atlandı"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "Sözləri gizlət"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "Proqramın dili"
 msgid "Delete"
 msgstr "Sil"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "Bütün {0} tərcüməni göstər"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Mahnın nömrəsi"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "Bütün dillər"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "Populyarlığa əsasən sıralamaq"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "Bütün {count} tərcüməni göstər"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Mətni təmizlə"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "Siyahıları və Seçilmişləri İxrac Et"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "Kökləyiciyə fasilə ver"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "İndeks"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Faylı idxal edin və ya sürüyüb buraxın. Mövcud siyahılar və seçilmişlər saxlanılır; eyni ID-li siyahılar idxal edilən nüsxə daha yenidirsə yenilənir."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "Bütün akkordların barmaq düzümləri yuxarıda göstərilsin?"
 msgid "Language to use for text in the songbook"
 msgstr "Mahnı kitabındakı mətn üçün istifadə olunacaq dil"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "Siyahılar"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Uzaqlaşdır"
@@ -395,6 +438,10 @@ msgstr "Uzaqlaşdır"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Görünüş Seçimləri"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Siyahılar: {added} əlavə edildi, {updated} yeniləndi, {skipped} atlandı"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "Yerli tətbiq mövcuddur"
 msgid "Scroll left"
 msgstr "Sola sürüşdür"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "Mahnını siyahıya əlavə et"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Təqdimatdan çıx"
@@ -454,6 +505,11 @@ msgstr "Mahnının adı"
 msgid "Music"
 msgstr "Musiqi"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "Qarışdır"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "Siyahılar"
@@ -465,6 +521,10 @@ msgstr "Siyahının nüsxəsini, yoxsa yalnız sizin dəyişiklik edə biləcəy
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "Mikrofonu işə salmaq mümkün olmadı. Zəhmət olmasa yenidən cəhd edin."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "Siyahıya əlavə et"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "Mahnını düzəlt"
 msgid "Update Song Languages"
 msgstr "Mahnı dillərini yenilə"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "Əsas naviqasiya"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "Növbəti"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "Yarat"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "Canlı siyahı"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "Fasilə ver"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Geri"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "Siyahınızı silmək istədiyinizə əminsinizmi?"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "Görünüş seçimləri"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Trek"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "Siyahının adını dəyiş"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "Cihaz rejiminə uyğun standart"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Başlıqları genişləndirmək üçün yuxarı düymənin mətnini gizlət"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "Hələ heç bir siyahınız yoxdur. Yaratmaq üçün mahnı səhifəsindən mahnı əlavə edin."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "Skripka"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "Tərcümələr"
 
@@ -606,6 +692,11 @@ msgstr "Sıralama qaydası: Standart"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} sent"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "Yeni siyahı"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "Yazılma ili"
 msgid "Decrease reference pitch"
 msgstr "İstinad tonunu azalt"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "Siyahı"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akkord şrift ölçüsü"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "Albom axtar"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "Bütün siyahılarınızı və seçilmişlərinizi başqa cihazda idxal 
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Başlıq"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "Bütün siyahılarınızı və seçilmişlərinizi başqa cihazda idxal edilə bilən fayl kimi yükləyin."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "Albomları qoş"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "Mahnı"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "Siyahı yarat və mahnını əlavə et"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "E-poçt"
 msgid "Include Translation Source Title"
 msgstr "Tərcümə mənbəyinin adını qoş"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "Worship Leader tərəfindən bir siyahı"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "Proqram rejimi"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Kökləyicini davam etdir"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "Siyahı silinsin?"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "Mahnını yenilə"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Mahnı ID-lərini qoş"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "Bu mahnı artıq bu siyahıdadır. İkinci dəfə əlavə etmək mümkün deyil."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "Solfej notasiyasında akkordlar (do re mi)?"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "İlahi mahnılar proqramından mahnı"
@@ -900,6 +1026,10 @@ msgstr "Siyahınızı silmək istədiyinizə əminsinizmi?"
 msgid "Song Recordings"
 msgstr "Mahnı səsyazmaları"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "Albom seç"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Siyahı silinsin?"
@@ -907,6 +1037,10 @@ msgstr "Siyahı silinsin?"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Proqramı yenidən yüklə"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "Siyahıları və Seçilmişləri İdxal Et"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "Sizin e-poçt ünvanınız"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "Çal"
 
@@ -946,7 +1084,12 @@ msgstr "Mahnılar siyahısı"
 msgid "Opensong"
 msgstr "Opensong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "Albom qapağı"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "İlahi mahnılar"
@@ -988,6 +1131,10 @@ msgstr "İkinci monitor və ya simsiz ekran"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "İlkin məlumatların alınmasında xəta. Zəhmət olmasa internet bağlantınızı aktivləşdirin və aşağıdakı 'Yenidən cəhd et' düyməsini basın."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "Mahnı seçilməyib"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "Təfərrüatlar"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Yarım tonla transpoziya et"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "Səsyazmalar"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "Hal-hazırda bu proqramı veb brauzerdə istifadə edirsiniz. Mağazada 
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Xromatik"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "Plejer"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "Görünüş"
 msgid "Show Sheet Music"
 msgstr "Notları göstər"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "Səsyazma"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Siyahıdan çıx"
@@ -1124,6 +1283,7 @@ msgstr "Təqdimatda akkordları göstər"
 msgid "Fa"
 msgstr "Fa"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Albom"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "Reytinq"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

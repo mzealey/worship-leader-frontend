@@ -1,0 +1,92 @@
+// page/player-songinfo.tsx
+
+.player-songinfo-page {
+    min-height: calc(100vh - var(--page-padding, 0px));
+    display: flex;
+    flex-direction: column;
+
+    .player-songinfo-loading {
+        display: flex;
+        justify-content: center;
+        padding: 32px;
+    }
+
+    .player-songinfo-content {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 12px 16px 32px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .player-songinfo-album-art {
+        display: block;
+        width: min(320px, 78vw);
+        aspect-ratio: 1;
+        height: auto;
+        object-fit: cover;
+        border-radius: 8px;
+        margin: 0 auto;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .player-songinfo-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .player-songinfo-titles {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .player-songinfo-title {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .player-songinfo-alt-titles {
+        margin: 4px 0 0;
+        overflow-wrap: anywhere;
+    }
+
+    .player-songinfo-play {
+        flex: 0 0 auto;
+    }
+
+    .player-songinfo-section-title {
+        font-weight: 600;
+        margin-bottom: 4px;
+    }
+
+    .player-songinfo-recordings,
+    .player-songinfo-lyrics,
+    .player-songinfo-translations {
+        width: 100%;
+    }
+
+    .player-recording-item {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .player-songinfo-lyrics {
+        .songxml {
+            font-size: 100%;
+            padding-left: 0;
+            padding-right: 0;
+            max-width: none;
+        }
+    }
+
+    .player-songinfo-translations {
+        border-top: 1px solid var(--mui-palette-border-main);
+        padding-top: 14px;
+        margin-top: 8px;
+    }
+}

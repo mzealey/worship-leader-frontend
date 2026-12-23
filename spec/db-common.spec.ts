@@ -3,6 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { CommonDB, get_db_chosen_langs, save_db_chosen_langs } from '../src/db/common';
 import type { DBLangCode } from '../src/lang-types';
+import { get_meta_db } from '../src/meta-db';
+
+vi.mock('../src/meta-db', () => ({ get_meta_db: vi.fn() }));
 
 type TestPreparedQuery = Record<string, any>;
 
@@ -325,6 +328,25 @@ describe('db/common utility functions', function () {
                 expect(db._run_search).toHaveBeenCalledWith(mockQuery, { start: 0, size: 10 });
                 expect(result.data).toEqual([{ id: 1 }]);
                 expect(result.total).toBe(1);
+            });
+        });
+
+        describe('get_tag_counts', function () {
+            it('returns all tag counts and only quality MP3 counts in player mode', async function () {
+                vi.mocked(get_meta_db).mockResolvedValue({
+                    tag_mappings: {
+                        1: { id: 1, tag_group: 'season', tag_code: 'christmas', count: 143, quality_mp3_count: 25 },
+                        2: { id: 2, tag_group: 'season', tag_code: 'easter', count: 30, quality_mp3_count: 0 },
+                        3: { id: 3, tag_group: 'season', tag_code: 'old', count: 12 },
+                        4: { id: 4, tag_group: 'season', tag_code: 'new', quality_mp3_count: 7 },
+                        5: { id: 5, tag_group: 'season', tag_code: 'empty' },
+                    },
+                    tag_groups: {},
+                    tags: {},
+                });
+
+                await expect(db.get_tag_counts()).resolves.toEqual({ 1: 143, 2: 30, 3: 12 });
+                await expect(db.get_tag_counts(true)).resolves.toEqual({ 1: 25, 4: 7 });
             });
         });
 

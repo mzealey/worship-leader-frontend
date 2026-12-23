@@ -13,11 +13,13 @@ let mockFAVOURITE_DB: {
     import_favourites: ReturnType<typeof vi.fn>;
 };
 let parseFavouritesExport: ReturnType<typeof vi.fn>;
+let playerMode = false;
 
 describe('PageSetImportExport', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        playerMode = false;
 
         mockSET_DB = {
             export_sets: vi.fn(() => ({ version: 1, sets: [{ uuid: 'set-1', name: 'Set One', create: 100, songs: [] }] })),
@@ -34,6 +36,10 @@ describe('PageSetImportExport', () => {
         vi.doMock('../../src/favourite-db', () => ({
             FAVOURITE_DB: mockFAVOURITE_DB,
             parse_favourites_export: parseFavouritesExport,
+        }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
         }));
 
         const mod = await import('../../src/page/dialog-set-import-export');
@@ -154,5 +160,20 @@ describe('PageSetImportExport', () => {
         expect(await screen.findByText('Import Complete')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
         expect(onClose).toHaveBeenCalled();
+    });
+
+    it('uses playlist wording in Player mode', async () => {
+        playerMode = true;
+        renderWithRouter(<PageSetImportExport />);
+        expect(screen.getByText(/Download all your playlists and favourites as a file/)).toBeInTheDocument();
+        expect(screen.getByText(/playlists with the same ID/)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Export Playlists and Favourites' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Import Playlists and Favourites' })).toBeInTheDocument();
+
+        const data = { version: 1, sets: [], favourites: [] };
+        const file = new File([JSON.stringify(data)], 'wl-data.json', { type: 'application/json' });
+        const input = document.querySelector('#set-import-file') as HTMLInputElement;
+        fireEvent.change(input, { target: { files: [file] } });
+        expect(await screen.findByText('Playlists: 1 added, 2 updated, 3 skipped')).toBeInTheDocument();
     });
 });

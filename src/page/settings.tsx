@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useAppMode } from '../app-mode';
 import { ImageButton, ThinPage } from '../component/basic';
 import { ChordColorPicker } from '../component/chord-color-picker';
 import * as Icon from '../component/icons';
@@ -91,6 +92,19 @@ const SettingSwitch = ({ setting, label }: { setting: keyof Settings; label: str
             label={label}
             labelPlacement="start"
             control={<Switch checked={isSet} onChange={(_e, checked) => setSetting(checked)} />}
+        />
+    );
+};
+
+const HideLyricsSwitch = () => {
+    const [displayLyrics, setDisplayLyrics] = useSetting('display-lyrics');
+
+    return (
+        <FormControlLabel
+            className="settings-label"
+            label={t`Hide lyrics`}
+            labelPlacement="start"
+            control={<Switch checked={!displayLyrics} onChange={(_e, checked) => setDisplayLyrics(!checked)} />}
         />
     );
 };
@@ -187,6 +201,9 @@ const DbOptionLabel = ({ text }: { text: string }) => {
 
 export const PageSettings = () => {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
+    const appMode = useAppMode();
+    const isPlayer = appMode === 'player';
+    const [, setModeSetting] = useSetting('app-mode');
     const [theme, setTheme] = useSetting('theme');
     const [presentationChordColor, setPresentationChordColor] = useSetting('presentation-chord-color');
     const [presentationPosition, setPresentationPosition] = useSetting('presentation-position');
@@ -241,6 +258,23 @@ export const PageSettings = () => {
                 </TopBar>
                 <div className="settings-content">
                     <SettingsSection title={t`App`}>
+                        <div className="settings-field">
+                            <span className="settings-field-label">{t`App mode`}</span>
+                            <ToggleButtonGroup
+                                exclusive
+                                size="small"
+                                value={appMode}
+                                onChange={(_e, value) => {
+                                    if (value !== null) setModeSetting(value);
+                                }}
+                                className="settings-control"
+                                aria-label={t`App mode`}
+                            >
+                                <ToggleButton value="worship">{t`Worship Leader`}</ToggleButton>
+                                <ToggleButton value="player">{t`Player`}</ToggleButton>
+                            </ToggleButtonGroup>
+                        </div>
+
                         <FormControlLabel
                             className="settings-label"
                             label={t`App language`}
@@ -266,14 +300,28 @@ export const PageSettings = () => {
                             </ToggleButtonGroup>
                         </div>
 
-                        <div className="settings-list">
-                            <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
-                            <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
-                        </div>
+                        {isPlayer ? (
+                            <div className="settings-list">
+                                <HideLyricsSwitch />
+                            </div>
+                        ) : (
+                            <>
+                                <div className="settings-list">
+                                    <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
+                                    <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
+                                </div>
 
-                        <Button color="primary" variant="contained" fullWidth startIcon={<Icon.ImportExport />} onClick={() => setShowImportExport(true)}>
-                            {t`Import/Export`}
-                        </Button>
+                                <Button
+                                    color="primary"
+                                    variant="contained"
+                                    fullWidth
+                                    startIcon={<Icon.ImportExport />}
+                                    onClick={() => setShowImportExport(true)}
+                                >
+                                    {t`Import/Export`}
+                                </Button>
+                            </>
+                        )}
                     </SettingsSection>
 
                     <SettingsSection title={t`Languages`}>
@@ -283,7 +331,7 @@ export const PageSettings = () => {
                         </Button>
                     </SettingsSection>
 
-                    {is_cordova() && window.plugins && window.plugins.insomnia ? (
+                    {!isPlayer && is_cordova() && window.plugins && window.plugins.insomnia ? (
                         <SettingsSection title={t`Display`}>
                             <div className="settings-list">
                                 <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />
@@ -291,47 +339,51 @@ export const PageSettings = () => {
                         </SettingsSection>
                     ) : null}
 
-                    <SettingsSection title={t`View options`}>
-                        <SongViewOptionsContent />
-                    </SettingsSection>
+                    {!isPlayer ? (
+                        <>
+                            <SettingsSection title={t`View options`}>
+                                <SongViewOptionsContent />
+                            </SettingsSection>
 
-                    <SettingsSection title={t`Presentation`}>
-                        <div className="settings-list">
-                            <SettingSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
-                            {showChordsInPresentation ? (
-                                <div className="settings-field">
-                                    <ChordColorPicker
-                                        color={presentationChordColor}
-                                        onChange={setPresentationChordColor}
-                                        label={t`Presentation chord colour`}
-                                    />
+                            <SettingsSection title={t`Presentation`}>
+                                <div className="settings-list">
+                                    <SettingSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
+                                    {showChordsInPresentation ? (
+                                        <div className="settings-field">
+                                            <ChordColorPicker
+                                                color={presentationChordColor}
+                                                onChange={setPresentationChordColor}
+                                                label={t`Presentation chord colour`}
+                                            />
+                                        </div>
+                                    ) : null}
+                                    <SettingSwitch setting="show-verses-separately" label={t`Show verses separately`} />
+                                    <div className="settings-field">
+                                        <span className="settings-field-label">{t`Position`}</span>
+                                        <ToggleButtonGroup
+                                            exclusive
+                                            size="small"
+                                            value={presentationPosition}
+                                            onChange={(_e, value) => {
+                                                if (value !== null) setPresentationPosition(value as Settings['presentation-position']);
+                                            }}
+                                            className="settings-control"
+                                            aria-label={t`Position`}
+                                        >
+                                            <ToggleButton value="top">{t`Top`}</ToggleButton>
+                                            <ToggleButton value="middle">{t`Middle`}</ToggleButton>
+                                        </ToggleButtonGroup>
+                                    </div>
                                 </div>
-                            ) : null}
-                            <SettingSwitch setting="show-verses-separately" label={t`Show verses separately`} />
-                            <div className="settings-field">
-                                <span className="settings-field-label">{t`Position`}</span>
-                                <ToggleButtonGroup
-                                    exclusive
-                                    size="small"
-                                    value={presentationPosition}
-                                    onChange={(_e, value) => {
-                                        if (value !== null) setPresentationPosition(value as Settings['presentation-position']);
-                                    }}
-                                    className="settings-control"
-                                    aria-label={t`Position`}
-                                >
-                                    <ToggleButton value="top">{t`Top`}</ToggleButton>
-                                    <ToggleButton value="middle">{t`Middle`}</ToggleButton>
-                                </ToggleButtonGroup>
-                            </div>
-                        </div>
-                        {show_cast_scan ? (
-                            <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
-                                {t`Rescan for wireless screens`}
-                            </Button>
-                        ) : null}
-                        <PresentationPreview />
-                    </SettingsSection>
+                                {show_cast_scan ? (
+                                    <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
+                                        {t`Rescan for wireless screens`}
+                                    </Button>
+                                ) : null}
+                                <PresentationPreview />
+                            </SettingsSection>
+                        </>
+                    ) : null}
 
                     {may_support_offline() && (
                         <SettingsSection title={t`Database`}>

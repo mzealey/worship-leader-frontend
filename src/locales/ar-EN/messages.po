@@ -15,6 +15,7 @@ msgstr "ạlgẖlạq kẖyạrạt ạlʿrḍ"
 msgid "Next section"
 msgstr "ạlmqṭʿ ạltạly"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "mjmwʿẗ mn tṭbyq qạỷd ạltsbyḥ"
@@ -92,11 +93,16 @@ msgstr "njmẗ"
 msgid "Rename"
 msgstr "ạ̹ʿạdẗ tsmyẗ"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "tsjyl mfḍl"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "ltmkyn tsẖgẖyl ạltrạnym dwn ạtṣạl, yrjạ tfʿyl kẖyạr \"ạlsmạḥ bạlwṣwl ạ̹ly̱ ʿnạwyn URL llmlfạt\" fy ạ̹ʿdạdạt ạ̹ḍạfẗ Chrome"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "ạltrnymẗ gẖyr mtạḥẗ - ạtṣl bạlạ̹ntrnt llmḥạwlẗ mrẗ ạ̉kẖrạ?"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "ṣwl"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "ạsm"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "ạkẖtr ktb ạltrạnym"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "lạ tsmḥ bạ̹ṭfạʾ ạlsẖạsẖẗ ạ̉tẖnạʾ ạstkẖ
 msgid "Increase font size"
 msgstr "zyạdẗ ḥjm ạlkẖṭ"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "bḥtẖ"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "ạlạntqạl"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "tbdyl ạltrạnym"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "lạ twjd trnymẗ qyd ạltsẖgẖyl"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "lạ ywjd ntạỷj"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "ạlmjmwʿạt: {added} mḍạfẗ, {updated} mḥdṯẗ, {skipped} mtjạwzẗ"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "ạ̹kẖfạʾ ạlklmạt"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "lgẖẗ ạltṭbyq"
 msgid "Delete"
 msgstr "ḥdẖf"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "ʿrḍ jmyʿ ạltrjmạt ({0})"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "rqm ạltrnymẗ"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "kl ạllgẖạt"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "ạlạ̉ktẖr sẖywʿạaⁿ"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "ʿrḍ jmyʿ ạltrjmạt ({count})"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "msḥ ạlnṣ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "tṣdyr qwạỷm ạltsẖgẖyl wạlmfḍlạt"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "ạ̹yqạf ạlmwạlf mwʾqtạaⁿ"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "ạlfhrs"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "ạstyrạd mlf ạ̉w sḥbh wạ̹flạth. ytm ạlạḥtfạẓ bqwạỷm ạltsẖgẖyl wạlmfḍlạt ạlmwjwdẗ; wtḥdtẖ qwạỷm ạltsẖgẖyl dẖạt ạlmʿrf nfsh ạ̹dẖạ kạnt ạlnskẖẗ ạlmstwrdẗ ạ̉ḥdtẖ."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "ạ̹ẓhạr jmyʿ mwạḍʿ ạ̉ṣạbʿ ạlkwrdạt fy ạlạʿl
 msgid "Language to use for text in the songbook"
 msgstr "ạllgẖẗ ạlmstkẖdmẗ lnṣ ktạb ạltrạnym"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "qwạỷm ạltsẖgẖyl"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "tṣgẖyr"
@@ -395,6 +438,10 @@ msgstr "tṣgẖyr"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "kẖyạrạt ạlʿrḍ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "qwạỷm ạltsẖgẖyl: {added} mḍạfẗ, {updated} mḥdtẖẗ, {skipped} mtjạwzẗ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "ạltṭbyq ạlạ̉ṣly mtạḥ"
 msgid "Scroll left"
 msgstr "ạltmryr llỷsạr"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "ạ̹ḍạfẗ trnymẗ ạ̹ly̱ qạỷmẗ ạltsẖgẖyl"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "ạlkẖrwj mn ạlʿrḍ"
@@ -454,6 +505,11 @@ msgstr "ʿnwạn ạltrnymẗ"
 msgid "Music"
 msgstr "mwsyqạ"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "tsẖgẖyl ʿsẖwạỷy"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "ạlmjmwʿạt"
@@ -465,6 +521,10 @@ msgstr "hl tryd msẖạrkẗ nskẖẗ mn ạlmjmwʿẗ, ạ̉m mjmwʿẗ mbạ
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "tʿdẖr tsẖgẖyl ạlmykrwfwn. yrjạ ạlmḥạwlẗ mrẗ ạ̉kẖrạ."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "ạ̹ḍạfẗ ạ̹ly̱ qạỷmẗ ạltsẖgẖyl"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "ṣḥḥ ạltrnymẗ"
 msgid "Update Song Languages"
 msgstr "tḥdytẖ lgẖạt ạltrạnym"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "ạltnql ạlrỷysy"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "ạltạly"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "ạ̹nsẖạʾ"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "ạlmjmwʿẗ ạlmbạsẖrẗ"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "ạyqạf mwʾt"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "rjwʿ"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "hl tryd ḥqạaⁿ ḥdẖf qạỷmẗ ạltsẖgẖyl hdẖh?"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "kẖyạrạt ạlʿrḍ"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "ạlmsạr"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "ạ̹ʿạdẗ tsmyẗ qạỷmẗ ạltsẖgẖyl"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "ạlwḍʿ ạlạftrạḍy ʿly̱ ạljhạz"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "ạ̹kẖfạʾ nṣ ạlzr ạlʿlwy ljʿl ạlʿnạwyn ạ̉ʿrḍ"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "lys ldyk ạ̉y qwạỷm tsẖgẖyl bʿd. ạ̉ḍf trạnym mn ṣfḥẗ ạltrnymẗ lạ̹nsẖạʾ wạḥdẗ."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "kmạn"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "ạltrjmạt"
 
@@ -606,6 +692,11 @@ msgstr "trtyb ạlfrz: ạftrạḍy"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} snt"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "qạỷmẗ tsẖgẖyl jdydẗ"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "snẗ ạlktạbẗ"
 msgid "Decrease reference pitch"
 msgstr "kẖfḍ drjẗ ạlṣwt ạlmrjʿyẗ"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "qạỷmẗ ạltsẖgẖyl"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "ḥjm kẖṭ ạlkordạt"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "ạlbḥtẖ ʿn ạlạ̉lbwmạt"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "tnzyl jmyʿ mjmwʿạtk wmfḍlạtk kmlf ymkn ạstyrạdh ʿly̱ jhạ
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "ạlʿnwạn"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "tnzyl jmyʿ qwạỷm ạltsẖgẖyl wạlmfḍlạt kmlf ymkn ạstyrạdh ʿly̱ jhạz ạkẖr."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "tḍmyn ạlạ̉lbwmạt"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "trnymẗ"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "ạ̹nsẖạʾ qạỷmẗ tsẖgẖyl wạ̹ḍạfẗ ạltrnymẗ ạ̹lyhạ"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "ạlbryd ạlạlktrwny"
 msgid "Include Translation Source Title"
 msgstr "tḍmyn ʿnwạn trnymẗ ạlmṣdr"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "qạỷmẗ tsẖgẖyl mn tṭbyq qạỷd ạltsbyḥ"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "wḍʿ ạltṭbyq"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "ạstỷnạf ạlmwạlf"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "ḥdẖf qạỷmẗ ạltsẖgẖyl?"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "tḥdytẖ ạltrnymẗ"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "tḍmyn mʿrfạt ạltrạnym"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "hdẖh ạltrnymẗ mwjwdẗ msbqạaⁿ fy qạỷmẗ ạltsẖgẖyl hdẖh. lạ ymkn ạlạ̹ḍạfẗ mrẗ tẖạnyẗ."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "kwrdạt ṣwlfyj (dw ry my)?"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "trnymẗ mn tṭbyq qạỷd ạltsbyḥ"
@@ -900,6 +1026,10 @@ msgstr "hl tryd ḥqạaⁿ ḥdẖf hdẖh ạlmjmwʿẗ?"
 msgid "Song Recordings"
 msgstr "tsjylạt ạltrạnym"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "ạkẖtr ạlạ̉lbwm"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "ḥdẖf ạlmjmwʿẗ?"
@@ -907,6 +1037,10 @@ msgstr "ḥdẖf ạlmjmwʿẗ?"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "ạ̹ʿạdẗ tḥmyl ạltṭbyq"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "ạstyrạd qwạỷm ạltsẖgẖyl wạlmfḍlạt"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "brydk ạlạlktrwny"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "tsẖgẖyl"
 
@@ -946,7 +1084,12 @@ msgstr "qạỷmẗ ạltrạnym"
 msgid "Opensong"
 msgstr "Opensong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "gẖlạf ạlạ̉lbwm"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "qạỷd ạltsbyḥ"
@@ -988,6 +1131,10 @@ msgstr "ạlsẖạsẖẗ ạltẖạnyẗ ạ̉w sẖạsẖẗ lạslkyẗ"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "kẖṭạ̉ fy jlb byạnạt ạlthyỷẗ. yrjạ tsẖgẖyl ạtṣạlk bạlạ̹ntrnt wạlnqr ʿly̱ 'ạ̹ʿạdẗ mḥạwlẗ' ạ̉dnạh."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "lm ytm ạkẖtyạr trnymẗ"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "ạltfạṣyl"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "nql ạlngẖmẗ bạ̉nṣạf ạldrjạt"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "ạltsjylạt"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "ạ̉nt tstkẖdm hdẖạ ạltṭbyq ḥạlyạaⁿ fy mtṣfḥ wyb.
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "krwmạtyky"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "ạlmsẖgẖl"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "ạlʿrḍ"
 msgid "Show Sheet Music"
 msgstr "ạẓhr ạlnwtạt ạlmwsyqyẗ"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "tsjyl"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "kẖrwj mn ạlmjmwʿẗ"
@@ -1124,6 +1283,7 @@ msgstr "ạ̹ẓhạr ạlkwrdạt fy ạlʿrḍ"
 msgid "Fa"
 msgstr "fạ"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "ạlạ̉lbwm"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "tqyym"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

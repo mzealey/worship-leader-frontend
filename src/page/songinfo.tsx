@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
+import { useIsPlayerMode } from '../app-mode';
 import { useCanPrint } from '../can-print';
 import { ImageButton } from '../component/basic';
 import { useLastButtonHandler, type LastButtonHandler } from '../component/container';
@@ -35,6 +36,7 @@ import { TransposeDetails } from '../transpose-details';
 import { scroll_to, try_to_run_fn } from '../util';
 import { DialogAddToSet } from './add-to-set';
 import { PageCopyTextarea } from './copy';
+import { PlayerSongInfo } from './player-songinfo';
 import { PageSharer } from './sharer';
 
 const FULL_SCREEN_EVENTS = ['webkitfullscreenchange', 'mozfullscreenchange', 'fullscreenchange', 'MSFullscreenChange'];
@@ -45,7 +47,7 @@ export interface PageSongInfoProps {
     set_id?: number;
 }
 
-export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, set_id }: PageSongInfoProps) => {
+const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, set_id }: PageSongInfoProps) => {
     const { appLang } = useAppLang();
     const navigate = useNavigate();
     const location = useLocation();
@@ -559,4 +561,10 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
             </div>
         </Fragment>
     );
+};
+
+export const PageSongInfo: ComponentType<PageSongInfoProps> = (props: PageSongInfoProps) => {
+    const is_player = useIsPlayerMode();
+    if (is_player) return <PlayerSongInfo {...props} />;
+    return <WorshipSongInfo {...props} />;
 };

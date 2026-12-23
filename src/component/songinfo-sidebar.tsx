@@ -9,7 +9,7 @@ import { AudioPlayer } from '../component/audio-player';
 import { DropDownIcon, ImageButton } from '../component/basic';
 import { TagsSection } from '../component/tags-section';
 import { eventSocket } from '../event-socket';
-import { FAVOURITE_DB } from '../favourite-db';
+import { FAVOURITE_DB, useFavouriteVersion } from '../favourite-db';
 import { file_feedback, song_feedback } from '../feedback';
 import { try_window_open_download } from '../file-download-utils';
 import { set_filter_source } from '../filter-sources';
@@ -289,14 +289,15 @@ export const SongTopInfoSection = ({ song }: { song: Song }) => {
     );
 };
 
-export const FavouriteButton = ({ song }: { song?: Song }) => {
+export const FavouriteButton = ({ song, compact }: { song?: Song; compact?: boolean }) => {
+    const favourite_version = useFavouriteVersion();
     const [is_favourite, setIsFavourite] = useState(false);
 
     useEffect(() => {
         if (song) {
             setIsFavourite(FAVOURITE_DB.get_favourite(song.id));
         }
-    }, [song]);
+    }, [song, favourite_version]);
 
     if (!song) return null;
 
@@ -305,6 +306,22 @@ export const FavouriteButton = ({ song }: { song?: Song }) => {
         setIsFavourite(FAVOURITE_DB.get_favourite(song.id));
         song_feedback('favourite', song.id);
     };
+
+    if (compact) {
+        return (
+            <IconButton
+                size="small"
+                color={is_favourite ? 'secondary' : 'primary'}
+                className={clsx('favourite-button-compact', is_favourite && 'active')}
+                onClick={toggle_favourite}
+                aria-label={t`My Favourite`}
+                title={t`My Favourite`}
+                aria-pressed={is_favourite}
+            >
+                {is_favourite ? <Icon.SymbolFavourite /> : <Icon.SymbolNotFavourite />}
+            </IconButton>
+        );
+    }
 
     return (
         <ImageButton

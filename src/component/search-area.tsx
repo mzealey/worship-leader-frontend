@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate } from 'react-router';
 import { create } from 'zustand';
+import { useIsPlayerMode } from '../app-mode';
 import { DelayedDBInput } from '../component/delayed-db-input';
 import { DropDownIcon } from '../component/dropdown-icon';
 import { useSearchStore } from '../db-search';
@@ -32,11 +33,16 @@ function SearchAreaBase(props: SearchAreaProps) {
     const { thin } = props;
 
     const search = useSearchStore((state) => state.filters.search);
+    const isPlayer = useIsPlayerMode();
     const has_custom_value = useSearchStore((state) => {
-        // Check if any non-default filters are set
-        const { order_by: _order_by, search: _search, lang, ...otherFilters } = state.filters;
-        const hasOtherFilters = Object.values(otherFilters).some((value) => value !== undefined);
+        const { lang } = state.filters;
         const hasNonDefaultLang = lang !== undefined && lang !== 'all';
+        if (isPlayer) {
+            return Object.keys(state.tags).length > 0 || hasNonDefaultLang || (!!state.filters.album_id && state.filters.album_id !== '');
+        }
+        // Check if any non-default filters are set
+        const { order_by: _order_by, search: _search, lang: _lang, ...otherFilters } = state.filters;
+        const hasOtherFilters = Object.values(otherFilters).some((value) => value !== undefined);
 
         return Object.keys(state.sources).length > 0 || Object.keys(state.tags).length > 0 || hasOtherFilters || hasNonDefaultLang;
     });

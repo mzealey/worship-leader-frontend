@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { Button, DialogContentText } from '@mui/material';
+import { useIsPlayerMode } from '../app-mode';
 import { AppDialog } from '../component/app-dialog';
 
 import { SET_DB } from '../set-db';
@@ -11,6 +12,7 @@ interface PageSetDeleteProps {
 }
 
 export const PageSetDelete = ({ set_id, onClose }: PageSetDeleteProps) => {
+    const isPlayer = useIsPlayerMode();
     const { closed, handleClose } = useDialog(onClose);
 
     const doDelete = () => {
@@ -22,7 +24,7 @@ export const PageSetDelete = ({ set_id, onClose }: PageSetDeleteProps) => {
         <AppDialog
             open={!closed}
             onClose={handleClose}
-            title={t`Delete Set?`}
+            title={isPlayer ? t`Delete Playlist?` : t`Delete Set?`}
             actions={
                 <>
                     <Button onClick={handleClose}>{t`Cancel`}</Button>
@@ -32,7 +34,7 @@ export const PageSetDelete = ({ set_id, onClose }: PageSetDeleteProps) => {
                 </>
             }
         >
-            <DialogContentText>{t`Do you really want to delete this set?`}</DialogContentText>
+            <DialogContentText>{isPlayer ? t`Do you really want to delete this playlist?` : t`Do you really want to delete this set?`}</DialogContentText>
         </AppDialog>
     );
 };

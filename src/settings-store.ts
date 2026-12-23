@@ -5,6 +5,12 @@ import { persistentStorage } from './persistent-storage.es5';
 import { is_bot } from './splash-util.es5';
 import { is_cordova } from './util';
 
+export type AppMode = 'worship' | 'player';
+
+export function normalize_app_mode(value: unknown): AppMode {
+    return value === 'player' ? 'player' : 'worship';
+}
+
 export const SONG_ZOOM_MIN = 60;
 export const SONG_ZOOM_MAX = 400;
 export const SONG_ZOOM_STEP = 10;
@@ -52,6 +58,8 @@ export function normalize_chord_font_size(value: unknown): number {
 }
 
 export interface Settings {
+    'app-mode': AppMode;
+    'player-shuffle': boolean;
     'chord-color': string;
     'chord-font-size': number;
     'display-chords': boolean;
@@ -75,6 +83,8 @@ export interface Settings {
 }
 
 const default_settings: Settings = {
+    'app-mode': 'worship',
+    'player-shuffle': false,
     'chord-color': '#000000',
     'chord-font-size': CHORD_FONT_SIZE_DEFAULT,
     'display-chords': !is_bot(), // Don't show chords by default if it is a bot
@@ -130,7 +140,7 @@ function migrateFromPersistentStorage(): Settings {
     // Migrate each setting from persistentStorage
     // Remove JQM-only settings that are obsolete in the React app. Page
     // transitions were controlled by JQM and have no React equivalent.
-    persistentStorage.remove('setting-transitions');
+    if (typeof persistentStorage.remove === 'function') persistentStorage.remove('setting-transitions');
 
     for (const setting of Object.keys(default_settings) as Array<keyof Settings>) {
         const storageKey = setting === 'observe-copyright' ? setting : `setting-${setting}`;
@@ -209,7 +219,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 6,
+            version: 7,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
@@ -218,6 +228,8 @@ export const useSettingsStore = create<SettingsStore>()(
                 const migratedSettings: Settings = {
                     ...default_settings,
                     ...persistedSettings,
+                    'app-mode': normalize_app_mode(persistedSettings['app-mode']),
+                    'player-shuffle': persistedSettings['player-shuffle'] === true,
                     'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
                     'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
                 };

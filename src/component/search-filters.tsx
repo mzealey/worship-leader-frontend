@@ -3,6 +3,7 @@ import { Button, ButtonGroup, FormControl, InputBase, NativeSelect } from '@mui/
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import { convert_chord_notation, normalize_songkey } from '../chord-notation-util';
 import { TristateCheckbox } from '../component/tristate-checkbox';
 import * as DBFns from '../db';
@@ -17,6 +18,7 @@ import * as Icon from './icons';
 
 const LazyPageSourceSelect = lazy(() => import('../page/source-select').then((m) => ({ default: m.PageSourceSelect })));
 const LazyPageTagSelect = lazy(() => import('../page/tag_select').then((m) => ({ default: m.PageTagSelect })));
+const LazyPageAlbumSelect = lazy(() => import('../page/album_select').then((m) => ({ default: m.PageAlbumSelect })));
 
 type SourceInfo = {
     id: number;
@@ -96,6 +98,7 @@ export function SearchFilters(props: SearchFiltersProps) {
     const { thin } = props;
 
     const { appLang } = useAppLang();
+    const isPlayer = useIsPlayerMode();
 
     const sources = useSearchStore((state) => state.sources);
     const tags = useSearchStore((state) => state.tags);
@@ -106,6 +109,8 @@ export function SearchFilters(props: SearchFiltersProps) {
     const [meta_db, setMetaDb] = useState<MetaDb | undefined>(undefined);
     const [show_tag_selector, setShowTagSelector] = useState(false);
     const [show_source_selector, setShowSourceSelector] = useState(false);
+    const [show_album_selector, setShowAlbumSelector] = useState(false);
+    const [albums, setAlbums] = useState<Array<{ id: number; title: string; lang?: string }>>([]);
 
     const refresh_langs = async (): Promise<void> => {
         const db = await DBFns.DB;
@@ -117,9 +122,14 @@ export function SearchFilters(props: SearchFiltersProps) {
         const listener = DBFns.on_db_languages_update.subscribe(() => refresh_langs());
         DBFns.DB.then((db) => db.get_song_sources()).then((list) => setSourceList(list as SourceInfo[]));
         get_meta_db().then((meta: MetaDb) => setMetaDb(meta));
+        if (isPlayer) {
+            DBFns.DB.then((db) => (typeof db.get_albums === 'function' ? db.get_albums() : Promise.resolve([])))
+                .then((list) => setAlbums(list || []))
+                .catch(() => setAlbums([]));
+        }
 
         return () => listener.unsubscribe();
-    }, []);
+    }, [isPlayer]);
 
     const resetSources = () => useSearchStore.getState().resetSourceFilter();
     const resetTags = () => useSearchStore.getState().resetTagFilter();
@@ -147,6 +157,80 @@ export function SearchFilters(props: SearchFiltersProps) {
                 .filter((name): name is string => !!name)
                 .join(', ');
         }
+    }
+
+    if (isPlayer) {
+        const selected_album_ids = filters.album_id ? filters.album_id.split(',') : [];
+        const selected_album_title = albums
+            .filter((album) => selected_album_ids.includes(String(album.id)))
+            .map((album) => album.title)
+            .join(', ');
+
+        return (
+            <div className={clsx('search-filters', 'player-search-filters', thin && 'thin')}>
+                <FilterGridItem thin={thin}>
+                    <FilterSelect
+                        title={t`Choose Song Languages`}
+                        value={filters.lang || 'all'}
+                        className={clsx('filter-select-language', filters.lang && filters.lang != 'all' && 'has-selection')}
+                        onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
+                            updateFilter({ lang: e.target.value });
+                        }}
+                    >
+                        <option value="all">{t`All Languages`}</option>
+                        {sorted_langs.map((code) => (
+                            <option key={code} value={code}>
+                                {lang_name(code)}
+                            </option>
+                        ))}
+                    </FilterSelect>
+                </FilterGridItem>
+                <FilterGridItem thin={thin}>
+                    <TagsButtonGroup
+                        text={
+                            <>
+                                {t`Tags`}
+                                {tags_text ? `: ${tags_text}` : null}
+                            </>
+                        }
+                        hasSelection={Object.keys(tags).length > 0}
+                        onOpen={() => setShowTagSelector(true)}
+                        onClear={() => resetTags()}
+                        dialog={
+                            show_tag_selector ? (
+                                <div className="theme-base-dialog">
+                                    <Suspense fallback={null}>
+                                        <LazyPageTagSelect onClose={() => setShowTagSelector(false)} />
+                                    </Suspense>
+                                </div>
+                            ) : null
+                        }
+                    />
+                </FilterGridItem>
+                <FilterGridItem thin={thin}>
+                    <TagsButtonGroup
+                        text={
+                            <>
+                                {t`Album`}
+                                {selected_album_title ? `: ${selected_album_title}` : null}
+                            </>
+                        }
+                        hasSelection={selected_album_ids.length > 0}
+                        onOpen={() => setShowAlbumSelector(true)}
+                        onClear={() => updateFilter({ album_id: undefined })}
+                        dialog={
+                            show_album_selector ? (
+                                <div className="theme-base-dialog">
+                                    <Suspense fallback={null}>
+                                        <LazyPageAlbumSelect onClose={() => setShowAlbumSelector(false)} />
+                                    </Suspense>
+                                </div>
+                            ) : null
+                        }
+                    />
+                </FilterGridItem>
+            </div>
+        );
     }
 
     return (

@@ -263,6 +263,65 @@ describe('OnlineDB', function () {
         });
     });
 
+    describe('get_albums', function () {
+        it('fetches and caches albums from dbmeta.json', async function () {
+            const mockAlbums = {
+                albums: [
+                    { id: 1, title: 'Hymns', lang: 'en' },
+                    { id: 2, title: 'Songs', lang: 'tr' },
+                ],
+            };
+            fetch_json.mockResolvedValue(mockAlbums);
+            getObjMock.mockReturnValue(null);
+
+            const albums = await db.get_albums();
+
+            expect(albums).toEqual(mockAlbums.albums);
+            expect(fetch_json).toHaveBeenCalledWith('https://example.com/db.dbmeta.json', { cache: 'no-store' });
+            expect(setObjMock).toHaveBeenCalledWith('albumdb', mockAlbums);
+            expect(setObjMock).toHaveBeenCalledWith('albumdb-ts', expect.any(Number));
+        });
+
+        it('uses cached albums if fresh', async function () {
+            const cached = { albums: [{ id: 3, title: 'Cached', lang: 'en' }] };
+            getObjMock.mockImplementation((key) => {
+                if (key === 'albumdb') return cached;
+                if (key === 'albumdb-ts') return Date.now();
+                return null;
+            });
+
+            const albums = await db.get_albums();
+
+            expect(albums).toEqual(cached.albums);
+            expect(fetch_json).not.toHaveBeenCalled();
+        });
+
+        it('refreshes stale cached albums and handles missing album data', async function () {
+            getObjMock.mockImplementation((key) => {
+                if (key === 'albumdb') return { albums: [{ id: 1, title: 'Old' }] };
+                if (key === 'albumdb-ts') return 0;
+                return null;
+            });
+            fetch_json.mockResolvedValue({});
+
+            const albums = await db.get_albums();
+
+            expect(albums).toEqual([]);
+            expect(fetch_json).toHaveBeenCalledTimes(1);
+        });
+
+        it('reuses an in-flight album request', async function () {
+            getObjMock.mockReturnValue(null);
+            fetch_json.mockResolvedValue({ albums: [{ id: 1, title: 'One' }] });
+
+            const [first, second] = await Promise.all([db.get_albums(), db.get_albums()]);
+
+            expect(first).toEqual([{ id: 1, title: 'One' }]);
+            expect(second).toEqual(first);
+            expect(fetch_json).toHaveBeenCalledTimes(1);
+        });
+    });
+
     describe('get_song_sources', function () {
         it('fetches and caches song sources', async function () {
             const mockSources = {

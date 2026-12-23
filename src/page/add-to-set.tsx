@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Button, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText } from '@mui/material';
 import { useEffect, useState } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import { AppDialog } from '../component/app-dialog';
 import { AutofocusTextField } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
@@ -63,6 +64,7 @@ interface DialogAddToSetProps {
 }
 
 export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetProps) => {
+    const isPlayer = useIsPlayerMode();
     const { closed, handleClose } = useDialog(onClose);
     const [setName, setSetName] = useState('');
 
@@ -90,11 +92,11 @@ export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetPr
         <AppDialog
             open={!closed}
             onClose={handleClose}
-            title={t`Add Song to Set`}
+            title={isPlayer ? t`Add Song to Playlist` : t`Add Song to Set`}
             contentClassName="add-to-set-content"
             actions={
                 <Button variant="contained" color="primary" disabled={!setName.length} onClick={createSet}>
-                    {t`Create and add song to set`}
+                    {isPlayer ? t`Create and add song to playlist` : t`Create and add song to set`}
                 </Button>
             }
         >
@@ -103,7 +105,11 @@ export const DialogAddToSet = ({ song_id, transpose, onClose }: DialogAddToSetPr
             <AddToSetList
                 add_to_set={(set_id) =>
                     addSongToSet(set_id).then(handleClose, () =>
-                        send_ui_notification({ message: t`This song is already in this set. Can't add a second time.` }),
+                        send_ui_notification({
+                            message: isPlayer
+                                ? t`This song is already in this playlist. Can't add a second time.`
+                                : t`This song is already in this set. Can't add a second time.`,
+                        }),
                     )
                 }
             />

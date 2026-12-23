@@ -6,11 +6,13 @@ import { renderWithRouter } from '../helpers/render';
 
 let PageSetDelete: typeof import('../../src/page/dialog-set-delete').PageSetDelete;
 let mockSET_DB: { delete_set: ReturnType<typeof vi.fn> };
+let playerMode = false;
 
 describe('PageSetDelete', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        playerMode = false;
 
         mockSET_DB = { delete_set: vi.fn() };
 
@@ -24,6 +26,10 @@ describe('PageSetDelete', () => {
         vi.doMock('../../src/set-db', () => ({
             SET_DB: mockSET_DB,
         }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
+        }));
 
         const mod = await import('../../src/page/dialog-set-delete');
         PageSetDelete = mod.PageSetDelete;
@@ -34,6 +40,13 @@ describe('PageSetDelete', () => {
 
         expect(screen.getByText('Delete Set?')).toBeInTheDocument();
         expect(screen.getByText('Do you really want to delete this set?')).toBeInTheDocument();
+    });
+
+    it('uses playlist wording in Player mode', () => {
+        playerMode = true;
+        renderWithRouter(<PageSetDelete set_id={1} />);
+        expect(screen.getByText('Delete Playlist?')).toBeInTheDocument();
+        expect(screen.getByText('Do you really want to delete this playlist?')).toBeInTheDocument();
     });
 
     it('renders cancel and delete buttons', () => {

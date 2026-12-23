@@ -1,3 +1,4 @@
+import { is_quality_mp3 } from '../quality-mp3';
 import { get_array_field, get_decompressed_key, get_number_field, maybe_recursive_decompress } from './compressed-key-map';
 import { SQL } from './offline-sqlite-sql';
 
@@ -124,6 +125,7 @@ export class SQLiteWorker {
             const favourite = favourites[id] ? 1 : 0;
 
             let has_mp3 = 0;
+            let has_quality_mp3s = 0;
             let has_sheet = 0;
             const filesRaw = get_decompressed_key(is_compressed, song, 'files');
             const files = maybe_recursive_decompress(is_compressed, Array.isArray(filesRaw) ? filesRaw : []);
@@ -135,6 +137,7 @@ export class SQLiteWorker {
                         if (/mp3$/.test(type)) has_mp3 = 1;
                         if (type === 'abccache' || /^sheet/.test(type)) has_sheet = 1;
                     }
+                    if (is_quality_mp3(fileObj)) has_quality_mp3s = 1;
                 }
             }
 
@@ -172,6 +175,7 @@ export class SQLiteWorker {
                 has_sheet,
                 songxml && /<chord>/.test(String(songxml)) ? 1 : 0,
                 get_decompressed_key(is_compressed, song, 'year') ?? null,
+                has_quality_mp3s,
             ]);
 
             for (const album of get_array_field<Record<string, unknown>>(is_compressed, song, 'albums')) {

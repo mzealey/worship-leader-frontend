@@ -1,9 +1,11 @@
 import { create } from 'zustand';
+import { getAppMode } from './app-mode';
 import { normalize_songkey } from './chord-notation-util';
 import type { CommonDB, DBBaseFilters, DBFilters } from './db/common';
 import { eventSocket } from './event-socket';
 import { Subject } from './observable';
 import { persistentStorage } from './persistent-storage.es5';
+import { useSettingsStore } from './settings-store';
 import type { Album, SongShortData, SongSource } from './song';
 import { unidecode } from './unidecode';
 import { is_equal, is_mobile_browser, prepare_search_string } from './util';
@@ -131,12 +133,26 @@ const send_search_event = eventSocket.add_queue('search', 100, 30 * 24 * 60 * 60
 // data is cloned
 export function get_filters(): DBFilters {
     const state = useSearchStore.getState();
+    const is_player = getAppMode() === 'player';
 
-    const filters: DBFilters = {
-        ...state.filters,
-        advanced_tags: { ...state.tags },
-    };
+    // Player mode has a deliberately small filter set and only lists songs
+    // that have at least one good/professional MP3 recording.
+    const filters: DBFilters = is_player
+        ? {
+              search: state.filters.search,
+              order_by: 'default',
+              advanced_tags: { ...state.tags },
+              has_quality_mp3s: 1,
+          }
+        : {
+              ...state.filters,
+              advanced_tags: { ...state.tags },
+          };
     if (filters.lang == 'all') delete filters.lang;
+    if (is_player) {
+        if (state.filters.lang && state.filters.lang !== 'all') filters.lang = state.filters.lang;
+        if (state.filters.album_id) filters.album_id = state.filters.album_id;
+    }
 
     // Handle passing key=val into the search function
     filters.search = filters.search.replace(/\b([^= ]+)=([^ ]+)/g, (_match, key: string, value: string) => {
@@ -147,8 +163,10 @@ export function get_filters(): DBFilters {
     filters.search = filters.search.replace(/^\s+|\s+$/g, '');
     if (filters.songkey) filters.songkey = normalize_songkey(filters.songkey);
 
-    const sources = Object.keys(state.sources);
-    if (sources.length) filters.source_id = sources.join(',');
+    if (!is_player) {
+        const sources = Object.keys(state.sources);
+        if (sources.length) filters.source_id = sources.join(',');
+    }
 
     return filters;
 }
@@ -342,7 +360,7 @@ export class DBSearch {
                 });
 
                 let metaPromise: Promise<(SongSource | Album)[] | undefined> = Promise.resolve(undefined);
-                if (requested_items.start == 0 && search.length && !this.filters.source_id && !this.filters.album_id)
+                if (requested_items.start == 0 && search.length && !this.filters.source_id && !this.filters.album_id && !this.filters.has_quality_mp3s)
                     metaPromise = this.db.search_meta(this.filters);
 
                 return Promise.all([songPromise, metaPromise]);
@@ -354,7 +372,7 @@ export class DBSearch {
                 // can go onto the next page.
                 if (song_list.length == requested_items.size) song_list.pop();
 
-                if (meta) song_list.unshift(...meta);
+                if (meta && !this.filters.has_quality_mp3s) song_list.unshift(...meta);
 
                 // This only happens if we scrolled far too far - drop these results
                 if (requested_items.start > 0 && !songs.data.length) return songs;
@@ -478,3 +496,11 @@ export class DBSearch {
         });
     }
 }
+
+// Re-run the current search when switching between Worship Leader and Player
+// mode because Player mode uses a restricted filter set.
+useSettingsStore.subscribe((state, prev_state) => {
+    if (state.settings['app-mode'] !== prev_state.settings['app-mode']) {
+        useSearchStore.getState().bumpSearchStamp();
+    }
+});

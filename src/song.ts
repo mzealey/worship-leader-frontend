@@ -63,6 +63,7 @@ export interface SongShortData {
     has_chord: 0 | 1;
     has_sheet: 0 | 1;
     has_mp3: 0 | 1;
+    has_quality_mp3s: 0 | 1;
 }
 
 export interface Song extends SongShortData {

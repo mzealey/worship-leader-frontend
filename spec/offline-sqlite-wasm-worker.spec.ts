@@ -277,7 +277,16 @@ describe('offline-sqlite-wasm worker', () => {
                 songxml: '<verse><chord>Am</chord>lyrics</verse>',
                 songkey: 'C',
                 capo: 2,
-                files: [null, 'ignored', { type: 'audio/mp3' }, { type: 'abccache' }, { type: 'sheet.pdf' }, { type: 'image/png' }, { type: 123 }],
+                files: [
+                    null,
+                    'ignored',
+                    { type: 'audio/mp3' },
+                    { type: 'abccache' },
+                    { type: 'sheet.pdf' },
+                    { type: 'image/png' },
+                    { type: 123 },
+                    { type: 'mp3', quality: 'good' },
+                ],
                 alternative_titles: ['Alt', ''],
                 related_songs: [11],
                 info: ['info'],
@@ -332,6 +341,7 @@ describe('offline-sqlite-wasm worker', () => {
             expect(songRows[0][24]).toBe(1);
             expect(songRows[0][25]).toBe(1);
             expect(songRows[0][26]).toBe(2020);
+            expect(songRows[0][27]).toBe(1);
 
             const [albumSql, albumRows] = bulkExec.mock.calls[1];
             expect(albumSql).toContain('album_songs');
@@ -380,6 +390,7 @@ describe('offline-sqlite-wasm worker', () => {
             expect(songRow[24]).toBe(0); // has_sheet
             expect(songRow[25]).toBe(0); // has_chord
             expect(songRow[26]).toBeNull(); // year
+            expect(songRow[27]).toBe(0); // has_quality_mp3s
 
             expect(bulkExec.mock.calls[1][1]).toEqual([]);
             expect(bulkExec.mock.calls[2][1]).toEqual([]);

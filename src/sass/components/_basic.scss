@@ -88,3 +88,16 @@
 .spinner {
     text-align: center;
 }
+
+// component/song-actions.tsx
+.song-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    &.song-actions-compact {
+        flex-wrap: nowrap;
+        gap: 0;
+    }
+}

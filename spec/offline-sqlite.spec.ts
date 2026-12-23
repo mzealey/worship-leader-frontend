@@ -94,7 +94,7 @@ class TestSQLiteDB extends OfflineSQLiteDB {
         this.db = new Database(':memory:');
         this._offline_type = 'test';
         this._last_update_key = 'test_update';
-        this.DB_VERSION = 49;
+        this.DB_VERSION = 50;
     }
 
     _should_try_fts(): boolean {
@@ -173,7 +173,7 @@ describe('OfflineSQLiteDB', () => {
             const versionString = testDB.get_version_string();
             expect(versionString).toContain('offline');
             expect(versionString).toContain('test');
-            expect(versionString).toContain('49');
+            expect(versionString).toContain('50');
             expect(versionString).toContain('Without FTS');
         });
 
@@ -208,7 +208,7 @@ describe('OfflineSQLiteDB', () => {
             await testDB._initialize_db();
 
             const version = await testDB.single_query<{ version: number }>('SELECT version FROM version');
-            expect(version[0].version).toBe(49);
+            expect(version[0].version).toBe(50);
         });
     });
 
@@ -691,6 +691,12 @@ describe('OfflineSQLiteDB', () => {
             }
         });
 
+        it('lists albums from the database', async () => {
+            const albums = await testDB.get_albums();
+            expect(albums.length).toBeGreaterThan(0);
+            expect(albums[0].title).toBeTruthy();
+        });
+
         it('order by album_songs.track', async () => {
             const albums = await testDB.single_query<{ album_id: number }>('SELECT DISTINCT album_id FROM album_songs LIMIT 1');
             if (albums.length > 0) {
@@ -701,6 +707,91 @@ describe('OfflineSQLiteDB', () => {
                 );
                 expect(result.data).toBeDefined();
             }
+        });
+    });
+
+    describe('quality mp3 filtering', () => {
+        let testDB: TestSQLiteDB;
+
+        async function addSong(id: number, files: unknown) {
+            await testDB.rw_trans((exec) => {
+                testDB._add_songs(exec, [
+                    {
+                        id,
+                        lang: 'en',
+                        title: `Song ${id}`,
+                        songxml: '<verse>x</verse>',
+                        search_title: `song ${id}`,
+                        search_text: 'x',
+                        search_meta: '',
+                        sort_title: `song ${id}`,
+                        copyright_restricted: 0,
+                        files,
+                    },
+                ]);
+            });
+        }
+
+        beforeEach(async () => {
+            testDB = new TestSQLiteDB();
+            await testDB._recreate_db();
+            await addSong(1, [{ id: 101, type: 'mp3', path: '/good.mp3', quality: 'good' }]);
+            await addSong(2, [{ id: 102, type: 'mp3', path: '/pro.mp3', quality: 'professional' }]);
+            await addSong(3, [{ id: 103, type: 'mp3', path: '/medium.mp3', quality: 'medium' }]);
+            await addSong(4, [{ id: 104, type: 'instmp3', path: '/inst.mp3', quality: 'professional' }]);
+            await addSong(5, [{ id: 105, type: 'promomp3', path: '/promo.mp3', quality: 'good' }]);
+            await addSong(6, [{ id: 106, type: 'mp3', path: '/poor.mp3', quality: 'poor' }]);
+            await addSong(7, []);
+            await addSong(8, [{ id: 108, type: 'video', path: '/vid.mp4', quality: 'good' }]);
+        });
+
+        it('stores has_quality_mp3s only for good/professional regular mp3 files', async () => {
+            const rows = await testDB.single_query<{ id: number; has_mp3: number; has_quality_mp3s: number }>(
+                'SELECT id, has_mp3, has_quality_mp3s FROM songs ORDER BY id',
+            );
+            expect(rows.map((row) => [row.id, row.has_mp3, row.has_quality_mp3s])).toEqual([
+                [1, 1, 1],
+                [2, 1, 1],
+                [3, 1, 0],
+                [4, 1, 0],
+                [5, 1, 0],
+                [6, 1, 0],
+                [7, 0, 0],
+                [8, 0, 0],
+            ]);
+        });
+
+        it('filters and returns songs by has_quality_mp3s', async () => {
+            const query = testDB._prepare_query({ search: '', order_by: 'default', advanced_tags: {}, has_quality_mp3s: 1 });
+            expect(await testDB._get_total(query)).toBe(2);
+
+            const result = await testDB._run_search(testDB._prepare_query({ search: '', order_by: 'default', advanced_tags: {}, has_quality_mp3s: 1 }), {
+                start: 0,
+                size: 10,
+            });
+            expect(result.data.map((song: any) => song.id)).toEqual([1, 2]);
+            expect(result.data.map((song: any) => song.has_quality_mp3s)).toEqual([1, 1]);
+
+            const songs = await testDB.get_songs([1, 2, 3]);
+            expect(songs.map((song) => [song.id, song.has_quality_mp3s])).toEqual([
+                [1, 1],
+                [2, 1],
+                [3, 0],
+            ]);
+        });
+
+        it('returns albums and handles missing/malformed album data', async () => {
+            expect((await testDB.get_albums()).length).toBeGreaterThan(0);
+            expect(await new TestSQLiteDB().get_albums()).toEqual([]);
+
+            const emptyDB = new TestSQLiteDB();
+            await emptyDB._recreate_db();
+            emptyDB.db.prepare('DELETE FROM albums').run();
+            emptyDB.db.prepare("INSERT INTO albums (id, lang, searchdata, data) VALUES (1, 'en', 'x', 'not-json')").run();
+            emptyDB.db
+                .prepare("INSERT INTO albums (id, lang, searchdata, data) VALUES (2, 'en', 'y', ?)")
+                .run(JSON.stringify({ id: 2, title: 'Valid Album', lang: 'en' }));
+            expect(await emptyDB.get_albums()).toEqual([{ id: 2, title: 'Valid Album', lang: 'en' }]);
         });
     });
 

@@ -3,6 +3,7 @@ import * as path from 'path';
 import type { DBRequestedItems, DBSearchRunResult } from '../../src/db-search';
 import type { DBBaseFilters, DBFilters } from '../../src/db/common';
 import { recursive_decompress } from '../../src/db/compressed-key-map';
+import { has_quality_mp3_file } from '../../src/quality-mp3';
 import type { Album, Song, SongShortData, SongSource } from '../../src/song';
 
 const FIXTURES_DIR = path.resolve(__dirname, '..', 'fixtures');
@@ -35,6 +36,7 @@ function fixtureSongToSong(raw: Record<string, any>): Song {
         has_chord: (decompressed.has_chord || 0) as 0 | 1,
         has_sheet: (decompressed.has_sheet || 0) as 0 | 1,
         has_mp3: (decompressed.has_mp3 || 0) as 0 | 1,
+        has_quality_mp3s: has_quality_mp3_file(decompressed.files) ? 1 : 0,
         search_title: (decompressed.search_title || decompressed.title || '') as string,
         alternative_search_titles: (decompressed.alternative_search_titles || '') as string,
         search_text: (decompressed.search_text || '') as string,
@@ -70,6 +72,7 @@ function songToShortData(song: Song): SongShortData {
         has_chord: song.has_chord,
         has_sheet: song.has_sheet,
         has_mp3: song.has_mp3,
+        has_quality_mp3s: song.has_quality_mp3s,
     };
 }
 

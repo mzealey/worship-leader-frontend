@@ -1,28 +1,24 @@
 import { t } from '@lingui/core/macro';
 import { IconButton, List, ListItem, ListItemButton, ListItemSecondaryAction, ListItemText, Typography } from '@mui/material';
 import { Fragment, useEffect, useState } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import { ImageButton } from '../component/basic';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { TopBar } from '../component/top-bar';
 
-import { SET_DB, on_set_db_update } from '../set-db';
+import { SET_DB, on_set_db_update, type SetEntry } from '../set-db';
+import { generate_set_share_link, type ShareableSet } from '../set-utils';
+import { DialogSetCreate } from './dialog-set-create';
 import { PageSetDelete } from './dialog-set-delete';
 import { PageSetImportExport } from './dialog-set-import-export';
 import { PageSetRename } from './dialog-set-rename';
-
-interface SetItem {
-    id: number;
-    name: string;
-    total?: number;
-    ro?: 0 | 1;
-    shared_live?: 0 | 1;
-    live?: 0 | 1;
-}
+import { PageSetShare } from './dialog-set-share';
+import { PageSharer } from './sharer';
 
 // Custom hook to replace SetWatcher
 const useSetWatcher = () => {
-    const [sets, setSets] = useState<SetItem[]>([]);
+    const [sets, setSets] = useState<SetEntry[]>([]);
 
     useEffect(() => {
         const doUpdate = () => {
@@ -42,25 +38,53 @@ const useSetWatcher = () => {
 
 interface SetListItemProps {
     withActions?: boolean;
-    set: SetItem;
+    set: SetEntry;
     divider?: boolean;
 }
 
 const SetListItem = ({ withActions, set, divider, ...props }: SetListItemProps) => {
+    const isPlayer = useIsPlayerMode();
     const [showDelete, setShowDelete] = useState(false);
     const [showRename, setShowRename] = useState(false);
+    const [showShareDialog, setShowShareDialog] = useState(false);
+    const [shareLink, setShareLink] = useState<string | null>(null);
+
+    const shareable_set: ShareableSet = {
+        ...set,
+        uuid: set.uuid || '',
+        songs: set.songs || [],
+    };
+
+    const shareSet = () => {
+        if (isPlayer) {
+            setShareLink(generate_set_share_link(shareable_set, false));
+        } else if (set.live) {
+            setShareLink(generate_set_share_link(shareable_set, true));
+        } else {
+            setShowShareDialog(true);
+        }
+    };
 
     return (
         <Fragment>
             {showDelete ? <PageSetDelete set_id={set.id} onClose={() => setShowDelete(false)} /> : null}
             {showRename ? <PageSetRename set_id={set.id} onClose={() => setShowRename(false)} /> : null}
+            {showShareDialog ? <PageSetShare set={shareable_set} onClose={() => setShowShareDialog(false)} onShare={setShareLink} /> : null}
+            {shareLink ? (
+                <PageSharer
+                    url={shareLink}
+                    title={t`How do you want to share this?`}
+                    subject={isPlayer ? t`A playlist from Worship Leader` : t`A set from Worship Leader`}
+                    onClose={() => setShareLink(null)}
+                />
+            ) : null}
 
             <ListItem key={set.id} disablePadding divider={divider} className="set-list-item">
                 <ListItemButton nativeButton={false} component={Link} to={`/set-view/${set.id}`} className="set-list-link" {...props}>
                     <ListItemText
                         primary={
                             <span>
-                                {set.name} {set.shared_live || set.live ? <Icon.LiveSet /> : null}
+                                {set.name} {!isPlayer && (set.shared_live || set.live) ? <Icon.LiveSet /> : null}
                             </span>
                         }
                     />
@@ -68,19 +92,26 @@ const SetListItem = ({ withActions, set, divider, ...props }: SetListItemProps) 
 
                 <ListItemSecondaryAction className="set-list-actions">
                     <span className="set-list-total">{set.total}</span>
-                    {withActions ? (
-                        <span className="set-list-buttons">
-                            {!set.ro && (
-                                <IconButton onClick={() => setShowRename(true)} title={t`Rename Set`} aria-label={t`Rename Set`}>
-                                    <Icon.Rename />
-                                </IconButton>
-                            )}
+                    <span className="set-list-buttons">
+                        <IconButton onClick={shareSet} title={t`Share`} aria-label={t`Share`}>
+                            <Icon.Share />
+                        </IconButton>
+                        {withActions && !set.ro ? (
+                            <IconButton
+                                onClick={() => setShowRename(true)}
+                                title={isPlayer ? t`Rename Playlist` : t`Rename Set`}
+                                aria-label={isPlayer ? t`Rename Playlist` : t`Rename Set`}
+                            >
+                                <Icon.Rename />
+                            </IconButton>
+                        ) : null}
 
+                        {withActions ? (
                             <IconButton onClick={() => setShowDelete(true)} title={t`Delete`} aria-label={t`Delete`}>
                                 <Icon.Delete />
                             </IconButton>
-                        </span>
-                    ) : null}
+                        ) : null}
+                    </span>
                 </ListItemSecondaryAction>
             </ListItem>
         </Fragment>
@@ -95,12 +126,15 @@ interface SetListProps {
 }
 
 export const SetList = ({ withActions, noEmptyText, maxItems, divider }: SetListProps) => {
+    const isPlayer = useIsPlayerMode();
     let sets = useSetWatcher();
 
     if (!sets.length) {
         return noEmptyText ? null : (
             <Typography component="p" variant="inherit" sx={{ margin: '1em 0' }}>
-                {t`You don't have any sets yet, choose a song and click 'Add Song to Set' to make one`}
+                {isPlayer
+                    ? t`You don't have any playlists yet. Add songs from a song page to create one.`
+                    : t`You don't have any sets yet, choose a song and click 'Add Song to Set' to make one`}
             </Typography>
         );
     }
@@ -119,17 +153,32 @@ export const SetList = ({ withActions, noEmptyText, maxItems, divider }: SetList
 };
 
 export const PageSetList = () => {
+    const isPlayer = useIsPlayerMode();
     const [showImportExport, setShowImportExport] = useState(false);
+    const [showCreate, setShowCreate] = useState(false);
 
     return (
         <div>
-            <TopBar title={t`Sets`}>
+            <TopBar title={isPlayer ? t`Playlists` : t`Sets`}>
+                {isPlayer ? (
+                    <ImageButton icon={Icon.Add} onClick={() => setShowCreate(true)}>
+                        {t`New Playlist`}
+                    </ImageButton>
+                ) : null}
                 <ImageButton icon={Icon.ImportExport} onClick={() => setShowImportExport(true)}>
                     {t`Import/Export`}
                 </ImageButton>
             </TopBar>
 
             {showImportExport ? <PageSetImportExport onClose={() => setShowImportExport(false)} /> : null}
+            {showCreate ? (
+                <DialogSetCreate
+                    onClose={() => setShowCreate(false)}
+                    onCreated={() => {
+                        setShowCreate(false);
+                    }}
+                />
+            ) : null}
 
             <SetList withActions divider />
         </div>

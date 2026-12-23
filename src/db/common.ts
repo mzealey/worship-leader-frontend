@@ -53,8 +53,10 @@ export interface DBBaseFilters {
     search: string;
     order_by: string;
     lang?: string; // comma-separated list of languages
+    album_id?: string; // comma-separated list of album ids
     songkey?: string;
     has_mp3?: 1 | 0;
+    has_quality_mp3s?: 1 | 0;
     has_chord?: 1 | 0;
     has_sheet?: 1 | 0;
     is_original?: 1 | 0;
@@ -66,7 +68,6 @@ export interface DBFilters extends DBBaseFilters {
         [tag_id: number]: 1 | 0 | undefined;
     };
     source_id?: string; // comma-separated list of source ids
-    album_id?: string; // comma-separated list of album ids
 }
 
 export interface _SearchMetaResult {
@@ -94,6 +95,12 @@ export abstract class CommonDB<PreparedQuery> {
 
     abstract get_song_sources(): Promise<SongSource[]>;
     abstract get_song(song_id: number, ajax_fallback?: boolean, with_dump?: boolean): Promise<Song | null>;
+
+    // List albums available in the song database. Used by the Player-mode
+    // album filter; database implementations can override.
+    async get_albums(): Promise<Album[]> {
+        return [];
+    }
 
     abstract _run_search(query: PreparedQuery, requested_items: DBRequestedItems): Promise<DBSearchRunResult>;
     abstract _get_total(query: PreparedQuery): Promise<number>;
@@ -211,12 +218,13 @@ export abstract class CommonDB<PreparedQuery> {
         }
     }
 
-    async get_tag_counts(): Promise<Record<number, number>> {
+    async get_tag_counts(quality_only = false): Promise<Record<number, number>> {
         const meta_db = await get_meta_db();
         const tag_counts: Record<number, number> = {};
         const mappings = meta_db.tag_mappings ?? {};
         for (const [id, info] of Object.entries(mappings)) {
-            if (info?.count) tag_counts[Number(id)] = info.count;
+            const count = quality_only ? info?.quality_mp3_count : info?.count;
+            if (count) tag_counts[Number(id)] = count;
         }
         return tag_counts;
     }

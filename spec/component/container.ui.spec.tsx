@@ -1,9 +1,10 @@
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
 
 let PagesContainer: typeof import('../../src/component/container').PagesContainer;
+let resetPagePaddingMock: ReturnType<typeof vi.fn>;
 
 describe('PagesContainer', () => {
     const createWatcherMock = (desktopMode: boolean) =>
@@ -117,6 +118,90 @@ describe('PagesContainer', () => {
         it('does not render bottom nav in desktop mode', () => {
             renderWithRouter(<PagesContainer />);
             expect(screen.queryByTestId('theme-Bottom')).not.toBeInTheDocument();
+        });
+    });
+
+    describe('player mode', () => {
+        beforeEach(async () => {
+            vi.resetModules();
+            vi.clearAllMocks();
+            resetPagePaddingMock = vi.fn();
+            vi.doMock('../../src/i18n', createI18nMock);
+            vi.doMock('../../src/globals', () => ({
+                match_media_watcher: createWatcherMock(true),
+                get_client_type: () => 'www',
+                BUILD_TYPE: 'www',
+            }));
+            vi.doMock('../../src/page-padding', () => {
+                const store = { top: 0, bottom: 136, reset: resetPagePaddingMock };
+                const fn = Object.assign(
+                    vi.fn((selector: (s: any) => any) => selector(store)),
+                    { reset: resetPagePaddingMock },
+                );
+                return { usePagePadding: fn };
+            });
+            vi.doMock('../../src/component/theme', () => ({
+                Theme: ({ children, section }: { children: React.ReactNode; section: string }) => <div data-testid={`theme-${section}`}>{children}</div>,
+            }));
+            vi.doMock('../../src/component/router-link', () => ({
+                Link: ({ to, children, ...props }: any) => (
+                    <a href={to} {...props}>
+                        {children}
+                    </a>
+                ),
+            }));
+            vi.doMock('../../src/component/player-bar', () => ({
+                PlayerBar: () => <div data-testid="player-bar">Player bar</div>,
+            }));
+            vi.doMock('../../src/app-mode', () => ({
+                useIsPlayerMode: () => true,
+                useAppMode: () => 'player',
+                getAppMode: () => 'player',
+            }));
+
+            const mod = await import('../../src/component/container');
+            PagesContainer = mod.PagesContainer;
+        });
+
+        it('shows the player bar and simplified bottom tabs without the desktop header', async () => {
+            renderWithRouter(<PagesContainer />);
+
+            expect(await screen.findByTestId('player-bar')).toBeInTheDocument();
+            expect(document.querySelector('.pages-container.player-mode')).toBeTruthy();
+            expect(screen.queryByTestId('theme-Top')).toBeNull();
+            expect(screen.queryByRole('link', { name: 'Tuner' })).toBeNull();
+            expect(screen.queryByRole('link', { name: 'Song list' })).toBeNull();
+
+            const nav = screen.getByRole('navigation', { name: 'Main navigation' });
+            const links = nav.querySelectorAll('a');
+            expect([...links].map((link) => [link.getAttribute('href'), link.textContent])).toEqual([
+                ['/set-list', ''],
+                ['/', ''],
+                ['/settings', ''],
+            ]);
+            expect(nav.querySelectorAll('.bottom-button-label')).toHaveLength(0);
+            const searchLink = screen.getByRole('link', { name: 'Search' });
+            expect(searchLink.querySelector('svg')).toHaveAttribute('viewBox', '0 0 24 11.632');
+            expect(searchLink.querySelector('path')).toHaveAttribute('d', expect.stringContaining('m2.4345'));
+            expect(searchLink).toHaveStyle('--icon-scale: 1.6');
+            expect(document.querySelector('.player-bottom-spacer')).toBeTruthy();
+            await waitFor(() => expect(resetPagePaddingMock).toHaveBeenCalledWith({ bottom: 136 }));
+        });
+
+        it('marks Playlists active while viewing a playlist', async () => {
+            renderWithRouter(<PagesContainer />, ['/set-view/5']);
+            const playlists = await screen.findByRole('link', { name: 'Playlists' });
+            expect(playlists).toHaveClass('active');
+            expect(screen.getByRole('link', { name: 'Search' })).not.toHaveClass('active');
+        });
+
+        it('renders children in player mode', async () => {
+            renderWithRouter(
+                <PagesContainer>
+                    <div data-testid="child-content">Hello</div>
+                </PagesContainer>,
+            );
+            expect(await screen.findByTestId('child-content')).toBeInTheDocument();
         });
     });
 });

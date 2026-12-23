@@ -8,6 +8,9 @@ let dbType = 'offline';
 let getSetMock: ReturnType<typeof vi.fn>;
 let getSongsDetailsMock: ReturnType<typeof vi.fn>;
 let navigateMock: ReturnType<typeof vi.fn>;
+let playerMode = false;
+let generateShareMock: any;
+let playFromSetMock: ReturnType<typeof vi.fn>;
 
 describe('PageSetView', () => {
     const mockSongs = ['not_loaded' in {} ? null : { id: 10, title: 'Song 1' }, { id: 20, title: 'Song 2' }].filter(Boolean);
@@ -16,7 +19,10 @@ describe('PageSetView', () => {
         vi.resetModules();
         vi.clearAllMocks();
         dbType = 'offline';
+        playerMode = false;
         navigateMock = vi.fn();
+        generateShareMock = vi.fn().mockReturnValue('https://example.com/share/abc');
+        playFromSetMock = vi.fn().mockResolvedValue(undefined);
         getSongsDetailsMock = vi.fn().mockResolvedValue(mockSongs);
         getSetMock = vi.fn().mockResolvedValue({
             id: 1,
@@ -53,13 +59,21 @@ describe('PageSetView', () => {
             on_set_db_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
         }));
         vi.doMock('../../src/set-utils', () => ({
-            generate_set_share_link: vi.fn().mockReturnValue('https://example.com/share/abc'),
+            generate_set_share_link: (...args: any[]) => generateShareMock(...args),
         }));
         vi.doMock('../../src/page/dialog-set-share', () => ({
             PageSetShare: () => <div data-testid="share-dialog" />,
         }));
         vi.doMock('../../src/page/sharer', () => ({
-            PageSharer: () => <div data-testid="sharer" />,
+            PageSharer: ({ url, subject }: any) => <div data-testid="sharer" data-url={url} data-subject={subject} />,
+        }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
+            getAppMode: () => (playerMode ? 'player' : 'worship'),
+        }));
+        vi.doMock('../../src/player-store', () => ({
+            usePlayerStore: { getState: () => ({ playFromSet: playFromSetMock }) },
         }));
         vi.doMock('../../src/component/top-bar', () => ({
             TopBar: ({ title, before, children }: any) => (
@@ -71,9 +85,10 @@ describe('PageSetView', () => {
             ),
         }));
         vi.doMock('../../src/component/song-list', () => ({
-            SongListLink: ({ song, children }: any) => (
+            SongListLink: ({ song, children, onPlay }: any) => (
                 <div data-testid={`song-link-${song?.id || 'x'}`}>
                     {song?.title || (song?.not_loaded ? 'unknown song' : 'no title')}
+                    {onPlay ? <button onClick={() => onPlay(song)}>play row {song?.id}</button> : null}
                     {children}
                 </div>
             ),
@@ -181,5 +196,58 @@ describe('PageSetView', () => {
 
         expect(await screen.findByText('Print Songbook')).toBeInTheDocument();
         expect(screen.getByText('Share')).toBeInTheDocument();
+    });
+
+    describe('Player mode playlist actions', () => {
+        it('shows playlist title, play/shuffle and copy-only share', async () => {
+            playerMode = true;
+            getSetMock.mockResolvedValue({
+                id: 1,
+                name: 'My Set',
+                songs: [],
+                ro: 0,
+                uuid: 'set-uuid',
+                total_songs: 2,
+                live: 1,
+            });
+            renderWithRouter(<PageSetView set_id={1} />);
+
+            expect(await screen.findByText('Playlist: My Set')).toBeInTheDocument();
+            expect(screen.queryByText('Live Set: My Set')).toBeNull();
+            expect(screen.queryByText('Present')).toBeNull();
+            expect(screen.queryByText('Print Songbook')).toBeNull();
+            expect(screen.getByText('Share')).toBeInTheDocument();
+
+            fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+            expect(playFromSetMock).toHaveBeenCalledWith(1, 10);
+
+            fireEvent.click(screen.getByRole('button', { name: 'Shuffle' }));
+            expect(playFromSetMock).toHaveBeenCalledWith(1, undefined, { shuffle: true, random_start: true });
+
+            fireEvent.click(await screen.findByText('play row 20'));
+            expect(playFromSetMock).toHaveBeenCalledWith(1, 20);
+
+            fireEvent.click(screen.getByText('Share'));
+            expect(generateShareMock).toHaveBeenCalledWith(expect.objectContaining({ id: 1 }), false);
+            expect(screen.queryByTestId('share-dialog')).toBeNull();
+            expect(await screen.findByTestId('sharer')).toHaveAttribute('data-url', 'https://example.com/share/abc');
+            expect(screen.getByTestId('sharer')).toHaveAttribute('data-subject', 'A playlist from Worship Leader');
+        });
+
+        it('disables playlist play and shuffle when empty and ignores unknown first songs', async () => {
+            playerMode = true;
+            getSongsDetailsMock.mockResolvedValue([{ id: 30, not_loaded: 1 }]);
+            renderWithRouter(<PageSetView set_id={1} />);
+            await screen.findByTestId('song-link-30');
+            expect(screen.getByRole('button', { name: 'Play' })).not.toBeDisabled();
+            fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+            expect(playFromSetMock).not.toHaveBeenCalled();
+            expect(screen.queryByRole('button', { name: 'play row 30' })).toBeInTheDocument();
+
+            getSongsDetailsMock.mockResolvedValue([]);
+            renderWithRouter(<PageSetView set_id={1} />);
+            await waitFor(() => expect(screen.getAllByRole('button', { name: 'Play' })[1]).toBeDisabled());
+            expect(screen.getAllByRole('button', { name: 'Shuffle' })[1]).toBeDisabled();
+        });
     });
 });

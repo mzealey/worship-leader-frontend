@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Button, DialogContentText, Typography } from '@mui/material';
 import clsx from 'clsx';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import { AppDialog } from '../component/app-dialog';
 import * as Icon from '../component/icons';
 import { FAVOURITE_DB, parse_favourites_export } from '../favourite-db';
@@ -44,6 +45,7 @@ interface PageSetImportExportProps {
 }
 
 export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
+    const isPlayer = useIsPlayerMode();
     const { closed, handleClose } = useDialog(onClose);
     const file_input_ref = useRef<HTMLInputElement>(null);
     const drag_depth = useRef(0);
@@ -65,30 +67,35 @@ export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
         }
     }
 
-    const import_file = useCallback(async (file: File) => {
-        setStatus({ text: '' });
-        try {
-            const text = await read_file_text(file);
-            const data: unknown = JSON.parse(text);
-            if (typeof data !== 'object' || data === null || Array.isArray(data)) throw new Error('Invalid data file');
-            const favourites_raw = (data as Record<string, unknown>).favourites;
-            parse_favourites_export(favourites_raw);
-            const set_result = await SET_DB.import_sets(data);
-            const favourite_result = await FAVOURITE_DB.import_favourites(favourites_raw);
-            const { added, updated, skipped } = set_result;
-            const { added: fav_added, skipped: fav_skipped } = favourite_result;
-            setImportResult({
-                sets: t`Sets: ${added} added, ${updated} updated, ${skipped} skipped`,
-                favourites: t`Favourites: ${fav_added} added, ${fav_skipped} skipped`,
-            });
+    const import_file = useCallback(
+        async (file: File) => {
             setStatus({ text: '' });
-        } catch (e) {
-            console.error('Error importing sets', e);
-            setStatus({ text: t`Could not import data - check that the file is a valid export`, error: true });
-        } finally {
-            if (file_input_ref.current) file_input_ref.current.value = '';
-        }
-    }, []);
+            try {
+                const text = await read_file_text(file);
+                const data: unknown = JSON.parse(text);
+                if (typeof data !== 'object' || data === null || Array.isArray(data)) throw new Error('Invalid data file');
+                const favourites_raw = (data as Record<string, unknown>).favourites;
+                parse_favourites_export(favourites_raw);
+                const set_result = await SET_DB.import_sets(data);
+                const favourite_result = await FAVOURITE_DB.import_favourites(favourites_raw);
+                const { added, updated, skipped } = set_result;
+                const { added: fav_added, skipped: fav_skipped } = favourite_result;
+                setImportResult({
+                    sets: isPlayer
+                        ? t`Playlists: ${added} added, ${updated} updated, ${skipped} skipped`
+                        : t`Sets: ${added} added, ${updated} updated, ${skipped} skipped`,
+                    favourites: t`Favourites: ${fav_added} added, ${fav_skipped} skipped`,
+                });
+                setStatus({ text: '' });
+            } catch (e) {
+                console.error('Error importing sets', e);
+                setStatus({ text: t`Could not import data - check that the file is a valid export`, error: true });
+            } finally {
+                if (file_input_ref.current) file_input_ref.current.value = '';
+            }
+        },
+        [isPlayer],
+    );
 
     const clear_drag_state = useCallback(() => {
         drag_depth.current = 0;
@@ -177,7 +184,11 @@ export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
                 </div>
             ) : (
                 <div className="set-import-export">
-                    <DialogContentText>{t`Download all your sets and favourites as a file which can be imported on another device.`}</DialogContentText>
+                    <DialogContentText>
+                        {isPlayer
+                            ? t`Download all your playlists and favourites as a file which can be imported on another device.`
+                            : t`Download all your sets and favourites as a file which can be imported on another device.`}
+                    </DialogContentText>
                     <Button
                         id="button-set-export"
                         variant="contained"
@@ -187,13 +198,17 @@ export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
                         onClick={handle_export}
                         className="set-import-export-button"
                     >
-                        {t`Export Sets and Favourites`}
+                        {isPlayer ? t`Export Playlists and Favourites` : t`Export Sets and Favourites`}
                     </Button>
 
                     <hr className="set-import-export-divider" />
 
                     <div id="set-import-drop-zone" className={clsx('set-import-drop-zone', drag_over && 'drag-over')}>
-                        <DialogContentText>{t`Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer.`}</DialogContentText>
+                        <DialogContentText>
+                            {isPlayer
+                                ? t`Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer.`
+                                : t`Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer.`}
+                        </DialogContentText>
                         <input
                             ref={file_input_ref}
                             type="file"
@@ -211,7 +226,7 @@ export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
                             onClick={open_file_picker}
                             className="set-import-export-button"
                         >
-                            {t`Import Sets and Favourites`}
+                            {isPlayer ? t`Import Playlists and Favourites` : t`Import Sets and Favourites`}
                         </Button>
                     </div>
 

@@ -2,11 +2,12 @@ import { t } from '@lingui/core/macro';
 import { Button, ButtonGroup } from '@mui/material';
 import clsx from 'clsx';
 import type { ComponentType } from 'react';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
 import { create } from 'zustand';
 import { match_media_watcher } from '../globals';
 
+import { useIsPlayerMode } from '../app-mode';
 import { usePagePadding } from '../page-padding';
 import * as Icon from './icons';
 import { Link } from './router-link';
@@ -31,8 +32,11 @@ export const useLastButtonHandler = create<LastButtonHandlerStore>((set) => ({
 }));
 
 const MOBILE_BOTTOM_HEIGHT = 50;
+const PLAYER_BAR_HEIGHT = 86;
+const PLAYER_BOTTOM_HEIGHT = MOBILE_BOTTOM_HEIGHT + PLAYER_BAR_HEIGHT;
 const DESKTOP_HEADER_HEIGHT = 60;
 const MOBILE_MEDIA_QUERY = '(max-width: 599.95px)';
+const LazyPlayerBar = lazy(() => import('./player-bar').then((m) => ({ default: m.PlayerBar })));
 
 interface TopButtonProps extends Omit<React.ComponentProps<typeof Button>, 'component'> {
     children: React.ReactNode;
@@ -62,7 +66,7 @@ interface BottomButtonProps extends Omit<React.ComponentProps<typeof Button>, 'c
 
 function BottomButton({ to, icon: ThisIcon, scaleSize = 1, title, ...props }: BottomButtonProps) {
     const location = useLocation();
-    const isActive = location.pathname == to;
+    const isActive = location.pathname == to || (to === '/set-list' && location.pathname.startsWith('/set-view/'));
     const style = { '--icon-scale': scaleSize } as React.CSSProperties;
 
     return (
@@ -88,6 +92,7 @@ export interface PagesContainerProps {
 
 export function PagesContainer({ children }: PagesContainerProps) {
     const { handler: lastButtonHandler } = useLastButtonHandler();
+    const isPlayer = useIsPlayerMode();
 
     const [desktop_mode, setDesktopMode] = useState(false);
 
@@ -95,15 +100,16 @@ export function PagesContainer({ children }: PagesContainerProps) {
     useEffect(() => {
         const watcher = match_media_watcher(MOBILE_MEDIA_QUERY, (e: MediaQueryListEvent | MediaQueryList) => {
             setDesktopMode(!e.matches);
-            resetPagePadding(e.matches ? { bottom: MOBILE_BOTTOM_HEIGHT } : { top: DESKTOP_HEADER_HEIGHT });
+            if (isPlayer) resetPagePadding({ bottom: PLAYER_BOTTOM_HEIGHT });
+            else resetPagePadding(e.matches ? { bottom: MOBILE_BOTTOM_HEIGHT } : { top: DESKTOP_HEADER_HEIGHT });
         });
 
         return watcher?.unsubscribe;
-    }, [resetPagePadding]);
+    }, [resetPagePadding, isPlayer]);
 
     return (
-        <div className="pages-container">
-            {desktop_mode ? (
+        <div className={clsx('pages-container', isPlayer && 'player-mode')}>
+            {desktop_mode && !isPlayer ? (
                 <Fragment>
                     <header className="desktop-header">
                         <Link to="/" className="desktop-logo" aria-label={t`Song list`}>
@@ -136,7 +142,23 @@ export function PagesContainer({ children }: PagesContainerProps) {
             {/* preact bug requires div wrap here otherwise padding can go before it */}
             <div>{children}</div>
 
-            {!desktop_mode && (
+            {isPlayer ? (
+                <Fragment>
+                    <div className="mobile-bottom-spacer player-bottom-spacer" />
+                    <Suspense fallback={null}>
+                        <LazyPlayerBar />
+                    </Suspense>
+                    <nav className="mobile-bottom-nav player-bottom-nav" aria-label={t`Main navigation`}>
+                        <Theme section="Bottom">
+                            <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-bottom-buttons">
+                                <BottomButton to="/set-list" title={t`Playlists`} icon={Icon.SetList} />
+                                <BottomButton to="/" title={t`Search`} scaleSize={1.6} icon={Icon.Logo} />
+                                <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
+                            </ButtonGroup>
+                        </Theme>
+                    </nav>
+                </Fragment>
+            ) : !desktop_mode ? (
                 <Fragment>
                     <div className="mobile-bottom-spacer" />
                     <nav className="mobile-bottom-nav">
@@ -155,7 +177,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
                         </Theme>
                     </nav>
                 </Fragment>
-            )}
+            ) : null}
         </div>
     );
 }

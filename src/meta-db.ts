@@ -9,6 +9,7 @@ export interface MetaDbTagMapping {
     tag_group: string;
     tag_code: string;
     count?: number;
+    quality_mp3_count?: number;
 }
 export type MetaDb = {
     tag_mappings: Record<string, MetaDbTagMapping>;

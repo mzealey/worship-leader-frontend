@@ -8,12 +8,20 @@ let SearchArea: typeof import('../../src/component/search-area').SearchArea;
 const mockSetFilters = vi.fn();
 const mockUpdateSetting = vi.fn();
 const mockCreateSetFromUrl = vi.fn();
+let mockFilters: any;
+let mockTags: Record<number, number>;
+let mockSources: Record<number, number>;
+let mockPlayerMode: boolean;
 
 describe('SearchArea', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
         mockCreateSetFromUrl.mockReset();
+        mockFilters = { search: '', order_by: '', lang: undefined };
+        mockTags = {};
+        mockSources = {};
+        mockPlayerMode = false;
 
         vi.doMock('../../src/event-socket', () => ({
             eventSocket: {
@@ -27,15 +35,15 @@ describe('SearchArea', () => {
             useSearchStore: Object.assign(
                 vi.fn((selector: (...args: any[]) => any) => {
                     if (typeof selector === 'function') {
-                        return selector({ filters: { search: '', order_by: '', lang: undefined }, tags: {}, sources: {} });
+                        return selector({ filters: mockFilters, tags: mockTags, sources: mockSources });
                     }
-                    return { filters: { search: '', order_by: '' }, tags: {}, sources: {} };
+                    return { filters: mockFilters, tags: mockTags, sources: mockSources };
                 }),
                 {
                     getState: vi.fn(() => ({
-                        filters: { search: '', order_by: '' },
-                        tags: {},
-                        sources: {},
+                        filters: mockFilters,
+                        tags: mockTags,
+                        sources: mockSources,
                         setFilters: mockSetFilters,
                     })),
                 },
@@ -76,6 +84,11 @@ describe('SearchArea', () => {
         }));
         vi.doMock('../../src/component/theme', () => ({
             Theme: ({ children }: { children: React.ReactNode; section: string }) => <>{children}</>,
+        }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => mockPlayerMode,
+            useAppMode: () => (mockPlayerMode ? 'player' : 'worship'),
+            getAppMode: () => (mockPlayerMode ? 'player' : 'worship'),
         }));
 
         const mod = await import('../../src/component/search-area');
@@ -159,5 +172,34 @@ describe('SearchArea', () => {
 
         await waitFor(() => expect(errorSpy).toHaveBeenCalled());
         errorSpy.mockRestore();
+    });
+
+    it('highlights only Player-relevant custom filters', () => {
+        mockPlayerMode = true;
+        mockSources = { 1: 1 };
+        const { rerender } = renderWithProviders(<SearchArea />);
+        const button = screen.getByTitle('Show more search options');
+        expect(button).not.toHaveClass('has-custom-value');
+
+        mockTags = { 1: 1 };
+        rerender(<SearchArea />);
+        expect(screen.getByTitle('Show more search options')).toHaveClass('has-custom-value');
+
+        mockTags = {};
+        mockFilters = { search: '', order_by: '', lang: 'all' };
+        rerender(<SearchArea />);
+        expect(screen.getByTitle('Show more search options')).not.toHaveClass('has-custom-value');
+
+        mockFilters = { search: '', order_by: '', lang: 'en' };
+        rerender(<SearchArea />);
+        expect(screen.getByTitle('Show more search options')).toHaveClass('has-custom-value');
+
+        mockFilters = { search: '', order_by: '', lang: 'all', album_id: '5' };
+        rerender(<SearchArea />);
+        expect(screen.getByTitle('Show more search options')).toHaveClass('has-custom-value');
+
+        mockFilters = { search: '', order_by: '', lang: 'all', album_id: '' };
+        rerender(<SearchArea />);
+        expect(screen.getByTitle('Show more search options')).not.toHaveClass('has-custom-value');
     });
 });

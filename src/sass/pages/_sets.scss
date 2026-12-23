@@ -16,7 +16,7 @@
 
 .set-list-item {
     .set-list-link {
-        padding-right: 160px;
+        padding-right: 200px;
     }
 
     .set-list-actions {
@@ -67,5 +67,16 @@
 
     &.drag-over {
         outline-color: var(--mui-palette-primary-main);
+    }
+}
+
+.player-set-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+
+    .MuiButton-root {
+        flex: 1 1 0;
     }
 }

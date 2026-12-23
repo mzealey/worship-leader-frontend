@@ -469,9 +469,9 @@ describe('OfflineSQLiteDB extended', () => {
 
         it('fails over to on_dbload_fail if recreating during version check fails', async () => {
             const db = createDB();
-            db.singleQueryImpl = async (cmd) => (cmd.includes('SELECT version') ? [{ version: 49 }, { version: 49 }] : [{ x: 1 }]);
+            db.singleQueryImpl = async (cmd) => (cmd.includes('SELECT version') ? [{ version: 50 }, { version: 50 }] : [{ x: 1 }]);
             // Force rows length != 1 via the version query
-            db.singleQueryImpl = async (cmd) => (cmd.includes('SELECT version') ? [{ version: 49 }, { version: 48 }] : []);
+            db.singleQueryImpl = async (cmd) => (cmd.includes('SELECT version') ? [{ version: 50 }, { version: 48 }] : []);
             db._recreate_db = vi.fn(async () => {
                 throw new Error('recreate broke');
             });
@@ -489,7 +489,7 @@ describe('OfflineSQLiteDB extended', () => {
         it('recreates when the songs table is empty', async () => {
             const db = createDB();
             db.singleQueryImpl = async (cmd) => {
-                if (cmd.includes('SELECT version')) return [{ version: 49 }];
+                if (cmd.includes('SELECT version')) return [{ version: 50 }];
                 if (cmd.includes('SELECT 1 FROM songs')) return [];
                 return [];
             };
@@ -505,7 +505,7 @@ describe('OfflineSQLiteDB extended', () => {
                 const db = createDB();
                 db.ftsFlag = true;
                 db.singleQueryImpl = async (cmd) => {
-                    if (cmd.includes('SELECT version')) return [{ version: 49 }];
+                    if (cmd.includes('SELECT version')) return [{ version: 50 }];
                     if (cmd.includes('SELECT 1 FROM songs')) return [{ 1: 1 }];
                     if (cmd.includes('SELECT 1 FROM fts4')) {
                         if (scenario === 'fts5-only') throw new Error('no fts4');
@@ -529,7 +529,7 @@ describe('OfflineSQLiteDB extended', () => {
             const db = createDB();
             db.ftsFlag = true;
             db.singleQueryImpl = async (cmd) => {
-                if (cmd.includes('SELECT version')) return [{ version: 49 }];
+                if (cmd.includes('SELECT version')) return [{ version: 50 }];
                 if (cmd.includes('SELECT 1 FROM songs')) return [{ 1: 1 }];
                 throw new Error('no fts');
             };
@@ -897,7 +897,7 @@ describe('OfflineSQLiteDB extended', () => {
         it('set_favourite, get_tag_counts, get_song_sources and kill_db delegate to queries', async () => {
             const db = createDB();
             db.singleQueryImpl = async (cmd) => {
-                if (cmd.includes('FROM song_tags GROUP BY')) {
+                if (cmd.includes('FROM song_tags')) {
                     return [
                         { tag_id: 1, total: 5 },
                         { tag_id: 2, total: 3 },
@@ -915,6 +915,10 @@ describe('OfflineSQLiteDB extended', () => {
             });
 
             await expect(db.get_tag_counts()).resolves.toEqual({ 1: 5, 2: 3 });
+            await expect(db.get_tag_counts(true)).resolves.toEqual({ 1: 5, 2: 3 });
+            expect(db.singleQueryCalls[2].cmd).toBe(
+                'SELECT song_tags.tag_id AS tag_id, COUNT(*) AS total FROM song_tags JOIN songs ON songs.id = song_tags.song_id WHERE songs.has_quality_mp3s = 1 GROUP BY song_tags.tag_id',
+            );
             await expect(db.get_song_sources()).resolves.toEqual([{ id: 1, name: 'Source' }]);
 
             await db.kill_db();

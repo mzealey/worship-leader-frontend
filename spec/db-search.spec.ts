@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const storage = new Map<string, string>();
 const sendSearchEvent = vi.fn();
+let appMode: 'player' | 'worship';
+let settingsListener: ((state: any, prev: any) => void) | undefined;
 
 function makeDb(overrides: Record<string, any> = {}) {
     let validity = 'test-0';
@@ -33,6 +35,8 @@ describe('db search', () => {
         vi.clearAllMocks();
         storage.clear();
         mobile = false;
+        appMode = 'worship';
+        settingsListener = undefined;
 
         vi.doMock('../src/event-socket', () => ({
             eventSocket: { add_queue: vi.fn(() => sendSearchEvent) },
@@ -55,6 +59,19 @@ describe('db search', () => {
         });
         vi.doMock('../src/unidecode', () => ({
             unidecode: (value: string) => Promise.resolve(value),
+        }));
+        vi.doMock('../src/app-mode', () => ({
+            getAppMode: () => appMode,
+            useAppMode: () => appMode,
+            useIsPlayerMode: () => appMode === 'player',
+        }));
+        vi.doMock('../src/settings-store', () => ({
+            useSettingsStore: {
+                subscribe: (fn: (state: any, prev: any) => void) => {
+                    settingsListener = fn;
+                    return () => {};
+                },
+            },
         }));
 
         mod = await import('../src/db-search');
@@ -255,5 +272,71 @@ describe('db search', () => {
         expect(slowDb._get_total).toHaveBeenCalled();
         dateNow.mockRestore();
         vi.useRealTimers();
+    });
+
+    it('restricts Player mode filters to search/language/tags/album and quality mp3s', () => {
+        appMode = 'player';
+        mod.useSearchStore.setState({
+            filters: {
+                order_by: 'rating desc',
+                lang: 'en',
+                search: '  grace  ',
+                songkey: 'C',
+                has_chord: 1,
+                album_id: '5,6',
+            },
+            tags: { 1: 1, 2: 0 },
+            sources: { 5: 1 },
+        });
+        expect(mod.get_filters()).toEqual({
+            search: 'grace',
+            order_by: 'default',
+            advanced_tags: { 1: 1, 2: 0 },
+            has_quality_mp3s: 1,
+            lang: 'en',
+            album_id: '5,6',
+        });
+
+        mod.useSearchStore.setState({
+            filters: { order_by: '', lang: 'all', search: 'key=C grace' },
+            tags: {},
+            sources: { 5: 1 },
+        });
+        // Player mode only keeps the three UI filters; songkey typed in search is still parsed as a search term
+        expect(mod.get_filters()).toEqual({
+            search: 'grace',
+            order_by: 'default',
+            advanced_tags: {},
+            has_quality_mp3s: 1,
+            key: 'C',
+        });
+    });
+
+    it('does not fetch or prepend meta results in Player mode', async () => {
+        appMode = 'player';
+        const db = makeDb({
+            _run_search: vi.fn(async () => ({ data: [{ id: 7, title: 'Song 7' }], total: 1 })),
+        });
+        mod.useSearchStore.setState({
+            filters: { order_by: 'default', lang: 'all', search: 'grace' },
+            tags: {},
+            sources: {},
+            current_search: undefined,
+        });
+        const search = new mod.DBSearch(db);
+        const result = await search.run();
+        expect(db.search_meta).not.toHaveBeenCalled();
+        expect(result.data).toEqual([{ id: 7, title: 'Song 7' }]);
+        expect(mod.useSongListStore.getState().items).toEqual([{ id: 7, title: 'Song 7' }]);
+    });
+
+    it('bumps the search stamp when the app mode changes', () => {
+        expect(settingsListener).toBeDefined();
+        const before = mod.useSearchStore.getState().search_stamp;
+        settingsListener!({ settings: { 'app-mode': 'worship' } }, { settings: { 'app-mode': 'worship' } });
+        expect(mod.useSearchStore.getState().search_stamp).toBe(before);
+
+        settingsListener!({ settings: { 'app-mode': 'player' } }, { settings: { 'app-mode': 'worship' } });
+        expect(mod.useSearchStore.getState().search_stamp).toBe(before + 1);
     });
 });

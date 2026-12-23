@@ -15,6 +15,7 @@ msgstr "Zavrieť možnosti zobrazenia"
 msgid "Next section"
 msgstr "Ďalšia časť"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Zoznam piesní z programu Worship Leader - Spevník chvál."
@@ -92,11 +93,16 @@ msgstr "Hviezda"
 msgid "Rename"
 msgstr "Premenovať"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "Obľúbená nahrávka"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "Pre prehrávanie skladieb offline povoľte možnosť \"Povoliť prístup k URL adresám súborov\" v nastaveniach rozšírenia Chrome"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "Pieseň nie je dostupná - pripojiť sa na internet a skúsiť znova?"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "Sol"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "Názov"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "Výber spevníkov"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "Zabrániť vypnutiu obrazovky počas používania programu"
 msgid "Increase font size"
 msgstr "Zväčšiť veľkosť písma"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "Hľadať"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "Posunúť"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Zmeniť pieseň"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "Žiadna pieseň sa neprehráva"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "Nebol nájdený žiadny výsledok"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Zoznamy: pridané {added}, aktualizované {updated}, preskočené {skipped}"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "Skryť text"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "Jazyk aplikácie"
 msgid "Delete"
 msgstr "Zmazať"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "Zobraziť všetky preklady ({0})"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Číslo piesne"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "Všetky jazyky"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "Najpopulárnejšie"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "Zobraziť všetky preklady ({count})"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Vymazať text"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "Exportovať zoznamy skladieb a obľúbené"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "Pozastaviť ladičku"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Zoznam"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Importujte alebo presuňte súbor myšou. Existujúce zoznamy skladieb a obľúbené zostanú zachované; zoznamy skladieb s rovnakým ID sa aktualizujú, ak je importovaná kópia novšia."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "Zobraziť všetky akordové prstoklady hore?"
 msgid "Language to use for text in the songbook"
 msgstr "Jazyk pre texty v spevníku"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "Zoznamy skladieb"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Oddialiť"
@@ -395,6 +438,10 @@ msgstr "Oddialiť"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Možnosti zobrazenia"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Zoznamy skladieb: pridané {added}, aktualizované {updated}, preskočené {skipped}"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "Dostupná natívna aplikácia"
 msgid "Scroll left"
 msgstr "Posunúť doľava"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "Pridať pieseň do zoznamu skladieb"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Ukončiť prezentáciu"
@@ -454,6 +505,11 @@ msgstr "Názov piesne"
 msgid "Music"
 msgstr "Hudba"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "Náhodne"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "Zoznamy"
@@ -465,6 +521,10 @@ msgstr "Chcete zdieľať kópiu zoznamu, alebo online zoznam, ktorý môžete up
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "Mikrofón sa nepodarilo spustiť. Skúste to znova."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "Pridať do zoznamu skladieb"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "Upraviť pieseň"
 msgid "Update Song Languages"
 msgstr "Aktualizovať jazyky piesní"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "Hlavná navigácia"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "Ďalšia"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "Vytvoriť"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "Online zoznam (len autor ho môže upravovať)"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "Pozastaviť"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Späť"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "Naozaj chcete zmazať tento zoznam skladieb?"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "Možnosti zobrazenia"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Skladba"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "Premenovať zoznam skladieb"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "Predvolené podľa zariadenia"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Skryť text horných tlačidiel, aby boli názvy širšie"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "Zatiaľ nemáte žiadne zoznamy skladieb. Vytvorte ho pridaním piesní zo stránky piesne."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "Husle"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "Preklady"
 
@@ -606,6 +692,11 @@ msgstr "Poradie zoradenia: predvolené"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text, plural, one {{cents_text} cent} few {{cents_text} centy} many {{cents_text} centa} other {{cents_text} centov}}"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "Nový zoznam skladieb"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "Rok vzniku"
 msgid "Decrease reference pitch"
 msgstr "Znížiť referenčný tón"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "Zoznam skladieb"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Veľkosť písma akordov"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "Hľadať albumy"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "Stiahnite si všetky svoje zoznamy a obľúbené ako súbor, ktorý mož
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Názov"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "Stiahnite všetky svoje zoznamy skladieb a obľúbené ako súbor, ktorý možno importovať na inom zariadení."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "Zahrnúť albumy"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "Pieseň"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "Vytvoriť zoznam skladieb a pridať pieseň"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "Email"
 msgid "Include Translation Source Title"
 msgstr "Zahrnúť názov zdrojovej piesne"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "Zoznam skladieb z Worship Leader"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "Režim aplikácie"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Obnoviť ladičku"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "Zmazať zoznam skladieb?"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "Aktualizovať pieseň"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Zahrnúť ID piesní"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "Táto pieseň už je v tomto zozname skladieb. Nemožno ju pridať druhýkrát."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "Akordy v solmizačných slabikách (do re mi)?"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Pieseň z programu Worship Leader - Spevník chvál."
@@ -900,6 +1026,10 @@ msgstr "Naozaj chcete zmazať tento zoznam piesní?"
 msgid "Song Recordings"
 msgstr "Nahrávky piesne"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "Vybrať album"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Zmazať zoznam?"
@@ -907,6 +1037,10 @@ msgstr "Zmazať zoznam?"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Znova načítať aplikáciu"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "Importovať zoznamy skladieb a obľúbené"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "Vaša e-mailová adresa"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "Prehrať"
 
@@ -946,7 +1084,12 @@ msgstr "Prehľad piesní"
 msgid "Opensong"
 msgstr "Opensong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "Obal albumu"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader - spevník chvál"
@@ -988,6 +1131,10 @@ msgstr "Druhý monitor alebo bezdrôtová obrazovka pre prenos"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "Chyba pri načítaní inicializačných údajov. Prosím, zapnite internetové pripojenie a kliknite na \"Skúsiť znovu\" nižšie."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "Nie je vybraná žiadna pieseň"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "Podrobnosti"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Transponovať o poltóny"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "Nahrávky"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "Momentálne používate túto aplikáciu v internetovom prehliadači. Ov
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Chromatická"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "Prehrávač"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "Zobrazenie"
 msgid "Show Sheet Music"
 msgstr "Ukázať notový zápis"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "Nahrávka"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Odísť zo zoznamu"
@@ -1124,6 +1283,7 @@ msgstr "Zobraziť akordy pri prezentácii"
 msgid "Fa"
 msgstr "Fa"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Album"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "Hodnotenie"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

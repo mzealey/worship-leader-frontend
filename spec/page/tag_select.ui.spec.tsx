@@ -4,7 +4,9 @@ import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 const updateTagFilterMock = vi.fn();
+const getTagCountsMock = vi.fn();
 let storedTags: Record<number, 0 | 1> = {};
+let playerMode = false;
 
 let PageTagSelect: typeof import('../../src/page/tag_select').PageTagSelect;
 
@@ -13,11 +15,19 @@ describe('PageTagSelect', () => {
         vi.resetModules();
         vi.clearAllMocks();
         storedTags = {};
+        playerMode = false;
+        getTagCountsMock.mockReset();
+        getTagCountsMock.mockResolvedValue({ 1: 5, 2: 3, 3: 4 });
 
         vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
+            getAppMode: () => (playerMode ? 'player' : 'worship'),
+        }));
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
-                get_tag_counts: vi.fn().mockResolvedValue({ 1: 5, 2: 3, 3: 4 }),
+                get_tag_counts: getTagCountsMock,
             }),
             on_db_languages_update: {
                 subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })),
@@ -103,5 +113,17 @@ describe('PageTagSelect', () => {
         await waitFor(() => {
             expect(updateTagFilterMock).toHaveBeenCalledWith({});
         });
+    });
+
+    it('requests quality-filtered tag counts in Player mode', async () => {
+        playerMode = true;
+        getTagCountsMock.mockResolvedValue({ 1: 25 });
+        renderWithProviders(<PageTagSelect />);
+        await screen.findByText('Theme');
+        await waitFor(() => expect(getTagCountsMock).toHaveBeenCalledWith(true));
+        expect(screen.queryByText('Praise')).toBeNull();
+        fireEvent.click(screen.getByText('Theme'));
+        expect(screen.getByText('Worship')).toBeInTheDocument();
+        expect(screen.getByText('25')).toBeInTheDocument();
     });
 });

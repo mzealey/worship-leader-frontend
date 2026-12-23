@@ -15,6 +15,7 @@ msgstr "Ko'rish variantlarini yopish"
 msgid "Next section"
 msgstr "Keyingi bo'lim"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Worship Leaderdan to'plam"
@@ -92,11 +93,16 @@ msgstr "Yulduz"
 msgid "Rename"
 msgstr "Qayta nomlash"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "Yoqtirgan yozuv"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "Qo'shiqni oflayn eshitishni yoqish uchun, iltimos Chrome kengaytmasi sozlamalarida \"Fayl URL manzillariga kirishga ruxsat berish\" opsiyasini yoqing."
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "Qo'shiq mavjud emas - qayta urinish uchun internetga ulansinmi?"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "Sol"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "Nom"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "Qo'shiq kitoblarini tanlang"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "Dastur ishlatayotganda ekran o'chishiga yo'l qo'ymaslik"
 msgid "Increase font size"
 msgstr "Shrift o'lchamini kattalashtirish"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "Qidirish"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "Harakatlantirish"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Qo'shiqlarni almashtirish"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "Qo'shiq ijro etilmayapti"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "Natijalar topilmadi"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "To'plamlar: {added} qo'shildi, {updated} yangilandi, {skipped} o'tkazib yuborildi"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "Qo'shiq so'zlarini yashirish"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "Ilova tili"
 msgid "Delete"
 msgstr "O'chirish"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "Barcha {0} ta tarjimani ko'rsatish"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Qo'shiq raqami"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "Hamma tillar"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "Eng mashhur"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "Barcha {count} ta tarjimani ko'rsatish"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Matnni tozalash"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "Pleylistlar va yoqtirganlarni eksport qilish"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "Tyunerni to'xtatish"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Indeks"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Faylni import qiling yoki bu yerga tortib tashlang. Mavjud pleylistlar va yoqtirganlar saqlanadi; bir xil IDga ega pleylistlar, agar import qilingan nusxa yangiroq bo'lsa, yangilanadi."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "Barcha akkord barmoq pozitsiyalarini yuqorida ko'rsatilsinmi?"
 msgid "Language to use for text in the songbook"
 msgstr "Qo'shiq kitobidagi matn tili"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "Pleylistlar"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Uzoqlashtirish"
@@ -395,6 +438,10 @@ msgstr "Uzoqlashtirish"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Ko'rish variantlari"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Pleylistlar: {added} qo'shildi, {updated} yangilandi, {skipped} o'tkazib yuborildi"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "Mahalliy ilova mavjud"
 msgid "Scroll left"
 msgstr "Chapga surish"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "Qo'shiqni pleylistga qo'shish"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Namoyishdan chiqish"
@@ -454,6 +505,11 @@ msgstr "Qo'shiq sarlavhasi"
 msgid "Music"
 msgstr "Musiqa"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "Aralashtirish"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "To'plamlar"
@@ -465,6 +521,10 @@ msgstr "Siz to'plamning nusxasini yoki faqat o'zingiz o'zgartirish kiritishingiz
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "Mikrofonni ishga tushirib bo'lmadi. Iltimos, qaytadan urinib ko'ring."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "Pleylistga qo'shish"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "Qo'shiqni to'g'irlash"
 msgid "Update Song Languages"
 msgstr "Qo'shiq tillarini yangilash"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "Asosiy navigatsiya"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "Keyingi"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "Yaratish"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "Jonli to'plam"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "To'xtatib turish"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Orqaga"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "Ushbu pleylistni o'chirishni xohlaysizmi?"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "Ko'rish variantlari"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Trek"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "Pleylistni qayta nomlash"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "Qurilma rejimida standart"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Sarlavhalarni yanada kengroq qilish uchun yuqori tugmadagi matnni yashirish"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "Sizda hali pleylistlar yo'q. Yaratish uchun qo'shiq sahifasidan qo'shiqlar qo'shing."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "Skripka"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "Tarjimalar"
 
@@ -606,6 +692,11 @@ msgstr "Saralash tartibi: Standart"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} sent"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "Yangi pleylist"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "Yozilgan yili"
 msgid "Decrease reference pitch"
 msgstr "Etalon tovush balandligini kamaytirish"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "Pleylist"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Akkord shrift o'lchami"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "Albomlarni qidirish"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "Barcha to'plamlaringiz va yoqtirganlaringizni boshqa qurilmada import qi
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Sarlavha"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "Barcha pleylistlaringiz va yoqtirganlaringizni boshqa qurilmada import qilish mumkin bo'lgan fayl sifatida yuklab oling."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "Albomlarni kiritish"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "Qo’shiq"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "Pleylist yaratish va qo'shiqni unga qo'shish"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "E-pochta"
 msgid "Include Translation Source Title"
 msgstr "Tarjima manbasi sarlavhasini kiritish"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "Worship Leaderdan pleylist"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "Ilova rejimi"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Tyunerni davom ettirish"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "Pleylist o'chirilsinmi?"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "Qo'shiqni yangilash"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Qo'shiq IDlarini kiritish"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "Bu qo'shiq ushbu pleylistda allaqachon mavjud. Ikkinchi marta qo'sha olmaysiz."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "Solfegedagi akkordlar (do re mi)?"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Worship Leaderdan qo'shiq"
@@ -900,6 +1026,10 @@ msgstr "Ushbu to'plamni o'chirishni xohlaysizmi?"
 msgid "Song Recordings"
 msgstr "Qo'shiq yozuvlari"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "Albomni tanlang"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "To'plam o'chirilsinmi?"
@@ -907,6 +1037,10 @@ msgstr "To'plam o'chirilsinmi?"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Ilovani qayta yuklash"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "Pleylistlar va yoqtirganlarni import qilish"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "Sizning e-pochta manzilingiz"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "Ijro etish"
 
@@ -946,7 +1084,12 @@ msgstr "Qo'shiqlar ro'yxati"
 msgid "Opensong"
 msgstr "Opensong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "Albom muqovasi"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -988,6 +1131,10 @@ msgstr "Ikkinchi monitor yoki simsiz ekran"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "Boshlang'ich ma'lumotlarni olishda xato. Iltimos, internetga ulaning va quyidagi \"Qaytadan urinib ko'rish\" tugmasini bosing."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "Qo'shiq tanlanmagan"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "Tafsilotlar"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Yarim tonlar orqali transpozitsiya qilish"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "Yozuvlar"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "Siz ushbu ilovani hozirda veb-brauzerda ishlatmoqdasiz. Do'konda mavjud 
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Xromatik"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "Pleyer"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "Ko'rsatish"
 msgid "Show Sheet Music"
 msgstr "Nota varag'ini ko'rsatish"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "Yozuv"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "To'plamdan chiqish"
@@ -1124,6 +1283,7 @@ msgstr "Namoyishda akkordlarni ko'rsatish"
 msgid "Fa"
 msgstr "Fa"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Albom"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "Reyting"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

@@ -12,6 +12,9 @@ let dbLangsUpdateCallback: (() => void) | undefined;
 let SongList: typeof import('../../src/component/song-list').SongList;
 let SongListLink: typeof import('../../src/component/song-list').SongListLink;
 let TextDirection: typeof import('../../src/component/song-list').TextDirection;
+let playerMode: boolean;
+let mockSettings: Record<string, unknown>;
+const playFromSearchMock = vi.fn();
 
 describe('song-list', () => {
     beforeEach(async () => {
@@ -19,6 +22,9 @@ describe('song-list', () => {
         vi.clearAllMocks();
         mockItems = [];
         dbLangsUpdateCallback = undefined;
+        playerMode = false;
+        mockSettings = { 'show-key-in-list': false, 'display-chords': true, 'use-h-notation': false };
+        playFromSearchMock.mockReset();
         runSearchMock.mockClear();
 
         vi.doMock('../../src/i18n', createI18nMock);
@@ -84,7 +90,17 @@ describe('song-list', () => {
             useFavouriteVersion: vi.fn(),
         }));
         vi.doMock('../../src/settings-store', () => ({
-            useSetting: () => [false, vi.fn()],
+            useSetting: (key: string) => [mockSettings[key] ?? false, vi.fn()],
+            getSetting: (key: string) => mockSettings[key],
+            updateSetting: vi.fn(),
+        }));
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
+            getAppMode: () => (playerMode ? 'player' : 'worship'),
+        }));
+        vi.doMock('../../src/player-store', () => ({
+            usePlayerStore: { getState: () => ({ playFromSearch: playFromSearchMock }) },
         }));
         vi.doMock('../../src/resize-watcher', () => ({
             on_resize: vi.fn(() => ({ unsubscribe: vi.fn() })),
@@ -101,7 +117,7 @@ describe('song-list', () => {
             };
         });
         vi.doMock('../../src/song-utils', () => ({
-            get_text_title: vi.fn(() => ''),
+            get_text_title: vi.fn((song: any) => song?.title || ''),
         }));
         vi.doMock('../../src/react-get-text', () => ({
             react_get_text: vi.fn(() => ''),
@@ -157,6 +173,92 @@ describe('song-list', () => {
             renderWithRouter(<SongListLink withStripe song={song} />);
             const listItem = document.querySelector('.MuiListItem-root');
             expect(listItem).toBeInTheDocument();
+        });
+
+        it('renders Player mode rows with only a play button and no worship icons', () => {
+            playerMode = true;
+            mockSettings['show-key-in-list'] = true;
+            const song = {
+                id: 5,
+                title: 'Player Song',
+                lang: 'en',
+                alternative_titles: ['Alt Player'],
+                songkey: 'G',
+                info: [
+                    { type: 'tempo', value: '120' },
+                    { type: 'timesignature', value: '4/4' },
+                ],
+                is_original: 1,
+                has_chord: 1,
+                has_mp3: 1,
+                has_sheet: 1,
+            } as any;
+            const { container } = renderWithRouter(<SongListLink song={song} set_id={9} />);
+
+            expect(screen.getByText('Player Song')).toBeInTheDocument();
+            expect(screen.getByText('Alt Player')).toBeInTheDocument();
+            expect(screen.queryByText(/Key:|Tempo:/)).toBeNull();
+            expect(screen.getByRole('link')).toHaveAttribute('href', '/song/5/9');
+            const secondary = container.querySelector('.song-list-secondary')!;
+            expect(secondary.querySelectorAll('.MuiSvgIcon-root')).toHaveLength(1);
+
+            const playButton = screen.getByRole('button', { name: 'Play' });
+            fireEvent.click(playButton);
+            expect(playFromSearchMock).toHaveBeenCalledWith(5);
+            expect(playFromSearchMock).toHaveBeenCalledTimes(1);
+        });
+
+        it('prefers a custom Player mode play handler and keeps row actions', () => {
+            playerMode = true;
+            const onPlay = vi.fn();
+            const song = { id: 6, title: 'Custom Play', lang: 'en' } as any;
+            const { container } = renderWithRouter(
+                <SongListLink song={song} onPlay={onPlay}>
+                    <button data-testid="row-action">Delete</button>
+                </SongListLink>,
+            );
+
+            expect(container.querySelector('.song-list-children')).toContainElement(screen.getByTestId('row-action'));
+            fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+            expect(onPlay).toHaveBeenCalledWith(song);
+            expect(playFromSearchMock).not.toHaveBeenCalled();
+        });
+
+        it('allows disabling the play button and ignores play for unloaded songs', () => {
+            playerMode = true;
+            const song = { id: 7, title: 'No Play', lang: 'en' } as any;
+            const { unmount } = renderWithRouter(
+                <SongListLink song={song} disablePlay>
+                    <span data-testid="only-child">child</span>
+                </SongListLink>,
+            );
+            expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
+            expect(screen.getByTestId('only-child')).toBeInTheDocument();
+            unmount();
+
+            // not loaded row renders with no extra action when there are no children
+            const notLoaded = renderWithRouter(<SongListLink song={{ id: 30, not_loaded: 1 } as any} />);
+            expect(notLoaded.getByText('Song not available - connect to internet to try again? (i30)')).toBeInTheDocument();
+            fireEvent.click(notLoaded.getByRole('button', { name: 'Play' }));
+            expect(playFromSearchMock).not.toHaveBeenCalled();
+        });
+
+        it('keeps worship mode song indicators and fields', () => {
+            const song = {
+                id: 8,
+                title: 'Worship Song',
+                lang: 'en',
+                songkey: 'C',
+                info: [{ type: 'tempo', value: '90' }],
+                is_original: 1,
+                has_chord: 1,
+                has_mp3: 1,
+                has_sheet: 1,
+            } as any;
+            const { container } = renderWithRouter(<SongListLink song={song} />);
+            expect(screen.getByRole('link')).toHaveAttribute('href', '/song/8');
+            expect(container.querySelector('.song-list-secondary')!.querySelectorAll('.MuiSvgIcon-root').length).toBeGreaterThan(1);
+            expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
         });
     });
 

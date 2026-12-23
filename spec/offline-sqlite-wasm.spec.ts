@@ -161,7 +161,7 @@ describe('offline-sqlite-wasm', () => {
             expect(db._import_batch_size).toBe(500);
             expect(await db._supports_without_rowid()).toBe(true);
             expect(db.get_version_string()).toContain('(WASM version 1.2.0)');
-            expect(db.get_version_string()).toContain('db version: 49');
+            expect(db.get_version_string()).toContain('db version: 50');
         });
 
         it('runs read-write transactions with BEGIN/COMMIT and queues exec calls', async () => {

@@ -15,6 +15,7 @@ msgstr "Закрыть параметры просмотра"
 msgid "Next section"
 msgstr "Следующий раздел"
 
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
 msgstr "Список песен из приложения Песни Прославления"
@@ -92,11 +93,16 @@ msgstr "Звезда"
 msgid "Rename"
 msgstr "Переименовать"
 
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "Избранная запись"
+
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
 msgstr "Чтобы включить воспроизведение песни в офлайн-режиме, включите параметр «Разрешить доступ к URL-адресам файлов» в настройках расширения Chrome"
 
 #: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/songinfo.tsx
 msgid "Song not available - connect to internet to try again?"
 msgstr "Песня недоступна — подключитесь к интернету, чтобы попробовать ещё раз?"
@@ -178,6 +184,7 @@ msgid "So"
 msgstr "Соль"
 
 #: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
 msgid "Name"
 msgstr "Название"
@@ -202,6 +209,8 @@ msgid "Choose Song Books"
 msgstr "Выбрать песенники"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx
@@ -217,13 +226,22 @@ msgstr "Не отключать подсветку экрана во время 
 msgid "Increase font size"
 msgstr "Увеличить размер шрифта"
 
+#: src/component/container.tsx
+msgid "Search"
+msgstr "Поиск"
+
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 msgid "Seek"
 msgstr "Переместить"
 
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Переключение песен"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "Ничего не воспроизводится"
 
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
@@ -240,6 +258,10 @@ msgstr "Ничего не найдено"
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Списки: добавлено {added}, обновлено {updated}, пропущено {skipped}"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "Скрыть слова"
 
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
@@ -274,6 +296,11 @@ msgstr "Язык приложения"
 msgid "Delete"
 msgstr "Удалить"
 
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "Показать все переводы ({0})"
+
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Номер песни"
@@ -287,7 +314,9 @@ msgid "All Languages"
 msgstr "Все языки"
 
 #: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
 #: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
@@ -305,6 +334,7 @@ msgid "Most Popular"
 msgstr "Сортировать по популярности"
 
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
@@ -327,6 +357,10 @@ msgstr "Показать все переводы ({count})"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Очистить текст"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "Экспорт плейлистов и избранного"
 
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
@@ -352,6 +386,10 @@ msgstr "Приостановить тюнер"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Указатель"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Импортируйте или перетащите файл. Существующие плейлисты и избранное сохраняются; плейлисты с тем же ID обновляются, если импортированная копия новее."
 
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -388,6 +426,11 @@ msgstr "Показывать все аппликатуры аккордов вв
 msgid "Language to use for text in the songbook"
 msgstr "Язык текста в песеннике"
 
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "Плейлисты"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Уменьшить"
@@ -395,6 +438,10 @@ msgstr "Уменьшить"
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Параметры просмотра"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Плейлисты: добавлено {added}, обновлено {updated}, пропущено {skipped}"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -433,6 +480,10 @@ msgstr "Доступно нативное приложение"
 msgid "Scroll left"
 msgstr "Прокрутить влево"
 
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "Добавить песню в плейлист"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Выйти из презентации"
@@ -454,6 +505,11 @@ msgstr "Заголовок песни"
 msgid "Music"
 msgstr "Музыка"
 
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "Перемешать"
+
 #: src/page/set-list.tsx
 msgid "Sets"
 msgstr "Списки"
@@ -465,6 +521,10 @@ msgstr "Вы хотите поделиться копией списка или 
 #: src/page/tuner.tsx
 msgid "Could not start the microphone. Please try again."
 msgstr "Не удалось запустить микрофон. Попробуйте ещё раз."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "Добавить в плейлист"
 
 #: src/i18n/messages.ts
 msgid "Mi"
@@ -483,12 +543,21 @@ msgstr "Исправить песню"
 msgid "Update Song Languages"
 msgstr "Обновить языки песен"
 
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "Основная навигация"
+
 #: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
 #: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
 msgstr "Следующая"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "Создать"
 
 #: src/i18n/messages.ts
 msgid "Words and Music"
@@ -519,16 +588,23 @@ msgid "Live Set"
 msgstr "Живой список"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/page/player-songinfo.tsx
 msgid "Pause"
 msgstr "Пауза"
 
 #: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 #: src/page/songinfo.tsx
 msgid "Back"
 msgstr "Назад"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "Вы действительно хотите удалить этот плейлист?"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -542,6 +618,11 @@ msgstr "Параметры просмотра"
 #: src/component/songinfo-sidebar.tsx
 msgid "Track"
 msgstr "Дорожка"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "Переименовать плейлист"
 
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
@@ -558,6 +639,10 @@ msgstr "По умолчанию (как на устройстве)"
 #: src/page/settings.tsx
 msgid "Hide top button text to make titles wider"
 msgstr "Скройте текст верхней кнопки, чтобы сделать заголовки шире"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "У вас ещё нет плейлистов. Добавьте песни со страницы песни, чтобы создать его."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
@@ -596,6 +681,7 @@ msgid "Violin"
 msgstr "Скрипка"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
 msgid "Translations"
 msgstr "Переводы"
 
@@ -606,6 +692,11 @@ msgstr "Порядок сортировки: по умолчанию"
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text, plural, one {{cents_text} цент} few {{cents_text} цента} many {{cents_text} центов} other {{cents_text} цента}}"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "Новый плейлист"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -638,10 +729,18 @@ msgstr "Год написания"
 msgid "Decrease reference pitch"
 msgstr "Уменьшить опорный тон"
 
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "Плейлист"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Chord font size"
 msgstr "Размер шрифта аккордов"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "Поиск альбомов"
 
 #: src/page/settings.tsx
 msgid "App"
@@ -666,6 +765,10 @@ msgstr "Скачайте все ваши списки и избранное в �
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Сортировать по названию"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "Скачайте все свои плейлисты и избранное в файл, который можно импортировать на другом устройстве."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -726,8 +829,13 @@ msgid "Include Albums"
 msgstr "Включить альбомы"
 
 #: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
 msgid "Song"
 msgstr "Песня"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "Создать плейлист и добавить песню"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -737,9 +845,22 @@ msgstr "Электронная почта"
 msgid "Include Translation Source Title"
 msgstr "Включить название исходной песни"
 
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "Плейлист из Worship Leader"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "Режим приложения"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Возобновить тюнер"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "Удалить плейлист?"
 
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -786,6 +907,10 @@ msgstr "Обновить песню"
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Включить ID песен"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "Эта песня уже есть в этом плейлисте. Повторно добавить её нельзя."
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -837,6 +962,7 @@ msgid "Chords in Solfège (do re mi)?"
 msgstr "Аккорды в слоговой нотации (до ре ми)?"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
 msgstr "Песня из приложения Песни Прославления"
@@ -900,6 +1026,10 @@ msgstr "Вы действительно хотите удалить этот с�
 msgid "Song Recordings"
 msgstr "Записи песен"
 
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "Выбрать альбом"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Удалить список?"
@@ -907,6 +1037,10 @@ msgstr "Удалить список?"
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Перезагрузить приложение"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "Импорт плейлистов и избранного"
 
 #: src/page/sharer.tsx
 msgid "VK"
@@ -921,7 +1055,11 @@ msgid "Your Email Address"
 msgstr "Ваш адрес электронной почты"
 
 #: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
 #: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
 msgid "Play"
 msgstr "Воспроизвести"
 
@@ -946,7 +1084,12 @@ msgstr "Список песен"
 msgid "Opensong"
 msgstr "Opensong"
 
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "Обложка альбома"
+
 #: src/component/top-bar.tsx
+#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Песни Прославления"
@@ -988,6 +1131,10 @@ msgstr "Второй монитор или беспроводной экран"
 msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
 msgstr "Ошибка инициализации данных. Пожалуйста, включите подключение к интернету и нажмите «Повторить» ниже."
 
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "Песня не выбрана"
+
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
 #: src/page/settings.tsx
@@ -1002,6 +1149,10 @@ msgstr "Подробности"
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
 msgstr "Транспонировать по полутонам"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "Записи"
 
 #: src/component/song-view-options.tsx
 msgid "Song font size"
@@ -1030,6 +1181,10 @@ msgstr "Вы сейчас используете это приложение в 
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматический"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "Плеер"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Downloaded"
@@ -1108,6 +1263,10 @@ msgstr "Отображение"
 msgid "Show Sheet Music"
 msgstr "Отображать ноты"
 
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "Запись"
+
 #: src/page/songinfo.tsx
 msgid "Exit Set"
 msgstr "Выйти из списка"
@@ -1124,6 +1283,7 @@ msgstr "Показывать аккорды в презентации"
 msgid "Fa"
 msgstr "Фа"
 
+#: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Альбом"
@@ -1178,6 +1338,8 @@ msgid "Rating"
 msgstr "Рейтинг"
 
 #: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
 #: src/page/songinfo.tsx

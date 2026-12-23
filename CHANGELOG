@@ -1,4 +1,15 @@
 10.2.1 - 22/12/2026
+- Add Player mode, selectable as the App mode in settings, sharing the database, sets and settings with Worship Leader mode
+- Add a persistent player bar with queue playback from search results or playlists, shuffle, progress seeking and recording selection
+- Restrict Player mode search to languages, tags and albums and only show songs with good or professional quality MP3 recordings
+- Add album filtering and a stripped Player song page and settings page
+- Add playlist creation, play/shuffle and copy sharing while hiding presentation, printing, editing and live-set tools in Player mode
+- Add play buttons to Player song rows and share buttons to every set/playlist item
+- Add per-song favourite recordings, show recordings at the bottom of the Player song page and default playback to the favourite recording
+- Show favourite, add to playlist and share actions directly on the Player song page and in the persistent player bar
+- Remove Player bottom bar labels, use the big W logo for Search and order the tabs Playlists, Search, Settings
+- Use small icon buttons for favourite, add to playlist and share in the persistent player bar
+- Count only quality MP3 songs in Player mode tag counts
 - Fix RTL layout and MUI control borders, icons and alignment
 - Use the most popular chorded song in each UI language for the presentation preview
 - Show only the logo on the splash screen
