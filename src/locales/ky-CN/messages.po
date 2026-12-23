@@ -68,7 +68,7 @@ msgstr "تىلدى ۅزگۅرتۉۉگۅ مۉمكۉن ەمەس. ىنتەرنەت 
 msgid "Offline: Download language packs for offline usage"
 msgstr "جۉكتۅپ الۇۇ جانا وففلاين ىشتۅۅ ۉچۉن تىلدەردى تانداڭىز"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "قوتورۇلعان ىرلار قاتار تۉردۅ كۅرسۅتۉلسۉن"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "ەڭ كۅپ قولدونۇلعاندار"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "سۅزدۅرۉ جانا اققورددورۇ"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "كۅرسۅتۉۉ"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "ىر تىلدەرىن جاڭىرتۇۇ"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "جىيناق جاراتۇۇ جانا اعا ىر قوشۇۇ"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "راحمات! ىرىڭىز تاپشىرىلدى، بازاعا بئر ەكى كۉندۅن كىيىن قوشۇلات."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "ىردىن سۅزدۅرۉ كۅرسۅتۉلسۉنبۉ؟ (تەلەفوندورۇ تەكشەرىلىشى مۉمكۉن بولعون ۅلكۅلۅر ۉچۉن قووپسۇزدۇق چاراسى)"
 
@@ -1140,10 +1143,6 @@ msgstr "ىردىن اتى، سۅزدۅرۉ جە نومەرى بويۇنچا ىز
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "اسپاپ"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "تۅمۅن"
 
 #: src/i18n/messages.ts
 msgid "La"

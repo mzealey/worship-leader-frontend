@@ -58,6 +58,16 @@
     .MuiFormControlLabel-label {
         margin-right: 12px;
     }
+
+    .view-options-label-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .view-options-label-title,
+    .view-options-label-detail {
+        line-height: 1.3;
+    }
 }
 
 .view-options-field {

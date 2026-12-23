@@ -68,7 +68,7 @@ msgstr "Tilni o'zgartirishning imkoni yo'q - balki internetga ulanmagandirsiz?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Oflayn: Oflayn foydalanish uchun til paketlarini yuklab oling"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Tarjima qilingan qo'shiqlarni yonma-yon namoyish qilish"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Eng mashhur"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Qo'shiq so'zlari va akkordlar"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Namoyish qilish"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Qo'shiq tillarini yangilash"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "To'plam yaratish va qo'shiqni unga qo'shish"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Rahmat! Sizning qo'shig'ingiz yuborildi, iltimos qo'shig'ingiz ma'lumotlar bazasiga qo'shilishi uchun bir yoki ikki kun kuting."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Qo'shiq so'zlari namoyish qilinsinmi? (Telefonlar qidirilishi mumkin bo'lgan mamlakatlarda odamlar uchun xavfsizlik chorasi)"
 
@@ -1140,10 +1143,6 @@ msgstr "Sarlavha, ibora yoki qo'shiq raqami bo'yicha qidirish"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Cholg'u asbobi"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Past"
 
 #: src/i18n/messages.ts
 msgid "La"

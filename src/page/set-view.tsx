@@ -223,6 +223,15 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
                 documentTitle={set.name}
                 title={(set.live ? t`Live Set` : t`Set`) + ': ' + set.name}
             >
+                <ImageButton
+                    icon={Icon.Present}
+                    onClick={() => {
+                        if (songs[0]) navigate(`/song/${songs[0].id}/${set.id}?present=1`);
+                    }}
+                    disabled={!songs.length}
+                >
+                    {t`Present`}
+                </ImageButton>
                 <ImageButton icon={Icon.Print} onClick={() => navigate(`/print-songbook/${set.id}`)}>
                     {t`Print Songbook`}
                 </ImageButton>

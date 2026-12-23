@@ -1,5 +1,10 @@
 10.2.1 - 22/12/2026
 - Add presentation settings for chords, separate verses, vertical position and chord colour
+- Add a live presentation preview to settings and limit position to top or middle
+- Move display lyrics and side-by-side options into view options
+- Move display settings into the app settings section
+- Show setting descriptions as subtitles in the settings page
+- Add a Present button on the set view to play through the whole set
 - Fix presentation chord line spacing
 - Fix side-by-side related songs sometimes not appearing
 - Add view options to the settings page

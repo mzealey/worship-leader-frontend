@@ -68,7 +68,7 @@ msgstr "Nepodarilo sa zmeniť jazyk - možno nie ste pripojení na internet?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Stiahnite si jazykové balíky na používanie offline"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Zobraziť vedľa seba preložené piesne"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Najpopulárnejšie"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Texty a akordy"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Spustiť prezentáciu"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Aktualizovať jazyky piesní"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Vytvoriť zoznam a pridať pieseň"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Ďakujeme! Vašu pieseň sme prijali. Počkajte prosím pár dní, aby sme ju mohli pridať do databázy."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Zobraziť texty? (bezpečnostné opatrenie pre ľudí z krajín, kde môžu byť telefóny prehľadávané)"
 
@@ -1140,10 +1143,6 @@ msgstr "Hľadať podľa názvu, frázy alebo čísla piesne"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Nástroj"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Dole"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -74,6 +74,7 @@ describe('PageSettings', () => {
         vi.doMock('../../src/util', () => ({
             is_cordova: () => false,
             date_as_utc: (d: Date) => d.toISOString(),
+            capitalize_first: (text: string) => (text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text),
             clear_object: vi.fn(),
             scroll_to: vi.fn(),
         }));
@@ -121,7 +122,6 @@ describe('PageSettings', () => {
         expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual([
             'App',
             'Languages',
-            'Display',
             'View options',
             'Presentation',
             'Database',
@@ -181,11 +181,18 @@ describe('PageSettings', () => {
         expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
     });
 
-    it('renders display checkboxes', () => {
+    it('renders display options in app and lyric options in view options', () => {
         renderWithRouter(<PageSettings />);
-        expect(screen.getByText('Display Lyrics? (security measure for people in countries where phones may be searched)')).toBeInTheDocument();
-        expect(screen.getByText('Hide top button text to make titles wider')).toBeInTheDocument();
-        expect(screen.getByText('Do side-by-side display of translated songs')).toBeInTheDocument();
+        const appSection = screen.getByRole('heading', { name: 'App' }).closest('section')!;
+        const viewOptionsSection = screen.getByRole('heading', { name: 'View options' }).closest('section')!;
+
+        expect(within(appSection).getByText('Show key, time signature and tempo in song list')).toBeInTheDocument();
+        expect(within(appSection).getByText('Hide top button text to make titles wider')).toBeInTheDocument();
+        expect(within(appSection).queryByText('Display Lyrics?')).toBeNull();
+        expect(screen.queryByRole('heading', { name: 'Display' })).toBeNull();
+        expect(within(viewOptionsSection).getByText('Display Lyrics?')).toBeInTheDocument();
+        expect(within(viewOptionsSection).getByText('Security measure for people in countries where phones may be searched')).toBeInTheDocument();
+        expect(within(viewOptionsSection).getByText('Do side-by-side display of translated songs')).toBeInTheDocument();
     });
 
     it('renders and updates presentation settings', () => {
@@ -195,6 +202,8 @@ describe('PageSettings', () => {
         const showVerses = screen.getByRole('switch', { name: 'Show verses separately' });
         expect(showChords).toBeInTheDocument();
         expect(showVerses).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Presentation chord colour' })).toBeNull();
+        expect(screen.getByTestId('presentation-preview')).toBeInTheDocument();
 
         fireEvent.click(showChords);
         expect(settingsMock.settingSetters['show-chords-in-presentation']).toHaveBeenCalledWith(true);
@@ -203,10 +212,17 @@ describe('PageSettings', () => {
         expect(settingsMock.settingSetters['show-verses-separately']).toHaveBeenCalledWith(true);
 
         const positionGroup = screen.getByRole('group', { name: 'Position' });
+        expect(within(positionGroup).queryByRole('button', { name: 'Bottom' })).toBeNull();
         expect(within(positionGroup).getByRole('button', { name: 'Middle' })).toHaveAttribute('aria-pressed', 'true');
         fireEvent.click(within(positionGroup).getByRole('button', { name: 'Top' }));
         expect(settingsMock.settingSetters['presentation-position']).toHaveBeenCalledWith('top');
+    });
 
+    it('shows the presentation chord colour when presentation chords are enabled', () => {
+        settingsMock.settingValues['show-chords-in-presentation'] = true;
+        renderWithRouter(<PageSettings />);
+
+        expect(screen.getByRole('button', { name: 'Presentation chord colour' })).toBeInTheDocument();
         expect(screen.getByText('Presentation chord colour')).toBeInTheDocument();
         expect(screen.getByText('Presentation chord colour').closest('button')).not.toHaveTextContent('#');
         fireEvent.click(screen.getByRole('button', { name: 'Presentation chord colour' }));
@@ -224,8 +240,8 @@ describe('PageSettings', () => {
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Chords in Solfège\?/ })).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
@@ -237,7 +253,7 @@ describe('PageSettings', () => {
         fireEvent.click(screen.getByRole('switch', { name: 'Display Chords?' }));
         expect(settingsMock.settingSetters['display-chords']).toHaveBeenCalledWith(false);
 
-        fireEvent.click(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' }));
+        fireEvent.click(screen.getByRole('switch', { name: /Chords in Solfège\?/ }));
         expect(settingsMock.settingSetters['use-solfege']).toHaveBeenCalledWith(true);
 
         fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
@@ -246,6 +262,7 @@ describe('PageSettings', () => {
             'chord-font-size',
             'chord-color',
             'display-chords',
+            'sidebyside',
             'show-fingering',
             'show-chord-sheet',
             'use-h-notation',
@@ -310,7 +327,7 @@ describe('PageSettings', () => {
 
     it('reloads the offline database and reports progress', async () => {
         renderWithRouter(<PageSettings />);
-        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
+        await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
 
         fireEvent.click(screen.getByRole('button', { name: 'Update Songs' }));
 
@@ -321,7 +338,7 @@ describe('PageSettings', () => {
         renderWithRouter(<PageSettings />);
 
         expect(await screen.findByText(/db: 1.0/)).toBeInTheDocument();
-        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
+        await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
 
         currentDbType = 'online';
         currentVersion = '2.0';
@@ -330,16 +347,16 @@ describe('PageSettings', () => {
         });
 
         expect(await screen.findByText(/db: 2.0/)).toBeInTheDocument();
-        await waitFor(() => expect(getDbButton(/Online:/)).toHaveAttribute('aria-pressed', 'true'));
+        await waitFor(() => expect(getDbButton(/Online/)).toHaveAttribute('aria-pressed', 'true'));
         await waitFor(() => expect(screen.queryByText('Update Songs')).toBeNull());
         expect(screen.queryByText(/The database automatically updates/)).toBeNull();
     });
 
     it('switches database type through db-init', async () => {
         renderWithRouter(<PageSettings />);
-        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
+        await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
 
-        fireEvent.click(getDbButton(/Online:/));
+        fireEvent.click(getDbButton(/Online/));
 
         expect(switchDbApiMock).toHaveBeenCalledWith(false, true, expect.any(Function));
     });
@@ -347,9 +364,9 @@ describe('PageSettings', () => {
     it('shows an error and retries when switching database type fails', async () => {
         switchDbApiMock.mockRejectedValueOnce(new Error('switch failed')).mockResolvedValueOnce({});
         renderWithRouter(<PageSettings />);
-        await waitFor(() => expect(getDbButton(/Offline:/)).toHaveAttribute('aria-pressed', 'true'));
+        await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
 
-        fireEvent.click(getDbButton(/Online:/));
+        fireEvent.click(getDbButton(/Online/));
 
         expect(await screen.findByText('Database update failed, please check your internet connection')).toBeInTheDocument();
         fireEvent.click(screen.getByText('Retry'));

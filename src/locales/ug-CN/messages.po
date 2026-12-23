@@ -68,7 +68,7 @@ msgstr "تىلنى ئۆزگەرتكىلى بولمىدى - ئىنتېرنېتق�
 msgid "Offline: Download language packs for offline usage"
 msgstr "تورسىز: تورسىز ئىشلىتىش ئۈچۈن تىل بوغچىلىرىنى چۈشۈرۈڭ"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "تەرجىمە ناخشىلارنى يانمۇ-يان كۆرسىتىش"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "ئەڭ ناملىق"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "سۆزلەر ۋە ئاككوردلار"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "كۆرسىتىش"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "ناخشا تىللىرىنى يېڭىلاش"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "توپلانما قۇرۇش ۋە ناخشىنى قوشۇش"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "رەھمەت! ناخشىڭىز يوللاندى، ساندانغا قوشۇلۇشى ئۈچۈن بىر ياكى ئىككى كۈن ساقلىنىڭ."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "سۆزلەرنى كۆرسىتىش؟ (تېلېفونى تەكشۈرۈلىدىغان دۆلەتلەردىكى كىشىلەر ئۈچۈن بىخەتەرلىك تەدبىرى)"
 
@@ -1140,10 +1143,6 @@ msgstr "نامى، سۆز بىرىكمىسى ياكى ناخشا نومۇرى ب
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "چالغۇ"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "ئاستى"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -7,6 +7,7 @@ let PageSetView: typeof import('../../src/page/set-view').PageSetView;
 let dbType = 'offline';
 let getSetMock: ReturnType<typeof vi.fn>;
 let getSongsDetailsMock: ReturnType<typeof vi.fn>;
+let navigateMock: ReturnType<typeof vi.fn>;
 
 describe('PageSetView', () => {
     const mockSongs = ['not_loaded' in {} ? null : { id: 10, title: 'Song 1' }, { id: 20, title: 'Song 2' }].filter(Boolean);
@@ -15,6 +16,7 @@ describe('PageSetView', () => {
         vi.resetModules();
         vi.clearAllMocks();
         dbType = 'offline';
+        navigateMock = vi.fn();
         getSongsDetailsMock = vi.fn().mockResolvedValue(mockSongs);
         getSetMock = vi.fn().mockResolvedValue({
             id: 1,
@@ -26,6 +28,10 @@ describe('PageSetView', () => {
         });
 
         vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('react-router', async (importOriginal) => {
+            const actual = await importOriginal<typeof import('react-router')>();
+            return { ...actual, useNavigate: () => navigateMock };
+        });
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({
                 get_songs: getSongsDetailsMock,
@@ -129,6 +135,14 @@ describe('PageSetView', () => {
 
         await screen.findByText('Print Songbook');
         expect(screen.getByText('Share')).toBeInTheDocument();
+        expect(screen.getByText('Present')).toBeInTheDocument();
+    });
+
+    it('presents the set starting from the first song', async () => {
+        renderWithRouter(<PageSetView set_id={1} />);
+
+        fireEvent.click(await screen.findByText('Present'));
+        expect(navigateMock).toHaveBeenCalledWith('/song/10/1?present=1');
     });
 
     it('shows a loading spinner while loading the set', () => {

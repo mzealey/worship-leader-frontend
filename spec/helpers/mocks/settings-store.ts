@@ -19,6 +19,7 @@ export function createSettingsStoreMock(overrides: Record<string, unknown> = {})
         sidebyside: false,
         theme: '',
     };
+    const settingValues: Record<string, unknown> = { ...defaults, ...overrides };
     const settingSetters: Record<string, ReturnType<typeof vi.fn>> = {};
 
     const getSetter = (setting: string) => {
@@ -27,7 +28,8 @@ export function createSettingsStoreMock(overrides: Record<string, unknown> = {})
     };
 
     return {
-        useSetting: (setting: string) => [setting in overrides ? overrides[setting] : defaults[setting], getSetter(setting)],
+        useSetting: (setting: string) => [settingValues[setting], getSetter(setting)],
+        settingValues,
         updateSetting: vi.fn(),
         resetSettings: vi.fn(),
         normalize_song_zoom: (value: number) => Math.min(400, Math.max(60, Math.round(value))),

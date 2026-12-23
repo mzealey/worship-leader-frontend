@@ -68,7 +68,7 @@ msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmki
 msgid "Offline: Download language packs for offline usage"
 msgstr "Oflaın: oflaın qoldaný úshin til paketterin júkteńiz"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Aýdarmalar qatar kórsetilsin be?"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Eń tanymal"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Sózder men akkordtar"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Kórsetý"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Ánderdiń tilin jańartý"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Jınaq quryp, ándi qosý"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Alǵys bildiremiz, sizdiń ánińiz sátti júkteldi. Ótinemiz kúte turyńyz, moderatorymyz bir nemese eki kúnde derekqorǵa qosady."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Sózderdi kórsetý me? (telefondardy tekserip qaraýy múmkin elderdegi adamdar úshin qauipsizdik sharasy)"
 
@@ -1140,10 +1143,6 @@ msgstr "Ánniń ataýy, sóz tirkesi nemese nómiri boıynsha izdeý"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Aspap"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Tómen"
 
 #: src/i18n/messages.ts
 msgid "La"

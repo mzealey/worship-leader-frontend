@@ -68,7 +68,7 @@ msgstr "تىلدى اۋىستىرۋ مۇمكىن بولمادى - عالامتو
 msgid "Offline: Download language packs for offline usage"
 msgstr "عوفلاين: عوفلاين قولدانۋ ٴۇشىن تىل پاكتەرىن جۇكتەڭىز"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "اۋدارىلعان اندەردى قاتار كورسەتۋ كەرەك پە؟"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "ايگىلىگىنە بايلانىستى سۇرىپتاۋ"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "سوزدەر مەن اككوردتار"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "كورسەتۋ"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "اندەردىڭ ٴتىلىن جاڭارتۋ"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "جيناق قۇرىپ، ٴاندى قوسۋ"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "العىس بىلدىرەمىز، ٴسىزدىڭ ٴانىڭىز ٴساتتى جۇكتەلدى. وتىنەمىز كۇتە تۇرىڭىز، مودەراتورىمىز ٴبىر نەمەسە ەكى كۇندە دەرەكقورعا قوسادى."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "سوزدەردى كورسەتۋ كەرەك پە؟ (تەلەفونى تەكسەرىلەتىن ەلدەردەگى ادامدار ٴۇشىن قاۋىپسىزدىك شاراسى)"
 
@@ -1140,10 +1143,6 @@ msgstr "ٴاننىڭ اتاۋى، سۆز تىركەسى نەمەسە نومىر�
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "اسپاپ"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "تومەن"
 
 #: src/i18n/messages.ts
 msgid "La"

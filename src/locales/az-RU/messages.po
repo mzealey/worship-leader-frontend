@@ -68,7 +68,7 @@ msgstr "Дили дəјишмəк олмур - Интернет бағланты
 msgid "Offline: Download language packs for offline usage"
 msgstr "Интернет олмадан: интернетсиз истифадə үчүн дил пакетлəрини јүклə"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Тəрҹүмə олунмуш маһнылары јана-јана ҝөстəр"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Популјарлыға əсасəн сыраламаг"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Сөзлəр вə аккордлар"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Тəгдимат"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Маһны диллəрини јенилə"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Јени сијаһы јарат вə маһныны əлавə ет"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Миннəтдарыг, сизин маһныныз уғурла јүклəнди. Модераторларын мəлумат базасына əлавə етмəсини бир-ики ҝүн ҝөзлəјин"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Мəтн ҝөстəрилсин? (телефонларынын јохланыла билəҹəји өлкəлəрдә јашајан инсанлар үчүн еһтијат тəдбири)"
 
@@ -1140,10 +1143,6 @@ msgstr "Ад, нөмрə вə ја ифадəјə əсасəн маһны ахт
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Алəт"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Ашағы"
 
 #: src/i18n/messages.ts
 msgid "La"

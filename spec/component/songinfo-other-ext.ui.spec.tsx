@@ -24,7 +24,7 @@ let sideBySide = false;
 let observeCopyright = false;
 let showChordsInPresentation = false;
 let showVersesSeparately = false;
-let presentationPosition: 'top' | 'middle' | 'bottom' = 'middle';
+let presentationPosition: 'top' | 'middle' = 'middle';
 let canDoWorker = true;
 let isRtl = false;
 let isVertical = false;
@@ -341,6 +341,26 @@ describe('songinfo-other extended', () => {
             fireEvent.click(screen.getByText('Present'));
             expect(enter).toHaveBeenCalledTimes(1);
         });
+
+        it('automatically enters single presentation when auto_present is set', async () => {
+            castState = { supported: true, available: false, active: false };
+            const enter = vi.fn();
+            const showDialog = vi.fn();
+            renderWithProviders(<SongPresentBtn show_dialog={showDialog} enter_single_presentor_mode={enter} auto_present song_ready />);
+
+            await waitFor(() => expect(enter).toHaveBeenCalledTimes(1));
+            expect(showDialog).not.toHaveBeenCalled();
+        });
+
+        it('shows the presentation dialog when auto_present is set and casting is available', async () => {
+            castState = { supported: true, available: true, active: false };
+            const enter = vi.fn();
+            const showDialog = vi.fn();
+            renderWithProviders(<SongPresentBtn show_dialog={showDialog} enter_single_presentor_mode={enter} auto_present song_ready />);
+
+            await waitFor(() => expect(showDialog).toHaveBeenCalledTimes(1));
+            expect(enter).not.toHaveBeenCalled();
+        });
     });
 
     describe('DialogPresent', () => {
@@ -544,14 +564,15 @@ describe('songinfo-other extended', () => {
         });
 
         it('applies the selected vertical position in presentation only', () => {
-            presentationPosition = 'bottom';
+            presentationPosition = 'top';
             const presentation = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
-            expect(presentation.container.querySelector('.presentation-area')).toHaveClass('presentation-position-bottom');
+            expect(presentation.container.querySelector('.presentation-area')).toHaveClass('presentation-position-top');
             expect(presentation.container.querySelector('.presentation-song-content')).toBeInTheDocument();
             presentation.unmount();
 
+            presentationPosition = 'middle';
             renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
-            expect(document.querySelector('.presentation-area')).not.toHaveClass('presentation-position-bottom');
+            expect(document.querySelector('.presentation-area')).not.toHaveClass('presentation-position-middle');
         });
 
         it('shows verses separately in presentation and navigates between them', () => {

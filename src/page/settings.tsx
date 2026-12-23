@@ -5,6 +5,7 @@ import { ImageButton, ThinPage } from '../component/basic';
 import { ChordColorPicker } from '../component/chord-color-picker';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
+import { PresentationPreview } from '../component/presentation-preview';
 import { SongViewOptionsContent } from '../component/song-view-options';
 import { TopBar } from '../component/top-bar';
 import { UILanguageChooser } from '../component/uilanguagechooser';
@@ -18,7 +19,7 @@ import { get_meta_db_update_ts } from '../meta-db';
 import { persistentStorage } from '../persistent-storage.es5';
 import type { Settings } from '../settings-store';
 import { useSetting } from '../settings-store';
-import { date_as_utc, is_cordova } from '../util';
+import { capitalize_first, date_as_utc, is_cordova } from '../util';
 import { DialogDbLangs } from './db-langs';
 import { PageSetImportExport } from './dialog-set-import-export';
 
@@ -166,12 +167,30 @@ function DatabaseAutoUpdateInfo({ next_update_ts }: { next_update_ts: number | n
     );
 }
 
+const DbOptionLabel = ({ text }: { text: string }) => {
+    const separator = text.search(/[:：՝]/);
+    if (separator === -1) return <>{text}</>;
+
+    const title = capitalize_first(text.slice(0, separator).trim());
+    const detail = capitalize_first(text.slice(separator + 1).trim());
+    return (
+        <span className="settings-db-option">
+            <Typography component="span" variant="body1" className="settings-db-option-title">
+                {title}
+            </Typography>
+            <Typography component="span" variant="body2" color="text.secondary" className="settings-db-option-detail">
+                {detail}
+            </Typography>
+        </span>
+    );
+};
+
 export const PageSettings = () => {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
-    const [display_lyrics] = useSetting('display-lyrics');
     const [theme, setTheme] = useSetting('theme');
     const [presentationChordColor, setPresentationChordColor] = useSetting('presentation-chord-color');
     const [presentationPosition, setPresentationPosition] = useSetting('presentation-position');
+    const [showChordsInPresentation] = useSetting('show-chords-in-presentation');
     const [dbType, setDbType] = useState<string>('');
     const [nextUpdateTs, setNextUpdateTs] = useState<number | null>(null);
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
@@ -247,11 +266,10 @@ export const PageSettings = () => {
                             </ToggleButtonGroup>
                         </div>
 
-                        {show_cast_scan ? (
-                            <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
-                                {t`Rescan for wireless screens`}
-                            </Button>
-                        ) : null}
+                        <div className="settings-list">
+                            <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
+                            <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
+                        </div>
 
                         <Button color="primary" variant="contained" fullWidth startIcon={<Icon.ImportExport />} onClick={() => setShowImportExport(true)}>
                             {t`Import/Export`}
@@ -265,23 +283,13 @@ export const PageSettings = () => {
                         </Button>
                     </SettingsSection>
 
-                    <SettingsSection title={t`Display`}>
-                        <div className="settings-list">
-                            <SettingSwitch
-                                setting="display-lyrics"
-                                label={t`Display Lyrics? (security measure for people in countries where phones may be searched)`}
-                            />
-
-                            <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
-                            <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
-
-                            {display_lyrics ? <SettingSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} /> : null}
-
-                            {is_cordova() && window.plugins && window.plugins.insomnia ? (
+                    {is_cordova() && window.plugins && window.plugins.insomnia ? (
+                        <SettingsSection title={t`Display`}>
+                            <div className="settings-list">
                                 <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />
-                            ) : null}
-                        </div>
-                    </SettingsSection>
+                            </div>
+                        </SettingsSection>
+                    ) : null}
 
                     <SettingsSection title={t`View options`}>
                         <SongViewOptionsContent />
@@ -290,6 +298,15 @@ export const PageSettings = () => {
                     <SettingsSection title={t`Presentation`}>
                         <div className="settings-list">
                             <SettingSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
+                            {showChordsInPresentation ? (
+                                <div className="settings-field">
+                                    <ChordColorPicker
+                                        color={presentationChordColor}
+                                        onChange={setPresentationChordColor}
+                                        label={t`Presentation chord colour`}
+                                    />
+                                </div>
+                            ) : null}
                             <SettingSwitch setting="show-verses-separately" label={t`Show verses separately`} />
                             <div className="settings-field">
                                 <span className="settings-field-label">{t`Position`}</span>
@@ -305,13 +322,15 @@ export const PageSettings = () => {
                                 >
                                     <ToggleButton value="top">{t`Top`}</ToggleButton>
                                     <ToggleButton value="middle">{t`Middle`}</ToggleButton>
-                                    <ToggleButton value="bottom">{t`Bottom`}</ToggleButton>
                                 </ToggleButtonGroup>
                             </div>
-                            <div className="settings-field">
-                                <ChordColorPicker color={presentationChordColor} onChange={setPresentationChordColor} label={t`Presentation chord colour`} />
-                            </div>
                         </div>
+                        {show_cast_scan ? (
+                            <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
+                                {t`Rescan for wireless screens`}
+                            </Button>
+                        ) : null}
+                        <PresentationPreview />
                     </SettingsSection>
 
                     {may_support_offline() && (
@@ -329,8 +348,12 @@ export const PageSettings = () => {
                                     className="settings-control"
                                     aria-label={t`Song Database`}
                                 >
-                                    <ToggleButton value="online">{t`Online: All languages, but requires internet connection and is slower`}</ToggleButton>
-                                    <ToggleButton value="offline">{t`Offline: Download language packs for offline usage`}</ToggleButton>
+                                    <ToggleButton value="online">
+                                        <DbOptionLabel text={t`Online: All languages, but requires internet connection and is slower`} />
+                                    </ToggleButton>
+                                    <ToggleButton value="offline">
+                                        <DbOptionLabel text={t`Offline: Download language packs for offline usage`} />
+                                    </ToggleButton>
                                 </ToggleButtonGroup>
                                 {switchingDb ? (
                                     <LinearProgress className="settings-progress" variant="determinate" value={Math.round(switchProgress * 100)} />

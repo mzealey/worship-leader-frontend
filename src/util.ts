@@ -324,6 +324,10 @@ export const date_as_utc = (date: Date) => {
     }
 };
 
+export function capitalize_first(text: string) {
+    return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text;
+}
+
 // Normalize a URL by prepending the main domain if it's not already a full HTTP URL
 export const normalize_url = (url: string, main_domain: string) => {
     if (!/^http/i.test(url)) {

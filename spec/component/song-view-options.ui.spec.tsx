@@ -18,6 +18,7 @@ describe('SongViewOptions', () => {
             'chord-font-size': 100,
             'chord-color': '#000000',
             'display-chords': true,
+            'display-lyrics': true,
             'show-fingering': false,
             'show-chord-sheet': false,
             'use-h-notation': false,
@@ -57,17 +58,48 @@ describe('SongViewOptions', () => {
         renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
 
         expect(screen.getByRole('complementary', { name: 'View options' })).toBeInTheDocument();
-        expect(screen.getByText('Song font size')).toBeInTheDocument();
+        const displayLyrics = screen.getByRole('switch', { name: /Display Lyrics\?/ });
+        const songFontSize = screen.getByText('Song font size');
+        expect(displayLyrics).toBeInTheDocument();
+        expect(screen.getByText('Security measure for people in countries where phones may be searched')).toBeInTheDocument();
+        expect(displayLyrics.compareDocumentPosition(songFontSize) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(songFontSize).toBeInTheDocument();
         expect(screen.getByText('140%')).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Do side-by-side display of translated songs' })).toBeInTheDocument();
         expect(screen.getByText('Chord font size')).toBeInTheDocument();
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
+        expect(screen.getByText('H instead of B')).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Chords in Solfège\?/ })).toBeInTheDocument();
+        expect(screen.getByText('Do re mi')).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
+    });
+
+    it('hides all other view options when display lyrics is disabled', () => {
+        settingValues['display-lyrics'] = false;
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
+        expect(screen.getByText('Security measure for people in countries where phones may be searched')).toBeInTheDocument();
         expect(screen.queryByRole('switch', { name: 'Do side-by-side display of translated songs' })).toBeNull();
+        expect(screen.queryByText('Song font size')).toBeNull();
+        expect(screen.queryByRole('switch', { name: 'Display Chords?' })).toBeNull();
+        expect(screen.queryByText(/Chord colour/)).toBeNull();
+        expect(screen.getByRole('button', { name: 'Reset to defaults' })).toBeInTheDocument();
+    });
+
+    it('updates the display lyrics and side-by-side switches', async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        await user.click(screen.getByRole('switch', { name: /Display Lyrics\?/ }));
+        expect(settingSetters['display-lyrics']).toHaveBeenCalledWith(false);
+
+        await user.click(screen.getByRole('switch', { name: 'Do side-by-side display of translated songs' }));
+        expect(settingSetters['sidebyside']).toHaveBeenCalledWith(true);
     });
 
     it('calls onClose from the close button', async () => {
@@ -136,10 +168,10 @@ describe('SongViewOptions', () => {
         await user.click(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' }));
         expect(settingSetters['show-chord-sheet']).toHaveBeenCalledWith(true);
 
-        await user.click(screen.getByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' }));
+        await user.click(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ }));
         expect(settingSetters['use-h-notation']).toHaveBeenCalledWith(true);
 
-        await user.click(screen.getByRole('switch', { name: 'Chords in Solfège (do re mi)?' }));
+        await user.click(screen.getByRole('switch', { name: /Chords in Solfège\?/ }));
         expect(settingSetters['use-solfege']).toHaveBeenCalledWith(true);
     });
 
@@ -149,9 +181,10 @@ describe('SongViewOptions', () => {
 
         expect(screen.queryByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeNull();
         expect(screen.queryByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeNull();
-        expect(screen.queryByRole('switch', { name: 'Chords in German/Russian notation (H instead of B)?' })).toBeNull();
-        expect(screen.queryByRole('switch', { name: 'Chords in Solfège (do re mi)?' })).toBeNull();
+        expect(screen.queryByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeNull();
+        expect(screen.queryByRole('switch', { name: /Chords in Solfège\?/ })).toBeNull();
         expect(screen.queryByText(/Chord colour/)).toBeNull();
+        expect(screen.queryByText('Chord font size')).toBeNull();
     });
 
     it('opens the inline chord color picker and updates the color', async () => {
@@ -175,6 +208,7 @@ describe('SongViewOptions', () => {
             'chord-font-size',
             'chord-color',
             'display-chords',
+            'sidebyside',
             'show-fingering',
             'show-chord-sheet',
             'use-h-notation',

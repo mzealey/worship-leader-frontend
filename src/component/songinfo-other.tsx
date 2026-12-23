@@ -112,20 +112,37 @@ export const SongRefreshBtn = ({ onClick }: { onClick: () => void }) => {
     );
 };
 
-export const SongPresentBtn = ({ show_dialog, enter_single_presentor_mode }: { show_dialog: () => void; enter_single_presentor_mode: () => void }) => {
+export const SongPresentBtn = ({
+    show_dialog,
+    enter_single_presentor_mode,
+    auto_present = false,
+    song_ready = false,
+}: {
+    show_dialog: () => void;
+    enter_single_presentor_mode: () => void;
+    auto_present?: boolean;
+    song_ready?: boolean;
+}) => {
     const cast_active = useCast((state) => state.active);
     const cast_available = useCast((state) => state.available);
     const [presentation, setPresentation] = useState<PresentationCommon | undefined>(undefined);
+    const auto_present_done = useRef(false);
 
     useEffect(() => {
         get_presentation().then((presentation) => setPresentation(presentation));
     }, []);
 
-    const toggle_cast = () => {
+    const toggle_cast = useCallback(() => {
         if (presentation && presentation.is_casting()) presentation.exit_cast_mode();
         else if (cast_available) show_dialog();
         else enter_single_presentor_mode();
-    };
+    }, [presentation, cast_available, show_dialog, enter_single_presentor_mode]);
+
+    useEffect(() => {
+        if (!auto_present || !song_ready || !presentation || auto_present_done.current) return;
+        auto_present_done.current = true;
+        toggle_cast();
+    }, [auto_present, song_ready, presentation, toggle_cast]);
 
     return (
         <ImageButton

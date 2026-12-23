@@ -5,7 +5,7 @@ interface PresentationMessage {
     vertical?: boolean;
     html?: string;
     showChords?: boolean;
-    position?: 'top' | 'middle' | 'bottom';
+    position?: 'top' | 'middle';
     zoom?: string | number;
     scrollX?: number;
     scrollY?: number;
@@ -62,7 +62,7 @@ function handle_message_common(data: PresentationMessage): void {
     }
 
     if (data.position) {
-        for (const position of ['top', 'middle', 'bottom'] as const) {
+        for (const position of ['top', 'middle'] as const) {
             document.documentElement.classList.toggle(`presentation-position-${position}`, data.position === position);
         }
     }

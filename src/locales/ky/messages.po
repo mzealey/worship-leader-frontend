@@ -68,7 +68,7 @@ msgstr "Тилди өзгөртүү мүмкүн эмес. Интернетке 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Оффлайн: Оффлайн колдонуу үчүн тил пакеттерин жүктөп алыңыз"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Которулган ырларды катар-катар көрсөтүү"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Эң көп колдонулгандар"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Сөздөрү жана аккорддору"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Көрсөтүү"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Ыр тилдерин жаңыртуу"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Жыйнак жаратуу жана ага ыр кошуу"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Рахмат! Ырыңыз тапшырылды, базага бир эки күндөн кийин кошулат."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Ырдын сөздөрү көрсөтүлсүнбү? (телефондору текшерилиши мүмкүн болгон өлкөлөр үчүн коопсуздук чарасы)"
 
@@ -1140,10 +1143,6 @@ msgstr "Ырдын аты, сөздөрү же номери боюнча изд�
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Аспап"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Төмөн"
 
 #: src/i18n/messages.ts
 msgid "La"

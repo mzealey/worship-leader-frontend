@@ -68,7 +68,7 @@ msgstr "زْمان نایِه گۇهَرتْن - بَلكي تۇ بْه اْنت
 msgid "Offline: Download language packs for offline usage"
 msgstr "بێ‌سَرهێل: پاكێتێن زْمانان ژْه بو بْكارانینا بێ‌سَرهێل داخَه"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "لاڤْژِن وَرگَراندي لْه كِلَكا هَڤ نیشان بْدَه"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "یِن هَري بْه ناڤ أوو دَنگ"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "پَیڤ أوو كورد"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "رابَركْرْن"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "زْمانِن لاڤْژان سَروَخت بْكَه"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "كومِه بْافْرینَه أوو لاڤْژِه لْه كومِه 
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "سپاس! لاڤْژا تَه هاتَه شاندْن، ژْه كَرَما خوَه رۆژَك آن دوو رۆژان بْسَكینَه دا كۇ وَرَه زِدَه‌كْرْن لْه آگاهیدانكِه."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "پَیڤان نیشان بْدَه؟ (پیڤانا أولَهْیِه ژْه بو كَسِن لْه وَلاتِن كۇ لِه لِگَرینا تَلَفونان تِه كْرْن)"
 
@@ -1140,10 +1143,6 @@ msgstr "لْه گوري سَرناڤ، هَڤوك آن هَژمارا لاڤْژ
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "آموورا مووزیكێ"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "ژێر"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -68,7 +68,7 @@ msgstr "Impossible de changer la langue - vous n'êtes peut-être pas connecté 
 msgid "Offline: Download language packs for offline usage"
 msgstr "Hors ligne : téléchargez les packs de langues pour une utilisation hors ligne"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Afficher côte à côte les chants traduits"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Les plus populaires"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Paroles et accords"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Présenter"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Mettre les langues des chants à jour"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Créer une sélection et y ajouter le chant"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Merci ! Nous avons bien reçu votre chant et il sera intégré à la base d'ici un jour ou deux."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Afficher les paroles ? (mesure de sécurité pour les personnes dans les pays où les téléphones peuvent être fouillés)"
 
@@ -1140,10 +1143,6 @@ msgstr "Chercher par titre, phrase ou numéro de chant"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Instrument"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Bas"
 
 #: src/i18n/messages.ts
 msgid "La"

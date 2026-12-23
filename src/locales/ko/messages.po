@@ -68,7 +68,7 @@ msgstr "언어를 변경할 수 없습니다 - 인터넷에 연결되어 있지 
 msgid "Offline: Download language packs for offline usage"
 msgstr "오프라인: 오프라인 사용을 위해 언어 팩 다운로드"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "번역된 찬양 나란히 표시"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "인기순"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "가사와 코드"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "표시"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "찬양 언어 업데이트"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "세트를 만들어 찬양 추가"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "감사합니다! 찬양이 제출되었습니다. 데이터베이스에 추가될 때까지 하루 이틀 정도 기다려 주세요."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "가사 표시? (휴대전화 검사가 이루어질 수 있는 국가의 사용자를 위한 보안 조치)"
 
@@ -1140,10 +1143,6 @@ msgstr "제목, 가사 또는 곡 번호로 검색"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "악기"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "아래"
 
 #: src/i18n/messages.ts
 msgid "La"

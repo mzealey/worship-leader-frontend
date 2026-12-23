@@ -68,7 +68,7 @@ msgstr "Não foi possível mudar o idioma - talvez você não esteja conectado �
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: baixe pacotes de idiomas para uso offline"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Exibir lado a lado as músicas traduzidas"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Mais populares"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Letra e Acordes"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Apresentar"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Atualizar idiomas das músicas"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Criar lista e adicionar música"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Obrigado! Sua música foi enviada, por favor aguarde alguns dias para que ela seja adicionada à base de dados."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Exibir letra? (medida de segurança para pessoas em países em que seus celulares podem ser vistoriados)"
 
@@ -1140,10 +1143,6 @@ msgstr "Procurar por título, frase ou número da música"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Instrumento"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Fundo"
 
 #: src/i18n/messages.ts
 msgid "La"

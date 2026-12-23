@@ -114,6 +114,7 @@ async function loadSetView() {
         Back: () => <span data-testid="icon-back" />,
         Delete: () => <span data-testid="icon-delete" />,
         Drag: () => <span data-testid="icon-drag" />,
+        Present: () => <span data-testid="icon-present" />,
         Print: () => <span data-testid="icon-print" />,
         Share: () => <span data-testid="icon-share" />,
     }));

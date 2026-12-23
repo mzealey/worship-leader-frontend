@@ -3,7 +3,7 @@ import { IconButton, Typography } from '@mui/material';
 import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Navigate, useNavigate } from 'react-router';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 import { useCanPrint } from '../can-print';
 import { ImageButton } from '../component/basic';
 import { useLastButtonHandler, type LastButtonHandler } from '../component/container';
@@ -48,6 +48,8 @@ export interface PageSongInfoProps {
 export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, set_id }: PageSongInfoProps) => {
     const { appLang } = useAppLang();
     const navigate = useNavigate();
+    const location = useLocation();
+    const present_on_load = new URLSearchParams(location.search).get('present') === '1';
     const { set: setLastButtonHandler } = useLastButtonHandler();
     const [display_lyrics] = useSetting('display-lyrics');
     const { canPrint } = useCanPrint();
@@ -503,7 +505,14 @@ export const PageSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_
                         </ImageButton>
                     )}
 
-                    {display_lyrics ? <SongPresentBtn show_dialog={do_show_present} enter_single_presentor_mode={enter_single_presentor_mode} /> : null}
+                    {display_lyrics ? (
+                        <SongPresentBtn
+                            show_dialog={do_show_present}
+                            enter_single_presentor_mode={enter_single_presentor_mode}
+                            auto_present={present_on_load}
+                            song_ready={!!song && !song_loading}
+                        />
+                    ) : null}
 
                     <ImageButton onClick={show_share} icon={Icon.Share}>
                         {t`Share`}

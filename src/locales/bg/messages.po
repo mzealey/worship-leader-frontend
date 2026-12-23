@@ -68,7 +68,7 @@ msgstr "Не може да се промени езика - може би не �
 msgid "Offline: Download language packs for offline usage"
 msgstr "Офлайн: Свалете езикови пакети за използване без интернет"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Показвай преведените песни една до друга"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Най-популярни"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Текст и акорди"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Презентирай"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Обнови езиците на песните"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Създай списък и добави песен в него"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Благодаря! Песента ви е изпратена. Моля, изчакайте ден или два, за да бъде добавена в базата данни."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Да се показва ли текстът? (защитна мярка за хора в страни, където телефоните могат да бъдат претърсвани)"
 
@@ -1140,10 +1143,6 @@ msgstr "Търси по заглавие, фраза или номер на пе
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Инструмент"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Долу"
 
 #: src/i18n/messages.ts
 msgid "La"

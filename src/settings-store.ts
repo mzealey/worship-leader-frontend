@@ -69,7 +69,7 @@ export interface Settings {
     lang?: string;
     poweron: boolean;
     'presentation-chord-color': string;
-    'presentation-position': 'top' | 'middle' | 'bottom';
+    'presentation-position': 'top' | 'middle';
     sidebyside: boolean;
     theme: 'light' | 'dark' | '';
 }
@@ -209,7 +209,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 5,
+            version: 6,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
@@ -221,6 +221,11 @@ export const useSettingsStore = create<SettingsStore>()(
                     'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
                     'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
                 };
+
+                const persisted_position = persistedSettings['presentation-position'] as unknown;
+                if (persisted_position !== undefined && persisted_position !== 'top' && persisted_position !== 'middle') {
+                    migratedSettings['presentation-position'] = default_settings['presentation-position'];
+                }
 
                 // Version 4 briefly defaulted presentation chords to yellow
                 // before the intended light grey default was chosen.

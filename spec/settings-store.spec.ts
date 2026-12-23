@@ -249,6 +249,28 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('presentation-position')).toBe('top');
         });
 
+        it('migrates removed bottom presentation position to middle', async function () {
+            persistentStorage.set(
+                'settings-storage',
+                JSON.stringify({
+                    state: { settings: { 'presentation-position': 'bottom' } },
+                    version: 5,
+                }),
+            );
+
+            vi.resetModules();
+            vi.doMock('../src/splash-util.es5', () => ({
+                is_bot: () => false,
+            }));
+            vi.doMock('../src/util', () => ({
+                is_cordova: () => false,
+            }));
+
+            const freshMod = await import('../src/settings-store');
+
+            expect(freshMod.getSetting('presentation-position')).toBe('middle');
+        });
+
         it('normalizes song-zoom values', function () {
             expect(settingsStoreMod.normalize_song_zoom('vsmall')).toBe(100);
             expect(settingsStoreMod.normalize_song_zoom('xxlarge')).toBe(300);

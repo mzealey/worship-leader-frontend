@@ -68,7 +68,7 @@ msgstr "Дил деиштирилемеди. Белки интернете ба�
 msgid "Offline: Download language packs for offline usage"
 msgstr "Чевримдъшъ: Интернетсиз кулланмак ичин дил пакетлерини индирин"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Терджюме едилмиш илахилери ян яна гьостер"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Ен Попюлер илахилер"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Сьозлер ве Акорлар"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Сунуджу Моду"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Илахи Диллерини Гюнджелле"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Листе олуштур ве Илахийи екле"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Тешеккюрлер! Илахиниз таслим едилди, лютфен веритабанъна еклениши ичин бир вея ики гюн беклейин."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Сьозлери Гьостер? (Джеплери аранабилир юлкелерде отуран иманлълар ичин бир гювенлик йьонтеми)"
 
@@ -1140,10 +1143,6 @@ msgstr "Башлък, джюмле вея нумара иле арайънъз."
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Енстрюман"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Алтънда"
 
 #: src/i18n/messages.ts
 msgid "La"

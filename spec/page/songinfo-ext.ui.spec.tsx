@@ -285,7 +285,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
             );
         },
         SongPageSidebar: ({ active_song_id }: any) => <div data-testid="song-page-sidebar" data-id={active_song_id} />,
-        SongPresentBtn: ({ show_dialog, enter_single_presentor_mode }: any) => (
+        SongPresentBtn: ({ show_dialog, enter_single_presentor_mode, auto_present, song_ready }: any) => (
             <>
                 <button data-testid="present-dialog-btn" onClick={show_dialog}>
                     present dialog
@@ -293,6 +293,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
                 <button data-testid="present-btn" onClick={enter_single_presentor_mode}>
                     present
                 </button>
+                <span data-testid="present-auto" data-auto={auto_present ? '1' : '0'} data-ready={song_ready ? '1' : '0'} />
             </>
         ),
         SongRefreshBtn: ({ onClick }: any) => (
@@ -407,6 +408,23 @@ describe('PageSongInfo extended', () => {
             { id: 3, title: 'Original', lang: 'en', is_original: 1 },
         ]);
         await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-related', '3,2'));
+    });
+
+    it('passes the present query to the present button once the song is ready', async () => {
+        renderPage({ set_id: 7, initial: '/song?present=1' });
+        await waitForSongLoaded();
+        await waitFor(() => expect(getSongsMock).toHaveBeenCalledWith([2, 3]));
+        await act(async () => {
+            resolveDefaultGetSongs!([]);
+        });
+        await waitFor(() => expect(screen.getByTestId('present-auto')).toHaveAttribute('data-ready', '1'));
+        expect(screen.getByTestId('present-auto')).toHaveAttribute('data-auto', '1');
+    });
+
+    it('does not auto-present without the present query', async () => {
+        renderPage({ set_id: 7 });
+        await waitForSongLoaded();
+        expect(screen.getByTestId('present-auto')).toHaveAttribute('data-auto', '0');
     });
 
     it('loads the song, related songs, sidebar and print title', async () => {

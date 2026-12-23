@@ -68,7 +68,7 @@ msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետ
 msgid "Offline: Download language packs for offline usage"
 msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթներն անցանց օգտագործման համար"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Ցուցադրել թարգմանված երգերը կողք-կողքի"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Ամենահայտնիները"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Բառեր և ակորդներ"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Ցուցադրել"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Թարմացնել երգերի լեզուները"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Ստեղծել ցանկ և ավելացնել երգը դրանում"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Շնորհակալություն։ Ձեր երգն ուղարկվել է, խնդրում ենք սպասել մեկ-երկու օր, որպեսզի այն ավելացվի տվյալների բազայում։"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Ցուցադրե՞լ բառերը (անվտանգության միջոց այն երկրների համար, որտեղ կարող են ստուգել հեռախոսները)։"
 
@@ -1140,10 +1143,6 @@ msgstr "Որոնել ըստ վերնագրի, արտահայտության կա�
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Գործիք"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Ներքև"
 
 #: src/i18n/messages.ts
 msgid "La"

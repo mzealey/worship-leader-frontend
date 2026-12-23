@@ -107,7 +107,7 @@ describe('presentor screen', () => {
             new MessageEvent('message', {
                 data: JSON.stringify({
                     html: '<div class="verse"><span class="chord"></span>Words</div><div class="chorus">No chords</div><div class="bridge"><span class="chord"></span></div>',
-                    position: 'bottom',
+                    position: 'top',
                 }),
             }),
         );
@@ -115,7 +115,7 @@ describe('presentor screen', () => {
         expect(document.querySelector('.verse')!.classList.contains('has-chords')).toBe(true);
         expect(document.querySelector('.chorus')!.classList.contains('has-chords')).toBe(false);
         expect(document.querySelector('.bridge')!.classList.contains('has-chords')).toBe(true);
-        expect(document.documentElement.classList.contains('presentation-position-bottom')).toBe(true);
+        expect(document.documentElement.classList.contains('presentation-position-top')).toBe(true);
         expect(document.documentElement.classList.contains('presentation-position-middle')).toBe(false);
     });
 

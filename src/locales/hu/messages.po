@@ -68,7 +68,7 @@ msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs inte
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: nyelvi csomagok letöltése offline használathoz"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "A lefordított dalok egymás melletti, két hasábos megjelenítése"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Legnépszerűbb"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Dalszöveg és akkordok"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Vetítés"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Dalok nyelveinek frissítése"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Set létrehozása és a dal hozzáadása"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Köszönjük! A dalt sikeresen beküldted, kérünk várj egy-két napot hogy bekerüljön az adatbázisba."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Dalszöveg megjelenítése? (biztonsági intézkedés azoknak, akik olyan országban élnek, ahol a telefonokat átvizsgálhatják)"
 
@@ -1140,10 +1143,6 @@ msgstr "Keresés cím, kifejezés vagy dalszám alapján"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Hangszer"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Lent"
 
 #: src/i18n/messages.ts
 msgid "La"

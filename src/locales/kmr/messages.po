@@ -68,7 +68,7 @@ msgstr "Ziman nayê guhertin - belkî tu bi înternetê ve girêdayî nînî?"
 msgid "Offline: Download language packs for offline usage"
 msgstr "Bêserhêl: Pakêtên zimanan ji bo bikaranîna bêserhêl daxe"
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Do side-by-side display of translated songs"
 msgstr "Lavijên wergerandî li kêleka hev nîşan bide"
 
@@ -281,6 +281,7 @@ msgid "Most Popular"
 msgstr "Yên Herî bi Nav û Deng"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Previous"
@@ -329,6 +330,7 @@ msgid "Lyrics and Chords"
 msgstr "Peyv û Kord"
 
 #: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
 msgid "Present"
 msgstr "Raberkirin"
 
@@ -438,6 +440,7 @@ msgid "Update Song Languages"
 msgstr "Zimanên Lavijan Nûjen Bike"
 
 #: src/component/chordpopup.tsx
+#: src/component/presentation-preview.tsx
 #: src/component/song-list.tsx
 #: src/component/songinfo-other.tsx
 msgid "Next"
@@ -981,7 +984,7 @@ msgstr "Komekê biafirîne û lavijê lê zêde bike"
 msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
 msgstr "Sipas! Lavija te hate şandin, ji kerema xwe rojek an du rojan bisekine da ku li agahîdankê were zêdekirin."
 
-#: src/page/settings.tsx
+#: src/component/song-view-options.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Peyvan nîşan bide? (tedbîra ewlehiyê ji bo kesên li welatên ku dibe ku telefonên wan bên lêgerandin)"
 
@@ -1140,10 +1143,6 @@ msgstr "Li gorî sernav, hevok an hejmara lavijê bigere"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Amûra muzîkê"
-
-#: src/page/settings.tsx
-msgid "Bottom"
-msgstr "Jêr"
 
 #: src/i18n/messages.ts
 msgid "La"

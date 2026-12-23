@@ -15,7 +15,7 @@ let displayChords: boolean;
 let chordColor: string;
 let presentationChordColor: string;
 let chordFontSize: number;
-let presentationPosition: 'top' | 'middle' | 'bottom';
+let presentationPosition: 'top' | 'middle';
 
 describe('PresenterView', () => {
     beforeEach(async () => {
@@ -246,7 +246,7 @@ describe('PresenterView', () => {
         chordColor = '#112233';
         presentationChordColor = '#445566';
         chordFontSize = 150;
-        presentationPosition = 'bottom';
+        presentationPosition = 'top';
         const song = { id: 3, title: 'Chords', lang: 'en', songxml: '<verse><chord>Am</chord>Hello</verse>' } as any;
         const { unmount } = render(<PresenterView song={song} />);
 
@@ -254,7 +254,7 @@ describe('PresenterView', () => {
         expect(presentation.send_msg).toHaveBeenCalledWith(
             expect.objectContaining({
                 showChords: true,
-                position: 'bottom',
+                position: 'top',
                 html: expect.stringContaining('--chord-font-scale: 1.5'),
             }),
         );

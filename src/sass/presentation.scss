@@ -33,16 +33,8 @@
         justify-content: center;
     }
 
-    &.presentation-position-bottom #songinfo {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-    }
-
     &.presentation-position-top .songxml,
-    &.presentation-position-middle .songxml,
-    &.presentation-position-bottom .songxml {
+    &.presentation-position-middle .songxml {
         padding-bottom: 0;
     }
 
@@ -179,13 +171,8 @@ html.presentation-active {
         margin-bottom: auto;
     }
 
-    &.presentation-position-bottom .presentation-song-content {
-        margin-top: auto;
-    }
-
     &.presentation-position-top .songxml,
-    &.presentation-position-middle .songxml,
-    &.presentation-position-bottom .songxml {
+    &.presentation-position-middle .songxml {
         padding-bottom: 0;
     }
 }
