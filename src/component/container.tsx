@@ -9,6 +9,7 @@ import { match_media_watcher } from '../globals';
 
 import { useIsPlayerMode } from '../app-mode';
 import { usePagePadding } from '../page-padding';
+import { usePlayerStore } from '../player-store';
 import * as Icon from './icons';
 import { Link } from './router-link';
 import { Theme } from './theme';
@@ -93,19 +94,25 @@ export interface PagesContainerProps {
 export function PagesContainer({ children }: PagesContainerProps) {
     const { handler: lastButtonHandler } = useLastButtonHandler();
     const isPlayer = useIsPlayerMode();
+    const current_track = usePlayerStore((state) => state.current);
+    const show_player_bar = isPlayer && !!current_track;
 
     const [desktop_mode, setDesktopMode] = useState(false);
+
+    useEffect(() => {
+        if (isPlayer) void usePlayerStore.getState().restoreLastPlayed();
+    }, [isPlayer]);
 
     const resetPagePadding = usePagePadding((s) => s.reset);
     useEffect(() => {
         const watcher = match_media_watcher(MOBILE_MEDIA_QUERY, (e: MediaQueryListEvent | MediaQueryList) => {
             setDesktopMode(!e.matches);
-            if (isPlayer) resetPagePadding({ bottom: PLAYER_BOTTOM_HEIGHT });
+            if (isPlayer) resetPagePadding({ bottom: show_player_bar ? PLAYER_BOTTOM_HEIGHT : MOBILE_BOTTOM_HEIGHT });
             else resetPagePadding(e.matches ? { bottom: MOBILE_BOTTOM_HEIGHT } : { top: DESKTOP_HEADER_HEIGHT });
         });
 
         return watcher?.unsubscribe;
-    }, [resetPagePadding, isPlayer]);
+    }, [resetPagePadding, isPlayer, show_player_bar]);
 
     return (
         <div className={clsx('pages-container', isPlayer && 'player-mode')}>
@@ -144,10 +151,12 @@ export function PagesContainer({ children }: PagesContainerProps) {
 
             {isPlayer ? (
                 <Fragment>
-                    <div className="mobile-bottom-spacer player-bottom-spacer" />
-                    <Suspense fallback={null}>
-                        <LazyPlayerBar />
-                    </Suspense>
+                    <div className={clsx('mobile-bottom-spacer', show_player_bar && 'player-bottom-spacer')} />
+                    {show_player_bar ? (
+                        <Suspense fallback={null}>
+                            <LazyPlayerBar />
+                        </Suspense>
+                    ) : null}
                     <nav className="mobile-bottom-nav player-bottom-nav" aria-label={t`Main navigation`}>
                         <Theme section="Bottom">
                             <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-bottom-buttons">

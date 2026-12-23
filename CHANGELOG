@@ -8,6 +8,8 @@
 - Add play buttons to Player song rows and share buttons to every set/playlist item
 - Add per-song favourite recordings, show recordings at the bottom of the Player song page and default playback to the favourite recording
 - Show favourite, add to playlist and share actions directly on the Player song page and in the persistent player bar
+- Hide the persistent Player bar until a song is playing
+- Restore the previously playing playlist and playback position on startup
 - Remove Player bottom bar labels, use the big W logo for Search and order the tabs Playlists, Search, Settings
 - Use small icon buttons for favourite, add to playlist and share in the persistent player bar
 - Count only quality MP3 songs in Player mode tag counts

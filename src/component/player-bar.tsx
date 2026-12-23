@@ -50,6 +50,8 @@ export function PlayerBar() {
         register_player_audio(el);
     }, []);
 
+    if (!current) return null;
+
     const album_image = current ? get_album_image(current.song) : undefined;
     const title = current?.song.title || t`No song playing`;
     const alt_titles = current?.song.alternative_titles?.length ? current.song.alternative_titles.join(', ') : '';

@@ -36,13 +36,14 @@ function makeSong(id: number, files: SongFile[] = [mp3(id * 10 + 1), mp3(id * 10
     } as unknown as Song;
 }
 
-async function loadStore() {
+async function loadStore(clear_saved_player = true) {
     vi.resetModules();
     vi.restoreAllMocks();
     vi.clearAllMocks();
 
     shuffleSetting = false;
     localStorage.removeItem('favourite-recordings');
+    if (clear_saved_player) localStorage.removeItem('player-last-played');
     updateSettingMock = vi.fn((key: string, value: unknown) => {
         if (key === 'player-shuffle') shuffleSetting = value === true;
     });
@@ -686,6 +687,80 @@ describe('player-store', () => {
         usePlayerStore.getState().setShuffle(true);
         expect(usePlayerStore.getState().shuffle).toBe(true);
         expect(usePlayerStore.getState().order).toEqual([]);
+    });
+
+    it('restores the last played playlist queue, song, recording and position on startup', async () => {
+        songs = { 10: makeSong(10), 20: makeSong(20), 30: makeSong(30) };
+        getSetSongsMock.mockReturnValue([{ song_id: 10 }, { song_id: 20 }, { song_id: 30 }]);
+
+        await usePlayerStore.getState().playFromSet(7, 20);
+        usePlayerStore.getState().seekTo(12.5);
+        expect(usePlayerStore.getState().current?.song.id).toBe(20);
+
+        const saved = JSON.parse(localStorage.getItem('player-last-played') || 'null');
+        expect(saved).toMatchObject({
+            queue_ids: [10, 20, 30],
+            queue_context: { kind: 'set', set_id: 7 },
+            order: [0, 1, 2],
+            order_pos: 1,
+            queue_index: 1,
+            current_song_id: 20,
+            current_file_id: 201,
+            progress: 12.5,
+            playing: true,
+        });
+
+        // Simulate a fresh app start / module reload while keeping persistent storage
+        await loadStore(false);
+        songs = { 10: makeSong(10), 20: makeSong(20), 30: makeSong(30) };
+        const audio = {
+            src: '',
+            currentTime: 0,
+            play: vi.fn().mockResolvedValue(undefined),
+            pause: vi.fn(),
+            load: vi.fn(),
+        } as unknown as HTMLAudioElement;
+        player_mod.register_player_audio(audio);
+
+        await usePlayerStore.getState().restoreLastPlayed();
+
+        const state = usePlayerStore.getState();
+        expect(state.queue_ids).toEqual([10, 20, 30]);
+        expect(state.queue_context).toEqual({ kind: 'set', set_id: 7 });
+        expect(state.order_pos).toBe(1);
+        expect(state.current?.song.id).toBe(20);
+        expect(state.current?.file.id).toBe(201);
+        expect(state.progress).toBe(12.5);
+        expect(state.playing).toBe(true);
+        expect(audio.src).toContain('/song-201.mp3');
+        expect(audio.currentTime).toBe(12.5);
+        expect(audio.play).toHaveBeenCalled();
+    });
+
+    it('ignores invalid saved playback state and only restores once', async () => {
+        localStorage.setItem('player-last-played', 'not json');
+        await loadStore(false);
+        expect(localStorage.getItem('player-last-played')).toBe('not json');
+        await usePlayerStore.getState().restoreLastPlayed();
+        expect(usePlayerStore.getState().current).toBeUndefined();
+
+        // A subsequent restore attempt is a no-op
+        localStorage.setItem(
+            'player-last-played',
+            JSON.stringify({
+                queue_ids: [10],
+                order: [0],
+                order_pos: 0,
+                queue_index: 0,
+                current_song_id: 10,
+                progress: 0,
+                duration: 0,
+                shuffle: false,
+                playing: false,
+            }),
+        );
+        await usePlayerStore.getState().restoreLastPlayed();
+        expect(usePlayerStore.getState().current).toBeUndefined();
     });
 
     it('only plays from helper when app mode is player', async () => {

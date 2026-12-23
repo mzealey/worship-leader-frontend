@@ -75,19 +75,19 @@ describe('PlayerBar', () => {
         PlayerBar = mod.PlayerBar;
     });
 
-    it('shows an empty bar with disabled transport controls', () => {
-        const { container } = renderWithProviders(<PlayerBar />);
-        expect(screen.getByText('No song playing')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
-        expect(screen.getByRole('button', { name: 'Play' })).toBeDisabled();
-        expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
-        expect(screen.getByRole('slider', { name: 'Seek' })).toBeDisabled();
-        expect(container.querySelector('.player-bar-empty')).toBeTruthy();
-        expect(container.querySelector('.player-bar-art-placeholder')).toBeTruthy();
-        expect(screen.queryByRole('button', { name: 'My Favourite' })).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Add to playlist' })).toBeNull();
-        expect(screen.queryByRole('button', { name: 'Share' })).toBeNull();
+    it('hides the player bar until there is a current song', () => {
+        const { container, rerender } = renderWithProviders(<PlayerBar />);
+        expect(container.firstChild).toBeNull();
+        expect(screen.queryByTestId('player-bar')).toBeNull();
+        expect(screen.queryByText('No song playing')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Play' })).toBeNull();
+        expect(screen.queryByRole('slider', { name: 'Seek' })).toBeNull();
         expect(playerStore.getState().syncShuffle).toHaveBeenCalledTimes(1);
+
+        playerStore.setState({ current: makeTrack() });
+        rerender(<PlayerBar />);
+        expect(screen.getByTestId('player-bar')).toBeInTheDocument();
+        expect(screen.getByText('Amazing Grace')).toBeInTheDocument();
     });
 
     it('renders the current track, album art, times and active shuffle', () => {

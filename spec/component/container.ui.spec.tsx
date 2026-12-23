@@ -5,6 +5,7 @@ import { renderWithRouter } from '../helpers/render';
 
 let PagesContainer: typeof import('../../src/component/container').PagesContainer;
 let resetPagePaddingMock: ReturnType<typeof vi.fn>;
+let playerStore: any;
 
 describe('PagesContainer', () => {
     const createWatcherMock = (desktopMode: boolean) =>
@@ -153,6 +154,11 @@ describe('PagesContainer', () => {
             vi.doMock('../../src/component/player-bar', () => ({
                 PlayerBar: () => <div data-testid="player-bar">Player bar</div>,
             }));
+            vi.doMock('../../src/player-store', async () => {
+                const { create } = await import('zustand');
+                playerStore = create(() => ({ current: undefined, restoreLastPlayed: vi.fn() }));
+                return { usePlayerStore: playerStore };
+            });
             vi.doMock('../../src/app-mode', () => ({
                 useIsPlayerMode: () => true,
                 useAppMode: () => 'player',
@@ -163,7 +169,23 @@ describe('PagesContainer', () => {
             PagesContainer = mod.PagesContainer;
         });
 
+        it('hides the player bar and spacer until a song is playing', async () => {
+            renderWithRouter(<PagesContainer />);
+
+            expect(playerStore.getState().restoreLastPlayed).toHaveBeenCalledTimes(1);
+            expect(screen.queryByTestId('player-bar')).toBeNull();
+            expect(document.querySelector('.player-bottom-spacer')).toBeNull();
+            expect(document.querySelector('.pages-container.player-mode')).toBeTruthy();
+            await waitFor(() => expect(resetPagePaddingMock).toHaveBeenLastCalledWith({ bottom: 50 }));
+
+            playerStore.setState({ current: { song: { id: 1 }, file: { id: 1 } } });
+            expect(await screen.findByTestId('player-bar')).toBeInTheDocument();
+            expect(document.querySelector('.player-bottom-spacer')).toBeTruthy();
+            await waitFor(() => expect(resetPagePaddingMock).toHaveBeenLastCalledWith({ bottom: 136 }));
+        });
+
         it('shows the player bar and simplified bottom tabs without the desktop header', async () => {
+            playerStore.setState({ current: { song: { id: 1 }, file: { id: 1 } } });
             renderWithRouter(<PagesContainer />);
 
             expect(await screen.findByTestId('player-bar')).toBeInTheDocument();

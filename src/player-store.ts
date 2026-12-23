@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { getAppMode } from './app-mode';
 import type { DBSearch } from './db-search';
+import { persistentStorage } from './persistent-storage.es5';
 import { get_default_mp3_file_by_id, get_mp3_files } from './quality-mp3';
 import { get_favourite_recording_id } from './recording-favourite-db';
 import { getSetting, updateSetting } from './settings-store';
@@ -38,11 +39,107 @@ export interface PlayerStore {
     setShuffle: (value: boolean) => void;
     syncShuffle: () => void;
     seekTo: (value: number) => void;
+    restoreLastPlayed: () => Promise<void>;
 }
 
 let audio_el: HTMLAudioElement | null = null;
 let audio_load_token = 0;
 let play_load_token = 0;
+let restore_attempted = false;
+
+const PLAYER_STORAGE_KEY = 'player-last-played';
+
+interface SavedPlayerState {
+    queue_ids: number[];
+    queue_context?: { kind: 'set'; set_id: number };
+    order: number[];
+    order_pos: number;
+    queue_index: number;
+    current_song_id: number;
+    current_file_id?: number;
+    progress: number;
+    duration: number;
+    shuffle: boolean;
+    playing: boolean;
+}
+
+function build_saved_player_state(state: PlayerStore): SavedPlayerState | undefined {
+    const current = state.current;
+    if (!current || !Array.isArray(state.queue_ids) || !state.queue_ids.length) return undefined;
+    if (!Array.isArray(state.order) || !state.order.length) return undefined;
+
+    return {
+        queue_ids: [...state.queue_ids],
+        queue_context: state.queue_context?.kind === 'set' ? { kind: 'set', set_id: state.queue_context.set_id } : undefined,
+        order: [...state.order],
+        order_pos: state.order_pos,
+        queue_index: current.queue_index,
+        current_song_id: current.song.id,
+        current_file_id: current.file.id,
+        progress: Number.isFinite(state.progress) ? Math.max(0, state.progress) : 0,
+        duration: Number.isFinite(state.duration) ? Math.max(0, state.duration) : 0,
+        shuffle: state.shuffle,
+        playing: state.playing,
+    };
+}
+
+function read_saved_player_state(): SavedPlayerState | undefined {
+    let raw: unknown;
+    try {
+        raw = persistentStorage.getObj<unknown>(PLAYER_STORAGE_KEY);
+    } catch {
+        return undefined;
+    }
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+
+    const obj = raw as Record<string, unknown>;
+    const queue_ids_raw = obj.queue_ids;
+    const order_raw = obj.order;
+    const order_pos = obj.order_pos;
+    const queue_index = obj.queue_index;
+    const current_song_id = obj.current_song_id;
+
+    if (!Array.isArray(queue_ids_raw) || !queue_ids_raw.length) return undefined;
+    if (!queue_ids_raw.every((id) => typeof id === 'number' && Number.isInteger(id) && id > 0)) return undefined;
+    const queue_ids = queue_ids_raw as number[];
+
+    if (!Array.isArray(order_raw) || !order_raw.length) return undefined;
+    if (!order_raw.every((idx) => typeof idx === 'number' && Number.isInteger(idx) && idx >= 0 && idx < queue_ids.length)) return undefined;
+    const order = order_raw as number[];
+
+    if (typeof order_pos !== 'number' || !Number.isInteger(order_pos) || order_pos < 0 || order_pos >= order.length) return undefined;
+    if (typeof queue_index !== 'number' || !Number.isInteger(queue_index) || queue_index < 0 || queue_index >= queue_ids.length) return undefined;
+    if (typeof current_song_id !== 'number' || !Number.isInteger(current_song_id) || current_song_id <= 0) return undefined;
+    if (queue_ids[queue_index] !== current_song_id) return undefined;
+
+    let queue_context: SavedPlayerState['queue_context'];
+    const context_raw = obj.queue_context;
+    if (context_raw && typeof context_raw === 'object' && !Array.isArray(context_raw)) {
+        const context = context_raw as Record<string, unknown>;
+        if (context.kind === 'set' && typeof context.set_id === 'number' && Number.isInteger(context.set_id) && context.set_id > 0) {
+            queue_context = { kind: 'set', set_id: context.set_id };
+        }
+    }
+
+    const current_file_id =
+        typeof obj.current_file_id === 'number' && Number.isInteger(obj.current_file_id) && obj.current_file_id > 0 ? obj.current_file_id : undefined;
+    const progress = typeof obj.progress === 'number' && Number.isFinite(obj.progress) && obj.progress >= 0 ? obj.progress : 0;
+    const duration = typeof obj.duration === 'number' && Number.isFinite(obj.duration) && obj.duration >= 0 ? obj.duration : 0;
+
+    return {
+        queue_ids,
+        queue_context,
+        order,
+        order_pos,
+        queue_index,
+        current_song_id,
+        current_file_id,
+        progress,
+        duration,
+        shuffle: obj.shuffle === true,
+        playing: obj.playing === true,
+    };
+}
 
 function safe_get_shuffle(): boolean {
     try {
@@ -83,8 +180,9 @@ async function resolve_audio_src(song_id: number, file: SongFile): Promise<strin
     return local_allowed && downloaded?.local_url ? downloaded.local_url : file.path || '';
 }
 
-async function start_audio(track: { song: Song; file: SongFile }, autoplay: boolean): Promise<void> {
+async function start_audio(track: { song: Song; file: SongFile }, autoplay: boolean, start_position = 0): Promise<void> {
     const token = ++audio_load_token;
+    const resume_position = Number.isFinite(start_position) && start_position > 0 ? start_position : 0;
     let src: string;
     try {
         src = await resolve_audio_src(track.song.id, track.file);
@@ -95,7 +193,7 @@ async function start_audio(track: { song: Song; file: SongFile }, autoplay: bool
 
     const el = audio_el;
     if (!el) {
-        usePlayerStore.setState({ playing: autoplay, loading: false });
+        usePlayerStore.setState({ playing: autoplay, loading: false, progress: resume_position });
         return;
     }
 
@@ -105,13 +203,32 @@ async function start_audio(track: { song: Song; file: SongFile }, autoplay: bool
         usePlayerStore.setState({ playing: false, loading: false });
         return;
     }
+    if (resume_position > 0 && typeof el.addEventListener === 'function') {
+        el.addEventListener(
+            'loadedmetadata',
+            () => {
+                if (token !== audio_load_token) return;
+                try {
+                    el.currentTime = resume_position;
+                } catch {
+                    // ignore seek errors before metadata loads
+                }
+            },
+            { once: true },
+        );
+    }
+    try {
+        el.currentTime = resume_position;
+    } catch {
+        // ignore seek errors before metadata loads
+    }
     try {
         el.load?.();
     } catch {
         // ignore unsupported load()
     }
 
-    usePlayerStore.setState({ playing: autoplay, loading: false, progress: 0, buffered: 0, buffering: false });
+    usePlayerStore.setState({ playing: autoplay, loading: false, progress: resume_position, buffered: 0, buffering: false });
     if (autoplay) {
         try {
             const result = el.play?.();
@@ -140,11 +257,12 @@ export function register_player_audio(el: HTMLAudioElement | null): void {
         return;
     }
     audio_el = el;
-    const current = usePlayerStore.getState().current;
+    const state = usePlayerStore.getState();
+    const current = state.current;
     if (current) {
-        const should_play = usePlayerStore.getState().playing;
+        const should_play = state.playing;
         usePlayerStore.setState({ playing: should_play });
-        void start_audio(current, should_play);
+        void start_audio(current, should_play, state.progress);
     }
 }
 
@@ -460,7 +578,68 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
             }
         }
     },
+
+    async restoreLastPlayed() {
+        if (restore_attempted || get().current) return;
+        restore_attempted = true;
+        const saved = read_saved_player_state();
+        if (!saved) return;
+
+        const loaded = await load_song_track(saved.current_song_id, saved.current_file_id);
+        if (!loaded || get().current) return;
+
+        let { queue_ids, order, order_pos, queue_index } = saved;
+        if (queue_index !== order[order_pos] || queue_ids[queue_index] !== saved.current_song_id) {
+            queue_index = queue_ids.indexOf(saved.current_song_id);
+            if (queue_index === -1) {
+                queue_ids = [saved.current_song_id];
+                order = [0];
+                order_pos = 0;
+                queue_index = 0;
+            } else {
+                order = queue_ids.map((_, idx) => idx);
+                order_pos = queue_index;
+            }
+        }
+
+        const file_duration = typeof (loaded.file as { duration?: number }).duration === 'number' ? (loaded.file as { duration?: number }).duration || 0 : 0;
+        const duration = saved.duration || file_duration;
+        const progress = duration > 0 ? Math.min(saved.progress, duration) : saved.progress;
+
+        set({
+            queue_ids: [...queue_ids],
+            queue_context: saved.queue_context,
+            order: [...order],
+            order_pos,
+            current: { ...loaded, queue_index },
+            playing: saved.playing,
+            loading: false,
+            progress,
+            duration,
+            buffered: 0,
+            buffering: false,
+            shuffle: saved.shuffle,
+        });
+
+        if (audio_el) {
+            await start_audio(loaded, saved.playing, progress);
+        }
+    },
 }));
+
+let last_saved_player_state: string | undefined;
+usePlayerStore.subscribe((state) => {
+    const saved = build_saved_player_state(state);
+    if (!saved) return;
+    const json = JSON.stringify(saved);
+    if (json === last_saved_player_state) return;
+    last_saved_player_state = json;
+    try {
+        persistentStorage.setObj(PLAYER_STORAGE_KEY, saved);
+    } catch {
+        // ignore storage errors
+    }
+});
 
 export function play_in_player_mode(song_id: number, opts?: { set_id?: number; file_id?: number }): Promise<void> {
     if (getAppMode() !== 'player') return Promise.resolve();
