@@ -11,6 +11,25 @@
         padding: 32px;
     }
 
+    > .topbar .app-topbar {
+        .topbar-before {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .topbar-title {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .topbar-actions {
+            flex: 0 0 auto;
+            padding-left: 8px;
+        }
+    }
+
     .player-songinfo-content {
         width: 100%;
         max-width: 760px;
@@ -19,7 +38,12 @@
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 12px;
+    }
+
+    .player-songinfo-actions {
+        width: 100%;
+        justify-content: center;
     }
 
     .player-songinfo-album-art {
@@ -31,32 +55,6 @@
         border-radius: 8px;
         margin: 0 auto;
         box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
-    }
-
-    .player-songinfo-heading {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .player-songinfo-titles {
-        flex: 1 1 auto;
-        min-width: 0;
-    }
-
-    .player-songinfo-title {
-        margin: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .player-songinfo-alt-titles {
-        margin: 4px 0 0;
-        overflow-wrap: anywhere;
-    }
-
-    .player-songinfo-play {
-        flex: 0 0 auto;
     }
 
     .player-songinfo-section-title {

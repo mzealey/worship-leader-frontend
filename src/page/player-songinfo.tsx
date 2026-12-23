@@ -148,6 +148,7 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
     return (
         <div className="player-songinfo-page">
             <TopBar
+                noMenu
                 documentTitle={song.title}
                 before={
                     <IconButton nativeButton={false} color="inherit" title={t`Back`} aria-label={t`Back`} component={Link} to={back_to} size="large">
@@ -155,33 +156,21 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
                     </IconButton>
                 }
                 title={<TextDirection lang={song.lang}>{song.title}</TextDirection>}
-            />
+            >
+                <IconButton
+                    color="primary"
+                    className="player-songinfo-play"
+                    onClick={play_song}
+                    title={is_playing_this_song ? t`Pause` : t`Play`}
+                    aria-label={is_playing_this_song ? t`Pause` : t`Play`}
+                    size="large"
+                >
+                    {is_playing_this_song ? <Icon.Pause /> : <Icon.Play />}
+                </IconButton>
+            </TopBar>
 
             <div className="player-songinfo-content">
                 {album_image ? <img className="player-songinfo-album-art" src={album_image.replace(/kapak\//, 'kapak/large/')} alt={t`Album art`} /> : null}
-
-                <div className="player-songinfo-heading">
-                    <div className="player-songinfo-titles">
-                        <Typography component="h1" variant="h5" className="player-songinfo-title">
-                            <TextDirection lang={song.lang}>{song.title}</TextDirection>
-                        </Typography>
-                        {song.alternative_titles && song.alternative_titles.length > 0 ? (
-                            <Typography component="h2" variant="subtitle1" color="text.secondary" className="player-songinfo-alt-titles">
-                                <TextDirection lang={song.lang}>{song.alternative_titles.join(', ')}</TextDirection>
-                            </Typography>
-                        ) : null}
-                    </div>
-                    <IconButton
-                        color="primary"
-                        className="player-songinfo-play"
-                        onClick={play_song}
-                        title={is_playing_this_song ? t`Pause` : t`Play`}
-                        aria-label={is_playing_this_song ? t`Pause` : t`Play`}
-                        size="large"
-                    >
-                        {is_playing_this_song ? <Icon.Pause /> : <Icon.Play />}
-                    </IconButton>
-                </div>
 
                 <SongActions song={song} className="player-songinfo-actions" />
 

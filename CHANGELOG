@@ -3,6 +3,7 @@
 - Add a persistent player bar with queue playback from search results or playlists, shuffle, progress seeking and recording selection
 - Restrict Player mode search to languages, tags and albums and only show songs with good or professional quality MP3 recordings
 - Add album filtering and a stripped Player song page and settings page
+- Move the Player song play button into the title bar and remove the duplicate heading and alternative titles
 - Add playlist creation, play/shuffle and copy sharing while hiding presentation, printing, editing and live-set tools in Player mode
 - Add play buttons to Player song rows and share buttons to every set/playlist item
 - Add per-song favourite recordings, show recordings at the bottom of the Player song page and default playback to the favourite recording

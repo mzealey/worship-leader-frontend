@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -74,8 +74,8 @@ describe('PlayerSongInfo', () => {
             ),
         }));
         vi.doMock('../../src/component/top-bar', () => ({
-            TopBar: ({ title, before, children }: any) => (
-                <div data-testid="topbar">
+            TopBar: ({ title, before, children, noMenu }: any) => (
+                <div data-testid="topbar" data-no-menu={noMenu ? 'true' : 'false'}>
                     {before}
                     <div data-testid="topbar-title">{typeof title === 'string' ? title : title}</div>
                     {children}
@@ -151,12 +151,17 @@ describe('PlayerSongInfo', () => {
         expect(await screen.findByText(/Song not available.*\(i1\)/)).toBeInTheDocument();
     });
 
-    it('renders title, alternative titles, album art, lyrics and no worship controls', async () => {
+    it('shows the title only in the top bar, has the play button there and hides alternative titles', async () => {
         renderWithRouter(<module.PlayerSongInfo requested_song_id={1} set_id={7} />);
 
         await waitFor(() => expect(screen.getByTestId('songxml')).toBeInTheDocument());
+        const topbar = screen.getByTestId('topbar');
+        expect(topbar).toHaveAttribute('data-no-menu', 'true');
         expect(screen.getByTestId('topbar-title')).toHaveTextContent('Amazing Grace');
-        expect(screen.getByText('Grace Amazing, Wonderful Grace')).toBeInTheDocument();
+        expect(screen.getAllByText('Amazing Grace')).toHaveLength(1);
+        expect(screen.queryByText('Grace Amazing, Wonderful Grace')).toBeNull();
+        expect(screen.queryByText(/Grace Amazing|Wonderful Grace/)).toBeNull();
+        expect(within(topbar).getByRole('button', { name: 'Play' })).toHaveClass('player-songinfo-play');
         expect(screen.getByRole('img', { name: 'Album art' })).toHaveAttribute('src', 'kapak/large/art.jpg');
         expect(screen.getByTestId('songxml')).toHaveAttribute('data-no-chords', 'true');
         expect(screen.getByTestId('favourite')).toHaveAttribute('data-song-id', '1');
