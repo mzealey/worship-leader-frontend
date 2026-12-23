@@ -209,20 +209,26 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 4,
-            migrate: (persistedState: unknown) => {
+            version: 5,
+            migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
                 if (!persistedSettings) return { settings: default_settings };
 
-                return {
-                    settings: {
-                        ...default_settings,
-                        ...persistedSettings,
-                        'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
-                        'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
-                    },
+                const migratedSettings: Settings = {
+                    ...default_settings,
+                    ...persistedSettings,
+                    'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
+                    'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
                 };
+
+                // Version 4 briefly defaulted presentation chords to yellow
+                // before the intended light grey default was chosen.
+                if (persistedVersion <= 4 && persistedSettings['presentation-chord-color'] === '#FFFF00') {
+                    migratedSettings['presentation-chord-color'] = default_settings['presentation-chord-color'];
+                }
+
+                return { settings: migratedSettings };
             },
         },
     ),

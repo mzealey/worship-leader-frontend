@@ -226,6 +226,29 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('display-lyrics')).toBe(false);
         });
 
+        it('resets the old yellow presentation chord default when migrating from version 4', async function () {
+            persistentStorage.set(
+                'settings-storage',
+                JSON.stringify({
+                    state: { settings: { 'presentation-chord-color': '#FFFF00', 'presentation-position': 'top' } },
+                    version: 4,
+                }),
+            );
+
+            vi.resetModules();
+            vi.doMock('../src/splash-util.es5', () => ({
+                is_bot: () => false,
+            }));
+            vi.doMock('../src/util', () => ({
+                is_cordova: () => false,
+            }));
+
+            const freshMod = await import('../src/settings-store');
+
+            expect(freshMod.getSetting('presentation-chord-color')).toBe('#C0C0C0');
+            expect(freshMod.getSetting('presentation-position')).toBe('top');
+        });
+
         it('normalizes song-zoom values', function () {
             expect(settingsStoreMod.normalize_song_zoom('vsmall')).toBe(100);
             expect(settingsStoreMod.normalize_song_zoom('xxlarge')).toBe(300);

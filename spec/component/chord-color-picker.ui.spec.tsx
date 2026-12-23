@@ -9,8 +9,9 @@ describe('ChordColorPicker', () => {
         renderWithProviders(<ChordColorPicker color="#FF0000" onChange={vi.fn()} />);
 
         const button = screen.getByRole('button', { name: 'Chord colour' });
-        const label = screen.getByText('Chord colour: #FF0000');
+        const label = screen.getByText('Chord colour');
         expect(screen.getByTestId('chord-color-circle')).toBeInTheDocument();
+        expect(button).not.toHaveTextContent('#');
         expect(button.children[0]).toBe(label);
         expect(button.children[1]).toBe(screen.getByTestId('chord-color-circle'));
         expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
@@ -60,6 +61,7 @@ describe('ChordColorPicker', () => {
         renderWithProviders(<ChordColorPicker color="#C0C0C0" onChange={vi.fn()} label="Presentation chord colour" />);
 
         const button = screen.getByRole('button', { name: 'Presentation chord colour' });
-        expect(button).toHaveTextContent('Presentation chord colour: #C0C0C0');
+        expect(button).toHaveTextContent('Presentation chord colour');
+        expect(button).not.toHaveTextContent('#');
     });
 });

@@ -207,7 +207,8 @@ describe('PageSettings', () => {
         fireEvent.click(within(positionGroup).getByRole('button', { name: 'Top' }));
         expect(settingsMock.settingSetters['presentation-position']).toHaveBeenCalledWith('top');
 
-        expect(screen.getByText('Presentation chord colour: #C0C0C0')).toBeInTheDocument();
+        expect(screen.getByText('Presentation chord colour')).toBeInTheDocument();
+        expect(screen.getByText('Presentation chord colour').closest('button')).not.toHaveTextContent('#');
         fireEvent.click(screen.getByRole('button', { name: 'Presentation chord colour' }));
         fireEvent.click(screen.getByTestId('color-swatch-FF0000'));
         expect(settingsMock.settingSetters['presentation-chord-color']).toHaveBeenCalledWith('#FF0000');

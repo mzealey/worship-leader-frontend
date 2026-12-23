@@ -69,9 +69,7 @@ export function ChordColorPicker({ color, onChange, label }: ChordColorPickerPro
                 aria-controls={open ? 'chord-color-grid' : undefined}
                 aria-label={display_label}
             >
-                <span>
-                    {display_label}: {color}
-                </span>
+                <span>{display_label}</span>
                 <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} />
             </ButtonBase>
             <Popover

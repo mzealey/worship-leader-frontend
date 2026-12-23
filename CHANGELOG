@@ -1,5 +1,6 @@
 10.2.1 - 22/12/2026
 - Add presentation settings for chords, separate verses, vertical position and chord colour
+- Fix presentation chord line spacing
 - Fix side-by-side related songs sometimes not appearing
 - Add view options to the settings page
 - Export and import sets and favourites as JSON
