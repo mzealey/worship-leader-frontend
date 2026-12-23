@@ -286,10 +286,6 @@ msgstr "Buradan çap edildi: https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Bütün dillər"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Yükləmək istədiyiniz bir və ya bir neçə mahnı verilənlər bazasını seçin"
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

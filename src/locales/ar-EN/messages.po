@@ -286,10 +286,6 @@ msgstr "mṭbwʿ mn https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "kl ạllgẖạt"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "yrjạ ạkẖtyạr qạʿdẗ byạnạt trạnym wạḥdẗ ạ̉w ạ̉ktẖr trgẖb fy tnzylhạ"
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

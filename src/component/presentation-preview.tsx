@@ -1,13 +1,11 @@
 import { t } from '@lingui/core/macro';
 import { IconButton } from '@mui/material';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { locale_dir, useAppLang } from '../i18n';
 import { useSetting } from '../settings-store';
 import { songxml_to_divs, split_songxml_sections } from '../songxml-util';
 import * as Icon from './icons';
-
-const PRESENTATION_PREVIEW_SONG =
-    '<verse><chord>G</chord>Amazing grace, how <chord>C</chord>sweet the sound<br />That <chord>G</chord>saved a wretch like <chord>D</chord>me</verse>' +
-    '<chorus><chord>G</chord>I once was <chord>C</chord>lost, but <chord>G</chord>now am found<br /><chord>Em</chord>Was blind, but <chord>D</chord>now I <chord>G</chord>see</chorus>';
+import { presentation_preview_song } from './presentation-preview-songs';
 
 function mark_chord_sections(html: string): string {
     return html.replace(/<div class="(verse|chorus|bridge|prechorus)">([\s\S]*?)<\/div>/g, (match, section: string, inner: string) =>
@@ -23,10 +21,12 @@ export function PresentationPreview() {
     const [presentation_chord_color] = useSetting('presentation-chord-color');
     const [chord_font_size] = useSetting('chord-font-size');
     const [section_index, setSectionIndex] = useState(0);
+    const appLang = useAppLang((state) => state.appLang);
 
-    const sections = useMemo(() => split_songxml_sections(PRESENTATION_PREVIEW_SONG), []);
+    const preview = useMemo(() => presentation_preview_song(appLang), [appLang]);
+    const sections = useMemo(() => split_songxml_sections(preview.songxml), [preview.songxml]);
     const active_section_index = sections.length ? Math.min(section_index, sections.length - 1) : 0;
-    const songxml = show_verses_separately && sections.length > 1 ? sections[active_section_index] : PRESENTATION_PREVIEW_SONG;
+    const songxml = show_verses_separately && sections.length > 1 ? sections[active_section_index] : preview.songxml;
     const show_chords = !!(display_chords && show_chords_in_presentation && /<chord>/i.test(songxml));
     const chord_scale = (Number.isFinite(chord_font_size) ? chord_font_size : 100) / 100;
     const preview_html = useMemo(
@@ -36,7 +36,7 @@ export function PresentationPreview() {
 
     useEffect(() => {
         setSectionIndex(0);
-    }, [show_verses_separately]);
+    }, [show_verses_separately, preview.songxml]);
 
     return (
         <div className="presentation-preview" data-testid="presentation-preview">
@@ -51,6 +51,8 @@ export function PresentationPreview() {
                     ]
                         .filter(Boolean)
                         .join(' ')}
+                    lang={preview.lang}
+                    dir={locale_dir(preview.lang)}
                     style={{ '--chord-font-scale': chord_scale } as CSSProperties}
                     dangerouslySetInnerHTML={{ __html: preview_html }}
                 />

@@ -1,76 +1,17 @@
-// @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
 
-describe('splash.es5', function () {
-    beforeEach(() => {
-        vi.resetModules();
-        vi.clearAllMocks();
+describe('splash screen', () => {
+    const html = readFileSync('index.html', 'utf-8');
+    const splash = html.match(/<div id="load-splash-screen">[\s\S]*?<!-- play-1\.js/)?.[0] ?? '';
 
-        document.body.innerHTML = '<div id="splash-text"></div>';
+    it('shows only the logo on the splash screen', () => {
+        expect(splash).toContain('<svg');
+        expect(splash).not.toContain('splash-text');
+        expect(splash).not.toContain('Worship Leader');
     });
 
-    afterEach(() => {
-        vi.resetModules();
-        document.body.innerHTML = '';
-    });
-
-    it('updates splash text with localized content', async function () {
-        vi.doMock('../src/langdetect.es5', () => ({
-            get_app_languages: () => ['en', 'fr'],
-        }));
-
-        vi.doMock('../langpack/worship-leader.json', () => ({
-            default: { en: 'Loading...', fr: 'Chargement...' },
-        }));
-
-        await import('../src/splash.es5');
-
-        const elem = document.getElementById('splash-text');
-        expect(elem?.innerHTML).toBe('Loading...');
-    });
-
-    it('falls back to next language if first not available', async function () {
-        vi.doMock('../src/langdetect.es5', () => ({
-            get_app_languages: () => ['fr', 'en'],
-        }));
-
-        vi.doMock('../langpack/worship-leader.json', () => ({
-            default: { en: 'Loading...', fr: 'Chargement...' },
-        }));
-
-        await import('../src/splash.es5');
-
-        const elem = document.getElementById('splash-text');
-        expect(elem?.innerHTML).toBe('Chargement...');
-    });
-
-    it('does nothing if splash-text element does not exist', async function () {
-        document.body.innerHTML = '';
-
-        vi.doMock('../src/langdetect.es5', () => ({
-            get_app_languages: () => ['en'],
-        }));
-
-        vi.doMock('../langpack/worship-leader.json', () => ({
-            default: { en: 'Loading...' },
-        }));
-
-        // Should not throw
-        await expect(import('../src/splash.es5')).resolves.toBeDefined();
-    });
-
-    it('does nothing if no matching language found', async function () {
-        vi.doMock('../src/langdetect.es5', () => ({
-            get_app_languages: () => ['xx'],
-        }));
-
-        vi.doMock('../langpack/worship-leader.json', () => ({
-            default: {},
-        }));
-
-        await import('../src/splash.es5');
-
-        const elem = document.getElementById('splash-text');
-        expect(elem?.innerHTML).toBe('');
+    it('does not load the localized splash text script', () => {
+        expect(html).not.toContain('splash.es5');
     });
 });

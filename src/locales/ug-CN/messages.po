@@ -286,10 +286,6 @@ msgstr "https://worshipleaderapp.com دىن بېسىلغان"
 msgid "All Languages"
 msgstr "ھەممە تىللار"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "چۈشۈرمەكچى بولغان بىر ياكى كۆپرەك ناخشا ساندانلىرىنى تاللاڭ"
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

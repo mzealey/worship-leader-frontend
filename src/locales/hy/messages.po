@@ -286,10 +286,6 @@ msgstr "Տպագրված է https://worshipleaderapp.com կայքից"
 msgid "All Languages"
 msgstr "Բոլոր լեզուները"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Խնդրում ենք ընտրել մեկ կամ ավելի երգերի տվյալների բազաներ, որոնք ցանկանում եք ներբեռնել"
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

@@ -286,10 +286,6 @@ msgstr "https://worshipleaderapp.com 'дан басълдъ"
 msgid "All Languages"
 msgstr "Тюм Диллер"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Лютфен индирмек истедииниз бир вея даха фазла илахи веритабанъ сечиниз."
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

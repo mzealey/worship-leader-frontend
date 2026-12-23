@@ -286,10 +286,6 @@ msgstr "Разпечатано от https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Всички езици"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Моля, избери една или повече бази данни с песни, които искаш да свалиш."
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

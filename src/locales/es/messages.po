@@ -286,10 +286,6 @@ msgstr "Impreso desde https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Todos los Idiomas"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Por favor, selecciona una o más bases de datos de canciones que quieres descargar"
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

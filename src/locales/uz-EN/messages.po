@@ -286,10 +286,6 @@ msgstr "https://worshipleaderapp.com dan chop etilgan"
 msgid "All Languages"
 msgstr "Hamma tillar"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Iltimos, yuklab olishni xohlagan bir yoki bir nechta qo'shiq ma'lumotlar bazasini tanlang"
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

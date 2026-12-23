@@ -286,10 +286,6 @@ msgstr "Nyomtatva innen: https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Összes nyelv"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Válassz ki egy vagy több daladatbázist, amit le szeretnél tölteni."
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

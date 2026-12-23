@@ -286,10 +286,6 @@ msgstr "https://worshipleaderapp.com에서 인쇄함"
 msgid "All Languages"
 msgstr "모든 언어"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "다운로드할 찬양 데이터베이스를 하나 이상 선택하세요"
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

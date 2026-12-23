@@ -6,6 +6,11 @@
         width: auto;
     }
 
+    body[dir='rtl'] & .app-topbar.topbar-with-sidebar {
+        left: 0;
+        right: 320px;
+    }
+
     @media only print {
         display: none;
     }

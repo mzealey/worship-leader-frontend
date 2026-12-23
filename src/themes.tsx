@@ -95,27 +95,32 @@ const dark_palette: PaletteOptions = {
     },
 };
 
-export const theme = createTheme({
-    cssVariables: {
-        colorSchemeSelector: '[data-theme="%s"]',
-        cssVarPrefix: 'mui',
-    },
-    colorSchemes: {
-        light: { palette: light_palette },
-        dark: { palette: dark_palette },
-    },
-    typography: {
-        fontFamily: '"Poppins", "Roboto", "Helvetica", "Arial", sans-serif',
-        fontSize: 12,
-        button: {
-            textTransform: 'none',
+export function create_app_theme(direction: 'ltr' | 'rtl' = 'ltr') {
+    return createTheme({
+        direction,
+        cssVariables: {
+            colorSchemeSelector: '[data-theme="%s"]',
+            cssVarPrefix: 'mui',
         },
-    },
-    shadows: disable_shadows,
-    mixins: {
-        toolbar: {
-            height: 44,
-            overflowY: 'hidden',
+        colorSchemes: {
+            light: { palette: light_palette },
+            dark: { palette: dark_palette },
         },
-    },
-});
+        typography: {
+            fontFamily: '"Poppins", "Roboto", "Helvetica", "Arial", sans-serif',
+            fontSize: 12,
+            button: {
+                textTransform: 'none',
+            },
+        },
+        shadows: disable_shadows,
+        mixins: {
+            toolbar: {
+                height: 44,
+                overflowY: 'hidden',
+            },
+        },
+    });
+}
+
+export const theme = create_app_theme();

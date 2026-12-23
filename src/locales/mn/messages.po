@@ -286,10 +286,6 @@ msgstr "https://worshipleaderapp.com-аас хэвлэв"
 msgid "All Languages"
 msgstr "Бүх хэл"
 
-#: src/page/db-langs.tsx
-msgid "Please select one or more song databases that you wish to download"
-msgstr "Татаж авахыг хүсч буй нэг буюу түүнээс дээш дууны санг сонгоно уу."
-
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/dialog-set-delete.tsx

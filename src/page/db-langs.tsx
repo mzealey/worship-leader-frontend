@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Alert, Button, CircularProgress, LinearProgress, List, ListItem, ListSubheader, TextField, Typography } from '@mui/material';
+import { Alert, Button, CircularProgress, LinearProgress, List, ListItem, ListSubheader, TextField } from '@mui/material';
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { AppDialog } from '../component/app-dialog';
 import { ThinPage } from '../component/basic';
@@ -119,10 +119,6 @@ const DbLanguageSelectorInner = ({
 
     return (
         <div className="db-langs-selector">
-            <Typography component="p" variant="inherit" sx={{ margin: '1em 0' }}>
-                {t`Please select one or more song databases that you wish to download`}
-            </Typography>
-
             <List dense>
                 <ListSubheader disableSticky>{t`Top languages in your area`}</ListSubheader>
                 <LanguageSelectorGroup entries={topLangs} selectedLangs={selectedLangs} onChange={updateSelectedLangs} />

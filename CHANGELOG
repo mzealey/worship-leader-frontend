@@ -1,4 +1,8 @@
 10.2.1 - 22/12/2026
+- Fix RTL layout and MUI control borders, icons and alignment
+- Use the most popular chorded song in each UI language for the presentation preview
+- Show only the logo on the splash screen
+- Remove the redundant language download instructions
 - Add presentation settings for chords, separate verses, vertical position and chord colour
 - Add a live presentation preview to settings and limit position to top or middle
 - Move display lyrics and side-by-side options into view options

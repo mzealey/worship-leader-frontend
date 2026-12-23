@@ -1,8 +1,9 @@
 import { CssBaseline, ThemeProvider, useColorScheme } from '@mui/material';
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
+import { locale_dir, useAppLang } from '../i18n';
 import { useSetting } from '../settings-store';
-import { theme } from '../themes';
+import { create_app_theme } from '../themes';
 
 type ThemeSection = 'Base' | 'Top' | 'Bottom' | 'Inverted';
 
@@ -42,6 +43,10 @@ interface ThemeAppProps {
 }
 
 export const ThemeApp = ({ children }: ThemeAppProps) => {
+    const appLang = useAppLang((state) => state.appLang);
+    const direction = locale_dir(appLang);
+    const theme = useMemo(() => create_app_theme(direction), [direction]);
+
     return (
         <ThemeProvider theme={theme} defaultMode="system" storageManager={null}>
             <CssBaseline />

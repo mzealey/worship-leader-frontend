@@ -4,4 +4,213 @@ body[dir='rtl'] {
         text-align: right;
         direction: rtl;
     }
+
+    // MUI v9 button icons still use physical margin-left/right values.
+    .MuiButton-root {
+        .MuiButton-startIcon {
+            margin-left: 8px;
+            margin-right: -4px;
+        }
+
+        .MuiButton-endIcon {
+            margin-left: -4px;
+            margin-right: 8px;
+        }
+
+        &.MuiButton-sizeSmall {
+            .MuiButton-startIcon {
+                margin-right: -2px;
+            }
+
+            .MuiButton-endIcon {
+                margin-left: -2px;
+            }
+        }
+    }
+
+    // Mirror MUI horizontal ToggleButtonGroup borders and radii.
+    .MuiToggleButtonGroup-root.MuiToggleButtonGroup-horizontal {
+        .MuiToggleButtonGroup-firstButton,
+        .MuiToggleButtonGroup-middleButton {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .MuiToggleButtonGroup-lastButton,
+        .MuiToggleButtonGroup-middleButton {
+            margin-left: 0;
+            margin-right: -1px;
+            border-left: 1px solid var(--mui-palette-divider);
+            border-right-color: transparent;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .MuiToggleButtonGroup-firstButton {
+            border-top-right-radius: var(--mui-shape-borderRadius);
+            border-bottom-right-radius: var(--mui-shape-borderRadius);
+        }
+
+        .MuiToggleButtonGroup-lastButton {
+            border-top-left-radius: var(--mui-shape-borderRadius);
+            border-bottom-left-radius: var(--mui-shape-borderRadius);
+        }
+
+        .MuiToggleButtonGroup-lastButton.Mui-disabled,
+        .MuiToggleButtonGroup-middleButton.Mui-disabled {
+            border-right-color: transparent;
+            border-left-color: var(--mui-palette-action-disabledBackground);
+        }
+
+        .MuiToggleButtonGroup-grouped.Mui-selected + .MuiToggleButtonGroup-grouped.Mui-selected {
+            border-right: 0;
+            margin-right: 0;
+        }
+    }
+
+    // Mirror MUI horizontal ButtonGroup radii, borders and margins.
+    .MuiButtonGroup-root.MuiButtonGroup-horizontal {
+        .MuiButtonGroup-firstButton,
+        .MuiButtonGroup-middleButton {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .MuiButtonGroup-lastButton,
+        .MuiButtonGroup-middleButton {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .MuiButtonGroup-firstButton {
+            border-top-right-radius: var(--mui-shape-borderRadius);
+            border-bottom-right-radius: var(--mui-shape-borderRadius);
+        }
+
+        .MuiButtonGroup-lastButton {
+            border-top-left-radius: var(--mui-shape-borderRadius);
+            border-bottom-left-radius: var(--mui-shape-borderRadius);
+        }
+    }
+
+    .MuiButtonGroup-root.MuiButtonGroup-outlined.MuiButtonGroup-horizontal {
+        .MuiButtonGroup-firstButton,
+        .MuiButtonGroup-middleButton {
+            border-right-color: currentColor;
+            border-left-color: transparent;
+
+            @media (hover: hover) {
+                &:hover {
+                    border-left-color: currentColor;
+                }
+            }
+        }
+
+        .MuiButtonGroup-lastButton,
+        .MuiButtonGroup-middleButton {
+            margin-left: 0;
+            margin-right: -1px;
+        }
+    }
+
+    .MuiButtonGroup-root.MuiButtonGroup-contained.MuiButtonGroup-horizontal {
+        .MuiButtonGroup-firstButton,
+        .MuiButtonGroup-middleButton {
+            border-left: 1px solid var(--mui-palette-grey-400);
+            border-right: none;
+        }
+    }
+
+    .theme-bottom .MuiButtonGroup-root .MuiButtonGroup-groupedContainedPrimary {
+        border-left: none !important;
+        border-right: none !important;
+    }
+
+    // Form labels with labelPlacement="start": keep the gap between the
+    // label (on the right in RTL) and the control (on the left).
+    .MuiFormControlLabel-root.MuiFormControlLabel-labelPlacementStart .MuiFormControlLabel-label,
+    .settings-label .MuiFormControlLabel-label,
+    .view-options-label .MuiFormControlLabel-label {
+        margin-right: 0;
+        margin-left: 12px;
+    }
+
+    // Mirror MUI Switch thumb and track.
+    .MuiSwitch-switchBase {
+        left: auto;
+        right: 0;
+
+        &.Mui-checked {
+            transform: translateX(-20px);
+        }
+    }
+
+    .MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked {
+        transform: translateX(-16px);
+    }
+
+    // Mirror NativeSelect's arrow and padding.
+    .MuiNativeSelect-select {
+        padding-right: 0 !important;
+        padding-left: calc(var(--_caret, 24px) + var(--_endAdornment, 0px)) !important;
+    }
+
+    .MuiNativeSelect-icon {
+        right: auto;
+        left: 0;
+    }
+
+    .MuiNativeSelect-iconFilled,
+    .MuiNativeSelect-iconOutlined {
+        left: 7px;
+    }
+
+    .MuiSelect-icon {
+        right: auto;
+        left: 7px;
+    }
+
+    // Top bar menu button moves to the left in RTL.
+    .topbar {
+        .app-topbar {
+            .topbar-toolbar.has-menu {
+                margin-right: 0;
+                margin-left: 50px;
+            }
+
+            .topbar-menu {
+                right: auto;
+                left: 0;
+            }
+        }
+    }
+
+    .songinfo-side-panel {
+        .sidebar-header-toggle {
+            &.two-line {
+                float: left;
+            }
+
+            &.one-line {
+                float: right;
+            }
+        }
+    }
+
+    .dialog-close {
+        margin-left: 0;
+        margin-right: 16px;
+    }
+
+    .song-list-item {
+        .song-list-children {
+            margin-left: 0;
+            margin-right: 8px;
+        }
+
+        .song-list-secondary {
+            padding-left: 0;
+            padding-right: 8px;
+        }
+    }
 }

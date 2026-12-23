@@ -5,11 +5,34 @@ import { renderWithProviders } from '../helpers/render';
 
 let PresentationPreview: typeof import('../../src/component/presentation-preview').PresentationPreview;
 let settings: Record<string, unknown>;
+let currentLang = 'en';
+
+function createI18nMockForLang(getLang: () => string) {
+    const base = createI18nMock();
+    const getState = () => ({ appLang: getLang(), setLanguage: vi.fn() });
+    return {
+        ...base,
+        useAppLang: Object.assign(
+            (selector?: (state: { appLang: string; setLanguage: () => void }) => unknown) => {
+                const state = getState();
+                return selector ? selector(state) : state;
+            },
+            { getState },
+        ),
+    };
+}
+
+function preview_text(): string {
+    const clone = document.querySelector('.songxml')!.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('.chord').forEach((chord) => chord.remove());
+    return (clone.textContent ?? '').replace(/\u200d/g, '');
+}
 
 describe('PresentationPreview', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        currentLang = 'en';
         settings = {
             'display-chords': true,
             'show-chords-in-presentation': true,
@@ -19,7 +42,7 @@ describe('PresentationPreview', () => {
             'chord-font-size': 100,
         };
 
-        vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('../../src/i18n', () => createI18nMockForLang(() => currentLang));
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (key: string) => [settings[key], vi.fn()],
         }));
@@ -32,19 +55,37 @@ describe('PresentationPreview', () => {
         PresentationPreview = mod.PresentationPreview;
     });
 
-    it('shows the sample song with chords in the presentation chord colour', () => {
+    it('shows the localized sample song with chords in the presentation chord colour', () => {
         renderWithProviders(<PresentationPreview />);
 
-        const preview = screen.getByTestId('presentation-preview').textContent ?? '';
-        expect(preview).toContain('Amazing grace, how');
-        expect(preview).toContain('sweet the sound');
-        expect(preview).toContain('I once was');
-        expect(preview).toContain('lost, but');
+        const preview = preview_text();
+        expect(preview).toContain('O come all ye faithful');
+        expect(preview).toContain('come let us adore Him');
         const chords = document.querySelectorAll('.chord');
         expect(chords.length).toBeGreaterThan(0);
         expect(chords[0].getAttribute('style')).toContain('color: #C0C0C0');
         expect(document.querySelector('.songxml')).toHaveClass('showchords', 'presentation-show-chords');
         expect((document.querySelector('.songxml') as HTMLElement).style.getPropertyValue('--chord-font-scale')).toBe('1');
+        expect(document.querySelector('.songxml')).toHaveAttribute('lang', 'en');
+        expect(document.querySelector('.songxml')).toHaveAttribute('dir', 'ltr');
+    });
+
+    it('uses the selected UI language song and script direction', () => {
+        currentLang = 'ug-CN';
+        renderWithProviders(<PresentationPreview />);
+
+        expect(preview_text()).toContain('زۇلمەتتىن يول ئاچقان بىرسى بار');
+        expect(document.querySelector('.songxml')).toHaveAttribute('lang', 'ug-CN');
+        expect(document.querySelector('.songxml')).toHaveAttribute('dir', 'rtl');
+    });
+
+    it('falls back to English for an unknown locale', () => {
+        currentLang = 'not-a-locale';
+        renderWithProviders(<PresentationPreview />);
+
+        expect(preview_text()).toContain('O come all ye faithful');
+        expect(document.querySelector('.songxml')).toHaveAttribute('lang', 'en');
+        expect(document.querySelector('.songxml')).toHaveAttribute('dir', 'ltr');
     });
 
     it('hides chords when presentation chords are disabled', () => {
@@ -62,21 +103,20 @@ describe('PresentationPreview', () => {
 
         settings['show-verses-separately'] = true;
         renderWithProviders(<PresentationPreview />);
-        expect(screen.getByTestId('presentation-preview').textContent).toContain('Amazing grace, how');
-        expect(screen.getByTestId('presentation-preview').textContent).toContain('sweet the sound');
-        expect(screen.getByTestId('presentation-preview').textContent).not.toContain('lost, but');
+        expect(preview_text()).toContain('O come all ye faithful');
+        expect(preview_text()).toContain('joyful and triumphant');
+        expect(preview_text()).not.toContain('come let us adore Him');
         expect(screen.getByText('1 / 2')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled();
 
         fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-        expect(screen.getByTestId('presentation-preview').textContent).not.toContain('Amazing grace');
-        expect(screen.getByTestId('presentation-preview').textContent).toContain('lost, but');
-        expect(screen.getByTestId('presentation-preview').textContent).toContain('now am found');
+        expect(preview_text()).not.toContain('O come all ye faithful');
+        expect(preview_text()).toContain('come let us adore Him');
         expect(screen.getByText('2 / 2')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
 
         fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
-        expect(screen.getByTestId('presentation-preview').textContent).toContain('Amazing grace, how');
+        expect(preview_text()).toContain('O come all ye faithful');
     });
 
     it('applies the selected vertical position and chord font scale', () => {
