@@ -270,8 +270,14 @@ export const PageSettings = () => {
                                 className="settings-control"
                                 aria-label={t`App mode`}
                             >
-                                <ToggleButton value="worship">{t`Worship Leader`}</ToggleButton>
-                                <ToggleButton value="player">{t`Player`}</ToggleButton>
+                                <ToggleButton value="worship">
+                                    <Icon.CoPresent className="settings-mode-icon" />
+                                    {t`Worship Leader`}
+                                </ToggleButton>
+                                <ToggleButton value="player">
+                                    <Icon.Headphones className="settings-mode-icon" />
+                                    {t`Player`}
+                                </ToggleButton>
                             </ToggleButtonGroup>
                         </div>
 

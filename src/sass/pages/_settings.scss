@@ -60,10 +60,41 @@
     .settings-field .MuiToggleButton-root {
         flex: 1;
         min-width: 0;
+        gap: 4px;
         font-size: 12px;
+        font-weight: 500;
         line-height: 1.3;
         padding: 4px 6px;
         text-align: center;
+        color: var(--mui-palette-text-primary);
+        background-color: transparent;
+        border-color: var(--mui-palette-divider);
+        transition:
+            background-color 0.2s,
+            color 0.2s,
+            border-color 0.2s;
+
+        &:hover {
+            background-color: var(--mui-palette-action-hover);
+        }
+
+        &.Mui-selected,
+        &.Mui-selected:hover {
+            background-color: var(--mui-palette-primary-main);
+            color: var(--mui-palette-primary-contrastText);
+            border-color: var(--mui-palette-primary-main);
+            font-weight: 600;
+        }
+
+        &.Mui-selected .settings-db-option-detail {
+            color: inherit;
+            opacity: 0.85;
+        }
+    }
+
+    .settings-field .settings-mode-icon {
+        font-size: 15px;
+        flex: 0 0 auto;
     }
 
     .settings-db-option {

@@ -383,13 +383,23 @@ describe('PageSettings', () => {
 
         const appSection = screen.getByRole('heading', { name: 'App' }).closest('section')!;
         const modeGroup = within(appSection).getByRole('group', { name: 'App mode' });
-        expect(within(modeGroup).getByRole('button', { name: 'Worship Leader' })).toHaveAttribute('aria-pressed', 'true');
-        expect(within(modeGroup).getByRole('button', { name: 'Player' })).toHaveAttribute('aria-pressed', 'false');
+        const worshipBtn = within(modeGroup).getByRole('button', { name: 'Worship Leader' });
+        const playerBtn = within(modeGroup).getByRole('button', { name: 'Player' });
+        expect(worshipBtn).toHaveAttribute('aria-pressed', 'true');
+        expect(playerBtn).toHaveAttribute('aria-pressed', 'false');
+
+        const worshipIcon = worshipBtn.querySelector('.settings-mode-icon');
+        const playerIcon = playerBtn.querySelector('.settings-mode-icon');
+        expect(worshipIcon).toHaveAttribute('aria-hidden', 'true');
+        expect(playerIcon).toHaveAttribute('aria-hidden', 'true');
+        expect(worshipIcon?.querySelector('path')?.getAttribute('d')).toBeTruthy();
+        expect(playerIcon?.querySelector('path')?.getAttribute('d')).toBeTruthy();
+        expect(worshipIcon?.querySelector('path')?.getAttribute('d')).not.toBe(playerIcon?.querySelector('path')?.getAttribute('d'));
 
         const labels = [...appSection.querySelectorAll('.settings-field-label, .settings-label')].map((el) => el.textContent);
         expect(labels[0]).toBe('App mode');
 
-        fireEvent.click(within(modeGroup).getByRole('button', { name: 'Player' }));
+        fireEvent.click(playerBtn);
         expect(settingsMock.settingSetters['app-mode']).toHaveBeenCalledWith('player');
     });
 

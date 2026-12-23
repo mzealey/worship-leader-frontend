@@ -22,6 +22,7 @@ export { default as Clear } from '@mui/icons-material/Clear';
 export { default as BlankScreen, default as Close } from '@mui/icons-material/Close';
 export { default as Download } from '@mui/icons-material/CloudDownload';
 export { default as Upload } from '@mui/icons-material/CloudUpload';
+export { default as CoPresent } from '@mui/icons-material/CoPresent';
 export { default as Delete } from '@mui/icons-material/Delete';
 export { default as Drag } from '@mui/icons-material/DragIndicator';
 export { default as EditSong, default as Rename } from '@mui/icons-material/Edit';
@@ -30,6 +31,7 @@ export { default as ExitPresent, default as ExitSet } from '@mui/icons-material/
 export { default as ExpandLess } from '@mui/icons-material/ExpandLess';
 export { default as Copy } from '@mui/icons-material/FileCopy';
 export { default as PresentFullScreen } from '@mui/icons-material/Fullscreen';
+export { default as Headphones } from '@mui/icons-material/Headphones';
 export { default as Details } from '@mui/icons-material/Info';
 export { default as Link } from '@mui/icons-material/Link';
 export { default as Tag } from '@mui/icons-material/LocalOffer';
