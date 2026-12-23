@@ -594,6 +594,10 @@ msgstr "Үзүүлэх төхөөрөмж сонгох"
 msgid "Initializing..."
 msgstr "Ачааллаж байна..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Үзүүлэх аккордын өнгө"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Бүх багц болон дуртай дуугаа өөр төхөөрөмж дээр импортлох боломжтой файл болгон татаж аваарай."
@@ -695,6 +699,10 @@ msgstr "Бусад хэл"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Тэмдэглэгээ"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Байршил"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Хажуугийн цэсийг харуулах"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Дунд"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Энэ монитор"
 msgid "Update Songs"
 msgstr "Дуунуудыг шинэчлэх"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Дээд"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Дууг оруулж чадсангүй - интернэтэд холбогдсон уу?"
@@ -1124,6 +1140,10 @@ msgstr "Нэр, хэллэг эсвэл дууны дугаараар хайх"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Хөгжмийн зэмсэг"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Доод"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -24,6 +24,7 @@ let sideBySide = false;
 let observeCopyright = false;
 let showChordsInPresentation = false;
 let showVersesSeparately = false;
+let presentationPosition: 'top' | 'middle' | 'bottom' = 'middle';
 let canDoWorker = true;
 let isRtl = false;
 let isVertical = false;
@@ -75,6 +76,7 @@ async function loadOther() {
     observeCopyright = false;
     showChordsInPresentation = false;
     showVersesSeparately = false;
+    presentationPosition = 'middle';
     canDoWorker = true;
     isRtl = false;
     isVertical = false;
@@ -104,6 +106,7 @@ async function loadOther() {
             if (key === 'observe-copyright') return [observeCopyright, vi.fn()];
             if (key === 'show-chords-in-presentation') return [showChordsInPresentation, vi.fn()];
             if (key === 'show-verses-separately') return [showVersesSeparately, vi.fn()];
+            if (key === 'presentation-position') return [presentationPosition, vi.fn()];
             return [false, vi.fn()];
         },
     }));
@@ -538,6 +541,17 @@ describe('songinfo-other extended', () => {
             showChordsInPresentation = true;
             renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
             expect(screen.getByTestId('songxml')).toHaveAttribute('data-no-chords', '0');
+        });
+
+        it('applies the selected vertical position in presentation only', () => {
+            presentationPosition = 'bottom';
+            const presentation = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            expect(presentation.container.querySelector('.presentation-area')).toHaveClass('presentation-position-bottom');
+            expect(presentation.container.querySelector('.presentation-song-content')).toBeInTheDocument();
+            presentation.unmount();
+
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+            expect(document.querySelector('.presentation-area')).not.toHaveClass('presentation-position-bottom');
         });
 
         it('shows verses separately in presentation and navigates between them', () => {

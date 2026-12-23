@@ -594,6 +594,10 @@ msgstr "Sunum cihazını seçin"
 msgid "Initializing..."
 msgstr "Başlatılıyor..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Sunum akor rengi"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Tüm listelerinizi ve favori ilahilerinizi başka bir cihazda içe aktarılabilecek bir dosya olarak indirin."
@@ -695,6 +699,10 @@ msgstr "Diğer diller"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Etiketler"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Konum"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Kenar Çubuğunu Göster"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Orta"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Bu ekran"
 msgid "Update Songs"
 msgstr "İlahileri Güncelle"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Üst"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "İlahiniz gönderilemedi - internete bağlı mısınız?"
@@ -1124,6 +1140,10 @@ msgstr "Başlık, ifade veya ilahi numarası ile arayın."
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Enstrüman"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Alt"
 
 #: src/i18n/messages.ts
 msgid "La"

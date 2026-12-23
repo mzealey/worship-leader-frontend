@@ -594,6 +594,10 @@ msgstr "Amûreke pêşkêşkirinê hilbijêre"
 msgid "Initializing..."
 msgstr "Tê destpêkirin..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Renga kordan a pêşkêşkirinê"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Hemû koman û bijareyên xwe wekî dosyeyekê ku dikare li amûrekî din were importkirin daxe."
@@ -695,6 +699,10 @@ msgstr "Zimanên din"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Nîşanan"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Cîh"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Rexstûnê Xuya Bike"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Navber"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Ev ekran"
 msgid "Update Songs"
 msgstr "Lavijan Nûjen Bike"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Jor"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Lavija te nayê şandin - tu bi înternetê ve girêdayî yî?"
@@ -1124,6 +1140,10 @@ msgstr "Li gorî sernav, hevok an hejmara lavijê bigere"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Amûra muzîkê"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Jêr"
 
 #: src/i18n/messages.ts
 msgid "La"

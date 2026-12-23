@@ -252,7 +252,7 @@ export const SongPageSidebar = ({ active_song_id }: { active_song_id: number }) 
     );
 };
 
-const MouseHider: React.FC<{ children: React.ReactNode }> = ({ children }: { children: React.ReactNode }) => {
+const MouseHider: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className }) => {
     const [hide_mouse, setHideMouse] = useState(false);
     const last_mouse_move = useRef<number>(0);
 
@@ -278,7 +278,7 @@ const MouseHider: React.FC<{ children: React.ReactNode }> = ({ children }: { chi
 
     // TODO: make this apply to songxml too ?
     return (
-        <div style={{ cursor: hide_mouse ? 'none !important' : '' }} onMouseMove={on_mouse_move}>
+        <div className={className} style={{ cursor: hide_mouse ? 'none !important' : '' }} onMouseMove={on_mouse_move}>
             {children}
         </div>
     );
@@ -316,6 +316,7 @@ export const SongsDisplay = ({
     const [observe_copyright] = useSetting('observe-copyright');
     const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
     const [show_verses_separately] = useSetting('show-verses-separately');
+    const [presentation_position] = useSetting('presentation-position');
     const [sec_id, setSecId] = useState<number | undefined>(undefined);
     const [sec_song, setSecSong] = useState<Song | null>(null);
     const [prefer_score, setPreferScore] = useState<number>(0);
@@ -458,9 +459,16 @@ export const SongsDisplay = ({
 
                             {song ? <SongTopInfoSection song={song} /> : null}
 
-                            <div className={clsx('presentation-area', in_presentation && 'presentation-screen')} ref={set_presentation_area}>
+                            <div
+                                className={clsx(
+                                    'presentation-area',
+                                    in_presentation && 'presentation-screen',
+                                    in_presentation && `presentation-position-${presentation_position}`,
+                                )}
+                                ref={set_presentation_area}
+                            >
                                 {in_presentation ? (
-                                    <MouseHider>
+                                    <MouseHider className="presentation-screen-wrapper">
                                         <div className="presentation-screen">
                                             <PresentationMover
                                                 set_switcher={set_switcher}
@@ -475,7 +483,7 @@ export const SongsDisplay = ({
                                                 }
                                             />
 
-                                            {primary_song_display}
+                                            <div className="presentation-song-content">{primary_song_display}</div>
                                         </div>
                                     </MouseHider>
                                 ) : (

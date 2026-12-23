@@ -45,11 +45,13 @@ const PREDEFINED_COLORS = [
 interface ChordColorPickerProps {
     color: string;
     onChange: (color: string) => void;
+    label?: string;
 }
 
-export function ChordColorPicker({ color, onChange }: ChordColorPickerProps) {
+export function ChordColorPicker({ color, onChange, label }: ChordColorPickerProps) {
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const open = !!anchorEl;
+    const display_label = label ?? t`Chord colour`;
 
     const handleSelectColor = (newColor: string) => {
         onChange('#' + newColor);
@@ -65,10 +67,10 @@ export function ChordColorPicker({ color, onChange }: ChordColorPickerProps) {
                 aria-expanded={open}
                 aria-haspopup="true"
                 aria-controls={open ? 'chord-color-grid' : undefined}
-                aria-label={t`Chord colour`}
+                aria-label={display_label}
             >
                 <span>
-                    {t`Chord colour`}: {color}
+                    {display_label}: {color}
                 </span>
                 <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} />
             </ButtonBase>
@@ -83,7 +85,7 @@ export function ChordColorPicker({ color, onChange }: ChordColorPickerProps) {
                     paper: { id: 'chord-color-grid' },
                 }}
             >
-                <Box className="chord-color-grid" role="group" aria-label={t`Chord colour`}>
+                <Box className="chord-color-grid" role="group" aria-label={display_label}>
                     {PREDEFINED_COLORS.map((c) => (
                         <ButtonBase
                             type="button"

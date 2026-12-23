@@ -111,6 +111,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const [setting_zoom] = useSetting('song-zoom');
     const [chord_font_size] = useSetting('chord-font-size');
     const [chord_color] = useSetting('chord-color');
+    const [presentation_chord_color] = useSetting('presentation-chord-color');
     const [use_h_notation] = useSetting('use-h-notation');
     const [use_solfege] = useSetting('use-solfege');
     const [observe_copyright] = useSetting('observe-copyright');
@@ -200,12 +201,13 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
             content = $('<b>').text(t`Unfortunately, due to copyright reasons this song cannot be displayed`);
             show_chords = false;
         } else */
-        contentStr = songxml_to_divs(contentStr, !showChordsVal, chord_color);
+        const active_chord_color = in_presentation ? presentation_chord_color : chord_color;
+        contentStr = songxml_to_divs(contentStr, !showChordsVal, active_chord_color);
 
         setContent(contentStr);
         setShowChords(showChordsVal);
         setIsRtl(is_rtl(contentStr.replace(/<[^>]+>/g, '')));
-    }, [song, no_chords, display_chords, chord_color]);
+    }, [song, no_chords, display_chords, in_presentation, presentation_chord_color, chord_color]);
 
     const closeChordPopup = useCallback(() => {
         lastChordCloseRef.current = null;

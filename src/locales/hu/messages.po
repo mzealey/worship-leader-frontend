@@ -594,6 +594,10 @@ msgstr "Válassz megjelenítő eszközt"
 msgid "Initializing..."
 msgstr "Inicializálás..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Akkord színe a vetítésben"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Töltsd le az összes Set-ed és kedvenced egyetlen fájlként, amelyet egy másik eszközön importálhatsz."
@@ -695,6 +699,10 @@ msgstr "Egyéb nyelvek"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Címkék"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Pozíció"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Oldalsáv megjelenítése"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Középen"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Ez a megjelenítő"
 msgid "Update Songs"
 msgstr "Dalok frissítése"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Fent"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Nem sikerült a dalt beküldeni – csatlakoztál az internethez?"
@@ -1124,6 +1140,10 @@ msgstr "Keresés cím, kifejezés vagy dalszám alapján"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Hangszer"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Lent"
 
 #: src/i18n/messages.ts
 msgid "La"

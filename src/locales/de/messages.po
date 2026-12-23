@@ -594,6 +594,10 @@ msgstr "Wählen Sie ein Präsentationsgerät"
 msgid "Initializing..."
 msgstr "Initialisierung..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Akkordfarbe der Präsentation"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Laden Sie alle Ihre Sets und Favoriten als Datei herunter, die auf einem anderen Gerät importiert werden kann."
@@ -695,6 +699,10 @@ msgstr "Andere Sprachen"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Tags"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Position"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Sidebar zeigen"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Mitte"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Dieser Monitor"
 msgid "Update Songs"
 msgstr "Songs aktualisieren"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Oben"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Der Song konnte nicht eingereicht werden – sind Sie mit dem Internet verbunden?"
@@ -1124,6 +1140,10 @@ msgstr "Suchen nach Titel, Textstelle oder Songnummer"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Instrument"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Unten"
 
 #: src/i18n/messages.ts
 msgid "La"

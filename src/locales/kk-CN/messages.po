@@ -594,6 +594,10 @@ msgstr "كورسەتىلىم قۇرعىسىن تاڭداۋ"
 msgid "Initializing..."
 msgstr "باپتاندىرىپ جاتىر..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "كورسەتىلىمدەگى اككورتتاردىڭ ٴتۇسى"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "بارلىق جيناقتارىڭىز مەن تاڭداۋلىلارىڭىزدى باسقا قۇرعىدا ەكىرۋگە بولاتىن فايل رەتىندە جۇكتەڭىز."
@@ -695,6 +699,10 @@ msgstr "باسقا تىلدەر"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "تەگتەر"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "ورنى"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "بۇيىر تاقشاسىن كورسەتۋ"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "ورتا"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "بۇل مونيتور"
 msgid "Update Songs"
 msgstr "اندەردى جاڭارتۋ"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "جوعارى"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "ٴاندى جىبەرۋ مۇمكىن بولمادى - ينترنەتكە قوسىلعان با؟"
@@ -1124,6 +1140,10 @@ msgstr "ٴاننىڭ اتاۋى، سۆز تىركەسى نەمەسە نومىر�
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "اسپاپ"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "تومەن"
 
 #: src/i18n/messages.ts
 msgid "La"

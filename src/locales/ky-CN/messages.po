@@ -594,6 +594,10 @@ msgstr "كۅرسۅتۉۉ ۉچۉن تۉزمۅكتۉ تانداڭىز"
 msgid "Initializing..."
 msgstr "العاچقى داياردوو..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "كۅرسۅتۉۉدۅگۉ اققورددوردۇن تۉسۉ"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "باردىق جىيناقتارىڭىزدى جانا تاندالمالارىڭىزنى باشقا تۉزمۅكتۅ ىمپورت قىلسا بولوت فايل رەتىندە جۉكتۅپ الىڭىز."
@@ -695,6 +699,10 @@ msgstr "باشقا تىلدەر"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "بەلگىلەر"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "ورۇن"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "قاپتالداعى پانەلدى كۅرسۅتۉۉ"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "id"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "ورتوسۇ"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "بۇل مونئتور"
 msgid "Update Songs"
 msgstr "ىرلاردى جاڭىرتۇۇ"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "جوعورۇ"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "ىرىڭىزدى جىبەرە البادىق. ىنتەرنەتكە بايلانىشىڭىز باربى؟"
@@ -1124,6 +1140,10 @@ msgstr "ىردىن اتى، سۅزدۅرۉ جە نومەرى بويۇنچا ىز
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "اسپاپ"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "تۅمۅن"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -68,6 +68,8 @@ export interface Settings {
     'use-solfege': boolean;
     lang?: string;
     poweron: boolean;
+    'presentation-chord-color': string;
+    'presentation-position': 'top' | 'middle' | 'bottom';
     sidebyside: boolean;
     theme: 'light' | 'dark' | '';
 }
@@ -87,6 +89,8 @@ const default_settings: Settings = {
     'use-h-notation': undefined,
     'use-solfege': false,
     poweron: false,
+    'presentation-chord-color': '#C0C0C0',
+    'presentation-position': 'middle',
     sidebyside: false,
     theme: '',
 };
@@ -205,7 +209,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 3,
+            version: 4,
             migrate: (persistedState: unknown) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;

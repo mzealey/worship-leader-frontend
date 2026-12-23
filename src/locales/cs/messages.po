@@ -594,6 +594,10 @@ msgstr "Vyberte zařízení pro prezentaci"
 msgid "Initializing..."
 msgstr "Inicializace..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Barva akordů v prezentaci"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Stáhněte všechny své sestavy a oblíbené jako soubor, který lze importovat na jiném zařízení."
@@ -695,6 +699,10 @@ msgstr "Další jazyky"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Štítky"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Pozice"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Zobrazit postranní panel"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Střed"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Tento monitor"
 msgid "Update Songs"
 msgstr "Aktualizovat písně"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Nahoru"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Nepodařilo se odeslat vaši píseň – jste připojeni k internetu?"
@@ -1124,6 +1140,10 @@ msgstr "Hledat podle názvu, fráze nebo čísla písně"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Nástroj"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Dolů"
 
 #: src/i18n/messages.ts
 msgid "La"

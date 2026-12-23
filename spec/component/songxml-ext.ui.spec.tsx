@@ -42,6 +42,8 @@ async function loadDisplay() {
         'show-fingering': true,
         'song-zoom': 140,
         'chord-color': '#ff0000',
+        'presentation-chord-color': '#ffff00',
+        'chord-font-size': 100,
         'observe-copyright': false,
         'use-h-notation': false,
         'use-solfege': false,
@@ -274,6 +276,17 @@ describe('SongXMLDisplay extended', () => {
         renderWithProviders(<SongXMLDisplay song={{ ...baseSong, songxml: '<verse>Hello</verse>' }} />);
         expect(songxmlToDivs).toHaveBeenCalledWith('<verse>Hello</verse>', true, '#ff0000');
         expect(formatHtmlChords).not.toHaveBeenCalled();
+    });
+
+    it('uses the presentation chord colour only in presentation', () => {
+        settings['presentation-chord-color'] = '#00ff00';
+        const presentation = renderWithProviders(<SongXMLDisplay song={baseSong} in_presentation />);
+        expect(songxmlToDivs).toHaveBeenLastCalledWith(expect.any(String), false, '#00ff00');
+        presentation.unmount();
+
+        songxmlToDivs.mockClear();
+        renderWithProviders(<SongXMLDisplay song={baseSong} />);
+        expect(songxmlToDivs).toHaveBeenLastCalledWith(expect.any(String), false, '#ff0000');
     });
 
     it('handles a missing song', () => {

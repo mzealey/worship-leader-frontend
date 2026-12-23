@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { ImageButton, ThinPage } from '../component/basic';
+import { ChordColorPicker } from '../component/chord-color-picker';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
 import { SongViewOptionsContent } from '../component/song-view-options';
@@ -169,6 +170,8 @@ export const PageSettings = () => {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
     const [display_lyrics] = useSetting('display-lyrics');
     const [theme, setTheme] = useSetting('theme');
+    const [presentationChordColor, setPresentationChordColor] = useSetting('presentation-chord-color');
+    const [presentationPosition, setPresentationPosition] = useSetting('presentation-position');
     const [dbType, setDbType] = useState<string>('');
     const [nextUpdateTs, setNextUpdateTs] = useState<number | null>(null);
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
@@ -288,6 +291,26 @@ export const PageSettings = () => {
                         <div className="settings-list">
                             <SettingSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
                             <SettingSwitch setting="show-verses-separately" label={t`Show verses separately`} />
+                            <div className="settings-field">
+                                <span className="settings-field-label">{t`Position`}</span>
+                                <ToggleButtonGroup
+                                    exclusive
+                                    size="small"
+                                    value={presentationPosition}
+                                    onChange={(_e, value) => {
+                                        if (value !== null) setPresentationPosition(value as Settings['presentation-position']);
+                                    }}
+                                    className="settings-control"
+                                    aria-label={t`Position`}
+                                >
+                                    <ToggleButton value="top">{t`Top`}</ToggleButton>
+                                    <ToggleButton value="middle">{t`Middle`}</ToggleButton>
+                                    <ToggleButton value="bottom">{t`Bottom`}</ToggleButton>
+                                </ToggleButtonGroup>
+                            </div>
+                            <div className="settings-field">
+                                <ChordColorPicker color={presentationChordColor} onChange={setPresentationChordColor} label={t`Presentation chord colour`} />
+                            </div>
                         </div>
                     </SettingsSection>
 

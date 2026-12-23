@@ -97,6 +97,28 @@ describe('presentor screen', () => {
         expect(postMessage).toHaveBeenCalledWith(JSON.stringify({ width: 10000, height: 500 }), '*');
     });
 
+    it('marks chord sections for presentation line spacing and updates vertical position', async () => {
+        vi.useFakeTimers();
+        Object.defineProperty(window, 'top', { configurable: true, value: {} });
+        Object.defineProperty(window, 'parent', { configurable: true, value: { postMessage: vi.fn() } });
+        await loadPresentor();
+
+        window.dispatchEvent(
+            new MessageEvent('message', {
+                data: JSON.stringify({
+                    html: '<div class="verse"><span class="chord"></span>Words</div><div class="chorus">No chords</div><div class="bridge"><span class="chord"></span></div>',
+                    position: 'bottom',
+                }),
+            }),
+        );
+
+        expect(document.querySelector('.verse')!.classList.contains('has-chords')).toBe(true);
+        expect(document.querySelector('.chorus')!.classList.contains('has-chords')).toBe(false);
+        expect(document.querySelector('.bridge')!.classList.contains('has-chords')).toBe(true);
+        expect(document.documentElement.classList.contains('presentation-position-bottom')).toBe(true);
+        expect(document.documentElement.classList.contains('presentation-position-middle')).toBe(false);
+    });
+
     it('uses window.opener messaging when opened as a presentation window', async () => {
         vi.useFakeTimers();
         const opener = { postMessage: vi.fn() };

@@ -26,8 +26,10 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [blanked, setBlanked] = useState<boolean>(false);
     const [show_verses_separately] = useSetting('show-verses-separately');
     const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
+    const [presentation_chord_color] = useSetting('presentation-chord-color');
+    const [chord_font_size] = useSetting('chord-font-size');
+    const [presentation_position] = useSetting('presentation-position');
     const [display_chords] = useSetting('display-chords');
-    const [chord_color] = useSetting('chord-color');
     const [section_index, setSectionIndex] = useState<number>(0);
 
     const sections = useMemo(() => (song && show_verses_separately ? split_songxml_sections(song.songxml) : []), [song, show_verses_separately]);
@@ -167,14 +169,16 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
 
         let html = '';
         if (!blanked) {
-            const content = songxml_to_divs(songxml, !show_chords, chord_color);
-            html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}">${content}</div>`;
+            const content = songxml_to_divs(songxml, !show_chords, presentation_chord_color);
+            const chord_scale = (Number.isFinite(chord_font_size) ? chord_font_size : 100) / 100;
+            html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}" style="--chord-font-scale: ${chord_scale}">${content}</div>`;
         }
         sendMessageAllDisplays({
             scrollX: 0,
             scrollY: 0,
             html,
             showChords: show_chords,
+            position: presentation_position,
             vertical: isVertical(),
             zoom: zoom,
         });
@@ -185,7 +189,19 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             containerRef.current.scrollLeft = 0;
         }
         updatePresentationViewSize();
-    }, [song, songxml, blanked, show_chords, chord_color, zoom, isVertical, sendMessageAllDisplays, updatePresentationViewSize]);
+    }, [
+        song,
+        songxml,
+        blanked,
+        show_chords,
+        presentation_chord_color,
+        chord_font_size,
+        presentation_position,
+        zoom,
+        isVertical,
+        sendMessageAllDisplays,
+        updatePresentationViewSize,
+    ]);
 
     const setIframe = useCallback(
         (e: HTMLIFrameElement | null) => {

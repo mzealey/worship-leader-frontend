@@ -5,12 +5,45 @@
         color: white;
     }
 
-    .presentation:not(.presentation-show-chords) {
+    &:not(.presentation-show-chords) {
         .chord,
         .gapfill,
         .chordsonly {
             display: none !important;
         }
+    }
+
+    // Match the view's chord size percentage relative to the lyrics.
+    .showchords .chord > .chord-inner,
+    &.showchords .chord > .chord-inner {
+        font-size: calc(0.8em * var(--chord-font-scale, 1));
+    }
+
+    &.presentation-position-top #songinfo {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    &.presentation-position-middle #songinfo {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    &.presentation-position-bottom #songinfo {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+    }
+
+    &.presentation-position-top .songxml,
+    &.presentation-position-middle .songxml,
+    &.presentation-position-bottom .songxml {
+        padding-bottom: 0;
     }
 
     .show-score {
@@ -112,5 +145,47 @@ html.presentation-active {
             right: 0;
             bottom: 0;
         }
+    }
+}
+
+.presentation-area.presentation-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    .presentation-screen-wrapper {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .presentation-screen {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .presentation-song-content {
+        flex-shrink: 0;
+    }
+
+    &.presentation-position-top .presentation-song-content {
+        margin-bottom: auto;
+    }
+
+    &.presentation-position-middle .presentation-song-content {
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+
+    &.presentation-position-bottom .presentation-song-content {
+        margin-top: auto;
+    }
+
+    &.presentation-position-top .songxml,
+    &.presentation-position-middle .songxml,
+    &.presentation-position-bottom .songxml {
+        padding-bottom: 0;
     }
 }

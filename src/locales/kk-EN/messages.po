@@ -594,6 +594,10 @@ msgstr "Kórsetilim quralyn tańdańyz"
 msgid "Initializing..."
 msgstr "Inıtsıalızatsııa"
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Kórsetilimdegi akkordtardyń túsi"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Barlyq jınaqtaryńyz men tańdaýlylaryńyzdy basqa qurylǵyda importtatyn faıl retinde júkteńiz."
@@ -695,6 +699,10 @@ msgstr "Basqa tilder"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Tegter"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Orny"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Búıirlik paneldi kórsetý"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Orta"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Osy monıtor"
 msgid "Update Songs"
 msgstr "Ánderdi jańartý"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Joǵary"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Ándi júkteý múmkin emes. Jelige qosylýyńyzdy tekserińiz."
@@ -1124,6 +1140,10 @@ msgstr "Ánniń ataýy, sóz tirkesi nemese nómiri boıynsha izdeý"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Aspap"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Tómen"
 
 #: src/i18n/messages.ts
 msgid "La"

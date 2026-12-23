@@ -594,6 +594,10 @@ msgstr "Сунуджу моду ичин бир екран сечин"
 msgid "Initializing..."
 msgstr "Башлатълъйор..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Сунум акор ренги"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Тюм листелеринизи ве фаворилеринизи башка бир джихазда импорт едилебилен бир дося оларак индирин."
@@ -695,6 +699,10 @@ msgstr "Диер диллер"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Етикетлер"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Позицион"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Ян панели гьостер"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "Код"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Ортада"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Бу екран"
 msgid "Update Songs"
 msgstr "Илахилери Гюнджелле"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Юкаръда"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Илахи йюкленемеди - Интернет балантънъзъ контрол единиз"
@@ -1124,6 +1140,10 @@ msgstr "Башлък, джюмле вея нумара иле арайънъз."
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Енстрюман"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Алтънда"
 
 #: src/i18n/messages.ts
 msgid "La"

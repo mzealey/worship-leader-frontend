@@ -594,6 +594,10 @@ msgstr "اختر جهاز العرض"
 msgid "Initializing..."
 msgstr "جارٍ التهيئة..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "لون كوردات العرض"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "تنزيل جميع مجموعاتك ومفضلاتك كملف يمكن استيراده على جهاز آخر."
@@ -695,6 +699,10 @@ msgstr "لغات أخرى"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "الوسوم"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "الموضع"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "إظهار الشريط الجانبي"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "الوسط"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "هذه الشاشة"
 msgid "Update Songs"
 msgstr "تحديث الترانيم"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "الأعلى"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "تعذر إرسال ترنيمتك - هل أنت متصل بالإنترنت؟"
@@ -1124,6 +1140,10 @@ msgstr "البحث بالعنوان أو العبارة أو رقم الترني
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "الآلة الموسيقية"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "الأسفل"
 
 #: src/i18n/messages.ts
 msgid "La"

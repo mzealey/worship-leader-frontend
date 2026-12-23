@@ -594,6 +594,10 @@ msgstr "Ընտրել ցուցադրման սարքը"
 msgid "Initializing..."
 msgstr "Նախնականացում..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Ակորդների գույնը ներկայացման մեջ"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Ներբեռնեք ձեր բոլոր ցանկերն ու ընտրյալները որպես ֆայլ, որը կարող է ներմուծվել այլ սարքում։"
@@ -695,6 +699,10 @@ msgstr "Այլ լեզուներ"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Պիտակներ"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Դիրք"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Ցույց տալ կողային վահանակը"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Մեջտեղ"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Այս մոնիտորը"
 msgid "Update Songs"
 msgstr "Թարմացնել երգերը"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Վերև"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Չհաջողվեց ուղարկել ձեր երգը։ Միացա՞ծ եք ինտերնետին։"
@@ -1124,6 +1140,10 @@ msgstr "Որոնել ըստ վերնագրի, արտահայտության կա�
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Գործիք"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Ներքև"
 
 #: src/i18n/messages.ts
 msgid "La"

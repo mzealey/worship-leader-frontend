@@ -7,6 +7,8 @@ export function createSettingsStoreMock(overrides: Record<string, unknown> = {})
         'display-chords': true,
         'display-lyrics': true,
         'observe-copyright': true,
+        'presentation-chord-color': '#C0C0C0',
+        'presentation-position': 'middle',
         'show-chord-sheet': false,
         'show-chords-in-presentation': false,
         'show-fingering': true,

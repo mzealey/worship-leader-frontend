@@ -594,6 +594,10 @@ msgstr "ạkẖtr jhạz ạlʿrḍ"
 msgid "Initializing..."
 msgstr "jạriⁿ ạlthyỷẗ..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "lwn ạlkwrdạt fy ạlʿrḍ"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "tnzyl jmyʿ mjmwʿạtk wmfḍlạtk kmlf ymkn ạstyrạdh ʿly̱ jhạz ạ̉kẖr."
@@ -695,6 +699,10 @@ msgstr "lgẖạt ạ̉kẖrạ"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "ạlwswm"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "ạlmwḍʿ"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "ạ̹ẓhạr ạlsẖryṭ ạljạnby"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "ạlwsṭ"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "hdẖh ạlsẖạsẖẗ"
 msgid "Update Songs"
 msgstr "tḥdytẖ ạltrạnym"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "ạlạʿlạ"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "tʿdẖr ạ̹rsạl trnymtk - hl ạ̉nt mtṣl bạlạ̹ntrnt?"
@@ -1124,6 +1140,10 @@ msgstr "ạlbḥtẖ bạlʿnwạn ạ̉w ạlʿbạrẗ ạ̉w rqm ạltrnymẗ
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "ạlạlẗ ạlmwsyqyẗ"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "ạ̉sfl"
 
 #: src/i18n/messages.ts
 msgid "La"

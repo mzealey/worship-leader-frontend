@@ -594,6 +594,10 @@ msgstr "표시 기기 선택"
 msgid "Initializing..."
 msgstr "초기화 중..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "프레젠테이션 코드 색상"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "모든 세트와 즐겨찾기를 다른 기기에서 가져올 수 있는 파일로 다운로드합니다."
@@ -695,6 +699,10 @@ msgstr "기타 언어"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "태그"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "위치"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "사이드바 보기"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "가운데"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "이 모니터"
 msgid "Update Songs"
 msgstr "찬양 업데이트"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "위"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "찬양을 제출할 수 없습니다 - 인터넷에 연결되어 있습니까?"
@@ -1124,6 +1140,10 @@ msgstr "제목, 가사 또는 곡 번호로 검색"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "악기"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "아래"
 
 #: src/i18n/messages.ts
 msgid "La"

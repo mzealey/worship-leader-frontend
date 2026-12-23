@@ -594,6 +594,10 @@ msgstr "Көрсету құрылғысын таңдаңыз"
 msgid "Initializing..."
 msgstr "Инициализациялануда..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "Көрсетілімдегі аккордтардың түсі"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "Барлық жинақтарыңыз бен таңдаулыларыңызды басқа құрылғыда импорттауға болатын файл ретінде жүктеп алыңыз."
@@ -695,6 +699,10 @@ msgstr "Басқа тілдер"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Тегтер"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "Орны"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "Бүйірлік панельді көрсету"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ID"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "Орта"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "Осы монитор"
 msgid "Update Songs"
 msgstr "Әндерді жаңарту"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "Жоғары"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "Әніңізді жіберу мүмкін болмады — интернетке қосылғансыз ба?"
@@ -1124,6 +1140,10 @@ msgstr "Атауы, сөз тіркесі немесе ән нөмірі бой�
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Аспап"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "Төмен"
 
 #: src/i18n/messages.ts
 msgid "La"

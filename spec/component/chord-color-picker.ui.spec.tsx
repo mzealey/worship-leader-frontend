@@ -55,4 +55,11 @@ describe('ChordColorPicker', () => {
         expect(screen.queryByTestId('color-swatch-FF0000')).toBeNull();
         expect(button).toHaveAttribute('aria-expanded', 'false');
     });
+
+    it('supports a custom label', () => {
+        renderWithProviders(<ChordColorPicker color="#C0C0C0" onChange={vi.fn()} label="Presentation chord colour" />);
+
+        const button = screen.getByRole('button', { name: 'Presentation chord colour' });
+        expect(button).toHaveTextContent('Presentation chord colour: #C0C0C0');
+    });
 });

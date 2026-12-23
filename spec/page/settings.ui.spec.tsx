@@ -201,6 +201,16 @@ describe('PageSettings', () => {
 
         fireEvent.click(showVerses);
         expect(settingsMock.settingSetters['show-verses-separately']).toHaveBeenCalledWith(true);
+
+        const positionGroup = screen.getByRole('group', { name: 'Position' });
+        expect(within(positionGroup).getByRole('button', { name: 'Middle' })).toHaveAttribute('aria-pressed', 'true');
+        fireEvent.click(within(positionGroup).getByRole('button', { name: 'Top' }));
+        expect(settingsMock.settingSetters['presentation-position']).toHaveBeenCalledWith('top');
+
+        expect(screen.getByText('Presentation chord colour: #C0C0C0')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Presentation chord colour' }));
+        fireEvent.click(screen.getByTestId('color-swatch-FF0000'));
+        expect(settingsMock.settingSetters['presentation-chord-color']).toHaveBeenCalledWith('#FF0000');
     });
 
     it('renders and updates song view options', () => {

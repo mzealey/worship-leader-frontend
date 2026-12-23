@@ -594,6 +594,10 @@ msgstr "آموورَكَه پِشكِشكْرْنِه هْلبْژِرَه"
 msgid "Initializing..."
 msgstr "دَست پِه كْرْن..."
 
+#: src/page/settings.tsx
+msgid "Presentation chord colour"
+msgstr "رَنگا كوردان ل پِشكِشكْرْنێ"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your sets and favourites as a file which can be imported on another device."
 msgstr "هَموو كومان أوو بْژارَیێن خوَه وەك دوسیَه‌یِهك داخَه كۇ لْ ئامێرَكِه دی دْشێت ئیمپۆرت بْبِت."
@@ -695,6 +699,10 @@ msgstr "زْمانێن دی"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "نیشانان"
+
+#: src/page/settings.tsx
+msgid "Position"
+msgstr "شوین"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -821,6 +829,10 @@ msgstr "رَخستوونِه خۇیا بْكَه"
 #: src/songbook-viewer.ts
 msgid "ID"
 msgstr "ئایدی"
+
+#: src/page/settings.tsx
+msgid "Middle"
+msgstr "ناڤبهر"
 
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
@@ -994,6 +1006,10 @@ msgstr "أڤ أكران"
 msgid "Update Songs"
 msgstr "لاڤْژان سَروَخت بْكَه"
 
+#: src/page/settings.tsx
+msgid "Top"
+msgstr "ژور"
+
 #: src/page/edit.tsx
 msgid "Could not submit your song - are you connected to the internet?"
 msgstr "لاڤْژا تَه نایِه شاندْن - تۇ بْه إينتَرنِتِه ڤَه گْرِدایي یَه؟"
@@ -1124,6 +1140,10 @@ msgstr "لْه گوري سَرناڤ، هَڤوك آن هَژمارا لاڤْژ
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "آموورا مووزیكێ"
+
+#: src/page/settings.tsx
+msgid "Bottom"
+msgstr "ژێر"
 
 #: src/i18n/messages.ts
 msgid "La"

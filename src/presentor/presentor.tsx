@@ -5,6 +5,7 @@ interface PresentationMessage {
     vertical?: boolean;
     html?: string;
     showChords?: boolean;
+    position?: 'top' | 'middle' | 'bottom';
     zoom?: string | number;
     scrollX?: number;
     scrollY?: number;
@@ -44,7 +45,12 @@ interface NavigatorPresentation {
 // Either way we don't have any libraries loaded here.
 function set_html(html: string): void {
     const elem = document.getElementById('songxml');
-    if (elem) elem.innerHTML = html;
+    if (!elem) return;
+
+    elem.innerHTML = html;
+    elem.querySelectorAll('.bridge, .chorus, .verse, .prechorus').forEach((section) => {
+        if (section.querySelector('.chord')) section.classList.add('has-chords');
+    });
 }
 
 let is_vertical = false;
@@ -53,6 +59,12 @@ function handle_message_common(data: PresentationMessage): void {
     if (songxml && 'showChords' in data) {
         songxml.classList.toggle('showchords', !!data.showChords);
         document.documentElement.classList.toggle('presentation-show-chords', !!data.showChords);
+    }
+
+    if (data.position) {
+        for (const position of ['top', 'middle', 'bottom'] as const) {
+            document.documentElement.classList.toggle(`presentation-position-${position}`, data.position === position);
+        }
     }
 
     if (songxml && 'vertical' in data) {
