@@ -306,10 +306,6 @@ msgstr "Тюм {0} чевирийи гьостер"
 msgid "Song Number"
 msgstr "Илахи Нумарасъ"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Яңа җыр"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com 'дан басълдъ"

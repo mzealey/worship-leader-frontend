@@ -51,6 +51,7 @@ const update_splash_progress = (progress: number) => {
     if (!elem) return;
     const clamped = Math.max(0, Math.min(1, progress));
     const percent = Math.round(clamped * 100);
+    elem.querySelector<HTMLElement>('.splash-progress-wrap')?.classList.add('active');
     const label = elem.querySelector<HTMLElement>('.splash-percent');
     if (label) label.textContent = `${percent}%`;
     const bar = elem.querySelector<HTMLElement>('.splash-progress > span');

@@ -306,10 +306,6 @@ msgstr "Afficher toutes les {0} traductions"
 msgid "Song Number"
 msgstr "Numéro de chant"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Nouvelle chanson"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "Imprimé à partir de https://worshipleaderapp.com"

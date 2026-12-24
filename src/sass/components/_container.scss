@@ -148,18 +148,6 @@
                 color var(--app-transition-fast);
         }
 
-        .bottom-tab-label {
-            font-size: 9px;
-            font-weight: 650;
-            line-height: 1.1;
-            letter-spacing: 0;
-            padding-inline: 2px;
-            max-width: 100%;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
         &::before {
             content: '';
             position: absolute;

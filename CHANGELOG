@@ -1,6 +1,8 @@
 10.2.1 - 22/12/2026
+- Remove text labels from the mobile bottom navigation so it only shows the bigger icons
+- Pad Player row play buttons away from the card edge and highlight them with a filled circle
 - Fix mobile dialogs such as the native app prompt being blocked by the bottom navigation bar
-- Show the loading percentage on the launch screen and while switching database type
+- Show the loading percentage only while a foreground database reload reports progress, including switching database type
 - Hide internal recording quality labels in Player mode and only link or play translations that are available there
 - Disable browser overscroll and put set reorder drag handles on the left without hover highlights
 - Enlarge the bottom navigation icons

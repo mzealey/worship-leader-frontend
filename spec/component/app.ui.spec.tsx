@@ -154,10 +154,10 @@ describe('App', () => {
         });
     });
 
-    it('shows the database loading percentage on the splash screen', async () => {
+    it('shows the loading percentage on the splash screen only once a foreground database reload reports progress', async () => {
         const splash = document.createElement('div');
         splash.id = 'load-splash-screen';
-        splash.innerHTML = '<div class="splash-progress"><span></span></div><div class="splash-percent">0%</div>';
+        splash.innerHTML = '<div class="splash-progress-wrap"><div class="splash-progress"><span></span></div><div class="splash-percent"></div></div>';
         document.body.appendChild(splash);
         populateDb.mockImplementationOnce((_background: boolean, on_progress: (progress: number) => void) => {
             on_progress(0.37);
@@ -166,7 +166,9 @@ describe('App', () => {
 
         render(<App />);
 
-        await waitFor(() => expect(splash.querySelector('.splash-percent')).toHaveTextContent('37%'));
+        const progress = splash.querySelector('.splash-progress-wrap')!;
+        await waitFor(() => expect(progress).toHaveClass('active'));
+        expect(splash.querySelector('.splash-percent')).toHaveTextContent('37%');
         expect(splash.querySelector<HTMLElement>('.splash-progress > span')!.style.width).toBe('37%');
         splash.remove();
     });

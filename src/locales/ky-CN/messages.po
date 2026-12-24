@@ -306,10 +306,6 @@ msgstr "باردىق {0} قوتورمونۇ كۅرسۅتۉۉ"
 msgid "Song Number"
 msgstr "ىردىن نومەرى"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "جاڭى ىر"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com سايتىنان باسىپ چىعارىلدى"

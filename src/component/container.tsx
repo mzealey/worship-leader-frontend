@@ -62,20 +62,14 @@ interface BottomButtonProps {
     icon: ComponentType<SvgIconProps>;
     scaleSize?: number;
     title?: string;
-    label?: string;
 }
 
-function BottomButton({ to, onClick, icon: ThisIcon, scaleSize = 1, title, label }: BottomButtonProps) {
+function BottomButton({ to, onClick, icon: ThisIcon, scaleSize = 1, title }: BottomButtonProps) {
     const location = useLocation();
     const isActive = !!to && (location.pathname == to || (to === '/set-list' && location.pathname.startsWith('/set-view/')));
     const style = { '--icon-scale': scaleSize } as React.CSSProperties;
     const className = clsx('bottom-button', isActive && 'active');
-    const content = (
-        <>
-            <ThisIcon className="bottom-icon" />
-            {label ? <span className="bottom-tab-label">{label}</span> : null}
-        </>
-    );
+    const content = <ThisIcon className="bottom-icon" />;
 
     if (onClick) {
         return (
@@ -190,20 +184,15 @@ export function PagesContainer({ children }: PagesContainerProps) {
                     <nav className="mobile-bottom-nav" aria-label={t`Main navigation`}>
                         <Theme section="Bottom">
                             <div className="mobile-bottom-buttons">
-                                <BottomButton to="/set-list" title={t`Set List`} label={t`Set List`} icon={Icon.Set} />
-                                <BottomButton to="/tuner" title={t`Tuner`} label={t`Tuner`} icon={Icon.Tuner} />
-                                <BottomButton to="/" title={t`Home`} label={t`Home`} scaleSize={1.25} icon={Icon.Logo} />
+                                <BottomButton to="/set-list" title={t`Set List`} icon={Icon.Set} />
+                                <BottomButton to="/tuner" title={t`Tuner`} icon={Icon.Tuner} />
+                                <BottomButton to="/" title={t`Home`} scaleSize={1.25} icon={Icon.Logo} />
                                 {lastButtonHandler ? (
-                                    <BottomButton
-                                        to={lastButtonHandler.to}
-                                        title={lastButtonHandler.title()}
-                                        label={lastButtonHandler.title()}
-                                        icon={lastButtonHandler.icon}
-                                    />
+                                    <BottomButton to={lastButtonHandler.to} title={lastButtonHandler.title()} icon={lastButtonHandler.icon} />
                                 ) : (
-                                    <BottomButton onClick={open_new_song_dialog} title={t`Submit New Song`} label={t`New Song`} icon={Icon.NewSong} />
+                                    <BottomButton onClick={open_new_song_dialog} title={t`Submit New Song`} icon={Icon.NewSong} />
                                 )}
-                                <BottomButton to="/settings" title={t`Settings`} label={t`Settings`} icon={Icon.Settings} />
+                                <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
                             </div>
                         </Theme>
                     </nav>

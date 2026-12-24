@@ -306,10 +306,6 @@ msgstr "ʿrḍ jmyʿ ạltrjmạt ({0})"
 msgid "Song Number"
 msgstr "rqm ạltrnymẗ"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Ughniya jadida"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "mṭbwʿ mn https://worshipleaderapp.com"

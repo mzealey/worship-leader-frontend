@@ -24,7 +24,7 @@ describe('splash screen', () => {
         expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]*splash-eq span\s*\{\s*animation:\s*none;/);
     });
 
-    it('bursts musical symbols outward from the logo and shows a loading percentage', () => {
+    it('bursts musical symbols outward from the logo and hides the loading percentage until a database reload reports progress', () => {
         expect(splash).toContain('splash-symbols');
         expect(splash).toContain('♪');
         expect(splash).toContain('♫');
@@ -32,9 +32,12 @@ describe('splash screen', () => {
         expect(splash).toContain('♯');
         expect(html).toContain('@keyframes splash-symbol-burst');
         expect(html).toContain('--splash-symbol-angle');
+        expect(splash).toContain('splash-progress-wrap');
         expect(splash).toContain('splash-progress');
         expect(splash).toContain('splash-percent');
-        expect(splash).toContain('0%');
+        expect(splash).not.toContain('0%');
+        expect(html).toMatch(/\.splash-progress-wrap\s*\{[^}]*visibility:\s*hidden/);
+        expect(html).toMatch(/\.splash-progress-wrap\.active\s*\{[^}]*visibility:\s*visible/);
         expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]*splash-symbols span[\s\S]*animation:\s*none;/);
     });
 });

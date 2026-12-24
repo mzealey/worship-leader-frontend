@@ -306,10 +306,6 @@ msgstr "Покажи всички {0} превода"
 msgid "Song Number"
 msgstr "Номер на песен"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Нова песен"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "Разпечатано от https://worshipleaderapp.com"

@@ -306,10 +306,6 @@ msgstr "Hemû {0} wergeran nîşan bide"
 msgid "Song Number"
 msgstr "Hejmara Lavijê"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Straneke nû"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "ji https://worshipleaderapp.com hatiye çap kirin"

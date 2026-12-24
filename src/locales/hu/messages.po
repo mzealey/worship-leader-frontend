@@ -306,10 +306,6 @@ msgstr "Összes {0} fordítás megjelenítése"
 msgid "Song Number"
 msgstr "Dal száma szerint"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Új ének"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "Nyomtatva innen: https://worshipleaderapp.com"

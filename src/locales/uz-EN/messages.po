@@ -306,10 +306,6 @@ msgstr "Barcha {0} ta tarjimani ko'rsatish"
 msgid "Song Number"
 msgstr "Qo'shiq raqami"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Yangi qo'shiq"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com dan chop etilgan"

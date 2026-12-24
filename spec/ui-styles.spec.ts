@@ -155,6 +155,18 @@ describe('shared UI styles', () => {
         );
     });
 
+    it('pads Player row play buttons away from the edge and highlights them with a circle', () => {
+        const css = compile_scss('src/sass/index.scss');
+        const actions = css.match(/\.song-list-item \.song-list-secondary\.player-song-actions\s*\{[^}]*\}/)?.[0] ?? '';
+        const play = css.match(/\.song-list-item \.song-list-secondary\.player-song-actions \.player-play-btn\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(actions).toMatch(/padding-inline-end:\s*12px/);
+        expect(play).toMatch(/width:\s*36px/);
+        expect(play).toMatch(/height:\s*36px/);
+        expect(play).toMatch(/border-radius:\s*50%/);
+        expect(play).toMatch(/background-color:\s*var\(--mui-palette-primary-main\)/);
+    });
+
     it('gives tag chips and theme options clearer vertical spacing', () => {
         const css = compile_scss('src/sass/index.scss');
 

@@ -306,10 +306,6 @@ msgstr "번역 {0}개 모두 보기"
 msgid "Song Number"
 msgstr "곡 번호"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "새 노래"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com에서 인쇄함"

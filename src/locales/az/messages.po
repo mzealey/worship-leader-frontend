@@ -306,10 +306,6 @@ msgstr "Bütün {0} tərcüməni göstər"
 msgid "Song Number"
 msgstr "Mahnın nömrəsi"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Yeni mahnı"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "Buradan çap edildi: https://worshipleaderapp.com"

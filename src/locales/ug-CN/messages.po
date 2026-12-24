@@ -306,10 +306,6 @@ msgstr "{0} تەرجىمىنىڭ ھەممىسىنى كۆرسىتىش"
 msgid "Song Number"
 msgstr "ناخشا نومۇرى"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "يېڭى ناخشا"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com دىن بېسىلغان"

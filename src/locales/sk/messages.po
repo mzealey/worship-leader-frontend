@@ -306,10 +306,6 @@ msgstr "Zobraziť všetky preklady ({0})"
 msgid "Song Number"
 msgstr "Číslo piesne"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Nová pieseň"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "Vytlačené z https://worshipleaderapp.com"

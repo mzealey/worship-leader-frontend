@@ -306,10 +306,6 @@ msgstr "Бүтүн {0} тəрҹүмəни ҝөстəр"
 msgid "Song Number"
 msgstr "Маһнын нөмрəси"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Новая песня"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "Чапланды бурадан https://worshipleaderapp.com"

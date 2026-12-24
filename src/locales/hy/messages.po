@@ -306,10 +306,6 @@ msgstr "Ցույց տալ բոլոր {0} թարգմանությունները"
 msgid "Song Number"
 msgstr "Երգի համար"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Նոր երգ"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "Տպագրված է https://worshipleaderapp.com կայքից"

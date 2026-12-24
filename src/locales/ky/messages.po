@@ -306,10 +306,6 @@ msgstr "Бардык {0} котормону көрсөтүү"
 msgid "Song Number"
 msgstr "Ырдын номери"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Жаңы ыр"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com сайтынан басып чыгарылды"

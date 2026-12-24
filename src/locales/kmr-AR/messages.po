@@ -306,10 +306,6 @@ msgstr "هَموو {0} وَرگَرانان نیشان بْدَه"
 msgid "Song Number"
 msgstr "هَژمارا لاڤْژِه"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "سترانەکێ نوێ"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "ژْه https://worshipleaderapp.com هاتْیَه چاپ كْرْن"

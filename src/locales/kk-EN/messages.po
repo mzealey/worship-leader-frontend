@@ -306,10 +306,6 @@ msgstr "Barlyq {0} aýdarmany kórsetý"
 msgid "Song Number"
 msgstr "Ánniń nómiri"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "Jańa än"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com saytynan basyp shyǵarý"

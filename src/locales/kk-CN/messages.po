@@ -306,10 +306,6 @@ msgstr "بارلىق {0} اۋدارمانى كورسەتۋ"
 msgid "Song Number"
 msgstr "ٴان نومىرى"
 
-#: src/component/container.tsx
-msgid "New Song"
-msgstr "جاڭا ءان"
-
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com سايتىنان باسىلعان"
