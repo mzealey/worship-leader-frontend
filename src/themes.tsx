@@ -130,6 +130,35 @@ const hymnal: SchemeTokens = {
     },
 };
 
+// Legacy: the flat jQuery Mobile-era look - charcoal bars, white panels,
+// thin grey borders and the classic #3388cc blue accent.
+const legacy: SchemeTokens = {
+    mode: 'light',
+    background: {
+        default: '#F9F9F9',
+        paper: '#FFFFFF',
+        topbar: '#1D1D1D',
+        grey: '#F6F6F6',
+        stripe: 'rgba(0, 0, 0, 0.02)',
+        stripe_active: 'rgba(51, 136, 204, 0.12)',
+        gradient: 'linear-gradient(180deg, #333333 0%, #1D1D1D 100%)',
+    },
+    primary: { main: '#3388CC', light: '#E6F2FA', dark: '#226BA6', contrastText: '#FFFFFF' },
+    secondary: { main: '#333333', light: '#EDEDED', dark: '#1F1F1F', contrastText: '#FFFFFF' },
+    success: { main: '#2E8B57', contrastText: '#FFFFFF' },
+    warning: { main: '#A96528', contrastText: '#FFFFFF' },
+    error: { main: '#AA0000', contrastText: '#FFFFFF' },
+    info: { main: '#3388CC', contrastText: '#FFFFFF' },
+    text: { primary: '#333333', highlight: '#000000', secondary: '#777777', link: '#3388CC' },
+    border: { main: '#CCCCCC' },
+    divider: '#DDDDDD',
+    audio: { track: '#FFFFFF', trackBg: '#777777', trackBuffered: '#AAAAAA', trackBuffering: '#DDDDDD' },
+    searchChip: {
+        album: { background: '#FADBD8', border: '#C7A8A5', hover: '#E1C2BF' },
+        source: { background: '#D1F2EB', border: '#9EBFB8', hover: '#B8D9D2' },
+    },
+};
+
 // Midnight: deep blue-black surfaces, soft periwinkle light and amber.
 const midnight: SchemeTokens = {
     mode: 'dark',
@@ -196,6 +225,7 @@ export function create_app_theme(direction: 'ltr' | 'rtl' = 'ltr') {
         colorSchemes: {
             light: { palette: palette(daylight) },
             paper: { palette: full_palette(hymnal) },
+            legacy: { palette: full_palette(legacy) },
             dark: { palette: palette(midnight) },
             dusk: { palette: full_palette(vesper) },
         },

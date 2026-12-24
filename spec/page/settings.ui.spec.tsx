@@ -340,7 +340,7 @@ describe('PageSettings', () => {
         expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
     });
 
-    it('offers the extra Hymnal and Vesper colour schemes', () => {
+    it('offers the extra Hymnal, Legacy and Vesper colour schemes', () => {
         renderWithRouter(<PageSettings />);
 
         const group = screen.getByRole('group', { name: 'Theme' });
@@ -348,10 +348,12 @@ describe('PageSettings', () => {
             within(group)
                 .getAllByRole('button')
                 .map((button) => button.textContent),
-        ).toEqual(['Default on device mode', 'Light mode', 'Hymnal', 'Dark mode', 'Vesper']);
+        ).toEqual(['Default on device mode', 'Light mode', 'Hymnal', 'Legacy', 'Dark mode', 'Vesper']);
 
         fireEvent.click(within(group).getByRole('button', { name: 'Hymnal' }));
         expect(settingsMock.settingSetters['theme']).toHaveBeenLastCalledWith('paper');
+        fireEvent.click(within(group).getByRole('button', { name: 'Legacy' }));
+        expect(settingsMock.settingSetters['theme']).toHaveBeenLastCalledWith('legacy');
         fireEvent.click(within(group).getByRole('button', { name: 'Vesper' }));
         expect(settingsMock.settingSetters['theme']).toHaveBeenLastCalledWith('dusk');
     });

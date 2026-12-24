@@ -1,0 +1,645 @@
+// Legacy theme: a visual skin matching the old jQuery Mobile interface - dark
+// charcoal bars, grey/white panels, thin borders, square-ish controls, the
+// #3388cc blue accent and Arial/Roboto typography. Layout and interactions are
+// unchanged.
+
+[data-theme='legacy'] {
+    --app-font-display: Arial, Roboto, sans-serif;
+    --app-radius-xs: 3px;
+    --app-radius-sm: 4px;
+    --app-radius-md: 4px;
+    --app-radius-lg: 5px;
+    --app-radius-xl: 6px;
+    --mui-shape-borderRadius: 4px;
+
+    &,
+    body,
+    button,
+    input,
+    select,
+    textarea,
+    .MuiTypography-root {
+        font-family: Arial, Roboto, sans-serif;
+    }
+
+    // Dark charcoal bars with white text, matching JQM theme B.
+    .desktop-header,
+    .topbar .app-topbar,
+    .mobile-bottom-nav,
+    .db-langs-page .db-langs-page-footer,
+    .mobile-scroller .mobile-scroller-bar {
+        background-color: #1d1d1d;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        color: #fff;
+        border-color: #111;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .pages-container .desktop-header {
+        .desktop-logo,
+        .desktop-logo svg,
+        .desktop-logo .desktop-logo-wordmark {
+            color: #fff;
+        }
+
+        .desktop-nav .top-button {
+            color: #eee;
+            font-weight: 700;
+            border-radius: 4px;
+            letter-spacing: 0;
+
+            .MuiButton-startIcon {
+                opacity: 0.9;
+            }
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.12);
+                color: #fff;
+            }
+
+            &.active {
+                background-color: #3388cc;
+                color: #fff;
+            }
+
+            &.top-button-primary {
+                color: #fff;
+            }
+        }
+    }
+
+    .topbar .app-topbar {
+        .topbar-title {
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .image-button {
+            color: #eee;
+            font-weight: 700;
+            border-radius: 4px;
+            letter-spacing: 0;
+
+            .icon {
+                color: currentColor;
+            }
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.12);
+                color: #fff;
+            }
+
+            &.MuiButton-contained,
+            &.MuiButton-contained:hover {
+                background-color: #333;
+                color: #fff;
+                border: 1px solid #1f1f1f;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .MuiIconButton-root {
+            color: #eee;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.12);
+                color: #fff;
+            }
+        }
+    }
+
+    .mobile-bottom-nav {
+        .bottom-button {
+            color: #aaa;
+            border-radius: 0;
+
+            .bottom-icon {
+                opacity: 0.85;
+            }
+
+            &.active {
+                color: #fff;
+
+                .bottom-icon {
+                    opacity: 1;
+                }
+
+                &::before {
+                    background-color: #3388cc;
+                }
+            }
+        }
+    }
+
+    .db-langs-page .db-langs-page-footer .MuiButton-root {
+        background-color: #3388cc;
+        color: #fff;
+        border: 1px solid #226ba6;
+    }
+
+    .mobile-scroller .mobile-scroller-bar .mobile-scroller-buttons .MuiButton-root {
+        color: #eee;
+        border-radius: 4px;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+
+        &.active {
+            background-color: #3388cc;
+            color: #fff;
+        }
+    }
+
+    // Flat controls with small radii and the classic dark JQM button style.
+    .MuiButton-root {
+        border-radius: 5px;
+        font-weight: 700;
+        letter-spacing: 0;
+        box-shadow: none;
+    }
+
+    .MuiIconButton-root {
+        border-radius: 4px;
+    }
+
+    .MuiToggleButton-root,
+    .settings-page .settings-field .MuiToggleButton-root,
+    .settings-page .settings-theme-group .MuiToggleButton-root,
+    .tuner-page .tuner-instruments .MuiToggleButtonGroup-grouped,
+    .presentation-options-content .settings-field .MuiToggleButton-root {
+        border-radius: 4px !important;
+        letter-spacing: 0;
+        box-shadow: none !important;
+    }
+
+    .MuiButton-contained,
+    .MuiButton-contained.MuiButton-containedPrimary,
+    .MuiButton-contained.MuiButton-containedSecondary {
+        background-color: #333;
+        color: #fff;
+        border: 1px solid #1f1f1f;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+
+        &:hover {
+            background-color: #373737;
+            color: #fff;
+            filter: none;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        &:active {
+            background-color: #404040;
+        }
+
+        &.Mui-disabled {
+            background-color: #ddd;
+            color: #777;
+            border-color: #ccc;
+        }
+    }
+
+    .MuiOutlinedInput-root,
+    .search-area .MuiInputBase-root,
+    .search-filters .filter-select .MuiInputBase-root {
+        border-radius: 4px;
+        box-shadow: none;
+    }
+
+    // Flat cards and panels with thin grey borders.
+    .settings-page .settings-section,
+    .tuner-page .tuner-card,
+    .songinfo-side-panel,
+    .song-display .songs,
+    .set-list-item,
+    .player-songinfo-recordings,
+    .player-songinfo-lyrics,
+    .player-songinfo-translations,
+    .player-songinfo-album-art,
+    .centered-column-page,
+    .search-filters,
+    .chord-sheet,
+    .about-page .about-hero,
+    .about-page .about-section-new,
+    .about-page .about-feature,
+    .about-page .about-feature-access,
+    .about-page .about-hero-mark,
+    .about-page .about-section-badge {
+        border-radius: 4px;
+        box-shadow: none;
+    }
+
+    .settings-page .settings-section,
+    .tuner-page .tuner-card,
+    .songinfo-side-panel,
+    .song-display .songs,
+    .set-list-item,
+    .player-songinfo-recordings,
+    .player-songinfo-lyrics,
+    .player-songinfo-translations,
+    .centered-column-page,
+    .search-filters,
+    .chord-sheet,
+    .about-page .about-hero {
+        border-color: #ccc;
+    }
+
+    .song-list-item {
+        border-color: #ddd;
+        border-radius: 4px;
+        box-shadow: none;
+
+        .MuiListItemButton-root {
+            border-radius: 3px;
+        }
+
+        &:hover {
+            border-color: #aaa;
+            box-shadow: none;
+        }
+    }
+
+    .set-list-item {
+        border-radius: 4px;
+
+        .set-list-link {
+            border-radius: 3px;
+        }
+
+        &:hover {
+            border-color: #aaa;
+            box-shadow: none;
+        }
+    }
+
+    .song-list-item .MuiListItemButton-root.Mui-selected,
+    .song-list-item .MuiListItemButton-root.Mui-selected:hover {
+        background-color: #3388cc !important;
+        color: #fff;
+
+        .MuiListItemText-primary,
+        .MuiListItemText-secondary,
+        .song-flag,
+        .song-list-children,
+        .MuiSvgIcon-root {
+            color: #fff;
+        }
+    }
+
+    // The old sidebar had a dark header/search strip and a grey list area.
+    .songinfo-sidebar {
+        background-color: #f6f6f6;
+        border-color: #ccc;
+
+        > .search-area {
+            background-color: #1d1d1d;
+            border-bottom: 1px solid #111;
+
+            .MuiInputBase-root {
+                background-color: #2a2a2a;
+                border-color: #111;
+                border-radius: 4px;
+                color: #fff;
+                box-shadow: none;
+
+                &:hover {
+                    border-color: #555;
+                }
+
+                &.Mui-focused {
+                    border-color: #3388cc;
+                    box-shadow: 0 0 6px rgba(51, 136, 204, 0.65);
+                }
+
+                input {
+                    color: #fff;
+
+                    &::placeholder {
+                        color: #aaa;
+                    }
+                }
+            }
+
+            .MuiInputAdornment-root,
+            .MuiInputAdornment-positionStart,
+            .MuiIconButton-root {
+                color: #ccc;
+            }
+
+            .MuiIconButton-root:hover {
+                background-color: rgba(255, 255, 255, 0.12);
+                color: #fff;
+            }
+        }
+    }
+
+    .MuiDialog-paper {
+        border-radius: 6px;
+        border-color: #aaa;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .MuiMenu-paper,
+    .MuiPopover-paper {
+        border-radius: 4px;
+        border-color: #aaa;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .MuiBackdrop-root {
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .MuiDrawer-paper.song-view-options-drawer {
+        border-radius: 0;
+
+        @media (max-width: 599.95px) {
+            border-radius: 6px 6px 0 0;
+        }
+    }
+
+    .MuiChip-root {
+        border-radius: 4px;
+    }
+
+    // Old recordings used black players with white controls.
+    .audio-player {
+        background-color: #000;
+        border-color: #000;
+        border-radius: 3px;
+        color: #fff;
+
+        .text {
+            color: #fff;
+        }
+
+        .playBtn {
+            background-color: #000;
+            color: #fff;
+            border-radius: 3px;
+
+            &:hover,
+            &.playing {
+                background-color: #333;
+            }
+        }
+
+        .audio-slider-wrap {
+            .MuiSlider-track {
+                background-color: #fff;
+            }
+
+            .MuiSlider-thumb {
+                color: #fff;
+            }
+        }
+
+        &.sticky {
+            background-color: #000;
+            border-color: #444;
+            border-radius: 3px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+    }
+
+    .player-bar {
+        background-color: #1d1d1d;
+        border-color: #111;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        color: #fff;
+
+        .player-bar-title {
+            color: #fff;
+        }
+
+        .player-bar-subtitle,
+        .player-bar-progress,
+        .player-bar-actions .MuiIconButton-root {
+            color: #ccc;
+        }
+
+        .player-bar-controls .MuiIconButton-root {
+            color: #fff;
+        }
+
+        .player-bar-shuffle.active {
+            color: #3388cc;
+        }
+
+        .player-bar-art-placeholder {
+            background: #333;
+            color: #fff;
+        }
+
+        .player-bar-play,
+        .player-bar-play:hover {
+            background-color: #3388cc;
+            color: #fff !important;
+            box-shadow: none;
+        }
+    }
+
+    .search-area .MuiInputBase-root.Mui-focused,
+    .search-filters .filter-select .MuiInputBase-root.Mui-focused {
+        box-shadow: 0 0 6px rgba(51, 136, 204, 0.65);
+    }
+
+    // Old JQM listviews were flush, edge to edge rows with 1px separators.
+    .list-page {
+        background: #f9f9f9;
+
+        .list-main {
+            max-width: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .list-header {
+            margin-inline: 0;
+            padding: 10px 12px;
+            background-color: #f6f6f6;
+            border-bottom: 1px solid #ddd;
+            box-shadow: none;
+        }
+
+        .list-results {
+            padding-top: 0;
+        }
+
+        .list-results > .MuiList-root {
+            gap: 0;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+        }
+
+        .list-results > .pager {
+            padding: 6px 12px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+    }
+
+    .songinfo-sidebar {
+        .songinfo-sidebar-scroll {
+            padding: 0 0 18px;
+        }
+
+        .songinfo-sidebar-scroll > .pager {
+            padding: 6px 10px;
+        }
+
+        .MuiList-root {
+            gap: 0;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+        }
+    }
+
+    .list-page .list-results .song-list-item,
+    .songinfo-sidebar .song-list-item {
+        margin: 0;
+        border: 0;
+        border-bottom: 1px solid #ddd;
+        border-radius: 0;
+        background-color: #fff;
+        box-shadow: none;
+
+        .MuiListItemButton-root {
+            border-radius: 0;
+        }
+
+        &.stripe,
+        &.stripe:hover {
+            background-color: #fff;
+        }
+
+        &:hover,
+        &:active {
+            border-color: #ddd;
+            background-color: #f9f9f9;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .MuiListItemButton-root.Mui-selected,
+        .MuiListItemButton-root.Mui-selected:hover {
+            border-bottom-color: #3388cc;
+        }
+    }
+
+    .songinfo-sidebar .song-list-item .MuiListItemButton-root.Mui-selected {
+        margin-bottom: -1px;
+        border-bottom: 1px solid #3388cc;
+    }
+
+    .set-list-page,
+    .set-view-page {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .set-list-page {
+        .MuiList-root {
+            gap: 0;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+        }
+
+        .set-list-item {
+            margin-bottom: 0;
+            border: 0;
+            border-bottom: 1px solid #ddd;
+            border-radius: 0;
+            background-color: #fff;
+            box-shadow: none;
+
+            .set-list-link {
+                border-radius: 0;
+            }
+
+            &:hover {
+                border-color: #ddd;
+                background-color: #f9f9f9;
+                box-shadow: none;
+            }
+        }
+
+        .empty-state {
+            border-top: 1px solid #ddd;
+            border-radius: 0;
+        }
+    }
+
+    .set-view-page .sortable-set-list {
+        gap: 0;
+        padding-top: 0;
+
+        .sortable-set-row {
+            align-items: stretch;
+            gap: 0;
+            margin-bottom: 0;
+            border-bottom: 1px solid #ddd;
+            background-color: #fff;
+
+            .set-drag-handle {
+                align-self: center;
+            }
+
+            .song-list-item {
+                margin: 0;
+                border: 0;
+                border-radius: 0;
+                background-color: transparent;
+                box-shadow: none;
+
+                .MuiListItemButton-root {
+                    border-radius: 0;
+                }
+
+                &.stripe,
+                &.stripe:hover,
+                &:hover,
+                &:active {
+                    border-color: transparent;
+                    background-color: #f9f9f9;
+                    box-shadow: none;
+                    transform: none;
+                }
+            }
+
+            .song-list-item .MuiListItemButton-root.Mui-selected,
+            .song-list-item .MuiListItemButton-root.Mui-selected:hover {
+                background-color: #3388cc !important;
+            }
+        }
+
+        .empty-state {
+            border-radius: 0;
+        }
+    }
+
+    .song-display .song-tabs {
+        .MuiTabs-root {
+            border-radius: 4px;
+            background-color: #eee;
+        }
+
+        .MuiTab-root {
+            border-radius: 4px;
+        }
+    }
+
+    .song-display .song-controls-buttons {
+        .MuiFormControlLabel-root,
+        .MuiNativeSelect-root {
+            border-radius: 4px;
+        }
+    }
+}

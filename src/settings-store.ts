@@ -79,7 +79,7 @@ export interface Settings {
     'presentation-chord-color': string;
     'presentation-position': 'top' | 'middle';
     sidebyside: boolean;
-    theme: 'light' | 'dark' | 'paper' | 'dusk' | '';
+    theme: 'light' | 'dark' | 'paper' | 'dusk' | 'legacy' | '';
 }
 
 const default_settings: Settings = {

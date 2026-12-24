@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Add a Legacy theme matching the previous jQuery Mobile-era charcoal bars, grey panels, blue accent, flush lists without gaps or page padding, and square controls
 - Remove text labels from the mobile bottom navigation so it only shows the bigger icons
 - Pad Player row play buttons away from the card edge and highlight them with a filled circle
 - Fix mobile dialogs such as the native app prompt being blocked by the bottom navigation bar

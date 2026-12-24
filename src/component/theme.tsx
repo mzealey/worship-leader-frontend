@@ -30,14 +30,14 @@ function ThemeSettingSync() {
     const { mode, lightColorScheme, darkColorScheme, setMode, setColorScheme } = useColorScheme();
 
     // The stored setting is either '' (follow the device) or a specific
-    // colour scheme. Light schemes are 'light' (+ 'paper') and dark schemes
-    // are 'dark' (+ 'dusk').
+    // colour scheme. Light schemes are 'light' (+ 'paper', 'legacy') and dark
+    // schemes are 'dark' (+ 'dusk').
     const desired_mode = setting_theme === '' ? 'system' : setting_theme === 'dark' || setting_theme === 'dusk' ? 'dark' : 'light';
 
     useEffect(() => {
         if (mode !== desired_mode) setMode(desired_mode);
 
-        if (setting_theme === 'light' || setting_theme === 'paper') {
+        if (setting_theme === 'light' || setting_theme === 'paper' || setting_theme === 'legacy') {
             if (lightColorScheme !== setting_theme) setColorScheme({ light: setting_theme });
         } else if (setting_theme === 'dark' || setting_theme === 'dusk') {
             if (darkColorScheme !== setting_theme) setColorScheme({ dark: setting_theme });

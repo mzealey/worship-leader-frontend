@@ -311,6 +311,10 @@ export const PageSettings = () => {
                                     <span className="theme-swatch theme-swatch-paper" aria-hidden="true" />
                                     Hymnal
                                 </ToggleButton>
+                                <ToggleButton value="legacy">
+                                    <span className="theme-swatch theme-swatch-legacy" aria-hidden="true" />
+                                    Legacy
+                                </ToggleButton>
                                 <ToggleButton value="dark">
                                     <span className="theme-swatch theme-swatch-dark" aria-hidden="true" />
                                     {t`Dark mode`}

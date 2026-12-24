@@ -175,4 +175,20 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.settings-page \.settings-theme-group\s*\{[^}]*gap:\s*10px 8px/);
         expect(css).toMatch(/\.settings-page \.settings-theme-group \.MuiToggleButton-root\s*\{[^}]*min-height:\s*48px/);
     });
+
+    it('styles the Legacy theme like the old jQuery Mobile interface', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\[data-theme=legacy\]\s*\{[^}]*--app-font-display:\s*Arial/);
+        expect(css).toMatch(/\[data-theme=legacy\]\s*\{[^}]*--app-radius-lg:\s*5px/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.desktop-header,\s*\[data-theme=legacy\] \.topbar \.app-topbar,[\s\S]*?background-color:\s*#1d1d1d/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.song-list-item \.MuiListItemButton-root\.Mui-selected[\s\S]*?background-color:\s*#3388cc !important/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.audio-player\s*\{[^}]*background-color:\s*#000/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.pages-container \.desktop-header \.desktop-logo[\s\S]*?color:\s*#fff/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.list-page \.list-main\s*\{[^}]*max-width:\s*none[^}]*padding:\s*0/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.list-page \.list-results > \.MuiList-root\s*\{[^}]*gap:\s*0/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.list-page \.list-results \.song-list-item,[\s\S]*?border-radius:\s*0/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.set-list-page,[\s\S]*?max-width:\s*none;[\s\S]*?padding:\s*0/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.set-list-page \.set-list-item\s*\{[^}]*margin-bottom:\s*0[^}]*border-radius:\s*0/);
+        expect(css).toMatch(/\[data-theme=legacy\] \.songinfo-sidebar \.songinfo-sidebar-scroll\s*\{[^}]*padding:\s*0 0 18px/);
+    });
 });

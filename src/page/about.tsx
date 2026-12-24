@@ -62,7 +62,7 @@ const NEW_FEATURES: AboutFeature[] = [
     {
         title: 'New look, themes and navigation',
         description:
-            'Redesigned around a blue-hour theme with Instrument Sans, glass top bars, rounded cards and a mobile bottom bar. Hymnal and Vesper themes join light, dark and device mode, and the splash screen now shows startup progress.',
+            'Redesigned around a blue-hour theme with Instrument Sans, glass top bars, rounded cards and a mobile bottom bar. Hymnal, Legacy and Vesper themes join light, dark and device mode, and the splash screen now shows startup progress.',
         access: 'Settings > App > Theme. Navigate from the desktop header or the mobile bottom bar.',
     },
     {
@@ -337,7 +337,7 @@ const ABOUT_SECTIONS: AboutSection[] = [
             {
                 title: 'App language, mode and theme',
                 description:
-                    'Choose the interface language, switch between Worship Leader and Player mode, and pick Default on device mode, Light mode, Hymnal, Dark mode or Vesper. Printing always stays black on white.',
+                    'Choose the interface language, switch between Worship Leader and Player mode, and pick Default on device mode, Light mode, Hymnal, Legacy, Dark mode or Vesper. Printing always stays black on white.',
                 access: 'Settings > App.',
             },
             {
