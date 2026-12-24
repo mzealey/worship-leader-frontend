@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Use a chord symbol for the Worship Leader mode option in Settings
 - Put Dark mode next to Light mode on the first row of the Settings theme picker
 - Match the startup splash screen colours to the selected app theme instead of only the device colour scheme
 - Turn the splash screen circles into a single set of bass speaker sound-wave ripples expanding from the logo

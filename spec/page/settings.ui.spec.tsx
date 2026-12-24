@@ -1,5 +1,6 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { SymbolHasChord } from '../../src/component/icons';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
 import { createGlobalsMock } from '../helpers/mocks/globals';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -460,7 +461,8 @@ describe('PageSettings', () => {
         const playerIcon = playerBtn.querySelector('.settings-mode-icon');
         expect(worshipIcon).toHaveAttribute('aria-hidden', 'true');
         expect(playerIcon).toHaveAttribute('aria-hidden', 'true');
-        expect(worshipIcon?.querySelector('path')?.getAttribute('d')).toBeTruthy();
+        const { container: chord_icon } = render(<SymbolHasChord />);
+        expect(worshipIcon?.querySelector('path')?.getAttribute('d')).toBe(chord_icon.querySelector('path')?.getAttribute('d'));
         expect(playerIcon?.querySelector('path')?.getAttribute('d')).toBeTruthy();
         expect(worshipIcon?.querySelector('path')?.getAttribute('d')).not.toBe(playerIcon?.querySelector('path')?.getAttribute('d'));
 

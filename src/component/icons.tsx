@@ -23,7 +23,6 @@ export { default as Clear } from '@mui/icons-material/Clear';
 export { default as BlankScreen, default as Close } from '@mui/icons-material/Close';
 export { default as Download } from '@mui/icons-material/CloudDownload';
 export { default as Upload } from '@mui/icons-material/CloudUpload';
-export { default as CoPresent } from '@mui/icons-material/CoPresent';
 export { default as Delete } from '@mui/icons-material/Delete';
 export { default as Drag } from '@mui/icons-material/DragIndicator';
 export { default as EditSong, default as Rename } from '@mui/icons-material/Edit';

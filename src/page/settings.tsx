@@ -277,7 +277,7 @@ export const PageSettings = () => {
                                 aria-label={t`App mode`}
                             >
                                 <ToggleButton value="worship">
-                                    <Icon.CoPresent className="settings-mode-icon" />
+                                    <Icon.SymbolHasChord className="settings-mode-icon" />
                                     {t`Worship Leader`}
                                 </ToggleButton>
                                 <ToggleButton value="player">
