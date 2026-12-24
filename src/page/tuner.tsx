@@ -114,138 +114,143 @@ export const PageTuner = () => {
             <div className="tuner-page">
                 <TopBar title={t`Tuner`} />
 
-                <div className="tuner-card">
-                    <ToggleButtonGroup
-                        exclusive
-                        size="small"
-                        value={instrument_id}
-                        onChange={select_instrument}
-                        className="tuner-instruments"
-                        aria-label={t`Instrument`}
-                    >
-                        {TUNER_INSTRUMENTS.map((item) => (
-                            <ToggleButton key={item.id} value={item.id} className="tuner-instrument">
-                                {instrument_labels[item.id]}
-                            </ToggleButton>
-                        ))}
-                    </ToggleButtonGroup>
-
-                    {show_permission_alert ? (
-                        <Alert severity="warning" className="tuner-error tuner-permission">
-                            {permission_message}
-                        </Alert>
-                    ) : null}
-
-                    <div className="tuner-stage">
-                        <TunerGauge cents={cents} active={is_listening} in_tune={!!reading?.in_tune} />
-
-                        <div className="tuner-readout">
-                            <span className={clsx('tuner-note', !reading && 'placeholder')}>{reading ? reading.note : '—'}</span>
-                            <span className="tuner-frequency">{reading ? `${reading.frequency.toFixed(1)} Hz` : '\u00a0'}</span>
+                <div className="tuner-content">
+                    <div className="tuner-card">
+                        <div className="tuner-field">
+                            <span className="tuner-field-label">{t`Instrument`}</span>
+                            <ToggleButtonGroup
+                                exclusive
+                                size="small"
+                                value={instrument_id}
+                                onChange={select_instrument}
+                                className="tuner-instruments"
+                                aria-label={t`Instrument`}
+                            >
+                                {TUNER_INSTRUMENTS.map((item) => (
+                                    <ToggleButton key={item.id} value={item.id} className="tuner-instrument">
+                                        {instrument_labels[item.id]}
+                                    </ToggleButton>
+                                ))}
+                            </ToggleButtonGroup>
                         </div>
 
-                        <div
-                            className={clsx(
-                                'tuner-hint',
-                                !hint && 'placeholder',
-                                is_listening && !reading && 'listening',
-                                reading?.in_tune && 'in-tune',
-                                reading && !reading.in_tune && (cents ?? 0) < 0 && 'flat',
-                                reading && !reading.in_tune && (cents ?? 0) >= 0 && 'sharp',
-                            )}
-                        >
-                            {hint && reading && !reading.in_tune ? (
-                                (cents ?? 0) < 0 ? (
-                                    <Icon.ScrollUp className="tuner-hint-icon" />
-                                ) : (
-                                    <Icon.ScrollDown className="tuner-hint-icon" />
-                                )
-                            ) : null}
-                            {hint ? <span>{hint}</span> : null}
+                        {show_permission_alert ? (
+                            <Alert severity="warning" className="tuner-error tuner-permission">
+                                {permission_message}
+                            </Alert>
+                        ) : null}
+
+                        <div className="tuner-stage">
+                            <TunerGauge cents={cents} active={is_listening} in_tune={!!reading?.in_tune} />
+
+                            <div className="tuner-readout">
+                                <span className={clsx('tuner-note', !reading && 'placeholder')}>{reading ? reading.note : '—'}</span>
+                                <span className="tuner-frequency">{reading ? `${reading.frequency.toFixed(1)} Hz` : '\u00a0'}</span>
+                            </div>
+
+                            <div
+                                className={clsx(
+                                    'tuner-hint',
+                                    !hint && 'placeholder',
+                                    is_listening && !reading && 'listening',
+                                    reading?.in_tune && 'in-tune',
+                                    reading && !reading.in_tune && (cents ?? 0) < 0 && 'flat',
+                                    reading && !reading.in_tune && (cents ?? 0) >= 0 && 'sharp',
+                                )}
+                            >
+                                {hint && reading && !reading.in_tune ? (
+                                    (cents ?? 0) < 0 ? (
+                                        <Icon.ScrollUp className="tuner-hint-icon" />
+                                    ) : (
+                                        <Icon.ScrollDown className="tuner-hint-icon" />
+                                    )
+                                ) : null}
+                                {hint ? <span>{hint}</span> : null}
+                            </div>
+
+                            {reading ? <div className="tuner-cents">{t`${cents_text} cents`}</div> : <div className="tuner-cents placeholder">&nbsp;</div>}
                         </div>
 
-                        {reading ? <div className="tuner-cents">{t`${cents_text} cents`}</div> : <div className="tuner-cents placeholder">&nbsp;</div>}
+                        {instrument.strings.length > 0 ? (
+                            <div className="tuner-strings" role="list">
+                                {instrument.strings.map((midi, index) => {
+                                    const active = reading?.string_index === index;
+                                    const in_tune = active && !!reading?.in_tune;
+                                    return (
+                                        <div
+                                            key={`${instrument.id}-${index}`}
+                                            role="listitem"
+                                            className={clsx('tuner-string', active && 'active', in_tune && 'in-tune')}
+                                        >
+                                            {midi_to_note_name(midi)}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        ) : null}
+
+                        <div className="tuner-reference">
+                            <span className="tuner-reference-label">{t`Reference pitch`}</span>
+                            <div className="tuner-reference-controls">
+                                <IconButton
+                                    size="small"
+                                    onClick={() => change_a4(-1)}
+                                    disabled={a4 <= TUNER_A4_MIN}
+                                    aria-label={t`Decrease reference pitch`}
+                                    title={t`Decrease reference pitch`}
+                                >
+                                    <Icon.Remove />
+                                </IconButton>
+                                <span className="tuner-reference-value">A4 = {a4} Hz</span>
+                                <IconButton
+                                    size="small"
+                                    onClick={() => change_a4(1)}
+                                    disabled={a4 >= TUNER_A4_MAX}
+                                    aria-label={t`Increase reference pitch`}
+                                    title={t`Increase reference pitch`}
+                                >
+                                    <Icon.Add />
+                                </IconButton>
+                            </div>
+                        </div>
+
+                        {status === 'error' ? (
+                            <Alert severity="warning" className="tuner-error">
+                                {error_message(error)}
+                            </Alert>
+                        ) : null}
+
+                        {show_start_button ? (
+                            <Button
+                                variant="contained"
+                                color="primary"
+                                size="large"
+                                fullWidth
+                                className="tuner-toggle"
+                                onClick={resume_tuner}
+                                startIcon={<Icon.Microphone />}
+                            >
+                                {t`Start tuner`}
+                            </Button>
+                        ) : show_toggle_button ? (
+                            <Button
+                                variant={is_active ? 'outlined' : 'contained'}
+                                color="primary"
+                                size="large"
+                                fullWidth
+                                className="tuner-toggle"
+                                onClick={is_active ? pause_tuner : resume_tuner}
+                                startIcon={is_active ? <Icon.Pause /> : <Icon.Play />}
+                            >
+                                {is_active ? t`Pause tuner` : t`Resume tuner`}
+                            </Button>
+                        ) : null}
                     </div>
 
-                    {instrument.strings.length > 0 ? (
-                        <div className="tuner-strings" role="list">
-                            {instrument.strings.map((midi, index) => {
-                                const active = reading?.string_index === index;
-                                const in_tune = active && !!reading?.in_tune;
-                                return (
-                                    <div
-                                        key={`${instrument.id}-${index}`}
-                                        role="listitem"
-                                        className={clsx('tuner-string', active && 'active', in_tune && 'in-tune')}
-                                    >
-                                        {midi_to_note_name(midi)}
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    ) : null}
-
-                    <div className="tuner-reference">
-                        <span className="tuner-reference-label">{t`Reference pitch`}</span>
-                        <div className="tuner-reference-controls">
-                            <IconButton
-                                size="small"
-                                onClick={() => change_a4(-1)}
-                                disabled={a4 <= TUNER_A4_MIN}
-                                aria-label={t`Decrease reference pitch`}
-                                title={t`Decrease reference pitch`}
-                            >
-                                <Icon.Remove />
-                            </IconButton>
-                            <span className="tuner-reference-value">A4 = {a4} Hz</span>
-                            <IconButton
-                                size="small"
-                                onClick={() => change_a4(1)}
-                                disabled={a4 >= TUNER_A4_MAX}
-                                aria-label={t`Increase reference pitch`}
-                                title={t`Increase reference pitch`}
-                            >
-                                <Icon.Add />
-                            </IconButton>
-                        </div>
-                    </div>
-
-                    {status === 'error' ? (
-                        <Alert severity="warning" className="tuner-error">
-                            {error_message(error)}
-                        </Alert>
-                    ) : null}
-
-                    {show_start_button ? (
-                        <Button
-                            variant="contained"
-                            color="primary"
-                            size="large"
-                            fullWidth
-                            className="tuner-toggle"
-                            onClick={resume_tuner}
-                            startIcon={<Icon.Microphone />}
-                        >
-                            {t`Start tuner`}
-                        </Button>
-                    ) : show_toggle_button ? (
-                        <Button
-                            variant={is_active ? 'outlined' : 'contained'}
-                            color="primary"
-                            size="large"
-                            fullWidth
-                            className="tuner-toggle"
-                            onClick={is_active ? pause_tuner : resume_tuner}
-                            startIcon={is_active ? <Icon.Pause /> : <Icon.Play />}
-                        >
-                            {is_active ? t`Pause tuner` : t`Resume tuner`}
-                        </Button>
-                    ) : null}
+                    <Typography className="tuner-help" variant="body2">
+                        {t`Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet.`}
+                    </Typography>
                 </div>
-
-                <Typography className="tuner-help" variant="body2">
-                    {t`Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet.`}
-                </Typography>
             </div>
         </ThinPage>
     );

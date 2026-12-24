@@ -45,16 +45,6 @@ export function TunerGauge({ cents, active, in_tune }: TunerGaugeProps) {
 
     return (
         <svg className="tuner-gauge" viewBox="0 0 280 180" role="presentation" aria-hidden="true" focusable="false">
-            <defs>
-                <linearGradient id="tuner-gauge-gradient" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#e57373" />
-                    <stop offset="22%" stopColor="#ffb74d" />
-                    <stop offset="50%" stopColor="#66bb6a" />
-                    <stop offset="78%" stopColor="#ffb74d" />
-                    <stop offset="100%" stopColor="#e57373" />
-                </linearGradient>
-            </defs>
-
             <path d={arc_path(RADIUS, -TUNER_MAX_CENTS, TUNER_MAX_CENTS)} className="tuner-gauge-track" />
             <path d={arc_path(RADIUS, -TUNER_MAX_CENTS, TUNER_MAX_CENTS)} className="tuner-gauge-arc" />
 

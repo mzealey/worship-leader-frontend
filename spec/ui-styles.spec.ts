@@ -89,6 +89,24 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.about-page \.about-feature-access\s*\{[^}]*overflow-wrap:\s*anywhere/);
     });
 
+    it('moves the About trigger into the desktop header and keeps a mobile settings fallback', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/@media \(min-width: 900px\)\s*\{\s*\.settings-page \.settings-about-button\s*\{[^}]*display:\s*none/);
+    });
+
+    it('styles the tuner with the same cards and controls as the other pages', () => {
+        const css = compile_scss('src/sass/index.scss');
+        const card = css.match(/\.tuner-page \.tuner-card\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(card).toMatch(/border:\s*1px solid var\(--mui-palette-border-main\)/);
+        expect(card).toMatch(/border-radius:\s*20px/);
+        expect(card).toMatch(/background-color:\s*var\(--mui-palette-background-paper\)/);
+        expect(card).not.toMatch(/radial-gradient|::before/);
+        expect(css).toMatch(/\.tuner-page \.tuner-instruments \.MuiToggleButtonGroup-grouped\s*\{[^}]*border-radius:\s*12px/);
+        expect(css).toMatch(/\.tuner-page \.tuner-toggle\s*\{[^}]*border-radius:\s*12px/);
+        expect(css).toMatch(/\.tuner-page \.tuner-stage\s*\{[^}]*border:\s*1px solid var\(--mui-palette-divider\)/);
+    });
+
     it('styles the song editor as a clear bordered input area', () => {
         const css = compile_scss('src/sass/index.scss');
 

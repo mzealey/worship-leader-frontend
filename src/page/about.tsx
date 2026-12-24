@@ -361,8 +361,8 @@ const ABOUT_SECTIONS: AboutSection[] = [
             {
                 title: 'App information and this guide',
                 description:
-                    'App information shows the version, build date, git revision, database version, online/offline state and event socket status, with a Copy button. The About Worship Leader button opens this guide again.',
-                access: 'Settings > App information > About Worship Leader, or Copy.',
+                    'App information shows the version, build date, git revision, database version, online/offline state and event socket status, with a Copy button. The About button opens this guide again.',
+                access: 'Desktop header > About, or mobile Settings > App information > About Worship Leader. Use Copy in Settings > App information.',
             },
             {
                 title: 'Contact',
@@ -419,8 +419,8 @@ export function AboutDialog({ onClose }: { onClose?: () => void }) {
                         </Typography>
                         <Typography component="p" variant="body1" className="about-hero-lead">
                             Worship Leader is a songbook, chord chart, set planner, presenter and Player app. Start on the Song list, open a song for lyrics,
-                            chords, sheet music and recordings, and use the navigation to reach Sets, Tuner and Settings. Everything in this popup is in the
-                            app; nothing here is a separate download.
+                            chords, sheet music and recordings, and use the navigation to reach Sets, Tuner, Settings and this About guide. Everything in this
+                            popup is in the app; nothing here is a separate download.
                         </Typography>
                         <Typography component="p" variant="caption" className="about-hero-note">
                             This page is in English only for now. Feature locations use &gt; for each step.

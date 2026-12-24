@@ -3,80 +3,81 @@
 .tuner-page {
     display: flex;
     flex-direction: column;
-    padding-bottom: 24px;
+    padding-bottom: 32px;
+
+    .tuner-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 12px;
+    }
 
     .tuner-card {
-        position: relative;
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        gap: 18px;
-        margin-top: 8px;
-        padding: 16px 16px 20px;
-        border-radius: 24px;
-        border: 1px solid var(--mui-palette-divider);
+        gap: 16px;
+        padding: 18px 20px 20px;
+        border-radius: 20px;
+        border: 1px solid var(--mui-palette-border-main);
         background-color: var(--mui-palette-background-paper);
-        box-shadow: 0 2px 12px -6px rgba(15, 23, 42, 0.16);
-        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 
-        > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        &::before {
-            content: '';
-            position: absolute;
-            top: -55%;
-            left: -20%;
-            right: -20%;
-            height: 90%;
-            background: radial-gradient(ellipse at center, var(--mui-palette-primary-main), transparent 68%);
-            opacity: 0.1;
-            pointer-events: none;
-            z-index: 0;
+        @media (max-width: 599.95px) {
+            border-radius: 18px;
+            padding: 16px;
         }
     }
 
-    :root[data-theme='dark'] & .tuner-card,
-    :root[data-theme='dusk'] & .tuner-card {
-        box-shadow: none;
+    .tuner-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .tuner-field-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--mui-palette-text-secondary);
+        letter-spacing: 0.01em;
     }
 
     .tuner-instruments {
         display: flex;
         flex-wrap: wrap;
-        justify-content: center;
-        gap: 6px;
+        gap: 8px;
 
         .MuiToggleButtonGroup-grouped {
+            flex: 1 1 auto;
+            min-width: 78px;
             margin: 0 !important;
-            min-width: 0;
-            padding: 7px 14px;
-            border: 1px solid var(--mui-palette-border-main) !important;
-            border-radius: 999px !important;
-            font-size: 12px;
-            line-height: 1.4;
+            padding: 9px 10px;
+            border: 1px solid transparent !important;
+            border-radius: 12px !important;
+            font-size: 0.8125rem;
+            font-weight: 550;
+            line-height: 1.25;
+            text-align: center;
             text-transform: none;
-            color: var(--mui-palette-text-secondary);
-            background-color: transparent;
+            color: var(--mui-palette-text-primary);
+            background-color: var(--mui-palette-background-grey);
             transition:
-                background-color 0.2s,
-                color 0.2s,
-                border-color 0.2s;
+                background-color var(--app-transition-fast),
+                color var(--app-transition-fast),
+                border-color var(--app-transition-fast),
+                box-shadow var(--app-transition-fast);
 
             &:hover {
-                background-color: rgba(128, 128, 128, 0.08);
+                background-color: var(--mui-palette-border-main);
             }
 
-            &.Mui-selected {
+            &.Mui-selected,
+            &.Mui-selected:hover {
                 color: var(--mui-palette-primary-contrastText);
                 background-color: var(--mui-palette-primary-main);
                 border-color: var(--mui-palette-primary-main) !important;
-
-                &:hover {
-                    background-color: var(--mui-palette-primary-main);
-                }
+                font-weight: 650;
+                box-shadow: 0 3px 10px -2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.5);
             }
         }
     }
@@ -85,35 +86,39 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 0 4px;
+        padding: 14px 12px 10px;
+        border: 1px solid var(--mui-palette-divider);
+        border-radius: 16px;
+        background-color: var(--mui-palette-background-default);
     }
 
     .tuner-gauge {
         display: block;
         width: 100%;
-        max-width: 310px;
+        max-width: 300px;
         height: auto;
         overflow: visible;
 
         .tuner-gauge-track {
             fill: none;
             stroke: var(--mui-palette-divider);
-            stroke-width: 13;
+            stroke-width: 12;
             stroke-linecap: round;
-            opacity: 0.55;
+            opacity: 0.6;
         }
 
         .tuner-gauge-arc {
             fill: none;
-            stroke: url(#tuner-gauge-gradient);
-            stroke-width: 9;
+            stroke: var(--mui-palette-primary-main);
+            stroke-width: 8;
             stroke-linecap: round;
+            opacity: 0.7;
         }
 
         .tuner-gauge-target {
             fill: none;
             stroke: var(--mui-palette-success-main);
-            stroke-width: 9;
+            stroke-width: 8;
             stroke-linecap: round;
             opacity: 0.3;
             transition: opacity 0.25s ease-out;
@@ -184,7 +189,8 @@
     }
 
     .tuner-note {
-        font-size: 64px;
+        font-family: var(--app-font-display);
+        font-size: 56px;
         font-weight: 700;
         letter-spacing: -0.02em;
         font-variant-numeric: tabular-nums;
@@ -215,9 +221,9 @@
         padding: 6px 14px;
         border-radius: 999px;
         font-size: 13px;
-        font-weight: 500;
+        font-weight: 550;
         color: var(--mui-palette-text-secondary);
-        background-color: rgba(128, 128, 128, 0.1);
+        background-color: var(--mui-palette-background-grey);
         transition:
             color 0.2s,
             background-color 0.2s;
@@ -267,7 +273,6 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
-        padding: 0 4px;
     }
 
     .tuner-string {
@@ -277,7 +282,8 @@
         min-width: 46px;
         padding: 7px 10px;
         border-radius: 12px;
-        border: 1px solid var(--mui-palette-divider);
+        border: 1px solid transparent;
+        background-color: var(--mui-palette-background-grey);
         font-size: 13px;
         font-weight: 600;
         color: var(--mui-palette-text-secondary);
@@ -290,7 +296,7 @@
         &.active {
             color: var(--mui-palette-primary-main);
             border-color: var(--mui-palette-primary-main);
-            background-color: rgba(128, 128, 128, 0.1);
+            background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.1);
             transform: scale(1.06);
         }
 
@@ -306,14 +312,16 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 6px 10px 6px 14px;
-        border-radius: 16px;
-        background-color: rgba(128, 128, 128, 0.08);
+        padding: 8px 10px 8px 14px;
+        border-radius: 14px;
+        background-color: var(--mui-palette-background-grey);
     }
 
     .tuner-reference-label {
-        font-size: 12px;
+        font-size: 0.8125rem;
+        font-weight: 600;
         color: var(--mui-palette-text-secondary);
+        letter-spacing: 0.01em;
     }
 
     .tuner-reference-controls {
@@ -331,8 +339,8 @@
     }
 
     .tuner-toggle {
-        min-height: 46px;
-        border-radius: 999px;
+        min-height: 44px;
+        border-radius: 12px;
         font-size: 14px;
         font-weight: 600;
     }
@@ -342,7 +350,7 @@
     }
 
     .tuner-help {
-        margin: 16px 8px 0;
+        margin: 0 8px;
         text-align: center;
         font-size: 12px;
         line-height: 1.5;
@@ -367,7 +375,8 @@
     .tuner-page {
         .tuner-gauge-needle,
         .tuner-gauge-target,
-        .tuner-string {
+        .tuner-string,
+        .tuner-instruments .MuiToggleButtonGroup-grouped {
             transition: none !important;
         }
 

@@ -39,6 +39,7 @@ const PLAYER_BOTTOM_HEIGHT = MOBILE_BOTTOM_HEIGHT + PLAYER_BAR_HEIGHT;
 const DESKTOP_HEADER_HEIGHT = 60;
 const MOBILE_MEDIA_QUERY = '(max-width: 899.95px)';
 const LazyPlayerBar = lazy(() => import('./player-bar').then((m) => ({ default: m.PlayerBar })));
+const LazyAboutDialog = lazy(() => import('../page/about').then((m) => ({ default: m.AboutDialog })));
 
 interface TopButtonProps extends Omit<React.ComponentProps<typeof Button>, 'component'> {
     children: React.ReactNode;
@@ -103,6 +104,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
     const show_player_bar = isPlayer && !!current_track;
 
     const [desktop_mode, setDesktopMode] = useState(false);
+    const [show_about, setShowAbout] = useState(false);
 
     useEffect(() => {
         if (isPlayer) void usePlayerStore.getState().restoreLastPlayed();
@@ -142,6 +144,9 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <TopButton to="/settings" startIcon={<Icon.Settings />}>
                                     {t`Settings`}
                                 </TopButton>
+                                <Button variant="text" startIcon={<Icon.Details />} className="top-button" onClick={() => setShowAbout(true)}>
+                                    About
+                                </Button>
                                 <Button variant="text" startIcon={<Icon.NewSong />} className="top-button top-button-primary" onClick={open_new_song_dialog}>
                                     {t`Submit New Song`}
                                 </Button>
@@ -155,6 +160,11 @@ export function PagesContainer({ children }: PagesContainerProps) {
             {/* preact bug requires div wrap here otherwise padding can go before it */}
             <div>{children}</div>
             <NewSongDialog />
+            {show_about ? (
+                <Suspense fallback={null}>
+                    <LazyAboutDialog onClose={() => setShowAbout(false)} />
+                </Suspense>
+            ) : null}
 
             {isPlayer ? (
                 <Fragment>

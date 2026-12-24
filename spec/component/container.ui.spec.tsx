@@ -162,6 +162,24 @@ describe('PagesContainer', () => {
             expect(await screen.findByTestId('page-edit')).toBeInTheDocument();
             expect(screen.getByTestId('location')).toHaveTextContent('/settings');
         });
+
+        it('opens About from the desktop header without changing route', async () => {
+            renderWithRouter(
+                <PagesContainer>
+                    <LocationDisplay />
+                </PagesContainer>,
+                ['/settings'],
+            );
+
+            fireEvent.click(screen.getByRole('button', { name: 'About' }));
+
+            expect(await screen.findByRole('heading', { name: 'About Worship Leader' })).toBeInTheDocument();
+            expect(screen.getByTestId('location')).toHaveTextContent('/settings');
+
+            const close_buttons = screen.getAllByRole('button', { name: 'Close' });
+            fireEvent.click(close_buttons[close_buttons.length - 1]);
+            expect(screen.queryByRole('dialog')).toBeNull();
+        });
     });
 
     describe('player mode', () => {

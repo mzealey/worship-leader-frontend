@@ -1,5 +1,13 @@
 // page/about.tsx
 
+// The desktop header has the About action. Mobile keeps a button in
+// Settings > App information so the guide is still reachable on phones.
+@media (min-width: 900px) {
+    .settings-page .settings-about-button {
+        display: none;
+    }
+}
+
 .about-dialog {
     .MuiDialog-paper {
         width: min(920px, calc(100vw - 48px));
