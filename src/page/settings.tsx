@@ -20,6 +20,7 @@ import { persistentStorage } from '../persistent-storage.es5';
 import type { Settings } from '../settings-store';
 import { useSetting } from '../settings-store';
 import { capitalize_first, date_as_utc, is_cordova } from '../util';
+import { AboutDialog } from './about';
 import { DialogDbLangs } from './db-langs';
 import { PageSetImportExport } from './dialog-set-import-export';
 
@@ -209,6 +210,7 @@ export const PageSettings = () => {
     const [nextUpdateTs, setNextUpdateTs] = useState<number | null>(null);
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
     const [showImportExport, setShowImportExport] = useState<boolean>(false);
+    const [showAbout, setShowAbout] = useState<boolean>(false);
     const [switchingDb, setSwitchingDb] = useState<boolean>(false);
     const [switchProgress, setSwitchProgress] = useState<number>(0);
     const [failedDbSwitch, setFailedDbSwitch] = useState<string | undefined>(undefined);
@@ -418,11 +420,22 @@ export const PageSettings = () => {
                     )}
 
                     <SettingsSection title={t`App information`}>
+                        <Button
+                            variant="outlined"
+                            color="primary"
+                            fullWidth
+                            startIcon={<Icon.Details />}
+                            onClick={() => setShowAbout(true)}
+                            className="settings-about-button"
+                        >
+                            About Worship Leader
+                        </Button>
                         <SettingsPageVersion />
                     </SettingsSection>
                 </div>
 
                 {showImportExport ? <PageSetImportExport onClose={() => setShowImportExport(false)} /> : null}
+                {showAbout ? <AboutDialog onClose={() => setShowAbout(false)} /> : null}
             </div>
         </ThinPage>
     );

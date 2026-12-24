@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Add an English About Worship Leader dialog from Settings > App information, listing every feature with access paths, search wildcards and tricks, and a high level functional comparison against the main branch
 - Collapse song title bar actions one by one into the ... menu as width shrinks, keeping the song title visible
 - Move Presentation Options into the song page overflow menu so the title bar keeps only essential actions
 - Put App language first in the Settings app section

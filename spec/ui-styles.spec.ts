@@ -81,6 +81,14 @@ describe('shared UI styles', () => {
         expect(rule).toMatch(/overflow-y:\s*auto/);
     });
 
+    it('styles the about guide as a large scrollable dialog with readable feature cards', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.about-dialog \.MuiDialog-paper\s*\{[^}]*width:\s*min\(920px, 100vw - 48px\)/);
+        expect(css).toMatch(/\.about-dialog \.MuiDialogContent-root\s*\{[^}]*overflow-y:\s*auto/);
+        expect(css).toMatch(/\.about-page \.about-feature-list\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+        expect(css).toMatch(/\.about-page \.about-feature-access\s*\{[^}]*overflow-wrap:\s*anywhere/);
+    });
+
     it('styles the song editor as a clear bordered input area', () => {
         const css = compile_scss('src/sass/index.scss');
 

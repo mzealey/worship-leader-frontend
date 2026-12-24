@@ -270,6 +270,21 @@ describe('PageSettings', () => {
         ]);
     });
 
+    it('opens the About Worship Leader guide from App information', () => {
+        renderWithRouter(<PageSettings />);
+
+        const app_info = screen.getByRole('heading', { name: 'App information' }).closest('section')!;
+        fireEvent.click(within(app_info).getByRole('button', { name: 'About Worship Leader' }));
+
+        const dialog = screen.getByRole('dialog');
+        expect(within(dialog).getByRole('heading', { name: 'About Worship Leader' })).toBeInTheDocument();
+        expect(within(dialog).getByRole('heading', { name: 'New since the previous version' })).toBeInTheDocument();
+
+        const close_buttons = within(dialog).getAllByRole('button', { name: 'Close' });
+        fireEvent.click(close_buttons[close_buttons.length - 1]);
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+
     it('renders contact button in topbar', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getByText('Contact')).toBeInTheDocument();
