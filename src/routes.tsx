@@ -173,11 +173,12 @@ export const routes: RouteObject[] = [
                 path: 'edit-song/:song_id',
                 lazy: async () => {
                     const m = await import('./page/edit');
+                    const PageEditSong = m.PageEditSong;
                     return {
                         Component: withLocale(function PageEditSongRoute() {
                             const isPlayer = useIsPlayerMode();
                             if (isPlayer) return <Navigate to="/" replace />;
-                            return <m.PageEditSong />;
+                            return <PageEditSong />;
                         }),
                     };
                 },
