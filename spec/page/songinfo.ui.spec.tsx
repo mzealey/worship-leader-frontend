@@ -130,11 +130,12 @@ describe('PageSongInfo', () => {
                 ) : null,
         }));
         vi.doMock('../../src/component/top-bar', () => ({
-            TopBar: ({ title, before, children }: any) => (
+            TopBar: ({ title, before, children, menuOnly }: any) => (
                 <div data-testid="topbar">
                     {before}
                     <span>{typeof title === 'string' ? title : ''}</span>
-                    {children}
+                    <div data-testid="topbar-children">{children}</div>
+                    <div data-testid="topbar-menu">{menuOnly}</div>
                 </div>
             ),
         }));
@@ -202,7 +203,20 @@ describe('PageSongInfo', () => {
         await screen.findByText('Share');
     });
 
-    it('opens presentation options from the topbar button', async () => {
+    it('shows View Options in the topbar but keeps Presentation Options in the menu', async () => {
+        renderWithRouter(<PageSongInfo requested_song_id={1} />);
+
+        const view = await screen.findByText('View Options');
+        const presentation = await screen.findByText('Presentation Options');
+        const topbarChildren = screen.getByTestId('topbar-children');
+        const topbarMenu = screen.getByTestId('topbar-menu');
+
+        expect(topbarChildren).toContainElement(view.closest('button'));
+        expect(topbarChildren).not.toContainElement(presentation.closest('button'));
+        expect(topbarMenu).toContainElement(presentation.closest('button'));
+    });
+
+    it('opens presentation options from the menu button', async () => {
         renderWithRouter(<PageSongInfo requested_song_id={1} />);
 
         const button = await screen.findByRole('button', { name: 'Presentation Options' });

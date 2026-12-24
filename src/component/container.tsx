@@ -11,6 +11,7 @@ import { useIsPlayerMode } from '../app-mode';
 import { usePagePadding } from '../page-padding';
 import { usePlayerStore } from '../player-store';
 import * as Icon from './icons';
+import { NewSongDialog, open_new_song_dialog } from './new-song-dialog';
 import { Link } from './router-link';
 import { Theme } from './theme';
 
@@ -55,22 +56,37 @@ function TopButton({ children, to, className, ...props }: TopButtonProps) {
 }
 
 interface BottomButtonProps {
-    to: string;
+    to?: string;
+    onClick?: () => void;
     icon: ComponentType<SvgIconProps>;
     scaleSize?: number;
     title?: string;
     label?: string;
 }
 
-function BottomButton({ to, icon: ThisIcon, scaleSize = 1, title, label }: BottomButtonProps) {
+function BottomButton({ to, onClick, icon: ThisIcon, scaleSize = 1, title, label }: BottomButtonProps) {
     const location = useLocation();
-    const isActive = location.pathname == to || (to === '/set-list' && location.pathname.startsWith('/set-view/'));
+    const isActive = !!to && (location.pathname == to || (to === '/set-list' && location.pathname.startsWith('/set-view/')));
     const style = { '--icon-scale': scaleSize } as React.CSSProperties;
-
-    return (
-        <Link to={to} title={title} aria-label={title} className={clsx('bottom-button', isActive && 'active')} style={style}>
+    const className = clsx('bottom-button', isActive && 'active');
+    const content = (
+        <>
             <ThisIcon className="bottom-icon" />
             {label ? <span className="bottom-tab-label">{label}</span> : null}
+        </>
+    );
+
+    if (onClick) {
+        return (
+            <button type="button" onClick={onClick} title={title} aria-label={title} className={className} style={style}>
+                {content}
+            </button>
+        );
+    }
+
+    return (
+        <Link to={to ?? '/'} title={title} aria-label={title} className={className} style={style}>
+            {content}
         </Link>
     );
 }
@@ -126,9 +142,9 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <TopButton to="/settings" startIcon={<Icon.Settings />}>
                                     {t`Settings`}
                                 </TopButton>
-                                <TopButton to="/add-song" startIcon={<Icon.NewSong />} className="top-button top-button-primary">
+                                <Button variant="text" startIcon={<Icon.NewSong />} className="top-button top-button-primary" onClick={open_new_song_dialog}>
                                     {t`Submit New Song`}
-                                </TopButton>
+                                </Button>
                             </Theme>
                         </nav>
                     </header>
@@ -138,6 +154,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
 
             {/* preact bug requires div wrap here otherwise padding can go before it */}
             <div>{children}</div>
+            <NewSongDialog />
 
             {isPlayer ? (
                 <Fragment>
@@ -166,12 +183,16 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <BottomButton to="/set-list" title={t`Set List`} label={t`Set List`} icon={Icon.Set} />
                                 <BottomButton to="/tuner" title={t`Tuner`} label={t`Tuner`} icon={Icon.Tuner} />
                                 <BottomButton to="/" title={t`Home`} label={t`Home`} scaleSize={1.25} icon={Icon.Logo} />
-                                <BottomButton
-                                    to={lastButtonHandler?.to || '/add-song'}
-                                    title={lastButtonHandler ? lastButtonHandler.title() : t`Submit New Song`}
-                                    label={lastButtonHandler ? lastButtonHandler.title() : t`New Song`}
-                                    icon={lastButtonHandler?.icon || Icon.NewSong}
-                                />
+                                {lastButtonHandler ? (
+                                    <BottomButton
+                                        to={lastButtonHandler.to}
+                                        title={lastButtonHandler.title()}
+                                        label={lastButtonHandler.title()}
+                                        icon={lastButtonHandler.icon}
+                                    />
+                                ) : (
+                                    <BottomButton onClick={open_new_song_dialog} title={t`Submit New Song`} label={t`New Song`} icon={Icon.NewSong} />
+                                )}
                                 <BottomButton to="/settings" title={t`Settings`} label={t`Settings`} icon={Icon.Settings} />
                             </div>
                         </Theme>

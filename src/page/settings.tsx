@@ -255,6 +255,13 @@ export const PageSettings = () => {
                 </TopBar>
                 <div className="settings-content">
                     <SettingsSection title={t`App`}>
+                        <FormControlLabel
+                            className="settings-label settings-language-label"
+                            label={t`App language`}
+                            labelPlacement="start"
+                            control={<UILanguageChooser className="settings-control" />}
+                        />
+
                         <div className="settings-field">
                             <span className="settings-field-label">{t`App mode`}</span>
                             <ToggleButtonGroup
@@ -277,13 +284,6 @@ export const PageSettings = () => {
                                 </ToggleButton>
                             </ToggleButtonGroup>
                         </div>
-
-                        <FormControlLabel
-                            className="settings-label settings-language-label"
-                            label={t`App language`}
-                            labelPlacement="start"
-                            control={<UILanguageChooser className="settings-control" />}
-                        />
 
                         <div className="settings-field">
                             <span className="settings-field-label">{t`Theme`}</span>

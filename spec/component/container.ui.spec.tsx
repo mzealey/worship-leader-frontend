@@ -1,4 +1,5 @@
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
@@ -6,6 +7,11 @@ import { renderWithRouter } from '../helpers/render';
 let PagesContainer: typeof import('../../src/component/container').PagesContainer;
 let resetPagePaddingMock: ReturnType<typeof vi.fn>;
 let playerStore: any;
+
+function LocationDisplay() {
+    const location = useLocation();
+    return <div data-testid="location">{location.pathname}</div>;
+}
 
 describe('PagesContainer', () => {
     const createWatcherMock = (desktopMode: boolean) =>
@@ -62,9 +68,25 @@ describe('PagesContainer', () => {
         it('renders the bottom nav entries in the expected order', () => {
             renderWithRouter(<PagesContainer />);
             const links = screen.getAllByRole('link');
-            expect(links.map((link) => link.getAttribute('href'))).toEqual(['/set-list', '/tuner', '/', '/add-song', '/settings']);
+            expect(links.map((link) => link.getAttribute('href'))).toEqual(['/set-list', '/tuner', '/', '/settings']);
             expect(screen.getByRole('link', { name: 'Tuner' })).toHaveAttribute('href', '/tuner');
+            expect(screen.getByRole('button', { name: 'Submit New Song' })).toBeInTheDocument();
+            expect(screen.queryByRole('link', { name: 'Submit New Song' })).not.toBeInTheDocument();
             expect(screen.queryByRole('link', { name: 'Song list' })).not.toBeInTheDocument();
+        });
+
+        it('opens Submit New Song as a dialog over the current page without changing route', async () => {
+            renderWithRouter(
+                <PagesContainer>
+                    <LocationDisplay />
+                </PagesContainer>,
+                ['/settings'],
+            );
+
+            fireEvent.click(screen.getByRole('button', { name: 'Submit New Song' }));
+
+            expect(await screen.findByTestId('page-edit')).toBeInTheDocument();
+            expect(screen.getByTestId('location')).toHaveTextContent('/settings');
         });
 
         it('renders children content', () => {
@@ -125,6 +147,20 @@ describe('PagesContainer', () => {
         it('does not render bottom nav in desktop mode', () => {
             renderWithRouter(<PagesContainer />);
             expect(screen.queryByTestId('theme-Bottom')).not.toBeInTheDocument();
+        });
+
+        it('opens Submit New Song as a dialog over the current page without changing route', async () => {
+            renderWithRouter(
+                <PagesContainer>
+                    <LocationDisplay />
+                </PagesContainer>,
+                ['/settings'],
+            );
+
+            fireEvent.click(screen.getByRole('button', { name: 'Submit New Song' }));
+
+            expect(await screen.findByTestId('page-edit')).toBeInTheDocument();
+            expect(screen.getByTestId('location')).toHaveTextContent('/settings');
         });
     });
 

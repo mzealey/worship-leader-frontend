@@ -346,6 +346,17 @@
         height: 25px;
     }
 
+    .tags-section {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 6px;
+        padding-top: 2px;
+
+        .MuiChip-root {
+            margin: 0;
+        }
+    }
+
     .rating-section {
         font-size: 0.8125rem;
         color: var(--mui-palette-text-secondary);

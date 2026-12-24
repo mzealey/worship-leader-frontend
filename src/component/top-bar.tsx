@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { AppBar, IconButton, Toolbar, Typography } from '@mui/material';
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
-import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Children, Fragment, isValidElement, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import { useSetting } from '../settings-store';
 import * as Icon from './icons';
@@ -60,11 +60,24 @@ interface TopBarProps {
     style?: React.CSSProperties;
 }
 
+function flatten_children(children: ReactNode): ReactNode[] {
+    const result: ReactNode[] = [];
+    Children.forEach(children, (child) => {
+        if (isValidElement(child) && child.type === Fragment) {
+            result.push(...flatten_children((child.props as { children?: ReactNode }).children));
+        } else if (child !== null && child !== undefined && typeof child !== 'boolean') {
+            result.push(child);
+        }
+    });
+    return result;
+}
+
 export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, documentTitle, title, children }: TopBarProps) {
     const [hide_toolbar_btn] = useSetting('hide-toolbar-btn');
     const toolbarRef = useRef<HTMLDivElement | null>(null);
     const actionsRef = useRef<HTMLDivElement | null>(null);
-    const [actions_collapsed, set_actions_collapsed] = useState(false);
+    const items = useMemo(() => Children.toArray(flatten_children(children)), [children]);
+    const [visible_count, set_visible_count] = useState(items.length);
 
     const doc_title = documentTitle || (typeof title === 'string' ? title : '') || '';
 
@@ -81,22 +94,73 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
         const toolbar = toolbarRef.current;
         const actions = actionsRef.current;
         if (noMenu || !toolbar || !actions) {
-            set_actions_collapsed(false);
+            set_visible_count(items.length);
             return;
         }
         const appbar = toolbar.parentElement;
         const appbar_width = appbar?.getBoundingClientRect().width ?? toolbar.getBoundingClientRect().width;
-        const before_width = toolbar.querySelector<HTMLElement>('.topbar-before')?.getBoundingClientRect().width ?? 0;
-        const actions_width = actions.getBoundingClientRect().width || actions.scrollWidth;
+        // In environments without layout (e.g. jsdom) there is nothing reliable to measure.
+        if (!appbar_width) {
+            set_visible_count(items.length);
+            return;
+        }
+        const before_el = toolbar.querySelector<HTMLElement>('.topbar-before');
+        const title_el = before_el?.querySelector<HTMLElement>('.topbar-title');
+        const title_rect_width = title_el?.getBoundingClientRect().width ?? 0;
+        const title_width = title_el ? Math.max(title_rect_width, title_el.scrollWidth || 0) : 0;
+        // The title must stay readable while space shrinks, so give it its
+        // natural width (or a sensible minimum) before deciding how many
+        // action buttons can remain inline.
+        const before_width = Math.max(0, (before_el?.getBoundingClientRect().width ?? 0) - title_rect_width);
+        const min_title_width = title_el ? 120 : 0;
+        const item_els = Array.from(actions.querySelectorAll<HTMLElement>('.topbar-action-item'));
+        const item_widths = item_els.map((el) => el.getBoundingClientRect().width);
+        const item_gap = 2;
+        const menu_extra = 50;
         const padding_left = parseFloat(getComputedStyle(toolbar).paddingLeft) || 0;
-        const right_padding = has_menu_only ? 50 : window.matchMedia?.('(min-width: 600px)').matches ? 24 : 16;
-        const required_width = before_width + 16 + actions_width;
+        const is_desktop = window.matchMedia?.('(min-width: 600px)').matches ?? true;
+        const right_padding = is_desktop ? 24 : 16;
         const available_width = appbar_width - padding_left - right_padding;
-        set_actions_collapsed(required_width > available_width + 0.5);
+        const usable_width = Math.max(0, available_width - before_width - 16);
+
+        const fit_count = (budget: number) => {
+            let count = 0;
+            let used = 0;
+            for (const width of item_widths) {
+                const addition = width + (count > 0 ? item_gap : 0);
+                if (used + addition <= budget + 0.5) {
+                    used += addition;
+                    count++;
+                } else {
+                    break;
+                }
+            }
+            return count;
+        };
+
+        const fit_with_menu = (reserve_menu: boolean) => {
+            const effective_usable = Math.max(0, usable_width - (reserve_menu ? menu_extra : 0));
+            const title_target = title_el ? Math.min(Math.max(title_width, min_title_width), effective_usable) : 0;
+            return fit_count(Math.max(0, effective_usable - title_target));
+        };
+
+        let count: number;
+        if (has_menu_only) {
+            count = fit_with_menu(true);
+        } else {
+            const all_count = fit_with_menu(false);
+            if (all_count === item_widths.length) {
+                count = all_count;
+            } else {
+                // Showing the overflow button takes up space, so recompute with it present.
+                count = fit_with_menu(true);
+            }
+        }
+        set_visible_count(count);
     };
 
     // Measure after every render so changes to the title, actions or icon-only
-    // setting immediately reflect whether the options still fit.
+    // setting immediately reflect how many options fit.
     useLayoutEffect(() => {
         measure_actions();
     });
@@ -117,7 +181,8 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
         };
     });
 
-    const show_menu = !noMenu && (has_menu_only || (!!children && actions_collapsed));
+    const hidden_items = items.slice(visible_count);
+    const show_menu = !noMenu && (has_menu_only || hidden_items.length > 0);
     const has_content = !!before || !!title || !!children || show_menu;
 
     return (
@@ -141,15 +206,28 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
 
                         <div className="topbar-spacer" />
                         {children ? (
-                            <div ref={actionsRef} className={clsx('topbar-actions', actions_collapsed && 'is-collapsed')}>
-                                {children}
+                            <div ref={actionsRef} className="topbar-actions">
+                                {items.map((item, index) => {
+                                    const collapsed = index >= visible_count;
+                                    const key = isValidElement(item) && item.key != null ? item.key : index;
+                                    return (
+                                        <div
+                                            key={key}
+                                            className={clsx('topbar-action-item', collapsed && 'is-collapsed')}
+                                            data-topbar-action-index={index}
+                                            aria-hidden={collapsed || undefined}
+                                        >
+                                            {item}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         ) : null}
                     </Toolbar>
                     {show_menu ? (
                         <div className="topbar-menu">
                             <MenuButton>
-                                {children}
+                                {hidden_items}
                                 {menuOnly}
                             </MenuButton>
                         </div>

@@ -16,6 +16,7 @@ let printWatcherUndefined = false;
 let transposeKeyName: string | undefined = 'G';
 let transposeCapo: number | undefined = 2;
 
+let openNewSongMock: MockFn;
 let dbInstance: any;
 let getSongMock: MockFn;
 let getSongsMock: MockFn;
@@ -95,6 +96,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
     transposeKeyName = 'G';
     transposeCapo = 2;
     mediaWatchers = [];
+    openNewSongMock = vi.fn();
     setDbUpdateCallback = undefined;
     setDbUpdateUnsubscribe = vi.fn();
     registeredUpdateRef = vi.fn();
@@ -349,6 +351,9 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
                 </button>
             </div>
         ),
+    }));
+    vi.doMock('../../src/component/new-song-dialog', () => ({
+        open_new_song_dialog: (...args: any[]) => openNewSongMock(...args),
     }));
     vi.doMock('../../src/page/sharer', () => ({
         PageSharer: ({ url, title, subject, onClose }: any) => (
@@ -960,10 +965,11 @@ describe('PageSongInfo extended', () => {
         await waitFor(() => expect(screen.queryByTestId('edit-page')).toBeNull());
 
         fireEvent.click(screen.getByText('Submit New Song'));
-        expect(await screen.findByTestId('add-song-page')).toBeInTheDocument();
+        expect(openNewSongMock).toHaveBeenCalledTimes(1);
+        expect(screen.queryByTestId('add-song-page')).toBeNull();
     });
 
-    it('navigates to edit song and add song pages when a song is loaded', async () => {
+    it('navigates to edit song and opens the new song dialog when a song is loaded', async () => {
         renderPage();
         await waitForSongLoaded();
         fireEvent.click(screen.getByText('Correct Song'));
@@ -973,7 +979,8 @@ describe('PageSongInfo extended', () => {
         renderPage();
         await waitForSongLoaded();
         fireEvent.click(screen.getByText('Submit New Song'));
-        expect(await screen.findByTestId('add-song-page')).toBeInTheDocument();
+        expect(openNewSongMock).toHaveBeenCalledTimes(1);
+        expect(screen.queryByTestId('add-song-page')).toBeNull();
     });
 
     it('hides menu actions when display-lyrics is disabled', async () => {

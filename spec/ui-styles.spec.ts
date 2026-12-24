@@ -88,4 +88,22 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.edit-content:focus-within\s*\{[^}]*border-color:/);
         expect(css).toMatch(/\.edit-content \.content-editable\s*\{[^}]*min-height:/);
     });
+
+    it('keeps song title bar actions on the title row instead of wrapping below long titles', () => {
+        const css = compile_scss('src/sass/components/_top-bar.scss');
+        expect(css).toMatch(/\.topbar-toolbar\s*\{[^}]*flex-wrap:\s*nowrap/);
+        expect(css).toMatch(/\.topbar-before\s*\{[^}]*min-width:\s*0[^}]*overflow:\s*hidden/);
+        expect(css).toMatch(/\.topbar-title\s*\{[^}]*text-overflow:\s*ellipsis/);
+        expect(css).toMatch(/\.topbar-action-item\.is-collapsed\s*\{[^}]*position:\s*absolute/);
+        expect(css).toMatch(/\.topbar-action-item\s*\{[^}]*width:\s*max-content/);
+    });
+
+    it('gives tag chips and theme options clearer vertical spacing', () => {
+        const css = compile_scss('src/sass/index.scss');
+
+        expect(css).toMatch(/\.songinfo-side-panel \.tags-section\s*\{[^}]*gap:\s*8px 6px/);
+        expect(css).toMatch(/\.settings-page \.settings-control\.MuiToggleButtonGroup-root\s*\{[^}]*gap:\s*8px/);
+        expect(css).toMatch(/\.settings-page \.settings-theme-group\s*\{[^}]*gap:\s*10px 8px/);
+        expect(css).toMatch(/\.settings-page \.settings-theme-group \.MuiToggleButton-root\s*\{[^}]*min-height:\s*48px/);
+    });
 });

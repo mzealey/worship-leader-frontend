@@ -10,6 +10,7 @@ import { AppDialog } from '../component/app-dialog';
 import { ImageButton } from '../component/basic';
 import { useLastButtonHandler, type LastButtonHandler } from '../component/container';
 import * as Icon from '../component/icons';
+import { open_new_song_dialog } from '../component/new-song-dialog';
 import { PresentationOptions } from '../component/presentation-options';
 import { Link } from '../component/router-link';
 import { TextDirection } from '../component/song-list';
@@ -382,7 +383,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
     const do_show_edit = () => {
         if (song) navigate(`/edit-song/${song.id}`);
     };
-    const show_new = () => navigate('/add-song');
+    const show_new = () => open_new_song_dialog();
     const do_show_present = () => setShowPresent(true);
     const show_share = () => {
         if (song) setShareLink(`song.html?song_id=${song.id}`);
@@ -494,6 +495,15 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                                 </ImageButton>
                             ) : null}
 
+                            <ImageButton
+                                onClick={() => setShowPresentationOptions((show) => !show)}
+                                icon={Icon.PresentCast}
+                                aria-expanded={show_presentation_options}
+                                aria-controls="presentation-options-dialog"
+                            >
+                                {t`Presentation Options`}
+                            </ImageButton>
+
                             <SongRefreshBtn onClick={refresh_song} />
                         </Fragment>
                     }
@@ -521,15 +531,6 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
 
                     <ImageButton onClick={show_share} icon={Icon.Share}>
                         {t`Share`}
-                    </ImageButton>
-
-                    <ImageButton
-                        onClick={() => setShowPresentationOptions((show) => !show)}
-                        icon={Icon.PresentCast}
-                        aria-expanded={show_presentation_options}
-                        aria-controls="presentation-options-dialog"
-                    >
-                        {t`Presentation Options`}
                     </ImageButton>
 
                     <ImageButton

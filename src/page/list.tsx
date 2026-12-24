@@ -1,5 +1,3 @@
-import { t } from '@lingui/core/macro';
-import { Typography } from '@mui/material';
 import clsx from 'clsx';
 import { useEffect } from 'react';
 import { useIsPlayerMode } from '../app-mode';
@@ -42,12 +40,6 @@ export const PageList = () => {
     return (
         <div className={clsx('list-page', isPlayer && 'player-list-page')}>
             <div className="list-main">
-                <div className="list-hero">
-                    <Typography component="h1" variant="h1" className="list-hero-title">
-                        {t`Search`}
-                    </Typography>
-                </div>
-
                 <div className="list-header" style={{ top: pagePaddingTop }}>
                     <SearchArea />
                 </div>

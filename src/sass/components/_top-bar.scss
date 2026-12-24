@@ -25,7 +25,7 @@
         color: var(--mui-palette-text-primary);
 
         .topbar-toolbar {
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             overflow: hidden;
             gap: 6px;
             padding-inline: 16px;
@@ -52,14 +52,17 @@
         }
 
         .topbar-before {
-            flex-shrink: 0;
+            flex: 0 1 auto;
             display: flex;
             align-items: center;
             min-width: 0;
+            overflow: hidden;
             gap: 4px;
         }
 
         .topbar-title {
+            flex: 0 1 auto;
+            min-width: 0;
             font-family: var(--app-font-display);
             font-size: 1.25rem;
             font-weight: 700;
@@ -86,11 +89,21 @@
             gap: 2px;
             flex: 0 0 auto;
             width: max-content;
+            position: relative;
 
-            &.is-collapsed {
-                position: absolute;
-                visibility: hidden;
-                pointer-events: none;
+            .topbar-action-item {
+                display: flex;
+                align-items: center;
+                flex: 0 0 auto;
+                width: max-content;
+
+                &.is-collapsed {
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                    visibility: hidden;
+                    pointer-events: none;
+                }
             }
 
             .image-button {

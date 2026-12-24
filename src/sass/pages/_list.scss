@@ -14,24 +14,10 @@
         box-sizing: border-box;
     }
 
-    .list-hero {
-        padding: 26px 4px 4px;
-
-        .list-hero-title {
-            font-family: var(--app-font-display);
-            font-size: clamp(2.125rem, 4.5vw, 2.875rem);
-            font-weight: 700;
-            line-height: 1.08;
-            letter-spacing: -0.025em;
-            margin: 0;
-            color: var(--mui-palette-text-primary);
-        }
-    }
-
     .list-header {
         position: sticky;
         z-index: calc(var(--mui-zIndex-appBar) - 1);
-        padding: 12px 0 14px;
+        padding: 18px 0 14px;
         background-color: var(--mui-palette-background-default);
         margin-inline: -16px;
         padding-inline: 16px;
@@ -51,18 +37,10 @@
             padding: 0 12px 28px;
         }
 
-        .list-hero {
-            padding: 14px 4px 2px;
-
-            .list-hero-title {
-                font-size: 2rem;
-            }
-        }
-
         .list-header {
             margin-inline: -12px;
             padding-inline: 12px;
-            padding-top: 8px;
+            padding-top: 12px;
             padding-bottom: 10px;
         }
     }
@@ -70,8 +48,4 @@
 
 .list-page.player-list-page {
     background: var(--mui-palette-background-default);
-
-    .list-hero {
-        padding-top: 18px;
-    }
 }

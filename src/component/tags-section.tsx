@@ -28,7 +28,7 @@ function TagButton(props: TagButtonProps) {
             on_filter_change?.();
     };
 
-    return <Chip size="small" label={tag.label} color={is_filtered ? 'primary' : 'default'} onClick={onClick} style={{ marginRight: 4 }} />;
+    return <Chip size="small" label={tag.label} color={is_filtered ? 'primary' : 'default'} onClick={onClick} />;
 }
 
 export interface TagsSectionProps {
@@ -61,10 +61,10 @@ export function TagsSection(props: TagsSectionProps) {
         .filter((tag) => !!tag);
 
     return (
-        <>
+        <div className="tags-section">
             {translated_tags.map((tag) => (
                 <TagButton key={tag.id} tag={tag} on_filter_change={on_filter_change} />
             ))}
-        </>
+        </div>
     );
 }

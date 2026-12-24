@@ -1,6 +1,13 @@
 // container.tsx
 
 .pages-container {
+    .bottom-button {
+        border: 0;
+        background: none;
+        font: inherit;
+        cursor: pointer;
+    }
+
     .desktop-header {
         position: fixed;
         top: 0;

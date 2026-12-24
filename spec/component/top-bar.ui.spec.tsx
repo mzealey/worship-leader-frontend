@@ -32,12 +32,15 @@ describe('TopBar', () => {
         vi.restoreAllMocks();
     });
 
-    const mock_widths = (widths: { appbar: number; before: number; actions: number }) => {
+    const mock_widths = (widths: { appbar: number; before: number; title?: number; item_widths?: number[] }) => {
         vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
             let width = 0;
             if (this.classList.contains('app-topbar')) width = widths.appbar;
             else if (this.classList.contains('topbar-before')) width = widths.before;
-            else if (this.classList.contains('topbar-actions')) width = widths.actions;
+            else if (this.classList.contains('topbar-title')) width = widths.title ?? 0;
+            else if (this.classList.contains('topbar-action-item')) {
+                width = widths.item_widths?.[Number(this.dataset.topbarActionIndex)] ?? 0;
+            }
             return {
                 width,
                 height: 0,
@@ -51,6 +54,8 @@ describe('TopBar', () => {
             } as DOMRect;
         });
     };
+
+    const visible_action_count = () => document.querySelectorAll('.topbar-action-item:not(.is-collapsed)').length;
 
     it('renders with string title', () => {
         renderWithProviders(<TopBar title="My Page" />);
@@ -105,7 +110,7 @@ describe('TopBar', () => {
     });
 
     it('shows toolbar options without an ellipsis when they all fit', () => {
-        mock_widths({ appbar: 1000, before: 100, actions: 200 });
+        mock_widths({ appbar: 1000, before: 100, item_widths: [200] });
         renderWithProviders(
             <TopBar title="Page">
                 <button data-testid="option">Option</button>
@@ -114,11 +119,25 @@ describe('TopBar', () => {
 
         expect(screen.getByTestId('option')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Menu' })).not.toBeInTheDocument();
-        expect(document.querySelector('.topbar-actions')?.classList.contains('is-collapsed')).toBe(false);
+        expect(visible_action_count()).toBe(1);
+    });
+
+    it('shows all toolbar options when there is no layout to measure', () => {
+        renderWithProviders(
+            <TopBar title="Page">
+                <button data-testid="first">First</button>
+                <button data-testid="second">Second</button>
+            </TopBar>,
+        );
+
+        expect(screen.getByTestId('first')).toBeInTheDocument();
+        expect(screen.getByTestId('second')).toBeInTheDocument();
+        expect(visible_action_count()).toBe(2);
+        expect(screen.queryByRole('button', { name: 'Menu' })).not.toBeInTheDocument();
     });
 
     it('moves toolbar options into the ellipsis menu when they do not fit', async () => {
-        mock_widths({ appbar: 300, before: 150, actions: 200 });
+        mock_widths({ appbar: 300, before: 150, item_widths: [200] });
         renderWithProviders(
             <TopBar title="Page">
                 <button data-testid="option">Option</button>
@@ -126,13 +145,13 @@ describe('TopBar', () => {
         );
 
         const menu = screen.getByRole('button', { name: 'Menu' });
-        expect(document.querySelector('.topbar-actions')?.classList.contains('is-collapsed')).toBe(true);
+        expect(visible_action_count()).toBe(0);
         fireEvent.click(menu);
         await waitFor(() => expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Option'));
     });
 
     it('updates the single ellipsis menu when the header is resized', () => {
-        const widths = { appbar: 1000, before: 100, actions: 200 };
+        const widths = { appbar: 1000, before: 100, item_widths: [200] };
         mock_widths(widths);
         renderWithProviders(
             <TopBar title="Page">
@@ -150,20 +169,64 @@ describe('TopBar', () => {
         expect(screen.queryByRole('button', { name: 'Menu' })).not.toBeInTheDocument();
     });
 
+    it('keeps toolbar options inline when there is room alongside a long title', () => {
+        mock_widths({ appbar: 1300, before: 800, title: 700, item_widths: [300] });
+        renderWithProviders(
+            <TopBar title="A very long song title that should ellipsize">
+                <button data-testid="option">Option</button>
+            </TopBar>,
+        );
+
+        expect(visible_action_count()).toBe(1);
+        expect(document.querySelector('.topbar-action-item')?.classList.contains('is-collapsed')).toBe(false);
+    });
+
+    it('collapses toolbar options one by one into the menu while keeping the title visible', async () => {
+        const widths = { appbar: 600, before: 160, title: 120, item_widths: [100, 100, 100] };
+        mock_widths(widths);
+        renderWithProviders(
+            <TopBar title="Song" menuOnly={<button data-testid="only-menu">Only Menu</button>}>
+                <button key="one">One</button>
+                <button key="two">Two</button>
+                <button key="three">Three</button>
+            </TopBar>,
+        );
+        expect(visible_action_count()).toBe(3);
+
+        widths.appbar = 500;
+        fireEvent(window, new Event('resize'));
+        expect(visible_action_count()).toBe(2);
+        fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+        await waitFor(() => expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Three'));
+        expect(document.querySelector('.menu-popover-content')?.textContent).not.toContain('One');
+
+        widths.appbar = 420;
+        fireEvent(window, new Event('resize'));
+        expect(visible_action_count()).toBe(1);
+
+        widths.appbar = 340;
+        fireEvent(window, new Event('resize'));
+        expect(visible_action_count()).toBe(0);
+
+        widths.appbar = 600;
+        fireEvent(window, new Event('resize'));
+        expect(visible_action_count()).toBe(3);
+    });
+
     it('keeps the ellipsis menu for menuOnly options while showing fitting toolbar actions', async () => {
-        mock_widths({ appbar: 1000, before: 100, actions: 100 });
+        mock_widths({ appbar: 1000, before: 100, item_widths: [100] });
         renderWithProviders(
             <TopBar title="Song" menuOnly={<button data-testid="only-menu">Only Menu</button>}>
                 <button data-testid="fav">Favourite</button>
             </TopBar>,
         );
         expect(screen.getByRole('button', { name: 'Menu' })).toBeInTheDocument();
-        expect(document.querySelector('.topbar-actions')?.classList.contains('is-collapsed')).toBe(false);
+        expect(visible_action_count()).toBe(1);
         expect(screen.getByTestId('fav')).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
         await waitFor(() => expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Only Menu'));
-        expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Favourite');
+        expect(document.querySelector('.menu-popover-content')?.textContent).not.toContain('Favourite');
     });
 
     it('does not render menu button when noMenu is true', () => {

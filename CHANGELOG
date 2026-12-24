@@ -1,6 +1,14 @@
 10.2.1 - 22/12/2026
+- Collapse song title bar actions one by one into the ... menu as width shrinks, keeping the song title visible
+- Move Presentation Options into the song page overflow menu so the title bar keeps only essential actions
+- Put App language first in the Settings app section
+- Remove the redundant "Search" page heading from the song list so search starts closer to the top
+- Keep song title bar actions on the title row, truncating long titles instead of wrapping actions out of view
+- Open Submit New Song as a dialog over the current page without navigating to a new route
+- Show View Options before Presentation Options in the song title bar
+- Add clearer vertical spacing to tag chips and theme option buttons
 - Remove extra song-page bottom padding so the page and sidebar stop scrolling past the viewport
-- Make the splash screen more dynamic with layered aurora, music-staff lines, a glowing logo mark and an animated equalizer
+- Make the splash screen more dynamic with layered aurora, a glowing logo mark and an animated equalizer
 - Flow the chord/capo controls and chord fingering sheet across both columns in side-by-side translations
 - Make the song details panel fit within the viewport and scroll internally
 - Add the shared Copy button to the Copy Song dialog

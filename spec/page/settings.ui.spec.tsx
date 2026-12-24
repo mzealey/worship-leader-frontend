@@ -414,7 +414,7 @@ describe('PageSettings', () => {
         expect(switchDbApiMock).toHaveBeenLastCalledWith(false, true, expect.any(Function));
     });
 
-    it('defaults to Worship Leader mode and switches to Player mode from the first setting', () => {
+    it('defaults to Worship Leader mode and switches to Player mode from the settings controls', () => {
         renderWithRouter(<PageSettings />);
 
         const appSection = screen.getByRole('heading', { name: 'App' }).closest('section')!;
@@ -433,7 +433,7 @@ describe('PageSettings', () => {
         expect(worshipIcon?.querySelector('path')?.getAttribute('d')).not.toBe(playerIcon?.querySelector('path')?.getAttribute('d'));
 
         const labels = [...appSection.querySelectorAll('.settings-field-label, .settings-label')].map((el) => el.textContent);
-        expect(labels[0]).toBe('App mode');
+        expect(labels.slice(0, 3)).toEqual(['App language', 'App mode', 'Theme']);
 
         fireEvent.click(playerBtn);
         expect(settingsMock.settingSetters['app-mode']).toHaveBeenCalledWith('player');

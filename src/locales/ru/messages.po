@@ -228,7 +228,6 @@ msgid "Increase font size"
 msgstr "Увеличить размер шрифта"
 
 #: src/component/container.tsx
-#: src/page/list.tsx
 msgid "Search"
 msgstr "Поиск"
 

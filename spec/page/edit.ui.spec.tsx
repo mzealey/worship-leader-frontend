@@ -1,8 +1,14 @@
 import { fireEvent, screen } from '@testing-library/react';
+import { MemoryRouter, useLocation } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGlobalsMock } from '../helpers/mocks/globals';
 import { createI18nMock } from '../helpers/mocks/i18n';
-import { renderWithRouter } from '../helpers/render';
+import { renderWithProviders, renderWithRouter } from '../helpers/render';
+
+function LocationDisplay() {
+    const location = useLocation();
+    return <div data-testid="location">{location.pathname}</div>;
+}
 
 let PageEditTextarea: typeof import('../../src/page/edit').PageEditTextarea;
 let EditTypeChooser: typeof import('../../src/page/edit').EditTypeChooser;
@@ -116,6 +122,21 @@ describe('PageEditTextarea', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
         expect(onClose).toHaveBeenCalled();
+    });
+
+    it('does not navigate when closed as an inline dialog', () => {
+        const onClose = vi.fn();
+        renderWithProviders(
+            <MemoryRouter initialEntries={['/previous', '/song/1']} initialIndex={1}>
+                <LocationDisplay />
+                <PageEditTextarea type="new" onClose={onClose} />
+            </MemoryRouter>,
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+        expect(onClose).toHaveBeenCalled();
+        expect(screen.getByTestId('location')).toHaveTextContent('/song/1');
     });
 
     it('shows lock screen when submitting', async () => {

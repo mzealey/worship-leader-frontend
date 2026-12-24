@@ -40,11 +40,11 @@ describe('PageList', () => {
         PageList = mod.PageList;
     });
 
-    it('renders the search hero and results', () => {
+    it('renders the search area and results without a search heading', () => {
         const { container } = renderWithProviders(<PageList />);
 
-        expect(screen.getByRole('heading', { name: 'Search' })).toBeInTheDocument();
-        expect(container.querySelector('.list-hero')).toBeTruthy();
+        expect(screen.queryByRole('heading', { name: 'Search' })).not.toBeInTheDocument();
+        expect(container.querySelector('.list-hero')).toBeNull();
         expect(screen.getByTestId('search-area')).toBeInTheDocument();
         expect(screen.getByTestId('song-list')).toBeInTheDocument();
         expect(container.querySelector('.side-section')).toBeNull();

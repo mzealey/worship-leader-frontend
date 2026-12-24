@@ -16,7 +16,6 @@
                 --splash-halo: rgba(59, 87, 225, 0.2);
                 --splash-halo-faint: rgba(59, 87, 225, 0.05);
                 --splash-halo-far: rgba(59, 87, 225, 0.02);
-                --splash-staff: rgba(59, 87, 225, 0.24);
                 --splash-card: linear-gradient(145deg, #5d79ff 0%, #3b57e1 48%, #293fc4 100%);
                 --splash-card-ink: #fff;
                 --splash-ring-bright: rgba(160, 178, 255, 0.6);
@@ -63,8 +62,6 @@
             #load-splash-screen .splash-aurora span:nth-child(1) { width: 52vmax; height: 52vmax; left: -14%; top: -20%; }
             #load-splash-screen .splash-aurora span:nth-child(2) { width: 44vmax; height: 44vmax; right: -12%; bottom: -18%; background: radial-gradient(circle, var(--splash-aurora-b), transparent 68%); animation-duration: 16s; animation-delay: -4s; }
             #load-splash-screen .splash-aurora span:nth-child(3) { width: 30vmax; height: 30vmax; left: 55%; top: -8%; opacity: 0.55; animation-duration: 9s; animation-delay: -2s; }
-            #load-splash-screen .splash-staff { position: absolute; left: 50%; top: 50%; z-index: 0; width: min(78vw, 700px); height: 132px; transform: translate(-50%, -50%) rotate(-7deg); display: flex; flex-direction: column; justify-content: space-between; opacity: 0.7; }
-            #load-splash-screen .splash-staff span { display: block; height: 1px; background: linear-gradient(90deg, transparent, var(--splash-staff) 18%, var(--splash-staff) 82%, transparent); }
             #load-splash-screen .splash-contain { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 32px; text-align: center; }
             #load-splash-screen .splash-mark {
                 position: relative;
@@ -125,7 +122,6 @@
                     --splash-halo: rgba(141, 162, 255, 0.26);
                     --splash-halo-faint: rgba(141, 162, 255, 0.05);
                     --splash-halo-far: rgba(141, 162, 255, 0.02);
-                    --splash-staff: rgba(141, 162, 255, 0.22);
                     --splash-card: linear-gradient(145deg, #9ab0ff 0%, #6078f8 52%, #4159db 100%);
                     --splash-card-ink: #081022;
                     --splash-ring-bright: rgba(180, 195, 255, 0.65);
@@ -250,13 +246,6 @@
 <!-- splashscreen -->
 <div id="load-splash-screen">
     <div class="splash-aurora" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    <div class="splash-staff" aria-hidden="true">
-        <span></span>
-        <span></span>
         <span></span>
         <span></span>
         <span></span>

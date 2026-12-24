@@ -106,7 +106,7 @@
     .settings-control.MuiToggleButtonGroup-root {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 8px;
     }
 
     .settings-field .MuiToggleButton-root {
@@ -149,9 +149,17 @@
         }
     }
 
+    .settings-theme-group {
+        align-items: stretch;
+        gap: 10px 8px;
+    }
+
     .settings-theme-group .MuiToggleButton-root {
         flex: 1 1 calc(33.333% - 6px);
         min-width: 120px;
+        min-height: 48px;
+        padding: 7px 10px;
+        line-height: 1.2;
     }
 
     .theme-swatch {

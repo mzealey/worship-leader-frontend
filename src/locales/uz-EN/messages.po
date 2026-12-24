@@ -228,7 +228,6 @@ msgid "Increase font size"
 msgstr "Shrift o'lchamini kattalashtirish"
 
 #: src/component/container.tsx
-#: src/page/list.tsx
 msgid "Search"
 msgstr "Qidirish"
 

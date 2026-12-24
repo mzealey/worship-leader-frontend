@@ -228,7 +228,6 @@ msgid "Increase font size"
 msgstr "ٴارىپ ولشەمىن ۇلكەيتۋ"
 
 #: src/component/container.tsx
-#: src/page/list.tsx
 msgid "Search"
 msgstr "ىزدەۋ"
 

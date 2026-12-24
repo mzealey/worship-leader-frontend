@@ -73,10 +73,8 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
     const [submitFailed, setSubmitFailed] = useState(false);
 
     const handleClose = useCallback(() => {
-        if (onClose) {
-            onClose();
-        }
-        navigate(-1);
+        if (onClose) onClose();
+        else navigate(-1);
     }, [onClose, navigate]);
 
     const updateCont = useCallback(

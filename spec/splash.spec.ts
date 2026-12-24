@@ -17,7 +17,7 @@ describe('splash screen', () => {
 
     it('adds layered motion and a sound-wave accent while respecting reduced motion', () => {
         expect(splash).toContain('splash-aurora');
-        expect(splash).toContain('splash-staff');
+        expect(splash).not.toContain('splash-staff');
         expect(splash).toContain('splash-eq');
         expect(html).toContain('@keyframes splash-eq');
         expect(html).toContain('@keyframes splash-aurora');

@@ -75,6 +75,7 @@ describe('TagsSection', () => {
 
         await screen.findByRole('button', { name: 'Worship' });
         expect(screen.getByRole('button', { name: 'Praise' })).toBeInTheDocument();
+        expect(document.querySelector('.tags-section')).toBeInTheDocument();
     });
 
     it('skips tags with unknown tag codes', async () => {

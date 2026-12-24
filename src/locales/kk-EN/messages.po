@@ -228,7 +228,6 @@ msgid "Increase font size"
 msgstr "Árip ólshemin úlkeıtu"
 
 #: src/component/container.tsx
-#: src/page/list.tsx
 msgid "Search"
 msgstr "Izdeý"
 
