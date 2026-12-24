@@ -74,13 +74,37 @@
         line-height: 1.3;
     }
 
-    .song-display .song-controls {
-        margin-left: 0;
-        margin-right: 0;
+    .song-display {
+        .song-and-details {
+            display: block;
+            padding: 0;
+            gap: 0;
+        }
+
+        .songs {
+            background-color: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: visible;
+        }
+
+        .song-controls {
+            margin-left: 0;
+            margin-right: 0;
+            padding: 0;
+        }
+
+        .presentation-area {
+            margin-top: 0;
+        }
     }
 
-    .songxml {
+    .songxml,
+    .presentation-area .songxml,
+    .songxml.presentation {
         line-height: 1.3;
+        color: #000 !important;
     }
 
     .showchords .chord > .chord-inner {

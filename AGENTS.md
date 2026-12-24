@@ -31,6 +31,40 @@ Turkish.
 
 Add any significant functionality improvements etc at the top of the CHANGELOG file as part of your work
 
+## UX/CSS change checklist
+
+Screen styling is only one part of this app. When changing UI, layout, themes or CSS, check the alternate modes and
+layouts that share the same components, rather than only the page you started on:
+
+- **App modes:** check both Worship Leader and Player modes (search/list, song page, sets/playlists, player bar and
+  settings).
+- **Song page modes:** check Lyrics and Chords, Sheet Music, side-by-side translations (both song columns should have
+  equal width and the secondary song must not duplicate the main song's chords/fingering sheet), the mobile section
+  scroller, and the View options drawer. The View options backdrop must not blur the song text it is previewing.
+- **Presentation:** check the inline presentation preview in settings, single-screen presentation (`F11`), the
+  standalone `presentor.html` display and dual-screen/cast mode (including the presenter controls). Verify black
+  background with white lyrics, presentation chord colours/size, top/middle positioning, separate verse navigation and
+  live updates while changing presentation options.
+- **Print:** check both `@media print` on a song page and the songbook print page/iframe. App chrome must be hidden,
+  text and chords must print black on white (regardless of the active theme), and screen-only card borders, shadows,
+  rounded corners, padding and trailing UI must not leak into print. Check the print title, source note, capo/key info,
+  notes/metadata, translations and RTL/vertical songs.
+- **Themes:** check Daylight, Hymnal, Midnight and Vesper, plus system/device mode. Pay attention to contrast, borders,
+  shadows, overlays and print rendering in each theme.
+- **Responsive layouts:** check phone-width and wide desktop layouts, toolbar overflow/menu buttons, bottom navigation
+  labels, sticky panels and scroll containers.
+- **RTL and languages:** check an RTL UI language such as Arabic (`ar`/`ar-EN`) or Uyghur (`ug-CN`), plus RTL song
+  content, vertical Mongolian (`mn-TR`), long labels and non-Latin scripts. Check mirrored borders, icons, spacing,
+  form controls and menus.
+- **Overlays and controls:** check dialogs, drawers and popovers, especially controls that preview live changes; prefer
+  inline/collapsible controls where a popover would obscure or clip the content being edited. Check keyboard/focus
+  states, disabled states and reduced-motion handling.
+- **Song details/notes:** check the song info sidebar, translations, source/scripture/music/words notes, tags, albums
+  and recordings on screen and in print.
+
+Add style regression tests under `spec/` for CSS rules fixing these modes/bugs, and use the browser/print preview when
+possible to verify them visually.
+
 ## TypeScript Conversion Rules
 
 ### General Principles

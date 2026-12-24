@@ -28,7 +28,7 @@ msgstr "Дээшлүүлэх"
 msgid "File successfully downloaded"
 msgstr "Файл амжилттай татагдлаа"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Утасгүй дэлгэцийг дахин хайх"
 
@@ -764,7 +764,7 @@ msgstr "Үзүүлэх төхөөрөмж сонгох"
 msgid "Initializing..."
 msgstr "Ачааллаж байна..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Үзүүлэх аккордын өнгө"
 
@@ -894,7 +894,7 @@ msgstr "Бусад хэл"
 msgid "Tags"
 msgstr "Тэмдэглэгээ"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Байршил"
 
@@ -1029,7 +1029,7 @@ msgstr "Хажуугийн цэсийг харуулах"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Дунд"
 
@@ -1062,7 +1062,7 @@ msgstr "Тоглуулах жагсаалт болон дуртай дуунуу
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Шүлгийг тусад нь харуулах"
 
@@ -1099,6 +1099,11 @@ msgstr "Дууны жагсаалт"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Үзүүлэх сонголтууд"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Энэ монитор"
 msgid "Update Songs"
 msgstr "Дуунуудыг шинэчлэх"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Дээд"
 
@@ -1291,7 +1296,7 @@ msgstr "Багцаас гарах"
 msgid "Something Went Wrong"
 msgstr "Алдаа гарлаа"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Үзүүлэхэд аккордыг харуулах"
 

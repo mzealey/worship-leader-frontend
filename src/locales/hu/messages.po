@@ -28,7 +28,7 @@ msgstr "Felfelé hangolás"
 msgid "File successfully downloaded"
 msgstr "A fájl sikeresen letöltve"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Vezeték nélküli képernyők újrakeresése"
 
@@ -764,7 +764,7 @@ msgstr "Válassz megjelenítő eszközt"
 msgid "Initializing..."
 msgstr "Inicializálás..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Akkord színe a vetítésben"
 
@@ -894,7 +894,7 @@ msgstr "Egyéb nyelvek"
 msgid "Tags"
 msgstr "Címkék"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Pozíció"
 
@@ -1029,7 +1029,7 @@ msgstr "Oldalsáv megjelenítése"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Középen"
 
@@ -1062,7 +1062,7 @@ msgstr "Lejátszási listák és kedvencek importálása"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Versszakok külön megjelenítése"
 
@@ -1099,6 +1099,11 @@ msgstr "Dalok listája"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Vetítési beállítások"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Ez a megjelenítő"
 msgid "Update Songs"
 msgstr "Dalok frissítése"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Fent"
 
@@ -1291,7 +1296,7 @@ msgstr "Kilépés a Set-ből"
 msgid "Something Went Wrong"
 msgstr "Valami hiba történt"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Akkordok megjelenítése vetítéskor"
 

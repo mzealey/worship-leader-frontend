@@ -209,6 +209,12 @@
             letter-spacing: -0.003em;
             color: var(--mui-palette-text-highlight);
         }
+
+        // Presentation mode always has a black background, so keep the lyrics
+        // white even on light themes where text-highlight is dark.
+        .songxml.presentation {
+            color: #fff;
+        }
     }
 
     .sidebyside-panel {

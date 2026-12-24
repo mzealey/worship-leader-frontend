@@ -37,48 +37,106 @@
 .chord-color-picker {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 8px;
+    width: 100%;
+
+    .view-options-color-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 0 12px;
+        box-sizing: border-box;
+        border: 1px solid var(--mui-palette-border-main);
+        border-radius: 12px;
+        background-color: var(--mui-palette-background-paper);
+        color: var(--mui-palette-text-primary);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 550;
+        line-height: 1.3;
+        text-align: left;
+        cursor: pointer;
+        transition:
+            border-color var(--app-transition-fast),
+            background-color var(--app-transition-fast);
+
+        &:hover {
+            border-color: var(--mui-palette-primary-main);
+        }
+
+        &[aria-expanded='true'] {
+            border-color: var(--mui-palette-primary-main);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--mui-palette-primary-main);
+            outline-offset: 2px;
+        }
+    }
 }
 
 .chord-color-circle {
     display: block;
     background-color: var(--swatch-color);
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
-    cursor: pointer;
-    border: 1px solid #ccc;
+    border: 1px solid var(--mui-palette-border-main);
+    box-shadow: inset 0 0 0 2px var(--mui-palette-background-paper);
     flex-shrink: 0;
     box-sizing: border-box;
 }
 
 .chord-color-grid {
     display: grid;
-    grid-template-columns: repeat(6, 25px);
-    gap: 2px;
-    padding: 4px 0;
-    align-self: flex-start;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    max-width: 300px;
+    padding: 0;
+    margin: 0;
 
-    // Nest under .chord-color-grid so these rules win over MUI ButtonBase's
-    // injected styles (background-color/border/Padding resets).
+    // Keep the selector nested so these rules win over MUI ButtonBase's
+    // injected background/border/padding resets.
     .chord-color-swatch {
         background-color: var(--swatch-color);
-        width: 25px;
-        height: 25px;
+        width: 100%;
+        aspect-ratio: 1 / 1;
         min-width: 0;
         padding: 0;
+        margin: 0;
         cursor: pointer;
-        border: 1px solid #ccc;
+        border: 1px solid var(--mui-palette-border-main);
         border-radius: 0;
         box-sizing: border-box;
+        transition:
+            transform var(--app-transition-fast),
+            box-shadow var(--app-transition-fast);
+
+        &:hover {
+            transform: scale(1.08);
+            z-index: 1;
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--mui-palette-primary-main);
+            outline-offset: 2px;
+        }
 
         &.selected,
         &[aria-pressed='true'] {
-            border: 2px solid #000;
-        }
-
-        &:hover {
-            border: 2px solid #000;
+            position: relative;
+            z-index: 1;
+            box-shadow:
+                inset 0 0 0 2px var(--mui-palette-background-paper),
+                inset 0 0 0 4px var(--mui-palette-text-primary);
         }
     }
 }

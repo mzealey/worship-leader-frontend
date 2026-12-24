@@ -28,7 +28,7 @@ msgstr "جوعورۇ كۉۉلۅۅ"
 msgid "File successfully downloaded"
 msgstr "فايل ىيگىلىكتۉۉ جۉكتۅلۉپ الىندى"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "زىمسىز ەكراندار ۉچۉن قايرادان سكاندەرلۅۅ"
 
@@ -764,7 +764,7 @@ msgstr "كۅرسۅتۉۉ ۉچۉن تۉزمۅكتۉ تانداڭىز"
 msgid "Initializing..."
 msgstr "العاچقى داياردوو..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "كۅرسۅتۉۉدۅگۉ اققورددوردۇن تۉسۉ"
 
@@ -894,7 +894,7 @@ msgstr "باشقا تىلدەر"
 msgid "Tags"
 msgstr "بەلگىلەر"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "ورۇن"
 
@@ -1029,7 +1029,7 @@ msgstr "قاپتالداعى پانەلدى كۅرسۅتۉۉ"
 msgid "ID"
 msgstr "id"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "ورتوسۇ"
 
@@ -1062,7 +1062,7 @@ msgstr "جىيناقتار جانا تاندالمالاردى ىمپورتتو�
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "كوپلەتتەردى ۅزۉنچۅ كۅرسۅتۉۉ"
 
@@ -1099,6 +1099,11 @@ msgstr "ىرلاردىن تىزمەسى"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "كۅرسۅتۉۉ پارامەترلەرى"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "بۇل مونئتور"
 msgid "Update Songs"
 msgstr "ىرلاردى جاڭىرتۇۇ"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "جوعورۇ"
 
@@ -1291,7 +1296,7 @@ msgstr "جىيناقتان چىعۇۇ"
 msgid "Something Went Wrong"
 msgstr "بئر نەرسە قاتا كەتتى"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "كۅرسۅتۉۉدۅ اققورددور كۅرسۅتۉۉ"
 

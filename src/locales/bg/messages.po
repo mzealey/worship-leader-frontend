@@ -28,7 +28,7 @@ msgstr "Повиши тона"
 msgid "File successfully downloaded"
 msgstr "Файлът е свален успешно."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Сканирай отново за безжични екрани"
 
@@ -764,7 +764,7 @@ msgstr "Избери устройство за презентиране"
 msgid "Initializing..."
 msgstr "Инициализиране..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Цвят на акордите в презентацията"
 
@@ -894,7 +894,7 @@ msgstr "Други езици"
 msgid "Tags"
 msgstr "Етикети"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Позиция"
 
@@ -1029,7 +1029,7 @@ msgstr "Покажи страничната лента"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Среда"
 
@@ -1062,7 +1062,7 @@ msgstr "Импортиране на плейлисти и любими"
 msgid "VK"
 msgstr "ВК"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Покажи куплетите отделно"
 
@@ -1099,6 +1099,11 @@ msgstr "Списък с песни"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Опции за представяне"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Този монитор"
 msgid "Update Songs"
 msgstr "Обнови песните"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Горе"
 
@@ -1291,7 +1296,7 @@ msgstr "Излез от списъка"
 msgid "Something Went Wrong"
 msgstr "Нещо се обърка"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Покажи акордите в представянето"
 

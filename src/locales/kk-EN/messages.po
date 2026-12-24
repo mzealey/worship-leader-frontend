@@ -28,7 +28,7 @@ msgstr "Dybysyn joǵarylatý"
 msgid "File successfully downloaded"
 msgstr "Faıl sátti júkteldi"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Symsyz ekrandardy qaıta skanerleý"
 
@@ -764,7 +764,7 @@ msgstr "Kórsetilim quralyn tańdańyz"
 msgid "Initializing..."
 msgstr "Inıtsıalızatsııa"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Kórsetilimdegi akkordtardyń túsi"
 
@@ -894,7 +894,7 @@ msgstr "Basqa tilder"
 msgid "Tags"
 msgstr "Tegter"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Orny"
 
@@ -1029,7 +1029,7 @@ msgstr "Búıirlik paneldi kórsetý"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Orta"
 
@@ -1062,7 +1062,7 @@ msgstr "Jınaqtar men tańdaýlylardy importtaý"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Shumaqtardy bólek kórsetý"
 
@@ -1099,6 +1099,11 @@ msgstr "Ánderdiń tizimi"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Kórsetilim parametrleri"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Osy monıtor"
 msgid "Update Songs"
 msgstr "Ánderdi jańartý"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Joǵary"
 
@@ -1291,7 +1296,7 @@ msgstr "Jınaqtan shyǵý"
 msgid "Something Went Wrong"
 msgstr "Birdeńe durys bolmady"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Kórsetilimde akkordtardy kórsetý"
 

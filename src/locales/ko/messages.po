@@ -28,7 +28,7 @@ msgstr "음 올리기"
 msgid "File successfully downloaded"
 msgstr "파일이 성공적으로 다운로드되었습니다"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "무선 화면 다시 검색"
 
@@ -764,7 +764,7 @@ msgstr "표시 기기 선택"
 msgid "Initializing..."
 msgstr "초기화 중..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "프레젠테이션 코드 색상"
 
@@ -894,7 +894,7 @@ msgstr "기타 언어"
 msgid "Tags"
 msgstr "태그"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "위치"
 
@@ -1029,7 +1029,7 @@ msgstr "사이드바 보기"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "가운데"
 
@@ -1062,7 +1062,7 @@ msgstr "재생목록 및 즐겨찾기 가져오기"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "절을 따로 표시"
 
@@ -1099,6 +1099,11 @@ msgstr "찬양 목록"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "프레젠테이션 옵션"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "이 모니터"
 msgid "Update Songs"
 msgstr "찬양 업데이트"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "위"
 
@@ -1291,7 +1296,7 @@ msgstr "세트 나가기"
 msgid "Something Went Wrong"
 msgstr "문제가 발생했습니다"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "프레젠테이션에서 코드 표시"
 

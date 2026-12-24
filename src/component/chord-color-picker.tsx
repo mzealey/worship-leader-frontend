@@ -1,7 +1,7 @@
 import { t } from '@lingui/core/macro';
-import { Box, ButtonBase, Popover } from '@mui/material';
+import { ButtonBase } from '@mui/material';
 import clsx from 'clsx';
-import { useState, type CSSProperties } from 'react';
+import { useId, useState, type CSSProperties, type KeyboardEvent } from 'react';
 
 const PREDEFINED_COLORS = [
     '000000',
@@ -49,55 +49,56 @@ interface ChordColorPickerProps {
 }
 
 export function ChordColorPicker({ color, onChange, label }: ChordColorPickerProps) {
-    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-    const open = !!anchorEl;
+    const [open, setOpen] = useState(false);
+    const grid_id = `chord-color-grid-${useId().replace(/:/g, '')}`;
     const display_label = label ?? t`Chord colour`;
+    const normalized_color = color.toLowerCase();
 
     const handleSelectColor = (newColor: string) => {
         onChange('#' + newColor);
-        setAnchorEl(null);
+        setOpen(false);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+        if (e.key === 'Escape' && open) {
+            e.stopPropagation();
+            setOpen(false);
+        }
     };
 
     return (
-        <div className="chord-color-picker">
+        <div className="chord-color-picker" onKeyDown={handleKeyDown}>
             <ButtonBase
                 type="button"
                 className="view-options-color-row"
-                onClick={(e) => setAnchorEl(open ? null : e.currentTarget)}
+                onClick={() => setOpen((is_open) => !is_open)}
                 aria-expanded={open}
-                aria-haspopup="true"
-                aria-controls={open ? 'chord-color-grid' : undefined}
+                aria-controls={open ? grid_id : undefined}
                 aria-label={display_label}
             >
                 <span>{display_label}</span>
-                <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} />
+                <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} aria-hidden="true" />
             </ButtonBase>
-            <Popover
-                open={open}
-                anchorEl={anchorEl}
-                onClose={() => setAnchorEl(null)}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
-                transformOrigin={{ vertical: 'top', horizontal: 'left' }}
-                slotProps={{
-                    root: { sx: (theme) => ({ zIndex: theme.zIndex.modal + 3 }) },
-                    paper: { id: 'chord-color-grid' },
-                }}
-            >
-                <Box className="chord-color-grid" role="group" aria-label={display_label}>
-                    {PREDEFINED_COLORS.map((c) => (
-                        <ButtonBase
-                            type="button"
-                            key={c}
-                            data-testid={`color-swatch-${c}`}
-                            onClick={() => handleSelectColor(c)}
-                            className={clsx('chord-color-swatch', color === '#' + c && 'selected')}
-                            style={{ '--swatch-color': '#' + c } as CSSProperties}
-                            aria-label={'#' + c}
-                            aria-pressed={color === '#' + c}
-                        />
-                    ))}
-                </Box>
-            </Popover>
+            {open ? (
+                <div id={grid_id} className="chord-color-grid" role="group" aria-label={display_label}>
+                    {PREDEFINED_COLORS.map((c) => {
+                        const swatch_color = '#' + c;
+                        const selected = normalized_color === swatch_color.toLowerCase();
+                        return (
+                            <ButtonBase
+                                type="button"
+                                key={c}
+                                data-testid={`color-swatch-${c}`}
+                                onClick={() => handleSelectColor(c)}
+                                className={clsx('chord-color-swatch', selected && 'selected')}
+                                style={{ '--swatch-color': swatch_color } as CSSProperties}
+                                aria-label={swatch_color}
+                                aria-pressed={selected}
+                            />
+                        );
+                    })}
+                </div>
+            ) : null}
         </div>
     );
 }

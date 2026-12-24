@@ -249,16 +249,16 @@
         margin: 0;
         width: 100%;
         max-width: none;
-        display: block;
         height: auto;
-        max-height: 180px;
+        aspect-ratio: 1 / 1;
+        display: block;
         object-fit: cover;
         border-radius: 16px;
     }
 
     .sidebar-logo-image {
-        height: 92px;
-        padding: 20px 26px;
+        height: auto;
+        padding: 22%;
         box-sizing: border-box;
         background: linear-gradient(135deg, var(--mui-palette-primary-main), rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.72));
         color: var(--mui-palette-primary-contrastText);

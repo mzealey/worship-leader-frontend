@@ -1,0 +1,164 @@
+// presentation-options.tsx
+
+.presentation-options-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .settings-list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .settings-label {
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 0;
+        margin: 0;
+
+        .MuiFormControlLabel-label {
+            flex: 1 1 auto;
+            min-width: 0;
+            margin-right: 12px;
+            font-size: 0.875rem;
+            font-weight: 520;
+            line-height: 1.4;
+            color: var(--mui-palette-text-primary);
+        }
+
+        .settings-control {
+            min-width: 0;
+        }
+    }
+
+    .settings-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .settings-field-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--mui-palette-text-secondary);
+        letter-spacing: 0.01em;
+    }
+
+    .settings-control.MuiToggleButtonGroup-root {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .settings-field .MuiToggleButton-root {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 6px;
+        font-size: 0.8125rem;
+        font-weight: 550;
+        line-height: 1.25;
+        padding: 9px 10px;
+        text-align: center;
+        border-radius: 12px !important;
+        border: 1px solid transparent !important;
+        margin: 0 !important;
+        color: var(--mui-palette-text-primary);
+        background-color: var(--mui-palette-background-grey);
+        text-transform: none;
+        transition:
+            background-color var(--app-transition-fast),
+            color var(--app-transition-fast),
+            border-color var(--app-transition-fast),
+            box-shadow var(--app-transition-fast);
+
+        &:hover {
+            background-color: var(--mui-palette-border-main);
+        }
+
+        &.Mui-selected,
+        &.Mui-selected:hover {
+            background-color: var(--mui-palette-primary-main);
+            color: var(--mui-palette-primary-contrastText);
+            border-color: var(--mui-palette-primary-main);
+            font-weight: 650;
+            box-shadow: 0 3px 10px -2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.5);
+        }
+    }
+
+    > .MuiButton-root {
+        min-height: 42px;
+        border-radius: 12px;
+    }
+}
+
+.presentation-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .presentation-preview-screen {
+        display: flex;
+        flex-direction: column;
+        min-height: 240px;
+        padding: 16px;
+        box-sizing: border-box;
+        background-color: #05070b;
+        color: #fff;
+        border: 1px solid var(--mui-palette-border-main);
+        border-radius: 16px;
+        overflow: hidden;
+
+        &.presentation-position-top {
+            justify-content: flex-start;
+        }
+
+        &.presentation-position-middle {
+            justify-content: center;
+        }
+    }
+
+    .presentation-preview-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .presentation-preview-section {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .songxml.presentation {
+        color: #fff;
+        text-align: center;
+        padding-bottom: 0;
+        font-size: 16px;
+        max-width: none;
+        flex-shrink: 0;
+
+        .chorus,
+        .bridge,
+        .prechorus {
+            padding-left: 0;
+            font-style: italic;
+        }
+
+        .chorus,
+        .verse,
+        .bridge,
+        .prechorus {
+            margin-top: 0.5em;
+        }
+
+        .has-chords {
+            line-height: 200% !important;
+        }
+    }
+}
+
+.presentation-options-dialog-content {
+    padding-top: 8px;
+}

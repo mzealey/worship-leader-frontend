@@ -28,7 +28,7 @@ msgstr "Deng bilind bike"
 msgid "File successfully downloaded"
 msgstr "Dosye bi serkeftî hate daxistin"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Ji nû ve li ekranên bêtêl bigere"
 
@@ -764,7 +764,7 @@ msgstr "Amûreke pêşkêşkirinê hilbijêre"
 msgid "Initializing..."
 msgstr "Tê destpêkirin..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Renga kordan a pêşkêşkirinê"
 
@@ -894,7 +894,7 @@ msgstr "Zimanên din"
 msgid "Tags"
 msgstr "Nîşanan"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Cîh"
 
@@ -1029,7 +1029,7 @@ msgstr "Rexstûnê Xuya Bike"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Navber"
 
@@ -1062,7 +1062,7 @@ msgstr "Lîsteyên Lêdanê û Bijareyan Import Bike"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Beşan cuda xuya bike"
 
@@ -1099,6 +1099,11 @@ msgstr "Lîsteya Lavijan"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Vebijarkên Pêşkêşkirinê"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Ev ekran"
 msgid "Update Songs"
 msgstr "Lavijan Nûjen Bike"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Jor"
 
@@ -1291,7 +1296,7 @@ msgstr "Ji Komê Derkeve"
 msgid "Something Went Wrong"
 msgstr "Tiştek Çewt Çû"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Di pêşkêşkirinê de kordan xuya bike"
 

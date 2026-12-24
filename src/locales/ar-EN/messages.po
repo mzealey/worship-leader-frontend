@@ -28,7 +28,7 @@ msgstr "ạrfʿ ạlngẖmẗ"
 msgid "File successfully downloaded"
 msgstr "tm tnzyl ạlmlf bnjạḥ"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "ạ̹ʿạdẗ ạlbḥtẖ ʿn sẖạsẖạt lạslkyẗ"
 
@@ -764,7 +764,7 @@ msgstr "ạkẖtr jhạz ạlʿrḍ"
 msgid "Initializing..."
 msgstr "jạriⁿ ạlthyỷẗ..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "lwn ạlkwrdạt fy ạlʿrḍ"
 
@@ -894,7 +894,7 @@ msgstr "lgẖạt ạ̉kẖrạ"
 msgid "Tags"
 msgstr "ạlwswm"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "ạlmwḍʿ"
 
@@ -1029,7 +1029,7 @@ msgstr "ạ̹ẓhạr ạlsẖryṭ ạljạnby"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "ạlwsṭ"
 
@@ -1062,7 +1062,7 @@ msgstr "ạstyrạd qwạỷm ạltsẖgẖyl wạlmfḍlạt"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "ạ̹ẓhạr ạlmqạṭʿ bshkl mnfṣl"
 
@@ -1099,6 +1099,11 @@ msgstr "qạỷmẗ ạltrạnym"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "kẖyạrạt ạlʿrḍ ạltqdyṃy"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "hdẖh ạlsẖạsẖẗ"
 msgid "Update Songs"
 msgstr "tḥdytẖ ạltrạnym"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "ạlạʿlạ"
 
@@ -1291,7 +1296,7 @@ msgstr "kẖrwj mn ạlmjmwʿẗ"
 msgid "Something Went Wrong"
 msgstr "ḥdtẖ kẖṭạ̉ mạ"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "ạ̹ẓhạr ạlkwrdạt fy ạlʿrḍ"
 

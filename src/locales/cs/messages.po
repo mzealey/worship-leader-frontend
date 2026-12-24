@@ -28,7 +28,7 @@ msgstr "Zvýšit tón"
 msgid "File successfully downloaded"
 msgstr "Soubor byl úspěšně stažen."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Znovu vyhledat bezdrátové obrazovky"
 
@@ -764,7 +764,7 @@ msgstr "Vyberte zařízení pro prezentaci"
 msgid "Initializing..."
 msgstr "Inicializace..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Barva akordů v prezentaci"
 
@@ -894,7 +894,7 @@ msgstr "Další jazyky"
 msgid "Tags"
 msgstr "Štítky"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Pozice"
 
@@ -1029,7 +1029,7 @@ msgstr "Zobrazit postranní panel"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Střed"
 
@@ -1062,7 +1062,7 @@ msgstr "Importovat seznamy skladeb a oblíbené"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Zobrazit sloky odděleně"
 
@@ -1099,6 +1099,11 @@ msgstr "Seznam písní"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Možnosti prezentace"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Tento monitor"
 msgid "Update Songs"
 msgstr "Aktualizovat písně"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Nahoru"
 
@@ -1291,7 +1296,7 @@ msgstr "Opustit sestavu"
 msgid "Something Went Wrong"
 msgstr "Něco se pokazilo"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Zobrazit akordy při prezentaci"
 

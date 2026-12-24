@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -29,6 +29,9 @@ describe('PageSongInfo', () => {
         }));
         vi.doMock('../../src/db/offline-common', () => ({ OfflineDBCommon: class {} }));
         vi.doMock('../../src/globals', () => ({
+            EVENT_SOCKET_HOST: '',
+            DEBUG: false,
+            get_uuid: () => 'test-uuid',
             match_media_watcher: vi.fn().mockReturnValue({ unsubscribe: vi.fn() }),
             BUILD_TYPE: 'www',
             get_client_type: () => 'www',
@@ -115,6 +118,9 @@ describe('PageSongInfo', () => {
         vi.doMock('../../src/component/song-list', () => ({
             TextDirection: ({ children }: any) => <span>{children}</span>,
         }));
+        vi.doMock('../../src/component/presentation-options', () => ({
+            PresentationOptions: () => <div data-testid="presentation-options" />,
+        }));
         vi.doMock('../../src/component/song-view-options', () => ({
             SongViewOptions: ({ open, onClose }: any) =>
                 open ? (
@@ -194,6 +200,22 @@ describe('PageSongInfo', () => {
         renderWithRouter(<PageSongInfo requested_song_id={1} />);
 
         await screen.findByText('Share');
+    });
+
+    it('opens presentation options from the topbar button', async () => {
+        renderWithRouter(<PageSongInfo requested_song_id={1} />);
+
+        const button = await screen.findByRole('button', { name: 'Presentation Options' });
+        expect(screen.queryByRole('dialog')).toBeNull();
+
+        fireEvent.click(button);
+
+        const dialog = await screen.findByRole('dialog');
+        expect(within(dialog).getByTestId('presentation-options')).toBeInTheDocument();
+        expect(button).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     });
 
     it('toggles the view options panel from the topbar button', async () => {

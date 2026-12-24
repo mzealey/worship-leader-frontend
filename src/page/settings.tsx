@@ -4,16 +4,14 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAppMode } from '../app-mode';
 import { copy_to_clipboard } from '../clipboard';
 import { ImageButton, ThinPage } from '../component/basic';
-import { ChordColorPicker } from '../component/chord-color-picker';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
-import { PresentationPreview } from '../component/presentation-preview';
+import { PresentationOptions } from '../component/presentation-options';
 import { SongViewOptionsContent } from '../component/song-view-options';
 import { TopBar } from '../component/top-bar';
 import { UILanguageChooser } from '../component/uilanguagechooser';
 import * as dbModule from '../db';
 import { may_support_offline, switch_db_api } from '../db-init';
-import { get_presentation, useCast } from '../dual-present';
 import { eventSocket } from '../event-socket';
 import { APP_VERSION, BUILD_DATE, BUILD_TYPE, get_client_type, get_uuid, GIT_SHA } from '../globals';
 
@@ -230,14 +228,10 @@ const DbOptionLabel = ({ text }: { text: string }) => {
 };
 
 export const PageSettings = () => {
-    const show_cast_scan = useCast((state) => state.supported && !state.available);
     const appMode = useAppMode();
     const isPlayer = appMode === 'player';
     const [, setModeSetting] = useSetting('app-mode');
     const [theme, setTheme] = useSetting('theme');
-    const [presentationChordColor, setPresentationChordColor] = useSetting('presentation-chord-color');
-    const [presentationPosition, setPresentationPosition] = useSetting('presentation-position');
-    const [showChordsInPresentation] = useSetting('show-chords-in-presentation');
     const [dbType, setDbType] = useState<string>('');
     const [nextUpdateTs, setNextUpdateTs] = useState<number | null>(null);
     const [showDbLang, setShowDbLang] = useState<boolean>(false);
@@ -399,41 +393,7 @@ export const PageSettings = () => {
                             </SettingsSection>
 
                             <SettingsSection title={t`Presentation`}>
-                                <div className="settings-list">
-                                    <SettingSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
-                                    {showChordsInPresentation ? (
-                                        <div className="settings-field">
-                                            <ChordColorPicker
-                                                color={presentationChordColor}
-                                                onChange={setPresentationChordColor}
-                                                label={t`Presentation chord colour`}
-                                            />
-                                        </div>
-                                    ) : null}
-                                    <SettingSwitch setting="show-verses-separately" label={t`Show verses separately`} />
-                                    <div className="settings-field">
-                                        <span className="settings-field-label">{t`Position`}</span>
-                                        <ToggleButtonGroup
-                                            exclusive
-                                            size="small"
-                                            value={presentationPosition}
-                                            onChange={(_e, value) => {
-                                                if (value !== null) setPresentationPosition(value as Settings['presentation-position']);
-                                            }}
-                                            className="settings-control"
-                                            aria-label={t`Position`}
-                                        >
-                                            <ToggleButton value="top">{t`Top`}</ToggleButton>
-                                            <ToggleButton value="middle">{t`Middle`}</ToggleButton>
-                                        </ToggleButtonGroup>
-                                    </div>
-                                </div>
-                                {show_cast_scan ? (
-                                    <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
-                                        {t`Rescan for wireless screens`}
-                                    </Button>
-                                ) : null}
-                                <PresentationPreview />
+                                <PresentationOptions />
                             </SettingsSection>
                         </>
                     ) : null}

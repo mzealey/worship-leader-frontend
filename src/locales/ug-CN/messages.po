@@ -28,7 +28,7 @@ msgstr "ئاھاڭنى كۆتۈرۈش"
 msgid "File successfully downloaded"
 msgstr "ھۆججەت مۇۋەپپەقىيەتلىك چۈشۈرۈلدى"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "سىمسىز ئېكرانلارنى قايتا ئىزدەش"
 
@@ -764,7 +764,7 @@ msgstr "كۆرسىتىش ئۈسكۈنىسىنى تاللاڭ"
 msgid "Initializing..."
 msgstr "دەسلەپلەشتۈرۈۋاتىدۇ…"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "كۆرسىتىشتىكى ئاككوردنىڭ رەڭى"
 
@@ -894,7 +894,7 @@ msgstr "باشقا تىللار"
 msgid "Tags"
 msgstr "خەتكۈشلەر"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "ئورنى"
 
@@ -1029,7 +1029,7 @@ msgstr "يان تاختىنى كۆرسىتىش"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "ئوتتۇرىسى"
 
@@ -1062,7 +1062,7 @@ msgstr "قويۇش تىزىملىكلىرى ۋە سۆيۈملۈكلەرنى ئى
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "مىسرالارنى ئايرىم كۆرسىتىش"
 
@@ -1099,6 +1099,11 @@ msgstr "ناخشا تىزىملىكى"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "كۆرسىتىش تاللانمىلىرى"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "بۇ ئېكران"
 msgid "Update Songs"
 msgstr "ناخشىلارنى يېڭىلاش"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "ئۈستى"
 
@@ -1291,7 +1296,7 @@ msgstr "توپلانمىدىن چىقىڭ"
 msgid "Something Went Wrong"
 msgstr "نېمىدۇر خاتالىق كۆرۈلدى"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "كۆرسىتىشتە ئاككوردلارنى كۆرسىتىش"
 

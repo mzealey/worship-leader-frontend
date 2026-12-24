@@ -28,7 +28,7 @@ msgstr "Тизлештир"
 msgid "File successfully downloaded"
 msgstr "Дося башаръйла индирилди"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Каблосуз екранъ тара"
 
@@ -764,7 +764,7 @@ msgstr "Сунуджу моду ичин бир екран сечин"
 msgid "Initializing..."
 msgstr "Башлатълъйор..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Сунум акор ренги"
 
@@ -894,7 +894,7 @@ msgstr "Диер диллер"
 msgid "Tags"
 msgstr "Етикетлер"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Позицион"
 
@@ -1029,7 +1029,7 @@ msgstr "Ян панели гьостер"
 msgid "ID"
 msgstr "Код"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Ортада"
 
@@ -1062,7 +1062,7 @@ msgstr "Листелери ве Фаворилери Импорт Ет"
 msgid "VK"
 msgstr "ВК"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Къыталары айры гьостер"
 
@@ -1099,6 +1099,11 @@ msgstr "Илахи листеси"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Опенсонг"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Сунум Сеченеклери"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Бу екран"
 msgid "Update Songs"
 msgstr "Илахилери Гюнджелле"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Юкаръда"
 
@@ -1291,7 +1296,7 @@ msgstr "Листеден Чък"
 msgid "Something Went Wrong"
 msgstr "Бир Шей Янлъш Гитти"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Сунумда акорларъ гьостер"
 

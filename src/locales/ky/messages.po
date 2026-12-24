@@ -28,7 +28,7 @@ msgstr "Жогору күүлөө"
 msgid "File successfully downloaded"
 msgstr "Файл ийгиликтүү жүктөлүп алынды"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Зымсыз экрандар үчүн кайрадан скандоо"
 
@@ -764,7 +764,7 @@ msgstr "Көрсөтүү үчүн түзмөктү тандаңыз"
 msgid "Initializing..."
 msgstr "Алгачкы даярдоо..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Көрсөтүүдөгү аккорддордун түсү"
 
@@ -894,7 +894,7 @@ msgstr "Башка тилдер"
 msgid "Tags"
 msgstr "Белгилер"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Орун"
 
@@ -1029,7 +1029,7 @@ msgstr "Капталдагы панелди көрсөтүү"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Орто"
 
@@ -1062,7 +1062,7 @@ msgstr "Жыйнактарды жана тандалмаларды импорт�
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Куплеттерди өзүнчө көрсөтүү"
 
@@ -1099,6 +1099,11 @@ msgstr "Ырлардын тизмеси"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Көрсөтүү параметрлери"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Бул монитор"
 msgid "Update Songs"
 msgstr "Ырларды жаңыртуу"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Жогору"
 
@@ -1291,7 +1296,7 @@ msgstr "Жыйнактан чыгуу"
 msgid "Something Went Wrong"
 msgstr "Бир нерсе туура эмес кетти"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Көрсөтүүдө аккорддорду көрсөтүү"
 

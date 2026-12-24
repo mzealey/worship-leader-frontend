@@ -28,7 +28,7 @@ msgstr "Accorder plus haut"
 msgid "File successfully downloaded"
 msgstr "Le fichier a été téléchargé avec succès"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Rechercher les écrans sans fil"
 
@@ -764,7 +764,7 @@ msgstr "Sélectionner le dispositif de présentation"
 msgid "Initializing..."
 msgstr "Initialisation..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Couleur des accords en présentation"
 
@@ -894,7 +894,7 @@ msgstr "Autres langues"
 msgid "Tags"
 msgstr "Étiquettes"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Position"
 
@@ -1029,7 +1029,7 @@ msgstr "Afficher la barre latérale"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Milieu"
 
@@ -1062,7 +1062,7 @@ msgstr "Importer les listes de lecture et favoris"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Afficher les couplets séparément"
 
@@ -1099,6 +1099,11 @@ msgstr "Liste de chants"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Options de présentation"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Ce moniteur"
 msgid "Update Songs"
 msgstr "Mettre les chants à jour"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Haut"
 
@@ -1291,7 +1296,7 @@ msgstr "Quitter la sélection"
 msgid "Something Went Wrong"
 msgstr "Une erreur s'est produite"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Afficher les accords en présentation"
 

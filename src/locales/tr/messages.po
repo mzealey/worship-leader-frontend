@@ -28,7 +28,7 @@ msgstr "Tizleştir"
 msgid "File successfully downloaded"
 msgstr "Dosya başarıyla indirildi"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Kablosuz ekranları yeniden tara"
 
@@ -764,7 +764,7 @@ msgstr "Sunum cihazını seçin"
 msgid "Initializing..."
 msgstr "Başlatılıyor..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Sunum akor rengi"
 
@@ -894,7 +894,7 @@ msgstr "Diğer diller"
 msgid "Tags"
 msgstr "Etiketler"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Konum"
 
@@ -1029,7 +1029,7 @@ msgstr "Kenar Çubuğunu Göster"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Orta"
 
@@ -1062,7 +1062,7 @@ msgstr "Listeleri ve Favori İlahileri İçe Aktar"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Kıtaları ayrı göster"
 
@@ -1099,6 +1099,11 @@ msgstr "İlahi listesi"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Sunum Seçenekleri"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Bu ekran"
 msgid "Update Songs"
 msgstr "İlahileri Güncelle"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Üst"
 
@@ -1291,7 +1296,7 @@ msgstr "Listeden Çık"
 msgid "Something Went Wrong"
 msgstr "Bir Şeyler Ters Gitti"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Sunumda akorları göster"
 

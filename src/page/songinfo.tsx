@@ -6,9 +6,11 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'rea
 import { Navigate, useLocation, useNavigate } from 'react-router';
 import { useIsPlayerMode } from '../app-mode';
 import { useCanPrint } from '../can-print';
+import { AppDialog } from '../component/app-dialog';
 import { ImageButton } from '../component/basic';
 import { useLastButtonHandler, type LastButtonHandler } from '../component/container';
 import * as Icon from '../component/icons';
+import { PresentationOptions } from '../component/presentation-options';
 import { Link } from '../component/router-link';
 import { TextDirection } from '../component/song-list';
 import { SongViewOptions } from '../component/song-view-options';
@@ -71,6 +73,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
     const [show_copy, setShowCopy] = useState<boolean>(false);
     const [show_present, setShowPresent] = useState<boolean>(false);
     const [show_view_options, setShowViewOptions] = useState<boolean>(false);
+    const [show_presentation_options, setShowPresentationOptions] = useState<boolean>(false);
     const [share_link, setShareLink] = useState<string | undefined>(undefined);
     const [add_to_set, setAddToSet] = useState<boolean>(false);
 
@@ -521,6 +524,15 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                     </ImageButton>
 
                     <ImageButton
+                        onClick={() => setShowPresentationOptions((show) => !show)}
+                        icon={Icon.PresentCast}
+                        aria-expanded={show_presentation_options}
+                        aria-controls="presentation-options-dialog"
+                    >
+                        {t`Presentation Options`}
+                    </ImageButton>
+
+                    <ImageButton
                         onClick={() => setShowViewOptions((show) => !show)}
                         icon={Icon.Tune}
                         aria-expanded={show_view_options}
@@ -536,6 +548,19 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
 
                 {add_to_set && song ? <DialogAddToSet transpose={transposePayload} song_id={song.id} onClose={() => setAddToSet(false)} /> : null}
                 {show_present ? <DialogPresent enter_single_presentor_mode={enter_single_presentor_mode} /> : null}
+                {show_presentation_options ? (
+                    <AppDialog
+                        id="presentation-options-dialog"
+                        open
+                        onClose={() => setShowPresentationOptions(false)}
+                        title={t`Presentation Options`}
+                        maxWidth="sm"
+                        fullWidth
+                        contentClassName="presentation-options-dialog-content"
+                    >
+                        <PresentationOptions />
+                    </AppDialog>
+                ) : null}
                 {share_link ? (
                     <PageSharer
                         url={share_link}

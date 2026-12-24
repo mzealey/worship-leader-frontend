@@ -28,7 +28,7 @@ msgstr "Բարձրացնել տոնը"
 msgid "File successfully downloaded"
 msgstr "Ֆայլը հաջողությամբ ներբեռնվեց"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Կրկին որոնել անլար էկրանները"
 
@@ -764,7 +764,7 @@ msgstr "Ընտրել ցուցադրման սարքը"
 msgid "Initializing..."
 msgstr "Նախնականացում..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Ակորդների գույնը ներկայացման մեջ"
 
@@ -894,7 +894,7 @@ msgstr "Այլ լեզուներ"
 msgid "Tags"
 msgstr "Պիտակներ"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Դիրք"
 
@@ -1029,7 +1029,7 @@ msgstr "Ցույց տալ կողային վահանակը"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Մեջտեղ"
 
@@ -1062,7 +1062,7 @@ msgstr "Ներմուծել նվագարկման ցանկերն ու ընտրյա
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Ցուցադրել տները առանձին"
 
@@ -1099,6 +1099,11 @@ msgstr "Երգերի ցանկ"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Ներկայացման ընտրանքներ"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Այս մոնիտորը"
 msgid "Update Songs"
 msgstr "Թարմացնել երգերը"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Վերև"
 
@@ -1291,7 +1296,7 @@ msgstr "Դուրս գալ ցանկից"
 msgid "Something Went Wrong"
 msgstr "Ինչ-որ բան սխալ գնաց"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Ցուցադրել ակորդները ներկայացման մեջ"
 

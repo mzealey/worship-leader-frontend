@@ -145,6 +145,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
         return watcher;
     });
 
+    vi.doMock('../../src/event-socket', () => ({ eventSocket: { add_queue: vi.fn(() => vi.fn()) } }));
     vi.doMock('../../src/i18n', () => ({
         ...createI18nMock(),
         lang_name: langNameMock,
@@ -155,6 +156,9 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
     }));
     vi.doMock('../../src/db/offline-common', () => ({ OfflineDBCommon: MockOfflineDB }));
     vi.doMock('../../src/globals', () => ({
+        EVENT_SOCKET_HOST: '',
+        DEBUG: false,
+        get_uuid: () => 'test-uuid',
         match_media_watcher: (...args: any[]) => matchMediaWatcherMock(...args),
         BUILD_TYPE: 'www',
         get_client_type: () => 'www',
@@ -209,6 +213,8 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
             AddToSet: icon('add-to-set'),
             Share: icon('share'),
             Tune: icon('tune'),
+            PresentCast: icon('present-cast'),
+            Close: icon('close'),
         };
     });
     vi.doMock('../../src/component/router-link', () => ({

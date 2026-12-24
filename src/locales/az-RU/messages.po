@@ -28,7 +28,7 @@ msgstr "Јухары көклə"
 msgid "File successfully downloaded"
 msgstr "Фајл уғурла јүклəнди"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Симсиз екранларын тəкрар сканланмасы"
 
@@ -764,7 +764,7 @@ msgstr "Тəгдимат ҹиһазыны сечин"
 msgid "Initializing..."
 msgstr "Инисиализасија"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Тəгдимат аккордларынын рəнҝи"
 
@@ -894,7 +894,7 @@ msgstr "Диҝəр диллəр"
 msgid "Tags"
 msgstr "Етикетлəр"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Мөвге"
 
@@ -1029,7 +1029,7 @@ msgstr "Кəнар панели ҝөстəр"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Орта"
 
@@ -1062,7 +1062,7 @@ msgstr "Сијаһылары вə Сечилмишлəри Импорт Ет"
 msgid "VK"
 msgstr "ВК"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Бəндлəри ајры ҝөстəр"
 
@@ -1099,6 +1099,11 @@ msgstr "Маһнылар сијаһысы"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Опенсонҝ"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Тəгдимат Сечимлəри"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Бу монитор"
 msgid "Update Songs"
 msgstr "Маһнылары јенилəмəк"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Јухары"
 
@@ -1291,7 +1296,7 @@ msgstr "Сијаһыдан чых"
 msgid "Something Went Wrong"
 msgstr "Бир сəһв олду"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Тəгдиматда аккордлары ҝөстəр"
 

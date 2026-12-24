@@ -1,7 +1,9 @@
 // song-view-options.tsx
 
 .MuiBackdrop-root.song-view-options-backdrop {
-    background-color: rgba(10, 14, 22, 0.32);
+    background-color: rgba(10, 14, 22, 0.12);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .MuiDrawer-paper.song-view-options-drawer {
@@ -133,28 +135,4 @@
     font-weight: 600;
     min-width: 3.5em;
     text-align: center;
-}
-
-.chord-color-picker .view-options-color-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 44px;
-    cursor: pointer;
-    width: 100%;
-    padding: 0 12px;
-    box-sizing: border-box;
-    border: 1px solid var(--mui-palette-border-main);
-    border-radius: 12px;
-    background-color: var(--mui-palette-background-paper);
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    font-size: 0.875rem;
-    font-weight: 550;
-
-    &:hover {
-        border-color: var(--mui-palette-primary-main);
-    }
 }

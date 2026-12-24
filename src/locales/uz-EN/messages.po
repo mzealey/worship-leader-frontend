@@ -28,7 +28,7 @@ msgstr "Yuqoriga sozlash"
 msgid "File successfully downloaded"
 msgstr "Fayl muvaffaqiyatli yuklab olindi"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Simsiz ekranlarni qaytadan qidirish"
 
@@ -764,7 +764,7 @@ msgstr "Namoyish etish qurilmasini tanlang"
 msgid "Initializing..."
 msgstr "Ishga tushirilmoqda..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Namoyish akkord rangi"
 
@@ -894,7 +894,7 @@ msgstr "Boshqa tillar"
 msgid "Tags"
 msgstr "Teglar"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Joylashuv"
 
@@ -1029,7 +1029,7 @@ msgstr "Yon panelni ko'rsatish"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "O'rta"
 
@@ -1062,7 +1062,7 @@ msgstr "Pleylistlar va yoqtirganlarni import qilish"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Bandlarni alohida ko'rsatish"
 
@@ -1099,6 +1099,11 @@ msgstr "Qo'shiqlar ro'yxati"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Namoyish variantlari"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Ushbu monitor"
 msgid "Update Songs"
 msgstr "Qo'shiqlarni yangilash"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Yuqori"
 
@@ -1291,7 +1296,7 @@ msgstr "To'plamdan chiqish"
 msgid "Something Went Wrong"
 msgstr "Nimadir xato ketdi"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Namoyishda akkordlarni ko'rsatish"
 

@@ -10,7 +10,9 @@ import { useSetting } from '../settings-store';
 import type { Song } from '../song';
 import { songxml_to_divs, split_songxml_sections } from '../songxml-util';
 import { is_rtl, is_vertical_lang } from '../util';
+import { AppDialog } from './app-dialog';
 import * as Icon from './icons';
+import { PresentationOptions } from './presentation-options';
 
 const ZOOM_MAX = 5;
 const ZOOM_MIN = -2;
@@ -32,6 +34,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [presentation_position] = useSetting('presentation-position');
     const [display_chords] = useSetting('display-chords');
     const [section_index, setSectionIndex] = useState<number>(0);
+    const [show_options, setShowOptions] = useState<boolean>(false);
 
     const sections = useMemo(() => (song && show_verses_separately ? split_songxml_sections(song.songxml) : []), [song, show_verses_separately]);
     const active_section_index = sections.length ? Math.min(section_index, sections.length - 1) : 0;
@@ -359,6 +362,10 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                     {blanked ? <Icon.UnblankScreen /> : <Icon.BlankScreen />}
                 </IconButton>
 
+                <IconButton onClick={() => setShowOptions(true)} aria-label={t`Presentation Options`} title={t`Presentation Options`}>
+                    <Icon.Tune />
+                </IconButton>
+
                 <IconButton
                     onClick={exitPresentation}
                     color="secondary"
@@ -369,6 +376,19 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                     <Icon.ExitPresent />
                 </IconButton>
             </div>
+            {show_options ? (
+                <AppDialog
+                    id="presentation-options-dialog"
+                    open
+                    onClose={() => setShowOptions(false)}
+                    title={t`Presentation Options`}
+                    maxWidth="sm"
+                    fullWidth
+                    contentClassName="presentation-options-dialog-content"
+                >
+                    <PresentationOptions />
+                </AppDialog>
+            ) : null}
         </div>
     );
 };

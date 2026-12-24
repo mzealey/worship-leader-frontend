@@ -536,7 +536,7 @@ export const SongsDisplay = ({
                                         ))}
                                     </NativeSelect>
                                 </div>
-                                {sec_song ? <SongXMLDisplay song={sec_song} transpose={transpose} /> : null}
+                                {sec_song ? <SongXMLDisplay song={sec_song} transpose={transpose} no_chords /> : null}
                             </div>
                         ) : null}
                     </div>

@@ -1,4 +1,9 @@
 10.2.1 - 22/12/2026
+- Add Presentation Options to the song page title bar and the dual-screen presenter controls
+- Make the chord colour selector expand inline on click, keep side-by-side columns equal width and hide duplicate chords/fingering on the secondary song
+- Make album artwork square, keep presentation lyrics white and preserve print styling
+- Stop blurring the song preview behind the View options drawer
+- Add the UX/CSS mode checklist to AGENTS.md
 - Redesign the app around a blue-hour visual theme with Instrument Sans typography, glass top bars, rounded card layouts and polished mobile navigation, search, song, set and settings pages
 - Add Hymnal and Vesper colour schemes alongside the light and dark modes
 - Redesign the splash screen and show progress while the database updates at startup

@@ -28,7 +28,7 @@ msgstr "دىبىسىن جوعارىلاتۋ"
 msgid "File successfully downloaded"
 msgstr "فايل ٴساتتى جۇكتەلدى"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "سىمسىز ەكرانداردى قايتا ىزدەۋ"
 
@@ -764,7 +764,7 @@ msgstr "كورسەتىلىم قۇرعىسىن تاڭداۋ"
 msgid "Initializing..."
 msgstr "باپتاندىرىپ جاتىر..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "كورسەتىلىمدەگى اككورتتاردىڭ ٴتۇسى"
 
@@ -894,7 +894,7 @@ msgstr "باسقا تىلدەر"
 msgid "Tags"
 msgstr "تەگتەر"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "ورنى"
 
@@ -1029,7 +1029,7 @@ msgstr "بۇيىر تاقشاسىن كورسەتۋ"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "ورتا"
 
@@ -1062,7 +1062,7 @@ msgstr "جيناقتار مەن تاڭداۋلىلاردى ەكىرۋ"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "شۇماقتاردى بولەك كورسەتۋ"
 
@@ -1099,6 +1099,11 @@ msgstr "اندەردىڭ ٴتىزىمى"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "كورسەتىلىم پارامەترلەرى"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "بۇل مونيتور"
 msgid "Update Songs"
 msgstr "اندەردى جاڭارتۋ"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "جوعارى"
 
@@ -1291,7 +1296,7 @@ msgstr "جيناقتان شىعۋ"
 msgid "Something Went Wrong"
 msgstr "ٴبىر نەرسە قاتە بولدى"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "كورسەتىلىمدە اككوردتاردى كورسەتۋ"
 

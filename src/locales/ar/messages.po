@@ -28,7 +28,7 @@ msgstr "ارفع النغمة"
 msgid "File successfully downloaded"
 msgstr "تم تنزيل الملف بنجاح"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "إعادة البحث عن شاشات لاسلكية"
 
@@ -764,7 +764,7 @@ msgstr "اختر جهاز العرض"
 msgid "Initializing..."
 msgstr "جارٍ التهيئة..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "لون كوردات العرض"
 
@@ -894,7 +894,7 @@ msgstr "لغات أخرى"
 msgid "Tags"
 msgstr "الوسوم"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "الموضع"
 
@@ -1029,7 +1029,7 @@ msgstr "إظهار الشريط الجانبي"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "الوسط"
 
@@ -1062,7 +1062,7 @@ msgstr "استيراد قوائم التشغيل والمفضلات"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "إظهار المقاطع بشكل منفصل"
 
@@ -1099,6 +1099,11 @@ msgstr "قائمة الترانيم"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "خيارات العرض التقديمي"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "هذه الشاشة"
 msgid "Update Songs"
 msgstr "تحديث الترانيم"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "الأعلى"
 
@@ -1291,7 +1296,7 @@ msgstr "خروج من المجموعة"
 msgid "Something Went Wrong"
 msgstr "حدث خطأ ما"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "إظهار الكوردات في العرض"
 

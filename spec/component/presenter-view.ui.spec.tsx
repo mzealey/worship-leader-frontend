@@ -102,6 +102,8 @@ describe('PresenterView', () => {
             PresentUnBlank: () => <svg data-testid="icon-unblank" />,
             Prev: () => <svg data-testid="icon-prev" />,
             Next: () => <svg data-testid="icon-next" />,
+            Tune: () => <svg data-testid="icon-tune" />,
+            Close: () => <svg data-testid="icon-close" />,
         }));
 
         const mod = await import('../../src/component/presenter-view');
@@ -238,6 +240,18 @@ describe('PresenterView', () => {
         });
         expect(left.defaultPrevented).toBe(true);
         await waitFor(() => expect(songxmlToDivsMock).toHaveBeenLastCalledWith('<verse>One</verse>', true, '#C0C0C0'));
+        unmount();
+    });
+
+    it('opens presentation options from the cast controls', async () => {
+        const song = { id: 4, title: 'Options', lang: 'en', songxml: '<verse>Hello</verse>' } as any;
+        const { unmount } = render(<PresenterView song={song} />);
+
+        fireEvent.click(await screen.findByLabelText('Presentation Options'));
+
+        expect(await screen.findByRole('dialog')).toBeInTheDocument();
+        expect(screen.getByText('Show chords in presentation')).toBeInTheDocument();
+        expect(screen.getByTestId('presentation-preview')).toBeInTheDocument();
         unmount();
     });
 

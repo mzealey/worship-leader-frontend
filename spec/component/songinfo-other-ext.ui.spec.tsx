@@ -448,6 +448,9 @@ describe('songinfo-other extended', () => {
             renderWithProviders(<SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} update_item_refs={vi.fn()} />);
             expect(screen.getByTestId('songxml')).toBeInTheDocument();
             await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
+            const songxmls = screen.getAllByTestId('songxml');
+            expect(songxmls[0]).toHaveAttribute('data-no-chords', '0');
+            expect(songxmls[1]).toHaveAttribute('data-no-chords', '1');
 
             fireEvent.click(screen.getByText('Show Sheet Music'));
             expect(screen.getByTestId('sheet-music')).toBeInTheDocument();

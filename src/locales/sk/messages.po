@@ -28,7 +28,7 @@ msgstr "Zvýšiť tón"
 msgid "File successfully downloaded"
 msgstr "Súbor bol úspešne stiahnutý"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Vyhľadať monitory pre bezdrôtový prenos obrazu"
 
@@ -764,7 +764,7 @@ msgstr "Vyber zariadenie na premietanie"
 msgid "Initializing..."
 msgstr "Inicializuje sa..."
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Farba akordov v prezentácii"
 
@@ -894,7 +894,7 @@ msgstr "Iné jazyky"
 msgid "Tags"
 msgstr "Štítky"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Position"
 msgstr "Pozícia"
 
@@ -1029,7 +1029,7 @@ msgstr "Ukázať bočný panel"
 msgid "ID"
 msgstr "ID"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Middle"
 msgstr "Stred"
 
@@ -1062,7 +1062,7 @@ msgstr "Importovať zoznamy skladieb a obľúbené"
 msgid "VK"
 msgstr "VK"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Zobraziť slohy oddelene"
 
@@ -1099,6 +1099,11 @@ msgstr "Prehľad piesní"
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Možnosti prezentácie"
 
 #: src/page/player-songinfo.tsx
 msgid "Album art"
@@ -1243,7 +1248,7 @@ msgstr "Tento monitor"
 msgid "Update Songs"
 msgstr "Aktualizovať piesne"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Top"
 msgstr "Hore"
 
@@ -1291,7 +1296,7 @@ msgstr "Odísť zo zoznamu"
 msgid "Something Went Wrong"
 msgstr "Niečo sa pokazilo"
 
-#: src/page/settings.tsx
+#: src/component/presentation-options.tsx
 msgid "Show chords in presentation"
 msgstr "Zobraziť akordy pri prezentácii"
 
