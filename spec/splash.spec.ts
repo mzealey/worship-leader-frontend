@@ -24,6 +24,17 @@ describe('splash screen', () => {
         expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]*splash-eq span\s*\{\s*animation:\s*none;/);
     });
 
+    it('turns the splash circles into bass speaker sound-wave ripples from the logo', () => {
+        expect(html).toContain('--splash-ripple');
+        expect(html).not.toContain('#load-splash-screen::after');
+        expect(html).toContain('@keyframes splash-bass-ripple');
+        expect(html).toMatch(
+            /\.splash-mark::before,\s*#load-splash-screen \.splash-mark::after\s*\{[^}]*background:\s*repeating-radial-gradient[^}]*animation:\s*splash-bass-ripple/,
+        );
+        expect(html).toMatch(/#load-splash-screen \.splash-mark::after\s*\{[^}]*animation-delay:\s*-2\.2s[^}]*repeating-radial-gradient/);
+        expect(html).not.toContain('splash-ring-bright');
+    });
+
     it('bursts musical symbols outward from the logo and hides the loading percentage until a database reload reports progress', () => {
         expect(splash).toContain('splash-symbols');
         expect(splash).toContain('♪');
@@ -39,5 +50,55 @@ describe('splash screen', () => {
         expect(html).toMatch(/\.splash-progress-wrap\s*\{[^}]*visibility:\s*hidden/);
         expect(html).toMatch(/\.splash-progress-wrap\.active\s*\{[^}]*visibility:\s*visible/);
         expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]*splash-symbols span[\s\S]*animation:\s*none;/);
+    });
+
+    describe('theme matching', () => {
+        const theme_script = html.match(/<script>\s*(\(function \(\) \{[\s\S]*?data-splash-theme[\s\S]*?\}\)\(\);)\s*<\/script>/)?.[1] ?? '';
+
+        function run_theme_script(options: { storage?: Record<string, string>; cookie?: string } = {}) {
+            const attributes: Record<string, string> = {};
+            const storage = options.storage ?? {};
+            const window = {
+                localStorage: {
+                    getItem: (key: string) => (key in storage ? storage[key] : null),
+                },
+            };
+            const document = {
+                documentElement: {
+                    setAttribute: (name: string, value: string) => {
+                        attributes[name] = value;
+                    },
+                },
+                cookie: options.cookie ?? '',
+            };
+            new Function('window', 'document', theme_script)(window, document);
+            return attributes['data-splash-theme'];
+        }
+
+        it('applies the persisted app theme to the splash before the app loads', () => {
+            expect(theme_script).toBeTruthy();
+
+            for (const theme of ['light', 'paper', 'legacy', 'dark', 'dusk']) {
+                const storage = { 'settings-storage': JSON.stringify({ state: { settings: { theme } }, version: 7 }) };
+                expect(run_theme_script({ storage })).toBe(theme);
+            }
+
+            expect(run_theme_script()).toBe('auto');
+            expect(run_theme_script({ storage: { 'settings-storage': JSON.stringify({ state: { settings: { theme: '' } } }) } })).toBe('auto');
+            expect(run_theme_script({ storage: { 'settings-storage': JSON.stringify({ state: { settings: { theme: 'unknown' } } }) } })).toBe('auto');
+            expect(run_theme_script({ storage: { 'setting-theme': 'dusk' } })).toBe('dusk');
+            const cookie = `settings-storage=${encodeURIComponent(JSON.stringify({ state: { settings: { theme: 'paper' } } }))}`;
+            expect(run_theme_script({ cookie })).toBe('paper');
+        });
+
+        it('styles the splash screen with each named app palette', () => {
+            expect(html).toMatch(/html\[data-splash-theme='paper'\] #load-splash-screen\s*\{[^}]*--splash-bg:\s*#f3eee3/);
+            expect(html).toMatch(/html\[data-splash-theme='legacy'\] #load-splash-screen\s*\{[^}]*--splash-bg:\s*#f9f9f9/);
+            expect(html).toMatch(/html\[data-splash-theme='dark'\] #load-splash-screen[\s\S]*?--splash-bg:\s*#0b0f17/);
+            expect(html).toMatch(/html\[data-splash-theme='dusk'\] #load-splash-screen\s*\{[^}]*--splash-bg:\s*#120e18/);
+            expect(html).toMatch(
+                /prefers-color-scheme: dark[\s\S]*html:not\(\[data-splash-theme\]\) #load-splash-screen,\s*html\[data-splash-theme='auto'\] #load-splash-screen/,
+            );
+        });
     });
 });

@@ -35,6 +35,14 @@ function ThemeSettingSync() {
     const desired_mode = setting_theme === '' ? 'system' : setting_theme === 'dark' || setting_theme === 'dusk' ? 'dark' : 'light';
 
     useEffect(() => {
+        const splash_theme =
+            setting_theme === 'light' || setting_theme === 'paper' || setting_theme === 'legacy' || setting_theme === 'dark' || setting_theme === 'dusk'
+                ? setting_theme
+                : 'auto';
+        document.documentElement.setAttribute('data-splash-theme', splash_theme);
+    }, [setting_theme]);
+
+    useEffect(() => {
         if (mode !== desired_mode) setMode(desired_mode);
 
         if (setting_theme === 'light' || setting_theme === 'paper' || setting_theme === 'legacy') {

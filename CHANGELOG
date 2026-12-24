@@ -1,4 +1,7 @@
 10.2.1 - 22/12/2026
+- Put Dark mode next to Light mode on the first row of the Settings theme picker
+- Match the startup splash screen colours to the selected app theme instead of only the device colour scheme
+- Turn the splash screen circles into a single set of bass speaker sound-wave ripples expanding from the logo
 - Add a Legacy theme matching the previous jQuery Mobile-era charcoal bars, grey panels, blue accent, flush lists without gaps or page padding, and square controls
 - Remove text labels from the mobile bottom navigation so it only shows the bigger icons
 - Pad Player row play buttons away from the card edge and highlight them with a filled circle

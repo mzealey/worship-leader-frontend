@@ -348,7 +348,7 @@ describe('PageSettings', () => {
             within(group)
                 .getAllByRole('button')
                 .map((button) => button.textContent),
-        ).toEqual(['Default on device mode', 'Light mode', 'Hymnal', 'Legacy', 'Dark mode', 'Vesper']);
+        ).toEqual(['Default on device mode', 'Light mode', 'Dark mode', 'Hymnal', 'Legacy', 'Vesper']);
 
         fireEvent.click(within(group).getByRole('button', { name: 'Hymnal' }));
         expect(settingsMock.settingSetters['theme']).toHaveBeenLastCalledWith('paper');

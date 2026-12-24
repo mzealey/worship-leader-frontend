@@ -4,6 +4,46 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <link rel="preconnect" href="https://songs.worshipleaderapp.com" crossorigin />
+        <script>
+            (function () {
+                var root = document.documentElement;
+                var valid = ['light', 'paper', 'legacy', 'dark', 'dusk'];
+                function read(key) {
+                    try {
+                        var value = window.localStorage.getItem(key);
+                        if (value !== null && value !== undefined) return value;
+                    } catch (e) {}
+                    var parts = document.cookie ? document.cookie.split('; ') : [];
+                    for (var i = 0; i < parts.length; i++) {
+                        var idx = parts[i].indexOf('=');
+                        if (idx > 0 && parts[i].slice(0, idx) === key) {
+                            var cookie_value = parts[i].slice(idx + 1);
+                            try {
+                                return decodeURIComponent(cookie_value);
+                            } catch (e) {
+                                return cookie_value;
+                            }
+                        }
+                    }
+                    return undefined;
+                }
+                var theme = 'auto';
+                try {
+                    var raw = read('settings-storage');
+                    var saved;
+                    if (raw) {
+                        try {
+                            var parsed = JSON.parse(raw);
+                            saved = parsed && parsed.state && parsed.state.settings && parsed.state.settings.theme;
+                        } catch (e) {}
+                    } else {
+                        saved = read('setting-theme') || '';
+                    }
+                    if (typeof saved === 'string' && valid.indexOf(saved) !== -1) theme = saved;
+                } catch (e) {}
+                root.setAttribute('data-splash-theme', theme);
+            })();
+        </script>
         <style>
             html.splash-available, html.splash-available body { overflow: hidden; width: 100%; height: 100%; margin: 0; }
             #load-splash-screen {
@@ -14,11 +54,11 @@
                 --splash-aurora-a: rgba(95, 120, 255, 0.36);
                 --splash-aurora-b: rgba(80, 175, 255, 0.24);
                 --splash-halo: rgba(59, 87, 225, 0.2);
-                --splash-halo-faint: rgba(59, 87, 225, 0.05);
-                --splash-halo-far: rgba(59, 87, 225, 0.02);
+                --splash-ripple: rgba(59, 87, 225, 0.34);
+                --splash-ripple-soft: rgba(59, 87, 225, 0.18);
+                --splash-ripple-glow: rgba(95, 120, 255, 0.32);
                 --splash-card: linear-gradient(145deg, #5d79ff 0%, #3b57e1 48%, #293fc4 100%);
                 --splash-card-ink: #fff;
-                --splash-ring-bright: rgba(160, 178, 255, 0.6);
                 --splash-track: rgba(59, 87, 225, 0.14);
                 --splash-shadow: 0 28px 60px -18px rgba(30, 48, 150, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -14px 28px rgba(11, 20, 86, 0.24);
                 pointer-events: none;
@@ -45,17 +85,6 @@
                     radial-gradient(circle at 52% 48%, var(--splash-center), transparent 46%);
                 filter: blur(6px);
                 animation: splash-aurora 10s ease-in-out infinite alternate;
-            }
-            #load-splash-screen::after {
-                content: '';
-                position: absolute;
-                z-index: 0;
-                width: min(74vw, 640px);
-                aspect-ratio: 1;
-                border-radius: 50%;
-                border: 1px solid var(--splash-halo);
-                box-shadow: 0 0 0 44px var(--splash-halo-faint), 0 0 0 96px var(--splash-halo-far);
-                animation: splash-halo 6s ease-in-out infinite;
             }
             html.show-splash #load-splash-screen { opacity: 1; visibility: visible; }
             #load-splash-screen .splash-aurora { position: absolute; inset: -15%; z-index: 0; filter: blur(4px); }
@@ -103,27 +132,28 @@
                 justify-content: center;
                 background: var(--splash-card);
                 color: var(--splash-card-ink);
-                box-shadow: var(--splash-shadow);
+                box-shadow: 0 0 44px -6px var(--splash-ripple-glow), var(--splash-shadow);
                 animation: splash-float 3.6s ease-in-out infinite;
             }
-            #load-splash-screen .splash-mark::before {
-                content: '';
-                position: absolute;
-                inset: -24px;
-                border-radius: 50%;
-                border: 1px solid var(--splash-halo);
-                box-shadow: 0 0 0 16px var(--splash-halo-faint);
-                animation: splash-pulse 3.6s ease-out infinite;
-            }
+            #load-splash-screen .splash-mark::before,
             #load-splash-screen .splash-mark::after {
                 content: '';
                 position: absolute;
-                inset: -12px;
+                top: 50%;
+                left: 50%;
                 z-index: -1;
-                border-radius: 40px;
-                background: conic-gradient(from 0deg, transparent 0 28%, var(--splash-ring-bright) 42%, transparent 58% 100%);
-                filter: blur(7px);
-                animation: splash-spin 7s linear infinite;
+                width: 220px;
+                height: 220px;
+                border-radius: 50%;
+                background: repeating-radial-gradient(circle closest-side at 50% 50%, transparent 0 10px, var(--splash-ripple) 11px 12px, transparent 13px 24px);
+                box-shadow: 0 0 22px var(--splash-ripple-glow);
+                opacity: 0;
+                pointer-events: none;
+                animation: splash-bass-ripple 4.4s cubic-bezier(0.16, 0.66, 0.28, 1) infinite;
+            }
+            #load-splash-screen .splash-mark::after {
+                animation-delay: -2.2s;
+                background: repeating-radial-gradient(circle closest-side at 50% 50%, transparent 0 13px, var(--splash-ripple-soft) 14px 16px, transparent 17px 28px);
             }
             #load-splash-screen .splash-mark svg { width: 62px; height: auto; display: block; filter: drop-shadow(0 2px 3px rgba(10, 20, 80, 0.25)); }
             #load-splash-screen .splash-eq { display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; }
@@ -140,10 +170,13 @@
             #load-splash-screen .splash-percent { font-size: 12px; font-weight: 650; line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--splash-ink); }
             @keyframes splash-aurora { 0% { transform: translate3d(-2%, -1%, 0) scale(1); } 100% { transform: translate3d(2%, 2%, 0) scale(1.06); } }
             @keyframes splash-drift { 0% { transform: translate3d(-2%, -1%, 0) scale(0.96); } 100% { transform: translate3d(3%, 2%, 0) scale(1.05); } }
-            @keyframes splash-halo { 0%, 100% { transform: scale(0.94); opacity: 0.55; } 50% { transform: scale(1.03); opacity: 0.95; } }
+            @keyframes splash-bass-ripple {
+                0% { transform: translate(-50%, -50%) scale(0.48); opacity: 0; }
+                12% { opacity: 0.85; }
+                60% { opacity: 0.4; }
+                100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+            }
             @keyframes splash-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
-            @keyframes splash-pulse { 0% { transform: scale(0.88); opacity: 0.8; } 70%, 100% { transform: scale(1.16); opacity: 0; } }
-            @keyframes splash-spin { to { transform: rotate(360deg); } }
             @keyframes splash-eq { 0%, 100% { transform: scaleY(0.28); opacity: 0.48; } 50% { transform: scaleY(1); opacity: 1; } }
             @keyframes splash-symbol-burst {
                 0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--splash-symbol-angle)) translateY(-52px) rotate(calc(-1 * var(--splash-symbol-angle))) scale(0.35); }
@@ -151,27 +184,92 @@
                 58% { opacity: 0.62; }
                 100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--splash-symbol-angle)) translateY(calc(-1 * var(--splash-symbol-distance))) rotate(calc(-1 * var(--splash-symbol-angle))) scale(1.12); }
             }
+            html[data-splash-theme='paper'] #load-splash-screen {
+                --splash-bg: #f3eee3;
+                --splash-ink: #1f5d50;
+                --splash-ink-soft: #3a8a78;
+                --splash-center: rgba(255, 252, 245, 0.86);
+                --splash-aurora-a: rgba(31, 93, 80, 0.24);
+                --splash-aurora-b: rgba(169, 101, 40, 0.16);
+                --splash-halo: rgba(31, 93, 80, 0.2);
+                --splash-ripple: rgba(31, 93, 80, 0.34);
+                --splash-ripple-soft: rgba(31, 93, 80, 0.18);
+                --splash-ripple-glow: rgba(58, 138, 120, 0.3);
+                --splash-card: linear-gradient(135deg, #1f5d50 0%, #3a8a78 100%);
+                --splash-card-ink: #fff;
+                --splash-track: rgba(31, 93, 80, 0.16);
+                --splash-shadow: 0 28px 60px -18px rgba(38, 30, 16, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -14px 28px rgba(11, 36, 30, 0.24);
+            }
+            html[data-splash-theme='legacy'] #load-splash-screen {
+                --splash-bg: #f9f9f9;
+                --splash-ink: #3388cc;
+                --splash-ink-soft: #5aa9e6;
+                --splash-center: rgba(255, 255, 255, 0.9);
+                --splash-aurora-a: rgba(51, 136, 204, 0.18);
+                --splash-aurora-b: rgba(119, 119, 119, 0.12);
+                --splash-halo: rgba(51, 136, 204, 0.22);
+                --splash-ripple: rgba(51, 136, 204, 0.38);
+                --splash-ripple-soft: rgba(51, 136, 204, 0.2);
+                --splash-ripple-glow: rgba(51, 136, 204, 0.26);
+                --splash-card: linear-gradient(180deg, #333333 0%, #1d1d1d 100%);
+                --splash-card-ink: #fff;
+                --splash-track: rgba(51, 136, 204, 0.16);
+                --splash-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -12px 24px rgba(0, 0, 0, 0.28);
+            }
+            html[data-splash-theme='dark'] #load-splash-screen,
+            html[data-splash-theme='dusk'] #load-splash-screen {
+                --splash-bg: #0b0f17;
+                --splash-ink: #8da2ff;
+                --splash-ink-soft: #b8c5ff;
+                --splash-center: rgba(20, 27, 39, 0.42);
+                --splash-aurora-a: rgba(141, 162, 255, 0.26);
+                --splash-aurora-b: rgba(116, 180, 245, 0.18);
+                --splash-halo: rgba(141, 162, 255, 0.28);
+                --splash-ripple: rgba(141, 162, 255, 0.4);
+                --splash-ripple-soft: rgba(141, 162, 255, 0.2);
+                --splash-ripple-glow: rgba(120, 148, 255, 0.4);
+                --splash-card: linear-gradient(135deg, #8da2ff 0%, #5c73f2 100%);
+                --splash-card-ink: #0a0e17;
+                --splash-track: rgba(141, 162, 255, 0.18);
+                --splash-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -14px 28px rgba(18, 30, 95, 0.22);
+            }
+            html[data-splash-theme='dusk'] #load-splash-screen {
+                --splash-bg: #120e18;
+                --splash-ink: #f2b36b;
+                --splash-ink-soft: #ffd0a0;
+                --splash-center: rgba(60, 35, 48, 0.42);
+                --splash-aurora-a: rgba(242, 179, 107, 0.26);
+                --splash-aurora-b: rgba(219, 146, 165, 0.22);
+                --splash-halo: rgba(242, 179, 107, 0.28);
+                --splash-ripple: rgba(242, 179, 107, 0.4);
+                --splash-ripple-soft: rgba(242, 179, 107, 0.2);
+                --splash-ripple-glow: rgba(242, 179, 107, 0.36);
+                --splash-card: linear-gradient(135deg, #f2b36b 0%, #d58da0 100%);
+                --splash-card-ink: #1d1308;
+                --splash-track: rgba(242, 179, 107, 0.18);
+                --splash-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -14px 28px rgba(48, 22, 38, 0.3);
+            }
             @media (prefers-color-scheme: dark) {
-                #load-splash-screen {
+                html:not([data-splash-theme]) #load-splash-screen,
+                html[data-splash-theme='auto'] #load-splash-screen {
                     --splash-bg: #0b0f17;
-                    --splash-ink: #7690ff;
-                    --splash-ink-soft: #a5b6ff;
-                    --splash-center: rgba(29, 45, 108, 0.36);
-                    --splash-aurora-a: rgba(83, 108, 255, 0.26);
-                    --splash-aurora-b: rgba(67, 164, 255, 0.18);
-                    --splash-halo: rgba(141, 162, 255, 0.26);
-                    --splash-halo-faint: rgba(141, 162, 255, 0.05);
-                    --splash-halo-far: rgba(141, 162, 255, 0.02);
-                    --splash-card: linear-gradient(145deg, #9ab0ff 0%, #6078f8 52%, #4159db 100%);
-                    --splash-card-ink: #081022;
-                    --splash-ring-bright: rgba(180, 195, 255, 0.65);
+                    --splash-ink: #8da2ff;
+                    --splash-ink-soft: #b8c5ff;
+                    --splash-center: rgba(20, 27, 39, 0.42);
+                    --splash-aurora-a: rgba(141, 162, 255, 0.26);
+                    --splash-aurora-b: rgba(116, 180, 245, 0.18);
+                    --splash-halo: rgba(141, 162, 255, 0.28);
+                    --splash-ripple: rgba(141, 162, 255, 0.4);
+                    --splash-ripple-soft: rgba(141, 162, 255, 0.2);
+                    --splash-ripple-glow: rgba(120, 148, 255, 0.4);
+                    --splash-card: linear-gradient(135deg, #8da2ff 0%, #5c73f2 100%);
+                    --splash-card-ink: #0a0e17;
                     --splash-track: rgba(141, 162, 255, 0.18);
-                    --splash-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -14px 28px rgba(18, 30, 95, 0.22);
+                    --splash-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -14px 28px rgba(18, 30, 95, 0.22);
                 }
             }
             @media (prefers-reduced-motion: reduce) {
                 #load-splash-screen::before,
-                #load-splash-screen::after,
                 #load-splash-screen .splash-aurora span,
                 #load-splash-screen .splash-mark,
                 #load-splash-screen .splash-mark::before,
@@ -180,6 +278,8 @@
                 #load-splash-screen .splash-eq span { animation: none; }
                 #load-splash-screen .splash-progress span,
                 #load-splash-screen .splash-progress-wrap { transition: none; }
+                #load-splash-screen .splash-mark::before { opacity: 0.55; transform: translate(-50%, -50%) scale(1.35); }
+                #load-splash-screen .splash-mark::after { opacity: 0.35; transform: translate(-50%, -50%) scale(2.1); }
             }
         </style>
 

@@ -7,6 +7,7 @@ import { renderWithProviders } from '../helpers/render';
 let Theme: typeof import('../../src/component/theme').Theme;
 let ThemeApp: typeof import('../../src/component/theme').ThemeApp;
 let currentLang = 'en';
+let currentTheme = '';
 
 function createI18nMockForLang(getLang: () => string) {
     const base = createI18nMock();
@@ -32,10 +33,12 @@ describe('theme', () => {
         vi.resetModules();
         vi.clearAllMocks();
         currentLang = 'en';
+        currentTheme = '';
+        document.documentElement.removeAttribute('data-splash-theme');
 
         vi.doMock('../../src/i18n', () => createI18nMockForLang(() => currentLang));
         vi.doMock('../../src/settings-store', () => ({
-            useSetting: () => ['', vi.fn()],
+            useSetting: () => [currentTheme, vi.fn()],
         }));
 
         vi.doMock('../../src/globals', () => ({
@@ -94,6 +97,17 @@ describe('theme', () => {
             );
 
             expect(screen.getByTestId('direction')).toHaveTextContent('rtl');
+        });
+
+        it('syncs the startup splash theme attribute with the selected app theme', () => {
+            currentTheme = 'legacy';
+            renderWithProviders(
+                <ThemeApp>
+                    <span />
+                </ThemeApp>,
+            );
+
+            expect(document.documentElement.getAttribute('data-splash-theme')).toBe('legacy');
         });
     });
 });
