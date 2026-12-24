@@ -11,12 +11,12 @@ import { TopBar } from '../component/top-bar';
 import { DB } from '../db';
 import { lang_name } from '../i18n';
 import { usePlayerStore } from '../player-store';
-import { get_album_image, get_mp3_files } from '../quality-mp3';
+import { get_album_image, get_mp3_files, song_has_quality_mp3s } from '../quality-mp3';
 import { useFavouriteRecordingId, useRecordingFavouriteStore } from '../recording-favourite-db';
 import { useSetting } from '../settings-store';
 import type { Song, SongShortData } from '../song';
+import { get_text_title } from '../song-utils';
 import { LOCALE_SORT } from '../sort-helpers';
-import { capitalize_first } from '../util';
 
 export interface PlayerSongInfoProps {
     requested_song_id?: number;
@@ -186,18 +186,29 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
                             {t`Translations`}
                         </Typography>
                         <List disablePadding>
-                            {visible_translations.map((related, idx) => (
-                                <SongListLink
-                                    key={related.id}
-                                    withStripe={idx % 2 === 0}
-                                    song={related}
-                                    prefix={lang_name(related.lang) + ': '}
-                                    set_id={set_id}
-                                    onPlay={(song) => {
-                                        void usePlayerStore.getState().playSong(song.id, set_id ? { set_id } : undefined);
-                                    }}
-                                />
-                            ))}
+                            {visible_translations.map((related, idx) => {
+                                const available_in_player = song_has_quality_mp3s(related);
+                                const title = `${lang_name(related.lang)}: ${get_text_title(related)}`;
+                                if (!available_in_player) {
+                                    return (
+                                        <ListItem key={related.id} disablePadding className={clsx('player-translation-unavailable', idx % 2 === 0 && 'stripe')}>
+                                            <ListItemText primary={<TextDirection lang={related.lang}>{title}</TextDirection>} />
+                                        </ListItem>
+                                    );
+                                }
+                                return (
+                                    <SongListLink
+                                        key={related.id}
+                                        withStripe={idx % 2 === 0}
+                                        song={related}
+                                        prefix={lang_name(related.lang) + ': '}
+                                        set_id={set_id}
+                                        onPlay={(song) => {
+                                            void usePlayerStore.getState().playSong(song.id, set_id ? { set_id } : undefined);
+                                        }}
+                                    />
+                                );
+                            })}
                             {show_more_translations ? (
                                 <ListItem divider disablePadding>
                                     <ListItemButton onClick={toggle_translations}>
@@ -218,7 +229,6 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
                             {recordings.map((file, idx) => {
                                 const selected = is_current_song && current_track?.file.id === file.id;
                                 const is_favourite = favourite_recording_id === file.id;
-                                const quality = typeof file.quality === 'string' ? capitalize_first(file.quality) : '';
                                 return (
                                     <ListItem
                                         key={file.id ?? `${file.path}-${idx}`}
@@ -231,7 +241,7 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
                                             onClick={() => play_recording(file.id)}
                                             className={clsx('player-recording-item', selected && 'selected')}
                                         >
-                                            <ListItemText primary={`${t`Recording`} ${idx + 1}`} secondary={quality || undefined} />
+                                            <ListItemText primary={`${t`Recording`} ${idx + 1}`} />
                                             <IconIcon selected={selected} playing={is_playing_this_song} />
                                         </ListItemButton>
                                         <IconButton

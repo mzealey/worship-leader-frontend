@@ -23,4 +23,18 @@ describe('splash screen', () => {
         expect(html).toContain('@keyframes splash-aurora');
         expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]*splash-eq span\s*\{\s*animation:\s*none;/);
     });
+
+    it('bursts musical symbols outward from the logo and shows a loading percentage', () => {
+        expect(splash).toContain('splash-symbols');
+        expect(splash).toContain('♪');
+        expect(splash).toContain('♫');
+        expect(splash).toContain('♭');
+        expect(splash).toContain('♯');
+        expect(html).toContain('@keyframes splash-symbol-burst');
+        expect(html).toContain('--splash-symbol-angle');
+        expect(splash).toContain('splash-progress');
+        expect(splash).toContain('splash-percent');
+        expect(splash).toContain('0%');
+        expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]*splash-symbols span[\s\S]*animation:\s*none;/);
+    });
 });

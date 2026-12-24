@@ -248,6 +248,14 @@
         border-radius: 999px;
     }
 
+    .settings-progress-value {
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--mui-palette-text-secondary);
+    }
+
     .settings-alert {
         margin-top: 8px;
     }

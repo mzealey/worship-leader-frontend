@@ -19,6 +19,7 @@
                 --splash-card: linear-gradient(145deg, #5d79ff 0%, #3b57e1 48%, #293fc4 100%);
                 --splash-card-ink: #fff;
                 --splash-ring-bright: rgba(160, 178, 255, 0.6);
+                --splash-track: rgba(59, 87, 225, 0.14);
                 --splash-shadow: 0 28px 60px -18px rgba(30, 48, 150, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -14px 28px rgba(11, 20, 86, 0.24);
                 pointer-events: none;
                 position: fixed;
@@ -62,6 +63,34 @@
             #load-splash-screen .splash-aurora span:nth-child(1) { width: 52vmax; height: 52vmax; left: -14%; top: -20%; }
             #load-splash-screen .splash-aurora span:nth-child(2) { width: 44vmax; height: 44vmax; right: -12%; bottom: -18%; background: radial-gradient(circle, var(--splash-aurora-b), transparent 68%); animation-duration: 16s; animation-delay: -4s; }
             #load-splash-screen .splash-aurora span:nth-child(3) { width: 30vmax; height: 30vmax; left: 55%; top: -8%; opacity: 0.55; animation-duration: 9s; animation-delay: -2s; }
+            #load-splash-screen .splash-symbols { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+            #load-splash-screen .splash-symbols span {
+                position: absolute;
+                left: 50%;
+                top: 50%;
+                display: block;
+                font-size: var(--splash-symbol-size, 24px);
+                font-weight: 700;
+                line-height: 1;
+                color: var(--splash-ink);
+                opacity: 0;
+                text-shadow: 0 0 16px var(--splash-halo);
+                will-change: transform, opacity;
+                animation: splash-symbol-burst var(--splash-symbol-duration, 4.8s) cubic-bezier(0.16, 0.66, 0.28, 1) infinite;
+                animation-delay: var(--splash-symbol-delay, 0s);
+            }
+            #load-splash-screen .splash-symbols span:nth-child(1) { --splash-symbol-angle: -165deg; --splash-symbol-distance: clamp(130px, 26vmin, 210px); --splash-symbol-size: 25px; --splash-symbol-delay: -0.25s; --splash-symbol-duration: 4.7s; }
+            #load-splash-screen .splash-symbols span:nth-child(2) { --splash-symbol-angle: -135deg; --splash-symbol-distance: clamp(100px, 21vmin, 165px); --splash-symbol-size: 21px; --splash-symbol-delay: -1.35s; --splash-symbol-duration: 5.1s; }
+            #load-splash-screen .splash-symbols span:nth-child(3) { --splash-symbol-angle: -105deg; --splash-symbol-distance: clamp(145px, 30vmin, 235px); --splash-symbol-size: 29px; --splash-symbol-delay: -2.15s; --splash-symbol-duration: 5.4s; }
+            #load-splash-screen .splash-symbols span:nth-child(4) { --splash-symbol-angle: -75deg; --splash-symbol-distance: clamp(115px, 24vmin, 195px); --splash-symbol-size: 23px; --splash-symbol-delay: -0.75s; --splash-symbol-duration: 4.5s; }
+            #load-splash-screen .splash-symbols span:nth-child(5) { --splash-symbol-angle: -45deg; --splash-symbol-distance: clamp(150px, 31vmin, 240px); --splash-symbol-size: 27px; --splash-symbol-delay: -1.85s; --splash-symbol-duration: 5.2s; }
+            #load-splash-screen .splash-symbols span:nth-child(6) { --splash-symbol-angle: -15deg; --splash-symbol-distance: clamp(105px, 22vmin, 175px); --splash-symbol-size: 22px; --splash-symbol-delay: -3.05s; --splash-symbol-duration: 4.9s; }
+            #load-splash-screen .splash-symbols span:nth-child(7) { --splash-symbol-angle: 15deg; --splash-symbol-distance: clamp(140px, 29vmin, 225px); --splash-symbol-size: 26px; --splash-symbol-delay: -0.45s; --splash-symbol-duration: 5.5s; }
+            #load-splash-screen .splash-symbols span:nth-child(8) { --splash-symbol-angle: 45deg; --splash-symbol-distance: clamp(110px, 23vmin, 185px); --splash-symbol-size: 24px; --splash-symbol-delay: -2.65s; --splash-symbol-duration: 4.6s; }
+            #load-splash-screen .splash-symbols span:nth-child(9) { --splash-symbol-angle: 75deg; --splash-symbol-distance: clamp(155px, 32vmin, 250px); --splash-symbol-size: 30px; --splash-symbol-delay: -1.05s; --splash-symbol-duration: 5.3s; }
+            #load-splash-screen .splash-symbols span:nth-child(10) { --splash-symbol-angle: 105deg; --splash-symbol-distance: clamp(120px, 25vmin, 200px); --splash-symbol-size: 22px; --splash-symbol-delay: -3.45s; --splash-symbol-duration: 4.8s; }
+            #load-splash-screen .splash-symbols span:nth-child(11) { --splash-symbol-angle: 135deg; --splash-symbol-distance: clamp(145px, 30vmin, 235px); --splash-symbol-size: 27px; --splash-symbol-delay: -2.35s; --splash-symbol-duration: 5.6s; }
+            #load-splash-screen .splash-symbols span:nth-child(12) { --splash-symbol-angle: 165deg; --splash-symbol-distance: clamp(105px, 22vmin, 175px); --splash-symbol-size: 21px; --splash-symbol-delay: -1.55s; --splash-symbol-duration: 4.4s; }
             #load-splash-screen .splash-contain { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 32px; text-align: center; }
             #load-splash-screen .splash-mark {
                 position: relative;
@@ -104,6 +133,10 @@
             #load-splash-screen .splash-eq span:nth-child(3) { animation-delay: -0.45s; }
             #load-splash-screen .splash-eq span:nth-child(4) { animation-delay: -0.85s; }
             #load-splash-screen .splash-eq span:nth-child(5) { animation-delay: -0.25s; }
+            #load-splash-screen .splash-progress-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(190px, 52vw); margin-top: -10px; }
+            #load-splash-screen .splash-progress { width: 100%; height: 5px; border-radius: 999px; background: var(--splash-track); overflow: hidden; }
+            #load-splash-screen .splash-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--splash-ink-soft), var(--splash-ink)); transition: width 180ms ease-out; }
+            #load-splash-screen .splash-percent { font-size: 12px; font-weight: 650; line-height: 1; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--splash-ink); }
             @keyframes splash-aurora { 0% { transform: translate3d(-2%, -1%, 0) scale(1); } 100% { transform: translate3d(2%, 2%, 0) scale(1.06); } }
             @keyframes splash-drift { 0% { transform: translate3d(-2%, -1%, 0) scale(0.96); } 100% { transform: translate3d(3%, 2%, 0) scale(1.05); } }
             @keyframes splash-halo { 0%, 100% { transform: scale(0.94); opacity: 0.55; } 50% { transform: scale(1.03); opacity: 0.95; } }
@@ -111,6 +144,12 @@
             @keyframes splash-pulse { 0% { transform: scale(0.88); opacity: 0.8; } 70%, 100% { transform: scale(1.16); opacity: 0; } }
             @keyframes splash-spin { to { transform: rotate(360deg); } }
             @keyframes splash-eq { 0%, 100% { transform: scaleY(0.28); opacity: 0.48; } 50% { transform: scaleY(1); opacity: 1; } }
+            @keyframes splash-symbol-burst {
+                0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--splash-symbol-angle)) translateY(-52px) rotate(calc(-1 * var(--splash-symbol-angle))) scale(0.35); }
+                14% { opacity: 0.92; }
+                58% { opacity: 0.62; }
+                100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--splash-symbol-angle)) translateY(calc(-1 * var(--splash-symbol-distance))) rotate(calc(-1 * var(--splash-symbol-angle))) scale(1.12); }
+            }
             @media (prefers-color-scheme: dark) {
                 #load-splash-screen {
                     --splash-bg: #0b0f17;
@@ -125,6 +164,7 @@
                     --splash-card: linear-gradient(145deg, #9ab0ff 0%, #6078f8 52%, #4159db 100%);
                     --splash-card-ink: #081022;
                     --splash-ring-bright: rgba(180, 195, 255, 0.65);
+                    --splash-track: rgba(141, 162, 255, 0.18);
                     --splash-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -14px 28px rgba(18, 30, 95, 0.22);
                 }
             }
@@ -135,7 +175,9 @@
                 #load-splash-screen .splash-mark,
                 #load-splash-screen .splash-mark::before,
                 #load-splash-screen .splash-mark::after,
+                #load-splash-screen .splash-symbols span,
                 #load-splash-screen .splash-eq span { animation: none; }
+                #load-splash-screen .splash-progress span { transition: none; }
             }
         </style>
 
@@ -250,6 +292,20 @@
         <span></span>
         <span></span>
     </div>
+    <div class="splash-symbols" aria-hidden="true">
+        <span>♪</span>
+        <span>♫</span>
+        <span>♩</span>
+        <span>♬</span>
+        <span>♭</span>
+        <span>♯</span>
+        <span>♪</span>
+        <span>♫</span>
+        <span>♩</span>
+        <span>♬</span>
+        <span>♭</span>
+        <span>♯</span>
+    </div>
     <div class="splash-contain">
         <div class="splash-mark" aria-hidden="true">
             <svg viewBox="0 0 24 11.632" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
@@ -262,6 +318,10 @@
             <span></span>
             <span></span>
             <span></span>
+        </div>
+        <div class="splash-progress-wrap" aria-hidden="true">
+            <div class="splash-progress"><span></span></div>
+            <div class="splash-percent">0%</div>
         </div>
     </div>
 </div>

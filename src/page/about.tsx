@@ -298,7 +298,7 @@ const ABOUT_SECTIONS: AboutSection[] = [
             {
                 title: 'Recordings and favourite recording',
                 description:
-                    'The Player song page lists the song MP3 recordings with their quality. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list.',
+                    'The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list.',
                 access: 'Player mode > open a song > Recordings.',
             },
             {

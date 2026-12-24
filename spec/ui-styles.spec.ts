@@ -124,6 +124,37 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.topbar-action-item\s*\{[^}]*width:\s*max-content/);
     });
 
+    it('keeps mobile dialogs clickable above the bottom navigation and enlarges bottom icons', () => {
+        const css = compile_scss('src/sass/index.scss');
+        const nav_rule = css.match(/\.pages-container \.mobile-bottom-nav\s*\{[^}]*\}/)?.[0] ?? css.match(/\.mobile-bottom-nav\s*\{[^}]*\}/)?.[0] ?? '';
+        expect(nav_rule).toMatch(/z-index:\s*var\(--mui-zIndex-appBar\)/);
+        expect(nav_rule).not.toMatch(/zIndex-modal/);
+        expect(css).toMatch(/\.bottom-button \.bottom-icon\s*\{[^}]*font-size:\s*calc\(26px \* var\(--icon-scale, 1\)\)/);
+    });
+
+    it('disables browser overscroll and adds a mobile dialog safe area', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/html,\s*body,\s*#app\s*\{[^}]*overscroll-behavior:\s*none/);
+        expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[\s\S]*\.MuiDialogActions-root\s*\{[^}]*safe-area-inset-bottom/);
+    });
+
+    it('puts the set drag handle on the left without highlighting it', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.sortable-set-list \.sortable-set-row\s*\{[^}]*display:\s*flex/);
+        expect(css).toMatch(/\.sortable-set-list \.set-drag-handle\s*\{[^}]*background-color:\s*transparent !important/);
+        expect(css).toMatch(/\.sortable-set-list \.set-drag-handle:hover[\s\S]*?background-color:\s*transparent !important/);
+    });
+
+    it('styles Player-only translations that are not available without link styling', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(
+            /\.player-songinfo-translations \.player-translation-unavailable\s*\{[^}]*background-color:\s*var\(--mui-palette-background-default\)/,
+        );
+        expect(css).toMatch(
+            /\.player-songinfo-translations \.player-translation-unavailable \.MuiListItemText-primary\s*\{[^}]*color:\s*var\(--mui-palette-text-secondary\)/,
+        );
+    });
+
     it('gives tag chips and theme options clearer vertical spacing', () => {
         const css = compile_scss('src/sass/index.scss');
 

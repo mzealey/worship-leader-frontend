@@ -127,6 +127,26 @@
                 padding: 8px 12px;
             }
         }
+
+        .player-translation-unavailable {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 8px 12px;
+            box-sizing: border-box;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            background-color: var(--mui-palette-background-default);
+
+            .MuiListItemText-primary {
+                font-size: 0.875rem;
+                font-weight: 550;
+                color: var(--mui-palette-text-secondary);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
     }
 
     .player-recording-row {

@@ -41,19 +41,31 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem, onPlay }: SongLi
     };
 
     return (
-        <div ref={setNodeRef} style={style}>
-            <SongListLink withStripe={index % 2 == 1} song={song} set_id={set?.id} noAddToSet onPlay={onPlay ? () => onPlay(song) : undefined}>
-                {!set.ro && (
-                    <IconButton onClick={onDeleteItem} size="large" title={t`Delete`} aria-label={t`Delete`}>
-                        <Icon.Delete />
-                    </IconButton>
-                )}
-                {!set.ro && (
-                    <IconButton title={t`Sort`} aria-label={t`Sort`} disableRipple style={{ cursor: 'move' }} size="large" {...attributes} {...listeners}>
-                        <Icon.Drag />
-                    </IconButton>
-                )}
-            </SongListLink>
+        <div ref={setNodeRef} style={style} className="sortable-set-row">
+            {!set.ro && (
+                <IconButton
+                    className="set-drag-handle"
+                    title={t`Sort`}
+                    aria-label={t`Sort`}
+                    disableRipple
+                    disableTouchRipple
+                    style={{ cursor: 'move' }}
+                    size="large"
+                    {...attributes}
+                    {...listeners}
+                >
+                    <Icon.Drag />
+                </IconButton>
+            )}
+            <div className="sortable-set-row-content">
+                <SongListLink withStripe={index % 2 == 1} song={song} set_id={set?.id} noAddToSet onPlay={onPlay ? () => onPlay(song) : undefined}>
+                    {!set.ro && (
+                        <IconButton onClick={onDeleteItem} size="large" title={t`Delete`} aria-label={t`Delete`}>
+                            <Icon.Delete />
+                        </IconButton>
+                    )}
+                </SongListLink>
+            </div>
         </div>
     );
 };

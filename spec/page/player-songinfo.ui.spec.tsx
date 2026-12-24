@@ -179,14 +179,14 @@ describe('PlayerSongInfo', () => {
         expect(screen.queryByTestId('songxml')).toBeNull();
     });
 
-    it('lists only regular mp3 recordings sorted by quality and selects a recording', async () => {
+    it('lists only regular mp3 recordings sorted by quality without showing the internal quality label', async () => {
         renderWithRouter(<module.PlayerSongInfo requested_song_id={1} set_id={7} />);
         await waitFor(() => expect(screen.getByText('Recordings')).toBeInTheDocument());
 
         expect(screen.getAllByText(/^Recording \d$/).map((el) => el.textContent)).toEqual(['Recording 1', 'Recording 2', 'Recording 3']);
-        expect(screen.getByText('Professional')).toBeInTheDocument();
-        expect(screen.getByText('Good')).toBeInTheDocument();
-        expect(screen.getByText('Medium')).toBeInTheDocument();
+        expect(screen.queryByText('Professional')).toBeNull();
+        expect(screen.queryByText('Good')).toBeNull();
+        expect(screen.queryByText('Medium')).toBeNull();
         expect(screen.queryByText(/instmp3/i)).toBeNull();
 
         fireEvent.click(screen.getByText('Recording 2'));
@@ -225,12 +225,12 @@ describe('PlayerSongInfo', () => {
         expect(document.querySelector('.player-recording-item.selected [data-testid="PauseIcon"]')).toBeTruthy();
     });
 
-    it('renders translations at the bottom and expands truncated translation lists', async () => {
+    it('renders translations at the bottom, links Player-available ones and leaves the rest as plain titles', async () => {
         const related = [
-            { id: 11, title: 'Translation A', lang: 'fr', is_original: 0 },
-            { id: 12, title: 'Translation B', lang: 'de', is_original: 0 },
-            { id: 13, title: 'Original', lang: 'es', is_original: 1 },
-            { id: 14, title: 'Translation C', lang: 'tr', is_original: 0 },
+            { id: 11, title: 'Translation A', lang: 'fr', is_original: 0, has_quality_mp3s: 1 },
+            { id: 12, title: 'Translation B', lang: 'de', is_original: 0, has_quality_mp3s: 0 },
+            { id: 13, title: 'Original', lang: 'es', is_original: 1, has_quality_mp3s: 1 },
+            { id: 14, title: 'Translation C', lang: 'tr', is_original: 0, has_quality_mp3s: 1 },
         ];
         getSongMock.mockResolvedValue({ ...fullSong(), related_songs: related.map((r) => ({ id: r.id })) });
         getSongsMock.mockResolvedValue(related);
@@ -245,15 +245,21 @@ describe('PlayerSongInfo', () => {
         expect(screen.queryByTestId('related-11')).toBeNull();
 
         fireEvent.click(screen.getByText('Show all 4 translations'));
-        expect(screen.getAllByTestId(/related-/).length).toBe(4);
+        expect(screen.getAllByTestId(/related-/).length).toBe(3);
+        expect(screen.getByTestId('related-11')).toHaveAttribute('href', '/song/11/7');
+        expect(screen.getByTestId('related-14')).toHaveAttribute('href', '/song/14/7');
+        expect(screen.queryByTestId('related-12')).toBeNull();
+        const unavailable = document.querySelector('.player-translation-unavailable');
+        expect(unavailable).toHaveTextContent('de: Translation B');
+        expect(unavailable?.closest('a')).toBeNull();
     });
 
     it('limits related songs to same-language originals when available', async () => {
         const related = [
-            { id: 11, title: 'Translation A', lang: 'fr', is_original: 0 },
-            { id: 12, title: 'English Copy', lang: 'en', is_original: 0 },
-            { id: 13, title: 'Original', lang: 'es', is_original: 1 },
-            { id: 14, title: 'Translation C', lang: 'tr', is_original: 0 },
+            { id: 11, title: 'Translation A', lang: 'fr', is_original: 0, has_quality_mp3s: 1 },
+            { id: 12, title: 'English Copy', lang: 'en', is_original: 0, has_quality_mp3s: 1 },
+            { id: 13, title: 'Original', lang: 'es', is_original: 1, has_quality_mp3s: 1 },
+            { id: 14, title: 'Translation C', lang: 'tr', is_original: 0, has_quality_mp3s: 1 },
         ];
         getSongMock.mockResolvedValue({ ...fullSong(), related_songs: related.map((r) => ({ id: r.id })) });
         getSongsMock.mockResolvedValue(related);
@@ -283,7 +289,7 @@ describe('PlayerSongInfo', () => {
     });
 
     it('shows recordings after lyrics and translations', async () => {
-        const related = [{ id: 11, title: 'Translation A', lang: 'en', is_original: 0 }];
+        const related = [{ id: 11, title: 'Translation A', lang: 'en', is_original: 0, has_quality_mp3s: 1 }];
         getSongMock.mockResolvedValue({ ...fullSong(), related_songs: [{ id: 11 }] });
         getSongsMock.mockResolvedValue(related);
         const { container } = renderWithRouter(<module.PlayerSongInfo requested_song_id={1} />);

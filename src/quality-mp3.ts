@@ -46,7 +46,7 @@ export function get_album_image(song: Song): string | undefined {
     return (albums || []).map((entry) => entry?.album?.image_path).find((path) => !!path);
 }
 
-export function song_has_quality_mp3s(song: Pick<Song, 'has_quality_mp3s' | 'files'>): boolean {
+export function song_has_quality_mp3s(song: { has_quality_mp3s?: number; files?: unknown }): boolean {
     if (typeof song.has_quality_mp3s === 'number') return !!song.has_quality_mp3s;
     return has_quality_mp3_file(song.files);
 }

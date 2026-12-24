@@ -1,4 +1,10 @@
 10.2.1 - 22/12/2026
+- Fix mobile dialogs such as the native app prompt being blocked by the bottom navigation bar
+- Show the loading percentage on the launch screen and while switching database type
+- Hide internal recording quality labels in Player mode and only link or play translations that are available there
+- Disable browser overscroll and put set reorder drag handles on the left without hover highlights
+- Enlarge the bottom navigation icons
+- Burst musical symbols outward on the launch screen behind the logo
 - Restyle the tuner with the same rounded cards, settings controls and theme colours as the rest of the app
 - Put About in the desktop header alongside Settings, with a mobile button in Settings > App information
 - Add an English About Worship Leader dialog from the desktop header or mobile Settings > App information, listing every feature with access paths, search wildcards and tricks, and a high level functional comparison against the main branch

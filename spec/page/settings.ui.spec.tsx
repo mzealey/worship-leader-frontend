@@ -412,6 +412,21 @@ describe('PageSettings', () => {
         expect(switchDbApiMock).toHaveBeenCalledWith(false, true, expect.any(Function));
     });
 
+    it('shows a percentage while switching the database type', async () => {
+        let report_progress: ((progress: number) => void) | undefined;
+        switchDbApiMock.mockImplementationOnce((_offline: boolean, _sync: boolean, progress: (value: number) => void) => {
+            report_progress = progress;
+            return new Promise(() => {});
+        });
+        renderWithRouter(<PageSettings />);
+        await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
+
+        fireEvent.click(getDbButton(/Online/));
+        expect(await screen.findByText('0%')).toBeInTheDocument();
+        act(() => report_progress?.(0.42));
+        expect(await screen.findByText('42%')).toBeInTheDocument();
+    });
+
     it('shows an error and retries when switching database type fails', async () => {
         switchDbApiMock.mockRejectedValueOnce(new Error('switch failed')).mockResolvedValueOnce({});
         renderWithRouter(<PageSettings />);

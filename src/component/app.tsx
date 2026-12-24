@@ -46,6 +46,17 @@ const hide_splash = () => {
     }, 500);
 };
 
+const update_splash_progress = (progress: number) => {
+    const elem = document.getElementById('load-splash-screen');
+    if (!elem) return;
+    const clamped = Math.max(0, Math.min(1, progress));
+    const percent = Math.round(clamped * 100);
+    const label = elem.querySelector<HTMLElement>('.splash-percent');
+    if (label) label.textContent = `${percent}%`;
+    const bar = elem.querySelector<HTMLElement>('.splash-progress > span');
+    if (bar) bar.style.width = `${percent}%`;
+};
+
 export const App = () => {
     const [appState, setAppState] = useState<AppState>(AppState.Loading);
     const [db_updating, setDbUpdating] = useState(false);
@@ -107,6 +118,7 @@ export const App = () => {
             setAppState(AppState.DbInitialized);
             const on_db_progress = (progress: number) => {
                 if (cancelled) return;
+                update_splash_progress(progress);
                 setDbUpdating(true);
                 setDbProgress(progress);
             };

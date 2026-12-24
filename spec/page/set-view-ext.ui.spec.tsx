@@ -267,6 +267,17 @@ describe('PageSetView extended', () => {
         expect(screen.getByTestId('song-link-20')).toBeInTheDocument();
     });
 
+    it('puts the unhighlighted drag handle on the left of each set song', async () => {
+        renderPage();
+        await screen.findByTestId('song-link-10');
+
+        const row = document.querySelector('.sortable-set-row')!;
+        const drag_button = row.firstElementChild!;
+        expect(drag_button).toHaveClass('set-drag-handle');
+        expect(drag_button).toHaveAttribute('aria-label', 'Sort');
+        expect(row.querySelector('.sortable-set-row-content [data-testid="song-link-10"]')).toBeInTheDocument();
+    });
+
     it('hides delete and drag controls for read-only sets', async () => {
         shareSet = { ...baseSet, ro: 1 };
         renderPage();

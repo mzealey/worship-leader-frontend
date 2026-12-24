@@ -119,8 +119,43 @@
 .sortable-set-list {
     padding-top: 6px;
 
-    > div {
+    .sortable-set-row {
+        display: flex;
+        align-items: center;
+        gap: 4px;
         margin-bottom: 8px;
+    }
+
+    .sortable-set-row-content {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .set-drag-handle {
+        flex: 0 0 auto;
+        color: var(--mui-palette-text-secondary) !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
+        opacity: 0.65;
+        transition: opacity var(--app-transition-fast);
+
+        &:hover,
+        &:focus,
+        &:active,
+        &.Mui-focusVisible {
+            color: var(--mui-palette-text-secondary) !important;
+            background-color: transparent !important;
+            box-shadow: none !important;
+            opacity: 0.9;
+        }
+
+        &:active {
+            transform: none;
+        }
+
+        svg {
+            font-size: 22px;
+        }
     }
 
     .song-list-children {

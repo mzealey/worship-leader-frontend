@@ -108,7 +108,7 @@
 
     .mobile-bottom-nav {
         position: fixed;
-        z-index: calc(var(--mui-zIndex-modal) + 1);
+        z-index: var(--mui-zIndex-appBar);
         bottom: 0;
         inset-inline: 0;
         padding-bottom: env(safe-area-inset-bottom);
@@ -140,7 +140,7 @@
         transition: color var(--app-transition-fast);
 
         .bottom-icon {
-            font-size: calc(22px * var(--icon-scale, 1));
+            font-size: calc(26px * var(--icon-scale, 1));
             opacity: 0.72;
             transition:
                 opacity var(--app-transition-fast),

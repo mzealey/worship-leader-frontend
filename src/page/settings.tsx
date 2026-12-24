@@ -396,7 +396,10 @@ export const PageSettings = () => {
                                     </ToggleButton>
                                 </ToggleButtonGroup>
                                 {switchingDb ? (
-                                    <LinearProgress className="settings-progress" variant="determinate" value={Math.round(switchProgress * 100)} />
+                                    <>
+                                        <LinearProgress className="settings-progress" variant="determinate" value={Math.round(switchProgress * 100)} />
+                                        <div className="settings-progress-value">{Math.round(switchProgress * 100)}%</div>
+                                    </>
                                 ) : null}
                                 {failedDbSwitch ? (
                                     <Alert

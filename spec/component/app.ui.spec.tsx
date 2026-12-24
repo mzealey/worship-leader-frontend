@@ -154,6 +154,23 @@ describe('App', () => {
         });
     });
 
+    it('shows the database loading percentage on the splash screen', async () => {
+        const splash = document.createElement('div');
+        splash.id = 'load-splash-screen';
+        splash.innerHTML = '<div class="splash-progress"><span></span></div><div class="splash-percent">0%</div>';
+        document.body.appendChild(splash);
+        populateDb.mockImplementationOnce((_background: boolean, on_progress: (progress: number) => void) => {
+            on_progress(0.37);
+            return Promise.resolve();
+        });
+
+        render(<App />);
+
+        await waitFor(() => expect(splash.querySelector('.splash-percent')).toHaveTextContent('37%'));
+        expect(splash.querySelector<HTMLElement>('.splash-progress > span')!.style.width).toBe('37%');
+        splash.remove();
+    });
+
     it('preserves legacy hash query routes', async () => {
         window.history.replaceState({}, '', '/#songinfo?song_id=123');
 
