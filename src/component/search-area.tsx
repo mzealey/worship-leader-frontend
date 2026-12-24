@@ -15,7 +15,6 @@ import { create_set_from_url } from '../set';
 import { updateSetting } from '../settings-store';
 import { parse_search } from '../splash-util.es5';
 import * as Icon from './icons';
-import { Theme } from './theme';
 
 const LazySearchFilters = lazy(() => import('../component/search-filters').then((m) => ({ default: m.SearchFilters })));
 
@@ -140,9 +139,5 @@ function SearchAreaBase(props: SearchAreaProps) {
 }
 
 export function SearchArea(props: SearchAreaProps) {
-    return (
-        <Theme section="Inverted">
-            <SearchAreaBase {...props} />
-        </Theme>
-    );
+    return <SearchAreaBase {...props} />;
 }

@@ -6,23 +6,24 @@
         <link rel="preconnect" href="https://songs.worshipleaderapp.com" crossorigin />
         <style>
             html.splash-available, html.splash-available body { overflow: hidden; width: 100%; height: 100%; margin: 0; }
-            #load-splash-screen { pointer-events: none; position: fixed; top: 0; bottom: 0; left: 0; right: 0; overflow: hidden; z-index: 10000000; background-color: #fff !important; text-align: center; font: 0/0 a; opacity: 0; visibility: hidden; display: table; height: 100%; width: 100%; transition: opacity linear 500ms, visibility 0s linear 500ms; }
-            #load-splash-screen .splash-contain { vertical-align: middle; display: table-cell; padding: 10px; }
-            #load-splash-screen > .bg svg { position: absolute; z-index: -1; transform: matrix(1, 0, 0, 1, 0, 0); animation-timing-function: linear; animation-duration: 10s; animation-iteration-count: infinite; }
-            #load-splash-screen > .bg #botright { height: 80vh; width: 60vw; bottom: -20%; left: -20%; animation-name: movement; }
-            #load-splash-screen > .bg #dot1 { left: 30%; bottom: 20%; max-width: 10vw; max-height: 20vh; animation-name: movement; }
-            #load-splash-screen > .bg #dot2 { left: 42%; bottom: 1%; max-width: 5vw; max-height: 5vh; animation-name: movement; }
-            #load-splash-screen > .bg #right { height: 150vh; width: 50vw; top: -30%; right: -5%; animation-name: movement; }
-            #load-splash-screen > .bg #rightdot { height: 10vh; width: 10vw; top: 35%; right: 15%; animation-name: movement; }
-            #load-splash-screen > .bg #top { height: 80vh; width: 100vw; top: -60%; left: 15%; animation-name: movement; }
+            #load-splash-screen { pointer-events: none; position: fixed; inset: 0; z-index: 10000000; display: flex; align-items: center; justify-content: center; overflow: hidden; opacity: 0; visibility: hidden; background-color: #f2f4fa !important; transition: opacity 420ms cubic-bezier(0.2, 0, 0, 1), visibility 0s linear 420ms; }
+            #load-splash-screen::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 52% at 50% 36%, rgba(59, 87, 225, 0.20), transparent 68%); }
             html.show-splash #load-splash-screen { opacity: 1; visibility: visible; }
+            #load-splash-screen .splash-contain { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; }
+            #load-splash-screen .splash-mark { width: 92px; height: 92px; border-radius: 28px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #4b66f0, #2c44c9); color: #fff; box-shadow: 0 22px 46px -14px rgba(59, 87, 225, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25); animation: splash-breathe 2.8s ease-in-out infinite; }
+            #load-splash-screen .splash-mark svg { width: 58px; height: auto; display: block; }
+            #load-splash-screen .splash-bar { position: relative; width: 76px; height: 4px; border-radius: 999px; overflow: hidden; background-color: rgba(59, 87, 225, 0.16); }
+            #load-splash-screen .splash-bar::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 42%; border-radius: 999px; background: linear-gradient(90deg, #3b57e1, #6a80ff); animation: splash-slide 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+            @keyframes splash-breathe { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.02); } }
+            @keyframes splash-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
             @media (prefers-color-scheme: dark) {
-                html #load-splash-screen { background-color: #222 !important; }
+                html #load-splash-screen { background-color: #0b0f17 !important; }
+                #load-splash-screen::before { background: radial-gradient(ellipse 70% 52% at 50% 36%, rgba(141, 162, 255, 0.18), transparent 68%); }
+                #load-splash-screen .splash-mark { background: linear-gradient(145deg, #93a7ff, #5c73f2); color: #0a0e17; box-shadow: 0 22px 46px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+                    #load-splash-screen .splash-bar { background-color: rgba(141, 162, 255, 0.18); }
             }
-            @keyframes movement {
-                0% { transform: matrix(1, 0, 0, 1, 0, 0); }
-                30% { transform: matrix(1.05, 0.05, 0, 1, 0, 0); }
-                70% { transform: matrix(1, 0, 0.05, 1.05, 0, 0); }
+            @media (prefers-reduced-motion: reduce) {
+                #load-splash-screen .splash-mark, #load-splash-screen .splash-bar::after { animation: none; }
             }
         </style>
 
@@ -47,7 +48,8 @@
     <meta name="msapplication-TileColor" content="#ffffff">
 
     <!-- chrome/android webapp stuff -->
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#f2f4fa" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
 
         <link rel="icon" type="image/png" href="img/worshipleader.png" />
 
@@ -131,75 +133,13 @@
 
 <!-- splashscreen -->
 <div id="load-splash-screen">
-    <div class="bg">
-        <svg id="botright" width="631.08" height="695.53" fill="none" version="1.1" viewBox="0 0 631.08 695.53" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-         <path d="m356.06 12.589c-112.11-42.806-218.28 33.69-261.59 78.138-97.956 86.631-151.18 369.46 0 501.95 304.07 266.49 569.05-57.754 533.38-155.43s-197.04-47.562-205.54-122.3c-8.493-74.741 17.224-124.65 22.932-149.48 16.987-73.892-15.174-124.62-89.18-152.88z" fill="url(#paint0_linear)" fill-opacity=".8"/>
-         <defs>
-          <linearGradient id="paint0_linear" x1="239.47" x2=".95199" y1="51.729" y2="531.87" gradientTransform="translate(180.18 -.759)" gradientUnits="userSpaceOnUse">
-           <stop stop-color="#B68EF3" offset="0"/>
-           <stop stop-color="#8EEAD9" offset="1"/>
-          </linearGradient>
-         </defs>
-        </svg>
-
-        <svg id="dot1" width="108" height="109" viewBox="0 0 108 109" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M83.5462 68.5622C79.3605 46.5104 130.885 28.9804 93.4146 6.75492C58.5625 -13.8753 1.62358 17.8808 1.00052 45.8282C0.422254 72.7369 20.1724 94.9721 44.4169 105.672C64.1361 114.337 87.6369 104.259 83.5462 68.5622Z" fill="url(#paint1_linear)" fill-opacity="0.8"/>
-        <defs>
-        <linearGradient id="paint1_linear" x1="28.2672" y1="92.9563" x2="133.06" y2="-26.3684" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#9CBDF4"/>
-        <stop offset="1" stop-color="#85FFD3"/>
-        </linearGradient>
-        </defs>
-        </svg>
-
-        <svg id="dot2" width="44" height="47" viewBox="0 0 44 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M23.9588 0.0975831C35.6827 0.960375 47.5588 19.1298 41.5193 32.7822C35.5812 46.3331 14.4174 50.4441 5.48495 42.0192C-2.48319 34.4571 0.764952 18.4192 8.02256 9.33452C9.54514 7.40593 15.8892 -0.460694 23.9588 0.0975831Z" fill="url(#paint5_linear)" fill-opacity="0.8"/>
-        <defs>
-        <linearGradient id="paint5_linear" x1="5.06522" y1="41.5477" x2="37.8975" y2="8.71536" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#B6B0F1"/>
-        <stop offset="1" stop-color="#C1A3F3"/>
-        </linearGradient>
-        </defs>
-        </svg>
-
-
-        <svg id="right" width="595.53" height="1067.2" fill="none" version="1.1" viewBox="0 0 595.53 1067.2" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-         <path d="m279.31 98.85c49.026 193.97 346.66 444.64 71.189 505.08-249.39 29.842-495.91 427.92-246.76 459.65 334.65 42.631 528.45-301.53 485.99-417.78s-54.044-188.33-124.98-312.48c-58.399-102.22-97.173-260.47-114.26-285.53-63.947-93.788-92.914-34.894-71.189 51.061z" fill="url(#paint2_linear)" fill-opacity=".8"/>
-         <defs>
-          <linearGradient id="paint2_linear" x1="64.493" x2="404.11" y1="828.11" y2="-30.701" gradientTransform="translate(-.87543 239.11)" gradientUnits="userSpaceOnUse">
-           <stop stop-color="#8EEAD9" offset="0"/>
-           <stop stop-color="#AC6FF4" offset="1"/>
-          </linearGradient>
-         </defs>
-        </svg>
-
-        <svg id="rightdot" width="70" height="76" viewBox="0 0 70 76" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path opacity="0.8" d="M37.9586 0.358917C56.9521 1.75671 76.1924 31.1925 66.4079 53.3105C56.7878 75.2641 22.5008 81.9242 8.02951 68.2752C-4.87951 56.0239 0.382731 30.0414 12.1406 15.3235C14.6073 12.199 24.8852 -0.545536 37.9586 0.358917Z" fill="url(#paint3_linear)"/>
-        <defs>
-        <linearGradient id="paint3_linear" x1="7.3495" y1="67.5113" x2="60.5404" y2="14.3204" gradientUnits="userSpaceOnUse">
-        <stop stop-color="#B88CF3"/>
-        <stop offset="1" stop-color="#97B1EF"/>
-        </linearGradient>
-        </defs>
-        </svg>
-
-        <svg id="top" width="990.25" height="748.49" fill="none" version="1.1" viewBox="0 0 990.25 748.49" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-         <path d="m889.55 0.14013c-217.87 15.269-285.6 202.14-367.76 220.18-165.61 27.092-577.43 129.93-515.51 333.06 88.337 289.76 196.27 202.31 323.75 84.589 127.49-117.73 170.87-24.345 276.05-103.21 105.18-78.866 110.27-28.064 322.73-219.27 112.33-101.09 53.358-321.85-39.268-315.35z" fill="url(#paint4_linear)" fill-opacity=".8"/>
-         <defs>
-          <linearGradient id="paint4_linear" x1="590.91" x2="150.23" y1="-30.7" y2="-248.91" gradientTransform="translate(-.48121 551.44)" gradientUnits="userSpaceOnUse">
-           <stop stop-color="#AC6FF4" offset="1e-4"/>
-           <stop stop-color="#8EEAD9" offset="1"/>
-          </linearGradient>
-         </defs>
-        </svg>
-    </div>
-
     <div class="splash-contain">
-        <svg width="137" height="66" viewBox="0 0 137 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0.690552 12.8374L55.7558 65.1506L69.927 52.0092L14.4875 0.0400391L0.690552 12.8374Z" fill="#B392F2"/>
-            <path d="M136.706 13.4063L82.9248 65.9631L69.9271 52.0092L123.851 0.0400391L136.706 13.4063Z" fill="#B392F2"/>
-            <path d="M45.8949 12.7928L56.5111 2.92297L69.4024 16.6712L82.8416 4.17216L93.5014 15.6592L69.4104 38.123L45.8949 12.7928Z" fill="#B392F2"/>
-        </svg>
+        <div class="splash-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 11.632" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="m2.4345 1.77e-4 -2.4345 2.2581 9.7162 9.2306 2.5007-2.3188-9.7824-9.1701zm9.7824 9.1701 2.2932 2.4621c3.1633-3.0913 6.3266-6.1826 9.4899-9.2739l-2.2681-2.3583c-3.1718 3.0567-6.3433 6.1134-9.5151 9.1701zm-2.3673-8.6614-1.8734 1.7414 4.1495 4.4696 4.2511-3.9637-1.881-2.0271-2.3714 2.2057-2.2747-2.4259z"/>
+            </svg>
+        </div>
+        <div class="splash-bar" aria-hidden="true"></div>
     </div>
 </div>
 

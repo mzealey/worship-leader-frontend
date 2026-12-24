@@ -245,6 +245,7 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
     if (inProgress) {
         return (
             <div className="db-langs-progress">
+                <div className="db-langs-progress-label">{t`Updating the database...`}</div>
                 <LinearProgress variant="determinate" value={progressPerc * 100} />
                 <div>{Math.floor(progressPerc * 100)}%</div>
             </div>

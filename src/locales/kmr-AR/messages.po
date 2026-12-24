@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "رَسَن"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "كوپي بوو"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "بْگَرَه"
 
@@ -304,6 +306,10 @@ msgstr "هَموو {0} وَرگَرانان نیشان بْدَه"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "هَژمارا لاڤْژِه"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "سترانەکێ نوێ"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "لْه لیستَیا لێدانێ زِدَه بْكَه"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "ميه"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "کۆپیا بکە"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "لیستَیا لێدانێ ژِبْبَه؟"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "سَروَختكْرْنا آگاهیدانكِه بْه سَر نَكَت، ژْه كَرَما خوَه پَیوَندْییا خوَه یا اْنتَرنَتِه كَنْترول بْكَه"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "داتابەیس نوێ دەکرێتەوە..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

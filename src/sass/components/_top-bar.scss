@@ -18,10 +18,17 @@
     .app-topbar {
         top: auto;
         background-color: var(--mui-palette-background-topbar);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--mui-palette-divider);
+        box-shadow: none;
+        color: var(--mui-palette-text-primary);
 
         .topbar-toolbar {
             flex-wrap: wrap;
             overflow: hidden;
+            gap: 6px;
+            padding-inline: 16px;
 
             &.has-menu {
                 margin-right: 50px;
@@ -48,21 +55,35 @@
             flex-shrink: 0;
             display: flex;
             align-items: center;
+            min-width: 0;
+            gap: 4px;
         }
 
         .topbar-title {
-            @include typography(1.07143rem, 500, 1.6);
+            font-family: var(--app-font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.015em;
             margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            @media (max-width: 599.95px) {
+                font-size: 1.125rem;
+            }
         }
 
         .topbar-spacer {
             flex-grow: 1;
-            min-width: 16px;
+            min-width: 8px;
         }
 
         .topbar-actions {
             display: flex;
             align-items: center;
+            gap: 2px;
             flex: 0 0 auto;
             width: max-content;
 
@@ -71,16 +92,43 @@
                 visibility: hidden;
                 pointer-events: none;
             }
+
+            .image-button {
+                min-height: 36px;
+                padding: 0 10px;
+                color: var(--mui-palette-text-secondary);
+                font-size: 0.8125rem;
+                font-weight: 700;
+                border-radius: 999px;
+
+                .icon {
+                    color: currentColor;
+                    font-size: 20px;
+                }
+
+                &:hover {
+                    background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.08);
+                    color: var(--mui-palette-text-primary);
+                }
+
+                &.MuiButton-contained {
+                    color: var(--mui-palette-primary-contrastText);
+                }
+            }
         }
 
         .topbar-menu {
             position: absolute;
             right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            padding-inline-end: 10px;
         }
 
         @media (max-width: 599.95px) {
             .MuiButton-root {
                 min-width: 36px;
+                padding-inline: 8px;
 
                 .text {
                     display: none;
@@ -95,13 +143,22 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    min-width: 180px;
+    min-width: 200px;
+    padding: 6px;
 
     > * {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-left: 14px;
+        padding-right: 14px;
         justify-content: flex-start;
         width: 100%;
         box-sizing: border-box;
+        border-radius: 10px;
+        min-height: 40px;
+        color: var(--mui-palette-text-primary);
+        font-weight: 550;
+    }
+
+    .text {
+        display: inline;
     }
 }

@@ -4,22 +4,26 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 8px 12px;
-    margin: 8px 0 12px;
+    gap: 10px 14px;
+    margin: 4px 0 18px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background-color: var(--mui-palette-background-default);
+    border: 1px solid var(--mui-palette-divider);
 }
 
 .chord-sheet-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
+    gap: 4px;
     break-inside: avoid;
     page-break-inside: avoid;
 }
 
 .chord-sheet-name {
-    font-weight: bold;
-    font-size: 0.9em;
+    font-weight: 700;
+    font-size: 0.8125rem;
     line-height: 1.2;
 }
 
@@ -36,11 +40,11 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: 8px;
     -webkit-tap-highlight-color: transparent;
 
     &:focus-visible {
-        outline: 2px solid currentColor;
+        outline: 2px solid var(--mui-palette-primary-main);
         outline-offset: 2px;
     }
 }
@@ -59,5 +63,8 @@
     .chord-sheet {
         gap: 6px 10px;
         margin: 6px 0 10px;
+        padding: 0;
+        background: transparent;
+        border: none;
     }
 }

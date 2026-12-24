@@ -63,3 +63,11 @@ declare module '@mui/material/styles' {
         link?: string;
     }
 }
+
+// Additional named colour schemes (see src/themes.tsx)
+declare module '@mui/material/styles' {
+    interface ColorSchemeOverrides {
+        paper: true;
+        dusk: true;
+    }
+}

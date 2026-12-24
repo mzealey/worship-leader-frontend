@@ -27,7 +27,7 @@
 }
 
 .chordsonly {
-    color: #888888;
+    color: var(--mui-palette-text-secondary);
 }
 .chord {
     display: none;
@@ -41,13 +41,22 @@
     width: 0;
 
     > .chord-inner {
+        font-family:
+            'Instrument Sans',
+            'Poppins',
+            system-ui,
+            -apple-system,
+            'Segoe UI',
+            Roboto,
+            sans-serif;
         font-size: calc(0.8rem * var(--chord-font-scale, 1));
         font-style: normal;
-        font-weight: bold;
+        font-weight: 700;
+        letter-spacing: 0.005em;
         white-space: nowrap;
 
         padding: 0 2px;
-        border-radius: 2px;
+        border-radius: 4px;
         position: relative;
     }
 }
@@ -92,17 +101,22 @@
 .bridge,
 .prechorus {
     display: block;
-    margin-top: 1em;
+    margin-top: 1.15em;
 
     /* Correct printing cutting the chords over the pages */
-    padding-top: 0.5em;
+    padding-top: 0.4em;
+}
+
+.songxml > :first-child {
+    margin-top: 0;
+    padding-top: 0;
 }
 
 .chorus,
 .bridge,
 .prechorus {
     font-style: italic;
-    padding-left: 2.5em;
+    padding-left: 2em;
 }
 .songxml[dir='rtl'] {
     .chorus,
@@ -154,4 +168,20 @@
 .indent {
     display: inline-block;
     width: 3em;
+}
+
+// Keep the default black chord colour legible on dark themes. Chords with a
+// custom colour keep that colour.
+[data-theme='dark'],
+[data-theme='dusk'] {
+    .songxml .chord[style*='#000000'] {
+        color: var(--mui-palette-secondary-main) !important;
+    }
+}
+
+@media only print {
+    .songxml .chord,
+    .songxml .chord-inner {
+        color: #000 !important;
+    }
 }

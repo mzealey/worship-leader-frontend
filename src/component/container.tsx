@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button, ButtonGroup } from '@mui/material';
+import { Button } from '@mui/material';
 import clsx from 'clsx';
 import type { ComponentType } from 'react';
 import { Fragment, lazy, Suspense, useEffect, useState } from 'react';
@@ -36,7 +36,7 @@ const MOBILE_BOTTOM_HEIGHT = 50;
 const PLAYER_BAR_HEIGHT = 86;
 const PLAYER_BOTTOM_HEIGHT = MOBILE_BOTTOM_HEIGHT + PLAYER_BAR_HEIGHT;
 const DESKTOP_HEADER_HEIGHT = 60;
-const MOBILE_MEDIA_QUERY = '(max-width: 599.95px)';
+const MOBILE_MEDIA_QUERY = '(max-width: 899.95px)';
 const LazyPlayerBar = lazy(() => import('./player-bar').then((m) => ({ default: m.PlayerBar })));
 
 interface TopButtonProps extends Omit<React.ComponentProps<typeof Button>, 'component'> {
@@ -44,45 +44,34 @@ interface TopButtonProps extends Omit<React.ComponentProps<typeof Button>, 'comp
     to: string;
 }
 
-function TopButton({ children, to, ...props }: TopButtonProps) {
+function TopButton({ children, to, className, ...props }: TopButtonProps) {
     const location = useLocation();
-    const buttonProps: Partial<React.ComponentProps<typeof Button>> = { ...props };
-    if (location.pathname == to) {
-        buttonProps.variant = 'contained';
-        buttonProps.color = 'primary';
-    }
+    const isActive = location.pathname == to;
     return (
-        <Button nativeButton={false} component={Link} to={to} className="top-button" {...buttonProps}>
+        <Button nativeButton={false} component={Link} to={to} variant="text" className={clsx('top-button', isActive && 'active', className)} {...props}>
             {children}
         </Button>
     );
 }
 
-interface BottomButtonProps extends Omit<React.ComponentProps<typeof Button>, 'component'> {
+interface BottomButtonProps {
     to: string;
     icon: ComponentType<SvgIconProps>;
     scaleSize?: number;
     title?: string;
+    label?: string;
 }
 
-function BottomButton({ to, icon: ThisIcon, scaleSize = 1, title, ...props }: BottomButtonProps) {
+function BottomButton({ to, icon: ThisIcon, scaleSize = 1, title, label }: BottomButtonProps) {
     const location = useLocation();
     const isActive = location.pathname == to || (to === '/set-list' && location.pathname.startsWith('/set-view/'));
     const style = { '--icon-scale': scaleSize } as React.CSSProperties;
 
     return (
-        <Button
-            nativeButton={false}
-            component={Link}
-            to={to}
-            title={title}
-            aria-label={title}
-            className={clsx('bottom-button', isActive && 'active')}
-            style={style}
-            {...props}
-        >
+        <Link to={to} title={title} aria-label={title} className={clsx('bottom-button', isActive && 'active')} style={style}>
             <ThisIcon className="bottom-icon" />
-        </Button>
+            {label ? <span className="bottom-tab-label">{label}</span> : null}
+        </Link>
     );
 }
 
@@ -121,8 +110,9 @@ export function PagesContainer({ children }: PagesContainerProps) {
                     <header className="desktop-header">
                         <Link to="/" className="desktop-logo" aria-label={t`Song list`}>
                             <Icon.Logo color="primary" />
+                            <span className="desktop-logo-wordmark">Worship Leader</span>
                         </Link>
-                        <div className="desktop-nav">
+                        <nav className="desktop-nav" aria-label={t`Main navigation`}>
                             <Theme section="Top">
                                 <TopButton to="/" startIcon={<Icon.List />}>
                                     {t`Song list`}
@@ -136,11 +126,11 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <TopButton to="/settings" startIcon={<Icon.Settings />}>
                                     {t`Settings`}
                                 </TopButton>
-                                <TopButton to="/add-song" startIcon={<Icon.NewSong />}>
+                                <TopButton to="/add-song" startIcon={<Icon.NewSong />} className="top-button top-button-primary">
                                     {t`Submit New Song`}
                                 </TopButton>
                             </Theme>
-                        </div>
+                        </nav>
                     </header>
                     <div className="desktop-header-spacer" />
                 </Fragment>
@@ -159,30 +149,31 @@ export function PagesContainer({ children }: PagesContainerProps) {
                     ) : null}
                     <nav className="mobile-bottom-nav player-bottom-nav" aria-label={t`Main navigation`}>
                         <Theme section="Bottom">
-                            <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-bottom-buttons">
+                            <div className="mobile-bottom-buttons">
                                 <BottomButton to="/set-list" title={t`Playlists`} icon={Icon.SetList} />
                                 <BottomButton to="/" title={t`Search`} scaleSize={1.6} icon={Icon.Logo} />
                                 <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
-                            </ButtonGroup>
+                            </div>
                         </Theme>
                     </nav>
                 </Fragment>
             ) : !desktop_mode ? (
                 <Fragment>
                     <div className="mobile-bottom-spacer" />
-                    <nav className="mobile-bottom-nav">
+                    <nav className="mobile-bottom-nav" aria-label={t`Main navigation`}>
                         <Theme section="Bottom">
-                            <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-bottom-buttons">
-                                <BottomButton to="/set-list" title={t`Set List`} icon={Icon.Set} />
-                                <BottomButton to="/tuner" title={t`Tuner`} icon={Icon.Tuner} />
-                                <BottomButton to="/" title={t`Home`} scaleSize={1.6} icon={Icon.Logo} />
+                            <div className="mobile-bottom-buttons">
+                                <BottomButton to="/set-list" title={t`Set List`} label={t`Set List`} icon={Icon.Set} />
+                                <BottomButton to="/tuner" title={t`Tuner`} label={t`Tuner`} icon={Icon.Tuner} />
+                                <BottomButton to="/" title={t`Home`} label={t`Home`} scaleSize={1.25} icon={Icon.Logo} />
                                 <BottomButton
                                     to={lastButtonHandler?.to || '/add-song'}
                                     title={lastButtonHandler ? lastButtonHandler.title() : t`Submit New Song`}
+                                    label={lastButtonHandler ? lastButtonHandler.title() : t`New Song`}
                                     icon={lastButtonHandler?.icon || Icon.NewSong}
                                 />
-                                <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
-                            </ButtonGroup>
+                                <BottomButton to="/settings" title={t`Settings`} label={t`Settings`} icon={Icon.Settings} />
+                            </div>
                         </Theme>
                     </nav>
                 </Fragment>

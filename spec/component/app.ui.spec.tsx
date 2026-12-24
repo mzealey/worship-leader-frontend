@@ -150,7 +150,7 @@ describe('App', () => {
 
         await waitFor(() => {
             expect(saveChosenLangs).toHaveBeenCalledWith(['en']);
-            expect(populateDb).toHaveBeenCalledWith(true);
+            expect(populateDb).toHaveBeenCalledWith(true, expect.any(Function));
         });
     });
 

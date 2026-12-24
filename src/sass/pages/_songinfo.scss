@@ -35,4 +35,17 @@
             text-align: center;
         }
     }
+
+    > .set-prev-next {
+        margin: 12px 20px 0;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background-color: var(--mui-palette-background-paper);
+        border: 1px solid var(--mui-palette-border-main);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+        @media (max-width: 599.95px) {
+            margin: 8px 12px 0;
+        }
+    }
 }

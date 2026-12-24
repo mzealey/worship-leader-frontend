@@ -281,6 +281,26 @@ describe('PageSettings', () => {
         expect(topbar).toBeInTheDocument();
     });
 
+    it('copies the app information shown in the pre block', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        const original_clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+
+        try {
+            renderWithRouter(<PageSettings />);
+            const info = await screen.findByText(/db: 1\.0/);
+            const info_text = info.textContent ?? '';
+
+            fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+
+            await waitFor(() => expect(writeText).toHaveBeenCalledWith(info_text));
+            expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument();
+        } finally {
+            if (original_clipboard) Object.defineProperty(navigator, 'clipboard', original_clipboard);
+            else delete (navigator as { clipboard?: Clipboard }).clipboard;
+        }
+    });
+
     const getDbButton = (name: RegExp) => {
         const group = screen.getByRole('group', { name: 'Song Database' });
         return within(group).getByRole('button', { name });
@@ -303,6 +323,22 @@ describe('PageSettings', () => {
 
         expect(screen.getByRole('button', { name: 'Light mode' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
+    });
+
+    it('offers the extra Hymnal and Vesper colour schemes', () => {
+        renderWithRouter(<PageSettings />);
+
+        const group = screen.getByRole('group', { name: 'Theme' });
+        expect(
+            within(group)
+                .getAllByRole('button')
+                .map((button) => button.textContent),
+        ).toEqual(['Default on device mode', 'Light mode', 'Hymnal', 'Dark mode', 'Vesper']);
+
+        fireEvent.click(within(group).getByRole('button', { name: 'Hymnal' }));
+        expect(settingsMock.settingSetters['theme']).toHaveBeenLastCalledWith('paper');
+        fireEvent.click(within(group).getByRole('button', { name: 'Vesper' }));
+        expect(settingsMock.settingSetters['theme']).toHaveBeenLastCalledWith('dusk');
     });
 
     it('opens and closes the song languages dialog', () => {

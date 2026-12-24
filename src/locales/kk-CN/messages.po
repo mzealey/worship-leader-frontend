@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(ٴتۇپنۇسقا)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "كوشىرىلدى"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "ٴارىپ ولشەمىن ۇلكەيتۋ"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "ىزدەۋ"
 
@@ -304,6 +306,10 @@ msgstr "بارلىق {0} اۋدارمانى كورسەتۋ"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "ٴان نومىرى"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "جاڭا ءان"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "جيناققا قوسۋ"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "مي"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "كوشىرۋ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "جيناقتى ٴوشىرىپ تاستاۋ ما؟"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "دەرەكقوردى جاڭارتۋ مۇمكىن ەمەس، عالامتورعا قوسىلۋىن تەكسەرىڭىز."
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "دەرەكقور جاڭارتىلۋدا..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

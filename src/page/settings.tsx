@@ -1,7 +1,8 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAppMode } from '../app-mode';
+import { copy_to_clipboard } from '../clipboard';
 import { ImageButton, ThinPage } from '../component/basic';
 import { ChordColorPicker } from '../component/chord-color-picker';
 import * as Icon from '../component/icons';
@@ -72,13 +73,41 @@ const SettingsPageVersion = () => {
         ...(options.db_load_errors ? { db_load_errors: options.db_load_errors } : {}),
     };
 
+    const [copied, setCopied] = useState(false);
+    const copy_reset_ref = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const version_text = Object.keys(lines)
+        .map((line) => `${line}: ${lines[line].replace(/,/g, ', ')}`)
+        .join('\n');
+
+    useEffect(() => {
+        return () => {
+            if (copy_reset_ref.current) clearTimeout(copy_reset_ref.current);
+        };
+    }, []);
+
+    const copy_version = async () => {
+        if (!(await copy_to_clipboard(version_text))) return;
+        setCopied(true);
+        send_ui_notification({ message: t`Copied` });
+        if (copy_reset_ref.current) clearTimeout(copy_reset_ref.current);
+        copy_reset_ref.current = setTimeout(() => {
+            copy_reset_ref.current = null;
+            setCopied(false);
+        }, 2000);
+    };
+
     return (
-        <div className="settings-version">
-            {Object.keys(lines).map((line) => (
-                <Typography key={line} component="div" variant="inherit">
-                    {line}: {lines[line].replace(/,/g, ', ')}
-                </Typography>
-            ))}
+        <div className="settings-version-wrap">
+            <pre className="settings-version">{version_text}</pre>
+            <Button
+                variant="outlined"
+                size="small"
+                className="settings-version-copy"
+                startIcon={copied ? <Icon.Copied /> : <Icon.Copy />}
+                onClick={copy_version}
+            >
+                {copied ? t`Copied` : t`Copy`}
+            </Button>
         </div>
     );
 };
@@ -138,6 +167,7 @@ const ReloadDBBtn = (props: ReloadDBBtnProps) => {
     if (inProgress) {
         return (
             <div className="settings-reload">
+                <div className="settings-reload-label">{t`Updating the database...`}</div>
                 <LinearProgress variant="determinate" value={(progressPerc || 0) * 100} />
                 <div>{Math.floor((progressPerc || 0) * 100)}%</div>
             </div>
@@ -282,7 +312,7 @@ export const PageSettings = () => {
                         </div>
 
                         <FormControlLabel
-                            className="settings-label"
+                            className="settings-label settings-language-label"
                             label={t`App language`}
                             labelPlacement="start"
                             control={<UILanguageChooser className="settings-control" />}
@@ -297,12 +327,29 @@ export const PageSettings = () => {
                                 onChange={(_e, value) => {
                                     if (value !== null) setTheme(value as Settings['theme']);
                                 }}
-                                className="settings-control"
+                                className="settings-control settings-theme-group"
                                 aria-label={t`Theme`}
                             >
-                                <ToggleButton value="">{t`Default on device mode`}</ToggleButton>
-                                <ToggleButton value="light">{t`Light mode`}</ToggleButton>
-                                <ToggleButton value="dark">{t`Dark mode`}</ToggleButton>
+                                <ToggleButton value="">
+                                    <span className="theme-swatch theme-swatch-auto" aria-hidden="true" />
+                                    {t`Default on device mode`}
+                                </ToggleButton>
+                                <ToggleButton value="light">
+                                    <span className="theme-swatch theme-swatch-light" aria-hidden="true" />
+                                    {t`Light mode`}
+                                </ToggleButton>
+                                <ToggleButton value="paper">
+                                    <span className="theme-swatch theme-swatch-paper" aria-hidden="true" />
+                                    Hymnal
+                                </ToggleButton>
+                                <ToggleButton value="dark">
+                                    <span className="theme-swatch theme-swatch-dark" aria-hidden="true" />
+                                    {t`Dark mode`}
+                                </ToggleButton>
+                                <ToggleButton value="dusk">
+                                    <span className="theme-swatch theme-swatch-dusk" aria-hidden="true" />
+                                    Vesper
+                                </ToggleButton>
                             </ToggleButtonGroup>
                         </div>
 

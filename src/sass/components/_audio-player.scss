@@ -1,73 +1,93 @@
 // audio-player.tsx
 
 .audio-player {
-    padding: 2px;
+    padding: 8px 10px;
     display: flex;
     align-items: center;
+    gap: 4px;
     line-height: 1;
-    font-size: 12px;
-    color: var(--mui-palette-text-primary);
+    font-size: 0.75rem;
+    color: var(--mui-palette-text-secondary);
+    background-color: var(--mui-palette-background-default);
+    border: 1px solid var(--mui-palette-divider);
+    border-radius: 14px;
+    font-variant-numeric: tabular-nums;
 
     &.sticky {
         @media (max-width: 599.95px) {
             position: fixed;
-            left: 0;
-            right: 0;
+            left: 8px;
+            right: 8px;
             z-index: calc(var(--mui-zIndex-appBar) + 1);
-            background-color: var(--mui-palette-background-default);
-            border-top: 1px solid var(--mui-palette-border-main);
+            background-color: var(--mui-palette-background-topbar);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            backdrop-filter: saturate(180%) blur(20px);
+            border: 1px solid var(--mui-palette-border-main);
+            border-radius: 16px;
+            box-shadow: 0 10px 28px -10px rgba(6, 10, 20, 0.3);
         }
     }
 
     .text {
-        margin-left: 7px;
-        margin-right: 7px;
+        margin-left: 4px;
+        margin-right: 4px;
     }
 
     .playBtn {
+        width: 32px;
+        height: 32px;
         background-color: var(--mui-palette-primary-main);
         color: var(--mui-palette-primary-contrastText);
-        transition: background-color 0.3s;
+        transition: background-color 0.2s ease;
 
         &:hover,
         &.playing {
-            background-color: rgba(var(--mui-palette-primary-mainChannel) / 0.5);
+            background-color: var(--mui-palette-primary-dark, var(--mui-palette-primary-main));
+            opacity: 0.9;
         }
     }
 
     .audio-slider-wrap {
         position: relative;
         flex-grow: 1;
-        margin-left: 8px;
-        margin-right: 8px;
-        padding-top: 18px;
-        padding-bottom: 24px;
+        margin-left: 4px;
+        margin-right: 4px;
+        padding-top: 16px;
+        padding-bottom: 20px;
 
         .MuiSlider-root {
             padding: 0;
-            height: 6px;
+            height: 5px;
         }
 
         .MuiSlider-track {
-            height: 6px;
+            height: 5px;
             border: none;
-            background-color: var(--mui-palette-audio-track);
+            border-radius: 999px;
+            background-color: var(--mui-palette-primary-main);
         }
 
         .MuiSlider-rail {
-            height: 6px;
+            height: 5px;
             opacity: 1;
-            border-radius: 2px;
+            border-radius: 999px;
             background-color: var(--mui-palette-audio-trackBg);
+        }
+
+        .MuiSlider-thumb {
+            width: 10px;
+            height: 10px;
+            box-shadow: none;
+            color: var(--mui-palette-primary-main);
         }
 
         .slider-buffered {
             position: absolute;
-            height: 6px;
+            height: 5px;
             top: 50%;
             transform: translateY(-50%);
             left: 0;
-            border-radius: 2px;
+            border-radius: 999px;
             background-color: var(--mui-palette-audio-trackBuffered);
             pointer-events: none;
             z-index: 0;
@@ -75,12 +95,12 @@
 
         .slider-buffering {
             position: absolute;
-            height: 6px;
+            height: 5px;
             top: 50%;
             transform: translateY(-50%);
             left: 0;
             right: 0;
-            border-radius: 2px;
+            border-radius: 999px;
             pointer-events: none;
             z-index: 1;
             animation: buffering-stripes 2s linear infinite;
@@ -95,10 +115,6 @@
                 transparent
             );
             background-size: 15px 15px;
-        }
-
-        .MuiSlider-thumb {
-            color: var(--mui-palette-audio-track);
         }
     }
 }

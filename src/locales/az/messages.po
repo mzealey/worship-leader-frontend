@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(Orijinal)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Kopyalandı"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "Şrift ölçüsünü artır"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "Axtar"
 
@@ -304,6 +306,10 @@ msgstr "Bütün {0} tərcüməni göstər"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Mahnın nömrəsi"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Yeni mahnı"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "Siyahıya əlavə et"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Kopyala"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "Siyahı silinsin?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Verilənlər bazasının yenilənməsi alınmadı, internet bağlantınızı yoxlayın"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Məlumat bazası yenilənir..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

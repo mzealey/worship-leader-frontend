@@ -1,7 +1,6 @@
 import { t } from '@lingui/core/macro';
 import {
     Button,
-    ButtonGroup,
     CircularProgress,
     IconButton,
     List,
@@ -642,7 +641,7 @@ export const MobileScroller: React.FC<MobileScrollerProps> = ({ update_refs }: M
         <div className="mobile-scroller" ref={selfRef}>
             <div className="mobile-scroller-bar">
                 <Theme section="Bottom">
-                    <ButtonGroup fullWidth variant="contained" color="primary" className="mobile-scroller-buttons">
+                    <div className="mobile-scroller-buttons">
                         {items
                             .filter((item) => !!section_refs[item.name])
                             .map((item) => (
@@ -654,7 +653,7 @@ export const MobileScroller: React.FC<MobileScrollerProps> = ({ update_refs }: M
                                     onClick={() => scroll_to_section(item.name)}
                                 />
                             ))}
-                    </ButtonGroup>
+                    </div>
                 </Theme>
             </div>
             <div className="mobile-scroller-spacer" />

@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(Բնօրինակ)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Պատճենվել է"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "Մեծացնել տառաչափը"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "Որոնել"
 
@@ -304,6 +306,10 @@ msgstr "Ցույց տալ բոլոր {0} թարգմանությունները"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Երգի համար"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Նոր երգ"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "Ավելացնել նվագարկման ցանկում"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Մի"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Պատճենել"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "Ջնջե՞լ նվագարկման ցանկը։"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Տվյալների բազայի թարմացումը ձախողվեց, խնդրում ենք ստուգել ինտերնետ կապը"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Տվյալների բազան թարմացվում է..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

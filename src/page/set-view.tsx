@@ -110,7 +110,7 @@ const SetViewSortable = ({ songs, set, onSortEnd, onDeleteItem, onPlay }: SetVie
                 removeDragPreventionStyle();
             }}
         >
-            <List component="div" disablePadding>
+            <List component="div" disablePadding className="sortable-set-list">
                 <SortableContext strategy={verticalListSortingStrategy} items={songs}>
                     {songs.map((song, idx) => (
                         <SongListSortable
@@ -202,7 +202,7 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
 
     if (!set) {
         return (
-            <div>
+            <div className="set-view-page">
                 <TopBar
                     before={
                         <IconButton nativeButton={false} color="inherit" title={t`Back`} aria-label={t`Back`} component={Link} to="/set-list" size="large">
@@ -228,7 +228,7 @@ export const PageSetView = ({ set_id }: PageSetViewProps) => {
     }
 
     return (
-        <div>
+        <div className="set-view-page">
             <TopBar
                 before={
                     <IconButton nativeButton={false} color="inherit" title={t`Back`} aria-label={t`Back`} component={Link} to="/set-list" size="large">

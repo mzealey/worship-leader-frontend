@@ -192,6 +192,7 @@ async function loadSongList(options: { chosenLangs?: string[]; currentSearch?: a
         SymbolHasChord: () => <span data-testid="icon-chord" />,
         SymbolHasMP3: () => <span data-testid="icon-mp3" />,
         SymbolHasSheet: () => <span data-testid="icon-sheet" />,
+        Search: () => <span data-testid="icon-search" />,
     }));
 
     songListMod = await import('../../src/component/song-list');

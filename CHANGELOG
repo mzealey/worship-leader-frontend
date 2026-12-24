@@ -1,4 +1,8 @@
 10.2.1 - 22/12/2026
+- Redesign the app around a blue-hour visual theme with Instrument Sans typography, glass top bars, rounded card layouts and polished mobile navigation, search, song, set and settings pages
+- Add Hymnal and Vesper colour schemes alongside the light and dark modes
+- Redesign the splash screen and show progress while the database updates at startup
+- Add a copy button to the App information panel
 - Fix production build warnings from ESLint, direct eval and redundant dynamic imports
 - Keep the Player song page play button visible in narrow top bars
 - Add mode icons and a clearer selected state to settings toggle buttons

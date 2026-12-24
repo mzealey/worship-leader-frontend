@@ -131,11 +131,14 @@ export const SetList = ({ withActions, noEmptyText, maxItems, divider }: SetList
 
     if (!sets.length) {
         return noEmptyText ? null : (
-            <Typography component="p" variant="inherit" sx={{ margin: '1em 0' }}>
-                {isPlayer
-                    ? t`You don't have any playlists yet. Add songs from a song page to create one.`
-                    : t`You don't have any sets yet, choose a song and click 'Add Song to Set' to make one`}
-            </Typography>
+            <div className="empty-state set-list-empty">
+                <Icon.Set />
+                <Typography component="p" variant="inherit">
+                    {isPlayer
+                        ? t`You don't have any playlists yet. Add songs from a song page to create one.`
+                        : t`You don't have any sets yet, choose a song and click 'Add Song to Set' to make one`}
+                </Typography>
+            </div>
         );
     }
 
@@ -158,7 +161,7 @@ export const PageSetList = () => {
     const [showCreate, setShowCreate] = useState(false);
 
     return (
-        <div>
+        <div className="set-list-page">
             <TopBar title={isPlayer ? t`Playlists` : t`Sets`}>
                 {isPlayer ? (
                     <ImageButton icon={Icon.Add} onClick={() => setShowCreate(true)}>

@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "Resen"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Hate kopî kirin"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "Mezinahiya tîpan zêde bike"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "Bigere"
 
@@ -304,6 +306,10 @@ msgstr "Hemû {0} wergeran nîşan bide"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Hejmara Lavijê"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Straneke nû"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "Li Lîsteya Lêdanê Zêde Bike"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Kopya bike"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "Lîsteya Lêdanê Jêbibe?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Nûjenkirina agahîdankê bi ser neket, ji kerema xwe peywendiya xwe ya înternetê kontrol bike"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Danegeh nûjen tê kirin..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

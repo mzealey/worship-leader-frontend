@@ -27,13 +27,24 @@ export const Theme = ({ children, section }: ThemeProps) => {
 
 function ThemeSettingSync() {
     const [setting_theme] = useSetting('theme');
-    const color_scheme = useColorScheme();
+    const { mode, lightColorScheme, darkColorScheme, setMode, setColorScheme } = useColorScheme();
 
-    const desired = setting_theme === 'dark' || setting_theme === 'light' ? setting_theme : 'system';
+    // The stored setting is either '' (follow the device) or a specific
+    // colour scheme. Light schemes are 'light' (+ 'paper') and dark schemes
+    // are 'dark' (+ 'dusk').
+    const desired_mode = setting_theme === '' ? 'system' : setting_theme === 'dark' || setting_theme === 'dusk' ? 'dark' : 'light';
 
     useEffect(() => {
-        if (color_scheme.mode !== desired) color_scheme.setMode(desired);
-    }, [color_scheme, desired]);
+        if (mode !== desired_mode) setMode(desired_mode);
+
+        if (setting_theme === 'light' || setting_theme === 'paper') {
+            if (lightColorScheme !== setting_theme) setColorScheme({ light: setting_theme });
+        } else if (setting_theme === 'dark' || setting_theme === 'dusk') {
+            if (darkColorScheme !== setting_theme) setColorScheme({ dark: setting_theme });
+        } else if (lightColorScheme !== 'light' || darkColorScheme !== 'dark') {
+            setColorScheme({ light: 'light', dark: 'dark' });
+        }
+    }, [mode, lightColorScheme, darkColorScheme, desired_mode, setting_theme, setMode, setColorScheme]);
 
     return null;
 }

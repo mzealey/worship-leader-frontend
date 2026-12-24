@@ -1,11 +1,10 @@
-import { Box } from '@mui/material';
+import { t } from '@lingui/core/macro';
+import { Typography } from '@mui/material';
 import clsx from 'clsx';
 import { useEffect } from 'react';
 import { useIsPlayerMode } from '../app-mode';
-import * as Icon from '../component/icons';
 import { SearchArea } from '../component/search-area';
 import { SongList } from '../component/song-list';
-import { TopBar } from '../component/top-bar';
 import type { DBSearch } from '../db-search';
 import { useSearchStore } from '../db-search';
 
@@ -29,7 +28,6 @@ useSearchStore.subscribe((state) => {
 
 export const PageList = () => {
     const isPlayer = useIsPlayerMode();
-    const verticalPagePadding = usePagePadding((state) => state.bottom + state.top);
     const pagePaddingTop = usePagePadding((state) => state.top);
 
     useEffect(() => {
@@ -43,20 +41,20 @@ export const PageList = () => {
 
     return (
         <div className={clsx('list-page', isPlayer && 'player-list-page')}>
-            {!isPlayer ? (
-                <div className="side-section" style={{ height: `calc(100vh - ${verticalPagePadding}px)` }}>
-                    <Box component="img" src="img/search-page-side-img.svg" width={350} height={611} alt="" className="side-image" loading="eager" />
-                    <Icon.Search className="side-icon" />
-                </div>
-            ) : null}
-
             <div className="list-main">
+                <div className="list-hero">
+                    <Typography component="h1" variant="h1" className="list-hero-title">
+                        {t`Search`}
+                    </Typography>
+                </div>
+
                 <div className="list-header" style={{ top: pagePaddingTop }}>
-                    <TopBar title="" noMenu noSpacer />
                     <SearchArea />
                 </div>
 
-                <SongList container={document} />
+                <div className="list-results">
+                    <SongList container={document} />
+                </div>
             </div>
         </div>
     );

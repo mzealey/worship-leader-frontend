@@ -55,3 +55,25 @@ describe('lock-screen', () => {
         });
     });
 });
+
+describe('Spinner database update state', () => {
+    beforeEach(async () => {
+        vi.resetModules();
+        vi.clearAllMocks();
+        vi.doMock('../../src/i18n', createI18nMock);
+        const mod = await import('../../src/component/lock-screen');
+        Spinner = mod.Spinner;
+    });
+
+    it('shows the updating message and progress', () => {
+        const { container } = renderWithProviders(<Spinner message_code="updating" progress={0.42} />);
+        expect(screen.getByText('Updating the database...')).toBeInTheDocument();
+        expect(container.querySelector('.spinner-progress')).toBeTruthy();
+        expect(screen.getByText('42%')).toBeInTheDocument();
+    });
+
+    it('shows the updating message with an indeterminate bar when no progress is known', () => {
+        renderWithProviders(<Spinner message_code="updating" />);
+        expect(screen.getByText('Updating the database...')).toBeInTheDocument();
+    });
+});

@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(الأصلي)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "تم النسخ"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "زيادة حجم الخط"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "بحث"
 
@@ -304,6 +306,10 @@ msgstr "عرض جميع الترجمات ({0})"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "رقم الترنيمة"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "أغنية جديدة"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "إضافة إلى قائمة التشغيل"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "مي"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "نسخ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "حذف قائمة التشغيل؟"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "فشل تحديث قاعدة البيانات، يرجى التحقق من اتصالك بالإنترنت"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "جارٍ تحديث قاعدة البيانات..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

@@ -18,6 +18,7 @@ export { default as ScrollDown } from '@mui/icons-material/ArrowDownward';
 export { default as ScrollRight } from '@mui/icons-material/ArrowForward';
 export { default as ListShow, default as Next } from '@mui/icons-material/ArrowForwardIos';
 export { default as ScrollUp } from '@mui/icons-material/ArrowUpward';
+export { default as Copied } from '@mui/icons-material/Check';
 export { default as Clear } from '@mui/icons-material/Clear';
 export { default as BlankScreen, default as Close } from '@mui/icons-material/Close';
 export { default as Download } from '@mui/icons-material/CloudDownload';

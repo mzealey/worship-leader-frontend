@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(původní tónina)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Zkopírováno"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "Zvětšit velikost písma"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "Hledat"
 
@@ -304,6 +306,10 @@ msgstr "Zobrazit všechny překlady ({0})"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Číslo písně"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Nová píseň"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "Přidat do seznamu skladeb"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Kopírovat"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "Smazat seznam skladeb?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Aktualizace databáze se nezdařila, zkontrolujte prosím internetové připojení"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Aktualizace databáze..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

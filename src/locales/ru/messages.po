@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(Оригинал)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Скопировано"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "Увеличить размер шрифта"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "Поиск"
 
@@ -304,6 +306,10 @@ msgstr "Показать все переводы ({0})"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Номер песни"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Новая песня"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "Добавить в плейлист"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Ми"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Копировать"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "Удалить плейлист?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Невозможно обновить базу данных, проверьте ваше подключение к Интернету."
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Обновление базы данных..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

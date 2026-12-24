@@ -3,12 +3,15 @@
 .youtube-mini-player {
     position: fixed;
     right: 12px;
+    bottom: 62px;
     z-index: calc(var(--mui-zIndex-modal) - 1);
-    width: min(320px, calc(100vw - 24px));
+    width: min(340px, calc(100vw - 24px));
     overflow: hidden;
     background-color: var(--mui-palette-background-paper);
     color: var(--mui-palette-text-primary);
     border: 1px solid var(--mui-palette-border-main);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px -12px rgba(6, 10, 20, 0.35);
 
     @media only print {
         display: none;
@@ -18,8 +21,8 @@
         display: flex;
         align-items: center;
         gap: 2px;
-        min-height: 36px;
-        padding-left: 10px;
+        min-height: 40px;
+        padding-left: 12px;
         padding-right: 4px;
         box-sizing: border-box;
     }
@@ -29,7 +32,8 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-size: 12px;
+        font-size: 0.8125rem;
+        font-weight: 550;
     }
 
     .youtube-mini-player-frame {

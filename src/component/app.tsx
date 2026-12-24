@@ -48,6 +48,8 @@ const hide_splash = () => {
 
 export const App = () => {
     const [appState, setAppState] = useState<AppState>(AppState.Loading);
+    const [db_updating, setDbUpdating] = useState(false);
+    const [db_progress, setDbProgress] = useState<number | undefined>(undefined);
     const { setLanguage } = useAppLang.getState();
     const failedRef = useRef(false);
 
@@ -103,9 +105,17 @@ export const App = () => {
             if (cancelled || failedRef.current) return;
             console.log('db available');
             setAppState(AppState.DbInitialized);
+            const on_db_progress = (progress: number) => {
+                if (cancelled) return;
+                setDbUpdating(true);
+                setDbProgress(progress);
+            };
+
             if (get_db_chosen_langs().length) {
-                // Run a background check to ensure the database items are up-to-date, but without blocking the UI
-                db.populate_db(true).catch((e) => {
+                // Update the database before showing the main UI. Progress is
+                // reported to the startup spinner so users see what is happening.
+                setDbUpdating(true);
+                db.populate_db(true, on_db_progress).catch((e) => {
                     console.error('Failed to populate database:', e);
                     if (cancelled) return;
                     failedRef.current = true;
@@ -117,7 +127,8 @@ export const App = () => {
                 // online db
                 if (bot || is_bot()) {
                     save_db_chosen_langs(get_default_db_languages());
-                    await db.populate_db(true);
+                    setDbUpdating(true);
+                    await db.populate_db(true, on_db_progress);
                     if (cancelled) return;
                 } else {
                     // Default case on first load is to show db-langs page so user can select them. Once the languages are
@@ -176,7 +187,7 @@ export const App = () => {
     }
 
     if (appState != AppState.Running) {
-        return <Spinner message_code="initializing" />;
+        return db_updating ? <Spinner message_code="updating" progress={db_progress} /> : <Spinner message_code="initializing" />;
     }
 
     return <AppRouter />;

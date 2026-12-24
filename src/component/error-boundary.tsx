@@ -3,6 +3,7 @@ import { Button, Typography } from '@mui/material';
 import type { ErrorInfo, ReactNode } from 'react';
 import { Component, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouteError } from 'react-router';
+import { copy_to_clipboard } from '../clipboard';
 import { send_error_report } from '../error-catcher';
 import { DEBUG } from '../globals';
 
@@ -25,32 +26,6 @@ interface ErrorFallbackProps {
     onRetry: () => void;
     onReload: () => void;
     className?: string;
-}
-
-async function copy_to_clipboard(text: string): Promise<boolean> {
-    try {
-        if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(text);
-            return true;
-        }
-    } catch {
-        // Fall through to the legacy clipboard path.
-    }
-
-    const textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.opacity = '0';
-    document.body.appendChild(textarea);
-    textarea.select();
-    try {
-        return typeof document.execCommand === 'function' ? document.execCommand('copy') : false;
-    } catch {
-        return false;
-    } finally {
-        textarea.remove();
-    }
 }
 
 function ErrorFallback({ error, onRetry, onReload, className }: ErrorFallbackProps) {

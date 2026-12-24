@@ -1,24 +1,76 @@
 // song-list.tsx
 
+.list-results > .MuiList-root,
+.songinfo-sidebar .MuiList-root,
+.sortable-set-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 .song-list-item {
     color: var(--mui-palette-text-primary);
+    background-color: var(--mui-palette-background-paper);
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition:
+        border-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast),
+        background-color var(--app-transition-fast),
+        transform var(--app-transition-fast);
+    overflow: hidden;
 
     .MuiListItemButton-root {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding: 10px 14px;
+        min-height: 62px;
+        gap: 12px;
+        border-radius: 15px;
+        transition: background-color var(--app-transition-fast);
+    }
+
+    .MuiListItemText-root {
+        margin-top: 0;
+        margin-bottom: 0;
+        min-width: 0;
+    }
+
+    .MuiListItemText-primary {
+        font-size: 0.9375rem;
+        font-weight: 570;
+        line-height: 1.35;
+        color: var(--mui-palette-text-primary);
+        letter-spacing: -0.005em;
+    }
+
+    .MuiListItemText-secondary {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        color: var(--mui-palette-text-secondary);
+        margin-top: 1px;
     }
 
     &.stripe {
-        background-color: var(--mui-palette-background-stripe);
+        background-color: var(--mui-palette-background-paper);
 
         &:hover {
-            background-color: var(--mui-palette-background-stripe_active);
+            background-color: var(--mui-palette-background-paper);
         }
+    }
+
+    &:hover {
+        border-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.38);
+        box-shadow: 0 8px 22px -12px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.45);
+    }
+
+    &:active {
+        transform: scale(0.995);
+        background-color: var(--mui-palette-background-default);
     }
 
     &.with-icons {
         .MuiListItemButton-root {
-            padding-right: 0;
+            padding-right: 6px;
             padding-top: 0;
             padding-bottom: 0;
         }
@@ -31,6 +83,8 @@
 
     &:hover {
         background-color: var(--mui-palette-searchChip-album-hover);
+        border-color: var(--mui-palette-searchChip-album-border);
+        box-shadow: none;
     }
 }
 
@@ -40,6 +94,8 @@
 
     &:hover {
         background-color: var(--mui-palette-searchChip-source-hover);
+        border-color: var(--mui-palette-searchChip-source-border);
+        box-shadow: none;
     }
 }
 
@@ -53,20 +109,144 @@
     white-space: nowrap;
     display: flex;
     align-items: center;
-    padding-left: 8px;
+    gap: 3px;
+    padding-left: 6px;
+    color: var(--mui-palette-text-secondary);
+
+    .song-flag {
+        font-size: 19px;
+        color: var(--mui-palette-text-secondary);
+        opacity: 0.7;
+    }
+
+    .song-flag-favourite {
+        color: var(--mui-palette-secondary-main);
+        opacity: 1;
+    }
+
+    .song-flag-original {
+        color: var(--mui-palette-primary-main);
+        opacity: 0.9;
+    }
+
+    .song-flag-chord {
+        opacity: 0.85;
+    }
+
+    .song-flag-mp3 {
+        opacity: 0.85;
+    }
+
+    .song-flag-sheet {
+        opacity: 0.85;
+    }
 }
 
 .song-list-loader {
     text-align: center;
+    padding: 24px 0;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 56px 24px;
+    text-align: center;
+    color: var(--mui-palette-text-secondary);
+
+    svg {
+        font-size: 42px;
+        opacity: 0.5;
+        color: var(--mui-palette-primary-main);
+    }
+
+    p {
+        margin: 0;
+        font-weight: 600;
+        color: var(--mui-palette-text-primary);
+    }
 }
 
 .pager {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+    padding: 6px 4px;
+    color: var(--mui-palette-text-secondary);
 
     .pager-label {
         flex-grow: 1;
         text-align: center;
+        font-size: 0.75rem;
+        font-weight: 550;
+        letter-spacing: 0.01em;
+    }
+
+    .MuiIconButton-root {
+        width: 34px;
+        height: 34px;
+        background-color: var(--mui-palette-background-paper);
+        border: 1px solid var(--mui-palette-border-main);
+        color: var(--mui-palette-text-primary);
+
+        &:hover {
+            border-color: var(--mui-palette-primary-main);
+            color: var(--mui-palette-primary-main);
+            background-color: var(--mui-palette-background-paper);
+        }
+    }
+}
+
+.songinfo-sidebar {
+    .song-list-item {
+        border-radius: 12px;
+        box-shadow: none;
+
+        .MuiListItemButton-root {
+            min-height: 50px;
+            padding: 7px 10px;
+            border-radius: 11px;
+        }
+
+        .MuiListItemText-primary {
+            font-size: 0.875rem;
+        }
+
+        &.with-icons .MuiListItemButton-root {
+            padding-right: 4px;
+        }
+
+        .song-list-secondary {
+            padding-left: 2px;
+
+            .song-flag {
+                font-size: 16px;
+            }
+        }
+    }
+}
+
+@media (max-width: 599.95px) {
+    .song-list-item {
+        border-radius: 14px;
+
+        .MuiListItemButton-root {
+            min-height: 56px;
+            padding: 8px 12px;
+        }
+    }
+
+    .list-results > .MuiList-root {
+        gap: 6px;
+    }
+}
+
+@media (hover: none) {
+    .song-list-item:hover {
+        border-color: var(--mui-palette-border-main);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 }

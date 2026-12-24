@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(eredeti hangnem)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Másolva"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "Betűméret növelése"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "Keresés"
 
@@ -304,6 +306,10 @@ msgstr "Összes {0} fordítás megjelenítése"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Dal száma szerint"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Új ének"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "Hozzáadás lejátszási listához"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Másolás"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "Törlöd a lejátszási listát?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Az adatbázis frissítése nem sikerült, kérlek ellenőrizd az internetkapcsolatodat."
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Adatbázis frissítése..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

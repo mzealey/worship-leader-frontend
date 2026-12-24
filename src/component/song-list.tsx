@@ -59,7 +59,7 @@ const FavouriteSymbol = memo(function FavouriteSymbol({ songId }: FavouriteSymbo
     useFavouriteVersion();
     const isFavourite = !!FAVOURITE_DB.get_favourite(songId);
 
-    return isFavourite ? <Icon.SymbolFavourite /> : null;
+    return isFavourite ? <Icon.SymbolFavourite className="song-flag song-flag-favourite" /> : null;
 });
 
 interface SongListLinkHeaderProps {
@@ -161,10 +161,10 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
                     {!player_mode ? (
                         <Fragment>
                             <FavouriteSymbol songId={fullSong.id} />
-                            {!!fullSong.is_original && <Icon.SymbolOriginal />}
-                            {!!fullSong.has_chord && display_chords ? <Icon.SymbolHasChord /> : null}
-                            {!!fullSong.has_mp3 && <Icon.SymbolHasMP3 />}
-                            {!!fullSong.has_sheet && <Icon.SymbolHasSheet />}
+                            {!!fullSong.is_original && <Icon.SymbolOriginal className="song-flag song-flag-original" />}
+                            {!!fullSong.has_chord && display_chords ? <Icon.SymbolHasChord className="song-flag song-flag-chord" /> : null}
+                            {!!fullSong.has_mp3 && <Icon.SymbolHasMP3 className="song-flag song-flag-mp3" />}
+                            {!!fullSong.has_sheet && <Icon.SymbolHasSheet className="song-flag song-flag-sheet" />}
                         </Fragment>
                     ) : null}
                     {children ? <span className="song-list-children">{children}</span> : null}
@@ -537,9 +537,12 @@ export function SongList({ container, active_song_id }: SongListProps) {
             <PagerElem current_search={current_search} on_change={scroll_to_top} />
 
             {!is_loading && on_first_page && items.length == 0 ? (
-                <Typography component="p" variant="inherit" sx={{ fontWeight: 'bold', margin: '1em 0' }}>
-                    {t`No results found`}
-                </Typography>
+                <div className="empty-state">
+                    <Icon.Search />
+                    <Typography component="p" variant="inherit">
+                        {t`No results found`}
+                    </Typography>
+                </div>
             ) : null}
             {(infinite_scroll || !show_spinner) && items.length > 0 ? (
                 <List ref={set_songlist} disablePadding>

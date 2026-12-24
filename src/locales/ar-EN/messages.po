@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(ạlạ̉ṣly)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "tm nskẖh"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "zyạdẗ ḥjm ạlkẖṭ"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "bḥtẖ"
 
@@ -304,6 +306,10 @@ msgstr "ʿrḍ jmyʿ ạltrjmạt ({0})"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "rqm ạltrnymẗ"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Ughniya jadida"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "ạ̹ḍạfẗ ạ̹ly̱ qạỷmẗ ạltsẖgẖyl"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "my"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Naskh"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "ḥdẖf qạỷmẗ ạltsẖgẖyl?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "fsẖl tḥdytẖ qạʿdẗ ạlbyạnạt, yrjạ ạltḥqq mn ạtṣạlk bạlạ̹ntrnt"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Updating the database..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

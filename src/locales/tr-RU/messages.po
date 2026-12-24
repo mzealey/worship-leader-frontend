@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(Орижинал)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Копяландъ"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "Язъ бойутуну бюйют"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "Ара"
 
@@ -304,6 +306,10 @@ msgstr "Тюм {0} чевирийи гьостер"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Илахи Нумарасъ"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "Яңа җыр"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "Листейе Екле"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Ми"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "Күчереп алу"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "Листе силинсин ми?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Веритабанъ гюнджелленмеси башаръсъз олду. Лютфен интернет балантънъзъ контрол един"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Мәгълүмат базасы яңартыла..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"

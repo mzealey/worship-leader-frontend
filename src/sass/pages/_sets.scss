@@ -1,9 +1,30 @@
 // set-view.tsx & set-list.tsx
 
+.set-list-page,
+.set-view-page {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    box-sizing: border-box;
+
+    @media (max-width: 599.95px) {
+        padding: 0 12px 28px;
+    }
+}
+
+.set-list-page > .topbar .app-topbar,
+.set-view-page > .topbar .app-topbar {
+    border-bottom-color: transparent;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
 .set-view-loading {
     display: flex;
     justify-content: center;
-    padding: 24px;
+    padding: 48px 24px;
 }
 
 .set-view-error {
@@ -15,19 +36,109 @@
 }
 
 .set-list-item {
+    background-color: var(--mui-palette-background-paper);
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 16px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+    transition:
+        border-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast);
+
     .set-list-link {
-        padding-right: 200px;
+        padding: 14px 156px 14px 16px;
+        min-height: 64px;
+        border-radius: 15px;
+        box-sizing: border-box;
+
+        .MuiListItemText-primary {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+    }
+
+    &:hover {
+        border-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.38);
+        box-shadow: 0 8px 22px -12px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.45);
+    }
+
+    .set-list-total {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 26px;
+        height: 24px;
+        padding: 0 7px;
+        box-sizing: border-box;
+        border-radius: 999px;
+        background-color: var(--mui-palette-background-grey);
+        color: var(--mui-palette-text-secondary);
+        font-size: 0.75rem;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
     }
 
     .set-list-actions {
-        right: 0;
+        right: 8px;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 2px;
     }
 
     .set-list-buttons {
-        margin-left: 12px;
+        display: flex;
+        align-items: center;
+        margin-left: 4px;
+
+        .MuiIconButton-root {
+            color: var(--mui-palette-text-secondary);
+            width: 34px;
+            height: 34px;
+
+            &:hover {
+                color: var(--mui-palette-primary-main);
+                background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.09);
+            }
+        }
+    }
+
+    @media (max-width: 599.95px) {
+        .set-list-link {
+            padding-right: 134px;
+        }
+
+        .set-list-buttons .MuiIconButton-root {
+            width: 32px;
+            height: 32px;
+        }
+    }
+}
+
+.sortable-set-list {
+    padding-top: 6px;
+
+    > div {
+        margin-bottom: 8px;
+    }
+
+    .song-list-children {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-left: 4px;
+
+        .MuiIconButton-root {
+            color: var(--mui-palette-text-secondary);
+            width: 34px;
+            height: 34px;
+
+            &:hover {
+                color: var(--mui-palette-primary-main);
+                background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.09);
+            }
+        }
     }
 }
 
@@ -61,7 +172,7 @@
     gap: 12px;
     padding: 8px;
     margin: -8px;
-    border-radius: 4px;
+    border-radius: 12px;
     outline: 2px dashed transparent;
     outline-offset: 2px;
 
@@ -73,10 +184,19 @@
 .player-set-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
+    gap: 10px;
+    padding: 8px 0 16px;
 
     .MuiButton-root {
         flex: 1 1 0;
+        min-height: 46px;
+        border-radius: 14px;
     }
+}
+
+.set-list-empty {
+    margin-top: 12px;
+    border: 1px dashed var(--mui-palette-border-main);
+    border-radius: 20px;
+    background-color: var(--mui-palette-background-paper);
 }

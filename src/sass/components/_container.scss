@@ -3,32 +3,90 @@
 .pages-container {
     .desktop-header {
         position: fixed;
+        top: 0;
+        inset-inline: 0;
         display: flex;
         align-items: center;
         z-index: var(--mui-zIndex-appBar);
         height: 60px;
-        width: 100%;
-        background-color: var(--mui-palette-background-default);
+        box-sizing: border-box;
+        background-color: var(--mui-palette-background-topbar);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--mui-palette-divider);
+        @media only print {
+            display: none;
+        }
 
         .desktop-logo {
             display: flex;
+            align-items: center;
             cursor: pointer;
             color: var(--mui-palette-primary-main);
+            text-decoration: none;
+            gap: 10px;
 
             svg {
                 width: auto;
-                height: 36px;
+                height: 28px;
                 margin-inline-start: 30px;
+                color: var(--mui-palette-primary-main);
+            }
+
+            .desktop-logo-wordmark {
+                font-family: var(--app-font-display);
+                font-size: 1.125rem;
+                font-weight: 700;
+                letter-spacing: -0.025em;
+                color: var(--mui-palette-text-primary);
+                white-space: nowrap;
+
+                @media (max-width: 1099.95px) {
+                    display: none;
+                }
             }
         }
 
         .desktop-nav {
             display: flex;
+            align-items: center;
+            gap: 2px;
             margin-inline-start: auto;
+            padding-inline-end: 18px;
 
             .top-button {
-                margin-left: 8px;
-                margin-right: 8px;
+                min-height: 36px;
+                padding: 0 14px;
+                border-radius: 999px;
+                color: var(--mui-palette-text-secondary);
+                font-size: 0.8125rem;
+                font-weight: 600;
+                transition:
+                    background-color var(--app-transition-fast),
+                    color var(--app-transition-fast);
+
+                .MuiButton-startIcon {
+                    color: inherit;
+                    opacity: 0.85;
+                }
+
+                &:hover {
+                    background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.08);
+                    color: var(--mui-palette-text-primary);
+                }
+
+                &.active {
+                    background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.12);
+                    color: var(--mui-palette-primary-main);
+
+                    .MuiButton-startIcon {
+                        opacity: 1;
+                    }
+                }
+
+                &.top-button-primary {
+                    color: var(--mui-palette-primary-main);
+                }
             }
         }
     }
@@ -45,28 +103,97 @@
         position: fixed;
         z-index: calc(var(--mui-zIndex-modal) + 1);
         bottom: 0;
-        height: 50px;
-        width: 100%;
+        inset-inline: 0;
+        padding-bottom: env(safe-area-inset-bottom);
+        background-color: var(--mui-palette-background-topbar);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-top: 1px solid var(--mui-palette-divider);
 
         .mobile-bottom-buttons {
+            display: flex;
+            align-items: stretch;
             height: 50px;
         }
     }
 
     .bottom-button {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        padding: 5px 2px 4px;
+        color: var(--mui-palette-text-secondary);
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: color var(--app-transition-fast);
+
         .bottom-icon {
-            font-size: calc(24px * var(--icon-scale, 1));
-            opacity: 0.5;
+            font-size: calc(22px * var(--icon-scale, 1));
+            opacity: 0.72;
             transition:
-                opacity 0.5s linear,
-                transform 0.5s linear;
-            transform: scale(1);
-            will-change: transform;
+                opacity var(--app-transition-fast),
+                transform var(--app-transition-fast),
+                color var(--app-transition-fast);
         }
 
-        &.active .bottom-icon {
-            opacity: 1;
-            transform: scale(1.5);
+        .bottom-tab-label {
+            font-size: 9px;
+            font-weight: 650;
+            line-height: 1.1;
+            letter-spacing: 0;
+            padding-inline: 2px;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 20px;
+            height: 2px;
+            margin-left: -10px;
+            border-radius: 999px;
+            background-color: var(--mui-palette-primary-main);
+            opacity: 0;
+            transform: scaleX(0.4);
+            transition:
+                opacity var(--app-transition-fast),
+                transform var(--app-transition-fast);
+        }
+
+        &.active {
+            color: var(--mui-palette-primary-main);
+
+            .bottom-icon {
+                opacity: 1;
+                transform: translateY(-1px) scale(1.04);
+            }
+
+            &::before {
+                opacity: 1;
+                transform: scaleX(1);
+            }
+        }
+
+        &:active .bottom-icon {
+            transform: scale(0.92);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pages-container .bottom-button,
+    .pages-container .bottom-button .bottom-icon,
+    .pages-container .bottom-button::before {
+        transition: none;
     }
 }

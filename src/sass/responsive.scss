@@ -1,26 +1,35 @@
-@media only screen and (min-width: $song-info-rhs-breakpoint) {
-    .song-and-details {
-        display: flex;
-        flex-wrap: wrap-reverse;
+// Wide-screen layout for the song page (song sheet + info panel side by side).
 
-        // Setting width on these sections seems to work better than using flex-basis
+@media only screen and (min-width: $song-info-rhs-breakpoint) {
+    .song-display .song-and-details {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+
         > .songs {
-            flex-grow: 8;
-            order: 2;
-            width: 450px;
+            flex: 1 1 auto;
+            min-width: 0;
+            width: auto;
         }
+
         > #song-right {
-            order: 1;
-            min-width: 250px;
+            flex: 0 0 300px;
             width: 300px;
-            flex-grow: 1;
+            min-width: 0;
+            position: sticky;
+            top: 76px;
+            max-height: calc(100vh - 96px);
+            overflow-y: auto;
         }
     }
 
-    .songs > .flex {
+    .song-display .songs > .flex {
         display: flex;
+        gap: 18px;
+
         > * {
             flex-grow: 1;
+            min-width: 0;
         }
     }
 }

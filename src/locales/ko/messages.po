@@ -168,6 +168,7 @@ msgid "(Original)"
 msgstr "(원곡)"
 
 #: src/component/error-boundary.tsx
+#: src/page/settings.tsx
 msgid "Copied"
 msgstr "복사됨"
 
@@ -227,6 +228,7 @@ msgid "Increase font size"
 msgstr "글꼴 크기 늘리기"
 
 #: src/component/container.tsx
+#: src/page/list.tsx
 msgid "Search"
 msgstr "검색"
 
@@ -304,6 +306,10 @@ msgstr "번역 {0}개 모두 보기"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "곡 번호"
+
+#: src/component/container.tsx
+msgid "New Song"
+msgstr "새 노래"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -529,6 +535,10 @@ msgstr "재생목록에 추가"
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "미"
+
+#: src/page/settings.tsx
+msgid "Copy"
+msgstr "복사"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
@@ -867,6 +877,12 @@ msgstr "재생목록을 삭제하시겠습니까?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "데이터베이스 업데이트에 실패했습니다. 인터넷 연결을 확인하세요"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "데이터베이스 업데이트 중..."
 
 #: src/page/db-langs.tsx
 msgid "Other languages"
