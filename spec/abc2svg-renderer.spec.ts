@@ -120,6 +120,21 @@ EFGA|`;
             expect(result.svg).toContain('class="overlay"');
         });
 
+        it('executes embedded %%beginjs blocks', () => {
+            const marker = '__abc_embedded_js_marker__';
+            delete (globalThis as any)[marker];
+            const abc = `X:1
+%%beginjs
+globalThis.${marker} = 'executed';
+%%endjs
+K:C
+CDEF|`;
+            const result = renderer.abc_render({ abc, width: 800 });
+            expect(result.svg).toContain('<svg');
+            expect((globalThis as any)[marker]).toBe('executed');
+            delete (globalThis as any)[marker];
+        });
+
         it('handles different key signatures', () => {
             const keysToTest = ['C', 'G', 'D', 'A', 'E', 'F', 'Bb', 'Eb', 'Am', 'Em'];
 

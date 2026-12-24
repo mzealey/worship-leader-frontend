@@ -269,7 +269,12 @@ export const SongPageSidebar = ({ active_song_id }: { active_song_id: number }) 
     );
 };
 
-const MouseHider: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className }) => {
+interface MouseHiderProps {
+    children: React.ReactNode;
+    className?: string;
+}
+
+const MouseHider = ({ children, className }: MouseHiderProps) => {
     const [hide_mouse, setHideMouse] = useState(false);
     const last_mouse_move = useRef<number>(0);
 

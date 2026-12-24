@@ -123,15 +123,15 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
 
     const { closed, handleClose } = useDialog(handleDialogClose);
 
-    const refreshCounts = async () => {
-        const db = await DB;
-        const tag_counts = await db.get_tag_counts(isPlayer);
-        if (Object.keys(tag_counts).length > 0) {
-            setTagCounts(tag_counts);
-        }
-    };
-
     useEffect(() => {
+        const refreshCounts = async () => {
+            const db = await DB;
+            const tag_counts = await db.get_tag_counts(isPlayer);
+            if (Object.keys(tag_counts).length > 0) {
+                setTagCounts(tag_counts);
+            }
+        };
+
         refreshCounts();
         const watcher = on_db_languages_update.subscribe(() => refreshCounts());
 

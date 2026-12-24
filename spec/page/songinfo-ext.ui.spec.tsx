@@ -192,6 +192,9 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
     vi.doMock('../../src/component/container', () => ({
         useLastButtonHandler: () => ({ handler: undefined, set: setLastButtonHandler }),
     }));
+    vi.doMock('../../src/page/player-songinfo', () => ({
+        PlayerSongInfo: ({ requested_song_id, set_id }: any) => <div data-testid="player-song-info" data-song={requested_song_id} data-set={set_id} />,
+    }));
     vi.doMock('../../src/component/icons', () => {
         const icon = (name: string) => () => <span data-testid={`icon-${name}`} />;
         return {

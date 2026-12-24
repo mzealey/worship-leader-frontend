@@ -24,6 +24,9 @@ describe('PagesContainer', () => {
                 match_media_watcher: createWatcherMock(false),
                 get_client_type: () => 'www',
                 BUILD_TYPE: 'www',
+                DEBUG: false,
+                EVENT_SOCKET_HOST: '',
+                get_uuid: () => 'test-uuid',
             }));
             vi.doMock('../../src/page-padding', () => {
                 const store = { top: 0, bottom: 0, reset: vi.fn() };
@@ -84,6 +87,9 @@ describe('PagesContainer', () => {
                 match_media_watcher: createWatcherMock(true),
                 get_client_type: () => 'www',
                 BUILD_TYPE: 'www',
+                DEBUG: false,
+                EVENT_SOCKET_HOST: '',
+                get_uuid: () => 'test-uuid',
             }));
             vi.doMock('../../src/page-padding', () => {
                 const store = { top: 60, bottom: 0, reset: vi.fn() };
@@ -132,6 +138,9 @@ describe('PagesContainer', () => {
                 match_media_watcher: createWatcherMock(true),
                 get_client_type: () => 'www',
                 BUILD_TYPE: 'www',
+                DEBUG: false,
+                EVENT_SOCKET_HOST: '',
+                get_uuid: () => 'test-uuid',
             }));
             vi.doMock('../../src/page-padding', () => {
                 const store = { top: 0, bottom: 136, reset: resetPagePaddingMock };

@@ -1,9 +1,12 @@
 import { create } from 'zustand';
 import { getAppMode } from './app-mode';
-import type { DBSearch } from './db-search';
+import { DB } from './db';
+import { useSearchStore, useSongListStore, type DBSearch } from './db-search';
+import { get_downloaded_file, is_local_url_allowed } from './file-download-utils';
 import { persistentStorage } from './persistent-storage.es5';
 import { get_default_mp3_file_by_id, get_mp3_files } from './quality-mp3';
 import { get_favourite_recording_id } from './recording-favourite-db';
+import { SET_DB } from './set-db';
 import { getSetting, updateSetting } from './settings-store';
 import type { Song, SongFile } from './song';
 
@@ -174,7 +177,6 @@ function build_order(count: number, start_index: number, shuffle: boolean): { or
 }
 
 async function resolve_audio_src(song_id: number, file: SongFile): Promise<string> {
-    const { get_downloaded_file, is_local_url_allowed } = await import('./file-download-utils');
     const local_allowed = await is_local_url_allowed();
     const downloaded = get_downloaded_file(`${song_id}-${file.id}`);
     return local_allowed && downloaded?.local_url ? downloaded.local_url : file.path || '';
@@ -272,7 +274,6 @@ export function get_player_audio(): HTMLAudioElement | null {
 
 async function load_song_track(song_id: number, preferred_file_id?: number): Promise<{ song: Song; file: SongFile } | null> {
     try {
-        const { DB } = await import('./db');
         const db = await DB;
         const song = await db.get_song(song_id, true);
         if (!song) return null;
@@ -328,7 +329,6 @@ async function extend_search_queue(): Promise<boolean> {
     const state = usePlayerStore.getState();
     const context = state.queue_context;
     if (!context || context.kind !== 'search') return false;
-    const { useSearchStore } = await import('./db-search');
     if (useSearchStore.getState().current_search !== context.search) return false;
 
     try {
@@ -337,7 +337,6 @@ async function extend_search_queue(): Promise<boolean> {
         return false;
     }
 
-    const { useSongListStore } = await import('./db-search');
     const items = useSongListStore.getState().items;
     const existing = new Set(usePlayerStore.getState().queue_ids);
     const new_ids: number[] = [];
@@ -376,7 +375,6 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     shuffle: false,
 
     async playFromSearch(song_id, search_arg, preferred_file_id) {
-        const { useSearchStore, useSongListStore } = await import('./db-search');
         const search = search_arg === null ? undefined : (search_arg ?? useSearchStore.getState().current_search);
         const items = useSongListStore.getState().items;
         const queue_ids: number[] = [];
@@ -405,7 +403,6 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
     },
 
     async playFromSet(set_id, song_id, opts) {
-        const { SET_DB } = await import('./set-db');
         const queue_ids = SET_DB.get_songs(set_id)
             .map((entry) => entry.song_id)
             .filter((id) => Number.isFinite(id) && id > 0);
@@ -443,7 +440,6 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
             await get().playFromSet(opts.set_id, song_id, { file_id: opts.file_id });
             return;
         }
-        const { useSearchStore, useSongListStore } = await import('./db-search');
         const search = useSearchStore.getState().current_search;
         const items = useSongListStore.getState().items;
         const in_list = items.some((item) => !('_type' in item) && item.id === song_id);

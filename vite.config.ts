@@ -36,6 +36,23 @@ interface AppConfig extends UserConfig {
     plugins: PluginOption[];
 }
 
+// Third-party packages include React Server Component "use client" directives
+// which are irrelevant when bundling for our client-side app.
+type BuildOnLog = NonNullable<NonNullable<AppConfig['build']['rolldownOptions']>['onLog']>;
+const on_build_log: BuildOnLog = (level, log, default_handler) => {
+    if (
+        level === 'warn' &&
+        typeof log === 'object' &&
+        log.code === 'MODULE_LEVEL_DIRECTIVE' &&
+        typeof log.message === 'string' &&
+        log.message.includes('"use client"') &&
+        log.message.includes('node_modules/')
+    ) {
+        return;
+    }
+    default_handler(level, log);
+};
+
 type HtmlPluginOptions = NonNullable<Parameters<typeof createHtmlPlugin>[0]>;
 type HtmlPages = NonNullable<HtmlPluginOptions['pages']>;
 
@@ -172,6 +189,8 @@ export default defineConfig(({ command, mode }) => {
 
     if (build_type == 'editor') {
         config.build.rolldownOptions = {
+            onLog: on_build_log,
+            checks: { bundlerTimings: false },
             input: {
                 'common-functions': 'src/common-functions.js',
             },
@@ -292,6 +311,8 @@ export default defineConfig(({ command, mode }) => {
         };
 
         config.build.rolldownOptions = {
+            onLog: on_build_log,
+            checks: { bundlerTimings: false },
             output: {
                 codeSplitting: true,
                 assetFileNames: ({ originalFileNames }) => {

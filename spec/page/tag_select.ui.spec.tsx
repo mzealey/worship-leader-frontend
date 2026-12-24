@@ -7,6 +7,7 @@ const updateTagFilterMock = vi.fn();
 const getTagCountsMock = vi.fn();
 let storedTags: Record<number, 0 | 1> = {};
 let playerMode = false;
+let dbLangsCallback: (() => void) | undefined;
 
 let PageTagSelect: typeof import('../../src/page/tag_select').PageTagSelect;
 
@@ -16,6 +17,7 @@ describe('PageTagSelect', () => {
         vi.clearAllMocks();
         storedTags = {};
         playerMode = false;
+        dbLangsCallback = undefined;
         getTagCountsMock.mockReset();
         getTagCountsMock.mockResolvedValue({ 1: 5, 2: 3, 3: 4 });
 
@@ -30,7 +32,10 @@ describe('PageTagSelect', () => {
                 get_tag_counts: getTagCountsMock,
             }),
             on_db_languages_update: {
-                subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })),
+                subscribe: vi.fn((callback: () => void) => {
+                    dbLangsCallback = callback;
+                    return { unsubscribe: vi.fn() };
+                }),
             },
         }));
         vi.doMock('../../src/db-search', () => ({
@@ -113,6 +118,19 @@ describe('PageTagSelect', () => {
         await waitFor(() => {
             expect(updateTagFilterMock).toHaveBeenCalledWith({});
         });
+    });
+
+    it('refreshes tag counts when the database languages update', async () => {
+        renderWithProviders(<PageTagSelect />);
+        await screen.findByText('Theme');
+        await waitFor(() => expect(getTagCountsMock).toHaveBeenCalledTimes(1));
+
+        getTagCountsMock.mockResolvedValue({ 1: 25 });
+        dbLangsCallback?.();
+
+        await waitFor(() => expect(getTagCountsMock).toHaveBeenCalledTimes(2));
+        fireEvent.click(screen.getByText('Theme'));
+        expect(await screen.findByText('25')).toBeInTheDocument();
     });
 
     it('requests quality-filtered tag counts in Player mode', async () => {

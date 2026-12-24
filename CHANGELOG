@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Fix production build warnings from ESLint, direct eval and redundant dynamic imports
 - Keep the Player song page play button visible in narrow top bars
 - Add mode icons and a clearer selected state to settings toggle buttons
 - Add Player mode, selectable as the App mode in settings, sharing the database, sets and settings with Worship Leader mode
