@@ -100,10 +100,11 @@ export interface SongXMLDisplayProps {
     transpose?: TransposeDetails;
     is_printing?: boolean;
     no_chords?: boolean;
+    no_chord_sheet?: boolean;
     in_presentation?: boolean;
 }
 
-export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, transpose, no_chords, in_presentation }: SongXMLDisplayProps) => {
+export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, transpose, no_chords, no_chord_sheet, in_presentation }: SongXMLDisplayProps) => {
     const [display_chords] = useSetting('display-chords');
     const [show_fingering] = useSetting('show-fingering');
     const [show_chord_sheet] = useSetting('show-chord-sheet');
@@ -335,7 +336,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
 
     return (
         <Fragment>
-            {show_chord_sheet && !in_presentation && show_chords && song ? (
+            {show_chord_sheet && !no_chord_sheet && !in_presentation && show_chords && song ? (
                 <ChordSheet song={song} transpose={transpose} chordColor={chord_color} useHNotation={!!use_h_notation} useSolfege={use_solfege} />
             ) : null}
 

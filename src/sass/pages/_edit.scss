@@ -1,26 +1,140 @@
 // page/edit.tsx
 
-.edit-page {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 16px;
+.edit-dialog-content,
+.copy-dialog-content {
+    padding-top: 8px;
+}
 
-    .edit-type-chooser {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 8px;
+.edit-form,
+.copy-dialog-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.edit-help {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--mui-palette-divider);
+    border-radius: 12px;
+    background-color: var(--mui-palette-background-grey);
+    color: var(--mui-palette-text-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+
+    a {
+        color: var(--mui-palette-text-link);
+        font-weight: 600;
+    }
+}
+
+.edit-type-chooser {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    .MuiFormLabel-root {
+        margin: 0;
+        padding: 0;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.01em;
+        color: var(--mui-palette-text-secondary);
     }
 
-    .edit-content {
-        margin-top: 16px;
-        margin-bottom: 16px;
+    .MuiToggleButtonGroup-root {
+        display: flex;
+        gap: 6px;
+        width: 100%;
     }
 
-    .edit-actions {
-        display: flex;
-        gap: 8px;
-        justify-content: flex-end;
+    .MuiToggleButton-root {
+        flex: 1 1 0;
+        min-width: 0;
+        margin: 0 !important;
+        padding: 9px 10px;
+        border: 1px solid transparent !important;
+        border-radius: 12px !important;
+        background-color: var(--mui-palette-background-grey);
+        color: var(--mui-palette-text-primary);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.25;
+        text-transform: none;
+        transition:
+            background-color var(--app-transition-fast),
+            color var(--app-transition-fast),
+            border-color var(--app-transition-fast),
+            box-shadow var(--app-transition-fast);
+
+        &:hover {
+            background-color: var(--mui-palette-border-main);
+        }
+
+        &.Mui-selected,
+        &.Mui-selected:hover {
+            border-color: var(--mui-palette-primary-main) !important;
+            background-color: var(--mui-palette-primary-main);
+            color: var(--mui-palette-primary-contrastText);
+            box-shadow: 0 3px 10px -2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.5);
+        }
+    }
+}
+
+.edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.edit-field-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--mui-palette-text-secondary);
+}
+
+.edit-content {
+    overflow: hidden;
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 14px;
+    background-color: var(--mui-palette-background-default);
+    transition:
+        border-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast);
+
+    &:focus-within {
+        border-color: var(--mui-palette-primary-main);
+        box-shadow: 0 0 0 3px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.12);
+    }
+
+    .content-editable {
+        display: block;
+        width: 100%;
+        min-height: clamp(220px, 40vh, 400px);
+        max-height: min(48vh, 520px);
+        margin: 0;
+        padding: 14px 16px;
+        box-sizing: border-box;
+        overflow: auto;
+        background-color: transparent;
+        color: var(--mui-palette-text-primary);
+        font-family: $font-family-mono;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        outline: none;
+        caret-color: var(--mui-palette-primary-main);
     }
 }
 
@@ -29,4 +143,19 @@
     justify-content: center;
     padding-top: 64px;
     padding-bottom: 64px;
+}
+
+@media (max-width: 599.95px) {
+    .edit-content .content-editable {
+        min-height: 220px;
+        max-height: 38dvh;
+        font-size: 0.8125rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .edit-type-chooser .MuiToggleButton-root,
+    .edit-content {
+        transition: none;
+    }
 }

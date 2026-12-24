@@ -167,8 +167,8 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(ٴتۇپنۇسقا)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "كوشىرىلدى"
 
@@ -397,6 +397,7 @@ msgstr "كورسەتكىش"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "فايلدى ەكىرىڭىز نەمەسە سۇيرەپ تاستاڭىز. بار جيناقتار مەن تاڭداۋلىلار ساقتالادى؛ ID-لەرى بىردەي جيناقتار، ەكىرىلگەن كوشىرمە جاڭاراق بولسا، جاڭارتىلادى."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "سوزدەر مەن اككوردتار"
@@ -536,7 +537,7 @@ msgstr "جيناققا قوسۋ"
 msgid "Mi"
 msgstr "مي"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "كوشىرۋ"
 
@@ -604,7 +605,6 @@ msgstr "تىكەلەي جيناق"
 msgid "Pause"
 msgstr "كىدىرتۋ"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

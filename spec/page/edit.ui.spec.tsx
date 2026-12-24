@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createGlobalsMock } from '../helpers/mocks/globals';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -69,9 +69,13 @@ describe('PageEditTextarea', () => {
         EditTypeChooser = mod.EditTypeChooser;
     });
 
-    it('renders new song form', () => {
+    it('renders new song form in a dialog with a labelled editor area', () => {
         renderWithRouter(<PageEditTextarea type="new" />);
+
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
         expect(screen.getByText('Submit New Song')).toBeInTheDocument();
+        expect(screen.getByText('Lyrics and Chords')).toBeInTheDocument();
+        expect(screen.getByRole('textbox', { name: 'Lyrics and Chords' })).toBeInTheDocument();
     });
 
     it('renders edit song form', async () => {
@@ -100,6 +104,18 @@ describe('PageEditTextarea', () => {
         renderWithRouter(<PageEditTextarea type="new" />);
         const pre = document.querySelector('[contenteditable]');
         expect(pre).toBeInTheDocument();
+        expect(pre).toHaveTextContent('Your Email Address:');
+        expect(pre).toHaveTextContent('Song Title:');
+        expect(pre).toHaveTextContent('Lyrics and Chords:');
+    });
+
+    it('calls onClose when cancel is clicked', () => {
+        const onClose = vi.fn();
+        renderWithRouter(<PageEditTextarea type="new" onClose={onClose} />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+
+        expect(onClose).toHaveBeenCalled();
     });
 
     it('shows lock screen when submitting', async () => {

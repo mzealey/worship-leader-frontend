@@ -1,9 +1,9 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useAppMode } from '../app-mode';
-import { copy_to_clipboard } from '../clipboard';
 import { ImageButton, ThinPage } from '../component/basic';
+import { CopyButton } from '../component/copy-button';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
 import { PresentationOptions } from '../component/presentation-options';
@@ -71,41 +71,14 @@ const SettingsPageVersion = () => {
         ...(options.db_load_errors ? { db_load_errors: options.db_load_errors } : {}),
     };
 
-    const [copied, setCopied] = useState(false);
-    const copy_reset_ref = useRef<ReturnType<typeof setTimeout> | null>(null);
     const version_text = Object.keys(lines)
         .map((line) => `${line}: ${lines[line].replace(/,/g, ', ')}`)
         .join('\n');
 
-    useEffect(() => {
-        return () => {
-            if (copy_reset_ref.current) clearTimeout(copy_reset_ref.current);
-        };
-    }, []);
-
-    const copy_version = async () => {
-        if (!(await copy_to_clipboard(version_text))) return;
-        setCopied(true);
-        send_ui_notification({ message: t`Copied` });
-        if (copy_reset_ref.current) clearTimeout(copy_reset_ref.current);
-        copy_reset_ref.current = setTimeout(() => {
-            copy_reset_ref.current = null;
-            setCopied(false);
-        }, 2000);
-    };
-
     return (
         <div className="settings-version-wrap">
             <pre className="settings-version">{version_text}</pre>
-            <Button
-                variant="outlined"
-                size="small"
-                className="settings-version-copy"
-                startIcon={copied ? <Icon.Copied /> : <Icon.Copy />}
-                onClick={copy_version}
-            >
-                {copied ? t`Copied` : t`Copy`}
-            </Button>
+            <CopyButton text={version_text} className="settings-version-copy" />
         </div>
     );
 };

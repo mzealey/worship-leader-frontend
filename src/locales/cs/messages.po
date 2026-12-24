@@ -167,8 +167,8 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(původní tónina)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Zkopírováno"
 
@@ -397,6 +397,7 @@ msgstr "Rejstřík"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Importujte nebo přetáhněte soubor. Stávající seznamy skladeb a oblíbené zůstanou zachovány; seznamy skladeb se stejným ID se aktualizují, pokud je importovaná kopie novější."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Texty a akordy"
@@ -536,7 +537,7 @@ msgstr "Přidat do seznamu skladeb"
 msgid "Mi"
 msgstr "Mi"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Kopírovat"
 
@@ -604,7 +605,6 @@ msgstr "Živá sestava"
 msgid "Pause"
 msgstr "Pozastavit"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

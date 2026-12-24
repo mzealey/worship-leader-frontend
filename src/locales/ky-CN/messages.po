@@ -167,8 +167,8 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(تۉپ نۇسقاسى)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "كۅچۉرۉلدى"
 
@@ -397,6 +397,7 @@ msgstr "ىندەكس"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "فايلدى ىمپورت قىلىڭىز جە تارتىپ تاشتاڭىز. بار جىيناقتار جانا تاندالمالار ساقتالات؛ ەلە ۅڭدۅي ID بار جىيناقتار، ىمپورتتالعان نۇسقا جاڭىرااق بولسو، جاڭىلانات."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "سۅزدۅرۉ جانا اققورددورۇ"
@@ -536,7 +537,7 @@ msgstr "جىيناققا قوشۇۇ"
 msgid "Mi"
 msgstr "مى"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "كوچۇرۇۇ"
 
@@ -604,7 +605,6 @@ msgstr "جاندۇۇ جىيناق"
 msgid "Pause"
 msgstr "تىندىرۇۇ"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

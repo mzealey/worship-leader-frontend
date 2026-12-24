@@ -167,8 +167,8 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(Original)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Copiado"
 
@@ -397,6 +397,7 @@ msgstr "Índice"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Importe ou arraste e solte um arquivo. As listas de reprodução e favoritas existentes são mantidas; listas de reprodução com o mesmo ID são atualizadas se a cópia importada for mais recente."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Letra e Acordes"
@@ -536,7 +537,7 @@ msgstr "Adicionar à lista de reprodução"
 msgid "Mi"
 msgstr "Mi"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Copiar"
 
@@ -604,7 +605,6 @@ msgstr "Lista ao vivo"
 msgid "Pause"
 msgstr "Pausar"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

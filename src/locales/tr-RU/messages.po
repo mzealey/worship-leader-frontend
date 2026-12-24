@@ -167,8 +167,8 @@ msgstr "Йоутубе"
 msgid "(Original)"
 msgstr "(Орижинал)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Копяландъ"
 
@@ -397,6 +397,7 @@ msgstr "Ендекс"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Бир досяйъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ID'йе сахип листелер, импорт едилен копя даха йенисе гюнджелленир."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Сьозлер ве Акорлар"
@@ -536,7 +537,7 @@ msgstr "Листейе Екле"
 msgid "Mi"
 msgstr "Ми"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Күчереп алу"
 
@@ -604,7 +605,6 @@ msgstr "Джанлъ Листе"
 msgid "Pause"
 msgstr "Дураклат"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

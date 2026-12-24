@@ -167,8 +167,8 @@ msgstr "ywtywb"
 msgid "(Original)"
 msgstr "(ạlạ̉ṣly)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "tm nskẖh"
 
@@ -397,6 +397,7 @@ msgstr "ạlfhrs"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "ạstyrạd mlf ạ̉w sḥbh wạ̹flạth. ytm ạlạḥtfạẓ bqwạỷm ạltsẖgẖyl wạlmfḍlạt ạlmwjwdẗ; wtḥdtẖ qwạỷm ạltsẖgẖyl dẖạt ạlmʿrf nfsh ạ̹dẖạ kạnt ạlnskẖẗ ạlmstwrdẗ ạ̉ḥdtẖ."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "ạlklmạt wạlkwrdạt"
@@ -536,7 +537,7 @@ msgstr "ạ̹ḍạfẗ ạ̹ly̱ qạỷmẗ ạltsẖgẖyl"
 msgid "Mi"
 msgstr "my"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Naskh"
 
@@ -604,7 +605,6 @@ msgstr "ạlmjmwʿẗ ạlmbạsẖrẗ"
 msgid "Pause"
 msgstr "ạyqạf mwʾt"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

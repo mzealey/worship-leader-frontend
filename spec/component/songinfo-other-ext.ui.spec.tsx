@@ -25,6 +25,11 @@ let observeCopyright = false;
 let showChordsInPresentation = false;
 let showVersesSeparately = false;
 let presentationPosition: 'top' | 'middle' = 'middle';
+let displayChords = false;
+let showChordSheet = false;
+let chordColor = '#000000';
+let useHNotation = false;
+let useSolfege = false;
 let canDoWorker = true;
 let isRtl = false;
 let isVertical = false;
@@ -77,6 +82,11 @@ async function loadOther() {
     showChordsInPresentation = false;
     showVersesSeparately = false;
     presentationPosition = 'middle';
+    displayChords = false;
+    showChordSheet = false;
+    chordColor = '#000000';
+    useHNotation = false;
+    useSolfege = false;
     canDoWorker = true;
     isRtl = false;
     isVertical = false;
@@ -107,6 +117,11 @@ async function loadOther() {
             if (key === 'show-chords-in-presentation') return [showChordsInPresentation, vi.fn()];
             if (key === 'show-verses-separately') return [showVersesSeparately, vi.fn()];
             if (key === 'presentation-position') return [presentationPosition, vi.fn()];
+            if (key === 'display-chords') return [displayChords, vi.fn()];
+            if (key === 'show-chord-sheet') return [showChordSheet, vi.fn()];
+            if (key === 'chord-color') return [chordColor, vi.fn()];
+            if (key === 'use-h-notation') return [useHNotation, vi.fn()];
+            if (key === 'use-solfege') return [useSolfege, vi.fn()];
             return [false, vi.fn()];
         },
     }));
@@ -236,7 +251,7 @@ async function loadOther() {
         SongInfoSide: () => <div data-testid="song-info-side" />,
     }));
     vi.doMock('../../src/component/songxml', () => ({
-        SongXMLDisplay: ({ song, transpose, is_printing, no_chords, in_presentation }: any) => (
+        SongXMLDisplay: ({ song, transpose, is_printing, no_chords, no_chord_sheet, in_presentation }: any) => (
             <div
                 data-testid="songxml"
                 data-song={song?.id ?? ''}
@@ -244,7 +259,20 @@ async function loadOther() {
                 data-transpose={transpose ? '1' : '0'}
                 data-printing={is_printing ? '1' : '0'}
                 data-no-chords={no_chords ? '1' : '0'}
+                data-no-chord-sheet={no_chord_sheet ? '1' : '0'}
                 data-presentation={in_presentation ? '1' : '0'}
+            />
+        ),
+    }));
+    vi.doMock('../../src/component/chord-sheet', () => ({
+        ChordSheet: ({ song, transpose, chordColor: color, useHNotation: h, useSolfege: solfege }: any) => (
+            <div
+                data-testid="chord-sheet"
+                data-song={song?.id ?? ''}
+                data-transpose={transpose ? '1' : '0'}
+                data-color={color}
+                data-h={h ? '1' : '0'}
+                data-solfege={solfege ? '1' : '0'}
             />
         ),
     }));
@@ -459,6 +487,46 @@ describe('songinfo-other extended', () => {
 
             fireEvent.click(screen.getByText('Show Lyrics and Chords'));
             await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
+        });
+
+        it('spans the chord and capo controls across both side-by-side translations', async () => {
+            sideBySide = true;
+            renderWithProviders(
+                <SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
+            );
+            await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
+
+            const top = document.querySelector('.sidebyside-top');
+            expect(top).toBeInTheDocument();
+            expect(top?.querySelector('.song-controls-buttons')).toBeInTheDocument();
+            expect(top?.querySelector('[data-testid="capo-change"]')).toBeInTheDocument();
+            expect(top?.querySelector('[data-testid="chord-select"]')).toBeInTheDocument();
+            expect(document.querySelector('.song-controls .song-controls-buttons')).toBeNull();
+        });
+
+        it('renders one shared chord fingering sheet across both side-by-side translations', async () => {
+            sideBySide = true;
+            showChordSheet = true;
+            displayChords = true;
+            chordColor = '#123456';
+            useHNotation = true;
+            useSolfege = true;
+
+            renderWithProviders(
+                <SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
+            );
+            await waitFor(() => expect(document.querySelectorAll('[data-testid="chord-sheet"]')).toHaveLength(1));
+
+            const top = document.querySelector('.sidebyside-top');
+            const sheet = top?.querySelector('[data-testid="chord-sheet"]');
+            expect(top).toBeInTheDocument();
+            expect(sheet).toBeInTheDocument();
+            expect(sheet).toHaveAttribute('data-song', '1');
+            expect(sheet).toHaveAttribute('data-color', '#123456');
+            expect(sheet).toHaveAttribute('data-h', '1');
+            expect(sheet).toHaveAttribute('data-solfege', '1');
+            expect(sheet?.closest('.song-controls')).toBeNull();
+            expect(screen.getAllByTestId('songxml')[0]).toHaveAttribute('data-no-chord-sheet', '1');
         });
 
         it('keeps lyrics display when score rendering is unavailable', () => {

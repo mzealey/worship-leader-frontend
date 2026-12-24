@@ -167,8 +167,8 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "(Túpnusqa)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Kóshirildi"
 
@@ -397,6 +397,7 @@ msgstr "Indeks"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Faıldy importtańyz nemese sürlep tastańyz. Bar jınaqtar men tańdaýlylar saqtalady; ID-leri birdeı jınaqtar, importtalǵan kóshirme jańaraq bolsa jańartylady."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Sózder men akkordtar"
@@ -536,7 +537,7 @@ msgstr "Jınaqqa qosý"
 msgid "Mi"
 msgstr "mı"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Köşirw"
 
@@ -604,7 +605,6 @@ msgstr "Tikeleı jınaq"
 msgid "Pause"
 msgstr "Kidirtý"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

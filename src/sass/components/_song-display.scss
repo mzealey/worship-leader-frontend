@@ -42,7 +42,7 @@
         display: flex;
         flex-direction: column;
         gap: 16px;
-        padding: 14px 20px 44px;
+        padding: 14px 20px 14px;
         box-sizing: border-box;
         flex-grow: 1;
         min-width: 0;
@@ -53,7 +53,7 @@
         }
 
         @media (max-width: 599.95px) {
-            padding: 8px 12px 28px;
+            padding: 8px 12px 12px;
             gap: 12px;
         }
     }
@@ -128,10 +128,10 @@
 
     .song-controls {
         margin: 0;
-        padding: 14px 24px 30px;
+        padding: 14px 24px 24px;
 
         @media (max-width: 599.95px) {
-            padding: 14px 16px 24px;
+            padding: 14px 16px 20px;
         }
     }
 
@@ -214,6 +214,44 @@
         // white even on light themes where text-highlight is dark.
         .songxml.presentation {
             color: #fff;
+        }
+    }
+
+    .sidebyside-top {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        padding: 14px 24px 0;
+        box-sizing: border-box;
+
+        @media (max-width: 599.95px) {
+            padding: 14px 16px 0;
+        }
+
+        .song-controls-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            width: 100%;
+
+            > div {
+                min-width: 0;
+            }
+
+            .MuiFormControlLabel-root {
+                width: 100%;
+                box-sizing: border-box;
+                justify-content: space-between;
+            }
+
+            .MuiNativeSelect-root {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+        }
+
+        .chord-sheet {
+            margin: 0;
         }
     }
 

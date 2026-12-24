@@ -167,8 +167,8 @@ msgstr "YouTube"
 msgid "(Original)"
 msgstr "Resen"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Hate kopî kirin"
 
@@ -397,6 +397,7 @@ msgstr "Nimînok"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Dosyeyekê import bike an jî bikişîne û berde. Lîsteyên lêdanê û bijareyên heyî têne parastin; lîsteyên lêdanê yên ku ID-ya wan heman e, eger kopiya importkirî nûtir be, têne nûjenkirin."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Peyv û Kord"
@@ -536,7 +537,7 @@ msgstr "Li Lîsteya Lêdanê Zêde Bike"
 msgid "Mi"
 msgstr "Mi"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Kopya bike"
 
@@ -604,7 +605,6 @@ msgstr "Koma Zindî"
 msgid "Pause"
 msgstr "Rawestîne"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

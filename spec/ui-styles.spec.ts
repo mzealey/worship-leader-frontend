@@ -36,7 +36,25 @@ describe('shared UI styles', () => {
     it('gives side-by-side song columns an equal flex basis', () => {
         const css = compile_scss('src/sass/index.scss');
         expect(css).toMatch(/\.song-display \.songs > \.flex > \*\s*\{[^}]*flex:\s*1 1 0/);
-        expect(css).toMatch(/\.song-display \.songs > \.flex > \.sidebyside-panel\s*\{[^}]*padding:\s*14px 24px 30px/);
+        expect(css).toMatch(/\.song-display \.songs > \.flex > \.sidebyside-panel\s*\{[^}]*padding:\s*14px 24px 24px/);
+    });
+
+    it('avoids extra bottom padding that would make the song page scroll past the viewport', () => {
+        const css = compile_scss('src/sass/index.scss');
+        const details_rule = css.match(/\.song-display \.song-and-details\s*\{[^}]*\}/)?.[0] ?? '';
+        const controls_rule = css.match(/\.song-display \.song-controls\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(details_rule).toMatch(/padding:\s*14px 20px 14px/);
+        expect(controls_rule).toMatch(/padding:\s*14px 24px 24px/);
+    });
+
+    it('spans side-by-side chord controls and fingerings across both columns', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.song-display \.sidebyside-top\s*\{[^}]*padding:\s*14px 24px 0/);
+        expect(css).toMatch(
+            /\.song-display \.sidebyside-top \.song-controls-buttons\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit, minmax\(180px, 1fr\)\)/,
+        );
+        expect(css).toMatch(/\.song-display \.sidebyside-top \.chord-sheet\s*\{[^}]*margin:\s*0/);
     });
 
     it('keeps printed songs free of screen card styling and black text', () => {
@@ -51,5 +69,23 @@ describe('shared UI styles', () => {
         const css = compile_scss('src/sass/components/_chord.scss');
         expect(css).toMatch(/\.chord-color-grid\s*\{[^}]*grid-template-columns:\s*repeat\(9, minmax\(0, 1fr\)\)/);
         expect(css).toMatch(/\.chord-color-grid \.chord-color-swatch\s*\{[^}]*border-radius:\s*0/);
+    });
+
+    it('keeps the right song details panel inside the viewport', () => {
+        const css = compile_scss('src/sass/index.scss');
+        const rule = css.match(/\.song-display \.song-and-details > #song-right\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(rule).toMatch(/top:\s*136px/);
+        expect(rule).toMatch(/max-height:\s*calc\(100vh - 152px\)/);
+        expect(rule).toMatch(/max-height:\s*calc\(100dvh - 152px\)/);
+        expect(rule).toMatch(/overflow-y:\s*auto/);
+    });
+
+    it('styles the song editor as a clear bordered input area', () => {
+        const css = compile_scss('src/sass/index.scss');
+
+        expect(css).toMatch(/\.edit-content\s*\{[^}]*border:\s*1px solid/);
+        expect(css).toMatch(/\.edit-content:focus-within\s*\{[^}]*border-color:/);
+        expect(css).toMatch(/\.edit-content \.content-editable\s*\{[^}]*min-height:/);
     });
 });

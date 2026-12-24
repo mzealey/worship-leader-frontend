@@ -394,6 +394,13 @@ describe('SongXMLDisplay extended', () => {
         expect(sheet).toHaveAttribute('data-solfege', '1');
     });
 
+    it('suppresses its own chord sheet when a shared side-by-side sheet is rendered', () => {
+        settings['show-chord-sheet'] = true;
+        const { container } = renderWithProviders(<SongXMLDisplay song={baseSong} transpose={transposeInstance as any} no_chord_sheet />);
+
+        expect(container.querySelector('[data-testid="chord-sheet"]')).toBeNull();
+    });
+
     it('does not show the chord fingering sheet in presentation/cast or without chords', () => {
         settings['show-chord-sheet'] = true;
         const presentation = renderWithProviders(<SongXMLDisplay song={baseSong} in_presentation />);

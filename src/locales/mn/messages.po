@@ -167,8 +167,8 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(Эх хувь)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Хуулагдсан"
 
@@ -397,6 +397,7 @@ msgstr "Жагсаалт"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Файлыг импортлох эсвэл чирж тавина уу. Одоо байгаа тоглуулах жагсаалт болон дуртай дуунууд хадгалагдана; ижил ID-тай тоглуулах жагсаалтууд нь импортолсон хуулбар нь илүү шинэ байвал шинэчлэгдэнэ."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Үг ба аккорд"
@@ -536,7 +537,7 @@ msgstr "Тоглуулах жагсаалтад нэмэх"
 msgid "Mi"
 msgstr "Ми"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Хуулах"
 
@@ -604,7 +605,6 @@ msgstr "Лайв багц"
 msgid "Pause"
 msgstr "Түр зогсоох"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

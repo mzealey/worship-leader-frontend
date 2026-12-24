@@ -167,8 +167,8 @@ msgstr "Youtube"
 msgid "(Original)"
 msgstr "(eredeti hangnem)"
 
+#: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
-#: src/page/settings.tsx
 msgid "Copied"
 msgstr "Másolva"
 
@@ -397,6 +397,7 @@ msgstr "Tartalomjegyzék"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Importálj egy fájlt, vagy húzz ide egyet. A meglévő lejátszási listák és kedvencek megmaradnak; az azonos ID-val rendelkező lejátszási listák frissülnek, ha az importált példány újabb."
 
+#: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Dalszöveg és akkordok"
@@ -536,7 +537,7 @@ msgstr "Hozzáadás lejátszási listához"
 msgid "Mi"
 msgstr "Mi"
 
-#: src/page/settings.tsx
+#: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Másolás"
 
@@ -604,7 +605,6 @@ msgstr "Élő Set"
 msgid "Pause"
 msgstr "Szüneteltetés"
 
-#: src/page/edit.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx

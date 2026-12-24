@@ -41,6 +41,7 @@ import { split_songxml_sections } from '../songxml-util';
 import type { TransposeDetails } from '../transpose-details';
 import { useDialog } from '../use-dialog';
 import { is_rtl, is_vertical_lang, scroll_to } from '../util';
+import { ChordSheet } from './chord-sheet';
 import * as Icon from './icons';
 import { Link } from './router-link';
 
@@ -338,6 +339,11 @@ export const SongsDisplay = ({
     const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
     const [show_verses_separately] = useSetting('show-verses-separately');
     const [presentation_position] = useSetting('presentation-position');
+    const [display_chords] = useSetting('display-chords');
+    const [show_chord_sheet] = useSetting('show-chord-sheet');
+    const [chord_color] = useSetting('chord-color');
+    const [use_h_notation] = useSetting('use-h-notation');
+    const [use_solfege] = useSetting('use-solfege');
     const [sec_id, setSecId] = useState<number | undefined>(undefined);
     const [sec_song, setSecSong] = useState<Song | null>(null);
     const [prefer_score, setPreferScore] = useState<number>(0);
@@ -426,6 +432,34 @@ export const SongsDisplay = ({
 
     const setup_chord_boxes = !!song?.songxml && (has_score() || /<chord>/i.test(song.songxml));
     const no_chords = !!(in_presentation && !show_chords_in_presentation);
+    const sidebyside_active = !!(related_songs && related_songs.length > 0 && use_sidebyside());
+    const show_shared_chord_sheet = !!(
+        sidebyside_active &&
+        !in_presentation &&
+        show_chord_sheet &&
+        display_chords &&
+        !is_copyright_restrict &&
+        song &&
+        /<chord>/i.test(song.songxml)
+    );
+
+    const capo_and_chord_controls = (
+        <>
+            <PrintCapoDisplay transpose={transpose} />
+            <div className="song-controls-buttons">
+                {transpose ? (
+                    <div>
+                        <CapoChange song_id={song!.id} set_switcher={set_switcher} transpose={transpose} />
+                    </div>
+                ) : null}
+                {setup_chord_boxes && transpose ? (
+                    <div>
+                        <ChordSelect set_switcher={set_switcher} song={song} transpose={transpose} />
+                    </div>
+                ) : null}
+            </div>
+        </>
+    );
 
     const primary_song_display = is_copyright_restrict ? (
         <Typography component="b" variant="inherit">
@@ -434,7 +468,14 @@ export const SongsDisplay = ({
     ) : show_score ? (
         <SheetMusicDisplay song={display_song} transpose={transpose} is_printing={is_printing} abc_file={abc_file_obj} in_presentation={in_presentation} />
     ) : (
-        <SongXMLDisplay song={display_song} transpose={transpose} is_printing={is_printing} no_chords={no_chords} in_presentation={in_presentation} />
+        <SongXMLDisplay
+            song={display_song}
+            transpose={transpose}
+            is_printing={is_printing}
+            no_chords={no_chords}
+            no_chord_sheet={sidebyside_active}
+            in_presentation={in_presentation}
+        />
     );
 
     return (
@@ -460,23 +501,26 @@ export const SongsDisplay = ({
                         )}
                     </div>
 
+                    {sidebyside_active ? (
+                        <div className="sidebyside-top">
+                            {capo_and_chord_controls}
+                            {show_shared_chord_sheet && song ? (
+                                <ChordSheet
+                                    song={song}
+                                    transpose={transpose}
+                                    chordColor={chord_color}
+                                    useHNotation={!!use_h_notation}
+                                    useSolfege={use_solfege}
+                                />
+                            ) : null}
+                        </div>
+                    ) : null}
+
                     <div className="flex">
                         <div className="song-controls">
                             <PresenterView song={song!} />
 
-                            <PrintCapoDisplay transpose={transpose} />
-                            <div className="song-controls-buttons">
-                                {transpose ? (
-                                    <div>
-                                        <CapoChange song_id={song!.id} set_switcher={set_switcher} transpose={transpose} />
-                                    </div>
-                                ) : null}
-                                {setup_chord_boxes && transpose ? (
-                                    <div>
-                                        <ChordSelect set_switcher={set_switcher} song={song} transpose={transpose} />
-                                    </div>
-                                ) : null}
-                            </div>
+                            {!sidebyside_active ? capo_and_chord_controls : null}
 
                             {song ? <SongTopInfoSection song={song} /> : null}
 
@@ -513,7 +557,7 @@ export const SongsDisplay = ({
                             </div>
                         </div>
 
-                        {related_songs && related_songs.length > 0 && use_sidebyside() ? (
+                        {sidebyside_active ? (
                             <div className="sidebyside-panel">
                                 <div>
                                     <IconButton

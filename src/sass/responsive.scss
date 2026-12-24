@@ -17,9 +17,15 @@
             width: 300px;
             min-width: 0;
             position: sticky;
-            top: 76px;
-            max-height: calc(100vh - 96px);
+            // The desktop header (60px) and song top bar (64px) stay fixed
+            // above the panel; leave a 12px gap and a 16px bottom margin so
+            // the whole panel fits inside the viewport and scrolls internally.
+            top: 136px;
+            max-height: calc(100vh - 152px);
+            max-height: calc(100dvh - 152px);
+            overflow-x: hidden;
             overflow-y: auto;
+            overscroll-behavior: contain;
         }
     }
 
@@ -35,7 +41,7 @@
 
         > .sidebyside-panel {
             margin: 0;
-            padding: 14px 24px 30px;
+            padding: 14px 24px 24px;
             box-sizing: border-box;
         }
     }

@@ -4,9 +4,10 @@ interface ContentEditableProps {
     content?: string;
     onChange?: (_content: string) => void;
     autofocus?: boolean;
+    ariaLabel?: string;
 }
 
-export const ContentEditable = ({ content, onChange, autofocus }: ContentEditableProps) => {
+export const ContentEditable = ({ content, onChange, autofocus, ariaLabel }: ContentEditableProps) => {
     const elemRef = useRef<HTMLPreElement | null>(null);
     const lastContentRef = useRef<string | undefined>(undefined);
 
@@ -67,5 +68,17 @@ export const ContentEditable = ({ content, onChange, autofocus }: ContentEditabl
         }
     };
 
-    return <pre className="content-editable" ref={onRef} onPaste={onPaste} onInput={emitChange} onBlur={emitChange} contentEditable />;
+    return (
+        <pre
+            className="content-editable"
+            ref={onRef}
+            onPaste={onPaste}
+            onInput={emitChange}
+            onBlur={emitChange}
+            contentEditable
+            role="textbox"
+            aria-multiline="true"
+            aria-label={ariaLabel}
+        />
+    );
 };

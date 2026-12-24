@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ContentEditable } from '../../src/component/content-editable';
 import { renderWithProviders } from '../helpers/render';
@@ -21,6 +22,14 @@ describe('ContentEditable', () => {
         const pre = document.querySelector('pre');
         expect(pre).toBeInTheDocument();
         expect(pre).toHaveAttribute('contenteditable', 'true');
+        expect(pre).toHaveRole('textbox');
+        expect(pre).toHaveAttribute('aria-multiline', 'true');
+    });
+
+    it('forwards an accessible label', () => {
+        renderWithProviders(<ContentEditable ariaLabel="Lyrics and Chords" />);
+
+        expect(screen.getByRole('textbox', { name: 'Lyrics and Chords' })).toBeInTheDocument();
     });
 
     it('sets initial content via innerHTML', () => {

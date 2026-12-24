@@ -14,4 +14,13 @@ describe('splash screen', () => {
     it('does not load the localized splash text script', () => {
         expect(html).not.toContain('splash.es5');
     });
+
+    it('adds layered motion and a sound-wave accent while respecting reduced motion', () => {
+        expect(splash).toContain('splash-aurora');
+        expect(splash).toContain('splash-staff');
+        expect(splash).toContain('splash-eq');
+        expect(html).toContain('@keyframes splash-eq');
+        expect(html).toContain('@keyframes splash-aurora');
+        expect(html).toMatch(/prefers-reduced-motion: reduce[\s\S]*splash-eq span\s*\{\s*animation:\s*none;/);
+    });
 });

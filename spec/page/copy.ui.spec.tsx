@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -25,7 +25,7 @@ describe('PageCopyTextarea', () => {
             }),
         }));
         vi.doMock('../../src/songxml-util', () => ({
-            convert_to_pre: vi.fn().mockReturnValue('<pre>converted content</pre>'),
+            convert_to_pre: vi.fn().mockReturnValue('converted content'),
         }));
 
         vi.doMock('../../src/page/edit', () => ({
@@ -68,5 +68,30 @@ describe('PageCopyTextarea', () => {
         await usr.click(screen.getByText('Cancel'));
 
         expect(onClose).toHaveBeenCalled();
+    });
+
+    it('shows the formatted lyrics in a labelled editor area', () => {
+        renderWithRouter(<PageCopyTextarea song={mockSong} />);
+
+        const editor = screen.getByRole('textbox', { name: 'Lyrics and Chords' });
+        expect(editor).toHaveTextContent('converted content');
+    });
+
+    it('copies the formatted song content using the shared copy button', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        const original_clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+
+        try {
+            renderWithRouter(<PageCopyTextarea song={mockSong} />);
+
+            fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
+
+            await waitFor(() => expect(writeText).toHaveBeenCalledWith('converted content'));
+            expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument();
+        } finally {
+            if (original_clipboard) Object.defineProperty(navigator, 'clipboard', original_clipboard);
+            else delete (navigator as { clipboard?: Clipboard }).clipboard;
+        }
     });
 });

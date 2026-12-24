@@ -1,13 +1,12 @@
 import { t } from '@lingui/core/macro';
-import { Button, CircularProgress, FormControl, FormLabel, IconButton, Link as MuiLink, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Button, CircularProgress, FormControl, FormLabel, Link as MuiLink, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { Alert } from '../component/alert';
+import { AppDialog } from '../component/app-dialog';
 import { ContentEditable } from '../component/content-editable';
-import * as Icon from '../component/icons';
 import { LockScreen } from '../component/lock-screen';
 import { send_ui_notification } from '../component/notify';
-import { TopBar } from '../component/top-bar';
 import { DB } from '../db';
 import { API_HOST, get_uuid } from '../globals';
 
@@ -25,7 +24,7 @@ export const EditTypeChooser = ({ format, onChange, elvanto }: EditTypeChooserPr
     return (
         <FormControl component="fieldset" className="edit-type-chooser">
             <FormLabel component="legend">{t`Format: `}</FormLabel>
-            <ToggleButtonGroup fullWidth value={format} exclusive onChange={(_e, value) => onChange(value)}>
+            <ToggleButtonGroup fullWidth value={format} exclusive onChange={(_e, value) => value && onChange(value)}>
                 <ToggleButton value="chords">{t`Chords`}</ToggleButton>
                 <ToggleButton value="opensong">{t`Opensong`}</ToggleButton>
                 {elvanto ? <ToggleButton value="elvanto">Elvanto</ToggleButton> : null}
@@ -53,7 +52,7 @@ function HelpText({ message }: { message: string }) {
     if (last_index < message.length) parts.push(message.slice(last_index));
 
     return (
-        <Typography component="p" variant="inherit" sx={{ margin: '1em 0' }}>
+        <Typography component="p" variant="inherit" className="edit-help">
             {parts}
         </Typography>
     );
@@ -89,7 +88,8 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
             let newCont = t`Your Email Address` + ': \n';
 
             if (type === 'new') {
-                newCont += t`Song Title` + ': \n\n\n';
+                newCont += t`Song Title` + ': \n\n';
+                newCont += t`Lyrics and Chords` + ':\n\n';
             } else if (song) {
                 newCont += t`Song Title` + ': ' + song.title + '\n\n';
                 newCont += t`Lyrics and Chords` + ':\n\n';
@@ -163,38 +163,41 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
     }
 
     return (
-        <form onSubmit={onSubmit}>
-            <TopBar
-                title={type === 'new' ? t`Submit New Song` : t`Correct Song`}
-                before={
-                    <IconButton onClick={handleClose} aria-label={t`Back`}>
-                        <Icon.Back />
-                    </IconButton>
-                }
-            />
-            <div className="edit-page">
+        <AppDialog
+            open
+            onClose={handleClose}
+            fullWidth
+            maxWidth="md"
+            title={type === 'new' ? t`Submit New Song` : t`Correct Song`}
+            contentClassName="edit-dialog-content"
+            actions={
+                <>
+                    <Button onClick={handleClose}>{t`Cancel`}</Button>
+                    <Button onClick={onSubmit} color="primary" variant="contained">
+                        {t`Upload Song`}
+                    </Button>
+                </>
+            }
+        >
+            <form className="edit-form" onSubmit={onSubmit}>
                 <HelpText
                     message={t`Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>.`}
                 />
 
                 <EditTypeChooser onChange={formatChange} format={format} elvanto={1} />
 
-                <div className="edit-content">
-                    <ContentEditable content={cont} onChange={setCont} autofocus />
-                </div>
-
-                <div className="edit-actions">
-                    <Button onClick={handleClose}>{t`Cancel`}</Button>
-                    <Button onClick={onSubmit} color="primary" variant="contained">
-                        {t`Upload Song`}
-                    </Button>
+                <div className="edit-field">
+                    <span className="edit-field-label">{t`Lyrics and Chords`}</span>
+                    <div className="edit-content">
+                        <ContentEditable content={cont} onChange={setCont} autofocus ariaLabel={t`Lyrics and Chords`} />
+                    </div>
                 </div>
 
                 {submitFailed ? (
                     <Alert message={t`Could not submit your song - are you connected to the internet?`} onClose={() => setSubmitFailed(false)} />
                 ) : null}
-            </div>
-        </form>
+            </form>
+        </AppDialog>
     );
 };
 
