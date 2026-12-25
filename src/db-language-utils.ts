@@ -18,9 +18,11 @@ export interface DbLangEntry {
 export async function getDbLangs({
     alreadySetup,
     lang_name,
+    ui_lang,
 }: {
     alreadySetup: boolean;
     lang_name: (code: string) => string;
+    ui_lang?: string;
 }): Promise<DbLangEntry[] | undefined> {
     // Get and set up available language selections
     async function get_all_langs(): Promise<DbLangEntry[]> {
@@ -70,17 +72,28 @@ export async function getDbLangs({
         })(),
     ]);
 
-    // The current (or default) database languages to load as an array
-    const loaded_langs = get_db_chosen_langs(Array.from(defaults));
-
     // Combine all the promises together to generate the page with the data
     // they have fetched.
     try {
         const [all_langs, preferred_langs] = await Promise.all([get_all_langs(), preferred_langs_promise]);
+
+        // Make sure the current UI language's song database is available near
+        // the top and selected by default (unless the user already chose a set
+        // of database languages). Prefer an exact variant (e.g. ar-EN) and fall
+        // back to the base language code if the variant is unavailable.
+        const ui_base_lang = ui_lang?.split(/[-_]/)[0].toLowerCase();
+        const ui_db_lang =
+            (ui_lang && all_langs.find((lang) => lang.code === ui_lang)?.code) ??
+            (ui_base_lang && all_langs.find((lang) => lang.code.toLowerCase() === ui_base_lang)?.code);
+        if (ui_db_lang) defaults.add(ui_db_lang as DBLangCode);
+
+        // The current (or default) database languages to load as an array
+        const loaded_langs = get_db_chosen_langs(Array.from(defaults));
+
         for (const lang of all_langs) {
             if (loaded_langs.includes(lang.code)) lang.selected = true;
 
-            if (preferred_langs.has(lang.code) || lang.selected) lang.position = 'top';
+            if (preferred_langs.has(lang.code) || lang.selected || lang.code === ui_db_lang) lang.position = 'top';
         }
         return all_langs;
     } catch (e) {

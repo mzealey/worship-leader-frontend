@@ -154,10 +154,6 @@ msgstr "Sözler"
 msgid "Retry"
 msgstr "Tekrar Dene"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Hoş Geldiniz"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Listeye Ekle"
 msgid "Reset to defaults"
 msgstr "Varsayılanlara sıfırla"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Sadece tapınmayı dinle ve şarkı sözlerini gör"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Uygulama Dili"
@@ -721,10 +722,6 @@ msgstr "Akort aleti"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favori İlahiler: {fav_added} eklendi, {fav_skipped} atlandı"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Tapınma Önderi'ne hoş geldiniz. Her sayfanın altında kısa bir yardım mesajı görünecek. Tam yardımı görmek için mesaja dokunun. Bu mesajları kapatmak için Ayarlar sayfasına gidin."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "En Beğenilen ilahiler"
 msgid "Add in song translations?"
 msgstr "Çevirileri dahil et?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Tapınma Önderi'ne hoş geldiniz!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Akort aleti için mikrofon ve ses destekli bir tarayıcı gerekir."
@@ -821,10 +822,6 @@ msgstr "Akorlar dahil edilsin mi?"
 msgid "Song Database"
 msgstr "İlahi Veritabanı"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "İsterseniz, aşağıda uygulamanın dilini değiştirebilirsiniz."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Albümler"
@@ -846,6 +843,10 @@ msgstr "Liste oluştur ve İlahiyi ekle"
 msgid "Email"
 msgstr "E-posta"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Filtrele"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Çeviri kaynağı ilahinin başlığını dahil et"
@@ -855,6 +856,7 @@ msgstr "Çeviri kaynağı ilahinin başlığını dahil et"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader tarafından önerilen bir liste"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Uygulama modu"
@@ -1106,6 +1108,7 @@ msgstr "Albüm kapağı"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Aşağı kaydır"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Bu uygulamayı şu anda web tarayıcısında kullanıyorsunuz. Mağazadan indirebileceğiniz yerel uygulamayı kullanmak çok daha kolay. Şimdi indirmek ister misiniz?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Her şeyi göster: gelişmiş arama, akorlar ve notalar"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatik"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Oynatıcı"
@@ -1304,10 +1312,6 @@ msgstr "Fa"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Albüm"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Dil Seçin"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

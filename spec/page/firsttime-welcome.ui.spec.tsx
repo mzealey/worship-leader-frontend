@@ -1,17 +1,21 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
+import { createSettingsStoreMock } from '../helpers/mocks/settings-store';
 import { renderWithProviders } from '../helpers/render';
 
 let PageFirsttimeWelcome: typeof import('../../src/page/firsttime-welcome').PageFirsttimeWelcome;
+let settingsMock: ReturnType<typeof createSettingsStoreMock>;
 
 describe('PageFirsttimeWelcome', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        settingsMock = createSettingsStoreMock();
 
         vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('../../src/settings-store', () => settingsMock);
         vi.doMock('../../src/component/top-bar', () => ({
             TopBar: ({ title }: { title: string }) => <div data-testid="topbar">{title}</div>,
         }));
@@ -20,15 +24,13 @@ describe('PageFirsttimeWelcome', () => {
         PageFirsttimeWelcome = mod.PageFirsttimeWelcome;
     });
 
-    it('renders welcome message', () => {
+    it('keeps the welcome page simple without help or intro text', () => {
         renderWithProviders(<PageFirsttimeWelcome onComplete={() => {}} />);
 
-        expect(
-            screen.getByText(
-                'Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page.',
-            ),
-        ).toBeInTheDocument();
-        expect(screen.getByText('Below, you can choose the language you would like to use the app in.')).toBeInTheDocument();
+        expect(screen.getByTestId('topbar')).toHaveTextContent('Welcome to Worship Leader');
+        expect(screen.queryByText(/Welcome to Worship Leader\./)).not.toBeInTheDocument();
+        expect(screen.queryByText(/Choose the language/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/help message/)).not.toBeInTheDocument();
     });
 
     it('renders continue button', () => {
@@ -53,5 +55,18 @@ describe('PageFirsttimeWelcome', () => {
 
         const select = document.querySelector('select');
         expect(select).toBeInTheDocument();
+    });
+
+    it('renders and updates the app mode selector', () => {
+        renderWithProviders(<PageFirsttimeWelcome onComplete={() => {}} />);
+
+        const modeGroup = screen.getByRole('group', { name: 'App mode' });
+        expect(modeGroup).toHaveTextContent('Worship Leader');
+        expect(modeGroup).toHaveTextContent('Show everything: advanced search, chords and sheet music');
+        expect(modeGroup).toHaveTextContent('Player');
+        expect(modeGroup).toHaveTextContent('Just listen to worship and see the lyrics');
+
+        fireEvent.click(screen.getByRole('button', { name: /Player/ }));
+        expect(settingsMock.settingSetters['app-mode']).toHaveBeenCalledWith('player');
     });
 });

@@ -154,10 +154,6 @@ msgstr "پَیڤ"
 msgid "Retry"
 msgstr "ژْه نوو ڤَه هَول بْكَه"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "تۇ بْه خِر هاتي"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "لْه كومِه زِدَه بْكَه"
 msgid "Reset to defaults"
 msgstr "ڤەگەراندن بو ستاندارد"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "تَنێ پَرَستْنِه گوهدارى بْكَه أوو پَیڤان ببینە"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "زْمانِه آپپ"
@@ -721,10 +722,6 @@ msgstr "توونَر"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "بْژارَه: {fav_added} زِدَه كْر، {fav_skipped} دَرْباس كْر"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "تۇ بْه خِر هاتي رِڤَبَرا پَرَستْنِه. لْه هَر رووپَلِه پَیامَك آلیكارییا كورت لْه بْنِه أكرانا تَه خۇیا دْبَه. ژْه بو دیتنا آلیكارییا تَمام، پَیامِه بْتَپْسینَه. ژْه بو كۇ أڤ پَیام بێن گرتن، هَرَه رووپَلا أیاركْرْنَن."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "یِن هَري بْنْرخ"
 msgid "Add in song translations?"
 msgstr "وَرگَرِن لاڤْژان لِه زِدَه بْكي؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "تۇ بْه خِر هاتي رِڤَبَرا پَرَستْنِه"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "توونَر گَروكَكِه هَوجَه دْكَه كۇ میكروفون أوو دَنگ پْشتگیری بْكَه."
@@ -821,10 +822,6 @@ msgstr "كوردان لِه زِدَه بْكي؟"
 msgid "Song Database"
 msgstr "آگاهیدانكا لاڤْژِه"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "لْه ژِرِه، تۇ دْكاري زْمانِه آپپ یِه كۇ تۇ دْخوازي بْكار بیني، هْبْژِري."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "آلبومان"
@@ -846,6 +843,10 @@ msgstr "لیستَیَكِه لێدانێ بْافْرینَه أوو لاڤْژ
 msgid "Email"
 msgstr "أماْل"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "پارزوون"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "سَرناڤا چاڤكانیا وَرگَرِه زِدَه بْكَه"
@@ -855,6 +856,7 @@ msgstr "سَرناڤا چاڤكانیا وَرگَرِه زِدَه بْكَه"
 msgid "A playlist from Worship Leader"
 msgstr "لیستَیَكِه لێدانێ ژْه رِڤَبَرا پَرَستْنِه"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "دۆخا آپپ"
@@ -1106,6 +1108,7 @@ msgstr "وێنَیا آلبومێ"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "بْسِپینَه بۆ ژێر"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "تۇ نْها ڤِه آپپِه دْه گَروكَكِه مالپَرِه دَه بْكار تینی. بْكارانینا آپپا خوَه‌جيهي یا كۇ لْه فرۆشگەهێ بَردَست هَ پْر هێسانتر هَ. تۇ دْخوازي نْها وێ داخَه؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "هَمِ تشتان دیار بْكَه: لْگِرینا پێشکەفتی، كوردان أوو پَلا مووزیكِه"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتیك"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "لێدَر"
@@ -1304,10 +1312,6 @@ msgstr "فا"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "آلبوم"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "زْمان هْلبْژِرَه"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

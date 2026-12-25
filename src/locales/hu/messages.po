@@ -154,10 +154,6 @@ msgstr "Szöveg"
 msgid "Retry"
 msgstr "Újrapróbálás"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Üdvözlet"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Hozzáadás Set-hez"
 msgid "Reset to defaults"
 msgstr "Visszaállítás alapértelmezett értékekre"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Csak hallgasd a dicsőítést és nézd a szöveget"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "App nyelve"
@@ -721,10 +722,6 @@ msgstr "Hangoló"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Kedvencek: {fav_added} hozzáadva, {fav_skipped} kihagyva"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Üdvözöl a Worship Leader. Minden oldal alján egy kis segítség panel jelenik meg. A teljes használati segítséghez nyomj rá az említett panelre. A megjelenő panelek kikapcsolását a beállításokban tudod elvégezni."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Legjobb értékelésű"
 msgid "Add in song translations?"
 msgstr "Dalok fordításainak hozzáadása?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Üdvözöl a Worship Leader"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "A hangolóhoz mikrofon- és hangtámogatással rendelkező böngésző szükséges."
@@ -821,10 +822,6 @@ msgstr "Akkordok megjelenítése?"
 msgid "Song Database"
 msgstr "Daladatbázis"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Kiválaszthatod, hogy az alkalmazás milyen nyelven jelenjen meg."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Albumok"
@@ -846,6 +843,10 @@ msgstr "Lejátszási lista létrehozása és a dal hozzáadása"
 msgid "Email"
 msgstr "E-mail"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Szűrés"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "A fordítás forrásának címének megjelenítése"
@@ -855,6 +856,7 @@ msgstr "A fordítás forrásának címének megjelenítése"
 msgid "A playlist from Worship Leader"
 msgstr "Egy lejátszási lista a Worship Leader alkalmazásból"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "App mód"
@@ -1106,6 +1108,7 @@ msgstr "Albumkép"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Görgetés lefelé"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Jelenleg a webes böngésző alapú alkalmazást használod. A jobb felhasználói élményért használd az app-ot eszközödön. Szeretnéd letölteni az app-ot?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Minden megjelenítése: fejlett keresés, akkordok és kotta"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatikus"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Lejátszó"
@@ -1304,10 +1312,6 @@ msgstr "Fá"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Album"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Nyelv kiválasztása"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

@@ -154,10 +154,6 @@ msgstr "Peyv"
 msgid "Retry"
 msgstr "Ji nû ve hewl bike"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Tu Bi Xêr Hatî"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Li Komê Zêde Bike"
 msgid "Reset to defaults"
 msgstr "Vegerandina standardan"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Tenê perestinê guhdarî bike û peyvên wê bibîne"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Zimanê App"
@@ -721,10 +722,6 @@ msgstr "Tûner"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Bijare: {fav_added} hate zêdekirin, {fav_skipped} hate derbaskirin"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Bi xêr hatî Worship Leader. Li her rûpelê peyamek kurt a alîkarî li binê ekrana te xuya dibe. Ji bo dîtina alîkariya temam, peyamê bitepisîne. Ji bo ku ev peyam bên girtin, here rûpela eyarkirinan."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Yên Herî Binirx"
 msgid "Add in song translations?"
 msgstr "Wergerên lavijan lê zêde bikî?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Bi xêr hatî Worship Leader"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Tûner gerokekê hewce dike ku mîkrofon û deng piştgirî bike."
@@ -821,10 +822,6 @@ msgstr "Kordan lê zêde bikî?"
 msgid "Song Database"
 msgstr "Agahîdanka Lavijê"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Li jêr, tu dikarî zimanê appê ku tu dixwazî bikar bînî hilbijêrî."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Albûman"
@@ -846,6 +843,10 @@ msgstr "Lîsteyeke lêdanê biafirîne û lavijê lê zêde bike"
 msgid "Email"
 msgstr "Email"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Parzûn"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Sernavê Çavkaniya Wergerê Zêde Bike"
@@ -855,6 +856,7 @@ msgstr "Sernavê Çavkaniya Wergerê Zêde Bike"
 msgid "A playlist from Worship Leader"
 msgstr "Lîsteyeke lêdanê ji Rêvebera Perestinê"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Modeya App"
@@ -1106,6 +1108,7 @@ msgstr "Wêneya albûmê"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Jêr ve bigere"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Tu niha vê appê di gerokekê malperê de bikar tînî. Bikaranîna appa xwecihî ya ku li firoşgehê berdest e pir hêsantir e. Tu dixwazî niha wê bidaxî?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Hemû tiştan nîşan bide: lêgerîna pêşkeftî, kordan û pela mûzîkê"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatîk"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Lêder"
@@ -1304,10 +1312,6 @@ msgstr "Fa"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Albûm"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Ziman Hilbijêre"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

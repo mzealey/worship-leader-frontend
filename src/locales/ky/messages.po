@@ -154,10 +154,6 @@ msgstr "Сөздөр"
 msgid "Retry"
 msgstr "Кайра аракет кылуу"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Кош келиңиздер!"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Жыйнакка кошуу"
 msgid "Reset to defaults"
 msgstr "Демейки маанилерге кайтаруу"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Жөн гана табынууну угуп, сөздөрүн көрүңүз"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Тиркеменин тили"
@@ -721,10 +722,6 @@ msgstr "Күү жөндөгүч"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Тандалмалар: {fav_added} кошулду, {fav_skipped} өткөрүп жиберилди"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "\"Табынуу лидери\" колдонмосуна кош келиңиз! Ар бир бетте экраныңыздын ылдый жагында кыска жардам билдирүүсү пайда болот. Толук жардамды көрүү үчүн билдирүүнү басыңыз. Бул билдирүүлөрдү өчүрүү үчүн орнотуулар бетине кириңиз."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Эң жогорку баа алгандар"
 msgid "Add in song translations?"
 msgstr "Ырдын котормолорун кошосузбу?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "\"Табынуу лидери\" колдонмосуна кош келиңиз!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Күү жөндөгүч үчүн микрофонду жана аудиону колдогон браузер керек."
@@ -821,10 +822,6 @@ msgstr "Аккорддор кошулсунбу?"
 msgid "Song Database"
 msgstr "Ырлардын базасы"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Тиркемеде колдонула турган тилди төмөндө тандап алсаңыз болот"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Альбомдор"
@@ -846,6 +843,10 @@ msgstr "Жыйнак жаратуу жана ага ыр кошуу"
 msgid "Email"
 msgstr "Электрондук почта"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Фильтр"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Котормо жасалган булактын атын кошуу"
@@ -855,6 +856,7 @@ msgstr "Котормо жасалган булактын атын кошуу"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader колдонмосунан жыйнак"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Колдонмо режими"
@@ -1106,6 +1108,7 @@ msgstr "Альбомдун мукабасы"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Төмөн сыдыруу"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Азыркы учурда бул колдонмону браузериңизде колдонуп жатасыз. Колдонмолор дүкөнүндөгү колдонмо менен пайдалансаңыз алда канча ыңгайлуураак. Аны азыр жүктөп алгыңыз келеби?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Баарын көрсөтүү: кеңейтилген издөө, аккорддор жана ноталар"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматикалык"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Ойноткуч"
@@ -1304,10 +1312,6 @@ msgstr "Фа"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Альбом"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Тилди тандаңыз"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

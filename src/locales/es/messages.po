@@ -154,10 +154,6 @@ msgstr "Letra"
 msgid "Retry"
 msgstr "Reintentar"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Bienvenido"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Añadir a la Colección"
 msgid "Reset to defaults"
 msgstr "Restablecer valores predeterminados"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Solo escucha adoración y mira la letra"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Idioma de la App"
@@ -721,10 +722,6 @@ msgstr "Afinador"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favoritos: {fav_added} añadidos, {fav_skipped} omitidos"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Bienvenido a Worship Leader. En cada página habrá un breve mensaje de ayuda que aparecerá en la parte inferior de tu pantalla. Para ver la ayuda completa, pulsa en el mensaje. Para apagar estos mensajes, vete a la página de ajustes."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Mejor valoradas"
 msgid "Add in song translations?"
 msgstr "¿Añadir traducciones de canciones?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Bienvenido a Worship Leader"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "El afinador necesita un navegador con soporte de micrófono y audio."
@@ -821,10 +822,6 @@ msgstr "¿Incluir Acordes?"
 msgid "Song Database"
 msgstr "Base de datos de las Canciones"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Abajo puedes escoger el idioma para la aplicación"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Álbumes"
@@ -846,6 +843,10 @@ msgstr "Crear lista de reproducción y añadir canción"
 msgid "Email"
 msgstr "Correo electrónico"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Filtrar"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Incluir Título de la Canción de Origen"
@@ -855,6 +856,7 @@ msgstr "Incluir Título de la Canción de Origen"
 msgid "A playlist from Worship Leader"
 msgstr "Una lista de reproducción de Worship Leader"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Modo de la aplicación"
@@ -1106,6 +1108,7 @@ msgstr "Portada del álbum"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Desplazar hacia abajo"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "En este momento estás usando la app en un navegador web. Es mucho más fácil usar la app nativa, disponible en la tienda. ¿Quieres descargarla ahora?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Mostrar todo: búsqueda avanzada, acordes y partitura"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Cromático"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Reproductor"
@@ -1304,10 +1312,6 @@ msgstr "Fa"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Álbum"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Escoge Idioma"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

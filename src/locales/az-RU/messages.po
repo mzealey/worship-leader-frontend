@@ -154,10 +154,6 @@ msgstr "Сөзлəр"
 msgid "Retry"
 msgstr "Јенидəн ҹəһд ет"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Хош ҝəлмишсиниз!"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Сијаһыја əлавə ет"
 msgid "Reset to defaults"
 msgstr "Стандарт дәјәрләрә сыфырла"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Јалныз илаһилəри динлə вə сөзлəри ҝөр"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Програмын дили"
@@ -721,10 +722,6 @@ msgstr "Тунер"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Сечилмишлəр: {fav_added} əлавə едилди, {fav_skipped} бурахылды"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Илаһи маһнылар програмына хош ҝəлмишсиниз. Һəр сəһифəнин сонунда екранда гыса төвсијə мəлуматы ҝөрəҹəксиниз. Бүтүн төвсијəни ҝөрмəк үчүн мəлумата тохун. Бу мəлуматлары сөндүрмəк үчүн ајарлар сəһифəсинə кечин."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Рејтингə əсасəн сыраламаг"
 msgid "Add in song translations?"
 msgstr "Маһны тəрҹүмəлəри əлавə едилсин?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Илаһи маһнылар програмына хош ҝəлмишсиниз!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Тунер үчүн микрофон вə аудио дəстəји олан браузер лазымдыр."
@@ -821,10 +822,6 @@ msgstr "Аккордлар гошулсун?"
 msgid "Song Database"
 msgstr "Маһны мəлумат базасы"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Ашағыдан програмы һансы дилдə истифадə етмəк истəдијинизи сечə билəрсиз"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Албомлар"
@@ -846,6 +843,10 @@ msgstr "Сијаһы јарат вə маһныны əлавə ет"
 msgid "Email"
 msgstr "Електрон үнван"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Филтр"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Тəрҹүмə мəнбəји маһнынын башлығыны гош"
@@ -855,6 +856,7 @@ msgstr "Тəрҹүмə мəнбəји маһнынын башлығыны гош
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader тəрəфиндəн бир сијаһы"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Програм режими"
@@ -1106,6 +1108,7 @@ msgstr "Албом гапағы"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Ашағы сүрүшдүр"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Һал-һазырда програмы браузердə ишлəдирсиниз. Мағазадан əлда олунан јерли програмдан истифадə етмəк даһа асандыр. Инди јүклəмəк истəјирсинизми?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Һəр шейи ҝөстəр: тəкмил ахтарыш, аккордлар вə нотлар"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматик"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Плејер"
@@ -1304,10 +1312,6 @@ msgstr "Фа"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Албом"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Дил сечин"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

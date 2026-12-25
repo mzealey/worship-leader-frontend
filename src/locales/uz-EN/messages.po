@@ -154,10 +154,6 @@ msgstr "So'zlar"
 msgid "Retry"
 msgstr "Qaytadan urinib ko'rish"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Xush kelibsiz"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "To'plamga qo'shish"
 msgid "Reset to defaults"
 msgstr "Standart holatga qaytarish"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Faqat qo'shiqni tinglang va so'zlarini ko'ring"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Ilova tili"
@@ -721,10 +722,6 @@ msgstr "Tyuner"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Yoqtirganlar: {fav_added} qo'shildi, {fav_skipped} o'tkazib yuborildi"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Worship Leader ilovasiga xush kelibsiz. Har bir sahifada ekranning pastki qismida qisqa yordam xabari paydo bo'ladi. To'liq yordamni ko'rish uchun xabarga bosing. Ushbu xabarlarni o'chirish uchun sozlamalar sahifasiga o'ting."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Eng yuqori baholangan"
 msgid "Add in song translations?"
 msgstr "Qo'shiq tarjimalari qo'shilsinmi?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Worship Leader ilovasiga xush kelibsiz"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Tyuner mikrofon va audio qo'llab-quvvatlaydigan brauzerni talab qiladi."
@@ -821,10 +822,6 @@ msgstr "Akkordlar kiritilsinmi?"
 msgid "Song Database"
 msgstr "Qo'shiqlar bazasi"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Quyida siz ilovadan foydalanmoqchi bo'lgan tilni tanlashingiz mumkin."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Albomlar"
@@ -846,6 +843,10 @@ msgstr "Pleylist yaratish va qo'shiqni unga qo'shish"
 msgid "Email"
 msgstr "E-pochta"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Filtr"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Tarjima manbasi sarlavhasini kiritish"
@@ -855,6 +856,7 @@ msgstr "Tarjima manbasi sarlavhasini kiritish"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leaderdan pleylist"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Ilova rejimi"
@@ -1106,6 +1108,7 @@ msgstr "Albom muqovasi"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Pastga surish"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Siz ushbu ilovani hozirda veb-brauzerda ishlatmoqdasiz. Do'konda mavjud bo'lgan mahalliy ilovadan foydalanish ancha osonroq. Uni hoziroq yuklab olishni xohlaysizmi?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Hammasini ko'rsatish: kengaytirilgan qidiruv, akkordlar va nota varag'i"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Xromatik"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Pleyer"
@@ -1304,10 +1312,6 @@ msgstr "Fa"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Albom"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Tilni tanlang"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

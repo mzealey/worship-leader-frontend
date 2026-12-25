@@ -154,10 +154,6 @@ msgstr "Sózder"
 msgid "Retry"
 msgstr "Qaıta synap kórińiz"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Qosh keldińiz!"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Jınaqqa qosý"
 msgid "Reset to defaults"
 msgstr "Ádepki mánlerge qaıtarý"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Madaqtaýdy tyńdap, sózderin kórińiz"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Qosymshanyń tili"
@@ -721,10 +722,6 @@ msgstr "Kúıge keltirgish"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Tańdaýlylar: {fav_added} qosyldy, {fav_skipped} ótkizilip jiberildi"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz. Árbir bette ekrandyń tómengi bóliginde qysqasha kómek habarlamasy paıda bolady. Tolyq kómekti kórý úshin habarlamany basyńyz. Bul habarlamalardy óshirý úshin baptaýlar betine ótińiz."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Eń joǵary baǵalanǵan"
 msgid "Add in song translations?"
 msgstr "Án aýdarmalaryn qosý kerek pe?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Kúıge keltirgishke mikrofon men dybysty qoldaıtyn braýzer qajet."
@@ -821,10 +822,6 @@ msgstr "Akkordtardy qosý"
 msgid "Song Database"
 msgstr "Án derekqory"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Tómende ózińizge yńǵaıly tildi tańdaı alasyz"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Albomdar"
@@ -846,6 +843,10 @@ msgstr "Jınaq quryp, ándi qosý"
 msgid "Email"
 msgstr "Elektrondyq poşta"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Súzgi"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Aýdarma derekkóziniń ataýyn qosý"
@@ -855,6 +856,7 @@ msgstr "Aýdarma derekkóziniń ataýyn qosý"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader qosymshasynyń jınaǵy"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Qosymsha rejimi"
@@ -1106,6 +1108,7 @@ msgstr "Albom muqabasy"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Tómen syrǵytý"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Siz qazir bul qosymshany braýzerde qoldanyp otyrsyz. Dúkennen qoljetimdi jergilikli qosymshany paıdalaný álde de ońaı. Ony qazir júktep alasız ba?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Barlyǵyn kórsetý: keńeıtilgen izdeý, akkordtar jáne notalar"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Hromatikalyq"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Oınatqysh"
@@ -1304,10 +1312,6 @@ msgstr "fa"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Albom"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Tildi tańdaý"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

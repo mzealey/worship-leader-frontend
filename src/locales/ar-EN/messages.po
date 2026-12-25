@@ -154,10 +154,6 @@ msgstr "klmạt"
 msgid "Retry"
 msgstr "ạ̹ʿạdẗ mḥạwlẗ"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "ạ̉hlạ bkm"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "ạ̉ḍf ạ̹ly̱ ạlmjmwʿẗ"
 msgid "Reset to defaults"
 msgstr "iʿạdt ạltʿyyn ạ̹ly̱ ạlạʿdạdạt ạlạftrạḍyẗ"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "ạstmʿ fqṭ lltrạnym wạẓhr ạlklmạt"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "lgẖẗ ạltṭbyq"
@@ -721,10 +722,6 @@ msgstr "ạlmwạlf"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "ạlmfḍlạt: {fav_added} mḍạfẗ, {fav_skipped} mtjạwzẗ"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "mrḥbạaⁿ bk fy Worship Leader. stẓhr fy kl ṣfḥẗ rsạlẗ msạʿdẗ qṣyrẗ fy ạ̉sfl sẖạsẖtk. lmsẖạhdẗ ạlmsạʿdẗ ạlkạmlẗ, ạlms ạlrsạlẗ. lạ̹yqạf hdẖh ạlrsạỷl, ạntql ạ̹ly̱ ṣfḥẗ ạlạ̹ʿdạdạt."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "ạlạ̉ʿly̱ tqyymạaⁿ"
 msgid "Add in song translations?"
 msgstr "ạ̹ḍạfẗ trjmạt ạltrạnym?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "mrḥbạaⁿ bk fy Worship Leader"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "yḥtạj ạlmwạlf ạ̹ly̱ mtṣfḥ ydʿm ạlmykrwfwn wạlṣwt."
@@ -821,10 +822,6 @@ msgstr "tḍmyn ạlkwrdạt?"
 msgid "Song Database"
 msgstr "qạʿdẗ byạnạt ạltrạnym"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "ạ̉dnạh, ymknk ạkẖtyạr ạllgẖẗ ạlty tryd ạstkẖdạm ạltṭbyq bhạ."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "ạ̉lbwmạt"
@@ -846,6 +843,10 @@ msgstr "ạ̹nsẖạʾ qạỷmẗ tsẖgẖyl wạ̹ḍạfẗ ạltrnymẗ �
 msgid "Email"
 msgstr "ạlbryd ạlạlktrwny"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "tṣfyẗ"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "tḍmyn ʿnwạn trnymẗ ạlmṣdr"
@@ -855,6 +856,7 @@ msgstr "tḍmyn ʿnwạn trnymẗ ạlmṣdr"
 msgid "A playlist from Worship Leader"
 msgstr "qạỷmẗ tsẖgẖyl mn tṭbyq qạỷd ạltsbyḥ"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "wḍʿ ạltṭbyq"
@@ -1106,6 +1108,7 @@ msgstr "gẖlạf ạlạ̉lbwm"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "ạltmryr lạsfl"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ạ̉nt tstkẖdm hdẖạ ạltṭbyq ḥạlyạaⁿ fy mtṣfḥ wyb. mn ạlạ̉shl bktẖyr ạstkẖdạm ạltṭbyq ạlạ̉ṣly ạlmtạḥ mn ạlmtjr. hl tryd tnzylh ạlạn?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "ạẓhr kl sẖyʾ: bḥtẖ mtqdm، ạlkwrdạt wạlnwtạt ạlmwsyqyẗ"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "krwmạtyky"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "ạlmsẖgẖl"
@@ -1304,10 +1312,6 @@ msgstr "fạ"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "ạlạ̉lbwm"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "ạkẖtr ạllgẖẗ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

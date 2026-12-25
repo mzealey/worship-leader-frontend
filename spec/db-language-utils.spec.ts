@@ -153,6 +153,51 @@ describe('getDbLangs', () => {
             expect(deLang!.selected).toBe(true);
         });
 
+        it('selects and puts the UI language database near the top by default', async () => {
+            (refresh_song_languages as Mock).mockResolvedValue({
+                en: { count: 1000 },
+                mg: { count: 900 },
+            });
+            (get_db_chosen_langs as Mock).mockImplementation((def: string[]) => def);
+            (fetch_json as Mock).mockResolvedValue({ languages: [] });
+
+            const result = await getDbLangs({ alreadySetup: false, lang_name: mockLangName, ui_lang: 'mg' });
+
+            const mgLang = result!.find((l) => l.code === 'mg');
+            expect(mgLang!.selected).toBe(true);
+            expect(mgLang!.position).toBe('top');
+        });
+
+        it('falls back to the base UI language when the variant database is unavailable', async () => {
+            (refresh_song_languages as Mock).mockResolvedValue({
+                en: { count: 1000 },
+                ar: { count: 900 },
+            });
+            (get_db_chosen_langs as Mock).mockImplementation((def: string[]) => def);
+            (fetch_json as Mock).mockResolvedValue({ languages: [] });
+
+            const result = await getDbLangs({ alreadySetup: false, lang_name: mockLangName, ui_lang: 'ar-EN' });
+
+            const arLang = result!.find((l) => l.code === 'ar');
+            expect(arLang!.selected).toBe(true);
+            expect(arLang!.position).toBe('top');
+        });
+
+        it('keeps the UI language database in the top section even if previously saved selections differ', async () => {
+            (refresh_song_languages as Mock).mockResolvedValue({
+                en: { count: 1000 },
+                mg: { count: 900 },
+            });
+            (get_db_chosen_langs as Mock).mockReturnValue(['en']);
+            (fetch_json as Mock).mockResolvedValue({ languages: [] });
+
+            const result = await getDbLangs({ alreadySetup: true, lang_name: mockLangName, ui_lang: 'mg' });
+
+            const mgLang = result!.find((l) => l.code === 'mg');
+            expect(mgLang!.selected).toBe(false);
+            expect(mgLang!.position).toBe('top');
+        });
+
         it('uses lang_name function to get language display names', async () => {
             const customLangName = vi.fn((code: string) => `Language-${code.toUpperCase()}`);
             (refresh_song_languages as Mock).mockResolvedValue({

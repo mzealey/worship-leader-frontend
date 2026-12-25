@@ -154,10 +154,6 @@ msgstr "Բառեր"
 msgid "Retry"
 msgstr "Կրկին փորձել"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Բարի գալուստ"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Ավելացնել ցանկում"
 msgid "Reset to defaults"
 msgstr "Վերականգնել լռելյայն արժեքները"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Պարզապես լսեք փառաբանությունը և տեսեք բառերը"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Հավելվածի լեզուն"
@@ -721,10 +722,6 @@ msgstr "Լարիչ"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ընտրյալներ՝ {fav_added} ավելացված, {fav_skipped} բաց թողնված"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Բարի գալուստ Worship Leader։ Յուրաքանչյուր էջի ստորին հատվածում կհայտնվի կարճ օգնության հաղորդագրություն։ Ամբողջ օգնությունը տեսնելու համար հպվեք հաղորդագրությանը։ Այս հաղորդագրություններն անջատելու համար գնացեք կարգավորումների էջ։"
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Ամենաբարձր գնահատվածները"
 msgid "Add in song translations?"
 msgstr "Ավելացնե՞լ երգերի թարգմանությունները։"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Բարի գալուստ Worship Leader"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Լարիչը պահանջում է վեբ զննարկիչ՝ միկրոֆոնի և ձայնի աջակցությամբ։"
@@ -821,10 +822,6 @@ msgstr "Ներառե՞լ ակորդները։"
 msgid "Song Database"
 msgstr "Երգերի տվյալների բազա"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Ստորև կարող եք ընտրել այն լեզուն, որով ցանկանում եք օգտագործել հավելվածը։"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Ալբոմներ"
@@ -846,6 +843,10 @@ msgstr "Ստեղծել նվագարկման ցանկ և ավելացնել եր�
 msgid "Email"
 msgstr "Էլ. փոստ"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Զտել"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Ներառել թարգմանության աղբյուրի վերնագիրը"
@@ -855,6 +856,7 @@ msgstr "Ներառել թարգմանության աղբյուրի վերնագ�
 msgid "A playlist from Worship Leader"
 msgstr "Նվագարկման ցանկ Worship Leader-ից"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Հավելվածի ռեժիմ"
@@ -1106,6 +1108,7 @@ msgstr "Ալբոմի կազմը"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Ոլորել ներքև"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Այս պահին օգտագործում եք այս հավելվածը վեբ զննարկիչում։ Խանութից հասանելի բնիկ հավելվածը շատ ավելի հարմար է օգտագործել։ Ցանկանո՞ւմ եք ներբեռնել այն հիմա։"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Ցույց տալ ամեն ինչ՝ ընդլայնված որոնում, ակորդներ և նոտագրություն"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Քրոմատիկ"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Նվագարկիչ"
@@ -1304,10 +1312,6 @@ msgstr "Ֆա"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Ալբոմ"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Ընտրել լեզուն"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

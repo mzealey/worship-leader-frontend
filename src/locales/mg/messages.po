@@ -154,10 +154,6 @@ msgstr "Teny"
 msgid "Retry"
 msgstr "Andramo indray"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Tongasoa"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Ampiana amin'ny andiany"
 msgid "Reset to defaults"
 msgstr "Avereno amin'ny mahazatra"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Mihainoa fiderana fotsiny ary jereo ny tononkira"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Fitenin'ny app"
@@ -721,10 +722,6 @@ msgstr "Mpandrefy feo"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ankafizina: {fav_added} nampiana, {fav_skipped} nodinganina"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Tongasoa eto amin'ny Mpitarika Fiderana. Isaky ny pejy dia hisy hafatra fanampiana fohy eo amin'ny farany ambany amin'ny efijery. Raha te-hijery ny fanampiana feno dia kitiho ilay hafatra. Raha te-hampitsahatra ireo hafatra ireo dia mandehana any amin'ny pejy fandrindrana."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Fankasitrahana ambony indrindra"
 msgid "Add in song translations?"
 msgstr "Ampidiro ao ny fandikana ny hira?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Tongasoa eto amin'ny Mpitarika Fiderana"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Mila navigateur manohana mikrô sy feo ny mpandrefy feo."
@@ -821,10 +822,6 @@ msgstr "Ampidiro ao ny akora?"
 msgid "Song Database"
 msgstr "Angona hira"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Etsy ambany dia azonao safidiana ny fiteny ampiasainao amin'ny app."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Rakitsary"
@@ -846,6 +843,10 @@ msgstr "Mamorona sy manampy hira amin'ny lisitra hira"
 msgid "Email"
 msgstr "Mailaka"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Sivana"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Ampidiro ao ny lohatenin'ny loharano nadika"
@@ -855,6 +856,7 @@ msgstr "Ampidiro ao ny lohatenin'ny loharano nadika"
 msgid "A playlist from Worship Leader"
 msgstr "Lisitra hira avy ao amin'ny Mpitarika Fiderana"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Fomba app"
@@ -1106,6 +1108,7 @@ msgstr "Sary rakitsary"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Mikisoa ambany"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Mampiasa ity app ity amin'ny navigateur web ianao amin'izao fotoana izao. Mora kokoa ny mampiasa ny app native azo avy amin'ny store. Te-hampidina azy izao ve ianao?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Asehoy ny zava-drehetra: fikarohana mandroso, akora ary partitura"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatika"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Mpilalao"
@@ -1304,10 +1312,6 @@ msgstr "Fa"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Rakitsary"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Safidio ny fiteny"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

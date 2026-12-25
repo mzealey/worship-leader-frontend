@@ -154,10 +154,6 @@ msgstr "가사"
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "환영합니다"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "세트에 추가"
 msgid "Reset to defaults"
 msgstr "기본값으로 재설정"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "찬양을 듣고 가사만 보세요"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "앱 언어"
@@ -721,10 +722,6 @@ msgstr "튜너"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "즐겨찾기: {fav_added}개 추가됨, {fav_skipped}개 건너뜀"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Worship Leader에 오신 것을 환영합니다. 각 페이지 화면 하단에 짧은 도움말이 표시됩니다. 전체 도움말을 보려면 메시지를 터치하세요. 이 메시지를 끄려면 설정 페이지로 이동하세요."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "높은 평점순"
 msgid "Add in song translations?"
 msgstr "찬양 번역도 추가?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Worship Leader에 오신 것을 환영합니다"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "튜너는 마이크와 오디오를 지원하는 브라우저가 필요합니다."
@@ -821,10 +822,6 @@ msgstr "코드 포함?"
 msgid "Song Database"
 msgstr "찬양 데이터베이스"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "아래에서 앱에서 사용할 언어를 선택할 수 있습니다."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "앨범"
@@ -846,6 +843,10 @@ msgstr "재생목록 만들기 및 찬양 추가"
 msgid "Email"
 msgstr "이메일"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "필터"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "번역 원곡 제목 포함"
@@ -855,6 +856,7 @@ msgstr "번역 원곡 제목 포함"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader의 재생목록"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "앱 모드"
@@ -1106,6 +1108,7 @@ msgstr "앨범 아트"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "아래로 스크롤"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "현재 웹 브라우저에서 이 앱을 사용하고 있습니다. 스토어에서 제공되는 네이티브 앱이 훨씬 사용하기 편리합니다. 지금 다운로드하시겠습니까?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "모두 보기: 고급 검색, 코드 및 악보"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "크로매틱"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "플레이어"
@@ -1304,10 +1312,6 @@ msgstr "파"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "앨범"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "언어 선택"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

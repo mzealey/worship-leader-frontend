@@ -154,10 +154,6 @@ msgstr "سۆزلەر"
 msgid "Retry"
 msgstr "قايتا سىناش"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "قارشى ئالىمىز"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "توپلانمىغا قوشۇڭ"
 msgid "Reset to defaults"
 msgstr "كۆڭۈلدىكىگە قايتۇرۇش"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "پەقەت مەدھىيەنى ئاڭلاپ، سۆزلەرنى كۆرۈڭ"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "ئەپنىڭ تىلى"
@@ -721,10 +722,6 @@ msgstr "ئاھاڭ تەڭشىگۈچ"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "سۆيۈملۈكلەر: {fav_added} قوشۇلدى، {fav_skipped} ئاتلاپ كېتىلدى"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز! ھەر بىر بەتتە ئېكرانىڭىزنىڭ ئاستىدا قىسقا بىر ياردەم ئۇچۇرى كۆرۈنىدۇ. تولۇق ياردەمنى كۆرۈش ئۈچۈن ئۇچۇرنى بېسىڭ. بۇ ئۇچۇرلارنى تاقاش ئۈچۈن تەڭشەكلەر بېتىگە بېرىڭ."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "ئەڭ يۇقىرى دەرىجەدىكى"
 msgid "Add in song translations?"
 msgstr "ناخشا تەرجىمىلىرىنى قوشامسىز؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "ئاھاڭ تەڭشىگۈچكە مىكروفون ۋە ئاۋازنى قوللايدىغان تور كۆرگۈچ كېرەك."
@@ -821,10 +822,6 @@ msgstr "ئاككوردلارنى قوشامسىز؟"
 msgid "Song Database"
 msgstr "ناخشا ساندانى"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "تۆۋەندە ئەپنى ئىشلىتىدىغان تىلنى تاللىيالايسىز."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "پلاستىنكالار"
@@ -846,6 +843,10 @@ msgstr "قويۇش تىزىملىكى قۇرۇش ۋە ناخشىنى قوشۇش"
 msgid "Email"
 msgstr "ئېلخەت"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "سۈزگۈچ"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "تەرجىمە مەنبىسى نامىنى قوشۇش"
@@ -855,6 +856,7 @@ msgstr "تەرجىمە مەنبىسى نامىنى قوشۇش"
 msgid "A playlist from Worship Leader"
 msgstr "مەدھىيە يېتەكچىدىن بىر قويۇش تىزىملىكى"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "ئەپ ھالىتى"
@@ -1106,6 +1108,7 @@ msgstr "پلاستىنكا مۇقاۋىسى"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "ئاستىغا سىيرىش"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "سىز ھازىر بۇ ئەپنى تور كۆرگۈچتە ئىشلىتىۋاتىسىز. دۇكاندىن ئېلىشقا بولىدىغان يەرلىك ئەپنى ئىشلىتىش تېخىمۇ ئاسان. بۇنى ھازىر چۈشۈرەمسىز؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "ھەممىنى كۆرسىتىش: ئىلغار ئىزدەش، ئاككوردلار ۋە نوتىلار"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "خромаتىك"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "قويغۇچ"
@@ -1304,10 +1312,6 @@ msgstr "فا"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "پلاستىنكا"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "تىل تاللاڭ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

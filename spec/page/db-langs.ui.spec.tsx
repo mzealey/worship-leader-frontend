@@ -60,6 +60,8 @@ describe('DialogDbLangs', () => {
         expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
         expect(await screen.findByText('en')).toBeInTheDocument();
         expect(screen.getByText('fr')).toBeInTheDocument();
+        expect(screen.getByLabelText('Filter')).toBeInTheDocument();
+        expect(mockGetDbLangs).toHaveBeenCalledWith(expect.objectContaining({ ui_lang: 'en' }));
         expect(screen.queryByText('Please select one or more song databases that you wish to download')).not.toBeInTheDocument();
     });
 

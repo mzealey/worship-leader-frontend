@@ -154,10 +154,6 @@ msgstr "سۅزدۅر"
 msgid "Retry"
 msgstr "قايرا اراكەت قىلۇۇ"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "قوش كەلىڭىزدەر!"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "جىيناققا قوشۇۇ"
 msgid "Reset to defaults"
 msgstr "دەمەيكى ماانىلەرگە قايتارۇۇ"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "جۅن عانا تابىنۇۇنۇ ۇعۇپ، سۅزدۅرۉن كۅرۉڭۉز"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "تىركەمەنىن تىلى"
@@ -721,10 +722,6 @@ msgstr "كۉۉ جۅندۅگۉچ"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "تاندالمالار: {fav_added} قوشۇلدۇ، {fav_skipped} اتتالدى"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "\"تابىنۇۇ لئدەرى\" قولدونموسۇنا قوش كەلىڭىز! ەكرانىڭىزدى ىلدىي جاعىندا جاردامچى بىلدىرۉۉلۅردۉ كۅرۅ الاسىز. جاردام ماالىماتىن تولۇعۇ مەنەن الىش ۉچۉن، بىلدىرۉۉنۉ باسىڭىز. بۇل بىلدىرۉۉلۅرۉ الىپ سالىش ۉچۉن، ورنوتۇۇلار بەتىن اچىڭىز."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "ەڭ جوعورقۇ باا العاندار"
 msgid "Add in song translations?"
 msgstr "ىردىن قوتورمولورۇن قوشوسۇزبۇ؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "\"تابىنۇۇ لئدەرى\" قولدونموسۇنا قوش كەلىڭىز!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "كۉۉ جۅندۅگۉچ ۉچۉن مىكروفوندۇ جانا اۇدىونۇ قولدوعون براۇزەر كەرەك."
@@ -821,10 +822,6 @@ msgstr "اققورددور قوشۇلسۇنبۇ؟"
 msgid "Song Database"
 msgstr "ىرلاردىن بازاسى"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "تىركەمەدە قولدونۇلا تۇرعان تىلدى تۅمۅندۅ تانداپ الساڭىز بولوت"
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "البومدور"
@@ -846,6 +843,10 @@ msgstr "جىيناق جاراتۇۇ جانا اعا ىر قوشۇۇ"
 msgid "Email"
 msgstr "ەلەكتروندۇق دارەك"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "فيلتر"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "قوتورمو جاسالاعان بۇلاقتىن اتىن قوشۇۇ"
@@ -855,6 +856,7 @@ msgstr "قوتورمو جاسالاعان بۇلاقتىن اتىن قوشۇۇ"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader تىركەمەسىنەن جىيناق"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "تىركەمە رەجىمى"
@@ -1106,6 +1108,7 @@ msgstr "البوم مۇقاباسى"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "تۅمۅن سىدىرۇۇ"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ازىرقى ۇچۇردا بۇل قولدونمونۇ براۇزەرىڭىزدە قولدونۇپ جاتاسىز. قولدونمولور دۉكۅنۉندۅگۉ قولدونمو مەنەن پايدالانساڭىز الدا قانچا ىڭعايلۇۇرااق. انى ازىر جۉكتۅپ العىڭىز كەلەبى؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "باارىن كۅرسۅتۉۉ: كەڭەيتىلگەن ىزدۅۅ، اققورددور جانا نوتالار"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "حروماتىقالىق"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "وينوتقۇچ"
@@ -1304,10 +1312,6 @@ msgstr "فا"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "البوم"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "تىلدى تانداڭىز"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

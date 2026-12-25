@@ -8,6 +8,32 @@ function compile_scss(path: string): string {
 }
 
 describe('shared UI styles', () => {
+    it('left aligns the first-time welcome page with full-width controls', () => {
+        const css = compile_scss('src/sass/pages/_startup.scss');
+        const page = css.match(/\.firsttime-welcome-page\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(page).toMatch(/align-items:\s*stretch/);
+        expect(page).toMatch(/text-align:\s*start/);
+    });
+
+    it('makes the song language chooser page wider', () => {
+        const css = compile_scss('src/sass/pages/_startup.scss');
+        const page = css.match(/\.db-langs-page \.thin-page\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(page).toMatch(/width:\s*100%/);
+        expect(page).toMatch(/max-width:\s*800px/);
+    });
+
+    it('centres the song language loading spinner', () => {
+        const css = compile_scss('src/sass/pages/_startup.scss');
+        const loading = css.match(/(?:^|\n)\.db-langs-loading\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(loading).toMatch(/display:\s*flex/);
+        expect(loading).toMatch(/align-items:\s*center/);
+        expect(loading).toMatch(/justify-content:\s*center/);
+        expect(loading).toMatch(/width:\s*100%/);
+    });
+
     it('renders album artwork as a square', () => {
         const css = compile_scss('src/sass/components/_songinfo-sidebar.scss');
         const rule = css.match(/\.sidebar-top-image\s*\{[^}]*\}/)?.[0] ?? '';

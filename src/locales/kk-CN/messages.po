@@ -154,10 +154,6 @@ msgstr "سوزدەر"
 msgid "Retry"
 msgstr "قايتا سىناپ كورۋ"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "قوش كەلدىڭىز!"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "جيناققا قوسۋ"
 msgid "Reset to defaults"
 msgstr "ادەپكى ماندەرگە قايتارۋ"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "ماداقتاۋدى تىڭداپ، سوزدەرىن كورىڭىز"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "قوسىمشانىڭ ٴتىلى"
@@ -721,10 +722,6 @@ msgstr "كۇيگە كەلتىرگىش"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "تاڭداۋلىلار: {fav_added} قوسىلدى، {fav_skipped} اتتالىپ كەتتى"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنا قوش كەلدىڭىز. ٴاربىر بەتتە ەكرانىڭىزدىڭ تومەنگى جاعىندا قىسقا كومەك حابارى شىعادى. تولىق كومەكتى كورۋ ٴۇشىن حابارعا قول تيگىزىڭىز. بۇل حابارلاردى وشىرۋ ٴۇشىن باپتاۋلار بەتىنە وتىڭىز."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "دەرەجەگە بايلانىستى سۇرىپتاۋ"
 msgid "Add in song translations?"
 msgstr "ٴان اۋدارمالارىن قوسايىق پا؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنا قوش كەلدىڭىز!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "كۇيگە كەلتىرگىشكە ميكروفون مەن دىبىستى قولدايتىن براۋزەر قاجەت."
@@ -821,10 +822,6 @@ msgstr "اككوردتاردى قوسايىق پا؟"
 msgid "Song Database"
 msgstr "ٴان دەرەكقورى"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "تومەندە قوسىمشانى قايسى تىلدە قولدانعىڭىز كەلەتىنىن تاڭداي الاسىز."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "البومدار"
@@ -846,6 +843,10 @@ msgstr "جيناق قۇرىپ، ٴاندى قوسۋ"
 msgid "Email"
 msgstr "Email"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "سۇزگى"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "اۋدارما تۇپنۇسقا اتاۋىن قوسۋ"
@@ -855,6 +856,7 @@ msgstr "اۋدارما تۇپنۇسقا اتاۋىن قوسۋ"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader قوسىمشاسىنان جيناق"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "قوسىمشا رەجىمى"
@@ -1106,6 +1108,7 @@ msgstr "البوم مۇقاباسى"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "تومەن سىرعىتۋ"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ٴسىز قازىر بۇل قوسىمشانى عالامتور شولعىشىندا قولدانىپ جاتىرسىز. دۇكاندا بار جەرگىلىكتى قوسىمشا ارقىلى قولدانۋ ٴتيىمدىرەك. ونى قازىر جۇكتەپ العىڭىز كەلە مە؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "بارلىعىن كورسەتۋ: كەڭەيتىلگەن ىزدەۋ، اككوردتار جانە نوتالار"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "حروماتيكالىق"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "ويناتقىش"
@@ -1304,10 +1312,6 @@ msgstr "فا"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "البوم"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "تىلدى تاڭداۋ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

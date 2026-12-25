@@ -154,10 +154,6 @@ msgstr "Текст"
 msgid "Retry"
 msgstr "Опитай отново"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Добре дошли"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Добави в списък"
 msgid "Reset to defaults"
 msgstr "Възстанови по подразбиране"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Просто слушай поклонението и виж текста"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Език на приложението"
@@ -721,10 +722,6 @@ msgstr "Тунер"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Любими: {fav_added} добавени, {fav_skipped} пропуснати"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Добре дошли в програмата „Водач на поклонение“. На всяка страница в долния край на екрана ще се появява кратко съобщение с помощ. За да видите цялата помощ, докоснете съобщението. За да изключите тези съобщения, отидете на страницата с настройки."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Най-високо оценени"
 msgid "Add in song translations?"
 msgstr "Добави преводи на песните?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Добре дошли в програмата „Водач на поклонение“"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Тунерът изисква браузър с поддръжка на микрофон и аудио."
@@ -821,10 +822,6 @@ msgstr "Включи акордите?"
 msgid "Song Database"
 msgstr "База от данни с песни"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "По-долу можете да изберете езика, на който искате да използвате приложението."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Албуми"
@@ -846,6 +843,10 @@ msgstr "Създай плейлист и добави песен"
 msgid "Email"
 msgstr "Електронна поща"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Филтър"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Включи заглавието на източника на превода"
@@ -855,6 +856,7 @@ msgstr "Включи заглавието на източника на прев�
 msgid "A playlist from Worship Leader"
 msgstr "Плейлист от Worship Leader"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Режим на приложението"
@@ -1106,6 +1108,7 @@ msgstr "Обложка на албума"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Превъртане надолу"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "В момента използвате тази програма в уеб браузър. Много по-лесно е да използвате програма за тази операционна система от магазина.  Искате ли да я изтеглите сега?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Покажи всичко: разширено търсене, акорди и ноти"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматичен"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Плейър"
@@ -1304,10 +1312,6 @@ msgstr "Фа"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Албум"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Избери език"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

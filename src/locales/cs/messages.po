@@ -154,10 +154,6 @@ msgstr "Slova"
 msgid "Retry"
 msgstr "Zkusit znovu"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Vítejte"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Přidat do sestavy"
 msgid "Reset to defaults"
 msgstr "Obnovit výchozí nastavení"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Jen si poslechněte chvály a podívejte se na text"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Jazyk aplikace"
@@ -721,10 +722,6 @@ msgstr "Ladička"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Oblíbené: {fav_added} přidáno, {fav_skipped} přeskočeno"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader). Na každé stránce se ve spodní části obrazovky zobrazí krátká nápověda. Chcete-li zobrazit celou nápovědu, klepněte na zprávu. Chcete-li tyto nápovědy vypnout, přejděte do nastavení."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Nejlépe hodnocené"
 msgid "Add in song translations?"
 msgstr "Přidat překlady písní?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader)"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Ladička vyžaduje prohlížeč s podporou mikrofonu a zvuku."
@@ -821,10 +822,6 @@ msgstr "Zahrnout akordy?"
 msgid "Song Database"
 msgstr "Databáze písní"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Zde si můžete vybrat jazyk, ve kterém chcete aplikaci používat."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Alba"
@@ -846,6 +843,10 @@ msgstr "Vytvořit seznam skladeb a přidat píseň"
 msgid "Email"
 msgstr "Email"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Filtr"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Zahrnout název zdrojové písně překladu"
@@ -855,6 +856,7 @@ msgstr "Zahrnout název zdrojové písně překladu"
 msgid "A playlist from Worship Leader"
 msgstr "Seznam skladeb z Worship Leader"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Režim aplikace"
@@ -1106,6 +1108,7 @@ msgstr "Obal alba"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Posunout dolů"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Aktuálně používáte tuto aplikaci ve webovém prohlížeči. Používání nativní aplikace dostupné v obchodě je mnohem jednodušší. Chcete si ji nyní stáhnout?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Zobrazit vše: pokročilé hledání, akordy a notový zápis"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Chromatická"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Přehrávač"
@@ -1304,10 +1312,6 @@ msgstr "Fa"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Album"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Vyberte jazyk"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

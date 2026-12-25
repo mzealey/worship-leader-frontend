@@ -154,10 +154,6 @@ msgstr "Үг"
 msgid "Retry"
 msgstr "Дахин оролдох"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Тавтай морилно уу"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Багцад нэмэх"
 msgid "Reset to defaults"
 msgstr "Өгөгдмөл утгад буцаах"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Зөвхөн магтаалыг сонсож, үгийг хараарай"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Аппын хэл"
@@ -721,10 +722,6 @@ msgstr "Хөглүүр"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Дуртай: {fav_added} нэмэгдсэн, {fav_skipped} алгасагдсан"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Worship Leader-т тавтай морил. Хуудас болгоны доод талд тусламж мэдээлэл гарч ирэх ба мэдээлэл дээр дарж бүтнээр харж болно. Мэдээлэл хэсгийг хаах бол тохиргоо хэсэгт орж унтраана уу."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Өндөр үнэлгээтэй"
 msgid "Add in song translations?"
 msgstr "Дууны орчуулгууд нэмэх үү?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Worship Leader-т тавтай морил"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Хөглүүрт микрофон болон дууны дэмжлэгтэй хөтөч шаардлагатай."
@@ -821,10 +822,6 @@ msgstr "Аккорд оруулах уу?"
 msgid "Song Database"
 msgstr "Дууны өгөгдлийн сан"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Доор та аппыг ашиглах хэлээ сонгож болно."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Цомгууд"
@@ -846,6 +843,10 @@ msgstr "Тоглуулах жагсаалт үүсгэж, дуу нэмэх"
 msgid "Email"
 msgstr "Цахим хаяг"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Шүүлтүүр"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Орчуулгын эх дууны нэрийг оруулах"
@@ -855,6 +856,7 @@ msgstr "Орчуулгын эх дууны нэрийг оруулах"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader-ийн тоглуулах жагсаалт"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Аппын горим"
@@ -1106,6 +1108,7 @@ msgstr "Цомгийн зураг"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Доош гүйлгэх"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Та одоогоор энэ аппыг вэб хөтчөөр ашиглаж байна. Дэлгүүрээс татаж авах боломжтой натив аппыг ашиглах нь хамаагүй хялбар. Одоо татах уу?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Бүгдийг харуулах: нарийн хайлт, аккорд, хөгжмийн нот"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматик"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Тоглуулагч"
@@ -1304,10 +1312,6 @@ msgstr "Фа"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Цомог"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Хэл сонгох"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

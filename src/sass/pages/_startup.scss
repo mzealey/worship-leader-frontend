@@ -33,11 +33,11 @@
     }
 }
 
-.centered-column-page {
+.firsttime-welcome-page {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: stretch;
+    text-align: start;
     gap: 20px;
     margin-top: 24px;
     padding: 28px 24px;
@@ -47,6 +47,7 @@
     box-shadow: 0 2px 12px -6px rgba(15, 23, 42, 0.14);
 
     p {
+        margin: 0;
         color: var(--mui-palette-text-secondary);
         line-height: 1.6;
     }
@@ -54,6 +55,96 @@
     .MuiButton-root {
         min-height: 46px;
         border-radius: 14px;
+    }
+
+    .firsttime-welcome-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .firsttime-welcome-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--mui-palette-text-secondary);
+        letter-spacing: 0.01em;
+    }
+
+    .firsttime-welcome-mode.MuiToggleButtonGroup-root {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .firsttime-welcome-mode .MuiToggleButton-root {
+        flex: 1 1 200px;
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid transparent !important;
+        border-radius: 12px !important;
+        margin: 0 !important;
+        background-color: var(--mui-palette-background-grey);
+        color: var(--mui-palette-text-primary);
+        font-size: 0.9375rem;
+        font-weight: 550;
+        line-height: 1.25;
+        text-align: center;
+        text-transform: none;
+        transition:
+            background-color var(--app-transition-fast),
+            color var(--app-transition-fast),
+            border-color var(--app-transition-fast),
+            box-shadow var(--app-transition-fast);
+
+        &:hover {
+            background-color: var(--mui-palette-border-main);
+        }
+
+        &.Mui-selected,
+        &.Mui-selected:hover {
+            background-color: var(--mui-palette-primary-main);
+            border-color: var(--mui-palette-primary-main);
+            color: var(--mui-palette-primary-contrastText);
+            font-weight: 650;
+            box-shadow: 0 3px 10px -2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.5);
+        }
+
+        &.Mui-selected .firsttime-welcome-mode-detail {
+            color: inherit;
+            opacity: 0.85;
+        }
+    }
+
+    .firsttime-welcome-mode-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .firsttime-welcome-mode-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.9375rem;
+        line-height: 1.3;
+        font-weight: 600;
+    }
+
+    .firsttime-welcome-mode-icon {
+        font-size: 18px;
+        flex: 0 0 auto;
+    }
+
+    .firsttime-welcome-mode-detail {
+        color: var(--mui-palette-text-secondary);
+        font-size: 0.8125rem;
+        line-height: 1.35;
+        font-weight: 450;
     }
 }
 
@@ -63,6 +154,11 @@
     flex-direction: column;
     align-items: center;
     background-color: var(--mui-palette-background-default);
+
+    .thin-page {
+        width: 100%;
+        max-width: 800px;
+    }
 
     .db-langs-page-content {
         flex-grow: 1;
@@ -88,7 +184,7 @@
 
         .MuiButton-root {
             display: flex;
-            max-width: 608px;
+            max-width: 768px;
             margin: 0 auto;
             min-height: 48px;
             border-radius: 14px;
@@ -190,23 +286,25 @@
         color: var(--mui-palette-text-secondary);
         font-variant-numeric: tabular-nums;
     }
+}
 
-    .db-langs-loading {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 50vh;
-        flex-grow: 1;
-    }
+.db-langs-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 50vh;
+    flex-grow: 1;
+}
 
-    .db-langs-error {
-        padding: 16px;
-        text-align: center;
+.db-langs-error {
+    width: 100%;
+    padding: 16px;
+    text-align: center;
 
-        .MuiAlert-root {
-            margin-bottom: 16px;
-            text-align: left;
-        }
+    .MuiAlert-root {
+        margin-bottom: 16px;
+        text-align: left;
     }
 }
 

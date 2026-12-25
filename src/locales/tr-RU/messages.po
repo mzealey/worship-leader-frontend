@@ -154,10 +154,6 @@ msgstr "Сьозлер"
 msgid "Retry"
 msgstr "Текрар Дене"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "Хош Гелдиниз"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "Листейе Екле"
 msgid "Reset to defaults"
 msgstr "Варсайъланларга сфърла"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "Садже тапънмайы динле ве сьозлери гьор"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "Уйгулама Дили"
@@ -721,10 +722,6 @@ msgstr "Акорт алети"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Фаворилер: {fav_added} екленди, {fav_skipped} атландъ"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Тапънма ЬОндери ситемизе Хош гелдиниз.  Сайфаларън алтънда къса бир ярдъм месажъ булунмакта. Там месажъ гьормек ичин месаж иконуна докунун. Бу месажъ капатмак ичин Аярлар сайфасъна гидиниз."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "Ен Юксек Пуанлъ илахилер"
 msgid "Add in song translations?"
 msgstr "Чевирилери дахил ет?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "Тапънма ЬОндери ситемизе Хош гелдиниз!"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Акорт алети ичин микрофон ве сес дестекли бир тарайъджъ герекир."
@@ -821,10 +822,6 @@ msgstr "Акорлар дахил ет?"
 msgid "Song Database"
 msgstr "Илахи Веритабанъ"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "Истерсениз, ашаъда уйгуламанън дилини деиштиребилирсиниз."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "Албюмлер"
@@ -846,6 +843,10 @@ msgstr "Листе олуштур ве Илахийи екле"
 msgid "Email"
 msgstr "Е-поста"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "Филтрле"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "Орижинал илахи башлък дахил ет"
@@ -855,6 +856,7 @@ msgstr "Орижинал илахи башлък дахил ет"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader тарафъндан ьонерилен бир листе"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "Уйгулама моду"
@@ -1106,6 +1108,7 @@ msgstr "Албюм гапағы"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "Ашағы кайдыр"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Бу уйгуламайъ шу анда веб тарайъджъсънда кулланъйорсунуз. Магъазадан темин едилебилен ерли уйгуламайъ кулланмак чок даха колайдър. Буну шимди индирмек истер мисиниз?"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "Һер шейи гьостер: гелишмиш арама, акорлар ве ноталар"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Кроматик"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "Ойнатъджъ"
@@ -1304,10 +1312,6 @@ msgstr "Фа"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "Албюм"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "Дил Сечиниз"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

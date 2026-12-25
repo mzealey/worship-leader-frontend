@@ -154,10 +154,6 @@ msgstr "كلمات"
 msgid "Retry"
 msgstr "إعادة محاولة"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome"
-msgstr "أهلا بكم"
-
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Youtube"
@@ -287,6 +283,11 @@ msgstr "أضف إلى المجموعة"
 msgid "Reset to defaults"
 msgstr "إعادة التعيين إلى الإعدادات الافتراضية"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Just listen to worship and see the lyrics"
+msgstr "استمع فقط للترانيم وشاهد الكلمات"
+
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App language"
 msgstr "لغة التطبيق"
@@ -721,10 +722,6 @@ msgstr "الموالف"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "المفضلات: {fav_added} مضافة، {fav_skipped} متجاوزة"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "مرحباً بك في Worship Leader. ستظهر في كل صفحة رسالة مساعدة قصيرة في أسفل شاشتك. لمشاهدة المساعدة الكاملة، المس الرسالة. لإيقاف هذه الرسائل، انتقل إلى صفحة الإعدادات."
-
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -783,6 +780,10 @@ msgstr "الأعلى تقييماً"
 msgid "Add in song translations?"
 msgstr "إضافة ترجمات الترانيم؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader"
+msgstr "مرحباً بك في Worship Leader"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "يحتاج الموالف إلى متصفح يدعم الميكروفون والصوت."
@@ -821,10 +822,6 @@ msgstr "تضمين الكوردات؟"
 msgid "Song Database"
 msgstr "قاعدة بيانات الترانيم"
 
-#: src/page/firsttime-welcome.tsx
-msgid "Below, you can choose the language you would like to use the app in."
-msgstr "أدناه، يمكنك اختيار اللغة التي تريد استخدام التطبيق بها."
-
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
 msgstr "ألبومات"
@@ -846,6 +843,10 @@ msgstr "إنشاء قائمة تشغيل وإضافة الترنيمة إليه�
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
+#: src/page/db-langs.tsx
+msgid "Filter"
+msgstr "تصفية"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Translation Source Title"
 msgstr "تضمين عنوان ترنيمة المصدر"
@@ -855,6 +856,7 @@ msgstr "تضمين عنوان ترنيمة المصدر"
 msgid "A playlist from Worship Leader"
 msgstr "قائمة تشغيل من تطبيق قائد التسبيح"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
 msgstr "وضع التطبيق"
@@ -1106,6 +1108,7 @@ msgstr "غلاف الألبوم"
 
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
@@ -1195,10 +1198,15 @@ msgstr "التمرير لأسفل"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "أنت تستخدم هذا التطبيق حالياً في متصفح ويب. من الأسهل بكثير استخدام التطبيق الأصلي المتاح من المتجر. هل تريد تنزيله الآن؟"
 
+#: src/page/firsttime-welcome.tsx
+msgid "Show everything: advanced search, chords and sheet music"
+msgstr "اعرض كل شيء: بحث متقدم، الكوردات والنوتات الموسيقية"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتيكي"
 
+#: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "Player"
 msgstr "المشغل"
@@ -1304,10 +1312,6 @@ msgstr "فا"
 #: src/songbook-viewer.ts
 msgid "Album"
 msgstr "الألبوم"
-
-#: src/page/db-langs.tsx
-msgid "Choose Language"
-msgstr "اختر اللغة"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Stars"

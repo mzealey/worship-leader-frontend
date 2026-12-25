@@ -117,6 +117,12 @@ const DbLanguageSelectorInner = ({
         return bottomLangs.filter((e) => e.unidecoded.includes(deferredFilterText) || selectedLangs.has(e.code));
     }, [bottomLangs, deferredFilterText, selectedLangs]);
 
+    // TODO: The song counts shown here come from the song language index and
+    // currently count all songs. Player mode only exposes songs with good or
+    // professional quality MP3 recordings, so dbmeta (or the language index)
+    // should provide separate Player-mode counts and this selector should show
+    // the counts relevant to the current app mode.
+
     return (
         <div className="db-langs-selector">
             <List dense>
@@ -128,7 +134,7 @@ const DbLanguageSelectorInner = ({
                 <ListSubheader disableSticky>{t`Other languages`}</ListSubheader>
                 <ListItem disablePadding>
                     <TextField
-                        label={t`Choose Language`}
+                        label={t`Filter`}
                         fullWidth
                         type="search"
                         onChange={(e) => {
@@ -164,7 +170,7 @@ function DbLanguageSelector({
         setLoading(true);
         setError(false);
 
-        getDbLangs({ alreadySetup, lang_name })
+        getDbLangs({ alreadySetup, lang_name, ui_lang: appLang })
             .then((langs) => {
                 if (cancelled) return;
                 if (!langs || !langs.length) {
