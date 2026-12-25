@@ -176,6 +176,19 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.settings-page \.settings-theme-group \.MuiToggleButton-root\s*\{[^}]*min-height:\s*48px/);
     });
 
+    it('keeps the set navigation bar floating below the song top bar', () => {
+        const css = compile_scss('src/sass/index.scss');
+        const rule = css.match(/\.songinfo-page > \.set-prev-next\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(rule).toMatch(/position:\s*sticky/);
+        expect(rule).toMatch(/top:\s*68px/);
+        expect(rule).toMatch(/z-index:\s*calc\(var\(--mui-zIndex-appBar\) - 1\)/);
+        expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{\s*\.songinfo-page > \.set-prev-next\s*\{[^}]*top:\s*64px/);
+        expect(css).toMatch(
+            /@media \(min-width: 900px\)\s*\{\s*\.songinfo-page > \.set-prev-next\s*\{[^}]*top:\s*calc\(var\(--app-header-height, 60px\) \+ 68px\)/,
+        );
+    });
+
     it('styles the Legacy theme like the old jQuery Mobile interface', () => {
         const css = compile_scss('src/sass/index.scss');
         expect(css).toMatch(/\[data-theme=legacy\]\s*\{[^}]*--app-font-display:\s*Arial/);

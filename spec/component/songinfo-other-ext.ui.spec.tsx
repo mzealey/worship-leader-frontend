@@ -438,9 +438,9 @@ describe('songinfo-other extended', () => {
             });
             renderWithRouter(<SetPrevNext song_id={1} set_switcher={switcher as any} />);
 
-            await screen.findByText('Previous');
-            expect((screen.getByText('Previous').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
-            expect((screen.getByText('Next').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
+            await screen.findByLabelText('Previous');
+            expect((screen.getByLabelText('Previous').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
+            expect((screen.getByLabelText('Next').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
             expect(screen.getByText(/Set:/).textContent).not.toContain('(');
             await waitFor(() => expect(screen.getByText(/Set:/).textContent).toContain('My Set'));
             expect(getSetTitleMock).toHaveBeenCalledWith(1);
@@ -454,8 +454,8 @@ describe('songinfo-other extended', () => {
             });
             renderWithRouter(<SetPrevNext song_id={1} set_switcher={switcher as any} />);
             await waitFor(() => expect(screen.getByText(/Set:/).textContent).toContain('(3)'));
-            expect((screen.getByText('Previous').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('visible');
-            expect((screen.getByText('Next').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
+            expect((screen.getByLabelText('Previous').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('visible');
+            expect((screen.getByLabelText('Next').closest('.set-prev-next-btn') as HTMLElement).style.visibility).toBe('hidden');
         });
     });
 

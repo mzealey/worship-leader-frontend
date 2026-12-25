@@ -151,7 +151,11 @@ function setupStandardMocks() {
         useCast: vi.fn((selector) => selector({ supported: false, available: false, active: false })),
     }));
     vi.doMock('../../src/component/router-link', () => ({
-        Link: ({ to, children }: any) => <a href={to}>{children}</a>,
+        Link: ({ to, children, ...props }: any) => (
+            <a href={to} {...props}>
+                {children}
+            </a>
+        ),
     }));
     vi.doMock('../../src/component/icons', () => ({
         PresentFullScreen: () => <svg data-testid="icon-present-fullscreen" />,
@@ -310,8 +314,14 @@ describe('SetPrevNext', () => {
 
         renderWithRouter(<SetPrevNext song_id={1} set_switcher={switcher as any} />);
 
-        await screen.findByText('Previous');
-        expect(screen.getByText('Next')).toBeInTheDocument();
+        const prev = await screen.findByLabelText('Previous');
+        const next = screen.getByLabelText('Next');
+        expect(prev).toHaveAttribute('href', '/song/0/1');
+        expect(next).toHaveAttribute('href', '/song/2/1');
+        expect(prev.querySelector('[data-testid="icon-prev"]')).toBeInTheDocument();
+        expect(next.querySelector('[data-testid="icon-next"]')).toBeInTheDocument();
+        expect(screen.queryByText('Previous')).toBeNull();
+        expect(screen.queryByText('Next')).toBeNull();
     });
 });
 

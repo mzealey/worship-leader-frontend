@@ -281,10 +281,10 @@
             display: none;
         }
 
-        .MuiButton-root {
-            min-height: 32px;
-            font-size: 0.8125rem;
-            padding-inline: 12px;
+        .MuiIconButton-root {
+            width: 32px;
+            height: 32px;
+            padding: 6px;
         }
     }
 

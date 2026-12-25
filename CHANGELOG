@@ -1,4 +1,6 @@
 10.2.1 - 22/12/2026
+- Keep the set title bar floating below the song top bar so it stays visible while scrolling
+- Replace the Previous/Next text in the Set navigation bar with standard arrow buttons
 - Use a chord symbol for the Worship Leader mode option in Settings
 - Put Dark mode next to Light mode on the first row of the Settings theme picker
 - Match the startup splash screen colours to the selected app theme instead of only the device colour scheme

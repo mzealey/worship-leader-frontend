@@ -172,9 +172,17 @@ export const SetPrevNext = ({ song_id: _song_id, set_switcher }: { song_id: numb
     return (
         <div className="set-prev-next">
             <div className="set-prev-next-btn" style={{ visibility: set_switcher.can_prev() ? 'visible' : 'hidden' }}>
-                <Button nativeButton={false} component={Link} to={`/song/${set_switcher.move(-1)}/${set_switcher.set_id}`}>
-                    {t`Previous`}
-                </Button>
+                <IconButton
+                    nativeButton={false}
+                    color="primary"
+                    size="small"
+                    component={Link}
+                    to={`/song/${set_switcher.move(-1)}/${set_switcher.set_id}`}
+                    aria-label={t`Previous`}
+                    title={t`Previous`}
+                >
+                    <Icon.Prev />
+                </IconButton>
             </div>
 
             <div className="set-prev-next-title">
@@ -184,9 +192,17 @@ export const SetPrevNext = ({ song_id: _song_id, set_switcher }: { song_id: numb
             </div>
 
             <div className="set-prev-next-btn" style={{ visibility: set_switcher.can_next() ? 'visible' : 'hidden' }}>
-                <Button nativeButton={false} component={Link} to={`/song/${set_switcher.move(1)}/${set_switcher.set_id}`}>
-                    {t`Next`}
-                </Button>
+                <IconButton
+                    nativeButton={false}
+                    color="primary"
+                    size="small"
+                    component={Link}
+                    to={`/song/${set_switcher.move(1)}/${set_switcher.set_id}`}
+                    aria-label={t`Next`}
+                    title={t`Next`}
+                >
+                    <Icon.Next />
+                </IconButton>
             </div>
         </div>
     );
