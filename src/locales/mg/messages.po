@@ -1,0 +1,1403 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-19 17:45+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: mg\n"
+
+#: src/component/song-view-options.tsx
+msgid "Close view options"
+msgstr "Akatona ny safidin'ny jerena"
+
+#: src/component/presenter-view.tsx
+msgid "Next section"
+msgstr "Fizarana manaraka"
+
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A set from Worship Leader"
+msgstr "Andiany avy ao amin'ny Worship Leader"
+
+#: src/page/tuner.tsx
+msgid "Tune up"
+msgstr "Asandrato"
+
+#: src/file-download-utils.ts
+msgid "File successfully downloaded"
+msgstr "Voampidina soa aman-tsara ny rakitra"
+
+#: src/component/presentation-options.tsx
+msgid "Rescan for wireless screens"
+msgstr "Tadiavo indray ny efijery tsy misy tariby"
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Sheet Music"
+msgstr "Partitura"
+
+#: src/page/sharer.tsx
+msgid "Link could not be copied - press Ctrl+C now to copy it"
+msgstr "Tsy afaka nadika ny rohy - tsindrio Ctrl+C izao hanandriana azy"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Scripture References"
+msgstr "Ampidiro ao ny andininy ao amin'ny Baiboly"
+
+#: src/page/tuner.tsx
+msgid "Ukulele"
+msgstr "Ukulele"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, but requires internet connection and is slower"
+msgstr "An-tserasera: Ny fiteny rehetra, saingy mila fifandraisana amin'ny internet ary miadana kokoa"
+
+#: src/page/edit.tsx
+msgid "Format: "
+msgstr "Endrika:"
+
+#: src/page/sharer.tsx
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: src/component/search-filters.tsx
+msgid "Title, Backwards"
+msgstr "Lohateny, mivadika"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll up"
+msgstr "Mikisoa ambony"
+
+#: src/i18n/index.ts
+msgid "Could not change the language - perhaps you are not connected to the internet?"
+msgstr "Tsy afaka nosoloina ny fiteny - angamba tsy tafiditra amin'ny internet ianao?"
+
+#: src/page/settings.tsx
+msgid "Offline: Download language packs for offline usage"
+msgstr "Tsy an-tserasera: Ampidino ny fonosana fiteny mba hampiasaina tsy an-tserasera"
+
+#: src/component/song-view-options.tsx
+msgid "Do side-by-side display of translated songs"
+msgstr "Aseho mifanila ny hira nadika"
+
+#: src/page/settings.tsx
+msgid "Database updated"
+msgstr "Nohavaozina ny angona"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Star"
+msgstr "Kintana"
+
+#: src/page/dialog-set-rename.tsx
+msgid "Rename"
+msgstr "Ovay anarana"
+
+#: src/page/player-songinfo.tsx
+msgid "Favourite recording"
+msgstr "Fandraketana ankafizina"
+
+#: src/file-download-utils.ts
+msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
+msgstr "Mba ahafahana mitendry hira tsy amin'ny internet, azafady ampiasao ny safidy \"Allow access to file URLs\" ao amin'ny fandrindran'ny fanitarana Chrome"
+
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/songinfo.tsx
+msgid "Song not available - connect to internet to try again?"
+msgstr "Tsy misy an'io hira io - mifandraisa amin'ny internet hamerenana indray?"
+
+#: src/component/songinfo-other.tsx
+#: src/component/songxml.tsx
+msgid "Unfortunately, due to copyright reasons this song cannot be displayed"
+msgstr "Indrisy, noho ny zon'ny mpamorona dia tsy azo aseho ity hira ity"
+
+#: src/component/presenter-view.tsx
+msgid "Unblank screen"
+msgstr "Aseho ny efijery"
+
+#: src/songbook-viewer.ts
+msgid "Translation of"
+msgstr "Fandikana ny"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Complete"
+msgstr "Vita ny fampidirana"
+
+#: src/i18n/messages.ts
+msgid "Copyright"
+msgstr "Zon'ny mpamorona"
+
+#: src/i18n/messages.ts
+msgid "Time Signature"
+msgstr "Famaritana metatra"
+
+#: src/component/container.tsx
+msgid "Set List"
+msgstr "Lisitry ny andiany"
+
+#: src/component/song-view-options.tsx
+msgid "Show chord fingering for guitar?"
+msgstr "Aseho ve ny fomba filalaovana akora amin'ny gitara?"
+
+#: src/i18n/messages.ts
+msgid "Words"
+msgstr "Teny"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+#: src/page/db-langs.tsx
+#: src/page/dbload-failed.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Retry"
+msgstr "Andramo indray"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome"
+msgstr "Tongasoa"
+
+#: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
+msgid "Youtube"
+msgstr "YouTube"
+
+#: src/component/songinfo-chords.tsx
+msgid "(Original)"
+msgstr "(Tany am-boalohany)"
+
+#: src/component/copy-button.tsx
+#: src/component/error-boundary.tsx
+msgid "Copied"
+msgstr "Voadika"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll right"
+msgstr "Mikisoa miankavanana"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Added"
+msgstr "Vao nampiana"
+
+#: src/i18n/messages.ts
+msgid "So"
+msgstr "So"
+
+#: src/page/add-to-set.tsx
+#: src/page/dialog-set-create.tsx
+#: src/page/dialog-set-rename.tsx
+msgid "Name"
+msgstr "Anarana"
+
+#: src/page/tuner.tsx
+msgid "In tune"
+msgstr "Mifanaraka amin'ny feo"
+
+#: src/component/song-list.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Key"
+msgstr "Tonony"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
+msgstr "Havaozina ho azy isaky ny 7 andro ny angona rehefa manokatra ny app ianao. Anio no fanavaozana manaraka."
+
+#: src/component/search-filters.tsx
+#: src/page/source-select.tsx
+msgid "Choose Song Books"
+msgstr "Safidio ny boky fihirana"
+
+#: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "How do you want to share this?"
+msgstr "Ahoana no tianao hizarana an'ity?"
+
+#: src/page/settings.tsx
+msgid "Don't allow screen to turn off while using program"
+msgstr "Aza avela hikipy ny efijery rehefa mampiasa ny programa"
+
+#: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
+msgid "Increase font size"
+msgstr "Ampio ny haben'ny soratra"
+
+#: src/component/container.tsx
+msgid "Search"
+msgstr "Hikaroka"
+
+#: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
+msgid "Seek"
+msgstr "Mitadiava"
+
+#: src/component/songinfo-other.tsx
+msgid "Switch Songs"
+msgstr "Ovay ny hira"
+
+#: src/component/player-bar.tsx
+msgid "No song playing"
+msgstr "Tsy misy hira milalao"
+
+#: src/page/tuner.tsx
+msgid "Waiting for microphone permission..."
+msgstr "Miandry ny fahazoan-dalana hampiasa mikrô..."
+
+#: src/component/presenter-view.tsx
+msgid "Zoom in"
+msgstr "Ampio ny zoom"
+
+#: src/component/song-list.tsx
+msgid "No results found"
+msgstr "Tsy misy valiny hita"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Andiany: {added} nampiana, {updated} nohavaozina, {skipped} nodinganina"
+
+#: src/page/settings.tsx
+msgid "Hide lyrics"
+msgstr "Afeno ny tononkira"
+
+#: src/component/error-boundary.tsx
+#: src/component/score.tsx
+msgid "Something went wrong. Please try again, or reload the app if the problem persists."
+msgstr "Nisy tsy nety. Andramo indray azafady, na avereno ny app raha mbola misy ny olana."
+
+#: src/i18n/messages.ts
+msgid "Ti"
+msgstr "Ti"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/songinfo.tsx
+msgid "Print"
+msgstr "Pirinty"
+
+#: src/page/songinfo.tsx
+msgid "Add to Set"
+msgstr "Ampiana amin'ny andiany"
+
+#: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
+msgid "Reset to defaults"
+msgstr "Avereno amin'ny mahazatra"
+
+#: src/page/settings.tsx
+msgid "App language"
+msgstr "Fitenin'ny app"
+
+#: src/page/dialog-set-delete.tsx
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "Delete"
+msgstr "Fafao"
+
+#. placeholder {0}: related_songs.length
+#: src/page/player-songinfo.tsx
+msgid "Show all {0} translations"
+msgstr "Aseho ny fandikana {0} rehetra"
+
+#: src/component/search-filters.tsx
+msgid "Song Number"
+msgstr "Laharan'ny hira"
+
+#: src/component/songinfo-other.tsx
+msgid "Printed from https://worshipleaderapp.com"
+msgstr "Natao pirinty avy amin'ny https://worshipleaderapp.com"
+
+#: src/component/search-filters.tsx
+msgid "All Languages"
+msgstr "Ny fiteny rehetra"
+
+#: src/component/songinfo-other.tsx
+#: src/page/album_select.tsx
+#: src/page/copy.tsx
+#: src/page/dialog-set-create.tsx
+#: src/page/dialog-set-delete.tsx
+#: src/page/dialog-set-rename.tsx
+#: src/page/dialog-set-share.tsx
+#: src/page/edit.tsx
+#: src/page/sharer.tsx
+msgid "Cancel"
+msgstr "Hanafoana"
+
+#: src/i18n/messages.ts
+msgid "Re"
+msgstr "Re"
+
+#: src/component/search-filters.tsx
+msgid "Most Popular"
+msgstr "Malaza indrindra"
+
+#: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
+#: src/component/presentation-preview.tsx
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Previous"
+msgstr "Teo aloha"
+
+#: src/page/sharer.tsx
+msgid "Facebook"
+msgstr "Facebook"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Capo and Key"
+msgstr "Ampidiro ao ny Capo sy ny tonony"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Show all {count} translations"
+msgstr "Aseho ny fandikana {count} rehetra"
+
+#: src/component/delayed-db-input.tsx
+#: src/component/search-filters.tsx
+msgid "Clear text"
+msgstr "Fafao ny soratra"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Playlists and Favourites"
+msgstr "Avadika ho rakitra ny lisitra hira sy ny ankafizina"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next automatic update will be in {days} days"
+msgstr "Havaozina ho azy isaky ny 7 andro ny angona rehefa manokatra ny app ianao. Ho afaka {days} andro no fanavaozana manaraka ho azy."
+
+#: src/component/songinfo-chords.tsx
+#: src/page/page-print-songbook.tsx
+msgid "None"
+msgstr "Tsy misy"
+
+#: src/page/sharer.tsx
+msgid "Link copied"
+msgstr "Nadika ny rohy"
+
+#: src/component/search-filters.tsx
+msgid "Favourites Only"
+msgstr "Ny ankafizina ihany"
+
+#: src/page/tuner.tsx
+msgid "Pause tuner"
+msgstr "Ajanony ny mpandrefy feo"
+
+#: src/songbook-viewer.ts
+msgid "Index"
+msgstr "Lisitra"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Ampidiro na tarito ary ario eto ny rakitra. Tsy hamafana ny lisitra hira sy ny ankafizina efa misy; havaozina ireo lisitra mitovy ID raha vaovao kokoa ny kopia nafindrana."
+
+#: src/page/copy.tsx
+#: src/page/edit.tsx
+msgid "Lyrics and Chords"
+msgstr "Tononkira sy akora"
+
+#: src/component/songinfo-other.tsx
+#: src/page/set-view.tsx
+msgid "Present"
+msgstr "Asehoy"
+
+#: src/page/tuner.tsx
+msgid "Bass"
+msgstr "Bass"
+
+#: src/page/set-view.tsx
+msgid "Sort"
+msgstr "Mandahatra"
+
+#: src/component/container.tsx
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Submit New Song"
+msgstr "Alefaso ny hira vaovao"
+
+#: src/page/settings.tsx
+msgid "Theme"
+msgstr "Endrika"
+
+#: src/component/song-view-options.tsx
+msgid "Show all chord fingerings at the top?"
+msgstr "Aseho eo ambony ve ny akora rehetra?"
+
+#: src/page/page-print-songbook.tsx
+msgid "Language to use for text in the songbook"
+msgstr "Fiteny ampiasaina amin'ny soratra ao amin'ny boky fihirana"
+
+#: src/component/container.tsx
+#: src/page/set-list.tsx
+msgid "Playlists"
+msgstr "Lisitra hira"
+
+#: src/component/presenter-view.tsx
+msgid "Zoom out"
+msgstr "Ahena ny zoom"
+
+#: src/page/songinfo.tsx
+msgid "View Options"
+msgstr "Safidin'ny jerena"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
+msgstr "Lisitra hira: {added} nampiana, {updated} nohavaozina, {skipped} nodinganina"
+
+#: src/page/page-print-songbook.tsx
+msgid "Paper Size"
+msgstr "Haben'ny taratasy"
+
+#: src/page/settings.tsx
+msgid "Presentation"
+msgstr "Fampisehoana"
+
+#: src/component/presenter-view.tsx
+msgid "Previous section"
+msgstr "Fizarana teo aloha"
+
+#: src/page/page-print-songbook.tsx
+#: src/songbook-viewer.ts
+msgid "Include Index of Translation Source Songs"
+msgstr "Ampidiro ao ny lisitry ny hira loharano nadika"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Viewed By Me"
+msgstr "Izay nojerako farany"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not export data"
+msgstr "Tsy afaka namoaka angona"
+
+#: src/page/tuner.tsx
+msgid "Reference pitch"
+msgstr "Feo fanondro"
+
+#: src/page/native-prompter.tsx
+msgid "Native App Available"
+msgstr "Misy app native"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll left"
+msgstr "Mikisoa miankavia"
+
+#: src/page/add-to-set.tsx
+msgid "Add Song to Playlist"
+msgstr "Ampiana amin'ny lisitra hira ny hira"
+
+#: src/component/presenter-view.tsx
+msgid "Exit presentation"
+msgstr "Mivoaha amin'ny fampisehoana"
+
+#: src/component/search-filters.tsx
+msgid "Most Viewed By Me"
+msgstr "Izay nojerako indrindra"
+
+#: src/page/settings.tsx
+msgid "Languages"
+msgstr "Fiteny"
+
+#: src/page/edit.tsx
+msgid "Song Title"
+msgstr "Lohatenin'ny hira"
+
+#: src/component/songinfo-other.tsx
+#: src/i18n/messages.ts
+msgid "Music"
+msgstr "Mozika"
+
+#: src/component/player-bar.tsx
+#: src/page/set-view.tsx
+msgid "Shuffle"
+msgstr "Fifangaroana kisendrasendra"
+
+#: src/page/set-list.tsx
+msgid "Sets"
+msgstr "Andiany"
+
+#: src/page/dialog-set-share.tsx
+msgid "Do you want to share a copy of the set, or a live set which only you can make changes to and will automatically update for everyone when you make changes (if connected to the internet)?"
+msgstr "Te-hizara kopia amin'ny andiany ve ianao, sa andiany mivantana izay ianao ihany no afaka manova ary havaozina ho an'ny rehetra avy hatrany rehefa manova ianao (raha tafiditra amin'ny internet)?"
+
+#: src/page/tuner.tsx
+msgid "Could not start the microphone. Please try again."
+msgstr "Tsy afaka nanomboka ny mikrô. Andramo indray azafady."
+
+#: src/component/song-actions.tsx
+msgid "Add to playlist"
+msgstr "Ampiana amin'ny lisitra hira"
+
+#: src/i18n/messages.ts
+msgid "Mi"
+msgstr "Mi"
+
+#: src/component/copy-button.tsx
+msgid "Copy"
+msgstr "Adikao"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Index of Song Keys"
+msgstr "Ampidiro ao ny lisitry ny tonon'ny hira"
+
+#: src/page/edit.tsx
+#: src/page/songinfo.tsx
+msgid "Correct Song"
+msgstr "Hanitsy ny hira"
+
+#: src/page/db-langs.tsx
+msgid "Update Song Languages"
+msgstr "Havaozina ny fitenin'ny hira"
+
+#: src/component/container.tsx
+msgid "Main navigation"
+msgstr "Fifindrana lehibe"
+
+#: src/component/chordpopup.tsx
+#: src/component/player-bar.tsx
+#: src/component/presentation-preview.tsx
+#: src/component/song-list.tsx
+#: src/component/songinfo-other.tsx
+msgid "Next"
+msgstr "Manaraka"
+
+#: src/page/dialog-set-create.tsx
+msgid "Create"
+msgstr "Mamorona"
+
+#: src/i18n/messages.ts
+msgid "Words and Music"
+msgstr "Teny sy mozika"
+
+#: src/page/edit.tsx
+msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+msgstr "Azafady ahitsio etsy ambany ny hira, na ampidiro ny hira nosoratanao ary tsindrio ny bokotra 'Alefa'. Raha manana MP3 ianao dia alefaso amin'ny mailaka <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
+
+#: src/component/container.tsx
+msgid "Home"
+msgstr "Fandraisana"
+
+#: src/page/settings.tsx
+msgid "App information"
+msgstr "Fampahalalana momba ny app"
+
+#: src/page/add-to-set.tsx
+msgid "Add Song to Set"
+msgstr "Ampiana amin'ny andiany ny hira"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Copy"
+msgstr "Zarao kopia"
+
+#: src/page/set-view.tsx
+msgid "Live Set"
+msgstr "Andiany mivantana"
+
+#: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
+#: src/component/score.tsx
+#: src/page/player-songinfo.tsx
+msgid "Pause"
+msgstr "Ajanony"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
+#: src/page/songinfo.tsx
+msgid "Back"
+msgstr "Miverina"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this playlist?"
+msgstr "Tena te-hamafa ity lisitra hira ity ve ianao?"
+
+#: src/page/set-list.tsx
+msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
+msgstr "Mbola tsy manana andiany ianao, safidio ny hira ary tsindrio 'Ampiana amin'ny andiany' hamoronana iray"
+
+#: src/component/song-view-options.tsx
+#: src/page/settings.tsx
+msgid "View options"
+msgstr "Safidin'ny jerena"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Track"
+msgstr "Lalam-peo"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Playlist"
+msgstr "Ovay anarana ny lisitra hira"
+
+#: src/page/page-print-songbook.tsx
+msgid "Columns"
+msgstr "Tsanganana"
+
+#: src/page/settings.tsx
+msgid "Contact"
+msgstr "Fifandraisana"
+
+#: src/page/settings.tsx
+msgid "Default on device mode"
+msgstr "Mahazatra araka ny fitaovana"
+
+#: src/page/settings.tsx
+msgid "Hide top button text to make titles wider"
+msgstr "Afeno ny soratry ny bokotra ambony mba hidadasika ny lohateny"
+
+#: src/page/set-list.tsx
+msgid "You don't have any playlists yet. Add songs from a song page to create one."
+msgstr "Mbola tsy manana lisitra hira ianao. Ampio hira avy amin'ny pejin'ny hira hamoronana iray."
+
+#: src/page/dialog-set-import-export.tsx
+#: src/page/set-list.tsx
+#: src/page/settings.tsx
+msgid "Import/Export"
+msgstr "Fampidirana/Famoahana"
+
+#: src/i18n/messages.ts
+msgid "Translator"
+msgstr "Mpandika"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Print Songbook"
+msgstr "Pirinty ny boky fihirana"
+
+#: src/page/tuner.tsx
+msgid "Tune down"
+msgstr "Ampidino"
+
+#: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
+msgid "Increase chord font size"
+msgstr "Ampio ny haben'ny soratr'akora"
+
+#: src/page/settings.tsx
+msgid "Database"
+msgstr "Angona"
+
+#: src/component/presenter-view.tsx
+msgid "Blank screen"
+msgstr "Efijery tsy misy soratra"
+
+#: src/page/tuner.tsx
+msgid "Violin"
+msgstr "Violon"
+
+#: src/component/songinfo-sidebar.tsx
+#: src/page/player-songinfo.tsx
+msgid "Translations"
+msgstr "Fandikana"
+
+#: src/component/search-filters.tsx
+msgid "Sort Order: Default"
+msgstr "Fandaharam-pahazoana: mahazatra"
+
+#: src/page/tuner.tsx
+msgid "{cents_text} cents"
+msgstr "{cents_text} cents"
+
+#: src/page/dialog-set-create.tsx
+#: src/page/set-list.tsx
+msgid "New Playlist"
+msgstr "Lisitra hira vaovao"
+
+#: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
+msgid "Decrease chord font size"
+msgstr "Ahena ny haben'ny soratr'akora"
+
+#: src/page/settings.tsx
+msgid "Show key, time signature and tempo in song list"
+msgstr "Aseho ny tonony, ny famaritana metatra ary ny tempo ao amin'ny lisitry ny hira"
+
+#: src/component/container.tsx
+#: src/page/tuner.tsx
+msgid "Tuner"
+msgstr "Mpandrefy feo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
+msgstr "Ankafizina: {fav_added} nampiana, {fav_skipped} nodinganina"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
+msgstr "Tongasoa eto amin'ny Worship Leader. Isaky ny pejy dia hisy hafatra fanampiana fohy eo amin'ny farany ambany amin'ny efijery. Raha te-hijery ny fanampiana feno dia kitiho ilay hafatra. Raha te-hampitsahatra ireo hafatra ireo dia mandehana any amin'ny pejy fandrindrana."
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Year written"
+msgstr "Taona nanoratana"
+
+#: src/page/tuner.tsx
+msgid "Decrease reference pitch"
+msgstr "Ahena ny feo fanondro"
+
+#: src/page/set-view.tsx
+msgid "Playlist"
+msgstr "Lisitra hira"
+
+#: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
+msgid "Chord font size"
+msgstr "Haben'ny soratr'akora"
+
+#: src/page/album_select.tsx
+msgid "Search albums"
+msgstr "Hikaroka rakitsary"
+
+#: src/page/settings.tsx
+msgid "App"
+msgstr "App"
+
+#: src/component/songinfo-other.tsx
+msgid "Choose presentation device"
+msgstr "Safidio ny fitaovana hanaovana ny fampisehoana"
+
+#: src/component/spinner.tsx
+msgid "Initializing..."
+msgstr "Manomboka..."
+
+#: src/component/presentation-options.tsx
+msgid "Presentation chord colour"
+msgstr "Lokon'ny akora amin'ny fampisehoana"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets and favourites as a file which can be imported on another device."
+msgstr "Ampidino ho rakitra ny andiany sy ankafizina rehetra mba hampidirina amin'ny fitaovana hafa."
+
+#: src/component/search-filters.tsx
+msgid "Title"
+msgstr "Lohateny"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists and favourites as a file which can be imported on another device."
+msgstr "Ampidino ho rakitra ny lisitra hira sy ankafizina rehetra mba hampidirina amin'ny fitaovana hafa."
+
+#: src/component/search-filters.tsx
+msgid "Highest Rated"
+msgstr "Fankasitrahana ambony indrindra"
+
+#: src/page/page-print-songbook.tsx
+msgid "Add in song translations?"
+msgstr "Ampidiro ao ny fandikana ny hira?"
+
+#: src/page/tuner.tsx
+msgid "The tuner needs a browser with microphone and audio support."
+msgstr "Mila navigateur manohana mikrô sy feo ny mpandrefy feo."
+
+#: src/i18n/messages.ts
+msgid "Arranged By"
+msgstr "Nandrafitra"
+
+#: src/component/songinfo-chords.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/songbook-viewer.ts
+msgid "Capo"
+msgstr "Capo"
+
+#: src/component/file-download.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Download"
+msgstr "Ampidino"
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-chords.tsx
+msgid "Select Key"
+msgstr "Safidio ny tonony"
+
+#: src/component/songinfo-other.tsx
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+msgid "Set"
+msgstr "Andiany"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Chords?"
+msgstr "Ampidiro ao ny akora?"
+
+#: src/page/settings.tsx
+msgid "Song Database"
+msgstr "Angona hira"
+
+#: src/page/firsttime-welcome.tsx
+msgid "Below, you can choose the language you would like to use the app in."
+msgstr "Etsy ambany dia azonao safidiana ny fiteny ampiasainao amin'ny app."
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Albums"
+msgstr "Rakitsary"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Albums"
+msgstr "Ampidiro ao ny rakitsary"
+
+#: src/component/songinfo-other.tsx
+#: src/page/player-songinfo.tsx
+msgid "Song"
+msgstr "Hira"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to playlist"
+msgstr "Mamorona sy manampy hira amin'ny lisitra hira"
+
+#: src/page/sharer.tsx
+msgid "Email"
+msgstr "Mailaka"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Translation Source Title"
+msgstr "Ampidiro ao ny lohatenin'ny loharano nadika"
+
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+msgid "A playlist from Worship Leader"
+msgstr "Lisitra hira avy ao amin'ny Worship Leader"
+
+#: src/page/settings.tsx
+msgid "App mode"
+msgstr "Fomba app"
+
+#: src/page/tuner.tsx
+msgid "Resume tuner"
+msgstr "Tohizo ny mpandrefy feo"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Playlist?"
+msgstr "Hamafana ny lisitra hira?"
+
+#: src/page/page-print-songbook.tsx
+#: src/page/set-view.tsx
+#: src/page/settings.tsx
+msgid "Database update failed, please check your internet connection"
+msgstr "Tsy nahomby ny fanavaozana ny angona, azafady jereo ny fifandraisana amin'ny internet"
+
+#: src/component/spinner.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Updating the database..."
+msgstr "Manavao ny angona..."
+
+#: src/page/db-langs.tsx
+msgid "Other languages"
+msgstr "Fiteny hafa"
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/page/tag_select.tsx
+msgid "Tags"
+msgstr "Marika"
+
+#: src/component/presentation-options.tsx
+msgid "Position"
+msgstr "Toerana"
+
+#: src/component/song-view-options.tsx
+#: src/page/page-print-songbook.tsx
+msgid "Decrease font size"
+msgstr "Ahena ny haben'ny soratra"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Instrumental Recordings"
+msgstr "Fandraketana instrumentaly"
+
+#: src/page/tuner.tsx
+msgid "Play a single note"
+msgstr "Alefa feo iray"
+
+#: src/page/dialog-set-rename.tsx
+#: src/page/set-list.tsx
+msgid "Rename Set"
+msgstr "Ovay anarana ny andiany"
+
+#: src/component/songinfo-other.tsx
+msgid "Refresh Song"
+msgstr "Havaozina ny hira"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include song IDs"
+msgstr "Ampidiro ao ny ID-n'ny hira"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this playlist. Can't add a second time."
+msgstr "Efa ao anatin'ity lisitra hira ity ity hira ity. Tsy azo ampiana faharoa."
+
+#: src/file-download-utils.ts
+msgid "There was an error downloading this file"
+msgstr "Nisy fahadisoana tamin'ny fampidinana io rakitra io"
+
+#: src/page/db-langs.tsx
+msgid "Top languages in your area"
+msgstr "Fiteny be mpampiasa indrindra ao amin'ny faritra misy anao"
+
+#: src/page/copy.tsx
+#: src/page/songinfo.tsx
+msgid "Copy Song"
+msgstr "Adikao ny hira"
+
+#: src/page/page-print-songbook.tsx
+msgid "Font size"
+msgstr "Haben'ny soratra"
+
+#: src/page/edit.tsx
+msgid "Upload Song"
+msgstr "Alefaso ny hira"
+
+#: src/page/db-langs.tsx
+msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
+msgstr "Nisy fahadisoana tamin'ny fampidinana na fametrahana ny angona hira. Mety tsy ampy toerana ny fitaovanao na misy olana amin'ny internet. Azafady jereo ary andramo indray."
+
+#: src/page/tuner.tsx
+msgid "No microphone was found on this device."
+msgstr "Tsy misy mikrô hita amin'ity fitaovana ity."
+
+#: src/component/error-boundary.tsx
+msgid "Copy Error Details"
+msgstr "Adikao ny antsipirian'ny fahadisoana"
+
+#: src/component/search-filters.tsx
+msgid "Not a translation"
+msgstr "Tsy fandikana"
+
+#: src/page/tuner.tsx
+msgid "Hold your instrument close to the microphone and pluck one string at a time. For the best results, keep the room quiet."
+msgstr "Ataovy akaiky ny mikrô ny zavamanenonao ary tendreo tsirairay ny tady. Ho vokatra tsara dia ataovy mangina ny efitrano."
+
+#: src/page/page-print-songbook.tsx
+msgid "No songs currently in book. Please drag a song from the list into this area to add."
+msgstr "Tsy misy hira ao amin'ny boky amin'izao. Azafady tarito avy amin'ny lisitra ary ario eto ity faritra ity hanampiana azy."
+
+#: src/component/song-view-options.tsx
+msgid "Chords in Solfège (do re mi)?"
+msgstr "Akora amin'ny Solfège (do re mi)?"
+
+#: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/songinfo.tsx
+msgid "A song from Worship Leader"
+msgstr "Hira avy ao amin'ny Worship Leader"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Ampidiro na tarito ary ario eto ny rakitra. Tsy hamafana ny andiany sy ankafizina efa misy; havaozina ireo andiany mitovy ID raha vaovao kokoa ny kopia nafindrana."
+
+#: src/component/song-view-options.tsx
+msgid "Chords in German/Russian notation (H instead of B)?"
+msgstr "Akora amin'ny fanoratana alemana/rosiana (H fa tsy B)?"
+
+#: src/component/song-view-options.tsx
+msgid "Display Chords?"
+msgstr "Aseho ve ny akora?"
+
+#: src/page/settings.tsx
+msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
+msgstr "Havaozina ho azy isaky ny 7 andro ny angona rehefa manokatra ny app ianao. Rahampitso no fanavaozana manaraka."
+
+#: src/component/songinfo-other.tsx
+msgid "Show Lyrics and Chords"
+msgstr "Aseho ny tononkira sy ny akora"
+
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
+#: src/component/youtube-player.tsx
+msgid "Videos"
+msgstr "Horonantsary"
+
+#: src/page/db-langs.tsx
+msgid "Successfully downloaded and installed your song databases"
+msgstr "Voampidina sy napetraka soa aman-tsara ny angona hiranao"
+
+#: src/page/songinfo.tsx
+msgid "Hide Sidebar"
+msgstr "Afeno ny sisiny"
+
+#: src/page/settings.tsx
+msgid "Light mode"
+msgstr "Fomba mazava"
+
+#: src/page/songinfo.tsx
+msgid "Show Sidebar"
+msgstr "Aseho ny sisiny"
+
+#: src/songbook-viewer.ts
+msgid "ID"
+msgstr "ID"
+
+#: src/component/presentation-options.tsx
+msgid "Middle"
+msgstr "Afovoany"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Do you really want to delete this set?"
+msgstr "Tena te-hamafa ity andiany ity ve ianao?"
+
+#: src/component/search-filters.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Song Recordings"
+msgstr "Fandraketana hira"
+
+#: src/page/album_select.tsx
+msgid "Choose Album"
+msgstr "Safidio ny rakitsary"
+
+#: src/page/dialog-set-delete.tsx
+msgid "Delete Set?"
+msgstr "Hamafana ny andiany?"
+
+#: src/component/error-boundary.tsx
+msgid "Reload App"
+msgstr "Avereno ny app"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Playlists and Favourites"
+msgstr "Ampidiro ny lisitra hira sy ny ankafizina"
+
+#: src/page/sharer.tsx
+msgid "VK"
+msgstr "VK"
+
+#: src/component/presentation-options.tsx
+msgid "Show verses separately"
+msgstr "Aseho mitokana ny andininy"
+
+#: src/page/edit.tsx
+msgid "Your Email Address"
+msgstr "Adiresy mailakao"
+
+#: src/component/audio-player.tsx
+#: src/component/player-bar.tsx
+#: src/component/score.tsx
+#: src/component/song-list.tsx
+#: src/page/player-songinfo.tsx
+#: src/page/set-view.tsx
+msgid "Play"
+msgstr "Alefa"
+
+#: src/page/sharer.tsx
+msgid "SMS"
+msgstr "SMS"
+
+#: src/component/song-list.tsx
+#: src/i18n/messages.ts
+msgid "Tempo"
+msgstr "Tempo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Could not import data - check that the file is a valid export"
+msgstr "Tsy afaka nampiditra angona - jereo raha rakitra fanondranana ara-dalàna ilay rakitra"
+
+#: src/component/container.tsx
+msgid "Song list"
+msgstr "Lisitry ny hira"
+
+#: src/page/edit.tsx
+msgid "Opensong"
+msgstr "OpenSong"
+
+#: src/component/presenter-view.tsx
+#: src/page/songinfo.tsx
+msgid "Presentation Options"
+msgstr "Safidin'ny fampisehoana"
+
+#: src/page/player-songinfo.tsx
+msgid "Album art"
+msgstr "Sary rakitsary"
+
+#: src/component/top-bar.tsx
+#: src/page/settings.tsx
+#: src/page/sharer.tsx
+msgid "Worship Leader"
+msgstr "Worship Leader"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "My Favourite"
+msgstr "Ankafiziko"
+
+#: src/component/container.tsx
+#: src/page/settings.tsx
+msgid "Settings"
+msgstr "Fandrindrana"
+
+#: src/component/songxml.tsx
+msgid "No Lyrics"
+msgstr "Tsy misy tononkira"
+
+#: src/i18n/messages.ts
+msgid "Do"
+msgstr "Do"
+
+#: src/page/add-to-set.tsx
+msgid "This song is already in this set. Can't add a second time."
+msgstr "Efa ao anatin'ity andiany ity ity hira ity. Tsy azo ampiana faharoa."
+
+#: src/page/tuner.tsx
+msgid "The microphone is already in use by another app."
+msgstr "Efa ampiasain'ny app hafa ny mikrô."
+
+#: src/page/dbload-failed.tsx
+msgid "Connection Error"
+msgstr "Fahadisoana fifandraisana"
+
+#: src/component/songinfo-other.tsx
+msgid "Second monitor or wireless screen"
+msgstr "Efijery faharoa na efijery tsy misy tariby"
+
+#: src/page/dbload-failed.tsx
+msgid "Error fetching initialization data. Please turn your internet connection on and click 'Retry' below."
+msgstr "Fahadisoana tamin'ny fakana ny angona fanombohana. Azafady ampio ny fifandraisana amin'ny internet ary tsindrio 'Andramo indray' etsy ambany."
+
+#: src/page/player-songinfo.tsx
+msgid "No song selected"
+msgstr "Tsy misy hira voafidy"
+
+#: src/component/search-filters.tsx
+#: src/page/db-langs.tsx
+#: src/page/settings.tsx
+msgid "Choose Song Languages"
+msgstr "Safidio ny fiteny ampiasain'ny hira"
+
+#: src/component/songinfo-other.tsx
+#: src/component/songinfo-sidebar.tsx
+msgid "Details"
+msgstr "Antsipiriany"
+
+#: src/component/songinfo-chords.tsx
+msgid "Transpose by Semitones"
+msgstr "Ovay amin'ny semitone"
+
+#: src/page/player-songinfo.tsx
+msgid "Recordings"
+msgstr "Fandraketana"
+
+#: src/component/song-view-options.tsx
+msgid "Song font size"
+msgstr "Haben'ny soratry ny hira"
+
+#: src/page/native-prompter.tsx
+msgid "Download App"
+msgstr "Ampidino ny app"
+
+#: src/page/tuner.tsx
+msgid "Start tuner"
+msgstr "Atombohy ny mpandrefy feo"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Export Sets and Favourites"
+msgstr "Avadika ho rakitra ny andiany sy ny ankafizina"
+
+#: src/component/presenter-view.tsx
+msgid "Scroll down"
+msgstr "Mikisoa ambany"
+
+#: src/page/native-prompter.tsx
+msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
+msgstr "Mampiasa ity app ity amin'ny navigateur web ianao amin'izao fotoana izao. Mora kokoa ny mampiasa ny app native azo avy amin'ny store. Te-hampidina azy izao ve ianao?"
+
+#: src/page/tuner.tsx
+msgid "Chromatic"
+msgstr "Kromatika"
+
+#: src/page/settings.tsx
+msgid "Player"
+msgstr "Mpilalao"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Downloaded"
+msgstr "Voampidina"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Language"
+msgstr "Fiteny"
+
+#: src/page/add-to-set.tsx
+msgid "Create and add song to set"
+msgstr "Mamorona sy manampy hira amin'ny andiany"
+
+#: src/page/edit.tsx
+msgid "Thanks! Your song has been submitted, please wait a day or two for it to be added to the database."
+msgstr "Misaotra! Voaray ny hiranao, miandrasa andro iray na roa mba hahampiana azy amin'ny angona."
+
+#: src/component/song-view-options.tsx
+msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
+msgstr "Aseho ve ny tononkira? (fiarovana ho an'ny olona any amin'ny firenena izay mety ho dinihina ny telefaoniny)"
+
+#: src/component/song-list.tsx
+msgid "Displaying results {first} to {last} of {total}"
+msgstr "Mampiseho valiny {first} hatramin'ny {last} amin'ny {total}"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Source"
+msgstr "Loharano"
+
+#: src/component/search-filters.tsx
+#: src/page/edit.tsx
+msgid "Chords"
+msgstr "Akora"
+
+#: src/component/songinfo-other.tsx
+msgid "This monitor"
+msgstr "Ity efijery ity"
+
+#: src/page/settings.tsx
+msgid "Update Songs"
+msgstr "Havaozina ny hira"
+
+#: src/component/presentation-options.tsx
+msgid "Top"
+msgstr "Ambony"
+
+#: src/page/edit.tsx
+msgid "Could not submit your song - are you connected to the internet?"
+msgstr "Tsy afaka nalefa ny hiranao - mifandraisa amin'ny internet ve ianao?"
+
+#: src/component/search-filters.tsx
+msgid "Most Recently Updated"
+msgstr "Vao nohavaozina farany"
+
+#: src/page/dialog-set-import-export.tsx
+#: src/page/firsttime-welcome.tsx
+#: src/page/native-prompter.tsx
+#: src/page/source-select.tsx
+#: src/page/tag_select.tsx
+msgid "Continue"
+msgstr "Hanohy"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import Sets and Favourites"
+msgstr "Ampidiro ny andiany sy ny ankafizina"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Set"
+msgstr "Zarao ny andiany"
+
+#: src/page/settings.tsx
+msgid "Display"
+msgstr "Fisehoana"
+
+#: src/component/songinfo-other.tsx
+msgid "Show Sheet Music"
+msgstr "Aseho ny partitura"
+
+#: src/page/player-songinfo.tsx
+msgid "Recording"
+msgstr "Fandraketana"
+
+#: src/page/songinfo.tsx
+msgid "Exit Set"
+msgstr "Mivoaha amin'ny andiany"
+
+#: src/component/error-boundary.tsx
+msgid "Something Went Wrong"
+msgstr "Nisy tsy nety"
+
+#: src/component/presentation-options.tsx
+msgid "Show chords in presentation"
+msgstr "Aseho ny akora ao amin'ny fampisehoana"
+
+#: src/i18n/messages.ts
+msgid "Fa"
+msgstr "Fa"
+
+#: src/component/search-filters.tsx
+#: src/songbook-viewer.ts
+msgid "Album"
+msgstr "Rakitsary"
+
+#: src/page/db-langs.tsx
+msgid "Choose Language"
+msgstr "Safidio ny fiteny"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Stars"
+msgstr "Kintana"
+
+#: src/component/search-area.tsx
+msgid "Show more search options"
+msgstr "Aseho ny safidy fikarohana bebe kokoa"
+
+#: src/page/settings.tsx
+msgid "Dark mode"
+msgstr "Fomba maizina"
+
+#: src/songbook-viewer.ts
+msgid "Index of Song Keys"
+msgstr "Lisitry ny tonon'ny hira"
+
+#: src/component/chord-color-picker.tsx
+msgid "Chord colour"
+msgstr "Lokon'ny akora"
+
+#: src/i18n/messages.ts
+#: src/songbook-viewer.ts
+msgid "Scripture Reference"
+msgstr "Andininy ao amin'ny Baiboly"
+
+#: src/page/dialog-set-share.tsx
+msgid "Share Live Set"
+msgstr "Zarao ny andiany mivantana"
+
+#: src/page/tuner.tsx
+msgid "Increase reference pitch"
+msgstr "Ampio ny feo fanondro"
+
+#: src/component/basic.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
+#: src/component/youtube-player.tsx
+#: src/page/dialog-set-import-export.tsx
+msgid "Close"
+msgstr "Akatona"
+
+#: src/component/songinfo-sidebar.tsx
+msgid "Rating"
+msgstr "Naoty"
+
+#: src/component/audio-player.tsx
+#: src/component/song-actions.tsx
+#: src/page/set-list.tsx
+#: src/page/set-view.tsx
+#: src/page/sharer.tsx
+#: src/page/songinfo.tsx
+msgid "Share"
+msgstr "Zarao"
+
+#: src/page/tuner.tsx
+msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
+msgstr "Nolavina ny fahazoan-dalana hampiasa mikrô. Avelao ny mikrô ao amin'ny navigateur na fandrindran'ny fitaovanao ary andramo indray."
+
+#: src/page/tuner.tsx
+msgid "Guitar"
+msgstr "Gitara"
+
+#: src/component/alert.tsx
+msgid "OK"
+msgstr "OK"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Song Sources and Numbers"
+msgstr "Ampidiro ao ny loharanon'ny hira sy ny laharan'izy ireo"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Front Page"
+msgstr "Ampidiro ao ny pejy voalohany"
+
+#: src/component/search-area.tsx
+msgid "Search by title, phrase or song number"
+msgstr "Hikaroka amin'ny lohateny, andian-teny na laharan'ny hira"
+
+#: src/page/tuner.tsx
+msgid "Instrument"
+msgstr "Zavamaneno"
+
+#: src/i18n/messages.ts
+msgid "La"
+msgstr "La"
+
+#: src/component/top-bar.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: src/page/page-print-songbook.tsx
+msgid "Include Authors"
+msgstr "Ampidiro ao ny mpanoratra"

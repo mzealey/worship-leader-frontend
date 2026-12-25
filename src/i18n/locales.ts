@@ -30,6 +30,7 @@ const UI_LOCALES = [
     { code: 'ko', name: '한국어', dir: 'ltr' },
     { code: 'ky', name: 'кыргызча', dir: 'ltr' },
     { code: 'ky-CN', name: 'قىرعىزچا (جازۇۇسۇ: اراب)', dir: 'rtl' },
+    { code: 'mg', name: 'Malagasy', dir: 'ltr' },
     { code: 'mn', name: 'Монгол', dir: 'ltr' },
     { code: 'pt', name: 'português', dir: 'ltr' },
     { code: 'ru', name: 'Русский', dir: 'ltr' },

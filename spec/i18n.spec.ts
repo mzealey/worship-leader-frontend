@@ -57,6 +57,17 @@ describe('i18n', () => {
             expect(document.documentElement.getAttribute('lang')).toBe('ar');
         });
 
+        it('activates the bundled Malagasy locale and catalog', async () => {
+            const loaded = await i18nMod.lang_setup('mg');
+
+            expect(loaded).toBe('mg');
+            expect(i18nMod.LOCALE_NAMES.mg).toBe('Malagasy');
+            expect(runtimeMod.i18n.locale).toBe('mg');
+            expect(i18nMod.song_info_label('sref')).toBe("Andininy ao amin'ny Baiboly");
+            expect(document.documentElement.getAttribute('dir')).toBe('ltr');
+            expect(document.documentElement.getAttribute('lang')).toBe('mg');
+        });
+
         it('falls back to English and notifies for unknown locales', async () => {
             const loaded = await i18nMod.lang_setup('zz');
 

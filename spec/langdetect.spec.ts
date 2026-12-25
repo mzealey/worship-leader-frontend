@@ -55,6 +55,13 @@ describe('langdetect', () => {
             expect(langs).toContain('en');
         });
 
+        it('detects Malagasy browser locale and adds the base language', () => {
+            mockLanguages(['mg-MG']);
+            const langs = get_browser_languages();
+            expect(langs).toContain('mg-MG');
+            expect(langs).toContain('mg');
+        });
+
         it('maps specific codes (e.g. ku -> kmr)', () => {
             mockLanguages(['ku']);
             const langs = get_browser_languages();

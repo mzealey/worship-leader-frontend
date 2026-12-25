@@ -44,6 +44,7 @@ describe('UILanguageChooser', () => {
 
         const options = document.querySelectorAll('option');
         expect(options.length).toBeGreaterThan(0);
+        expect(Array.from(options).some((option) => option.value === 'mg' && option.textContent === 'Malagasy')).toBe(true);
     });
 
     it('has en as current value', () => {

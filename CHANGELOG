@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Add a Malagasy UI translation, selectable from Settings > App language
 - Keep the set title bar floating below the song top bar so it stays visible while scrolling
 - Replace the Previous/Next text in the Set navigation bar with standard arrow buttons
 - Use a chord symbol for the Worship Leader mode option in Settings
