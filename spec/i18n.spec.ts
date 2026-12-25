@@ -64,6 +64,10 @@ describe('i18n', () => {
             expect(i18nMod.LOCALE_NAMES.mg).toBe('Malagasy');
             expect(runtimeMod.i18n.locale).toBe('mg');
             expect(i18nMod.song_info_label('sref')).toBe("Andininy ao amin'ny Baiboly");
+            const catalogs = await import('../src/i18n/catalogs');
+            const mg_messages = Object.values((await catalogs.load_catalog('mg')) ?? {}).flat();
+            expect(mg_messages).toContain('Mpitarika Fiderana');
+            expect(mg_messages).toContain("Andiany avy ao amin'ny Mpitarika Fiderana");
             expect(document.documentElement.getAttribute('dir')).toBe('ltr');
             expect(document.documentElement.getAttribute('lang')).toBe('mg');
         });

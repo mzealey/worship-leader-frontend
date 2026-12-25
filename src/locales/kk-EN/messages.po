@@ -1104,6 +1104,7 @@ msgstr "Kórsetilim parametrleri"
 msgid "Album art"
 msgstr "Albom muqabasy"
 
+#: src/component/container.tsx
 #: src/component/top-bar.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx

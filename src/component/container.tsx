@@ -122,7 +122,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
                     <header className="desktop-header">
                         <Link to="/" className="desktop-logo" aria-label={t`Song list`}>
                             <Icon.Logo color="primary" />
-                            <span className="desktop-logo-wordmark">Worship Leader</span>
+                            <span className="desktop-logo-wordmark">{t`Worship Leader`}</span>
                         </Link>
                         <nav className="desktop-nav" aria-label={t`Main navigation`}>
                             <Theme section="Top">

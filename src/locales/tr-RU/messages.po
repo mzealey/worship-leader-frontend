@@ -1104,6 +1104,7 @@ msgstr "Сунум Сеченеклери"
 msgid "Album art"
 msgstr "Албюм гапағы"
 
+#: src/component/container.tsx
 #: src/component/top-bar.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx

@@ -1104,6 +1104,7 @@ msgstr "Opções de apresentação"
 msgid "Album art"
 msgstr "Capa do álbum"
 
+#: src/component/container.tsx
 #: src/component/top-bar.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx

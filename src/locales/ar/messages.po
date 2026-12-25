@@ -1104,6 +1104,7 @@ msgstr "خيارات العرض التقديمي"
 msgid "Album art"
 msgstr "غلاف الألبوم"
 
+#: src/component/container.tsx
 #: src/component/top-bar.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx

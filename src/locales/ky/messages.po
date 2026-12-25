@@ -1104,6 +1104,7 @@ msgstr "Көрсөтүү параметрлери"
 msgid "Album art"
 msgstr "Альбомдун мукабасы"
 
+#: src/component/container.tsx
 #: src/component/top-bar.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx

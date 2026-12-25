@@ -18,7 +18,7 @@ msgstr "Fizarana manaraka"
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A set from Worship Leader"
-msgstr "Andiany avy ao amin'ny Worship Leader"
+msgstr "Andiany avy ao amin'ny Mpitarika Fiderana"
 
 #: src/page/tuner.tsx
 msgid "Tune up"
@@ -723,7 +723,7 @@ msgstr "Ankafizina: {fav_added} nampiana, {fav_skipped} nodinganina"
 
 #: src/page/firsttime-welcome.tsx
 msgid "Welcome to Worship Leader. On each page there will be a short help message appearing at the bottom of your screen. To see the full help, touch the message. To turn these messages off, go to the settings page."
-msgstr "Tongasoa eto amin'ny Worship Leader. Isaky ny pejy dia hisy hafatra fanampiana fohy eo amin'ny farany ambany amin'ny efijery. Raha te-hijery ny fanampiana feno dia kitiho ilay hafatra. Raha te-hampitsahatra ireo hafatra ireo dia mandehana any amin'ny pejy fandrindrana."
+msgstr "Tongasoa eto amin'ny Mpitarika Fiderana. Isaky ny pejy dia hisy hafatra fanampiana fohy eo amin'ny farany ambany amin'ny efijery. Raha te-hijery ny fanampiana feno dia kitiho ilay hafatra. Raha te-hampitsahatra ireo hafatra ireo dia mandehana any amin'ny pejy fandrindrana."
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -853,7 +853,7 @@ msgstr "Ampidiro ao ny lohatenin'ny loharano nadika"
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
-msgstr "Lisitra hira avy ao amin'ny Worship Leader"
+msgstr "Lisitra hira avy ao amin'ny Mpitarika Fiderana"
 
 #: src/page/settings.tsx
 msgid "App mode"
@@ -976,7 +976,7 @@ msgstr "Akora amin'ny Solfège (do re mi)?"
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
 msgid "A song from Worship Leader"
-msgstr "Hira avy ao amin'ny Worship Leader"
+msgstr "Hira avy ao amin'ny Mpitarika Fiderana"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1104,11 +1104,12 @@ msgstr "Safidin'ny fampisehoana"
 msgid "Album art"
 msgstr "Sary rakitsary"
 
+#: src/component/container.tsx
 #: src/component/top-bar.tsx
 #: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
-msgstr "Worship Leader"
+msgstr "Mpitarika Fiderana"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"
