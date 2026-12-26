@@ -88,8 +88,10 @@ describe('shared UI styles', () => {
 
     it('keeps favourite hearts red in every theme and state', () => {
         const css = compile_scss('src/sass/index.scss');
-        expect(css).toMatch(/\.MuiSvgIcon-root\.favourite-heart,\s*\.song-flag\.song-flag-favourite\s*\{[^}]*color:\s*var\(--mui-palette-error-main\)/);
-        expect(css).toMatch(/\.image-button\.favourite-button \.icon\s*\{[^}]*color:\s*var\(--mui-palette-error-main\)/);
+        expect(css).toMatch(
+            /\.MuiSvgIcon-root\.favourite-heart,\s*\.song-flag\.song-flag-favourite\s*\{[^}]*color:\s*var\(--mui-palette-error-main\) !important/,
+        );
+        expect(css).toMatch(/\.image-button\.favourite-button \.icon\s*\{[^}]*color:\s*var\(--mui-palette-error-main\) !important/);
     });
 
     it('keeps mobile dialogs above the virtual keyboard and dialog content scrollable', () => {
@@ -105,10 +107,15 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.dialog-title > span\s*\{[^}]*min-width:\s*0/);
 
         const add_css = compile_scss('src/sass/pages/_add-to-set.scss');
-        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*flex:\s*1 1 auto/);
-        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*min-height:\s*0/);
-        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*overflow-y:\s*auto/);
-        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*padding-top:\s*16px/);
+        expect(add_css).toMatch(/\.MuiDialogContent-root\.add-to-set-content\s*\{[^}]*display:\s*flex/);
+        expect(add_css).toMatch(/\.MuiDialogContent-root\.add-to-set-content\s*\{[^}]*flex-direction:\s*column/);
+        expect(add_css).toMatch(/\.MuiDialogContent-root\.add-to-set-content\s*\{[^}]*flex:\s*1 1 auto/);
+        expect(add_css).toMatch(/\.MuiDialogContent-root\.add-to-set-content\s*\{[^}]*min-height:\s*0/);
+        expect(add_css).toMatch(/\.MuiDialogContent-root\.add-to-set-content\s*\{[^}]*overflow:\s*visible/);
+        expect(add_css).toMatch(/\.MuiDialogContent-root\.add-to-set-content\s*\{[^}]*padding-top:\s*18px/);
+        expect(add_css).toMatch(/\.add-to-set-content \.add-to-set-input\s*\{[^}]*flex-shrink:\s*0/);
+        expect(add_css).toMatch(/\.add-to-set-content \.add-to-set-list\s*\{[^}]*min-height:\s*0/);
+        expect(add_css).toMatch(/\.add-to-set-content \.add-to-set-list\s*\{[^}]*overflow-y:\s*auto/);
     });
 
     it('keeps the lyrics and sheet music tabs compact with inline icons', () => {

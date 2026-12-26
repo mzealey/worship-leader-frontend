@@ -101,11 +101,11 @@
 // Favourite hearts always use the theme error red, whether selected or not.
 .MuiSvgIcon-root.favourite-heart,
 .song-flag.song-flag-favourite {
-    color: var(--mui-palette-error-main);
+    color: var(--mui-palette-error-main) !important;
 }
 
 .image-button.favourite-button .icon {
-    color: var(--mui-palette-error-main);
+    color: var(--mui-palette-error-main) !important;
 }
 
 // spinner / lock screen

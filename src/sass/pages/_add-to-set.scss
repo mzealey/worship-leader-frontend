@@ -1,22 +1,28 @@
 // page/add-to-set.tsx
 
-.add-to-set-content {
+.MuiDialogContent-root.add-to-set-content {
+    display: flex;
+    flex-direction: column;
     flex: 1 1 auto;
     min-height: 0;
-    overflow-y: auto;
-    padding-top: 16px;
+    overflow: visible;
+    padding-top: 18px;
     padding-bottom: 12px;
 
     .add-to-set-input {
+        flex-shrink: 0;
         margin-bottom: 12px;
     }
 
     .add-to-set-list {
         display: flex;
         flex-direction: column;
+        flex: 1 1 auto;
         gap: 6px;
+        min-height: 0;
         max-height: 45vh;
         overflow-y: auto;
+        overscroll-behavior: contain;
 
         .MuiListItem-root {
             border: 1px solid var(--mui-palette-border-main);
