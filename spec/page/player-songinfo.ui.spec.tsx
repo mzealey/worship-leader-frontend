@@ -1,5 +1,5 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { MemoryRouter, Route, Routes, useParams } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithRouter } from '../helpers/render';
@@ -10,6 +10,38 @@ let displayLyrics = true;
 let playerStore: any;
 let module: typeof import('../../src/page/player-songinfo');
 let recordingFavouriteDb: typeof import('../../src/recording-favourite-db');
+let searchItems: any[] = [];
+let setSongs: any[] = [];
+
+function PlayerSongRoute() {
+    const { id, setId } = useParams();
+    return <div data-testid="player-song-route" data-id={id} data-set={setId} />;
+}
+
+function renderPlayerPage(props: { requested_song_id?: number; set_id?: number }) {
+    return renderWithRouter(
+        <Routes>
+            <Route path="/song" element={<module.PlayerSongInfo {...props} />} />
+            <Route path="/song/:id" element={<PlayerSongRoute />} />
+            <Route path="/song/:id/:setId" element={<PlayerSongRoute />} />
+        </Routes>,
+        ['/song'],
+    );
+}
+
+function swipe(element: Element, startX: number, endX: number, startY = 100, endY = startY) {
+    const start_event = new Event('touchstart', { bubbles: true, cancelable: true });
+    Object.defineProperty(start_event, 'touches', { value: [{ clientX: startX, clientY: startY }] });
+    act(() => {
+        element.dispatchEvent(start_event);
+    });
+
+    const end_event = new Event('touchend', { bubbles: true, cancelable: true });
+    Object.defineProperty(end_event, 'changedTouches', { value: [{ clientX: endX, clientY: endY }] });
+    act(() => {
+        element.dispatchEvent(end_event);
+    });
+}
 
 const fullSong = () => ({
     id: 1,
@@ -34,6 +66,8 @@ describe('PlayerSongInfo', () => {
         getSongMock.mockReset();
         getSongsMock.mockReset();
         displayLyrics = true;
+        searchItems = [];
+        setSongs = [];
         localStorage.removeItem('favourite-recordings');
         getSongMock.mockResolvedValue(fullSong());
         getSongsMock.mockResolvedValue([]);
@@ -42,6 +76,12 @@ describe('PlayerSongInfo', () => {
         vi.doMock('../../src/db', () => ({
             DB: Promise.resolve({ get_song: getSongMock, get_songs: getSongsMock }),
             DB_AVAILABLE: Promise.resolve({}),
+        }));
+        vi.doMock('../../src/db-search', () => ({
+            useSongListStore: { getState: () => ({ items: searchItems }) },
+        }));
+        vi.doMock('../../src/set-db', () => ({
+            SET_DB: { get_songs: (set_id: number) => (set_id === 7 ? setSongs : []) },
         }));
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (key: string) => [key === 'display-lyrics' ? displayLyrics : undefined, vi.fn()],
@@ -308,6 +348,7 @@ describe('PlayerSongInfo', () => {
 
         const buttons = screen.getAllByRole('button', { name: 'Favourite recording' });
         expect(buttons).toHaveLength(3);
+        expect(buttons[0].querySelector('.favourite-heart')).toBeInTheDocument();
         fireEvent.click(buttons[1]);
         expect(buttons[1]).toHaveAttribute('aria-pressed', 'true');
         expect(buttons[0]).toHaveAttribute('aria-pressed', 'false');
@@ -359,5 +400,36 @@ describe('PlayerSongInfo', () => {
         await waitFor(() => expect(screen.getByText('Recordings')).toBeInTheDocument());
         // The selected recording renders a pause-styled icon when playing, play otherwise
         expect(document.querySelectorAll('.player-recording-item.selected')).toHaveLength(1);
+    });
+
+    it('swipes right to the previous song in the search list', async () => {
+        searchItems = [{ id: 10 }, { id: 1 }, { id: 20 }];
+        const { container } = renderPlayerPage({ requested_song_id: 1 });
+        await waitFor(() => expect(screen.getByTestId('songxml')).toBeInTheDocument());
+
+        swipe(container.querySelector('.player-songinfo-page')!, 100, 220);
+        const route = await screen.findByTestId('player-song-route');
+        expect(route).toHaveAttribute('data-id', '10');
+        expect(route).not.toHaveAttribute('data-set');
+    });
+
+    it('swipes left to the next song when viewing a playlist', async () => {
+        setSongs = [{ song_id: 10 }, { song_id: 1 }, { song_id: 20 }];
+        const { container } = renderPlayerPage({ requested_song_id: 1, set_id: 7 });
+        await waitFor(() => expect(screen.getByTestId('songxml')).toBeInTheDocument());
+
+        swipe(container.querySelector('.player-songinfo-page')!, 220, 100);
+        const route = await screen.findByTestId('player-song-route');
+        expect(route).toHaveAttribute('data-id', '20');
+        expect(route).toHaveAttribute('data-set', '7');
+    });
+
+    it('ignores vertical swipe gestures', async () => {
+        searchItems = [{ id: 10 }, { id: 1 }, { id: 20 }];
+        const { container } = renderPlayerPage({ requested_song_id: 1 });
+        await waitFor(() => expect(screen.getByTestId('songxml')).toBeInTheDocument());
+
+        swipe(container.querySelector('.player-songinfo-page')!, 120, 220, 100, 300);
+        expect(screen.queryByTestId('player-song-route')).toBeNull();
     });
 });

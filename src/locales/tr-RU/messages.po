@@ -477,6 +477,10 @@ msgstr "Ен Сон Гьорюнтюледиим"
 msgid "Could not export data"
 msgstr "Верилер дъша актараламадъ"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Даһа Фазла Дил Еткинләшдир"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Реферанс перде"

@@ -477,6 +477,10 @@ msgstr "Lavijên ku Vê Dawiyê ji Aliyê Min ve Hatine Dîtin"
 msgid "Could not export data"
 msgstr "Dane nayên eksportkirin"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Zêdetir zimanan çalak bike"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Dengê referansê"

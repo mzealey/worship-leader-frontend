@@ -477,6 +477,10 @@ msgstr "Zuletzt von mir angesehen"
 msgid "Could not export data"
 msgstr "Daten konnten nicht exportiert werden"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Weitere Sprachen aktivieren"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referenztonhöhe"

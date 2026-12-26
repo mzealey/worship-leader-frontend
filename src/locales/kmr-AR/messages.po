@@ -477,6 +477,10 @@ msgstr "لاڤْژِن كۇ ڤِه داوْیِه ژْه آلْیِه مْن ڤ�
 msgid "Could not export data"
 msgstr "دانە نایِه ئێكسپۆرت كْرْن"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "زێدَه‌تر زْمانان چالاك بْكَه"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "دَنگێ رَفَرَنسێ"

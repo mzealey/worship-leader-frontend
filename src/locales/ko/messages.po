@@ -477,6 +477,10 @@ msgstr "내가 최근에 본 순"
 msgid "Could not export data"
 msgstr "데이터를 내보낼 수 없습니다"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "더 많은 언어 활성화"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "기준 음높이"

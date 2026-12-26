@@ -2,10 +2,12 @@ import { t } from '@lingui/core/macro';
 import { CircularProgress, IconButton, List, ListItem, ListItemButton, ListItemText, Typography } from '@mui/material';
 import clsx from 'clsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { SongActions } from '../component/song-actions';
 import { SongListLink, TextDirection } from '../component/song-list';
+import { useSongSwipeNavigation } from '../component/song-swipe';
 import { SongXMLDisplay } from '../component/songxml';
 import { TopBar } from '../component/top-bar';
 import { DB } from '../db';
@@ -15,6 +17,7 @@ import { get_album_image, get_mp3_files, song_has_quality_mp3s } from '../qualit
 import { useFavouriteRecordingId, useRecordingFavouriteStore } from '../recording-favourite-db';
 import { useSetting } from '../settings-store';
 import type { Song, SongShortData } from '../song';
+import { get_adjacent_song_id, type SongNavigationDirection } from '../song-navigation';
 import { get_text_title } from '../song-utils';
 import { LOCALE_SORT } from '../sort-helpers';
 
@@ -30,6 +33,7 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
     const [song_loading, setSongLoading] = useState<boolean>(true);
     const [show_all_translations, setShowAllTranslations] = useState<boolean>(false);
     const load_request_id_ref = useRef(0);
+    const navigate = useNavigate();
 
     const current_track = usePlayerStore((state) => state.current);
     const playing = usePlayerStore((state) => state.playing);
@@ -105,6 +109,27 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
         [song, is_current_song, set_id],
     );
 
+    const navigate_song = useCallback(
+        (target_song_id: number) => {
+            navigate(set_id !== undefined ? `/song/${target_song_id}/${set_id}` : `/song/${target_song_id}`);
+        },
+        [navigate, set_id],
+    );
+
+    const swipe_song = useCallback(
+        (direction: SongNavigationDirection) => {
+            if (!song) return;
+            const target_song_id = get_adjacent_song_id(song.id, set_id, direction);
+            if (target_song_id !== undefined) navigate_song(target_song_id);
+        },
+        [navigate_song, set_id, song],
+    );
+
+    const swipe_handlers = useSongSwipeNavigation(
+        () => swipe_song(-1),
+        () => swipe_song(1),
+    );
+
     const back_to = set_id ? `/set-view/${set_id}` : '/';
 
     if (song_loading && !song) {
@@ -146,7 +171,7 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
     const show_more_translations = visible_translations.length !== related_songs.length;
 
     return (
-        <div className="player-songinfo-page">
+        <div className="player-songinfo-page" {...swipe_handlers}>
             <TopBar
                 noMenu
                 documentTitle={song.title}
@@ -246,7 +271,7 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
                                         </ListItemButton>
                                         <IconButton
                                             size="small"
-                                            color={is_favourite ? 'secondary' : 'default'}
+                                            color="error"
                                             className={clsx('player-recording-favourite', is_favourite && 'active')}
                                             aria-label={t`Favourite recording`}
                                             title={t`Favourite recording`}
@@ -257,7 +282,11 @@ export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProp
                                                 useRecordingFavouriteStore.getState().toggle_favourite(song.id, file.id);
                                             }}
                                         >
-                                            {is_favourite ? <Icon.SymbolFavourite /> : <Icon.SymbolNotFavourite />}
+                                            {is_favourite ? (
+                                                <Icon.SymbolFavourite className="favourite-heart" />
+                                            ) : (
+                                                <Icon.SymbolNotFavourite className="favourite-heart" />
+                                            )}
                                         </IconButton>
                                     </ListItem>
                                 );

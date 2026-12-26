@@ -11,6 +11,7 @@ import { useSearchStore } from '../db-search';
 import { get_db_chosen_langs } from '../db/common';
 import { lang_name, sorted_language_codes, useAppLang } from '../i18n';
 
+import type { DBLangCode } from '../lang-types';
 import { get_meta_db, type MetaDb } from '../meta-db';
 import { useSetting } from '../settings-store';
 import { Transpose } from '../transpose';
@@ -19,6 +20,9 @@ import * as Icon from './icons';
 const LazyPageSourceSelect = lazy(() => import('../page/source-select').then((m) => ({ default: m.PageSourceSelect })));
 const LazyPageTagSelect = lazy(() => import('../page/tag_select').then((m) => ({ default: m.PageTagSelect })));
 const LazyPageAlbumSelect = lazy(() => import('../page/album_select').then((m) => ({ default: m.PageAlbumSelect })));
+const LazyDialogDbLangs = lazy(() => import('../page/db-langs').then((m) => ({ default: m.DialogDbLangs })));
+
+const MORE_LANGUAGES_VALUE = '__enable_more_languages__';
 
 type SourceInfo = {
     id: number;
@@ -110,11 +114,14 @@ export function SearchFilters(props: SearchFiltersProps) {
     const [show_tag_selector, setShowTagSelector] = useState(false);
     const [show_source_selector, setShowSourceSelector] = useState(false);
     const [show_album_selector, setShowAlbumSelector] = useState(false);
+    const [show_more_langs, setShowMoreLangs] = useState(false);
+    const [chosen_langs, setChosenLangs] = useState<DBLangCode[]>(() => get_db_chosen_langs([]));
     const [albums, setAlbums] = useState<Array<{ id: number; title: string; lang?: string }>>([]);
 
     const refresh_langs = async (): Promise<void> => {
         const db = await DBFns.DB;
         setDbType(db.type());
+        setChosenLangs(get_db_chosen_langs([]));
     };
 
     useEffect(() => {
@@ -135,7 +142,27 @@ export function SearchFilters(props: SearchFiltersProps) {
     const resetTags = () => useSearchStore.getState().resetTagFilter();
     const updateFilter = useSearchStore.getState().setFilters;
 
-    const sorted_langs = sorted_language_codes(get_db_chosen_langs([]));
+    const change_lang = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        const value = e.target.value;
+        if (value === MORE_LANGUAGES_VALUE) {
+            setShowMoreLangs(true);
+            return;
+        }
+        updateFilter({ lang: value });
+    };
+
+    const db_langs_dialog = show_more_langs ? (
+        <Suspense fallback={null}>
+            <LazyDialogDbLangs
+                onClose={() => {
+                    setShowMoreLangs(false);
+                    void refresh_langs();
+                }}
+            />
+        </Suspense>
+    ) : null;
+
+    const sorted_langs = sorted_language_codes(chosen_langs);
 
     let sources_text, tags_text;
     if (source_list && Object.keys(sources).length > 0) {
@@ -173,11 +200,10 @@ export function SearchFilters(props: SearchFiltersProps) {
                         title={t`Choose Song Languages`}
                         value={filters.lang || 'all'}
                         className={clsx('filter-select-language', filters.lang && filters.lang != 'all' && 'has-selection')}
-                        onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                            updateFilter({ lang: e.target.value });
-                        }}
+                        onChange={change_lang}
                     >
                         <option value="all">{t`All Languages`}</option>
+                        <option value={MORE_LANGUAGES_VALUE}>{t`Enable More Languages`}</option>
                         {sorted_langs.map((code) => (
                             <option key={code} value={code}>
                                 {lang_name(code)}
@@ -229,6 +255,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                         }
                     />
                 </FilterGridItem>
+                {db_langs_dialog}
             </div>
         );
     }
@@ -261,11 +288,10 @@ export function SearchFilters(props: SearchFiltersProps) {
                     title={t`Choose Song Languages`}
                     value={filters.lang || 'all'}
                     className={clsx('filter-select-language', filters.lang && filters.lang != 'all' && 'has-selection')}
-                    onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
-                        updateFilter({ lang: e.target.value });
-                    }}
+                    onChange={change_lang}
                 >
                     <option value="all">{t`All Languages`}</option>
+                    <option value={MORE_LANGUAGES_VALUE}>{t`Enable More Languages`}</option>
                     {sorted_langs.map((code) => (
                         <option key={code} value={code}>
                             {lang_name(code)}
@@ -343,10 +369,11 @@ export function SearchFilters(props: SearchFiltersProps) {
             {db_type == 'offline' && (
                 <FilterGridItem thin={thin}>
                     <TristateCheckbox state={filters.favourite} onChange={(state?: 0 | 1) => updateFilter({ favourite: state })}>
-                        {t`Favourites Only`} <Icon.SymbolFavourite />
+                        {t`Favourites Only`} <Icon.SymbolFavourite className="favourite-heart" />
                     </TristateCheckbox>
                 </FilterGridItem>
             )}
+            {db_langs_dialog}
         </div>
     );
 }

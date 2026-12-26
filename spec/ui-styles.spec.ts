@@ -86,6 +86,31 @@ describe('shared UI styles', () => {
         expect(controls_rule).toMatch(/padding:\s*14px 24px 24px/);
     });
 
+    it('keeps favourite hearts red in every theme and state', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.MuiSvgIcon-root\.favourite-heart,\s*\.song-flag\.song-flag-favourite\s*\{[^}]*color:\s*var\(--mui-palette-error-main\)/);
+        expect(css).toMatch(/\.image-button\.favourite-button \.icon\s*\{[^}]*color:\s*var\(--mui-palette-error-main\)/);
+    });
+
+    it('keeps mobile dialogs above the virtual keyboard and dialog content scrollable', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.MuiDialogTitle-root\s*\{[^}]*flex-shrink:\s*0/);
+        expect(css).toMatch(/\.MuiDialogContent-root\s*\{[^}]*min-height:\s*0/);
+        expect(css).toMatch(/\.MuiDialogContent-root\s*\{[^}]*overflow-y:\s*auto/);
+        expect(css).toMatch(/\.MuiDialogActions-root\s*\{[^}]*flex-shrink:\s*0/);
+        expect(css).toMatch(/\.MuiDialog-container\s*\{[^}]*top:\s*var\(--app-visual-viewport-top, 0px\) !important/);
+        expect(css).toMatch(/\.MuiDialog-container\s*\{[^}]*height:\s*var\(--app-visual-viewport-height, 100dvh\) !important/);
+        expect(css).toMatch(/\.MuiDialog-paper\s*\{[^}]*max-height:\s*min\(88dvh, var\(--app-visual-viewport-height, 100dvh\) - 12px\)/);
+        expect(css).toMatch(/\.dialog-title\s*\{[^}]*flex-shrink:\s*0/);
+        expect(css).toMatch(/\.dialog-title > span\s*\{[^}]*min-width:\s*0/);
+
+        const add_css = compile_scss('src/sass/pages/_add-to-set.scss');
+        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*flex:\s*1 1 auto/);
+        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*min-height:\s*0/);
+        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*overflow-y:\s*auto/);
+        expect(add_css).toMatch(/\.add-to-set-content\s*\{[^}]*padding-top:\s*16px/);
+    });
+
     it('keeps the lyrics and sheet music tabs compact with inline icons', () => {
         const css = compile_scss('src/sass/index.scss');
         expect(css).toMatch(/\.song-display \.song-tabs \.MuiTab-root\s*\{[^}]*flex-direction:\s*row/);

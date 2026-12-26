@@ -477,6 +477,10 @@ msgstr "Naposledy mnou zobrazené"
 msgid "Could not export data"
 msgstr "Nepodarilo sa exportovať údaje"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Povoliť ďalšie jazyky"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referenčný tón"

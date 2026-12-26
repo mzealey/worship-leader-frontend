@@ -15,6 +15,10 @@
         color: var(--mui-palette-secondary-main);
     }
 
+    &.icon-color-error .icon {
+        color: var(--mui-palette-error-main);
+    }
+
     &.icon-color-inherit .icon {
         color: inherit;
     }
@@ -26,6 +30,12 @@
     justify-content: space-between;
     gap: 12px;
     padding: 20px 20px 8px;
+    flex-shrink: 0;
+
+    > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
 
     .dialog-close {
         margin-left: 12px;
@@ -86,6 +96,16 @@
     font-size: 0.75rem;
     border-color: var(--mui-palette-border-main);
     background-color: var(--mui-palette-background-paper);
+}
+
+// Favourite hearts always use the theme error red, whether selected or not.
+.MuiSvgIcon-root.favourite-heart,
+.song-flag.song-flag-favourite {
+    color: var(--mui-palette-error-main);
+}
+
+.image-button.favourite-button .icon {
+    color: var(--mui-palette-error-main);
 }
 
 // spinner / lock screen

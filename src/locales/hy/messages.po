@@ -477,6 +477,10 @@ msgstr "Վերջերս իմ դիտածները"
 msgid "Could not export data"
 msgstr "Չհաջողվեց արտահանել տվյալները"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Միացնել ավելի շատ լեզուներ"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Ելակետային տոն"

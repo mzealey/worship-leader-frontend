@@ -477,6 +477,10 @@ msgstr "وزىم جۋىردا قاراعاندار"
 msgid "Could not export data"
 msgstr "دەرەكتەردى شىعارۋ مۇمكىن بولمادى"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "قوسىمشا تىلدەردى قوسۋ"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "ەتالوندىق دىبىس بيىكتىگى"

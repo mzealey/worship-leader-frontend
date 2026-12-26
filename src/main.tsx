@@ -21,6 +21,7 @@ import { i18n } from './i18n/runtime';
 import { init_install_prompt } from './install-prompt';
 import { persistentStorage } from './persistent-storage.es5';
 import { load_song_languages } from './song-languages';
+import { setup_visual_viewport_css } from './visual-viewport';
 
 function update_usage_counter() {
     const uses = persistentStorage.getObj('uses', 0);
@@ -53,6 +54,7 @@ function main_setup() {
         init_db,
 
         load_song_languages,
+        setup_visual_viewport_css,
 
         // Set up some other services
         setup_feedback_sender,

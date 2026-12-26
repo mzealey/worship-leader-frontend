@@ -311,21 +311,22 @@ export const FavouriteButton = ({ song, compact }: { song?: Song; compact?: bool
         return (
             <IconButton
                 size="small"
-                color={is_favourite ? 'secondary' : 'primary'}
+                color="error"
                 className={clsx('favourite-button-compact', is_favourite && 'active')}
                 onClick={toggle_favourite}
                 aria-label={t`My Favourite`}
                 title={t`My Favourite`}
                 aria-pressed={is_favourite}
             >
-                {is_favourite ? <Icon.SymbolFavourite /> : <Icon.SymbolNotFavourite />}
+                {is_favourite ? <Icon.SymbolFavourite className="favourite-heart" /> : <Icon.SymbolNotFavourite className="favourite-heart" />}
             </IconButton>
         );
     }
 
     return (
         <ImageButton
-            iconColor={is_favourite ? 'secondary' : 'primary'}
+            iconColor="error"
+            className="favourite-button"
             icon={is_favourite ? Icon.SymbolFavourite : Icon.SymbolNotFavourite}
             onClick={toggle_favourite}
         >

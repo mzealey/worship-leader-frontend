@@ -477,6 +477,10 @@ msgstr "Мен эң жакында карагандар"
 msgid "Could not export data"
 msgstr "Дайындарды экспорттоо мүмкүн эмес"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Кошумча тилдерди иштетиңиз"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Эталондук үн бийиктиги"

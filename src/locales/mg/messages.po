@@ -477,6 +477,10 @@ msgstr "Izay nojerako farany"
 msgid "Could not export data"
 msgstr "Tsy afaka namoaka angona"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Ampio ny fiteny hafa"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Feo fanondro"

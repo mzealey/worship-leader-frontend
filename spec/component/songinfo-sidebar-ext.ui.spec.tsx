@@ -441,6 +441,9 @@ describe('songinfo-sidebar extended', () => {
         favourites[1] = true;
         renderWithProviders(<FavouriteButton song={{ id: 1, lang: 'en' } as any} />);
         expect(screen.getByTestId('icon-fav')).toBeInTheDocument();
+        const favourite_button = screen.getByText('My Favourite').closest('button');
+        expect(favourite_button).toHaveClass('favourite-button');
+        expect(favourite_button).toHaveAttribute('data-icon', 'error');
         fireEvent.click(screen.getByText('My Favourite'));
         expect(setFavouriteMock).toHaveBeenCalledWith(1, false);
         expect(songFeedbackMock).toHaveBeenCalledWith('favourite', 1);

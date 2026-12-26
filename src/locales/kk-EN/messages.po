@@ -477,6 +477,10 @@ msgstr "Meniń sońǵy qaraǵandarym"
 msgid "Could not export data"
 msgstr "Derekterdi eksporttaý múmkin bolmady"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Kóbіrek tilderdi qosý"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Etalondyq dybys biiktigi"

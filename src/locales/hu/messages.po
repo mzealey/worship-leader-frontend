@@ -477,6 +477,10 @@ msgstr "Legutóbb általam megtekintett"
 msgid "Could not export data"
 msgstr "Nem sikerült exportálni az adatokat"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "További nyelvek engedélyezése"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referencia hangmagasság"

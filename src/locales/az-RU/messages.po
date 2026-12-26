@@ -477,6 +477,10 @@ msgstr "Јени бахдыгларым"
 msgid "Could not export data"
 msgstr "Мəлуматлары ихраҹ етмəк мүмкүн олмады"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Даһа чох дил активләшдир"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Истинад тону"

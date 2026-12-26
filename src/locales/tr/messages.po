@@ -477,6 +477,10 @@ msgstr "En Son Görüntülediğim"
 msgid "Could not export data"
 msgstr "Veriler dışa aktarılamadı"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Daha Fazla Dil Etkinleştir"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referans perde"

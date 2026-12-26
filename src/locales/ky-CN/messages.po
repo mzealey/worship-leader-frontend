@@ -477,6 +477,10 @@ msgstr "مەن ەڭ جاقىندا قاراعاندار"
 msgid "Could not export data"
 msgstr "ماالىماتتاردى ەكسپورتتوو مۉمكۉن ەمەس"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "قوشۇمچا تىلدەردى ىشتەتىڭىز"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "ەتالوندۇق ۉن بىيىكتىگى"

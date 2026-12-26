@@ -477,6 +477,10 @@ msgstr "Менің соңғы қарағандарым"
 msgid "Could not export data"
 msgstr "Деректерді экспорттау мүмкін болмады"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Көбірек тілдерді қосу"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Эталондық дыбыс биіктігі"

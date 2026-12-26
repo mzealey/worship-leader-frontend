@@ -1,4 +1,7 @@
 10.2.1 - 22/12/2026
+- Keep the Add to playlist dialog actions above the mobile virtual keyboard and stop the text field label colliding with the dialog title
+- Swipe left and right on mobile song pages to move through the search results or the selected set, and keep favourite hearts red in all themes and states
+- Add Enable More Languages as the second search language filter option to open the song language download dialog
 - Add icons to the presentation position buttons, wireless screen rescan, Reset to defaults, Upload Song and Correct Song buttons, and bottom-align the Worship Leader/Player card illustrations
 - Shorten the song view tabs to Lyrics and Chords and Sheet Music with inline icons, and hide the Capo and Select Key controls when chord display is disabled
 - Use the illustrated square Worship Leader/Player cards on both the welcome screen and Settings, move Choose Song Languages into the App section with an icon, and add icons to Settings section headings and the Update Songs button

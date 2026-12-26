@@ -477,6 +477,10 @@ msgstr "ạlạ̉ktẖr msẖạhdẗ ḥdytẖạaⁿ mn qbly"
 msgid "Could not export data"
 msgstr "tʿdẖr tṣdyr ạlbyạnạt"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "tạfʿyl almzyḏ mn allgẖạt"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "drjẗ ạlṣwt ạlmrjʿyẗ"

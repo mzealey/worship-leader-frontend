@@ -477,6 +477,10 @@ msgstr "Ən son baxdıqlarım"
 msgid "Could not export data"
 msgstr "Məlumatları ixrac etmək alınmadı"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Daha çox dil aktivləşdir"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "İstinad tonu"

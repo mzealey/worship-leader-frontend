@@ -28,6 +28,9 @@ describe('PageSongInfo', () => {
             DB_AVAILABLE: Promise.resolve({}),
         }));
         vi.doMock('../../src/db/offline-common', () => ({ OfflineDBCommon: class {} }));
+        vi.doMock('../../src/db-search', () => ({
+            useSongListStore: { getState: () => ({ items: [] }) },
+        }));
         vi.doMock('../../src/globals', () => ({
             EVENT_SOCKET_HOST: '',
             DEBUG: false,

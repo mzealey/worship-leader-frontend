@@ -477,6 +477,10 @@ msgstr "Недавно просмотренное мной"
 msgid "Could not export data"
 msgstr "Не удалось экспортировать данные"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Подключить больше языков"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Опорный тон"

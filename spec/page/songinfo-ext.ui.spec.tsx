@@ -1,6 +1,6 @@
 import { ThemeProvider } from '@mui/material';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { MemoryRouter, Route, Routes, useParams } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { theme } from '../../src/themes';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -39,6 +39,7 @@ let setSwitcherMove: MockFn;
 let registeredUpdateRef: MockFn;
 let lastSongsDisplayUpdateRefs: ((name: string, e: HTMLElement | null) => void) | undefined;
 let areaElement: HTMLDivElement | undefined;
+let searchItems: any[] = [];
 
 let mediaWatchers: Array<{ query: string; cb: (e: any) => void; unsubscribe: MockFn }>;
 
@@ -102,6 +103,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
     registeredUpdateRef = vi.fn();
     lastSongsDisplayUpdateRefs = undefined;
     areaElement = undefined;
+    searchItems = [];
 
     getSongMock = vi.fn().mockResolvedValue({
         id: 1,
@@ -152,6 +154,9 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
         ...createI18nMock(),
         lang_name: langNameMock,
     }));
+    vi.doMock('../../src/db-search', () => ({
+        useSongListStore: { getState: () => ({ items: searchItems }) },
+    }));
     vi.doMock('../../src/db', () => ({
         DB: Promise.resolve(dbInstance),
         DB_AVAILABLE: Promise.resolve({ type: () => (dbInstance instanceof MockOfflineDB ? 'offline' : 'online') }),
@@ -192,7 +197,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
                 return { unsubscribe: setDbUpdateUnsubscribe };
             }),
         },
-        SET_DB: {},
+        SET_DB: { get_songs: vi.fn(() => []) },
     }));
     vi.doMock('../../src/set-switcher', () => ({ SetSwitcher: MockSetSwitcher }));
     vi.doMock('../../src/component/container', () => ({
@@ -372,6 +377,11 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
     PageSongInfo = mod.PageSongInfo;
 }
 
+function SongRoute() {
+    const { id, setId } = useParams();
+    return <div data-testid="song-route" data-id={id} data-set={setId} />;
+}
+
 function renderPage(options: { requested_song_id?: number; set_id?: number; initial?: string } = {}) {
     const requested_song_id = 'requested_song_id' in options ? options.requested_song_id : 1;
     const { set_id, initial = '/song' } = options;
@@ -380,8 +390,8 @@ function renderPage(options: { requested_song_id?: number; set_id?: number; init
             <MemoryRouter initialEntries={[initial]}>
                 <Routes>
                     <Route path="/song" element={<PageSongInfo requested_song_id={requested_song_id} set_id={set_id} />} />
-                    <Route path="/song/:id" element={<div data-testid="song-route" />} />
-                    <Route path="/song/:id/:setId" element={<div data-testid="song-route" />} />
+                    <Route path="/song/:id" element={<SongRoute />} />
+                    <Route path="/song/:id/:setId" element={<SongRoute />} />
                     <Route path="/edit-song/:id" element={<div data-testid="edit-page" />} />
                     <Route path="/add-song" element={<div data-testid="add-song-page" />} />
                     <Route path="/" element={<div data-testid="list-page" />} />
@@ -389,6 +399,20 @@ function renderPage(options: { requested_song_id?: number; set_id?: number; init
             </MemoryRouter>
         </ThemeProvider>,
     );
+}
+
+function swipe(element: Element, startX: number, endX: number, startY = 100, endY = startY) {
+    const start_event = new Event('touchstart', { bubbles: true, cancelable: true });
+    Object.defineProperty(start_event, 'touches', { value: [{ clientX: startX, clientY: startY }] });
+    act(() => {
+        element.dispatchEvent(start_event);
+    });
+
+    const end_event = new Event('touchend', { bubbles: true, cancelable: true });
+    Object.defineProperty(end_event, 'changedTouches', { value: [{ clientX: endX, clientY: endY }] });
+    act(() => {
+        element.dispatchEvent(end_event);
+    });
 }
 
 function waitForSongLoaded() {
@@ -861,6 +885,61 @@ describe('PageSongInfo extended', () => {
         });
         expect(event.defaultPrevented).toBe(false);
         expect(setSwitcherMove).not.toHaveBeenCalled();
+    });
+
+    it('swipes between songs in the search list', async () => {
+        searchItems = [{ _type: 'album', id: 99 }, { id: 10 }, { id: 1 }, { id: 20 }];
+        renderPage({ requested_song_id: 1 });
+        await waitForSongLoaded();
+
+        // Vertical movement is not a song swipe
+        swipe(getPageEl(), 120, 220, 100, 300);
+        expect(screen.queryByTestId('song-route')).toBeNull();
+
+        // Swipe left moves to the next song
+        swipe(getPageEl(), 220, 100);
+        const route = await screen.findByTestId('song-route');
+        expect(route).toHaveAttribute('data-id', '20');
+        expect(route).not.toHaveAttribute('data-set');
+    });
+
+    it('swipes right to the previous search song and ignores controls', async () => {
+        searchItems = [{ id: 10 }, { id: 1 }, { id: 20 }];
+        renderPage({ requested_song_id: 1 });
+        await waitForSongLoaded();
+
+        swipe(screen.getByText('Share'), 100, 220);
+        expect(screen.queryByTestId('song-route')).toBeNull();
+
+        swipe(getPageEl(), 100, 220);
+        const route = await screen.findByTestId('song-route');
+        expect(route).toHaveAttribute('data-id', '10');
+    });
+
+    it('swipes between songs in a set when a set is selected', async () => {
+        renderPage({ set_id: 3 });
+        await waitForSongLoaded();
+        await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-set-switcher', '1'));
+        setSwitcherMove.mockClear();
+
+        swipe(getPageEl(), 220, 100);
+        expect(setSwitcherMove).toHaveBeenCalledWith(1);
+        const route = await screen.findByTestId('song-route');
+        expect(route).toHaveAttribute('data-id', '51');
+        expect(route).toHaveAttribute('data-set', '3');
+    });
+
+    it('swipes back through a set', async () => {
+        renderPage({ set_id: 3 });
+        await waitForSongLoaded();
+        await waitFor(() => expect(screen.getByTestId('songs-display')).toHaveAttribute('data-set-switcher', '1'));
+        setSwitcherMove.mockClear();
+
+        swipe(getPageEl(), 100, 220);
+        expect(setSwitcherMove).toHaveBeenCalledWith(-1);
+        const route = await screen.findByTestId('song-route');
+        expect(route).toHaveAttribute('data-id', '49');
+        expect(route).toHaveAttribute('data-set', '3');
     });
 
     it('reloads a song through the refresh button and offline DB', async () => {

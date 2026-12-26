@@ -14,6 +14,7 @@ import { open_new_song_dialog } from '../component/new-song-dialog';
 import { PresentationOptions } from '../component/presentation-options';
 import { Link } from '../component/router-link';
 import { TextDirection } from '../component/song-list';
+import { useSongSwipeNavigation } from '../component/song-swipe';
 import { SongViewOptions } from '../component/song-view-options';
 import { DialogPresent, MobileScroller, SetPrevNext, SongPageSidebar, SongPresentBtn, SongRefreshBtn, SongsDisplay } from '../component/songinfo-other';
 import { FavouriteButton, SongInfoSide } from '../component/songinfo-sidebar';
@@ -34,6 +35,7 @@ import { on_set_db_update } from '../set-db';
 import { SetSwitcher } from '../set-switcher';
 import { useSetting } from '../settings-store';
 import type { Song, SongShortData } from '../song';
+import { get_adjacent_song_id, type SongNavigationDirection } from '../song-navigation';
 import { LOCALE_SORT } from '../sort-helpers';
 import { TransposeDetails } from '../transpose-details';
 import { scroll_to, try_to_run_fn } from '../util';
@@ -118,6 +120,27 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
             to: `/song/${requested_song_id}`,
         }),
         [requested_song_id],
+    );
+
+    const navigate_song = useCallback(
+        (target_song_id: number) => {
+            navigate(set_id !== undefined ? `/song/${target_song_id}/${set_id}` : `/song/${target_song_id}`);
+        },
+        [navigate, set_id],
+    );
+
+    const swipe_song = useCallback(
+        (direction: SongNavigationDirection) => {
+            if (!song) return;
+            const target_song_id = get_adjacent_song_id(song.id, set_id, direction, set_switcher);
+            if (target_song_id !== undefined) navigate_song(target_song_id);
+        },
+        [navigate_song, set_id, set_switcher, song],
+    );
+
+    const swipe_handlers = useSongSwipeNavigation(
+        () => swipe_song(-1),
+        () => swipe_song(1),
     );
 
     // Should we do a redirect to the list page if we are not showing the sidebar?
@@ -438,7 +461,11 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
         <Fragment>
             {show_sidebar && song ? <SongPageSidebar active_song_id={song.id} /> : null}
 
-            <div className={clsx('songinfo-page', show_sidebar && 'with-sidebar')} style={{ minHeight: `calc(100vh - ${verticalPagePadding}px)` }}>
+            <div
+                className={clsx('songinfo-page', show_sidebar && 'with-sidebar')}
+                style={{ minHeight: `calc(100vh - ${verticalPagePadding}px)` }}
+                {...swipe_handlers}
+            >
                 <div className="songinfo-print-title">
                     <Typography component="h4" variant="inherit">
                         <TextDirection lang={song ? song.lang : appLang}>{title}</TextDirection>

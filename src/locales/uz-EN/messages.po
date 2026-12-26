@@ -477,6 +477,10 @@ msgstr "Eng so'ngi ko'rganim"
 msgid "Could not export data"
 msgstr "Ma'lumotlarni eksport qilib bo'lmadi"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Ko'proq tillarni yoqish"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Etalon tovush balandligi"

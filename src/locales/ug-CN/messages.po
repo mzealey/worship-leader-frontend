@@ -477,6 +477,10 @@ msgstr "مەن ئەڭ يېقىندا كۆرگەن"
 msgid "Could not export data"
 msgstr "مەلۇماتلارنى ئېكسپورت قىلغىلى بولمىدى"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "تېخىمۇ كۆپ تىللارنى قوزغىتىش"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "پايدىلىنىش ئاھاڭى"

@@ -477,6 +477,10 @@ msgstr "Най-скоро гледани от мен"
 msgid "Could not export data"
 msgstr "Данните не можаха да се експортират"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Активирай повече езици"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Референтен тон"

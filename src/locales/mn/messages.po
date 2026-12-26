@@ -477,6 +477,10 @@ msgstr "Миний хамгийн сүүлд үзсэн"
 msgid "Could not export data"
 msgstr "Өгөгдлийг экспортлох боломжгүй"
 
+#: src/component/search-filters.tsx
+msgid "Enable More Languages"
+msgstr "Илүү олон хэл идэвхжүүлэх"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Жишиг хөг"
