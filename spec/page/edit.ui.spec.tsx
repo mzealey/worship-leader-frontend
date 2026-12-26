@@ -94,8 +94,10 @@ describe('PageEditTextarea', () => {
 
     it('renders submit and cancel buttons', () => {
         renderWithRouter(<PageEditTextarea type="new" />);
-        expect(screen.getByText('Upload Song')).toBeInTheDocument();
-        expect(screen.getByText('Cancel')).toBeInTheDocument();
+        const upload_button = screen.getByRole('button', { name: 'Upload Song' });
+        expect(upload_button).toBeInTheDocument();
+        expect(upload_button.querySelector('svg')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
     });
 
     it('renders edit welcome text', () => {

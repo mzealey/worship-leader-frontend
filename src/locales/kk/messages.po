@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Сымсыз экрандарды қайта сканерлеу"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Ноталар"
@@ -393,6 +394,7 @@ msgstr "Индекс"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Файлды импорттаңыз немесе сүйреп тастаңыз. Бар жинақтар мен таңдаулылар сақталады; ID-лары бірдей жинақтар импортталған көшірме жаңарақ болса жаңартылады."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Дерекқор қосымшаны ашқан кезде әр 7 күн сайын автоматты түрде жаңартылады. Келесі жаңарту ертең болады."
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Сөздер мен аккордтарды көрсету"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Жинақты бөлісу"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Көрсетілім"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Ноталарды көрсету"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

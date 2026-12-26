@@ -104,6 +104,9 @@ describe('PresenterView', () => {
             Next: () => <svg data-testid="icon-next" />,
             Tune: () => <svg data-testid="icon-tune" />,
             Close: () => <svg data-testid="icon-close" />,
+            VerticalAlignTop: () => <svg data-testid="icon-top" />,
+            VerticalAlignCenter: () => <svg data-testid="icon-middle" />,
+            CastConnected: () => <svg data-testid="icon-cast-connected" />,
         }));
 
         const mod = await import('../../src/component/presenter-view');

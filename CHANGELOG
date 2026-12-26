@@ -1,4 +1,6 @@
 10.2.1 - 22/12/2026
+- Add icons to the presentation position buttons, wireless screen rescan, Reset to defaults, Upload Song and Correct Song buttons, and bottom-align the Worship Leader/Player card illustrations
+- Shorten the song view tabs to Lyrics and Chords and Sheet Music with inline icons, and hide the Capo and Select Key controls when chord display is disabled
 - Use the illustrated square Worship Leader/Player cards on both the welcome screen and Settings, move Choose Song Languages into the App section with an icon, and add icons to Settings section headings and the Update Songs button
 - Simplify the first-time welcome screen with left-aligned language and Worship Leader/Player mode choices, widen the song language chooser, show the spinner centred, and default the UI language's song database to the top selections
 - Serve browser test API, database and WebSocket fixtures locally so browser tests no longer depend on the live production server and cannot stall CI on timeouts

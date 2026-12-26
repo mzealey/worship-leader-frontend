@@ -459,7 +459,7 @@ export const SongsDisplay = ({
         /<chord>/i.test(song.songxml)
     );
 
-    const capo_and_chord_controls = (
+    const capo_and_chord_controls = display_chords ? (
         <>
             <PrintCapoDisplay transpose={transpose} />
             <div className="song-controls-buttons">
@@ -475,7 +475,7 @@ export const SongsDisplay = ({
                 ) : null}
             </div>
         </>
-    );
+    ) : null;
 
     const primary_song_display = is_copyright_restrict ? (
         <Typography component="b" variant="inherit">
@@ -511,13 +511,23 @@ export const SongsDisplay = ({
                     <div className="song-tabs">
                         {!is_copyright_restrict && has_score() && (
                             <Tabs value={prefer_score} variant="fullWidth" centered textColor="primary" indicatorColor="primary" onChange={tab_change}>
-                                <Tab value={0} icon={<Icon.SymbolHasChord />} label={<span className="song-tab-label">{t`Show Lyrics and Chords`}</span>} />
-                                <Tab value={1} icon={<Icon.SymbolHasSheet />} label={<span className="song-tab-label">{t`Show Sheet Music`}</span>} />
+                                <Tab
+                                    value={0}
+                                    iconPosition="start"
+                                    icon={<Icon.SymbolHasChord />}
+                                    label={<span className="song-tab-label">{t`Lyrics and Chords`}</span>}
+                                />
+                                <Tab
+                                    value={1}
+                                    iconPosition="start"
+                                    icon={<Icon.SymbolHasSheet />}
+                                    label={<span className="song-tab-label">{t`Sheet Music`}</span>}
+                                />
                             </Tabs>
                         )}
                     </div>
 
-                    {sidebyside_active ? (
+                    {sidebyside_active && display_chords ? (
                         <div className="sidebyside-top">
                             {capo_and_chord_controls}
                             {show_shared_chord_sheet && song ? (

@@ -30,6 +30,7 @@ function setupStandardMocks() {
         useSetting: (key: string) => {
             if (key === 'sidebyside') return [false, vi.fn()];
             if (key === 'observe-copyright') return [false, vi.fn()];
+            if (key === 'display-chords') return [true, vi.fn()];
             return [false, vi.fn()];
         },
     }));

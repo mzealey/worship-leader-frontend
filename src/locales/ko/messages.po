@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "무선 화면 다시 검색"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "악보"
@@ -393,6 +394,7 @@ msgstr "색인"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "파일을 가져오거나 끌어다 놓으세요. 기존 재생목록과 즐겨찾기는 유지되며, 가져온 사본이 더 최신인 경우 같은 ID의 재생목록이 업데이트됩니다."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 업데이트는 내일 예정입니다"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "가사와 코드 보기"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "세트 공유"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "화면"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "악보 보기"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

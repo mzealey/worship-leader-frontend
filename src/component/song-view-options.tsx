@@ -153,7 +153,7 @@ export function SongViewOptionsContent() {
                 </>
             ) : null}
 
-            <Button variant="outlined" color="primary" fullWidth onClick={resetViewOptions}>
+            <Button variant="outlined" color="primary" fullWidth startIcon={<Icon.ReloadSong />} onClick={resetViewOptions}>
                 {t`Reset to defaults`}
             </Button>
         </div>

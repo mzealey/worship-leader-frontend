@@ -5,6 +5,7 @@ import { useNavigate, useParams } from 'react-router';
 import { Alert } from '../component/alert';
 import { AppDialog } from '../component/app-dialog';
 import { ContentEditable } from '../component/content-editable';
+import * as Icon from '../component/icons';
 import { LockScreen } from '../component/lock-screen';
 import { send_ui_notification } from '../component/notify';
 import { DB } from '../db';
@@ -171,7 +172,7 @@ export const PageEditTextarea = ({ type, song, onClose }: PageEditTextareaProps)
             actions={
                 <>
                     <Button onClick={handleClose}>{t`Cancel`}</Button>
-                    <Button onClick={onSubmit} color="primary" variant="contained">
+                    <Button onClick={onSubmit} color="primary" variant="contained" startIcon={<Icon.Upload />}>
                         {t`Upload Song`}
                     </Button>
                 </>

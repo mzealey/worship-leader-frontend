@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Ji nû ve li ekranên bêtêl bigere"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Pela Mûzîkê"
@@ -393,6 +394,7 @@ msgstr "Nimînok"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Dosyeyekê import bike an jî bikişîne û berde. Lîsteyên lêdanê û bijareyên heyî têne parastin; lîsteyên lêdanê yên ku ID-ya wan heman e, eger kopiya importkirî nûtir be, têne nûjenkirin."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina paşê dê sibê be."
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Peyv û Kord Xuya Bike"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Komê parve bike"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Dîmend"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Pela Mûzîkê Diyar Bike"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

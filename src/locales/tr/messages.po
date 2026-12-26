@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Kablosuz ekranları yeniden tara"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Notalar"
@@ -393,6 +394,7 @@ msgstr "Dizin"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Bir dosyayı içe aktarın ya da sürükleyip bırakın. Mevcut listeler ve favori ilahiler korunur; aynı ID'ye sahip listeler, içe aktarılan kopya daha yeniyse güncellenir."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Veritabanı, uygulamayı açtığınızda her 7 günde bir otomatik olarak güncellenir. Sonraki güncelleme yarın yapılacak"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Söz ve Akorları Göster"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Listeyi Paylaş"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Görünüm"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Nota Sayfasını Göster"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

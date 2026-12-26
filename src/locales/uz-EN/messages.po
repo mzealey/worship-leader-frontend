@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Simsiz ekranlarni qaytadan qidirish"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Nota varag'i"
@@ -393,6 +394,7 @@ msgstr "Indeks"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Faylni import qiling yoki bu yerga tortib tashlang. Mavjud pleylistlar va yoqtirganlar saqlanadi; bir xil IDga ega pleylistlar, agar import qilingan nusxa yangiroq bo'lsa, yangilanadi."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Ma'lumotlar bazasi ilovani ochganingizda har 7 kunda avtomatik yangilanadi. Keyingi yangilanish ertaga amalga oshirilishi kerak"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Qo'shiq so'zlari va akkordlarini ko'rsatish"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "To'plamni ulashish"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Ko'rsatish"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Nota varag'ini ko'rsatish"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

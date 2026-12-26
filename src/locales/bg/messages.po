@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Сканирай отново за безжични екрани"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Ноти"
@@ -393,6 +394,7 @@ msgstr "Индекс"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Импортирайте или плъзнете и пуснете файл. Съществуващите плейлисти и любими се запазват; плейлисти със същия ID се обновяват, ако импортираното копие е по-ново."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Базата данни се обновява автоматично на всеки 7 дни, когато отворите приложението. Следващото обновяване е утре"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Покажи текста и акордите"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Сподели списък"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Показване"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Покажи нотите"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

@@ -104,7 +104,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
 
     const add_button_handler: LastButtonHandler = useMemo(
         () => ({
-            icon: Icon.NewSong,
+            icon: Icon.EditSong,
             title: () => t`Correct Song`,
             to: `/edit-song/${song?.id ?? 0}`,
         }),

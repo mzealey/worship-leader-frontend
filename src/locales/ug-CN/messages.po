@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "سىمسىز ئېكرانلارنى قايتا ئىزدەش"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "نوتىلار"
@@ -393,6 +394,7 @@ msgstr "ئىندېكس"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "ھۆججەتنى ئىمپورت قىلىڭ ياكى سۆرەپ تاشلاڭ. مەۋجۇت قويۇش تىزىملىكلىرى ۋە سۆيۈملۈكلەر ساقلىنىدۇ؛ ئوخشاش ID غا ئىگە قويۇش تىزىملىكلىرى، ئەگەر ئىمپورت قىلىنغان نۇسخا يېڭىراق بولسا، يېڭىلىنىدۇ."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "ساندان ئەپنى ئاچقاندا ھەر 7 كۈندە ئاپتوماتىك يېڭىلىنىدۇ. كېيىنكى يېڭىلاش ئەتە بولۇشى كېرەك"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "سۆزلەر ۋە ئاككوردلارنى كۆرسىتىش"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "توپلانمىنى ھەمبەھىرلەش"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "كۆرسىتىش"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "نوتىلارنى كۆرسىتىش"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

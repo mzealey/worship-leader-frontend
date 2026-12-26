@@ -102,8 +102,10 @@
         }
 
         .MuiTab-root {
+            flex-direction: row;
             min-height: 36px;
             min-width: 0;
+            padding: 6px 12px;
             border-radius: 999px;
             font-size: 0.8125rem;
             font-weight: 600;
@@ -122,7 +124,7 @@
     }
 
     .song-tab-label {
-        flex-grow: 1;
+        flex-grow: 0;
         text-align: center;
     }
 

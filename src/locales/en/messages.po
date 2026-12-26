@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Rescan for wireless screens"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Sheet Music"
@@ -393,6 +394,7 @@ msgstr "Index"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Show Lyrics and Chords"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Share Set"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Display"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Show Sheet Music"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

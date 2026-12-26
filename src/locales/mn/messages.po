@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Утасгүй дэлгэцийг дахин хайх"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Хөгжмийн нот"
@@ -393,6 +394,7 @@ msgstr "Жагсаалт"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Файлыг импортлох эсвэл чирж тавина уу. Одоо байгаа тоглуулах жагсаалт болон дуртай дуунууд хадгалагдана; ижил ID-тай тоглуулах жагсаалтууд нь импортолсон хуулбар нь илүү шинэ байвал шинэчлэгдэнэ."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн шинэчлэл маргааш болно"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Үг, аккорд харуулах"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Багц хуваалцах"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Харагдах байдал"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Дууны нот харуулах"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

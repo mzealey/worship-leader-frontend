@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Znovu vyhledat bezdrátové obrazovky"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Notový zápis"
@@ -393,6 +394,7 @@ msgstr "Rejstřík"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Importujte nebo přetáhněte soubor. Stávající seznamy skladeb a oblíbené zůstanou zachovány; seznamy skladeb se stejným ID se aktualizují, pokud je importovaná kopie novější."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 7 dní. Další aktualizace má být zítra"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Ukázat texty a akordy"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Sdílet sestavu"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Zobrazení"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Ukázat notový zápis"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

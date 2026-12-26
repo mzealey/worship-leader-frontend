@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "Tadiavo indray ny efijery tsy misy tariby"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "Partitura"
@@ -393,6 +394,7 @@ msgstr "Lisitra"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Ampidiro na tarito ary ario eto ny rakitra. Tsy hamafana ny lisitra hira sy ny ankafizina efa misy; havaozina ireo lisitra mitovy ID raha vaovao kokoa ny kopia nafindrana."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "Havaozina ho azy isaky ny 7 andro ny angona rehefa manokatra ny app ianao. Rahampitso no fanavaozana manaraka."
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "Aseho ny tononkira sy ny akora"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "Zarao ny andiany"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "Fisehoana"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "Aseho ny partitura"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

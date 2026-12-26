@@ -225,9 +225,14 @@ describe('PageSettings', () => {
 
         const positionGroup = screen.getByRole('group', { name: 'Position' });
         expect(within(positionGroup).queryByRole('button', { name: 'Bottom' })).toBeNull();
-        expect(within(positionGroup).getByRole('button', { name: 'Middle' })).toHaveAttribute('aria-pressed', 'true');
-        fireEvent.click(within(positionGroup).getByRole('button', { name: 'Top' }));
+        const middle_button = within(positionGroup).getByRole('button', { name: 'Middle' });
+        const top_button = within(positionGroup).getByRole('button', { name: 'Top' });
+        expect(middle_button).toHaveAttribute('aria-pressed', 'true');
+        expect(middle_button.querySelector('svg')).toBeInTheDocument();
+        expect(top_button.querySelector('svg')).toBeInTheDocument();
+        fireEvent.click(top_button);
         expect(settingsMock.settingSetters['presentation-position']).toHaveBeenCalledWith('top');
+        expect(screen.getByRole('button', { name: 'Rescan for wireless screens' }).querySelector('svg')).toBeInTheDocument();
     });
 
     it('shows the presentation chord colour when presentation chords are enabled', () => {
@@ -268,7 +273,9 @@ describe('PageSettings', () => {
         fireEvent.click(screen.getByRole('switch', { name: /Chords in Solfège\?/ }));
         expect(settingsMock.settingSetters['use-solfege']).toHaveBeenCalledWith(true);
 
-        fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
+        const reset_button = screen.getByRole('button', { name: 'Reset to defaults' });
+        expect(reset_button.querySelector('svg')).toBeInTheDocument();
+        fireEvent.click(reset_button);
         expect(settingsMock.resetSettings).toHaveBeenCalledWith([
             'song-zoom',
             'chord-font-size',

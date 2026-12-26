@@ -33,6 +33,7 @@ msgid "Rescan for wireless screens"
 msgstr "ژْه نوو ڤَه لْه أكرانِن بِتِل بْگَرَه"
 
 #: src/component/search-filters.tsx
+#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Sheet Music"
 msgstr "پَلا مووزیكِه"
@@ -393,6 +394,7 @@ msgstr "نْمینوك"
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "دوسیَه‌یِهك ئیمپۆرت بْكَه یان بْكیشینَه أوو بَرْدَه. لیستَیێن لێدانێ أوو بْژارَیێن هَیِه دْمێنِن؛ لیستَیێن لێدانێ یێن هَمان ئایدی، گَر كوپیا ئیمپۆرت‌كْری نووژَنتر بْبِت، سَروَخت دْبْن."
 
+#: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
@@ -998,10 +1000,6 @@ msgid "The database automatically updates every 7 days when you open the app. Th
 msgstr "آگاهیدانك هَر 7 رۆژان ژْه خوَه سَروَخت دْبِت وَختا كۇ تۇ آپپ ڤَه دْكَه. سَروَختكرْنا پِشڤَه سبێ دْبِت"
 
 #: src/component/songinfo-other.tsx
-msgid "Show Lyrics and Chords"
-msgstr "پَیڤ أوو كورد خۇیا بْكَه"
-
-#: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 msgid "Videos"
@@ -1282,10 +1280,6 @@ msgstr "كومِه پارڤَه بْكَه"
 #: src/page/settings.tsx
 msgid "Display"
 msgstr "نیشاندان"
-
-#: src/component/songinfo-other.tsx
-msgid "Show Sheet Music"
-msgstr "پَلا مووزیكِه دْیار بْكَه"
 
 #: src/page/player-songinfo.tsx
 msgid "Recording"

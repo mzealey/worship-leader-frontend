@@ -31,6 +31,7 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.app-mode-chooser\.MuiToggleButtonGroup-root\s*\{[^}]*align-items:\s*stretch/);
         expect(button).not.toMatch(/aspect-ratio/);
         expect(css).toMatch(/\.app-mode-chooser-example\s*\{[^}]*height:\s*108px/);
+        expect(css).toMatch(/\.app-mode-chooser-example\s*\{[^}]*margin-top:\s*auto/);
         expect(css).toMatch(/\.app-mode-chooser-example\s*\{[^}]*border:\s*1px solid/);
         expect(css).toMatch(/\.app-mode-chooser-illustration\s*\{[^}]*height:\s*100%/);
     });
@@ -83,6 +84,13 @@ describe('shared UI styles', () => {
 
         expect(details_rule).toMatch(/padding:\s*14px 20px 14px/);
         expect(controls_rule).toMatch(/padding:\s*14px 24px 24px/);
+    });
+
+    it('keeps the lyrics and sheet music tabs compact with inline icons', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.song-display \.song-tabs \.MuiTab-root\s*\{[^}]*flex-direction:\s*row/);
+        expect(css).toMatch(/\.song-display \.song-tabs \.MuiTab-root\s*\{[^}]*padding:\s*6px 12px/);
+        expect(css).toMatch(/\.song-display \.song-tab-label\s*\{[^}]*flex-grow:\s*0/);
     });
 
     it('spans side-by-side chord controls and fingerings across both columns', () => {

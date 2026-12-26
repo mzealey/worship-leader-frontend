@@ -480,17 +480,23 @@ describe('songinfo-other extended', () => {
             expect(songxmls[0]).toHaveAttribute('data-no-chords', '0');
             expect(songxmls[1]).toHaveAttribute('data-no-chords', '1');
 
-            fireEvent.click(screen.getByText('Show Sheet Music'));
+            const sheet_tab = screen.getByRole('tab', { name: 'Sheet Music' });
+            const lyrics_tab = screen.getByRole('tab', { name: 'Lyrics and Chords' });
+            expect(sheet_tab.querySelector('svg')).toBeInTheDocument();
+            expect(lyrics_tab.querySelector('svg')).toBeInTheDocument();
+
+            fireEvent.click(sheet_tab);
             expect(screen.getByTestId('sheet-music')).toBeInTheDocument();
             expect(screen.queryAllByTestId('songxml')).toHaveLength(0);
             expect(document.querySelector('.sidebyside-panel')).toBeNull();
 
-            fireEvent.click(screen.getByText('Show Lyrics and Chords'));
+            fireEvent.click(lyrics_tab);
             await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
         });
 
         it('spans the chord and capo controls across both side-by-side translations', async () => {
             sideBySide = true;
+            displayChords = true;
             renderWithProviders(
                 <SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
             );
@@ -502,6 +508,24 @@ describe('songinfo-other extended', () => {
             expect(top?.querySelector('[data-testid="capo-change"]')).toBeInTheDocument();
             expect(top?.querySelector('[data-testid="chord-select"]')).toBeInTheDocument();
             expect(document.querySelector('.song-controls .song-controls-buttons')).toBeNull();
+        });
+
+        it('hides capo and key controls when chord display is disabled', async () => {
+            displayChords = false;
+            const first = renderWithProviders(<SongsDisplay song={mockSong} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />);
+            expect(screen.queryByTestId('capo-change')).toBeNull();
+            expect(screen.queryByTestId('chord-select')).toBeNull();
+            expect(screen.queryByTestId('print-capo')).toBeNull();
+            first.unmount();
+
+            sideBySide = true;
+            renderWithProviders(
+                <SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
+            );
+            await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
+            expect(document.querySelector('.sidebyside-top')).toBeNull();
+            expect(screen.queryByTestId('capo-change')).toBeNull();
+            expect(screen.queryByTestId('chord-select')).toBeNull();
         });
 
         it('renders one shared chord fingering sheet across both side-by-side translations', async () => {
@@ -532,7 +556,7 @@ describe('songinfo-other extended', () => {
         it('keeps lyrics display when score rendering is unavailable', () => {
             canDoWorker = false;
             renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
-            fireEvent.click(screen.getByText('Show Sheet Music'));
+            fireEvent.click(screen.getByRole('tab', { name: 'Sheet Music' }));
             expect(screen.queryByTestId('sheet-music')).toBeNull();
             expect(screen.getAllByTestId('songxml').length).toBeGreaterThan(0);
         });
@@ -590,6 +614,7 @@ describe('songinfo-other extended', () => {
             expect(screen.queryByTestId('song-top-info')).toBeNull();
             expect(screen.getByTestId('presenter-view')).toHaveAttribute('data-song', '');
 
+            displayChords = true;
             renderWithProviders(
                 <SongsDisplay song={{ ...mockSong, songxml: '<verse>plain</verse>', files: [] }} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
             );
@@ -598,6 +623,7 @@ describe('songinfo-other extended', () => {
         });
 
         it('renders chord selector for chord songs without an abc file', () => {
+            displayChords = true;
             renderWithProviders(
                 <SongsDisplay
                     song={{ ...mockSong, songxml: '<verse><chord>Am</chord>text</verse>', files: [] }}
@@ -609,6 +635,7 @@ describe('songinfo-other extended', () => {
         });
 
         it('renders chord selector for abc songs without chords', () => {
+            displayChords = true;
             renderWithProviders(
                 <SongsDisplay song={{ ...mockSong, songxml: '<verse>no chords</verse>' }} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
             );
@@ -619,7 +646,7 @@ describe('songinfo-other extended', () => {
             observeCopyright = true;
             renderWithProviders(<SongsDisplay song={{ ...mockSong, copyright_restricted: true }} update_item_refs={vi.fn()} />);
             expect(screen.getByText('Unfortunately, due to copyright reasons this song cannot be displayed')).toBeInTheDocument();
-            expect(screen.queryByText('Show Sheet Music')).toBeNull();
+            expect(screen.queryByRole('tab', { name: 'Sheet Music' })).toBeNull();
             expect(screen.queryByTestId('songxml')).toBeNull();
             expect(screen.queryByTestId('sheet-music')).toBeNull();
         });

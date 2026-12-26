@@ -3,6 +3,7 @@ import { Button, FormControlLabel, Switch, ToggleButton, ToggleButtonGroup } fro
 import { get_presentation, useCast } from '../dual-present';
 import { useSetting, type Settings } from '../settings-store';
 import { ChordColorPicker } from './chord-color-picker';
+import * as Icon from './icons';
 import { PresentationPreview } from './presentation-preview';
 
 const PresentationOptionSwitch = ({ setting, label }: { setting: keyof Settings; label: string }) => {
@@ -46,13 +47,25 @@ export function PresentationOptions() {
                         className="settings-control"
                         aria-label={t`Position`}
                     >
-                        <ToggleButton value="top">{t`Top`}</ToggleButton>
-                        <ToggleButton value="middle">{t`Middle`}</ToggleButton>
+                        <ToggleButton value="top">
+                            <Icon.VerticalAlignTop fontSize="small" />
+                            {t`Top`}
+                        </ToggleButton>
+                        <ToggleButton value="middle">
+                            <Icon.VerticalAlignCenter fontSize="small" />
+                            {t`Middle`}
+                        </ToggleButton>
                     </ToggleButtonGroup>
                 </div>
             </div>
             {show_cast_scan ? (
-                <Button color="primary" variant="contained" fullWidth onClick={() => get_presentation().then((p) => p.enter_cast_mode())}>
+                <Button
+                    color="primary"
+                    variant="contained"
+                    fullWidth
+                    startIcon={<Icon.CastConnected />}
+                    onClick={() => get_presentation().then((p) => p.enter_cast_mode())}
+                >
                     {t`Rescan for wireless screens`}
                 </Button>
             ) : null}
