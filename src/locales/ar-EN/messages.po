@@ -283,7 +283,7 @@ msgstr "ạ̉ḍf ạ̹ly̱ ạlmjmwʿẗ"
 msgid "Reset to defaults"
 msgstr "iʿạdt ạltʿyyn ạ̹ly̱ ạlạʿdạdạt ạlạftrạḍyẗ"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "ạstmʿ fqṭ lltrạnym wạẓhr ạlklmạt"
 
@@ -421,6 +421,10 @@ msgstr "ạ̉ḍf trnymẗ jdydẗ"
 msgid "Theme"
 msgstr "ạlmẓhr"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "lgẖạt ạltrạnym"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "ạ̹ẓhạr jmyʿ mwạḍʿ ạ̉ṣạbʿ ạlkwrdạt fy ạlạʿlạ?"
@@ -494,10 +498,6 @@ msgstr "ạlkẖrwj mn ạlʿrḍ"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "ạlạ̉ktẖr msẖạhdẗ mn qbly"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "ạllgẖạt"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "tḍmyn ʿnwạn trnymẗ ạlmṣdr"
 msgid "A playlist from Worship Leader"
 msgstr "qạỷmẗ tsẖgẖyl mn tṭbyq qạỷd ạltsbyḥ"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "kẖyạrạt ạlʿrḍ ạltqdyṃy"
 msgid "Album art"
 msgstr "gẖlạf ạlạ̉lbwm"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "qạỷd ạltsbyḥ"
@@ -1198,7 +1198,7 @@ msgstr "ạltmryr lạsfl"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ạ̉nt tstkẖdm hdẖạ ạltṭbyq ḥạlyạaⁿ fy mtṣfḥ wyb. mn ạlạ̉shl bktẖyr ạstkẖdạm ạltṭbyq ạlạ̉ṣly ạlmtạḥ mn ạlmtjr. hl tryd tnzylh ạlạn?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "ạẓhr kl sẖyʾ: bḥtẖ mtqdm، ạlkwrdạt wạlnwtạt ạlmwsyqyẗ"
 
@@ -1206,8 +1206,7 @@ msgstr "ạẓhr kl sẖyʾ: bḥtẖ mtqdm، ạlkwrdạt wạlnwtạt ạlmwsy
 msgid "Chromatic"
 msgstr "krwmạtyky"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "ạlmsẖgẖl"
 

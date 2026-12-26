@@ -283,7 +283,7 @@ msgstr "Листейе Екле"
 msgid "Reset to defaults"
 msgstr "Варсайъланларга сфърла"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Садже тапънмайы динле ве сьозлери гьор"
 
@@ -421,6 +421,10 @@ msgstr "Йени Илахи Гьондер"
 msgid "Theme"
 msgstr "Тема"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Илахи Диллери"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Тюм акор пармак позиционларънъ юкаръда гьостер?"
@@ -494,10 +498,6 @@ msgstr "Сунумдан чък"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Ен Чок Гьорюнтюледиим"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Диллер"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Орижинал илахи башлък дахил ет"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader тарафъндан ьонерилен бир листе"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Сунум Сеченеклери"
 msgid "Album art"
 msgstr "Албюм гапағы"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Тапънма ЬОндери"
@@ -1198,7 +1198,7 @@ msgstr "Ашағы кайдыр"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Бу уйгуламайъ шу анда веб тарайъджъсънда кулланъйорсунуз. Магъазадан темин едилебилен ерли уйгуламайъ кулланмак чок даха колайдър. Буну шимди индирмек истер мисиниз?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Һер шейи гьостер: гелишмиш арама, акорлар ве ноталар"
 
@@ -1206,8 +1206,7 @@ msgstr "Һер шейи гьостер: гелишмиш арама, акорл�
 msgid "Chromatic"
 msgstr "Кроматик"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Ойнатъджъ"
 

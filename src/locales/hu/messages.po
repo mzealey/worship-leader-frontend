@@ -283,7 +283,7 @@ msgstr "Hozzáadás Set-hez"
 msgid "Reset to defaults"
 msgstr "Visszaállítás alapértelmezett értékekre"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Csak hallgasd a dicsőítést és nézd a szöveget"
 
@@ -421,6 +421,10 @@ msgstr "Új dal beküldése"
 msgid "Theme"
 msgstr "Téma"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Dalok nyelvei"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Az összes akkord ujjrendjének mutatása felül?"
@@ -494,10 +498,6 @@ msgstr "Kilépés a vetítésből"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Általam legtöbbször megtekintett"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Nyelvek"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "A fordítás forrásának címének megjelenítése"
 msgid "A playlist from Worship Leader"
 msgstr "Egy lejátszási lista a Worship Leader alkalmazásból"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Vetítési beállítások"
 msgid "Album art"
 msgstr "Albumkép"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -1198,7 +1198,7 @@ msgstr "Görgetés lefelé"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Jelenleg a webes böngésző alapú alkalmazást használod. A jobb felhasználói élményért használd az app-ot eszközödön. Szeretnéd letölteni az app-ot?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Minden megjelenítése: fejlett keresés, akkordok és kotta"
 
@@ -1206,8 +1206,7 @@ msgstr "Minden megjelenítése: fejlett keresés, akkordok és kotta"
 msgid "Chromatic"
 msgstr "Kromatikus"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Lejátszó"
 

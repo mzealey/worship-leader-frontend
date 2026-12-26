@@ -283,7 +283,7 @@ msgstr "세트에 추가"
 msgid "Reset to defaults"
 msgstr "기본값으로 재설정"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "찬양을 듣고 가사만 보세요"
 
@@ -421,6 +421,10 @@ msgstr "새 찬양 제출"
 msgid "Theme"
 msgstr "테마"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "찬양 언어"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "상단에 모든 코드 운지법 표시?"
@@ -494,10 +498,6 @@ msgstr "프레젠테이션 종료"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "내가 가장 많이 본 순"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "언어"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "번역 원곡 제목 포함"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader의 재생목록"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "프레젠테이션 옵션"
 msgid "Album art"
 msgstr "앨범 아트"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -1198,7 +1198,7 @@ msgstr "아래로 스크롤"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "현재 웹 브라우저에서 이 앱을 사용하고 있습니다. 스토어에서 제공되는 네이티브 앱이 훨씬 사용하기 편리합니다. 지금 다운로드하시겠습니까?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "모두 보기: 고급 검색, 코드 및 악보"
 
@@ -1206,8 +1206,7 @@ msgstr "모두 보기: 고급 검색, 코드 및 악보"
 msgid "Chromatic"
 msgstr "크로매틱"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "플레이어"
 

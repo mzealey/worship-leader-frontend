@@ -283,7 +283,7 @@ msgstr "To'plamga qo'shish"
 msgid "Reset to defaults"
 msgstr "Standart holatga qaytarish"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Faqat qo'shiqni tinglang va so'zlarini ko'ring"
 
@@ -421,6 +421,10 @@ msgstr "Yangi qo'shiqni yuborish"
 msgid "Theme"
 msgstr "Mavzu"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Qo'shiq tillari"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Barcha akkord barmoq pozitsiyalarini yuqorida ko'rsatilsinmi?"
@@ -494,10 +498,6 @@ msgstr "Namoyishdan chiqish"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Eng ko'p ko'rganim"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Tillar"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Tarjima manbasi sarlavhasini kiritish"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leaderdan pleylist"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Namoyish variantlari"
 msgid "Album art"
 msgstr "Albom muqovasi"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -1198,7 +1198,7 @@ msgstr "Pastga surish"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Siz ushbu ilovani hozirda veb-brauzerda ishlatmoqdasiz. Do'konda mavjud bo'lgan mahalliy ilovadan foydalanish ancha osonroq. Uni hoziroq yuklab olishni xohlaysizmi?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Hammasini ko'rsatish: kengaytirilgan qidiruv, akkordlar va nota varag'i"
 
@@ -1206,8 +1206,7 @@ msgstr "Hammasini ko'rsatish: kengaytirilgan qidiruv, akkordlar va nota varag'i"
 msgid "Chromatic"
 msgstr "Xromatik"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Pleyer"
 

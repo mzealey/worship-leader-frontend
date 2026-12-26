@@ -283,7 +283,7 @@ msgstr "أضف إلى المجموعة"
 msgid "Reset to defaults"
 msgstr "إعادة التعيين إلى الإعدادات الافتراضية"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "استمع فقط للترانيم وشاهد الكلمات"
 
@@ -421,6 +421,10 @@ msgstr "إرسال ترنيمة جديدة"
 msgid "Theme"
 msgstr "المظهر"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "لغات الترانيم"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "إظهار جميع مواضع أصابع الكوردات في الأعلى؟"
@@ -494,10 +498,6 @@ msgstr "الخروج من العرض"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "الأكثر مشاهدة من قبلي"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "اللغات"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "تضمين عنوان ترنيمة المصدر"
 msgid "A playlist from Worship Leader"
 msgstr "قائمة تشغيل من تطبيق قائد التسبيح"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "خيارات العرض التقديمي"
 msgid "Album art"
 msgstr "غلاف الألبوم"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "قائد التسبيح"
@@ -1198,7 +1198,7 @@ msgstr "التمرير لأسفل"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "أنت تستخدم هذا التطبيق حالياً في متصفح ويب. من الأسهل بكثير استخدام التطبيق الأصلي المتاح من المتجر. هل تريد تنزيله الآن؟"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "اعرض كل شيء: بحث متقدم، الكوردات والنوتات الموسيقية"
 
@@ -1206,8 +1206,7 @@ msgstr "اعرض كل شيء: بحث متقدم، الكوردات والنوت�
 msgid "Chromatic"
 msgstr "كروماتيكي"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "المشغل"
 

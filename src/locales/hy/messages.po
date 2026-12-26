@@ -283,7 +283,7 @@ msgstr "Ավելացնել ցանկում"
 msgid "Reset to defaults"
 msgstr "Վերականգնել լռելյայն արժեքները"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Պարզապես լսեք փառաբանությունը և տեսեք բառերը"
 
@@ -421,6 +421,10 @@ msgstr "Ուղարկել նոր երգ"
 msgid "Theme"
 msgstr "Թեմա"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Երգերի լեզուները"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Ցույց տա՞լ բոլոր ակորդների մատների դիրքերը վերևում։"
@@ -494,10 +498,6 @@ msgstr "Դուրս գալ ներկայացումից"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Իմ ամենաշատ դիտածները"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Լեզուներ"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Ներառել թարգմանության աղբյուրի վերնագ�
 msgid "A playlist from Worship Leader"
 msgstr "Նվագարկման ցանկ Worship Leader-ից"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Ներկայացման ընտրանքներ"
 msgid "Album art"
 msgstr "Ալբոմի կազմը"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -1198,7 +1198,7 @@ msgstr "Ոլորել ներքև"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Այս պահին օգտագործում եք այս հավելվածը վեբ զննարկիչում։ Խանութից հասանելի բնիկ հավելվածը շատ ավելի հարմար է օգտագործել։ Ցանկանո՞ւմ եք ներբեռնել այն հիմա։"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Ցույց տալ ամեն ինչ՝ ընդլայնված որոնում, ակորդներ և նոտագրություն"
 
@@ -1206,8 +1206,7 @@ msgstr "Ցույց տալ ամեն ինչ՝ ընդլայնված որոնում,
 msgid "Chromatic"
 msgstr "Քրոմատիկ"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Նվագարկիչ"
 

@@ -1,0 +1,117 @@
+// app-mode-chooser.tsx
+
+.app-mode-chooser.MuiToggleButtonGroup-root {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+}
+
+.app-mode-chooser.MuiToggleButtonGroup-root .MuiToggleButton-root {
+    display: flex;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid transparent !important;
+    border-radius: 16px !important;
+    margin: 0 !important;
+    background-color: var(--mui-palette-background-grey);
+    color: var(--mui-palette-text-primary);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    line-height: 1.25;
+    text-align: center;
+    text-transform: none;
+    transition:
+        background-color var(--app-transition-fast),
+        color var(--app-transition-fast),
+        border-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast);
+
+    &:hover {
+        background-color: var(--mui-palette-border-main);
+    }
+
+    &.Mui-selected,
+    &.Mui-selected:hover {
+        background-color: var(--mui-palette-primary-main);
+        border-color: var(--mui-palette-primary-main);
+        color: var(--mui-palette-primary-contrastText);
+        font-weight: 650;
+        box-shadow: 0 3px 10px -2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.5);
+    }
+
+    &.Mui-selected .app-mode-chooser-detail {
+        color: inherit;
+        opacity: 0.85;
+    }
+
+    &.Mui-selected .app-mode-chooser-example {
+        border-color: currentColor;
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.app-mode-chooser-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+
+.app-mode-chooser-example {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 108px;
+    width: 100%;
+    height: 108px;
+    margin-top: 3px;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 10px;
+    background-color: var(--mui-palette-background-paper);
+}
+
+.app-mode-chooser-illustration {
+    display: block;
+    width: 100%;
+    max-width: 156px;
+    height: 100%;
+    max-height: 104px;
+    flex: 0 1 auto;
+}
+
+.app-mode-chooser-title {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.app-mode-chooser-detail {
+    color: var(--mui-palette-text-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-weight: 450;
+}
+
+@media (max-width: 420px) {
+    .app-mode-chooser.MuiToggleButtonGroup-root {
+        grid-template-columns: 1fr;
+    }
+
+    .app-mode-chooser.MuiToggleButtonGroup-root .MuiToggleButton-root {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-mode-chooser.MuiToggleButtonGroup-root .MuiToggleButton-root {
+        transition: none;
+    }
+}

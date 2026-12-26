@@ -17,7 +17,9 @@ describe('settings styles', () => {
         expect(css).toMatch(/\.settings-field \.MuiToggleButton-root\.Mui-selected \.settings-db-option-detail\s*\{[^}]*color:\s*inherit/);
     });
 
-    it('sizes the mode icons small enough for the compact toggle buttons', () => {
-        expect(css).toMatch(/\.settings-field \.settings-mode-icon\s*\{[^}]*font-size:\s*15px/);
+    it('shows icons alongside settings section headings', () => {
+        expect(css).toMatch(/\.settings-section-heading\s*\{[^}]*display:\s*flex/);
+        expect(css).toMatch(/\.settings-section-heading\s*\{[^}]*align-items:\s*center/);
+        expect(css).toMatch(/\.settings-section-icon\s*\{[^}]*font-size:\s*18px/);
     });
 });

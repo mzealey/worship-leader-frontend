@@ -283,7 +283,7 @@ msgstr "Сијаһыја əлавə ет"
 msgid "Reset to defaults"
 msgstr "Стандарт дәјәрләрә сыфырла"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Јалныз илаһилəри динлə вə сөзлəри ҝөр"
 
@@ -421,6 +421,10 @@ msgstr "Јени маһны јүклəмəк"
 msgid "Theme"
 msgstr "Мөвзу"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Маһны диллəри"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Бүтүн аккордларын бармаг дүзүмләри јухарыда ҝөстәрилсин?"
@@ -494,10 +498,6 @@ msgstr "Тəгдиматдан чых"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Ән чох бахдыгларым"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Диллəр"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Тəрҹүмə мəнбəји маһнынын башлығыны гош
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader тəрəфиндəн бир сијаһы"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Тəгдимат Сечимлəри"
 msgid "Album art"
 msgstr "Албом гапағы"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Илаһи маһнылар"
@@ -1198,7 +1198,7 @@ msgstr "Ашағы сүрүшдүр"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Һал-һазырда програмы браузердə ишлəдирсиниз. Мағазадан əлда олунан јерли програмдан истифадə етмəк даһа асандыр. Инди јүклəмəк истəјирсинизми?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Һəр шейи ҝөстəр: тəкмил ахтарыш, аккордлар вə нотлар"
 
@@ -1206,8 +1206,7 @@ msgstr "Һəр шейи ҝөстəр: тəкмил ахтарыш, аккорд�
 msgid "Chromatic"
 msgstr "Хроматик"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Плејер"
 

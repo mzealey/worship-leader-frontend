@@ -65,6 +65,8 @@ describe('PageFirsttimeWelcome', () => {
         expect(modeGroup).toHaveTextContent('Show everything: advanced search, chords and sheet music');
         expect(modeGroup).toHaveTextContent('Player');
         expect(modeGroup).toHaveTextContent('Just listen to worship and see the lyrics');
+        expect(screen.getByTestId('worship-mode-illustration')).toBeInTheDocument();
+        expect(screen.getByTestId('player-mode-illustration')).toBeInTheDocument();
 
         fireEvent.click(screen.getByRole('button', { name: /Player/ }));
         expect(settingsMock.settingSetters['app-mode']).toHaveBeenCalledWith('player');

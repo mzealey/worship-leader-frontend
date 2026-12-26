@@ -283,7 +283,7 @@ msgstr "Добави в списък"
 msgid "Reset to defaults"
 msgstr "Възстанови по подразбиране"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Просто слушай поклонението и виж текста"
 
@@ -421,6 +421,10 @@ msgstr "Изпрати нова песен"
 msgid "Theme"
 msgstr "Тема"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Езици на песните"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Да се показват ли всички пръстовки на акордите отгоре?"
@@ -494,10 +498,6 @@ msgstr "Изход от представянето"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Най-гледани от мен"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Езици"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Включи заглавието на източника на прев�
 msgid "A playlist from Worship Leader"
 msgstr "Плейлист от Worship Leader"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Опции за представяне"
 msgid "Album art"
 msgstr "Обложка на албума"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Водач на поклонение"
@@ -1198,7 +1198,7 @@ msgstr "Превъртане надолу"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "В момента използвате тази програма в уеб браузър. Много по-лесно е да използвате програма за тази операционна система от магазина.  Искате ли да я изтеглите сега?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Покажи всичко: разширено търсене, акорди и ноти"
 
@@ -1206,8 +1206,7 @@ msgstr "Покажи всичко: разширено търсене, акорд
 msgid "Chromatic"
 msgstr "Хроматичен"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Плейър"
 

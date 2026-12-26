@@ -283,7 +283,7 @@ msgstr "Жыйнакка кошуу"
 msgid "Reset to defaults"
 msgstr "Демейки маанилерге кайтаруу"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Жөн гана табынууну угуп, сөздөрүн көрүңүз"
 
@@ -421,6 +421,10 @@ msgstr "Жаңы ыр тапшыруу"
 msgid "Theme"
 msgstr "Тема"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Ыр тилдери"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Бардык аккорддордун басуусун жогоруда көрсөтсүнбү?"
@@ -494,10 +498,6 @@ msgstr "Көрсөтүүдөн чыгуу"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Мен эң көп карагандар"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Тилдер"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Котормо жасалган булактын атын кошуу"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader колдонмосунан жыйнак"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Көрсөтүү параметрлери"
 msgid "Album art"
 msgstr "Альбомдун мукабасы"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Табынуу лидери"
@@ -1198,7 +1198,7 @@ msgstr "Төмөн сыдыруу"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Азыркы учурда бул колдонмону браузериңизде колдонуп жатасыз. Колдонмолор дүкөнүндөгү колдонмо менен пайдалансаңыз алда канча ыңгайлуураак. Аны азыр жүктөп алгыңыз келеби?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Баарын көрсөтүү: кеңейтилген издөө, аккорддор жана ноталар"
 
@@ -1206,8 +1206,7 @@ msgstr "Баарын көрсөтүү: кеңейтилген издөө, акк
 msgid "Chromatic"
 msgstr "Хроматикалык"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Ойноткуч"
 

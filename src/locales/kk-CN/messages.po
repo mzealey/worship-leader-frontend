@@ -283,7 +283,7 @@ msgstr "جيناققا قوسۋ"
 msgid "Reset to defaults"
 msgstr "ادەپكى ماندەرگە قايتارۋ"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "ماداقتاۋدى تىڭداپ، سوزدەرىن كورىڭىز"
 
@@ -421,6 +421,10 @@ msgstr "جاڭا ٴاندى ۇسىنۋ"
 msgid "Theme"
 msgstr "تاقىرىپ"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "اندەردىڭ ٴتىلى"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "بارلىق اككوردتاردىڭ بارماقپەن باسۋىن جوعارىدا كورسەتۋ بە؟"
@@ -494,10 +498,6 @@ msgstr "كورسەتىلىمنەن شىعۋ"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "وزىم كوپ قاراعاندار"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "تىلدەر"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "اۋدارما تۇپنۇسقا اتاۋىن قوسۋ"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader قوسىمشاسىنان جيناق"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "كورسەتىلىم پارامەترلەرى"
 msgid "Album art"
 msgstr "البوم مۇقاباسى"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "ماداقتاۋ جەتەكشى"
@@ -1198,7 +1198,7 @@ msgstr "تومەن سىرعىتۋ"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ٴسىز قازىر بۇل قوسىمشانى عالامتور شولعىشىندا قولدانىپ جاتىرسىز. دۇكاندا بار جەرگىلىكتى قوسىمشا ارقىلى قولدانۋ ٴتيىمدىرەك. ونى قازىر جۇكتەپ العىڭىز كەلە مە؟"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "بارلىعىن كورسەتۋ: كەڭەيتىلگەن ىزدەۋ، اككوردتار جانە نوتالار"
 
@@ -1206,8 +1206,7 @@ msgstr "بارلىعىن كورسەتۋ: كەڭەيتىلگەن ىزدەۋ، ا�
 msgid "Chromatic"
 msgstr "حروماتيكالىق"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "ويناتقىش"
 

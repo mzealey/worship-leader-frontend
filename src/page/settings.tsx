@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useAppMode } from '../app-mode';
+import { AppModeChooser } from '../component/app-mode-chooser';
 import { ImageButton, ThinPage } from '../component/basic';
 import { CopyButton } from '../component/copy-button';
 import * as Icon from '../component/icons';
@@ -147,7 +148,7 @@ const ReloadDBBtn = (props: ReloadDBBtnProps) => {
     }
 
     return (
-        <Button color="primary" variant="contained" onClick={reloaddb} {...props}>
+        <Button color="primary" variant="contained" startIcon={<Icon.ReloadSong />} onClick={reloaddb} {...props}>
             {t`Update Songs`}
         </Button>
     );
@@ -160,10 +161,19 @@ export function days_until(ts: number, now = Date.now()): number {
     return Math.max(0, Math.round((start_of_day(new Date(ts)) - start_of_day(new Date(now))) / DAY_MS));
 }
 
-const SettingsSection = ({ title, children }: { title: string; children: ReactNode }) => (
+const SettingsSection = ({
+    title,
+    icon: IconComponent,
+    children,
+}: {
+    title: string;
+    icon?: React.ComponentType<{ className?: string }>;
+    children: ReactNode;
+}) => (
     <section className="settings-section">
         <Typography component="h2" variant="subtitle1" className="settings-section-heading">
-            {title}
+            {IconComponent ? <IconComponent className="settings-section-icon" /> : null}
+            <span>{title}</span>
         </Typography>
         <div className="settings-section-content">{children}</div>
     </section>
@@ -204,7 +214,6 @@ const DbOptionLabel = ({ text }: { text: string }) => {
 export const PageSettings = () => {
     const appMode = useAppMode();
     const isPlayer = appMode === 'player';
-    const [, setModeSetting] = useSetting('app-mode');
     const [theme, setTheme] = useSetting('theme');
     const [dbType, setDbType] = useState<string>('');
     const [nextUpdateTs, setNextUpdateTs] = useState<number | null>(null);
@@ -256,7 +265,7 @@ export const PageSettings = () => {
                     </ImageButton>
                 </TopBar>
                 <div className="settings-content">
-                    <SettingsSection title={t`App`}>
+                    <SettingsSection title={t`App`} icon={Icon.Settings}>
                         <FormControlLabel
                             className="settings-label settings-language-label"
                             label={t`App language`}
@@ -266,25 +275,15 @@ export const PageSettings = () => {
 
                         <div className="settings-field">
                             <span className="settings-field-label">{t`App mode`}</span>
-                            <ToggleButtonGroup
-                                exclusive
-                                size="small"
-                                value={appMode}
-                                onChange={(_e, value) => {
-                                    if (value !== null) setModeSetting(value);
-                                }}
-                                className="settings-control"
-                                aria-label={t`App mode`}
-                            >
-                                <ToggleButton value="worship">
-                                    <Icon.SymbolHasChord className="settings-mode-icon" />
-                                    {t`Worship Leader`}
-                                </ToggleButton>
-                                <ToggleButton value="player">
-                                    <Icon.Headphones className="settings-mode-icon" />
-                                    {t`Player`}
-                                </ToggleButton>
-                            </ToggleButtonGroup>
+                            <AppModeChooser />
+                        </div>
+
+                        <div className="settings-field">
+                            <span className="settings-field-label">{t`Song Languages`}</span>
+                            <Button color="primary" variant="contained" fullWidth startIcon={<Icon.Language />} onClick={() => setShowDbLang(true)}>
+                                {t`Choose Song Languages`}
+                            </Button>
+                            {showDbLang ? <DialogDbLangs onClose={() => setShowDbLang(false)} /> : null}
                         </div>
 
                         <div className="settings-field">
@@ -350,15 +349,8 @@ export const PageSettings = () => {
                         )}
                     </SettingsSection>
 
-                    <SettingsSection title={t`Languages`}>
-                        {showDbLang ? <DialogDbLangs onClose={() => setShowDbLang(false)} /> : null}
-                        <Button color="primary" variant="contained" onClick={() => setShowDbLang(true)} fullWidth>
-                            {t`Choose Song Languages`}
-                        </Button>
-                    </SettingsSection>
-
                     {!isPlayer && is_cordova() && window.plugins && window.plugins.insomnia ? (
-                        <SettingsSection title={t`Display`}>
+                        <SettingsSection title={t`Display`} icon={Icon.Present}>
                             <div className="settings-list">
                                 <SettingSwitch setting="poweron" label={t`Don't allow screen to turn off while using program`} />
                             </div>
@@ -367,18 +359,18 @@ export const PageSettings = () => {
 
                     {!isPlayer ? (
                         <>
-                            <SettingsSection title={t`View options`}>
+                            <SettingsSection title={t`View options`} icon={Icon.Tune}>
                                 <SongViewOptionsContent />
                             </SettingsSection>
 
-                            <SettingsSection title={t`Presentation`}>
+                            <SettingsSection title={t`Presentation`} icon={Icon.PresentCast}>
                                 <PresentationOptions />
                             </SettingsSection>
                         </>
                     ) : null}
 
                     {may_support_offline() && (
-                        <SettingsSection title={t`Database`}>
+                        <SettingsSection title={t`Database`} icon={Icon.Storage}>
                             <div className="settings-field">
                                 <span className="settings-field-label">{t`Song Database`}</span>
                                 <ToggleButtonGroup
@@ -426,7 +418,7 @@ export const PageSettings = () => {
                         </SettingsSection>
                     )}
 
-                    <SettingsSection title={t`App information`}>
+                    <SettingsSection title={t`App information`} icon={Icon.Details}>
                         <Button
                             variant="outlined"
                             color="primary"

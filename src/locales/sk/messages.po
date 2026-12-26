@@ -283,7 +283,7 @@ msgstr "Pridať do zoznamu"
 msgid "Reset to defaults"
 msgstr "Obnoviť predvolené hodnoty"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Len počúvajte chvály a sledujte text"
 
@@ -421,6 +421,10 @@ msgstr "Odoslať novú pieseň"
 msgid "Theme"
 msgstr "Téma"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Jazyky piesní"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Zobraziť všetky akordové prstoklady hore?"
@@ -494,10 +498,6 @@ msgstr "Ukončiť prezentáciu"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Mnou najčastejšie zobrazené"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Jazyky"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Zahrnúť názov zdrojovej piesne"
 msgid "A playlist from Worship Leader"
 msgstr "Zoznam skladieb z Worship Leader"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Možnosti prezentácie"
 msgid "Album art"
 msgstr "Obal albumu"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader - spevník chvál"
@@ -1198,7 +1198,7 @@ msgstr "Posunúť nadol"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Momentálne používate túto aplikáciu v internetovom prehliadači. Oveľa jednoduchšie je používať natívnu aplikáciu dostupnú v obchode s aplikáciami. Chcete si ju teraz stiahnuť?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Zobraziť všetko: rozšírené hľadanie, akordy a notový zápis"
 
@@ -1206,8 +1206,7 @@ msgstr "Zobraziť všetko: rozšírené hľadanie, akordy a notový zápis"
 msgid "Chromatic"
 msgstr "Chromatická"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Prehrávač"
 

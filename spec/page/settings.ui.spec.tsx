@@ -1,6 +1,5 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { SymbolHasChord } from '../../src/component/icons';
 import { createEventSocketMock } from '../helpers/mocks/event-socket';
 import { createGlobalsMock } from '../helpers/mocks/globals';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -122,7 +121,6 @@ describe('PageSettings', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual([
             'App',
-            'Languages',
             'View options',
             'Presentation',
             'Database',
@@ -177,9 +175,22 @@ describe('PageSettings', () => {
         expect(screen.getByText('Theme')).toBeInTheDocument();
     });
 
-    it('renders song language button', () => {
+    it('puts the song language button third in the App section with an icon', () => {
         renderWithRouter(<PageSettings />);
-        expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
+        const appSection = screen.getByRole('heading', { name: 'App' }).closest('section')!;
+        const content = appSection.querySelector('.settings-section-content')!;
+        const thirdControl = content.children[2] as HTMLElement;
+
+        expect(within(thirdControl).getByText('Song Languages')).toBeInTheDocument();
+        expect(within(thirdControl).getByText('Choose Song Languages')).toBeInTheDocument();
+        expect(thirdControl.querySelector('svg')).toBeInTheDocument();
+    });
+
+    it('shows icons beside settings section headings', () => {
+        renderWithRouter(<PageSettings />);
+        for (const heading of screen.getAllByRole('heading')) {
+            expect(heading.querySelector('svg')).toBeInTheDocument();
+        }
     });
 
     it('renders display options in app and lyric options in view options', () => {
@@ -457,17 +468,13 @@ describe('PageSettings', () => {
         expect(worshipBtn).toHaveAttribute('aria-pressed', 'true');
         expect(playerBtn).toHaveAttribute('aria-pressed', 'false');
 
-        const worshipIcon = worshipBtn.querySelector('.settings-mode-icon');
-        const playerIcon = playerBtn.querySelector('.settings-mode-icon');
-        expect(worshipIcon).toHaveAttribute('aria-hidden', 'true');
-        expect(playerIcon).toHaveAttribute('aria-hidden', 'true');
-        const { container: chord_icon } = render(<SymbolHasChord />);
-        expect(worshipIcon?.querySelector('path')?.getAttribute('d')).toBe(chord_icon.querySelector('path')?.getAttribute('d'));
-        expect(playerIcon?.querySelector('path')?.getAttribute('d')).toBeTruthy();
-        expect(worshipIcon?.querySelector('path')?.getAttribute('d')).not.toBe(playerIcon?.querySelector('path')?.getAttribute('d'));
+        expect(within(worshipBtn).getByTestId('worship-mode-illustration')).toBeInTheDocument();
+        expect(within(playerBtn).getByTestId('player-mode-illustration')).toBeInTheDocument();
+        expect(within(worshipBtn).getByText('Show everything: advanced search, chords and sheet music')).toBeInTheDocument();
+        expect(within(playerBtn).getByText('Just listen to worship and see the lyrics')).toBeInTheDocument();
 
         const labels = [...appSection.querySelectorAll('.settings-field-label, .settings-label')].map((el) => el.textContent);
-        expect(labels.slice(0, 3)).toEqual(['App language', 'App mode', 'Theme']);
+        expect(labels.slice(0, 4)).toEqual(['App language', 'App mode', 'Song Languages', 'Theme']);
 
         fireEvent.click(playerBtn);
         expect(settingsMock.settingSetters['app-mode']).toHaveBeenCalledWith('player');
@@ -477,7 +484,7 @@ describe('PageSettings', () => {
         settingsMock.settingValues['app-mode'] = 'player';
         renderWithRouter(<PageSettings />);
 
-        expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['App', 'Languages', 'Database', 'App information']);
+        expect(screen.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(['App', 'Database', 'App information']);
         const appSection = screen.getByRole('heading', { name: 'App' }).closest('section')!;
         const modeGroup = within(appSection).getByRole('group', { name: 'App mode' });
         expect(within(modeGroup).getByRole('button', { name: 'Player' })).toHaveAttribute('aria-pressed', 'true');
@@ -494,8 +501,8 @@ describe('PageSettings', () => {
         expect(screen.queryByText(/Song font size/)).toBeNull();
         expect(screen.queryByText(/Display Lyrics\?/)).toBeNull();
 
-        // Shared database and languages settings remain
-        expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
+        // Shared song language and database settings remain
+        expect(within(appSection).getByText('Choose Song Languages')).toBeInTheDocument();
         await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
         expect(screen.getByText('Update Songs')).toBeInTheDocument();
     });

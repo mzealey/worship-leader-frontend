@@ -283,7 +283,7 @@ msgstr "Adicionar à lista"
 msgid "Reset to defaults"
 msgstr "Redefinir para os padrões"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Apenas ouça adoração e veja a letra"
 
@@ -421,6 +421,10 @@ msgstr "Enviar nova música"
 msgid "Theme"
 msgstr "Tema"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Idiomas das músicas"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Mostrar todas as montagens dos acordes no topo?"
@@ -494,10 +498,6 @@ msgstr "Sair da apresentação"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Mais visualizadas por mim"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Idiomas"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Incluir título da fonte da tradução"
 msgid "A playlist from Worship Leader"
 msgstr "Uma lista de reprodução do Worship Leader"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Opções de apresentação"
 msgid "Album art"
 msgstr "Capa do álbum"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -1198,7 +1198,7 @@ msgstr "Rolar para baixo"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Atualmente você está utilizando este aplicativo em um navegador. É muito mais fácil utilizar o aplicativo disponível na loja. Você quer baixá-lo agora?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Mostrar tudo: pesquisa avançada, acordes e partitura"
 
@@ -1206,8 +1206,7 @@ msgstr "Mostrar tudo: pesquisa avançada, acordes e partitura"
 msgid "Chromatic"
 msgstr "Cromático"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Reprodutor"
 

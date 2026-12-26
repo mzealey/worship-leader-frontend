@@ -283,7 +283,7 @@ msgstr "Siyahıya əlavə et"
 msgid "Reset to defaults"
 msgstr "Standart dəyərlərə sıfırla"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Sadəcə ilahiləri dinlə və sözləri gör"
 
@@ -421,6 +421,10 @@ msgstr "Yeni mahnı göndər"
 msgid "Theme"
 msgstr "Mövzu"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Mahnı dilləri"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Bütün akkordların barmaq düzümləri yuxarıda göstərilsin?"
@@ -494,10 +498,6 @@ msgstr "Təqdimatdan çıx"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Ən çox baxdıqlarım"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Dillər"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Tərcümə mənbəyinin adını qoş"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader tərəfindən bir siyahı"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Təqdimat Seçimləri"
 msgid "Album art"
 msgstr "Albom qapağı"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "İlahi mahnılar"
@@ -1198,7 +1198,7 @@ msgstr "Aşağı sürüşdür"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Hal-hazırda bu proqramı veb brauzerdə istifadə edirsiniz. Mağazada mövcud olan yerli tətbiqi istifadə etmək daha rahatdır. Bunu indi yükləmək istəyirsiniz?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Hər şeyi göstər: təkmil axtarış, akkordlar və notlar"
 
@@ -1206,8 +1206,7 @@ msgstr "Hər şeyi göstər: təkmil axtarış, akkordlar və notlar"
 msgid "Chromatic"
 msgstr "Xromatik"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Plejer"
 

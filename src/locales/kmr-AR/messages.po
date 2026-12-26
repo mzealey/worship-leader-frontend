@@ -283,7 +283,7 @@ msgstr "لْه كومِه زِدَه بْكَه"
 msgid "Reset to defaults"
 msgstr "ڤەگەراندن بو ستاندارد"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "تَنێ پَرَستْنِه گوهدارى بْكَه أوو پَیڤان ببینە"
 
@@ -421,6 +421,10 @@ msgstr "لاڤْژَكِه نوو بْشینَه"
 msgid "Theme"
 msgstr "تَما"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "زْمانِن لاڤْژان"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "هَمِه جْهِن تْلْیِن كوردان لِ سەرِ دْیار بْكَه؟"
@@ -494,10 +498,6 @@ msgstr "ژْ پِشكِشكْرْنێ دَركَڤَه"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "یِن گَلَك جاران ژْه آلْیِه مْن ڤَه هاتْنَه دیتْن"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "زْمانان"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "سَرناڤا چاڤكانیا وَرگَرِه زِدَه بْكَه"
 msgid "A playlist from Worship Leader"
 msgstr "لیستَیَكِه لێدانێ ژْه رِڤَبَرا پَرَستْنِه"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "ڤَه‌بیژارکێن پِشكِشكْرْنێ"
 msgid "Album art"
 msgstr "وێنَیا آلبومێ"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "رِڤَبَرا پَرَستْنِه"
@@ -1198,7 +1198,7 @@ msgstr "بْسِپینَه بۆ ژێر"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "تۇ نْها ڤِه آپپِه دْه گَروكَكِه مالپَرِه دَه بْكار تینی. بْكارانینا آپپا خوَه‌جيهي یا كۇ لْه فرۆشگەهێ بَردَست هَ پْر هێسانتر هَ. تۇ دْخوازي نْها وێ داخَه؟"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "هَمِ تشتان دیار بْكَه: لْگِرینا پێشکەفتی، كوردان أوو پَلا مووزیكِه"
 
@@ -1206,8 +1206,7 @@ msgstr "هَمِ تشتان دیار بْكَه: لْگِرینا پێشکەفت
 msgid "Chromatic"
 msgstr "كروماتیك"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "لێدَر"
 

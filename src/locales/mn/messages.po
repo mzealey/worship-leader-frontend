@@ -283,7 +283,7 @@ msgstr "Багцад нэмэх"
 msgid "Reset to defaults"
 msgstr "Өгөгдмөл утгад буцаах"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Зөвхөн магтаалыг сонсож, үгийг хараарай"
 
@@ -421,6 +421,10 @@ msgstr "Шинэ дуугаа оруулах"
 msgid "Theme"
 msgstr "Загвар"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Дууны хэл"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Бүх аккордын хурууны байрлалыг дээд хэсэгт харуулах уу?"
@@ -494,10 +498,6 @@ msgstr "Үзүүлбэрээс гарах"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Миний хамгийн их үзсэн"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Хэлнүүд"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Орчуулгын эх дууны нэрийг оруулах"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader-ийн тоглуулах жагсаалт"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Үзүүлэх сонголтууд"
 msgid "Album art"
 msgstr "Цомгийн зураг"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -1198,7 +1198,7 @@ msgstr "Доош гүйлгэх"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Та одоогоор энэ аппыг вэб хөтчөөр ашиглаж байна. Дэлгүүрээс татаж авах боломжтой натив аппыг ашиглах нь хамаагүй хялбар. Одоо татах уу?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Бүгдийг харуулах: нарийн хайлт, аккорд, хөгжмийн нот"
 
@@ -1206,8 +1206,7 @@ msgstr "Бүгдийг харуулах: нарийн хайлт, аккорд, 
 msgid "Chromatic"
 msgstr "Хроматик"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Тоглуулагч"
 

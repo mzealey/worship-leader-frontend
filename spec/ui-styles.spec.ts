@@ -24,6 +24,17 @@ describe('shared UI styles', () => {
         expect(page).toMatch(/max-width:\s*800px/);
     });
 
+    it('makes the app mode buttons equal height with boxed illustrations', () => {
+        const css = compile_scss('src/sass/components/_app-mode-chooser.scss');
+        const button = css.match(/\.app-mode-chooser\.MuiToggleButtonGroup-root \.MuiToggleButton-root\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(css).toMatch(/\.app-mode-chooser\.MuiToggleButtonGroup-root\s*\{[^}]*align-items:\s*stretch/);
+        expect(button).not.toMatch(/aspect-ratio/);
+        expect(css).toMatch(/\.app-mode-chooser-example\s*\{[^}]*height:\s*108px/);
+        expect(css).toMatch(/\.app-mode-chooser-example\s*\{[^}]*border:\s*1px solid/);
+        expect(css).toMatch(/\.app-mode-chooser-illustration\s*\{[^}]*height:\s*100%/);
+    });
+
     it('centres the song language loading spinner', () => {
         const css = compile_scss('src/sass/pages/_startup.scss');
         const loading = css.match(/(?:^|\n)\.db-langs-loading\s*\{[^}]*\}/)?.[0] ?? '';

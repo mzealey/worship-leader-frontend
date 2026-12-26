@@ -283,7 +283,7 @@ msgstr "جىيناققا قوشۇۇ"
 msgid "Reset to defaults"
 msgstr "دەمەيكى ماانىلەرگە قايتارۇۇ"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "جۅن عانا تابىنۇۇنۇ ۇعۇپ، سۅزدۅرۉن كۅرۉڭۉز"
 
@@ -421,6 +421,10 @@ msgstr "جاڭى ىر تاپشىرۇۇ"
 msgid "Theme"
 msgstr "تەما"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "ىر تىلدەرى"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "باردىق اققورددوردۇن قانتئپ باسۇۇسۇن جوعورۇدا كۅرسۅتۉلسۉنبۉ؟"
@@ -494,10 +498,6 @@ msgstr "كۅرسۅتۉۉدۅن چىعۇۇ"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "مەن ەڭ كۅپ قاراعاندار"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "تىلدەر"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "قوتورمو جاسالاعان بۇلاقتىن اتىن قوشۇۇ"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader تىركەمەسىنەن جىيناق"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "كۅرسۅتۉۉ پارامەترلەرى"
 msgid "Album art"
 msgstr "البوم مۇقاباسى"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "تابىنۇۇ لئدەرى"
@@ -1198,7 +1198,7 @@ msgstr "تۅمۅن سىدىرۇۇ"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "ازىرقى ۇچۇردا بۇل قولدونمونۇ براۇزەرىڭىزدە قولدونۇپ جاتاسىز. قولدونمولور دۉكۅنۉندۅگۉ قولدونمو مەنەن پايدالانساڭىز الدا قانچا ىڭعايلۇۇرااق. انى ازىر جۉكتۅپ العىڭىز كەلەبى؟"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "باارىن كۅرسۅتۉۉ: كەڭەيتىلگەن ىزدۅۅ، اققورددور جانا نوتالار"
 
@@ -1206,8 +1206,7 @@ msgstr "باارىن كۅرسۅتۉۉ: كەڭەيتىلگەن ىزدۅۅ، اق�
 msgid "Chromatic"
 msgstr "حروماتىقالىق"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "وينوتقۇچ"
 

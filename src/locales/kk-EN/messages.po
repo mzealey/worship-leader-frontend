@@ -283,7 +283,7 @@ msgstr "Jınaqqa qosý"
 msgid "Reset to defaults"
 msgstr "Ádepki mánlerge qaıtarý"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Madaqtaýdy tyńdap, sózderin kórińiz"
 
@@ -421,6 +421,10 @@ msgstr "Jańa ándi jiberý"
 msgid "Theme"
 msgstr "Taqyryp"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Ánderdiń tilderi"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Barlyq akkordtardyń barmaqpen basylýyn joǵaryda kórsetý me?"
@@ -494,10 +498,6 @@ msgstr "Kórsetilimnen shyǵý"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Meniń jıi qaraıtyndarym"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Tilder"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Aýdarma derekkóziniń ataýyn qosý"
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader qosymshasynyń jınaǵy"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Kórsetilim parametrleri"
 msgid "Album art"
 msgstr "Albom muqabasy"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Madaqtaý jetekshi"
@@ -1198,7 +1198,7 @@ msgstr "Tómen syrǵytý"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Siz qazir bul qosymshany braýzerde qoldanyp otyrsyz. Dúkennen qoljetimdi jergilikli qosymshany paıdalaný álde de ońaı. Ony qazir júktep alasız ba?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Barlyǵyn kórsetý: keńeıtilgen izdeý, akkordtar jáne notalar"
 
@@ -1206,8 +1206,7 @@ msgstr "Barlyǵyn kórsetý: keńeıtilgen izdeý, akkordtar jáne notalar"
 msgid "Chromatic"
 msgstr "Hromatikalyq"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Oınatqysh"
 

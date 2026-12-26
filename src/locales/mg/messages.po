@@ -283,7 +283,7 @@ msgstr "Ampiana amin'ny andiany"
 msgid "Reset to defaults"
 msgstr "Avereno amin'ny mahazatra"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Mihainoa fiderana fotsiny ary jereo ny tononkira"
 
@@ -421,6 +421,10 @@ msgstr "Alefaso ny hira vaovao"
 msgid "Theme"
 msgstr "Endrika"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Fitenin'ny hira"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Aseho eo ambony ve ny akora rehetra?"
@@ -494,10 +498,6 @@ msgstr "Mivoaha amin'ny fampisehoana"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Izay nojerako indrindra"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Fiteny"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Ampidiro ao ny lohatenin'ny loharano nadika"
 msgid "A playlist from Worship Leader"
 msgstr "Lisitra hira avy ao amin'ny Mpitarika Fiderana"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Safidin'ny fampisehoana"
 msgid "Album art"
 msgstr "Sary rakitsary"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Mpitarika Fiderana"
@@ -1198,7 +1198,7 @@ msgstr "Mikisoa ambany"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "Mampiasa ity app ity amin'ny navigateur web ianao amin'izao fotoana izao. Mora kokoa ny mampiasa ny app native azo avy amin'ny store. Te-hampidina azy izao ve ianao?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Asehoy ny zava-drehetra: fikarohana mandroso, akora ary partitura"
 
@@ -1206,8 +1206,7 @@ msgstr "Asehoy ny zava-drehetra: fikarohana mandroso, akora ary partitura"
 msgid "Chromatic"
 msgstr "Kromatika"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Mpilalao"
 

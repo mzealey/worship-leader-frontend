@@ -27,6 +27,9 @@
     }
 
     .settings-section-heading {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         font-family: var(--app-font-display);
         font-weight: 700;
         font-size: 1.0625rem;
@@ -35,6 +38,12 @@
         padding-bottom: 0;
         border-bottom: none;
         margin: 0;
+    }
+
+    .settings-section-icon {
+        font-size: 18px;
+        flex: 0 0 auto;
+        color: var(--mui-palette-primary-main);
     }
 
     .settings-section-content {
@@ -193,11 +202,6 @@
 
     .theme-swatch-dusk {
         background: linear-gradient(135deg, #f2b36b 0 50%, #120e18 50%);
-    }
-
-    .settings-field .settings-mode-icon {
-        font-size: 15px;
-        flex: 0 0 auto;
     }
 
     .settings-db-option {

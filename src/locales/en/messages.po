@@ -283,7 +283,7 @@ msgstr "Add to Set"
 msgid "Reset to defaults"
 msgstr "Reset to defaults"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Just listen to worship and see the lyrics"
 
@@ -421,6 +421,10 @@ msgstr "Submit New Song"
 msgid "Theme"
 msgstr "Theme"
 
+#: src/page/settings.tsx
+msgid "Song Languages"
+msgstr "Song Languages"
+
 #: src/component/song-view-options.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Show all chord fingerings at the top?"
@@ -494,10 +498,6 @@ msgstr "Exit presentation"
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
 msgstr "Most Viewed By Me"
-
-#: src/page/settings.tsx
-msgid "Languages"
-msgstr "Languages"
 
 #: src/page/edit.tsx
 msgid "Song Title"
@@ -856,6 +856,7 @@ msgstr "Include Translation Source Title"
 msgid "A playlist from Worship Leader"
 msgstr "A playlist from Worship Leader"
 
+#: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -1106,10 +1107,9 @@ msgstr "Presentation Options"
 msgid "Album art"
 msgstr "Album art"
 
+#: src/component/app-mode-chooser.tsx
 #: src/component/container.tsx
 #: src/component/top-bar.tsx
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
@@ -1198,7 +1198,7 @@ msgstr "Scroll down"
 msgid "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 msgstr "You are currently using this app in a web browser. It's much easier to use the native app available from the store. Do you want to download this now?"
 
-#: src/page/firsttime-welcome.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Show everything: advanced search, chords and sheet music"
 
@@ -1206,8 +1206,7 @@ msgstr "Show everything: advanced search, chords and sheet music"
 msgid "Chromatic"
 msgstr "Chromatic"
 
-#: src/page/firsttime-welcome.tsx
-#: src/page/settings.tsx
+#: src/component/app-mode-chooser.tsx
 msgid "Player"
 msgstr "Player"
 
