@@ -173,6 +173,8 @@ describe('PageSettings', () => {
         renderWithRouter(<PageSettings />);
         expect(screen.getByText('App language')).toBeInTheDocument();
         expect(screen.getByText('Theme')).toBeInTheDocument();
+        expect(screen.getByText('Bible version')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Bible version' })).toHaveTextContent('ESV');
     });
 
     it('puts the song language button third in the App section with an icon', () => {

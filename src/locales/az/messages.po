@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "Şrift ölçüsünü artır"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "Mikrofon icazəsi gözlənilir..."
 msgid "Zoom in"
 msgstr "Yaxınlaşdır"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "Buradan çap edildi: https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Bütün dillər"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "Başlıq, ifadə və ya mahnı nömrəsinə görə axtar"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Alət"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "Müqəddəs Kitab versiyası"
 
 #: src/i18n/messages.ts
 msgid "La"

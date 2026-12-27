@@ -8,6 +8,7 @@ import { CopyButton } from '../component/copy-button';
 import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
 import { PresentationOptions } from '../component/presentation-options';
+import { BibleVersionPicker } from '../component/scripture-references';
 import { SongViewOptionsContent } from '../component/song-view-options';
 import { TopBar } from '../component/top-bar';
 import { UILanguageChooser } from '../component/uilanguagechooser';
@@ -333,6 +334,11 @@ export const PageSettings = () => {
                             <>
                                 <div className="settings-list">
                                     <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
+                                </div>
+
+                                <div className="settings-field">
+                                    <span className="settings-field-label">{t`Bible version`}</span>
+                                    <BibleVersionPicker />
                                 </div>
 
                                 <Button

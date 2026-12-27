@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "Қаріп өлшемін үлкейту"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "Микрофон рұқсаты күтілуде..."
 msgid "Zoom in"
 msgstr "Жақындату"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "https://worshipleaderapp.com сайтынан басылған"
 msgid "All Languages"
 msgstr "Барлық тілдер"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "Атауы, сөз тіркесі немесе ән нөмірі бой�
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Аспап"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "Киелі кітап нұсқасы"
 
 #: src/i18n/messages.ts
 msgid "La"

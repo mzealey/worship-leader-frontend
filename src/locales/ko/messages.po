@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "글꼴 크기 늘리기"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "마이크 권한을 기다리는 중..."
 msgid "Zoom in"
 msgstr "확대"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "https://worshipleaderapp.com에서 인쇄함"
 msgid "All Languages"
 msgstr "모든 언어"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "제목, 가사 또는 곡 번호로 검색"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "악기"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "성경 역본"
 
 #: src/i18n/messages.ts
 msgid "La"

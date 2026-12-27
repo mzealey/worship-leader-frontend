@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "شرئفت ۅلچۅمۉن چوڭويتۇۇ"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "مىكروفونعو ۇرۇقسات كۉتۉلۉۉدۅ..."
 msgid "Zoom in"
 msgstr "چوڭويتۇۇ"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "https://worshipleaderapp.com سايتىنان باسىپ چىعارىل�
 msgid "All Languages"
 msgstr "باردىق تىلدەر"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "ىردىن اتى، سۅزدۅرۉ جە نومەرى بويۇنچا ىز
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "اسپاپ"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "ىيىق كىتەپتىن كورمو"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -26,6 +26,7 @@ import { type SongFile } from '../song';
 import type { TransposeDetails } from '../transpose-details';
 import { get_youtube_id } from '../util';
 import * as Icon from './icons';
+import { ScriptureReferences } from './scripture-references';
 import { SongListLink, TextDirection } from './song-list';
 import { open_youtube_video } from './youtube-player';
 
@@ -394,6 +395,14 @@ const SongInfoSection = ({ song, on_filter_change }: { song: Song; on_filter_cha
             .filter((d) => d.type != 'tempo' && d.type != 'timesignature')
             .forEach((d, idx) => {
                 let value: ReactNode = <TextDirection lang={song.lang}>{d.value}</TextDirection>;
+
+                if (d.type === 'sref') {
+                    value = (
+                        <TextDirection lang={song.lang}>
+                            <ScriptureReferences value={d.value} />
+                        </TextDirection>
+                    );
+                }
 
                 // In certain types add it as a link to search for this
                 if (['words', 'music', 'wordsandmusic', 'translator', 'arrangedby'].includes(d.type)) {

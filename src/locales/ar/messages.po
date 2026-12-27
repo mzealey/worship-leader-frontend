@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "زيادة حجم الخط"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "في انتظار إذن الميكروفون..."
 msgid "Zoom in"
 msgstr "تكبير"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "مطبوع من https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "كل اللغات"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "البحث بالعنوان أو العبارة أو رقم الترني
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "الآلة الموسيقية"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "نسخة الكتاب المقدس"
 
 #: src/i18n/messages.ts
 msgid "La"

@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "Aumentar tamaño de letra"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "Esperando permiso para usar el micrófono..."
 msgid "Zoom in"
 msgstr "Acercar"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "Impreso desde https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Todos los Idiomas"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "Buscar por título, frase o número de canción"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Instrumento"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "Versión de la Biblia"
 
 #: src/i18n/messages.ts
 msgid "La"

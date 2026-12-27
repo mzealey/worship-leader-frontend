@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "لْه بَندا دَستوورا میكروفونێ..."
 msgid "Zoom in"
 msgstr "مەزن بكَه"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "ژْه https://worshipleaderapp.com هاتْیَه چاپ كْرْن"
 msgid "All Languages"
 msgstr "هَموو زْمانان"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "لْه گوري سَرناڤ، هَڤوك آن هَژمارا لاڤْژ
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "آموورا مووزیكێ"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "ڤەرسیۆنا ئینجیلێ"
 
 #: src/i18n/messages.ts
 msgid "La"

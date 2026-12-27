@@ -62,6 +62,7 @@ describe('settings-store', function () {
             expect(settings.sidebyside).toBe(false);
             expect(settings.theme).toBe('');
             expect(settings['app-mode']).toBe('worship');
+            expect(settings['bible-version']).toBe('ESV');
             expect(settings['player-shuffle']).toBe(false);
         });
 

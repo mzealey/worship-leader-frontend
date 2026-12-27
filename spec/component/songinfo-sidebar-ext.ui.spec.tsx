@@ -432,6 +432,16 @@ describe('songinfo-sidebar extended', () => {
         expect(on_filter_change).toHaveBeenCalled();
     });
 
+    it('renders scripture references as BibleGateway links with the version picker', () => {
+        const song = { ...baseSong, info: [{ type: 'sref', value: 'John 3:16; Romans 5:8' }] };
+        renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={song} on_filter_change={vi.fn()} />);
+
+        const links = screen.getAllByRole('link');
+        expect(links.map((link) => link.textContent)).toEqual(['John 3:16', 'Romans 5:8']);
+        expect(links[0]).toHaveAttribute('href', 'https://www.biblegateway.com/passage/?search=John%203%3A16&version=ESV');
+        expect(screen.getByRole('button', { name: 'Bible version' })).toBeInTheDocument();
+    });
+
     it('handles song top info with undefined info', () => {
         const { container } = renderWithProviders(<SongTopInfoSection song={{ id: 1, lang: 'en' } as any} />);
         expect(container.querySelector('#song-info-top')?.children).toHaveLength(0);

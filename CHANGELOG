@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Make song scripture references clickable BibleGateway links with a searchable remembered Bible version picker
 - Add presentation slide pagination with max lines per slide, optional section headings, background images with brightness/blur and text shadow
 - Add Simplify chords and Show chord boxes view options, plus a custom colour picker for arbitrary chord and presentation colours
 - Add an External window option to the presentation dialog with configurable presentation background and text colours, chord box styling and synchronised scrolling

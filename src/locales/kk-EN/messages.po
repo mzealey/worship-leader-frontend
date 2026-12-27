@@ -237,6 +237,7 @@ msgid "Increase font size"
 msgstr "Árip ólshemin úlkeıtu"
 
 #: src/component/container.tsx
+#: src/component/scripture-references.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -263,6 +264,7 @@ msgstr "Mikrofon ruqsaty kútilude..."
 msgid "Zoom in"
 msgstr "Jaqyndatý"
 
+#: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
@@ -337,6 +339,7 @@ msgstr "https://worshipleaderapp.com saytynan basyp shyǵarý"
 msgid "All Languages"
 msgstr "Barlyq tilder"
 
+#: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
 #: src/page/copy.tsx
@@ -1462,6 +1465,11 @@ msgstr "Ánniń ataýy, sóz tirkesi nemese nómiri boıynsha izdeý"
 #: src/page/tuner.tsx
 msgid "Instrument"
 msgstr "Aspap"
+
+#: src/component/scripture-references.tsx
+#: src/page/settings.tsx
+msgid "Bible version"
+msgstr "Kieli kitap nusqasy"
 
 #: src/i18n/messages.ts
 msgid "La"
