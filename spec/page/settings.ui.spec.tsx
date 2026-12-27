@@ -240,6 +240,8 @@ describe('PageSettings', () => {
         renderWithRouter(<PageSettings />);
 
         expect(screen.getByRole('button', { name: 'Presentation chord colour' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Background colour' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Text colour' })).toBeInTheDocument();
         expect(screen.getByText('Presentation chord colour')).toBeInTheDocument();
         expect(screen.getByText('Presentation chord colour').closest('button')).not.toHaveTextContent('#');
         fireEvent.click(screen.getByRole('button', { name: 'Presentation chord colour' }));
@@ -255,6 +257,8 @@ describe('PageSettings', () => {
         expect(screen.getByText('Chord font size')).toBeInTheDocument();
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Simplify chords' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Show chord boxes' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
@@ -270,6 +274,12 @@ describe('PageSettings', () => {
         fireEvent.click(screen.getByRole('switch', { name: 'Display Chords?' }));
         expect(settingsMock.settingSetters['display-chords']).toHaveBeenCalledWith(false);
 
+        fireEvent.click(screen.getByRole('switch', { name: 'Simplify chords' }));
+        expect(settingsMock.settingSetters['simplify-chords']).toHaveBeenCalledWith(true);
+
+        fireEvent.click(screen.getByRole('switch', { name: 'Show chord boxes' }));
+        expect(settingsMock.settingSetters['show-chord-boxes']).toHaveBeenCalledWith(true);
+
         fireEvent.click(screen.getByRole('switch', { name: /Chords in Solfège\?/ }));
         expect(settingsMock.settingSetters['use-solfege']).toHaveBeenCalledWith(true);
 
@@ -284,6 +294,8 @@ describe('PageSettings', () => {
             'sidebyside',
             'show-fingering',
             'show-chord-sheet',
+            'simplify-chords',
+            'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
         ]);

@@ -105,8 +105,8 @@
         min-height: 240px;
         padding: 16px;
         box-sizing: border-box;
-        background-color: #05070b;
-        color: #fff;
+        background-color: var(--presentation-background-color, #05070b);
+        color: var(--presentation-text-color, #fff);
         border: 1px solid var(--mui-palette-border-main);
         border-radius: 16px;
         overflow: hidden;
@@ -132,7 +132,7 @@
     }
 
     .songxml.presentation {
-        color: #fff;
+        color: var(--presentation-text-color, #fff);
         text-align: center;
         padding-bottom: 0;
         font-size: 16px;

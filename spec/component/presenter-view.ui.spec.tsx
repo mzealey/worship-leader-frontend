@@ -14,8 +14,13 @@ let showVersesSeparately: boolean;
 let displayChords: boolean;
 let chordColor: string;
 let presentationChordColor: string;
+let presentationBackgroundColor: string;
+let presentationTextColor: string;
+let showChordBoxes: boolean;
+let simplifyChords: boolean;
 let chordFontSize: number;
 let presentationPosition: 'top' | 'middle';
+let simplifySongxmlMock: ReturnType<typeof vi.fn>;
 
 describe('PresenterView', () => {
     beforeEach(async () => {
@@ -38,9 +43,14 @@ describe('PresenterView', () => {
         displayChords = true;
         chordColor = '#000000';
         presentationChordColor = '#C0C0C0';
+        presentationBackgroundColor = '#000000';
+        presentationTextColor = '#FFFFFF';
+        showChordBoxes = false;
+        simplifyChords = false;
         chordFontSize = 100;
         presentationPosition = 'middle';
         songxmlToDivsMock = vi.fn().mockReturnValue('<div>songxml content</div>');
+        simplifySongxmlMock = vi.fn((xml: string) => (xml ? xml.replace('Cmaj7', 'C') : xml));
 
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (key: string) => {
@@ -49,6 +59,10 @@ describe('PresenterView', () => {
                 if (key === 'display-chords') return [displayChords, vi.fn()];
                 if (key === 'chord-color') return [chordColor, vi.fn()];
                 if (key === 'presentation-chord-color') return [presentationChordColor, vi.fn()];
+                if (key === 'presentation-background-color') return [presentationBackgroundColor, vi.fn()];
+                if (key === 'presentation-text-color') return [presentationTextColor, vi.fn()];
+                if (key === 'show-chord-boxes') return [showChordBoxes, vi.fn()];
+                if (key === 'simplify-chords') return [simplifyChords, vi.fn()];
                 if (key === 'chord-font-size') return [chordFontSize, vi.fn()];
                 if (key === 'presentation-position') return [presentationPosition, vi.fn()];
                 return [false, vi.fn()];
@@ -75,6 +89,7 @@ describe('PresenterView', () => {
         }));
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs: songxmlToDivsMock,
+            simplify_songxml_chords: simplifySongxmlMock,
             format_html_chords: vi.fn(),
             split_songxml_sections: (xml?: string | null) => {
                 if (!xml) return [];
@@ -273,6 +288,27 @@ describe('PresenterView', () => {
                 showChords: true,
                 position: 'top',
                 html: expect.stringContaining('--chord-font-scale: 1.5'),
+            }),
+        );
+        unmount();
+    });
+
+    it('sends styling, chord box and simplified chord options to the display', async () => {
+        showChordsInPresentation = true;
+        simplifyChords = true;
+        showChordBoxes = true;
+        presentationBackgroundColor = '#112233';
+        presentationTextColor = '#AABBCC';
+        const song = { id: 5, title: 'Styled', lang: 'en', songxml: '<verse><chord>Cmaj7</chord>Hello</verse>' } as any;
+        const { unmount } = render(<PresenterView song={song} />);
+
+        await waitFor(() => expect(simplifySongxmlMock).toHaveBeenCalledWith(song.songxml));
+        expect(songxmlToDivsMock).toHaveBeenCalledWith('<verse><chord>C</chord>Hello</verse>', false, '#C0C0C0');
+        expect(presentation.send_msg).toHaveBeenCalledWith(
+            expect.objectContaining({
+                showChordBoxes: true,
+                backgroundColor: '#112233',
+                textColor: '#AABBCC',
             }),
         );
         unmount();

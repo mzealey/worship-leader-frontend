@@ -8,7 +8,7 @@ import { persistentStorage } from '../persistent-storage.es5';
 import { on_resize } from '../resize-watcher';
 import { useSetting } from '../settings-store';
 import type { Song } from '../song';
-import { songxml_to_divs, split_songxml_sections } from '../songxml-util';
+import { simplify_songxml_chords, songxml_to_divs, split_songxml_sections } from '../songxml-util';
 import { is_rtl, is_vertical_lang } from '../util';
 import { AppDialog } from './app-dialog';
 import * as Icon from './icons';
@@ -30,6 +30,10 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [show_verses_separately] = useSetting('show-verses-separately');
     const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
     const [presentation_chord_color] = useSetting('presentation-chord-color');
+    const [presentation_background_color] = useSetting('presentation-background-color');
+    const [presentation_text_color] = useSetting('presentation-text-color');
+    const [show_chord_boxes] = useSetting('show-chord-boxes');
+    const [simplify_chords] = useSetting('simplify-chords');
     const [chord_font_size] = useSetting('chord-font-size');
     const [presentation_position] = useSetting('presentation-position');
     const [display_chords] = useSetting('display-chords');
@@ -173,7 +177,8 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
 
         let html = '';
         if (!blanked) {
-            const content = songxml_to_divs(songxml, !show_chords, presentation_chord_color);
+            const content_songxml = simplify_chords && songxml ? simplify_songxml_chords(songxml) : songxml;
+            const content = songxml_to_divs(content_songxml, !show_chords, presentation_chord_color);
             const chord_scale = (Number.isFinite(chord_font_size) ? chord_font_size : 100) / 100;
             html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}" style="--chord-font-scale: ${chord_scale}">${content}</div>`;
         }
@@ -182,6 +187,9 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             scrollY: 0,
             html,
             showChords: show_chords,
+            showChordBoxes: show_chord_boxes,
+            backgroundColor: presentation_background_color,
+            textColor: presentation_text_color,
             position: presentation_position,
             vertical: isVertical(),
             zoom: zoom,
@@ -198,7 +206,11 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         songxml,
         blanked,
         show_chords,
+        show_chord_boxes,
+        simplify_chords,
         presentation_chord_color,
+        presentation_background_color,
+        presentation_text_color,
         chord_font_size,
         presentation_position,
         zoom,

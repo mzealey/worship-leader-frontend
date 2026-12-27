@@ -279,6 +279,10 @@ msgstr "Си"
 msgid "Print"
 msgstr "Яздър"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "Метин ренги"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Листейе Екле"
@@ -395,6 +399,10 @@ msgstr "Акорт алетини дураклат"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Ендекс"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "Акорларъ баслейтъштыр"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "Ен Чок Гьорюнтюледиим"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Илахи адъ"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "Озел ренк"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "Йени Листе"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Акор язъ бойутуну кючюлт"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "Арка план ренги"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "Тек бир нота чалън"
 msgid "Rename Set"
 msgstr "Листе Исмини Деиштир"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "Акор кутуларыны гьостер"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "Илахийи Гюнджелле"
@@ -950,6 +970,10 @@ msgstr "Илахийи копяла"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Язъ бойуту"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "Хариҹи пенҹере"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

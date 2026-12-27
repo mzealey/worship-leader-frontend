@@ -73,6 +73,8 @@ export function SongViewOptionsContent() {
             'sidebyside',
             'show-fingering',
             'show-chord-sheet',
+            'simplify-chords',
+            'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
         ]);
@@ -144,6 +146,8 @@ export function SongViewOptionsContent() {
                                 <ChordColorPicker color={color} onChange={setColor} />
                             </div>
 
+                            <ViewOptionSwitch setting="simplify-chords" label={t`Simplify chords`} />
+                            <ViewOptionSwitch setting="show-chord-boxes" label={t`Show chord boxes`} />
                             <ViewOptionSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} />
                             <ViewOptionSwitch setting="show-chord-sheet" label={t`Show all chord fingerings at the top?`} />
                             <ViewOptionSwitch setting="use-h-notation" label={t`Chords in German/Russian notation (H instead of B)?`} />

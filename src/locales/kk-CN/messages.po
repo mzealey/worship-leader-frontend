@@ -279,6 +279,10 @@ msgstr "سي"
 msgid "Print"
 msgstr "باسۋ"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "ماتىن تۇسى"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "جيناققا قوسۋ"
@@ -395,6 +399,10 @@ msgstr "كۇيگە كەلتىرگىشتى كىدىرتۋ"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "كورسەتكىش"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "اككورتتاردى جەڭىلدەتۋ"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "وزىم كوپ قاراعاندار"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "ٴاننىڭ اتاۋى"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "جەكە تۇس"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "جاڭا جيناق"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "اككورد ٴارىپ ولشەمىن كىشىرەيتۋ"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "فون تۇسى"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "ٴبىر نوتا ويناتىڭىز"
 msgid "Rename Set"
 msgstr "جيناق اتاۋىن وزگەرتۋ"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "اككورت جاقتاۋلارىن كورسەتۋ"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "ٴاندى جاڭارتۋ"
@@ -950,6 +970,10 @@ msgstr "ٴاندى كوشىرۋ"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "ٴارىپ ولشەمى"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "سىرتقى تەرەزە"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

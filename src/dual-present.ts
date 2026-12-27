@@ -71,6 +71,8 @@ export abstract class PresentationCommon {
     subject = new Subject<PresentationState>();
     _connection: PresentationSession | Window | null = null;
     private connection_had_msg: boolean = false;
+    private external_window: Window | null = null;
+    private external_window_cleanup: (() => void) | null = null;
 
     constructor() {
         useCast.setState({ supported: true });
@@ -101,7 +103,7 @@ export abstract class PresentationCommon {
     }
 
     handle_message(msg: string) {
-        if (this._connection) {
+        if (this._connection || this.external_window) {
             if (!this.connection_had_msg) {
                 this.subject.next({ songxml_request: true });
             }
@@ -122,30 +124,72 @@ export abstract class PresentationCommon {
     }
 
     is_casting() {
-        return !!this._connection;
+        return !!(this._connection || this.external_window);
     }
 
     abstract _close(): void;
     abstract _send_msg(data: string): void;
     abstract enter_cast_mode(): void;
 
+    // Open the presentation in a popup window instead of using the Cast API.
+    // Works on every browser, including ones without PresentationRequest.
+    enter_external_window_mode() {
+        if (this.is_casting()) this.exit_cast_mode();
+        const popup = window.open('presentor.html', 'presentor', 'scrollbars=no,status=no,location=no,toolbar=no,menubar=no');
+        if (!popup) return;
+
+        (popup as unknown as { state: string }).state = 'connected';
+        this.external_window = popup;
+
+        const on_message = (event: MessageEvent) => {
+            if (typeof event.data !== 'string') return;
+            if (event.source !== popup) return;
+            this.handle_message(event.data);
+        };
+        window.addEventListener('message', on_message);
+
+        const timer = window.setInterval(() => {
+            if (popup.closed) this.close();
+        }, 500);
+
+        this.external_window_cleanup = () => {
+            window.removeEventListener('message', on_message);
+            window.clearInterval(timer);
+        };
+        this.handle_connect();
+    }
+
     close() {
+        let had_connection = false;
         if (this._connection) {
             this._close();
-            this.handle_close(); // should be triggered anyway but do here to make sure
+            had_connection = true;
         }
+        if (this.external_window) {
+            const popup = this.external_window;
+            this.external_window_cleanup?.();
+            this.external_window_cleanup = null;
+            this.external_window = null;
+            if (!popup.closed) popup.close();
+            had_connection = true;
+        }
+        if (had_connection) this.handle_close(); // should be triggered anyway but do here to make sure
     }
 
     send_msg(data: PresentationMessageData) {
         //console.log('sending', data);
+        const msg = JSON.stringify(data);
+        if (this.external_window && !this.external_window.closed) {
+            this.external_window.postMessage(msg, '*');
+        }
         if (this._connection) {
             const state = 'state' in this._connection ? this._connection.state : 'connected'; // Window is always connected
-            if (state == 'connected') this._send_msg(JSON.stringify(data));
+            if (state == 'connected') this._send_msg(msg);
         }
     }
 
     exit_cast_mode() {
-        if (this._connection) {
+        if (this._connection || this.external_window) {
             // Doesn't seem to detect the close/terminate event all the time
             // unfortunately so send a close message
             this.send_msg({ close: 1, html: '' });

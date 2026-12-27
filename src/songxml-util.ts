@@ -423,6 +423,36 @@ export function songxml_to_divs(songxml: string | null | undefined, without_chor
     return result;
 }
 
+// Reduce a chord to its root (plus minor/major quality when explicitly
+// minor) so musicians who want simple chords don't get extensions or slash
+// bass notes. For example Cmaj7 -> C, C/G -> C, C#m7 -> C#m, Bbsus4 -> Bb.
+export function simplify_chord(chord: string): string {
+    if (!chord) return chord;
+    const match = chord.match(/^(\s*)([([]?)([A-GH][b#&\u266D\u266F]?)(m(?!aj))?/);
+    if (!match) return chord;
+    const [, leading, open, root, minor] = match;
+    const trimmed_end = chord.trimEnd();
+    const close = open === '(' && trimmed_end.endsWith(')') ? ')' : open === '[' && trimmed_end.endsWith(']') ? ']' : '';
+    return leading + open + root + (minor ?? '') + close;
+}
+
+// Simplify each chord in a songxml string without changing the surrounding
+// markup, lyrics or whitespace. HTML entities in chords are decoded first and
+// re-encoded afterwards so escaped flats like B&amp; remain valid.
+export function simplify_songxml_chords(songxml: string): string {
+    return songxml.replace(/(<chord\b[^>]*>)([\s\S]*?)(<\/chord>)/gi, (_match, open, content: string, close) => {
+        const decoded = content
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"')
+            .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+            .replace(/&amp;/g, '&');
+        const simplified = decoded.replace(/\S+/g, (token) => simplify_chord(token));
+        const escaped = simplified.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return open + escaped + close;
+    });
+}
+
 export function split_songxml_chords(songxml: string): string {
     // split into multiple chord blocks so each only has 1 chord in it. We
     // do this simalar to the songxml_to_divs() function, but as that is

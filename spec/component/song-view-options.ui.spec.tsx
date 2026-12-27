@@ -21,6 +21,8 @@ describe('SongViewOptions', () => {
             'display-lyrics': true,
             'show-fingering': false,
             'show-chord-sheet': false,
+            'simplify-chords': false,
+            'show-chord-boxes': false,
             'use-h-notation': false,
             'use-solfege': false,
             sidebyside: false,
@@ -69,6 +71,8 @@ describe('SongViewOptions', () => {
         expect(screen.getByText('Chord font size')).toBeInTheDocument();
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Simplify chords' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Show chord boxes' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
@@ -162,6 +166,12 @@ describe('SongViewOptions', () => {
         await user.click(screen.getByRole('switch', { name: 'Display Chords?' }));
         expect(settingSetters['display-chords']).toHaveBeenCalledWith(false);
 
+        await user.click(screen.getByRole('switch', { name: 'Simplify chords' }));
+        expect(settingSetters['simplify-chords']).toHaveBeenCalledWith(true);
+
+        await user.click(screen.getByRole('switch', { name: 'Show chord boxes' }));
+        expect(settingSetters['show-chord-boxes']).toHaveBeenCalledWith(true);
+
         await user.click(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' }));
         expect(settingSetters['show-fingering']).toHaveBeenCalledWith(true);
 
@@ -211,6 +221,8 @@ describe('SongViewOptions', () => {
             'sidebyside',
             'show-fingering',
             'show-chord-sheet',
+            'simplify-chords',
+            'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
         ]);

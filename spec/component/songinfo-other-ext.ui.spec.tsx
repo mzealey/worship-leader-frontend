@@ -25,6 +25,8 @@ let observeCopyright = false;
 let showChordsInPresentation = false;
 let showVersesSeparately = false;
 let presentationPosition: 'top' | 'middle' = 'middle';
+let presentationBackgroundColor = '#000000';
+let presentationTextColor = '#FFFFFF';
 let displayChords = false;
 let showChordSheet = false;
 let chordColor = '#000000';
@@ -39,6 +41,7 @@ let songListContainer: any;
 let pagePadding = { top: 0, bottom: 0 };
 let exitCastModeMock: ReturnType<typeof vi.fn>;
 let enterCastModeMock: ReturnType<typeof vi.fn>;
+let enterExternalWindowModeMock: ReturnType<typeof vi.fn>;
 
 const mockSong: any = {
     id: 1,
@@ -65,11 +68,13 @@ async function loadOther() {
     castState = { supported: true, available: false, active: false };
     exitCastModeMock = vi.fn();
     enterCastModeMock = vi.fn();
+    enterExternalWindowModeMock = vi.fn();
     const preset = {
         send_msg: vi.fn(),
         exit_cast_mode: exitCastModeMock,
         is_casting: () => false,
         enter_cast_mode: enterCastModeMock,
+        enter_external_window_mode: enterExternalWindowModeMock,
         subject: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
     };
     getPresentationImpl = vi.fn(async () => preset);
@@ -82,6 +87,8 @@ async function loadOther() {
     showChordsInPresentation = false;
     showVersesSeparately = false;
     presentationPosition = 'middle';
+    presentationBackgroundColor = '#000000';
+    presentationTextColor = '#FFFFFF';
     displayChords = false;
     showChordSheet = false;
     chordColor = '#000000';
@@ -117,6 +124,8 @@ async function loadOther() {
             if (key === 'show-chords-in-presentation') return [showChordsInPresentation, vi.fn()];
             if (key === 'show-verses-separately') return [showVersesSeparately, vi.fn()];
             if (key === 'presentation-position') return [presentationPosition, vi.fn()];
+            if (key === 'presentation-background-color') return [presentationBackgroundColor, vi.fn()];
+            if (key === 'presentation-text-color') return [presentationTextColor, vi.fn()];
             if (key === 'display-chords') return [displayChords, vi.fn()];
             if (key === 'show-chord-sheet') return [showChordSheet, vi.fn()];
             if (key === 'chord-color') return [chordColor, vi.fn()];
@@ -405,6 +414,13 @@ describe('songinfo-other extended', () => {
             fireEvent.click(second);
             expect(enterCastModeMock).toHaveBeenCalledTimes(1);
         });
+
+        it('opens an external presenter window', async () => {
+            renderWithProviders(<DialogPresent enter_single_presentor_mode={vi.fn()} />);
+            const external = await screen.findByText('External window');
+            fireEvent.click(external);
+            expect(enterExternalWindowModeMock).toHaveBeenCalledTimes(1);
+        });
     });
 
     describe('SongRefreshBtn', () => {
@@ -671,6 +687,19 @@ describe('songinfo-other extended', () => {
             presentationPosition = 'middle';
             renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
             expect(document.querySelector('.presentation-area')).not.toHaveClass('presentation-position-middle');
+        });
+
+        it('applies presentation colours in single screen presentation only', () => {
+            presentationBackgroundColor = '#102030';
+            presentationTextColor = '#f0f0f0';
+            const presentation = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            const area = presentation.container.querySelector('.presentation-area') as HTMLElement;
+            expect(area.style.getPropertyValue('--presentation-background-color')).toBe('#102030');
+            expect(area.style.getPropertyValue('--presentation-text-color')).toBe('#f0f0f0');
+            presentation.unmount();
+
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+            expect((document.querySelector('.presentation-area') as HTMLElement).style.getPropertyValue('--presentation-background-color')).toBe('');
         });
 
         it('shows verses separately in presentation and navigates between them', () => {

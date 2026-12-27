@@ -279,6 +279,10 @@ msgstr "Си"
 msgid "Print"
 msgstr "Хэвлэх"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "Текстийн өнгө"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Багцад нэмэх"
@@ -395,6 +399,10 @@ msgstr "Хөглүүрийг түр зогсоох"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Жагсаалт"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "Аккордыг хялбарчлах"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "Миний хамгийн их үзсэн"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Дууны нэр"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "Тусгай өнгө"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "Шинэ тоглуулах жагсаалт"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Аккордын фонтын хэмжээг багасгах"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "Арын өнгө"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "Нэг нот тоглоно уу"
 msgid "Rename Set"
 msgstr "Багцын нэр өөрчлөх"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "Аккордын хүрээг харуулах"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "Дууг сэргээх"
@@ -950,6 +970,10 @@ msgstr "Дууг хуулах"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Үсгийн хэмжээ"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "Гадаад цонх"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

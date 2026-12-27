@@ -135,6 +135,43 @@ describe('presentor screen', () => {
         expect(document.documentElement.classList.contains('presentation-cast')).toBe(true);
     });
 
+    it('applies presentation styling, chord boxes and synchronized scrolling in an external window', async () => {
+        vi.useFakeTimers();
+        const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+        const opener = { postMessage: vi.fn() };
+        Object.defineProperty(window, 'top', { configurable: true, value: window });
+        Object.defineProperty(window, 'opener', { configurable: true, value: opener });
+        await loadPresentor();
+
+        window.dispatchEvent(
+            new MessageEvent('message', {
+                data: JSON.stringify({
+                    html: '<div class="verse"><span class="chord-inner">C</span>Hello</div>',
+                    showChords: true,
+                    showChordBoxes: true,
+                    backgroundColor: '#102030',
+                    textColor: '#f0f0f0',
+                    scrollX: 5,
+                    scrollY: 120,
+                }),
+            }),
+        );
+
+        const songxml = document.getElementById('songxml')!;
+        expect(songxml.classList.contains('showchords')).toBe(true);
+        expect(songxml.classList.contains('chord-boxes')).toBe(true);
+        expect(document.documentElement.classList.contains('presentation-chord-boxes')).toBe(true);
+        expect(document.documentElement.style.getPropertyValue('--presentation-background-color')).toBe('#102030');
+        expect(document.documentElement.style.getPropertyValue('--presentation-text-color')).toBe('#f0f0f0');
+        expect(scrollTo).toHaveBeenCalledWith(5, 120);
+
+        scrollTo.mockClear();
+        window.dispatchEvent(new MessageEvent('message', { data: JSON.stringify({ showChordBoxes: false, scrollX: 0, scrollY: 240 }) }));
+        expect(songxml.classList.contains('chord-boxes')).toBe(false);
+        expect(document.documentElement.classList.contains('presentation-chord-boxes')).toBe(false);
+        expect(scrollTo).toHaveBeenCalledWith(0, 240);
+    });
+
     it('connects W3C presentation receivers, handles messages and disconnects', async () => {
         const conn1 = new EventTarget() as EventTarget & { send: ReturnType<typeof vi.fn> };
         conn1.send = vi.fn();

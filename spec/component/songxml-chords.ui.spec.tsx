@@ -1,33 +1,36 @@
 import { render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { songxml_to_divs } from '../../src/songxml-util';
+import { simplify_chord, songxml_to_divs } from '../../src/songxml-util';
 import { TransposeDetails } from '../../src/transpose-details';
 import { createI18nMock } from '../helpers/mocks/i18n';
 
 let SongXMLDisplay: typeof import('../../src/component/songxml').SongXMLDisplay;
+let settings: Record<string, any>;
 
 describe('SongXMLDisplay chord escaping', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
 
+        settings = {
+            'display-chords': true,
+            'show-fingering': false,
+            'show-chord-boxes': false,
+            'simplify-chords': false,
+            'song-zoom': 140,
+            'chord-font-size': 100,
+            'chord-color': '#000000',
+            'observe-copyright': false,
+            'use-solfege': false,
+            'use-h-notation': false,
+        };
         vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/settings-store', () => ({
-            useSetting: (setting: string) => {
-                const defaults: Record<string, any> = {
-                    'display-chords': true,
-                    'show-fingering': false,
-                    'song-zoom': 140,
-                    'chord-font-size': 100,
-                    'chord-color': '#000000',
-                    'observe-copyright': false,
-                    'use-solfege': false,
-                };
-                return [defaults[setting], vi.fn()];
-            },
+            useSetting: (setting: string) => [settings[setting], vi.fn()],
         }));
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs,
+            simplify_chord,
             format_html_chords: vi.fn(),
         }));
         vi.doMock('../../src/resize-watcher', () => ({
@@ -58,5 +61,37 @@ describe('SongXMLDisplay chord escaping', () => {
         expect(chords[1].children[0].textContent).toBe('\u202D->');
         expect(chords[2].dataset.chord).toBe('B&');
         expect(chords[2].children[0].textContent).toBe('\u202DB\u266D');
+    });
+
+    it('simplifies displayed chords and updates the fingering chord', () => {
+        settings['simplify-chords'] = true;
+        const song = {
+            id: 39057,
+            title: 'Simplify',
+            lang: 'en',
+            songkey: 'C',
+            songxml: '<verse><chord>Cmaj7</chord>Al<chord>D/F#</chord>le<chord>Am7</chord>lui</verse>',
+        } as any;
+
+        render(<SongXMLDisplay song={song} transpose={new TransposeDetails(song)} />);
+
+        const chords = Array.from(document.querySelectorAll('.chord')) as HTMLElement[];
+        expect(chords).toHaveLength(3);
+        expect(chords.map((chord) => chord.dataset.cur_chord)).toEqual(['C', 'D', 'Am']);
+        expect(chords.map((chord) => chord.children[0].textContent)).toEqual(['\u202DC', '\u202DD', '\u202DAm']);
+    });
+
+    it('adds the chord boxes class when chord boxes are enabled', () => {
+        settings['show-chord-boxes'] = true;
+        const song = {
+            id: 39058,
+            title: 'Boxes',
+            lang: 'en',
+            songkey: 'C',
+            songxml: '<verse><chord>C</chord>Hello</verse>',
+        } as any;
+
+        const { container } = render(<SongXMLDisplay song={song} transpose={new TransposeDetails(song)} />);
+        expect(container.querySelector('.songxml')).toHaveClass('showchords', 'chord-boxes');
     });
 });

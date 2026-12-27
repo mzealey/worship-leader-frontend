@@ -14,7 +14,7 @@ import {
     Typography,
 } from '@mui/material';
 import clsx from 'clsx';
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { can_do_worker } from '../abc2svg';
 import { AppDialog } from '../component/app-dialog';
 import { ImageButton } from '../component/basic';
@@ -70,19 +70,34 @@ export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_pr
                     </ListItemButton>
                 </ListItem>
                 {presentation ? (
-                    <ListItem divider disablePadding>
-                        <ListItemButton
-                            onClick={() => {
-                                handleClose();
-                                presentation.enter_cast_mode();
-                            }}
-                        >
-                            <ListItemIcon>
-                                <Icon.PresentCast />
-                            </ListItemIcon>
-                            <ListItemText primary={t`Second monitor or wireless screen`} />
-                        </ListItemButton>
-                    </ListItem>
+                    <>
+                        <ListItem divider disablePadding>
+                            <ListItemButton
+                                onClick={() => {
+                                    handleClose();
+                                    presentation.enter_cast_mode();
+                                }}
+                            >
+                                <ListItemIcon>
+                                    <Icon.PresentCast />
+                                </ListItemIcon>
+                                <ListItemText primary={t`Second monitor or wireless screen`} />
+                            </ListItemButton>
+                        </ListItem>
+                        <ListItem divider disablePadding>
+                            <ListItemButton
+                                onClick={() => {
+                                    handleClose();
+                                    presentation.enter_external_window_mode();
+                                }}
+                            >
+                                <ListItemIcon>
+                                    <Icon.Present />
+                                </ListItemIcon>
+                                <ListItemText primary={t`External window`} />
+                            </ListItemButton>
+                        </ListItem>
+                    </>
                 ) : null}
             </List>
         </AppDialog>
@@ -355,6 +370,8 @@ export const SongsDisplay = ({
     const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
     const [show_verses_separately] = useSetting('show-verses-separately');
     const [presentation_position] = useSetting('presentation-position');
+    const [presentation_background_color] = useSetting('presentation-background-color');
+    const [presentation_text_color] = useSetting('presentation-text-color');
     const [display_chords] = useSetting('display-chords');
     const [show_chord_sheet] = useSetting('show-chord-sheet');
     const [chord_color] = useSetting('chord-color');
@@ -554,6 +571,14 @@ export const SongsDisplay = ({
                                     in_presentation && 'presentation-screen',
                                     in_presentation && `presentation-position-${presentation_position}`,
                                 )}
+                                style={
+                                    in_presentation
+                                        ? ({
+                                              '--presentation-background-color': presentation_background_color,
+                                              '--presentation-text-color': presentation_text_color,
+                                          } as CSSProperties)
+                                        : undefined
+                                }
                                 ref={set_presentation_area}
                             >
                                 {in_presentation ? (

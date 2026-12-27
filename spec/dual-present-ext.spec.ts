@@ -96,6 +96,83 @@ describe('dual-present extended', () => {
             expect(presentation.cast_size).toEqual({ width: 30, height: 40 });
         });
 
+        it('opens an external presenter window, syncs messages and scroll and closes cleanly', async () => {
+            vi.useFakeTimers();
+            const popup = { closed: false, state: '', close: vi.fn(), postMessage: vi.fn() };
+            const openSpy = vi.fn(() => popup);
+            vi.stubGlobal('open', openSpy);
+            const mod = await loadModule();
+            class TestCommon extends mod.PresentationCommon {
+                _close = vi.fn();
+                _send_msg = vi.fn();
+                enter_cast_mode = vi.fn();
+            }
+            const presentation = new TestCommon();
+            const states: any[] = [];
+            presentation.subject.subscribe((state) => states.push(state));
+
+            presentation.enter_external_window_mode();
+            expect(openSpy).toHaveBeenCalledWith('presentor.html', 'presentor', 'scrollbars=no,status=no,location=no,toolbar=no,menubar=no');
+            expect(presentation.is_casting()).toBe(true);
+            expect(mod.useCast.getState().active).toBe(true);
+            expect(states.some((s) => s.cast_active)).toBe(true);
+
+            presentation.send_msg({ scrollX: 0, scrollY: 120 });
+            expect(popup.postMessage).toHaveBeenCalledWith('{"scrollX":0,"scrollY":120}', '*');
+
+            fireWindowMessage(JSON.stringify({ width: 100, height: 200 }), popup);
+            expect(presentation.cast_size).toEqual({ width: 100, height: 200 });
+            expect(states.some((s) => s.songxml_request)).toBe(true);
+            fireWindowMessage('ignored', {});
+            expect(states.filter((s) => s.songxml_request)).toHaveLength(1);
+
+            presentation.exit_cast_mode();
+            expect(popup.postMessage).toHaveBeenLastCalledWith('{"close":1,"html":""}', '*');
+            expect(popup.close).toHaveBeenCalledTimes(1);
+            expect(presentation.is_casting()).toBe(false);
+            expect(mod.useCast.getState().active).toBe(false);
+        });
+
+        it('closes an external presenter window when the popup is closed by the user', async () => {
+            vi.useFakeTimers();
+            const popup = { closed: false, state: '', close: vi.fn(), postMessage: vi.fn() };
+            vi.stubGlobal(
+                'open',
+                vi.fn(() => popup),
+            );
+            const mod = await loadModule();
+            class TestCommon extends mod.PresentationCommon {
+                _close = vi.fn();
+                _send_msg = vi.fn();
+                enter_cast_mode = vi.fn();
+            }
+            const presentation = new TestCommon();
+            presentation.enter_external_window_mode();
+            expect(presentation.is_casting()).toBe(true);
+
+            popup.closed = true;
+            vi.advanceTimersByTime(500);
+            expect(presentation.is_casting()).toBe(false);
+            expect(mod.useCast.getState().active).toBe(false);
+        });
+
+        it('does nothing when the external presenter window is blocked', async () => {
+            vi.stubGlobal(
+                'open',
+                vi.fn(() => null),
+            );
+            const mod = await loadModule();
+            class TestCommon extends mod.PresentationCommon {
+                _close = vi.fn();
+                _send_msg = vi.fn();
+                enter_cast_mode = vi.fn();
+            }
+            const presentation = new TestCommon();
+            presentation.enter_external_window_mode();
+            expect(presentation.is_casting()).toBe(false);
+            expect(mod.useCast.getState().active).toBe(false);
+        });
+
         it('updates cast store and event queues on availability/connect/close', async () => {
             const mod = await loadModule();
             class TestCommon extends mod.PresentationCommon {

@@ -279,6 +279,10 @@ msgstr "시"
 msgid "Print"
 msgstr "인쇄"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "텍스트 색상"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "세트에 추가"
@@ -395,6 +399,10 @@ msgstr "튜너 일시정지"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "색인"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "코드 단순화"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "내가 가장 많이 본 순"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "찬양 제목"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "사용자 지정 색상"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "새 재생목록"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "코드 글꼴 크기 줄이기"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "배경 색상"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "한 음만 연주하세요"
 msgid "Rename Set"
 msgstr "세트 이름 변경"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "코드 상자 표시"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "찬양 새로고침"
@@ -950,6 +970,10 @@ msgstr "찬양 복사"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "글꼴 크기"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "외부 창"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

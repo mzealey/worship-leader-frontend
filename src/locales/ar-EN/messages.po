@@ -279,6 +279,10 @@ msgstr "sy"
 msgid "Print"
 msgstr "ṭbʿ"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "lwn ạlnṣ"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "ạ̉ḍf ạ̹ly̱ ạlmjmwʿẗ"
@@ -395,6 +399,10 @@ msgstr "ạ̹yqạf ạlmwạlf mwʾqtạaⁿ"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "ạlfhrs"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "tbsyṭ ạlkwrdạt"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "ạlạ̉ktẖr msẖạhdẗ mn qbly"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "ʿnwạn ạltrnymẗ"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "lwn mkẖṣṣ"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "qạỷmẗ tsẖgẖyl jdydẗ"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "tṣgẖyr ḥjm kẖṭ ạlkordạt"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "lwn ạlkẖlfyẗ"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "ạʿzf ngẖmẗ wạḥdẗ"
 msgid "Rename Set"
 msgstr "ạ̹ʿạdẗ tsmyẗ ạlmjmwʿẗ"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "ạ̹ẓhạr mrbʿạt ạlkwrdạt"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "tḥdytẖ ạltrnymẗ"
@@ -950,6 +970,10 @@ msgstr "ạnskẖ ạltrnymẗ"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "ḥjm ạlkẖṭ"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "nạfḏẗ kẖạrjyẗ"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

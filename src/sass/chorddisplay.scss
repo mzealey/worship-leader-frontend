@@ -61,6 +61,15 @@
     }
 }
 
+// Optional subtle boxes behind each chord so chords stand out from lyrics.
+.showchords.chord-boxes .chord > .chord-inner {
+    padding: 0 5px;
+    background-color: rgba(128, 128, 128, 0.18);
+    background-color: color-mix(in srgb, currentColor 16%, transparent);
+    box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+
 // Make a block to allow pressing on chord to happen more easily
 .showchords.setting-show-fingering.rendered .chord-inner:after {
     content: '';

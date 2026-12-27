@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { ChordColorPicker } from '../../src/component/chord-color-picker';
@@ -63,5 +63,26 @@ describe('ChordColorPicker', () => {
         const button = screen.getByRole('button', { name: 'Presentation chord colour' });
         expect(button).toHaveTextContent('Presentation chord colour');
         expect(button).not.toHaveTextContent('#');
+    });
+
+    it('opens a custom colour picker and reports the chosen colour', async () => {
+        const user = userEvent.setup();
+        const onChange = vi.fn();
+        renderWithProviders(<ChordColorPicker color="#FF0000" onChange={onChange} />);
+
+        await user.click(screen.getByRole('button', { name: 'Chord colour' }));
+        const input = screen.getByLabelText('Custom colour') as HTMLInputElement;
+        expect(input).toHaveValue('#ff0000');
+
+        fireEvent.input(input, { target: { value: '#123456' } });
+        expect(onChange).toHaveBeenCalledWith('#123456');
+    });
+
+    it('falls back to a valid colour value for the custom picker when the stored colour is invalid', async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<ChordColorPicker color="" onChange={vi.fn()} />);
+
+        await user.click(screen.getByRole('button', { name: 'Chord colour' }));
+        expect(screen.getByLabelText('Custom colour')).toHaveValue('#000000');
     });
 });

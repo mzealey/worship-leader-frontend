@@ -42,6 +42,15 @@ const PREDEFINED_COLORS = [
     'FFFFFF',
 ];
 
+function normalize_color_for_input(color: string): string {
+    const hex = color.trim();
+    if (/^#[0-9a-f]{6}$/i.test(hex)) return hex.toLowerCase();
+    if (/^#[0-9a-f]{3}$/i.test(hex)) {
+        return ('#' + hex[1] + hex[1] + hex[2] + hex[2] + hex[3] + hex[3]).toLowerCase();
+    }
+    return '#000000';
+}
+
 interface ChordColorPickerProps {
     color: string;
     onChange: (color: string) => void;
@@ -50,9 +59,12 @@ interface ChordColorPickerProps {
 
 export function ChordColorPicker({ color, onChange, label }: ChordColorPickerProps) {
     const [open, setOpen] = useState(false);
-    const grid_id = `chord-color-grid-${useId().replace(/:/g, '')}`;
+    const unique_id = useId().replace(/:/g, '');
+    const grid_id = `chord-color-grid-${unique_id}`;
+    const custom_id = `chord-color-custom-${unique_id}`;
     const display_label = label ?? t`Chord colour`;
-    const normalized_color = color.toLowerCase();
+    const safe_color = typeof color === 'string' && color ? color : '#000000';
+    const normalized_color = safe_color.toLowerCase();
 
     const handleSelectColor = (newColor: string) => {
         onChange('#' + newColor);
@@ -77,27 +89,45 @@ export function ChordColorPicker({ color, onChange, label }: ChordColorPickerPro
                 aria-label={display_label}
             >
                 <span>{display_label}</span>
-                <span data-testid="chord-color-circle" className="chord-color-circle" style={{ '--swatch-color': color } as CSSProperties} aria-hidden="true" />
+                <span
+                    data-testid="chord-color-circle"
+                    className="chord-color-circle"
+                    style={{ '--swatch-color': safe_color } as CSSProperties}
+                    aria-hidden="true"
+                />
             </ButtonBase>
             {open ? (
-                <div id={grid_id} className="chord-color-grid" role="group" aria-label={display_label}>
-                    {PREDEFINED_COLORS.map((c) => {
-                        const swatch_color = '#' + c;
-                        const selected = normalized_color === swatch_color.toLowerCase();
-                        return (
-                            <ButtonBase
-                                type="button"
-                                key={c}
-                                data-testid={`color-swatch-${c}`}
-                                onClick={() => handleSelectColor(c)}
-                                className={clsx('chord-color-swatch', selected && 'selected')}
-                                style={{ '--swatch-color': swatch_color } as CSSProperties}
-                                aria-label={swatch_color}
-                                aria-pressed={selected}
-                            />
-                        );
-                    })}
-                </div>
+                <>
+                    <div id={grid_id} className="chord-color-grid" role="group" aria-label={display_label}>
+                        {PREDEFINED_COLORS.map((c) => {
+                            const swatch_color = '#' + c;
+                            const selected = normalized_color === swatch_color.toLowerCase();
+                            return (
+                                <ButtonBase
+                                    type="button"
+                                    key={c}
+                                    data-testid={`color-swatch-${c}`}
+                                    onClick={() => handleSelectColor(c)}
+                                    className={clsx('chord-color-swatch', selected && 'selected')}
+                                    style={{ '--swatch-color': swatch_color } as CSSProperties}
+                                    aria-label={swatch_color}
+                                    aria-pressed={selected}
+                                />
+                            );
+                        })}
+                    </div>
+                    <div className="chord-color-custom">
+                        <label htmlFor={custom_id}>{t`Custom colour`}</label>
+                        <input
+                            id={custom_id}
+                            type="color"
+                            className="chord-color-custom-input"
+                            data-testid="chord-color-custom-input"
+                            value={normalize_color_for_input(safe_color)}
+                            onChange={(e) => onChange(e.target.value.toUpperCase())}
+                        />
+                    </div>
+                </>
             ) : null}
         </div>
     );

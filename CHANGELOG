@@ -1,4 +1,6 @@
 10.2.1 - 22/12/2026
+- Add Simplify chords and Show chord boxes view options, plus a custom colour picker for arbitrary chord and presentation colours
+- Add an External window option to the presentation dialog with configurable presentation background and text colours, chord box styling and synchronised scrolling
 - Keep the screen awake automatically while viewing a song page on supported browsers and Cordova
 - Make the language filter a searchable picker and add tag search to the tags dialog
 - Remove the pointless Hide top button text setting and its styling

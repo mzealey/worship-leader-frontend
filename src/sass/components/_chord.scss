@@ -78,6 +78,32 @@
     }
 }
 
+.chord-color-custom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 300px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--mui-palette-text-secondary);
+
+    .chord-color-custom-input {
+        width: 48px;
+        height: 30px;
+        padding: 0;
+        border: 1px solid var(--mui-palette-border-main);
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid var(--mui-palette-primary-main);
+            outline-offset: 2px;
+        }
+    }
+}
+
 .chord-color-circle {
     display: block;
     background-color: var(--swatch-color);

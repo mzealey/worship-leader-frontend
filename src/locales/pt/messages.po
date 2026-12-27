@@ -279,6 +279,10 @@ msgstr "Si"
 msgid "Print"
 msgstr "Imprimir"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "Cor do texto"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Adicionar à lista"
@@ -395,6 +399,10 @@ msgstr "Pausar afinador"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Índice"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "Simplificar acordes"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "Mais visualizadas por mim"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Título da Música"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "Cor personalizada"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "Nova lista de reprodução"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Diminuir tamanho da fonte dos acordes"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "Cor de fundo"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "Toque uma única nota"
 msgid "Rename Set"
 msgstr "Renomear lista"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "Mostrar caixas de acordes"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "Atualizar música"
@@ -950,6 +970,10 @@ msgstr "Copiar música"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Tamanho da fonte"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "Janela externa"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

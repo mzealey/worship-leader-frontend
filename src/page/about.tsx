@@ -32,13 +32,13 @@ const NEW_FEATURES: AboutFeature[] = [
     {
         title: 'Presentation options and set presenting',
         description:
-            'Choose whether presentation shows chords, set the presentation chord colour, split verses for separate navigation, move lyrics between top and middle, and preview changes live. A set page can now start the whole set as a presentation.',
+            'Choose whether presentation shows chords, set the presentation chord, background and text colours, split verses for separate navigation, move lyrics between top and middle, and preview changes live. A set page can now start the whole set as a presentation, or open it in an external presenter window with synchronised scrolling.',
         access: 'Song page ... > Presentation Options, or Settings > Presentation. Use Present on a song or set page; F11 toggles single-screen presentation.',
     },
     {
         title: 'Song View Options drawer',
         description:
-            'A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font size, chord colour, side-by-side translations, chord fingerings, the all-chord sheet, H notation and solfege, or reset everything to defaults.',
+            'A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font size, chord colour, simplify chords, show chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation and solfege, or reset everything to defaults.',
         access: 'Song page title bar > View Options.',
     },
     {

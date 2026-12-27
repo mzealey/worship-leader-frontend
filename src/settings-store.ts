@@ -65,18 +65,22 @@ export interface Settings {
     'display-chords': boolean;
     'display-lyrics': boolean;
     'observe-copyright': boolean;
+    'show-chord-boxes': boolean;
     'show-chord-sheet': boolean;
     'show-chords-in-presentation': boolean;
     'show-fingering': boolean;
     'show-key-in-list'?: boolean;
     'show-verses-separately': boolean;
+    'simplify-chords': boolean;
     'song-zoom': number;
     'use-h-notation'?: boolean;
     'use-solfege': boolean;
     lang?: string;
     poweron: boolean;
+    'presentation-background-color': string;
     'presentation-chord-color': string;
     'presentation-position': 'top' | 'middle';
+    'presentation-text-color': string;
     sidebyside: boolean;
     theme: 'light' | 'dark' | 'paper' | 'dusk' | 'legacy' | '';
 }
@@ -89,16 +93,20 @@ const default_settings: Settings = {
     'display-chords': !is_bot(), // Don't show chords by default if it is a bot
     'display-lyrics': true,
     'observe-copyright': BUILD_TYPE == 'www' ? false : true,
+    'show-chord-boxes': false,
     'show-chord-sheet': false,
     'show-chords-in-presentation': false,
     'show-fingering': true,
     'show-verses-separately': false,
+    'simplify-chords': false,
     'song-zoom': SONG_ZOOM_DEFAULT,
     'use-h-notation': undefined,
     'use-solfege': false,
     poweron: false,
+    'presentation-background-color': '#000000',
     'presentation-chord-color': '#C0C0C0',
     'presentation-position': 'middle',
+    'presentation-text-color': '#FFFFFF',
     sidebyside: false,
     theme: '',
 };
@@ -221,7 +229,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 8,
+            version: 9,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;

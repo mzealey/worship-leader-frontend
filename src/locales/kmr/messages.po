@@ -279,6 +279,10 @@ msgstr "Si"
 msgid "Print"
 msgstr "Çapkirin"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "Rengê nivîsê"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Li Komê Zêde Bike"
@@ -395,6 +399,10 @@ msgstr "Tûnerê rawestîne"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Nimînok"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "Kordan hêsan bike"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "Yên Gelek Caran ji Aliyê Min ve Hatine Dîtin"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Sernavê Lavijê"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "Rengê taybet"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "Lîsteya Lêdanê ya Nû"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Qebareya tîpên akordan kêm bike"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "Rengê paşê"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "Tenê notekê bilîze"
 msgid "Rename Set"
 msgstr "Komê ji nû ve binav bike"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "Çarçoveyên kordan nîşan bide"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "Lavijê Nûjen Bike"
@@ -950,6 +970,10 @@ msgstr "Lavijê Kopî Bike"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Qebareya tîpan"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "Pencereya derve"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

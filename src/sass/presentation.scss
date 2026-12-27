@@ -1,8 +1,8 @@
 .presentation {
     &,
     body {
-        background-color: black;
-        color: white;
+        background-color: var(--presentation-background-color, #000);
+        color: var(--presentation-text-color, #fff);
     }
 
     &:not(.presentation-show-chords) {
@@ -92,7 +92,7 @@
 
 // Full screen presentation
 html.presentation-active {
-    background-color: black;
+    background-color: var(--presentation-background-color, #000);
 
     ::-webkit-scrollbar {
         height: 12px !important;
@@ -110,8 +110,8 @@ html.presentation-active {
 }
 
 .presentation-screen {
-    color: white;
-    background-color: black;
+    color: var(--presentation-text-color, #fff);
+    background-color: var(--presentation-background-color, #000);
     overflow: auto;
 
     .presentation-mover-btn {

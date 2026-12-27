@@ -5,6 +5,9 @@ interface PresentationMessage {
     vertical?: boolean;
     html?: string;
     showChords?: boolean;
+    showChordBoxes?: boolean;
+    backgroundColor?: string;
+    textColor?: string;
     position?: 'top' | 'middle';
     zoom?: string | number;
     scrollX?: number;
@@ -59,6 +62,19 @@ function handle_message_common(data: PresentationMessage): void {
     if (songxml && 'showChords' in data) {
         songxml.classList.toggle('showchords', !!data.showChords);
         document.documentElement.classList.toggle('presentation-show-chords', !!data.showChords);
+    }
+
+    if ('showChordBoxes' in data) {
+        songxml?.classList.toggle('chord-boxes', !!data.showChordBoxes);
+        document.documentElement.classList.toggle('presentation-chord-boxes', !!data.showChordBoxes);
+    }
+
+    if (typeof data.backgroundColor === 'string') {
+        document.documentElement.style.setProperty('--presentation-background-color', data.backgroundColor);
+    }
+
+    if (typeof data.textColor === 'string') {
+        document.documentElement.style.setProperty('--presentation-text-color', data.textColor);
     }
 
     if (data.position) {

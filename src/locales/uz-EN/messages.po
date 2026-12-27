@@ -279,6 +279,10 @@ msgstr "Si"
 msgid "Print"
 msgstr "Bosib chiqarish"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "Matn rangi"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "To'plamga qo'shish"
@@ -395,6 +399,10 @@ msgstr "Tyunerni to'xtatish"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Indeks"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "Akkordlarni soddalashtirish"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "Eng ko'p ko'rganim"
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "Qo'shiq sarlavhasi"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "Moslashtirilgan rang"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "Yangi pleylist"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akkord shrift o'lchamini kichraytirish"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "Fon rangi"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "Bitta nota chaling"
 msgid "Rename Set"
 msgstr "To'plamni qayta nomlash"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "Akkord ramkalarini ko'rsatish"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "Qo'shiqni yangilash"
@@ -950,6 +970,10 @@ msgstr "Qo'shiqni nusxalash"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Shrift o'lchami"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "Tashqi oyna"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

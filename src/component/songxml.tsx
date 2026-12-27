@@ -10,7 +10,7 @@ import { on_resize } from '../resize-watcher';
 import { useSetting } from '../settings-store';
 import { maybe_convert_solfege } from '../solfege-util';
 import type { Song } from '../song';
-import { format_html_chords, songxml_to_divs } from '../songxml-util';
+import { format_html_chords, simplify_chord, songxml_to_divs } from '../songxml-util';
 import { Transpose } from '../transpose';
 import type { TransposeDetails } from '../transpose-details';
 import { is_rtl, is_vertical_lang } from '../util';
@@ -44,6 +44,7 @@ interface SongXMLContentProps {
     isRtlSong: boolean;
     showFingering: boolean;
     showChords: boolean;
+    showChordBoxes: boolean;
     showChordsInPresentation: boolean;
     inPresentation: boolean | undefined;
     settingZoom: number;
@@ -59,6 +60,7 @@ const SongXMLContent = memo(function SongXMLContent({
     isRtlSong,
     showFingering,
     showChords,
+    showChordBoxes,
     showChordsInPresentation,
     inPresentation,
     settingZoom,
@@ -80,6 +82,7 @@ const SongXMLContent = memo(function SongXMLContent({
                     inPresentation && (is_vertical_lang(songLang) ? 'presentationVertLang' : 'presentationNormalLang'),
                     showFingering && 'setting-show-fingering',
                     showChords && 'showchords',
+                    showChords && showChordBoxes && 'chord-boxes',
                     inPresentation && showChords && showChordsInPresentation && 'presentation-show-chords',
 
                     // Set the vertical-lr class if mongolian (traditional) and is the song block
@@ -112,6 +115,8 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const [setting_zoom] = useSetting('song-zoom');
     const [chord_font_size] = useSetting('chord-font-size');
     const [chord_color] = useSetting('chord-color');
+    const [show_chord_boxes] = useSetting('show-chord-boxes');
+    const [simplify_chords] = useSetting('simplify-chords');
     const [presentation_chord_color] = useSetting('presentation-chord-color');
     const [use_h_notation] = useSetting('use-h-notation');
     const [use_solfege] = useSetting('use-solfege');
@@ -156,7 +161,8 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
 
         Array.prototype.map.call(songxmlRef.current.querySelectorAll('.chord'), (el) => {
             const targetKey = transpose ? transpose.get_display_key() : undefined;
-            const chord = transRef.current.getNewChord(el.dataset.chord, transposeObj.get_total_delta(), targetKey, transposeObj.is_minor);
+            const transposed_chord = transRef.current.getNewChord(el.dataset.chord, transposeObj.get_total_delta(), targetKey, transposeObj.is_minor);
+            const chord = simplify_chords ? simplify_chord(transposed_chord) : transposed_chord;
             el.dataset.cur_chord = chord; // for fingering to use
 
             // Ensure each chord has 1 and 1 only utf8 ltr forcer
@@ -166,7 +172,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
         });
 
         rerender();
-    }, [transpose, display_chord, rerender]);
+    }, [transpose, display_chord, rerender, simplify_chords]);
 
     const refresh_songxml = useCallback(() => {
         if (!song) {
@@ -347,6 +353,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
                 isRtlSong={is_rtl_song}
                 showFingering={show_fingering}
                 showChords={show_chords}
+                showChordBoxes={show_chord_boxes}
                 showChordsInPresentation={show_chords_in_presentation}
                 inPresentation={in_presentation}
                 settingZoom={setting_zoom}

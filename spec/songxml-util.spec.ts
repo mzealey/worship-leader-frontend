@@ -12,10 +12,35 @@ import {
     convert_to_pre,
     format_html_chords,
     render_chord,
+    simplify_chord,
+    simplify_songxml_chords,
     songxml_to_divs,
     split_songxml_chords,
     split_songxml_sections,
 } from '../src/songxml-util';
+
+describe('chord simplification', function () {
+    it('keeps roots and minor quality while stripping extensions and slash bass', () => {
+        expect(simplify_chord('Cmaj7')).toBe('C');
+        expect(simplify_chord('C/G')).toBe('C');
+        expect(simplify_chord('D/F#')).toBe('D');
+        expect(simplify_chord('C#m7')).toBe('C#m');
+        expect(simplify_chord('Bbmaj7')).toBe('Bb');
+        expect(simplify_chord('Bbsus4')).toBe('Bb');
+        expect(simplify_chord('Am')).toBe('Am');
+        expect(simplify_chord('C2')).toBe('C');
+        expect(simplify_chord('(D/F#)')).toBe('(D)');
+        expect(simplify_chord('N.C.')).toBe('N.C.');
+        expect(simplify_chord('->')).toBe('->');
+    });
+
+    it('simplifies chord tags in songxml while preserving markup and entities', () => {
+        expect(simplify_songxml_chords('<verse><chord>Cmaj7 D/F#</chord>Hello</verse>')).toBe('<verse><chord>C D</chord>Hello</verse>');
+        expect(simplify_songxml_chords('<verse><chord>B&amp;m7</chord>foo</verse>')).toBe('<verse><chord>B&amp;m</chord>foo</verse>');
+        expect(simplify_songxml_chords('<verse><chord>Am7</chord><chord>G/B</chord>word</verse>')).toBe('<verse><chord>Am</chord><chord>G</chord>word</verse>');
+        expect(simplify_songxml_chords('<verse>No chords Cmaj7</verse>')).toBe('<verse>No chords Cmaj7</verse>');
+    });
+});
 
 describe('songxml', function () {
     describe('convert_to_pre', function () {

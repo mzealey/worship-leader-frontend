@@ -279,6 +279,10 @@ msgstr "سيه"
 msgid "Print"
 msgstr "چاپكْرْن"
 
+#: src/component/presentation-options.tsx
+msgid "Text colour"
+msgstr "رەنگێ نڤیسێ"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "لْه كومِه زِدَه بْكَه"
@@ -395,6 +399,10 @@ msgstr "توونَرێ راوەستینە"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "نْمینوك"
+
+#: src/component/song-view-options.tsx
+msgid "Simplify chords"
+msgstr "كوردان هيسان بكه"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
@@ -514,6 +522,10 @@ msgstr "یِن گَلَك جاران ژْه آلْیِه مْن ڤَه هاتْ�
 #: src/page/edit.tsx
 msgid "Song Title"
 msgstr "سَرناڤا لاڤْژِه"
+
+#: src/component/chord-color-picker.tsx
+msgid "Custom colour"
+msgstr "رەنگێ تایبەت"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -716,6 +728,10 @@ msgstr "لیستَیا لێدانێ یا نوو"
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "قَبارَیا تیپِن كوردان كێم بْكَه"
+
+#: src/component/presentation-options.tsx
+msgid "Background colour"
+msgstr "رەنگێ پاشا"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -922,6 +938,10 @@ msgstr "تَنێ نوتَكێ بْلْیزَه"
 msgid "Rename Set"
 msgstr "كومِه ژْه نوو ڤَه بْناڤ بْكَه"
 
+#: src/component/song-view-options.tsx
+msgid "Show chord boxes"
+msgstr "چارجوڤەيێن كوردان خۇيا بكَه"
+
 #: src/component/songinfo-other.tsx
 msgid "Refresh Song"
 msgstr "لاڤْژِه سَروَخت بْكَه"
@@ -950,6 +970,10 @@ msgstr "لاڤْژِه كوپي بْكَه"
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "قَبارَیا تیپان"
+
+#: src/component/songinfo-other.tsx
+msgid "External window"
+msgstr "پەنجەرەيا دەرڤە"
 
 #: src/page/edit.tsx
 msgid "Upload Song"

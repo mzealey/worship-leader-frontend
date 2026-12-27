@@ -22,6 +22,8 @@ const PresentationOptionSwitch = ({ setting, label }: { setting: keyof Settings;
 export function PresentationOptions() {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
     const [presentationChordColor, setPresentationChordColor] = useSetting('presentation-chord-color');
+    const [presentationBackgroundColor, setPresentationBackgroundColor] = useSetting('presentation-background-color');
+    const [presentationTextColor, setPresentationTextColor] = useSetting('presentation-text-color');
     const [presentationPosition, setPresentationPosition] = useSetting('presentation-position');
     const [showChordsInPresentation] = useSetting('show-chords-in-presentation');
 
@@ -35,6 +37,12 @@ export function PresentationOptions() {
                     </div>
                 ) : null}
                 <PresentationOptionSwitch setting="show-verses-separately" label={t`Show verses separately`} />
+                <div className="settings-field">
+                    <ChordColorPicker color={presentationBackgroundColor} onChange={setPresentationBackgroundColor} label={t`Background colour`} />
+                </div>
+                <div className="settings-field">
+                    <ChordColorPicker color={presentationTextColor} onChange={setPresentationTextColor} label={t`Text colour`} />
+                </div>
                 <div className="settings-field">
                     <span className="settings-field-label">{t`Position`}</span>
                     <ToggleButtonGroup

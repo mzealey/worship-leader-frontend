@@ -72,7 +72,7 @@
 
         text-align: center;
         padding-bottom: 500px;
-        color: #fff;
+        color: var(--presentation-text-color, #fff);
         font-size: 20pt;
 
         @media (min-width: 600px) {

@@ -39,6 +39,10 @@ describe('PresentationPreview', () => {
             'show-verses-separately': false,
             'presentation-position': 'middle',
             'presentation-chord-color': '#C0C0C0',
+            'presentation-background-color': '#000000',
+            'presentation-text-color': '#FFFFFF',
+            'show-chord-boxes': false,
+            'simplify-chords': false,
             'chord-font-size': 100,
         };
 
@@ -126,5 +130,25 @@ describe('PresentationPreview', () => {
 
         expect(screen.getByTestId('presentation-preview-screen')).toHaveClass('presentation-position-top');
         expect((document.querySelector('.songxml') as HTMLElement).style.getPropertyValue('--chord-font-scale')).toBe('1.5');
+    });
+
+    it('applies presentation background and text colours, chord boxes and simplified chords', () => {
+        currentLang = 'de';
+        settings['presentation-background-color'] = '#112233';
+        settings['presentation-text-color'] = '#AABBCC';
+        settings['show-chord-boxes'] = true;
+        settings['simplify-chords'] = true;
+        renderWithProviders(<PresentationPreview />);
+
+        const preview_screen = screen.getByTestId('presentation-preview-screen');
+        expect(preview_screen.style.getPropertyValue('--presentation-background-color')).toBe('#112233');
+        expect(preview_screen.style.getPropertyValue('--presentation-text-color')).toBe('#AABBCC');
+        const songxml = document.querySelector('.songxml') as HTMLElement;
+        expect(songxml).toHaveClass('showchords', 'chord-boxes');
+        const chord_texts = Array.from(document.querySelectorAll('.chord-inner')).map((chord) => chord.textContent);
+        expect(chord_texts).toContain('\u202DD');
+        expect(chord_texts).toContain('\u202DG');
+        expect(chord_texts.join(' ')).not.toContain('Dsus');
+        expect(chord_texts.join(' ')).not.toContain('G/B');
     });
 });
