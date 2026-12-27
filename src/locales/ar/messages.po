@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "إغلاق خيارات العرض"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "المقطع التالي"
 
@@ -377,6 +378,10 @@ msgstr "الفيسبوك"
 msgid "Include Capo and Key"
 msgstr "تضمين الكابو والمقام"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "التمرير التلقائي"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "عرض جميع الترجمات ({count})"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "العرض"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "المقطع السابق"
 
@@ -624,6 +630,10 @@ msgstr "الرئيسية"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "معلومات التطبيق"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "فاصل التقدّم التلقائي"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "تضمين الألبومات"
 msgid "Song"
 msgstr "ترنيمة"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "سرعة التمرير التلقائي"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "إنشاء قائمة تشغيل وإضافة الترنيمة إليها"
@@ -1055,6 +1069,10 @@ msgstr "ترنيمة من تطبيق قائد التسبيح"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "بلا حد"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "التقدّم التلقائي"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "اختر لغات الترانيم"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "التفاصيل"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "عناصر تحكّم الأغنية"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

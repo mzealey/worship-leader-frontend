@@ -166,6 +166,8 @@ function setupStandardMocks() {
         ReloadSong: () => <svg data-testid="icon-reload" />,
         Prev: () => <svg data-testid="icon-prev" />,
         Next: () => <svg data-testid="icon-next" />,
+        Play: () => <svg data-testid="icon-play" />,
+        Pause: () => <svg data-testid="icon-pause" />,
         Close: () => <svg data-testid="icon-close" />,
         SwapSec: () => <svg data-testid="icon-swap" />,
         SymbolHasChord: () => <svg data-testid="icon-chord" />,

@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "보기 옵션 닫기"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "다음 섹션"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "카포와 조 포함"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "자동 스크롤"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "번역 {count}개 모두 보기"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "프레젠테이션"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "이전 섹션"
 
@@ -624,6 +630,10 @@ msgstr "홈"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "앱 정보"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "자동 진행 간격"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "앨범 포함"
 msgid "Song"
 msgstr "찬양"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "자동 스크롤 속도"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "재생목록 만들기 및 찬양 추가"
@@ -1055,6 +1069,10 @@ msgstr "Worship Leader의 찬양"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "제한 없음"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "자동 진행"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "찬양 언어 선택"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "상세 정보"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "노래 컨트롤"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Görünüş seçimlərini bağla"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Növbəti bölmə"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo və tonallığı qoş"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Avtomatik sürüşdürmə"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Bütün {count} tərcüməni göstər"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Təqdimat"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Əvvəlki bölmə"
 
@@ -624,6 +630,10 @@ msgstr "Ana səhifə"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Proqram haqqında məlumat"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Avtomatik irəliləmə aralığı"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Albomları qoş"
 msgid "Song"
 msgstr "Mahnı"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Avtomatik sürüşdürmə sürəti"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Siyahı yarat və mahnını əlavə et"
@@ -1055,6 +1069,10 @@ msgstr "İlahi mahnılar proqramından mahnı"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Məhdudiyyət yoxdur"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Avtomatik irəliləmə"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Mahnı dillərini seçin"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Təfərrüatlar"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Mahnı idarələri"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

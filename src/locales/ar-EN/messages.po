@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "ạlgẖlạq kẖyạrạt ạlʿrḍ"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "ạlmqṭʿ ạltạly"
 
@@ -377,6 +378,10 @@ msgstr "ạlfysbwk"
 msgid "Include Capo and Key"
 msgstr "tḍmyn ạlkạbw wạlmqạm"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "التمرير التلقائي"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "ʿrḍ jmyʿ ạltrjmạt ({count})"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "ạlʿrḍ"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "ạlmqṭʿ ạlsạbq"
 
@@ -624,6 +630,10 @@ msgstr "ạlrỷysyẗ"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "mʿlwmạt ạltṭbyq"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "فاصل التقدم التلقائي"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "tḍmyn ạlạ̉lbwmạt"
 msgid "Song"
 msgstr "trnymẗ"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "سرعة التمرير التلقائي"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "ạ̹nsẖạʾ qạỷmẗ tsẖgẖyl wạ̹ḍạfẗ ạltrnymẗ ạ̹lyhạ"
@@ -1055,6 +1069,10 @@ msgstr "trnymẗ mn tṭbyq qạỷd ạltsbyḥ"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "blạ ḥd"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "التقدم التلقائي"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "ạkẖtr lgẖạt ạltrạnym"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "ạltfạṣyl"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "عناصر تحكم الأغنية"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

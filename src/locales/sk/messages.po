@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Zavrieť možnosti zobrazenia"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Ďalšia časť"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Zahrnúť kapodaster a tóninu"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Automatické rolování"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Zobraziť všetky preklady ({count})"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Prezentácia"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Predchádzajúca časť"
 
@@ -624,6 +630,10 @@ msgstr "Domov"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informácie o aplikácii"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Interval automatického posunu"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Zahrnúť albumy"
 msgid "Song"
 msgstr "Pieseň"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Rýchlosť automatického rolování"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Vytvoriť zoznam skladieb a pridať pieseň"
@@ -1055,6 +1069,10 @@ msgstr "Pieseň z programu Worship Leader - Spevník chvál."
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Bez limitu"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Automatický posun"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Vyberte jazyky piesní"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Podrobnosti"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Ovládanie skladby"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

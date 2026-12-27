@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Гьорюнтю сеченеклерини капат"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Сонраки болюм"
 
@@ -377,6 +378,10 @@ msgstr "Фаджебоок"
 msgid "Include Capo and Key"
 msgstr "Капо ве тон дахил ет"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Автоматик кайдырма"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Тюм {count} чевирийи гьостер"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Сунум"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "ЬОнджеки болюм"
 
@@ -624,6 +630,10 @@ msgstr "Ана саифа"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Уйгулама Билгиси"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Автоматик илерлеў аралығы"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Албюмлер дахил ет"
 msgid "Song"
 msgstr "Илахи"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Автоматик кайдырма һызлығы"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Листе олуштур ве Илахийи екле"
@@ -1055,6 +1069,10 @@ msgstr "Тапънма ЬОндеринден бир илахи"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Сыныр йок"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Автоматик илерле"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Илахи Диллерини Сечиниз"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Детайлар"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Йыр контроллери"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

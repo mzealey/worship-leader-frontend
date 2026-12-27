@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Close view options"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Next section"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Include Capo and Key"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Auto-scroll"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Show all {count} translations"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Presentation"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Previous section"
 
@@ -624,6 +630,10 @@ msgstr "Home"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "App information"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Auto-advance interval"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Include Albums"
 msgid "Song"
 msgstr "Song"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Auto-scroll speed"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Create and add song to playlist"
@@ -1055,6 +1069,10 @@ msgstr "A song from Worship Leader"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "No limit"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Auto-advance"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Choose Song Languages"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Details"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Song controls"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

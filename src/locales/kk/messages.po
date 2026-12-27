@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Көру параметрлерін жабу"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Келесі бөлім"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Капо мен тональдікті қосу"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Автоматты жылжыту"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Барлық {count} аударманы көрсету"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Көрсетілім"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Алдыңғы бөлім"
 
@@ -624,6 +630,10 @@ msgstr "Басты бет"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Қосымша туралы ақпарат"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Автоматты ауысу аралығы"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Альбомдарды қосу"
 msgid "Song"
 msgstr "Ән"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Автоматты жылжыту жылдамдығы"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Жинақ құрып, әнді оған қосу"
@@ -1055,6 +1069,10 @@ msgstr "Мадақтау жетекшісі қосымшасының әні"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Шектеусіз"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Автоматты келесі"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Ән тілдерін таңдау"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Толығырақ"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Ән басқару элементтері"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

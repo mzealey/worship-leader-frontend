@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "كورۉۉ پارامەترلەرىن جاپۇۇ"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "كىيىنكى بۅلۉم"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "قاپوداستر مەنەن تونالدۇۇلۇقتۇ قوشۇۇ"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "اۆتوماتتىق جىلدىرۇۇ"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "باردىق {count} قوتورمونۇ كۅرسۅتۉۉ"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "كۅرسۅتۉۉ"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "مۇرۇنقۇ بۅلۉم"
 
@@ -624,6 +630,10 @@ msgstr "باشقى بەت"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "تىركەمە ماالىماتى"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "اۆتوماتتىق ءوتۇۇ ارالىعى"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "البومدوردۇ قوشۇۇ"
 msgid "Song"
 msgstr "ىر"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "اۆتوماتتىق جىلدىرۇۇ ىلدامدىعى"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "جىيناق جاراتۇۇ جانا اعا ىر قوشۇۇ"
@@ -1055,6 +1069,10 @@ msgstr "تابىنۇۇ جەتەكچئسىنەن ىر"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "چەك جوق"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "اۆتوماتتىق كييىنكى"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "ىر تىلدەرىن تانداڭىز"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "جۅنۉندۅ ماالىمات"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "ىر باشقارۇۇ الەمەنتتەرى"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

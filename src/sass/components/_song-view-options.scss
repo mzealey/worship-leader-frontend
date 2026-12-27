@@ -129,6 +129,19 @@
     }
 }
 
+.view-options-slider-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.view-options-slider-value {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--mui-palette-text-secondary);
+}
+
 .view-options-zoom-value {
     font-variant-numeric: tabular-nums;
     font-size: 0.875rem;

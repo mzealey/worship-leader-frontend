@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Ansichtsoptionen schließen"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Nächster Abschnitt"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Capo und Tonart einbeziehen"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Auto-Scrollen"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Alle {count} Übersetzungen anzeigen"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Präsentation"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Vorheriger Abschnitt"
 
@@ -624,6 +630,10 @@ msgstr "Startseite"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "App-Informationen"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Intervall für automatisches Weiterschalten"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Alben einbeziehen"
 msgid "Song"
 msgstr "Song"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Auto-Scroll-Geschwindigkeit"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Playlist erstellen und Song hinzufügen"
@@ -1055,6 +1069,10 @@ msgstr "Ein Song von Worship Leader"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Keine Begrenzung"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Automatisch weiter"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Sprachen der Songs auswählen"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Details"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Liedsteuerung"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

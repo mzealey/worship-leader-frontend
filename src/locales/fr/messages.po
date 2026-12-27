@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Fermer les options d'affichage"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Section suivante"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Inclure le capo et la tonalité"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Défilement automatique"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Afficher toutes les {count} traductions"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Présentation"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Section précédente"
 
@@ -624,6 +630,10 @@ msgstr "Accueil"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informations sur l'application"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Intervalle d'avance automatique"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Inclure les albums"
 msgid "Song"
 msgstr "Chant"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Vitesse de défilement automatique"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Créer une liste de lecture et y ajouter le chant"
@@ -1055,6 +1069,10 @@ msgstr "Un chant de Worship Leader"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Sans limite"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Avance automatique"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Sélectionnez les langues des chants"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Détails"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Contrôles de la chanson"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

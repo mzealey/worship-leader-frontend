@@ -3,6 +3,8 @@ import { vi } from 'vitest';
 export function createSettingsStoreMock(overrides: Record<string, unknown> = {}) {
     const defaults: Record<string, unknown> = {
         'app-mode': 'worship',
+        'auto-advance-interval': 30,
+        'auto-scroll-speed': 40,
         'bible-version': 'ESV',
         'player-shuffle': false,
         'chord-color': '#000000',

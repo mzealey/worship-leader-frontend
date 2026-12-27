@@ -30,7 +30,7 @@ import { DB, on_db_change } from '../db';
 import type { PresentationCommon } from '../dual-present';
 import { get_presentation, useCast } from '../dual-present';
 import { lang_name } from '../i18n';
-import { song_slide_title } from '../i18n/messages';
+import { song_section_label, song_slide_title } from '../i18n/messages';
 import { presentation_css_vars } from '../presentation-style';
 
 import { usePagePadding } from '../page-padding';
@@ -46,6 +46,7 @@ import { is_rtl, is_vertical_lang, scroll_to } from '../util';
 import { ChordSheet } from './chord-sheet';
 import * as Icon from './icons';
 import { Link } from './router-link';
+import { SongReadingControls } from './song-reading-controls';
 
 export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_presentor_mode: () => void }) => {
     const [presentation, setPresentation] = useState<PresentationCommon | undefined>(undefined);
@@ -385,10 +386,16 @@ export const SongsDisplay = ({
     const [chord_color] = useSetting('chord-color');
     const [use_h_notation] = useSetting('use-h-notation');
     const [use_solfege] = useSetting('use-solfege');
+    const [auto_scroll_speed] = useSetting('auto-scroll-speed');
+    const [auto_advance_interval] = useSetting('auto-advance-interval');
     const [sec_id, setSecId] = useState<number | undefined>(undefined);
     const [sec_song, setSecSong] = useState<Song | null>(null);
     const [prefer_score, setPreferScore] = useState<number>(0);
     const [section_index, setSectionIndex] = useState<number>(0);
+    const [reading_section_index, setReadingSectionIndex] = useState<number>(0);
+    const [auto_scroll_active, setAutoScrollActive] = useState<boolean>(false);
+    const [auto_advance_active, setAutoAdvanceActive] = useState<boolean>(false);
+    const song_controls_ref = useRef<HTMLDivElement>(null);
 
     const max_lines = Number.isFinite(presentation_max_lines) ? presentation_max_lines : 0;
     const use_slides = !!(in_presentation && song && (show_verses_separately || max_lines > 0 || presentation_show_part_title));
@@ -400,9 +407,114 @@ export const SongsDisplay = ({
         [use_slides, slides.length, active_slide, song],
     );
 
+    const reading_sections = useMemo(() => (!in_presentation && song ? get_song_slides(song.songxml, 0) : []), [in_presentation, song]);
+    const active_reading_section = reading_sections.length > 0 ? reading_sections[Math.min(reading_section_index, reading_sections.length - 1)] : undefined;
+
+    const scroll_to_reading_section = useCallback((index: number) => {
+        const root = song_controls_ref.current;
+        if (!root) return;
+        const section_elements = root.querySelectorAll<HTMLElement>('.songxml .verse, .songxml .chorus, .songxml .bridge, .songxml .prechorus');
+        const target = section_elements[index];
+        if (!target) return;
+        const top = target.getBoundingClientRect().top + document.documentElement.scrollTop - 80;
+        scroll_to(document.documentElement, Math.max(0, top), 300);
+    }, []);
+
+    const select_reading_section = useCallback(
+        (index: number) => {
+            if (!reading_sections.length) return;
+            const next_index = Math.min(Math.max(index, 0), reading_sections.length - 1);
+            setReadingSectionIndex(next_index);
+            scroll_to_reading_section(next_index);
+        },
+        [reading_sections.length, scroll_to_reading_section],
+    );
+
+    const toggle_auto_scroll = useCallback(() => {
+        setAutoAdvanceActive(false);
+        setAutoScrollActive((active) => !active);
+    }, []);
+
+    const toggle_auto_advance = useCallback(() => {
+        setAutoScrollActive(false);
+        if (auto_advance_active) {
+            setAutoAdvanceActive(false);
+            return;
+        }
+        if (reading_sections.length <= 1) return;
+        if (reading_section_index >= reading_sections.length - 1) {
+            setReadingSectionIndex(0);
+            scroll_to_reading_section(0);
+        }
+        setAutoAdvanceActive(true);
+    }, [auto_advance_active, reading_section_index, reading_sections.length, scroll_to_reading_section]);
+
     useEffect(() => {
         setSectionIndex(0);
     }, [song?.id, show_verses_separately, max_lines, presentation_show_part_title]);
+
+    useEffect(() => {
+        setReadingSectionIndex(0);
+        setAutoScrollActive(false);
+        setAutoAdvanceActive(false);
+    }, [song?.id, song?.songxml]);
+
+    useEffect(() => {
+        if (in_presentation || is_printing) {
+            setAutoScrollActive(false);
+            setAutoAdvanceActive(false);
+        }
+    }, [in_presentation, is_printing]);
+
+    useEffect(() => {
+        if (!auto_advance_active || in_presentation) return;
+        if (reading_sections.length <= 1) {
+            setAutoAdvanceActive(false);
+            return;
+        }
+        if (reading_section_index >= reading_sections.length - 1) {
+            setAutoAdvanceActive(false);
+            return;
+        }
+        const seconds = Number.isFinite(auto_advance_interval) && auto_advance_interval > 0 ? auto_advance_interval : 30;
+        const timer = window.setTimeout(() => {
+            select_reading_section(reading_section_index + 1);
+        }, seconds * 1000);
+        return () => window.clearTimeout(timer);
+    }, [auto_advance_active, auto_advance_interval, in_presentation, reading_section_index, reading_sections.length, select_reading_section]);
+
+    useEffect(() => {
+        if (!auto_scroll_active || in_presentation) return;
+        let frame = 0;
+        let last_time: number | undefined;
+        let cancelled = false;
+        const speed = Number.isFinite(auto_scroll_speed) && auto_scroll_speed > 0 ? auto_scroll_speed : 40;
+
+        const step = (timestamp: number) => {
+            if (cancelled) return;
+            if (last_time !== undefined) {
+                const elapsed = Math.min(0.1, Math.max(0, (timestamp - last_time) / 1000));
+                const root = document.documentElement;
+                const max_scroll = Math.max(0, root.scrollHeight - window.innerHeight);
+                if (root.scrollTop >= max_scroll - 0.5) {
+                    setAutoScrollActive(false);
+                    return;
+                }
+                root.scrollTop = Math.min(max_scroll, root.scrollTop + speed * elapsed);
+                if (root.scrollTop >= max_scroll - 0.5) {
+                    setAutoScrollActive(false);
+                    return;
+                }
+            }
+            last_time = timestamp;
+            if (typeof window.requestAnimationFrame === 'function') frame = window.requestAnimationFrame(step);
+        };
+        if (typeof window.requestAnimationFrame === 'function') frame = window.requestAnimationFrame(step);
+        return () => {
+            cancelled = true;
+            if (frame && typeof window.cancelAnimationFrame === 'function') window.cancelAnimationFrame(frame);
+        };
+    }, [auto_scroll_active, auto_scroll_speed, in_presentation]);
 
     // Some helper functions...
     const abc_file = () => (song ? song.files || [] : []).find((file: Song['files'][number]) => file.type == 'abccache');
@@ -579,12 +691,30 @@ export const SongsDisplay = ({
                     ) : null}
 
                     <div className="flex">
-                        <div className="song-controls">
+                        <div className="song-controls" ref={song_controls_ref}>
                             <PresenterView song={song!} />
 
                             {!sidebyside_active ? capo_and_chord_controls : null}
 
                             {song ? <SongTopInfoSection song={song} /> : null}
+
+                            {song && !in_presentation && !is_printing && !show_score && !is_copyright_restrict ? (
+                                <SongReadingControls
+                                    section_label={
+                                        active_reading_section
+                                            ? song_section_label(active_reading_section.section_type, active_reading_section.section_number)
+                                            : ''
+                                    }
+                                    section_index={reading_sections.length ? Math.min(reading_section_index, reading_sections.length - 1) : 0}
+                                    section_count={reading_sections.length}
+                                    on_prev_section={() => select_reading_section(reading_section_index - 1)}
+                                    on_next_section={() => select_reading_section(reading_section_index + 1)}
+                                    auto_scroll_active={auto_scroll_active}
+                                    on_toggle_auto_scroll={toggle_auto_scroll}
+                                    auto_advance_active={auto_advance_active}
+                                    on_toggle_auto_advance={toggle_auto_advance}
+                                />
+                            ) : null}
 
                             <div
                                 className={clsx(

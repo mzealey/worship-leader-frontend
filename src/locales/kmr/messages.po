@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Vebijarkên dîmendê bigire"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Beşa pêşve"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo û Tonê Zêde Bike"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Scrolling bixweber"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Hemû {count} wergeran nîşan bide"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Pêşkêşkirin"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Beşa paşve"
 
@@ -624,6 +630,10 @@ msgstr "Destpêk"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Agahiya App"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Navbera pêşveçûna bixweber"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Albûman Zêde Bike"
 msgid "Song"
 msgstr "Lavij"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Leza scrolling bixweber"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Lîsteyeke lêdanê biafirîne û lavijê lê zêde bike"
@@ -1055,6 +1069,10 @@ msgstr "Lavijek ji Rêvebera Perestinê"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Bê sînor"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Pêşveçûna bixweber"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Zimanên Lavijan Hilbijêre"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Hûrgilî"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Kontrolên stranê"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

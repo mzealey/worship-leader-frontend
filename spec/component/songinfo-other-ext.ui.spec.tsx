@@ -28,6 +28,8 @@ let presentationPosition: 'top' | 'middle' = 'middle';
 let presentationBackgroundColor = '#000000';
 let presentationTextColor = '#FFFFFF';
 let displayChords = false;
+let autoScrollSpeed = 40;
+let autoAdvanceInterval = 30;
 let showChordSheet = false;
 let chordColor = '#000000';
 let useHNotation = false;
@@ -90,6 +92,8 @@ async function loadOther() {
     presentationBackgroundColor = '#000000';
     presentationTextColor = '#FFFFFF';
     displayChords = false;
+    autoScrollSpeed = 40;
+    autoAdvanceInterval = 30;
     showChordSheet = false;
     chordColor = '#000000';
     useHNotation = false;
@@ -131,6 +135,8 @@ async function loadOther() {
             if (key === 'chord-color') return [chordColor, vi.fn()];
             if (key === 'use-h-notation') return [useHNotation, vi.fn()];
             if (key === 'use-solfege') return [useSolfege, vi.fn()];
+            if (key === 'auto-scroll-speed') return [autoScrollSpeed, vi.fn()];
+            if (key === 'auto-advance-interval') return [autoAdvanceInterval, vi.fn()];
             return [false, vi.fn()];
         },
     }));
@@ -260,18 +266,29 @@ async function loadOther() {
         SongInfoSide: () => <div data-testid="song-info-side" />,
     }));
     vi.doMock('../../src/component/songxml', () => ({
-        SongXMLDisplay: ({ song, transpose, is_printing, no_chords, no_chord_sheet, in_presentation }: any) => (
-            <div
-                data-testid="songxml"
-                data-song={song?.id ?? ''}
-                data-songxml={song?.songxml ?? ''}
-                data-transpose={transpose ? '1' : '0'}
-                data-printing={is_printing ? '1' : '0'}
-                data-no-chords={no_chords ? '1' : '0'}
-                data-no-chord-sheet={no_chord_sheet ? '1' : '0'}
-                data-presentation={in_presentation ? '1' : '0'}
-            />
-        ),
+        SongXMLDisplay: ({ song, transpose, is_printing, no_chords, no_chord_sheet, in_presentation }: any) => {
+            const sections = Array.from(String(song?.songxml ?? '').matchAll(/<(verse|chorus|bridge|prechorus)\b[^>]*>([\s\S]*?)<\/\1>/gi));
+            return (
+                <div
+                    data-testid="songxml"
+                    data-song={song?.id ?? ''}
+                    data-songxml={song?.songxml ?? ''}
+                    data-transpose={transpose ? '1' : '0'}
+                    data-printing={is_printing ? '1' : '0'}
+                    data-no-chords={no_chords ? '1' : '0'}
+                    data-no-chord-sheet={no_chord_sheet ? '1' : '0'}
+                    data-presentation={in_presentation ? '1' : '0'}
+                >
+                    <div className="songxml">
+                        {sections.map((match, index) => (
+                            <div key={index} className={match[1].toLowerCase()}>
+                                {match[2]}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        },
     }));
     vi.doMock('../../src/component/chord-sheet', () => ({
         ChordSheet: ({ song, transpose, chordColor: color, useHNotation: h, useSolfege: solfege }: any) => (
@@ -307,6 +324,8 @@ async function loadOther() {
             ReloadSong: icon('reload'),
             Prev: icon('prev'),
             Next: icon('next'),
+            Play: icon('play'),
+            Pause: icon('pause'),
             Close: icon('close'),
             SwapSec: icon('swap'),
             SymbolHasChord: icon('chord'),
@@ -744,6 +763,99 @@ describe('songinfo-other extended', () => {
             });
             expect(left.defaultPrevented).toBe(true);
             expect(getSongXML()).toHaveAttribute('data-songxml', '<chorus>Second</chorus>');
+        });
+
+        it('shows reading section navigation and scrolls between sections', () => {
+            const song = {
+                ...mockSong,
+                songxml: '<verse>First</verse><chorus>Second</chorus><verse>Third</verse>',
+            };
+            renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
+
+            const toolbar = screen.getByRole('toolbar', { name: 'Song controls' });
+            expect(toolbar).toBeInTheDocument();
+            expect(screen.getByText('Verse 1')).toBeInTheDocument();
+            expect(screen.getByText('1 / 3')).toBeInTheDocument();
+            expect(screen.getByLabelText('Previous section')).toBeDisabled();
+
+            fireEvent.click(screen.getByLabelText('Next section'));
+            expect(screen.getByText('Chorus 1')).toBeInTheDocument();
+            expect(screen.getByText('2 / 3')).toBeInTheDocument();
+            expect(scrollToMock).toHaveBeenCalledWith(document.documentElement, 0, 300);
+
+            fireEvent.click(screen.getByLabelText('Previous section'));
+            expect(screen.getByText('Verse 1')).toBeInTheDocument();
+            expect(screen.getByText('1 / 3')).toBeInTheDocument();
+        });
+
+        it('auto-advances through sections and stops after the last section', () => {
+            vi.useFakeTimers();
+            autoAdvanceInterval = 2;
+            const song = {
+                ...mockSong,
+                songxml: '<verse>First</verse><chorus>Second</chorus>',
+            };
+            renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
+
+            const auto_advance = screen.getByRole('button', { name: 'Auto-advance' });
+            expect(auto_advance).toHaveAttribute('aria-pressed', 'false');
+            fireEvent.click(auto_advance);
+            expect(auto_advance).toHaveAttribute('aria-pressed', 'true');
+
+            act(() => {
+                vi.advanceTimersByTime(2000);
+            });
+            expect(screen.getByText('Chorus 1')).toBeInTheDocument();
+            expect(screen.getByText('2 / 2')).toBeInTheDocument();
+
+            act(() => {
+                vi.advanceTimersByTime(2000);
+            });
+            expect(auto_advance).toHaveAttribute('aria-pressed', 'false');
+        });
+
+        it('auto-scrolls the page and can be paused', () => {
+            const frame_callbacks: FrameRequestCallback[] = [];
+            const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+                frame_callbacks.push(cb);
+                return frame_callbacks.length;
+            });
+            const cancel = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+            Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
+            document.documentElement.scrollTop = 0;
+            const song = {
+                ...mockSong,
+                songxml: '<verse>First</verse><chorus>Second</chorus>',
+            };
+            const { unmount } = renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
+
+            const auto_scroll = screen.getByRole('button', { name: 'Auto-scroll' });
+            fireEvent.click(auto_scroll);
+            expect(auto_scroll).toHaveAttribute('aria-pressed', 'true');
+            expect(raf).toHaveBeenCalled();
+
+            act(() => {
+                frame_callbacks.shift()?.(0);
+                frame_callbacks.shift()?.(100);
+            });
+            expect(document.documentElement.scrollTop).toBeGreaterThan(0);
+
+            fireEvent.click(auto_scroll);
+            expect(auto_scroll).toHaveAttribute('aria-pressed', 'false');
+            unmount();
+            expect(cancel).toHaveBeenCalled();
+            delete (document.documentElement as unknown as { scrollHeight?: number }).scrollHeight;
+        });
+
+        it('hides reading controls in presentation and disables auto-advance for single-section songs', () => {
+            const song = { ...mockSong, songxml: '<verse>Only</verse>' };
+            const normal = renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
+            expect(screen.getByRole('button', { name: 'Auto-advance' })).toBeDisabled();
+            expect(screen.getByText('1 / 1')).toBeInTheDocument();
+            normal.unmount();
+
+            renderWithProviders(<SongsDisplay song={song} in_presentation update_item_refs={vi.fn()} />);
+            expect(screen.queryByRole('toolbar', { name: 'Song controls' })).toBeNull();
         });
 
         it('keeps the whole song when separate verses are disabled or not presenting', () => {

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
@@ -25,6 +25,8 @@ describe('SongViewOptions', () => {
             'show-chord-boxes': false,
             'use-h-notation': false,
             'use-solfege': false,
+            'auto-scroll-speed': 40,
+            'auto-advance-interval': 30,
             sidebyside: false,
         };
         settingSetters = Object.fromEntries(Object.keys(settingValues).map((key) => [key, vi.fn()]));
@@ -80,6 +82,23 @@ describe('SongViewOptions', () => {
         expect(screen.getByRole('switch', { name: /Chords in Solfège\?/ })).toBeInTheDocument();
         expect(screen.getByText('Do re mi')).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
+    });
+
+    it('shows and updates the auto-scroll speed and auto-advance interval', () => {
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        expect(screen.getByText('Auto-scroll speed')).toBeInTheDocument();
+        expect(screen.getByText('40 px/s')).toBeInTheDocument();
+        expect(screen.getByText('Auto-advance interval')).toBeInTheDocument();
+        expect(screen.getByText('30 s')).toBeInTheDocument();
+
+        const speed = screen.getByRole('slider', { name: 'Auto-scroll speed' });
+        fireEvent.keyDown(speed, { key: 'ArrowRight' });
+        expect(settingSetters['auto-scroll-speed']).toHaveBeenCalledWith(45);
+
+        const interval = screen.getByRole('slider', { name: 'Auto-advance interval' });
+        fireEvent.keyDown(interval, { key: 'ArrowLeft' });
+        expect(settingSetters['auto-advance-interval']).toHaveBeenCalledWith(25);
     });
 
     it('hides all other view options when display lyrics is disabled', () => {
@@ -225,6 +244,8 @@ describe('SongViewOptions', () => {
             'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
+            'auto-scroll-speed',
+            'auto-advance-interval',
         ]);
     });
 });

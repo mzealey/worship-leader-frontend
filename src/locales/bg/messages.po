@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Затваряне на опциите за преглед"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Следващ раздел"
 
@@ -377,6 +378,10 @@ msgstr "Фейсбук"
 msgid "Include Capo and Key"
 msgstr "Включи капо и тоналност"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Автоматично превъртане"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Покажи всички {count} превода"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Представяне"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Предишен раздел"
 
@@ -624,6 +630,10 @@ msgstr "Начало"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Информация за приложението"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Интервал на автоматичното преминаване"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Включи албумите"
 msgid "Song"
 msgstr "Песен"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Скорост на автоматичното превъртане"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Създай плейлист и добави песен"
@@ -1055,6 +1069,10 @@ msgstr "Песен от Водач на поклонение"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Без ограничение"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Автоматично преминаване"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Избери езици на песните"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Детайли"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Контроли на песента"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

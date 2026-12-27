@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Kóru parametrlerin jabý"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Kelesi bólim"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo men tonaldyqty qosý"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Avtomattı jıljıtw"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Barlyq {count} aýdarmany kórsetý"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Kórsetilim"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Aldyńǵy bólim"
 
@@ -624,6 +630,10 @@ msgstr "Basty bet"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Qosymsha turaly málimet"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Avtomattı awısw aralığı"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Albomdardy qosý"
 msgid "Song"
 msgstr "Án"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Avtomattı jıljıtw jıldamdağı"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Jınaq quryp, ándi qosý"
@@ -1055,6 +1069,10 @@ msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Shektewsiz"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Avtomattı kelesi"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Ánderdiń tilderin tańdaý"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Tolyq aqparat"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Än basqarw elementteri"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

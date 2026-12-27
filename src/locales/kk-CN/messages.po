@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "كورۋ پارامەترلەرىن جابۋ"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "كەلەسى بولىم"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "كاپو مەن ۇندەستىلىكتى قوسۋ"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "اۆتوماتتى جىلجىتۋ"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "بارلىق {count} اۋدارمانى كورسەتۋ"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "كورسەتىلىم"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "الدىڭعى بولىم"
 
@@ -624,6 +630,10 @@ msgstr "باستى بەت"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "قوسىمشا تۋرالى مالىمەت"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "اۆتوماتتى اۋىسۋ ارالىعى"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "البومداردى قوسۋ"
 msgid "Song"
 msgstr "ٴان"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "اۆتوماتتى جىلجىتۋ جىلدىعى"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "جيناق قۇرىپ، ٴاندى قوسۋ"
@@ -1055,6 +1069,10 @@ msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنىڭ ٴانى"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "شەكتەۋسىز"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "اۆتوماتتى كەلەسى"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "اندەردىڭ ٴتىلىن تاڭداۋ"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "تولىق مالىمەت"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "ان باعقارۋ الەمەنتتەرى"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

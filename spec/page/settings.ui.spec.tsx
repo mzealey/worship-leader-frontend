@@ -316,6 +316,8 @@ describe('PageSettings', () => {
             'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
+            'auto-scroll-speed',
+            'auto-advance-interval',
         ]);
     });
 

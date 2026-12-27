@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Харагдах сонголтыг хаах"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Дараагийн хэсэг"
 
@@ -377,6 +378,10 @@ msgstr "Фэйсбүүк"
 msgid "Include Capo and Key"
 msgstr "Капо болон тональ оруулах"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Автомат зөөлт"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Бүх {count} орчуулгыг харуулах"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Үзүүлэх"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Өмнөх хэсэг"
 
@@ -624,6 +630,10 @@ msgstr "Нүүр хуудас"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Аппын мэдээлэл"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Автомат шилжилтийн интервал"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Цомгууд оруулах"
 msgid "Song"
 msgstr "Дуу"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Автомат зөөлтийн хурд"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Тоглуулах жагсаалт үүсгэж, дуу нэмэх"
@@ -1055,6 +1069,10 @@ msgstr "Worship Leader-ийн дуу"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Хязгааргүй"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Автомат дараагийн"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Дууны хэл сонгох"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Дэлгэрэнгүй"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Дууны удирдлага"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

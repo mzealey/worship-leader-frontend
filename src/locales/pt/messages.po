@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Fechar opções de exibição"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Próxima seção"
 
@@ -377,6 +378,10 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Incluir capotraste e tom"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Rolagem automática"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Mostrar todas as {count} traduções"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Apresentação"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Seção anterior"
 
@@ -624,6 +630,10 @@ msgstr "Início"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informações do aplicativo"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Intervalo de avanço automático"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Incluir álbuns"
 msgid "Song"
 msgstr "Música"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Velocidade da rolagem automática"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Criar lista de reprodução e adicionar música"
@@ -1055,6 +1069,10 @@ msgstr "Uma música do Worship Leader"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Sem limite"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Avanço automático"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Escolha os idiomas das músicas"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Detalhes"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Controlos da música"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

@@ -59,6 +59,8 @@ export function normalize_chord_font_size(value: unknown): number {
 
 export interface Settings {
     'app-mode': AppMode;
+    'auto-advance-interval': number;
+    'auto-scroll-speed': number;
     'bible-version': string;
     'player-shuffle': boolean;
     'chord-color': string;
@@ -94,6 +96,8 @@ export interface Settings {
 
 const default_settings: Settings = {
     'app-mode': 'worship',
+    'auto-advance-interval': 30,
+    'auto-scroll-speed': 40,
     'bible-version': 'ESV',
     'player-shuffle': false,
     'chord-color': '#000000',
@@ -243,7 +247,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 11,
+            version: 12,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;

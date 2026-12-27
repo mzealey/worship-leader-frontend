@@ -12,6 +12,7 @@ msgid "Close view options"
 msgstr "Ҝөрүнүш сечимлəрини бағла"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Нөвбəти бөлмə"
 
@@ -377,6 +378,10 @@ msgstr "Фаҹебоок"
 msgid "Include Capo and Key"
 msgstr "Капо вə тоналлығы гош"
 
+#: src/component/song-reading-controls.tsx
+msgid "Auto-scroll"
+msgstr "Автоматик сүрүшдүрмә"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Show all {count} translations"
 msgstr "Бүтүн {count} тəрҹүмəни ҝөстəр"
@@ -490,6 +495,7 @@ msgid "Presentation"
 msgstr "Тəгдимат"
 
 #: src/component/presenter-view.tsx
+#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Әввəлки бөлмə"
 
@@ -624,6 +630,10 @@ msgstr "Ана сəһифə"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Программа һаггында мəлумат"
+
+#: src/component/song-view-options.tsx
+msgid "Auto-advance interval"
+msgstr "Автоматик ирәлиләмә аралығы"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -894,6 +904,10 @@ msgstr "Албомлары гош"
 msgid "Song"
 msgstr "Маһны"
 
+#: src/component/song-view-options.tsx
+msgid "Auto-scroll speed"
+msgstr "Автоматик сүрүшдүрмә сүрәти"
+
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Сијаһы јарат вə маһныны əлавə ет"
@@ -1055,6 +1069,10 @@ msgstr "Илаһи маһнылар програмындан маһны"
 #: src/component/presentation-options.tsx
 msgid "No limit"
 msgstr "Мəһдудијјəт јохдур"
+
+#: src/component/song-reading-controls.tsx
+msgid "Auto-advance"
+msgstr "Автоматик ирәлиләмә"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
@@ -1241,6 +1259,10 @@ msgstr "Маһны диллəрини сечин"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Тəфсилатлар"
+
+#: src/component/song-reading-controls.tsx
+msgid "Song controls"
+msgstr "Маһны идарәләри"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"
