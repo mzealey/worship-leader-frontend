@@ -462,18 +462,16 @@ export const SongsDisplay = ({
     const capo_and_chord_controls = display_chords ? (
         <>
             <PrintCapoDisplay transpose={transpose} />
-            <div className="song-controls-buttons">
-                {transpose ? (
+            {setup_chord_boxes && transpose ? (
+                <div className="song-controls-buttons">
                     <div>
                         <CapoChange song_id={song!.id} set_switcher={set_switcher} transpose={transpose} />
                     </div>
-                ) : null}
-                {setup_chord_boxes && transpose ? (
                     <div>
                         <ChordSelect set_switcher={set_switcher} song={song} transpose={transpose} />
                     </div>
-                ) : null}
-            </div>
+                </div>
+            ) : null}
         </>
     ) : null;
 
@@ -527,7 +525,7 @@ export const SongsDisplay = ({
                         )}
                     </div>
 
-                    {sidebyside_active && display_chords ? (
+                    {sidebyside_active && display_chords && setup_chord_boxes ? (
                         <div className="sidebyside-top">
                             {capo_and_chord_controls}
                             {show_shared_chord_sheet && song ? (

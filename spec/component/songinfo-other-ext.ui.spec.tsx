@@ -618,7 +618,7 @@ describe('songinfo-other extended', () => {
             renderWithProviders(
                 <SongsDisplay song={{ ...mockSong, songxml: '<verse>plain</verse>', files: [] }} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
             );
-            expect(screen.getByTestId('capo-change')).toBeInTheDocument();
+            expect(screen.queryByTestId('capo-change')).toBeNull();
             expect(screen.queryByTestId('chord-select')).toBeNull();
         });
 

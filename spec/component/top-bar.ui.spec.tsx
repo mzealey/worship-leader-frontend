@@ -198,7 +198,8 @@ describe('TopBar', () => {
         expect(visible_action_count()).toBe(2);
         fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
         await waitFor(() => expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Three'));
-        expect(document.querySelector('.menu-popover-content')?.textContent).not.toContain('One');
+        expect(document.querySelector('.menu-popover-content')?.textContent).toContain('One');
+        expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Two');
 
         widths.appbar = 420;
         fireEvent(window, new Event('resize'));
@@ -213,7 +214,7 @@ describe('TopBar', () => {
         expect(visible_action_count()).toBe(3);
     });
 
-    it('keeps the ellipsis menu for menuOnly options while showing fitting toolbar actions', async () => {
+    it('keeps the ellipsis menu for menuOnly options and includes fitting toolbar actions in it', async () => {
         mock_widths({ appbar: 1000, before: 100, item_widths: [100] });
         renderWithProviders(
             <TopBar title="Song" menuOnly={<button data-testid="only-menu">Only Menu</button>}>
@@ -226,7 +227,7 @@ describe('TopBar', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
         await waitFor(() => expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Only Menu'));
-        expect(document.querySelector('.menu-popover-content')?.textContent).not.toContain('Favourite');
+        expect(document.querySelector('.menu-popover-content')?.textContent).toContain('Favourite');
     });
 
     it('does not render menu button when noMenu is true', () => {

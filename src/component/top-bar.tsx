@@ -227,7 +227,7 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
                     {show_menu ? (
                         <div className="topbar-menu">
                             <MenuButton>
-                                {hidden_items}
+                                {items}
                                 {menuOnly}
                             </MenuButton>
                         </div>
