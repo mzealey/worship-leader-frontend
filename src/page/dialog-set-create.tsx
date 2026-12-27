@@ -27,6 +27,7 @@ export const DialogSetCreate = ({ onClose, onCreated }: DialogSetCreateProps) =>
             open={!closed}
             onClose={handleClose}
             title={t`New Playlist`}
+            contentClassName="dialog-form-content"
             actions={
                 <>
                     <Button onClick={handleClose}>{t`Cancel`}</Button>

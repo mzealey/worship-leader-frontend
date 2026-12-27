@@ -175,6 +175,22 @@
                 display: none;
             }
         }
+
+        @media (max-width: 599.95px) {
+            .MuiFormControlLabel-root {
+                min-height: 44px;
+                padding: 4px 6px 4px 14px;
+            }
+
+            .MuiFormControlLabel-label {
+                font-size: 0.8125rem;
+            }
+
+            .MuiNativeSelect-root {
+                font-size: 0.9375rem;
+                padding: 6px 30px 6px 6px;
+            }
+        }
     }
 
     #song-info-top {

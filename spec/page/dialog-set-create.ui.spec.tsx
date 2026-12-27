@@ -28,6 +28,7 @@ describe('DialogSetCreate', () => {
 
         const createButton = screen.getByRole('button', { name: 'Create' });
         expect(createButton).toBeDisabled();
+        expect(document.querySelector('.MuiDialogContent-root')).toHaveClass('dialog-form-content');
 
         const input = screen.getByLabelText('Name');
         fireEvent.input(input, { target: { value: '  Sunday Morning  ' } });

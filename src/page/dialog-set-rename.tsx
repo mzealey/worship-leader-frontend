@@ -31,6 +31,7 @@ export const PageSetRename = ({ set_id, onClose }: PageSetRenameProps) => {
             open={!closed}
             onClose={handleClose}
             title={isPlayer ? t`Rename Playlist` : t`Rename Set`}
+            contentClassName="dialog-form-content"
             actions={
                 <>
                     <Button onClick={handleClose}>{t`Cancel`}</Button>

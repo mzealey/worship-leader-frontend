@@ -140,6 +140,28 @@
         grid-column: span 12;
     }
 
+    @media (max-width: 599.95px) {
+        .filter-select .MuiInputBase-root {
+            height: 48px;
+            padding: 0 10px 0 14px;
+            font-size: 0.875rem;
+        }
+
+        .filter-select select {
+            font-size: 0.875rem;
+        }
+
+        .tags-group .MuiButton-root {
+            min-height: 48px;
+            padding: 0 14px;
+            font-size: 0.875rem;
+        }
+
+        .tags-group .tags-clear {
+            min-width: 46px;
+        }
+    }
+
     .filter-select {
         .MuiInputBase-root {
             height: 42px;

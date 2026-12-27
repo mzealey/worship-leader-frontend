@@ -55,6 +55,7 @@ export const PageAlbumSelect = ({ onClose }: PageAlbumSelectProps) => {
             fullWidth
             maxWidth="sm"
             title={t`Choose Album`}
+            contentClassName="dialog-input-content"
             contentDividers
             actions={<Button onClick={handleClose}>{t`Cancel`}</Button>}
         >

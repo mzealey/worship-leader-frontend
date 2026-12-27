@@ -97,8 +97,13 @@ describe('shared UI styles', () => {
     it('keeps mobile dialogs above the virtual keyboard and dialog content scrollable', () => {
         const css = compile_scss('src/sass/index.scss');
         expect(css).toMatch(/\.MuiDialogTitle-root\s*\{[^}]*flex-shrink:\s*0/);
+        expect(css).toMatch(/\.MuiDialogContent-root\s*\{[^}]*padding:\s*20px 22px 16px/);
         expect(css).toMatch(/\.MuiDialogContent-root\s*\{[^}]*min-height:\s*0/);
         expect(css).toMatch(/\.MuiDialogContent-root\s*\{[^}]*overflow-y:\s*auto/);
+        expect(css).toMatch(/\.MuiDialogContent-root\s*\{[^}]*scroll-padding-top:\s*24px/);
+        expect(css).toMatch(/\.MuiDialogContent-root\.dialog-form-content\s*\{[^}]*overflow:\s*visible/);
+        expect(css).toMatch(/\.MuiDialogContent-root\.dialog-input-content\s*\{[^}]*padding-top:\s*20px/);
+        expect(css).toMatch(/\.MuiDialogContent-root\.dialog-input-content\s*\{[^}]*scroll-padding-top:\s*24px/);
         expect(css).toMatch(/\.MuiDialogActions-root\s*\{[^}]*flex-shrink:\s*0/);
         expect(css).toMatch(/\.MuiDialog-container\s*\{[^}]*top:\s*var\(--app-visual-viewport-top, 0px\) !important/);
         expect(css).toMatch(/\.MuiDialog-container\s*\{[^}]*height:\s*var\(--app-visual-viewport-height, 100dvh\) !important/);
@@ -123,6 +128,18 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.song-display \.song-tabs \.MuiTab-root\s*\{[^}]*flex-direction:\s*row/);
         expect(css).toMatch(/\.song-display \.song-tabs \.MuiTab-root\s*\{[^}]*padding:\s*6px 12px/);
         expect(css).toMatch(/\.song-display \.song-tab-label\s*\{[^}]*flex-grow:\s*0/);
+    });
+
+    it('makes dropdown menus and filter controls larger on mobile', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.menu-popover-content\s*\{[^}]*min-width:\s*236px/);
+        expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.menu-popover-content > \*\s*\{[^}]*min-height:\s*48px/);
+        expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.search-filters \.filter-select \.MuiInputBase-root\s*\{[^}]*height:\s*48px/);
+        expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.search-filters \.tags-group \.MuiButton-root\s*\{[^}]*min-height:\s*48px/);
+        expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.MuiMenuItem-root\s*\{[^}]*min-height:\s*48px/);
+        expect(css).toMatch(
+            /@media \(max-width: 599\.95px\)\s*\{[^@]*\.song-display \.song-controls-buttons \.MuiNativeSelect-root\s*\{[^}]*font-size:\s*0\.9375rem/,
+        );
     });
 
     it('spans side-by-side chord controls and fingerings across both columns', () => {

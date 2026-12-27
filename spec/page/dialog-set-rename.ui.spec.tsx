@@ -40,6 +40,7 @@ describe('PageSetRename', () => {
 
         expect(screen.getByText('Rename Set')).toBeInTheDocument();
         expect(screen.getByText('Cancel')).toBeInTheDocument();
+        expect(document.querySelector('.MuiDialogContent-root')).toHaveClass('dialog-form-content');
     });
 
     it('uses playlist wording in Player mode', () => {

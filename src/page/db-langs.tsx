@@ -294,6 +294,7 @@ export const DialogDbLangs = ({ onClose }: DialogDbLangsProps) => {
             fullWidth
             maxWidth="sm"
             title={t`Choose Song Languages`}
+            contentClassName="dialog-input-content"
             contentDividers
             actions={<DbUpdateButton onClose={handleClose} selectedLangs={selectedLangs} />}
         >

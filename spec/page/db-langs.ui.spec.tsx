@@ -58,6 +58,7 @@ describe('DialogDbLangs', () => {
 
         await screen.findByText('Choose Song Languages');
         expect(screen.getByText('Choose Song Languages')).toBeInTheDocument();
+        expect(document.querySelector('.MuiDialogContent-root')).toHaveClass('dialog-input-content');
         expect(await screen.findByText('en')).toBeInTheDocument();
         expect(screen.getByText('fr')).toBeInTheDocument();
         expect(screen.getByLabelText('Filter')).toBeInTheDocument();

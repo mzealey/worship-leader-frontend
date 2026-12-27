@@ -48,6 +48,7 @@ describe('PageAlbumSelect', () => {
         const onClose = vi.fn();
         renderWithProviders(<PageAlbumSelect onClose={onClose} />);
 
+        expect(document.querySelector('.MuiDialogContent-root')).toHaveClass('dialog-input-content');
         expect(await screen.findByText('Alpha Hymns')).toBeInTheDocument();
         expect(screen.getByText('Zion Songs')).toBeInTheDocument();
         expect(screen.getByText('Turkish Album')).toBeInTheDocument();

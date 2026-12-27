@@ -299,9 +299,21 @@ pre:focus {
 }
 
 .MuiDialogContent-root {
-    padding: 12px 22px 16px;
+    padding: 20px 22px 16px;
     min-height: 0;
     overflow-y: auto;
+    scroll-padding-top: 24px;
+}
+
+.MuiDialogContent-root.dialog-form-content {
+    overflow: visible;
+    padding-top: 20px;
+    scroll-padding-top: 24px;
+}
+
+.MuiDialogContent-root.dialog-input-content {
+    padding-top: 20px;
+    scroll-padding-top: 24px;
 }
 
 .MuiDialogActions-root {
@@ -345,6 +357,18 @@ pre:focus {
 
     .MuiDialogActions-root {
         padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .MuiMenu-list {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .MuiMenuItem-root {
+        min-height: 48px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        font-size: 0.9375rem;
     }
 }
 
