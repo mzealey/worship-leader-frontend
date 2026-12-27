@@ -275,10 +275,6 @@ msgstr "Tsy misy valiny hita"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Andiany: {added} nampiana, {updated} nohavaozina, {skipped} nodinganina"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Afeno ny tononkira"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Ampidiro ao ny Capo sy ny tonony"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Fihodin' ny tenany"
@@ -424,10 +419,6 @@ msgstr "Ajanony ny mpandrefy feo"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Lisitra"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Havaozina"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Misaotra! Voaray ny hiranao, miandrasa andro iray na roa mba hahampiana azy amin'ny angona."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Aseho ve ny tononkira? (fiarovana ho an'ny olona any amin'ny firenena izay mety ho dinihina ny telefaoniny)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Zavamaneno"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Dikan-tenin'ny Baiboly"
 

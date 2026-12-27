@@ -6,6 +6,7 @@ import { createI18nMock } from '../helpers/mocks/i18n';
 
 let SongXMLDisplay: typeof import('../../src/component/songxml').SongXMLDisplay;
 let settings: Record<string, any>;
+let formatHtmlChordsMock: ReturnType<typeof vi.fn>;
 
 describe('SongXMLDisplay chord escaping', () => {
     beforeEach(async () => {
@@ -28,10 +29,11 @@ describe('SongXMLDisplay chord escaping', () => {
         vi.doMock('../../src/settings-store', () => ({
             useSetting: (setting: string) => [settings[setting], vi.fn()],
         }));
+        formatHtmlChordsMock = vi.fn();
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs,
             simplify_chord,
-            format_html_chords: vi.fn(),
+            format_html_chords: formatHtmlChordsMock,
         }));
         vi.doMock('../../src/resize-watcher', () => ({
             on_resize: vi.fn(() => ({ unsubscribe: vi.fn() })),
@@ -79,6 +81,25 @@ describe('SongXMLDisplay chord escaping', () => {
         expect(chords).toHaveLength(3);
         expect(chords.map((chord) => chord.dataset.cur_chord)).toEqual(['C', 'D', 'Am']);
         expect(chords.map((chord) => chord.children[0].textContent)).toEqual(['\u202DC', '\u202DD', '\u202DAm']);
+    });
+
+    it('re-layouts chords in the live view when chord boxes are toggled', () => {
+        const song = {
+            id: 39059,
+            title: 'Boxes toggle',
+            lang: 'en',
+            songkey: 'C',
+            songxml: '<verse><chord>C</chord>Hello</verse>',
+        } as any;
+        const transpose = new TransposeDetails(song);
+        const { container, rerender } = render(<SongXMLDisplay song={song} transpose={transpose} />);
+        expect(container.querySelector('.songxml')).not.toHaveClass('chord-boxes');
+
+        formatHtmlChordsMock.mockClear();
+        settings['show-chord-boxes'] = true;
+        rerender(<SongXMLDisplay song={song} transpose={transpose} />);
+        expect(container.querySelector('.songxml')).toHaveClass('chord-boxes');
+        expect(formatHtmlChordsMock).toHaveBeenCalled();
     });
 
     it('adds the chord boxes class when chord boxes are enabled', () => {

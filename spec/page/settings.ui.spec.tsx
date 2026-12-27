@@ -216,7 +216,13 @@ describe('PageSettings', () => {
         const showChords = screen.getByRole('switch', { name: 'Show chords in presentation' });
         const showVerses = screen.getByRole('switch', { name: 'Show verses on separate slides' });
         expect(text_colour).toBeInTheDocument();
+        const position_group = screen.getByRole('group', { name: 'Position' });
+        expect(position_group.compareDocumentPosition(text_colour) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(text_colour.compareDocumentPosition(showChords) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        const presentation_section_dividers = document.querySelectorAll('.presentation-options-content .presentation-options-divider');
+        expect(presentation_section_dividers).toHaveLength(2);
+        expect(presentation_section_dividers[0].compareDocumentPosition(showVerses) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(showVerses.compareDocumentPosition(presentation_section_dividers[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(showChords).toBeInTheDocument();
         expect(showVerses).toBeInTheDocument();
         expect(showVerses).not.toBeChecked();
@@ -285,8 +291,13 @@ describe('PageSettings', () => {
 
         const showHeadings = screen.getByRole('switch', { name: 'Show section headings' });
         expect(showHeadings).toBeInTheDocument();
-        expect(screen.getByRole('combobox', { name: 'Max lines per slide' })).toBeInTheDocument();
+        const max_lines = screen.getByRole('combobox', { name: 'Max lines per slide' });
+        expect(max_lines).toBeInTheDocument();
+        expect([...max_lines.querySelectorAll('option')].map((option) => option.textContent)).toEqual(['No limit', '4', '6', '8', '10']);
         expect(screen.getByText('Max lines per slide')).toBeInTheDocument();
+        const max_lines_root = max_lines.closest('.presentation-max-lines-select');
+        expect(max_lines_root).toHaveClass('settings-control');
+        expect(max_lines_root?.closest('label')).toHaveClass('settings-label', 'settings-language-label');
         fireEvent.click(showHeadings);
         expect(settingsMock.settingSetters['presentation-show-part-title']).toHaveBeenCalledWith(true);
         fireEvent.change(screen.getByLabelText('Max lines per slide'), { target: { value: '4' } });
@@ -323,7 +334,7 @@ describe('PageSettings', () => {
         );
     });
 
-    it('shows a 16:9 preview, brightness/blur and update/clear buttons over the image', () => {
+    it('shows a 16:9 preview, brightness/blur and only a clear button over the image', () => {
         settingsMock.settingValues['presentation-background-type'] = 'image';
         settingsMock.settingValues['presentation-background-image'] = 'data:image/png;base64,abc';
         renderWithRouter(<PageSettings />);
@@ -333,18 +344,13 @@ describe('PageSettings', () => {
         const preview = document.querySelector('.presentation-background-image-preview') as HTMLElement;
         expect(preview).toBeInTheDocument();
         expect(preview.querySelector('img')).toHaveAttribute('src', 'data:image/png;base64,abc');
-        const updateButton = within(preview).getByRole('button', { name: 'Update' });
-        expect(updateButton).toBeInTheDocument();
+        expect(within(preview).queryByRole('button', { name: 'Update' })).toBeNull();
 
         const file_input = screen.getByLabelText('Background image') as HTMLInputElement;
         const file_click = vi.spyOn(file_input, 'click').mockImplementation(() => {});
-        fireEvent.click(updateButton);
-        expect(file_click).toHaveBeenCalledTimes(1);
-        expect(settingsMock.settingSetters['presentation-background-image']).not.toHaveBeenCalled();
-
         fireEvent.click(within(preview).getByRole('button', { name: 'Remove' }));
         expect(settingsMock.settingSetters['presentation-background-image']).toHaveBeenCalledWith('');
-        expect(file_click).toHaveBeenCalledTimes(2);
+        expect(file_click).toHaveBeenCalledTimes(1);
     });
 
     it('shows the presentation chord colour when presentation chords are enabled', () => {
@@ -369,15 +375,22 @@ describe('PageSettings', () => {
         expect(screen.getByText('Chord font size')).toBeInTheDocument();
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Simplify chords' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Simplify chords/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord boxes' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Chords in Solfège\?/ })).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Auto-scroll' })).not.toBeChecked();
-        expect(screen.queryByRole('slider', { name: 'Auto-scroll speed' })).toBeNull();
+        expect(screen.queryByRole('switch', { name: 'Auto-scroll' })).toBeNull();
+        expect(screen.getByRole('slider', { name: 'Auto-scroll speed' })).toBeInTheDocument();
+        const view_options_section = screen.getByRole('heading', { name: 'View options' }).closest('section')!;
+        const dividers = [...view_options_section.querySelectorAll('.view-options-divider')];
+        expect(dividers).toHaveLength(2);
+        const display_chords = screen.getByRole('switch', { name: 'Display Chords?' });
+        expect(dividers[0].compareDocumentPosition(display_chords) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(display_chords.compareDocumentPosition(dividers[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(dividers[1].compareDocumentPosition(screen.getByRole('slider', { name: 'Auto-scroll speed' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
         fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
         expect(settingsMock.settingSetters['song-zoom']).toHaveBeenCalledWith(150);
@@ -388,7 +401,7 @@ describe('PageSettings', () => {
         fireEvent.click(screen.getByRole('switch', { name: 'Display Chords?' }));
         expect(settingsMock.settingSetters['display-chords']).toHaveBeenCalledWith(false);
 
-        fireEvent.click(screen.getByRole('switch', { name: 'Simplify chords' }));
+        fireEvent.click(screen.getByRole('switch', { name: /Simplify chords/ }));
         expect(settingsMock.settingSetters['simplify-chords']).toHaveBeenCalledWith(true);
 
         fireEvent.click(screen.getByRole('switch', { name: 'Show chord boxes' }));
@@ -397,7 +410,6 @@ describe('PageSettings', () => {
         fireEvent.click(screen.getByRole('switch', { name: /Chords in Solfège\?/ }));
         expect(settingsMock.settingSetters['use-solfege']).toHaveBeenCalledWith(true);
 
-        const view_options_section = screen.getByRole('heading', { name: 'View options' }).closest('section')!;
         const reset_button = within(view_options_section).getByRole('button', { name: 'Reset to defaults' });
         expect(reset_button.querySelector('svg')).toBeInTheDocument();
         fireEvent.click(reset_button);
@@ -413,7 +425,6 @@ describe('PageSettings', () => {
             'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
-            'auto-scroll-enabled',
             'auto-scroll-speed',
         ]);
     });
@@ -453,6 +464,7 @@ describe('PageSettings', () => {
             renderWithRouter(<PageSettings />);
             const info = await screen.findByText(/db: 1\.0/);
             const info_text = info.textContent ?? '';
+            expect(info.closest('.settings-version-wrap')).toHaveAttribute('dir', 'ltr');
 
             fireEvent.click(screen.getByRole('button', { name: 'Copy' }));
 
@@ -556,6 +568,7 @@ describe('PageSettings', () => {
     it('switches database type through db-init', async () => {
         renderWithRouter(<PageSettings />);
         await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
+        expect(screen.getByRole('group', { name: 'Song Database' })).toHaveClass('settings-db-chooser');
 
         fireEvent.click(getDbButton(/Online/));
 
@@ -611,6 +624,10 @@ describe('PageSettings', () => {
 
         const labels = [...appSection.querySelectorAll('.settings-field-label, .settings-label')].map((el) => el.textContent);
         expect(labels.slice(0, 4)).toEqual(['App language', 'App mode', 'Song Languages', 'Theme']);
+        const theme_group = within(appSection).getByRole('group', { name: 'Theme' });
+        const theme_divider = appSection.querySelector('.settings-divider') as HTMLElement;
+        expect(theme_divider).toBeInTheDocument();
+        expect(theme_group.compareDocumentPosition(theme_divider) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
         fireEvent.click(playerBtn);
         expect(settingsMock.settingSetters['app-mode']).toHaveBeenCalledWith('player');
@@ -626,7 +643,9 @@ describe('PageSettings', () => {
         expect(within(modeGroup).getByRole('button', { name: 'Player' })).toHaveAttribute('aria-pressed', 'true');
         expect(within(appSection).getByText('App language')).toBeInTheDocument();
         expect(within(appSection).getByText('Theme')).toBeInTheDocument();
-        expect(within(appSection).getByRole('switch', { name: 'Hide lyrics' })).toBeInTheDocument();
+        const displayLyrics = within(appSection).getByRole('switch', { name: /Display Lyrics\?/ });
+        expect(displayLyrics).toBeInTheDocument();
+        expect(displayLyrics.closest('.view-options-label')).toBeInTheDocument();
 
         // Worship-only controls are hidden
         expect(screen.queryByText('View options')).toBeNull();
@@ -634,7 +653,7 @@ describe('PageSettings', () => {
         expect(screen.queryByText('Show key, time signature and tempo in song list')).toBeNull();
         expect(screen.queryByRole('button', { name: 'Import/Export' })).toBeNull();
         expect(screen.queryByText(/Song font size/)).toBeNull();
-        expect(screen.queryByText(/Display Lyrics\?/)).toBeNull();
+        expect(screen.queryByText('Hide lyrics')).toBeNull();
 
         // Shared song language and database settings remain
         expect(within(appSection).getByText('Choose Song Languages')).toBeInTheDocument();
@@ -642,17 +661,20 @@ describe('PageSettings', () => {
         expect(screen.getByText('Update Songs')).toBeInTheDocument();
     });
 
-    it('toggles Hide lyrics in Player mode through display-lyrics', () => {
+    it('shows the same Display Lyrics row in Player mode as in View options', () => {
         settingsMock.settingValues['app-mode'] = 'player';
-        renderWithRouter(<PageSettings />);
+        const { unmount } = renderWithRouter(<PageSettings />);
 
-        const hideLyrics = screen.getByRole('switch', { name: 'Hide lyrics' });
-        expect(hideLyrics).not.toBeChecked();
-        fireEvent.click(hideLyrics);
+        const displayLyrics = screen.getByRole('switch', { name: /Display Lyrics\?/ });
+        expect(displayLyrics).toBeChecked();
+        expect(screen.getByText('Display Lyrics?')).toBeInTheDocument();
+        expect(screen.getByText('Security measure for people in countries where phones may be searched')).toBeInTheDocument();
+        fireEvent.click(displayLyrics);
         expect(settingsMock.settingSetters['display-lyrics']).toHaveBeenCalledWith(false);
+        unmount();
 
         settingsMock.settingValues['display-lyrics'] = false;
         renderWithRouter(<PageSettings />);
-        expect(screen.getAllByRole('switch', { name: 'Hide lyrics' })[1]).toBeChecked();
+        expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).not.toBeChecked();
     });
 });

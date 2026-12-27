@@ -24,67 +24,119 @@
 }
 
 .bible-version-picker {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 6px;
-    vertical-align: middle;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 4px 0;
+    box-sizing: border-box;
 }
 
 .bible-version-label {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--mui-palette-text-secondary);
+    font-family: var(--app-font-display);
+    font-size: 0.875rem;
+    font-weight: 520;
+    line-height: 1.4;
+    color: var(--mui-palette-text-primary);
 }
 
-.bible-version-button {
-    min-height: 24px;
-    padding: 2px 8px;
-    border-radius: 8px;
-    font-size: 0.75rem;
-    font-weight: 650;
-    line-height: 1.2;
+.bible-version-picker .bible-version-button.MuiButton-root.MuiButton-sizeSmall {
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 96px;
+    min-height: 38px;
+    padding: 0 8px 0 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background-color: var(--mui-palette-background-grey);
+    color: var(--mui-palette-text-primary);
+    font-family: var(--app-font-display);
+    font-size: 0.8125rem;
+    font-weight: 550;
+    line-height: 1.25;
     text-transform: none;
+    transition:
+        background-color var(--app-transition-fast),
+        border-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast);
+
+    &:hover {
+        background-color: var(--mui-palette-border-main);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--mui-palette-primary-main);
+        outline-offset: 2px;
+    }
+
+    .MuiButton-endIcon {
+        margin: 0;
+        color: var(--mui-palette-text-secondary);
+    }
 }
 
 .bible-version-search {
     margin-bottom: 8px;
+
+    .MuiInputBase-root {
+        font-family: var(--app-font-display);
+    }
 }
 
 .bible-version-list {
     max-height: 55vh;
     overflow-y: auto;
+    padding: 4px 0 !important;
+    font-family: var(--app-font-display);
 }
 
-.bible-version-language-toggle,
-.bible-version-language-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 36px;
-    font-size: 0.8125rem;
-    font-weight: 650;
-    color: var(--mui-palette-text-secondary);
-}
-
-.bible-version-language-header {
-    padding: 6px 16px 2px;
-    line-height: 1.4;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+.bible-version-language-toggle.MuiListItemButton-root,
+.bible-version-item.MuiListItemButton-root {
+    min-height: 40px;
+    margin: 1px 0;
+    padding: 6px 10px;
+    border-radius: 10px;
 }
 
 .bible-version-language-toggle {
-    border-radius: 8px;
-    padding: 4px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    font-family: var(--app-font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mui-palette-text-primary);
+
+    &:hover {
+        background-color: var(--mui-palette-background-grey);
+    }
 
     .MuiListItemText-root {
         margin: 0;
     }
 
     .MuiSvgIcon-root {
+        flex-shrink: 0;
         color: var(--mui-palette-text-secondary);
     }
+}
+
+.bible-version-language-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 10px 4px;
+    font-family: var(--app-font-display);
+    font-size: 0.75rem;
+    font-weight: 650;
+    line-height: 1.4;
+    color: var(--mui-palette-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .bible-version-language-name {
@@ -93,15 +145,49 @@
 }
 
 .bible-version-language-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background-color: var(--mui-palette-background-grey);
+    font-family: var(--app-font-display);
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--mui-palette-text-secondary);
 }
 
+.bible-version-item.MuiListItemButton-root {
+    font-family: var(--app-font-display);
+}
+
 .bible-version-item .MuiListItemText-primary {
+    font-family: var(--app-font-display);
     font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
     overflow-wrap: anywhere;
+}
+
+.bible-version-item .MuiListItemText-secondary {
+    font-family: var(--app-font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--mui-palette-text-secondary);
+}
+
+.bible-version-item.Mui-selected,
+.bible-version-item.Mui-selected:hover {
+    background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.1);
+    color: var(--mui-palette-primary-main);
+
+    .MuiListItemText-secondary {
+        color: var(--mui-palette-primary-main);
+    }
 }
 
 .bible-version-empty {

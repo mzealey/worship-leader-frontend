@@ -275,10 +275,6 @@ msgstr "Eshteńe tabylmady"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip jiberildi"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Mátindi jasyru"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo men tonaldyqty qosý"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Avtomattı jıljıtw"
@@ -424,10 +419,6 @@ msgstr "Kúıge keltirgishti kidirtý"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Indeks"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Jańartý"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Alǵys bildiremiz, sizdiń ánińiz sátti júkteldi. Ótinemiz kúte turyńyz, moderatorymyz bir nemese eki kúnde derekqorǵa qosady."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Sózderdi kórsetý me? (telefondardy tekserip qaraýy múmkin elderdegi adamdar úshin qauipsizdik sharasy)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Aspap"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Kieli kitap nusqasy"
 

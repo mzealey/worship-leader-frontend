@@ -9,7 +9,7 @@ import * as Icon from '../component/icons';
 import { send_ui_notification } from '../component/notify';
 import { PresentationOptions } from '../component/presentation-options';
 import { BibleVersionPicker } from '../component/scripture-references';
-import { SongViewOptionsContent } from '../component/song-view-options';
+import { SongViewOptionsContent, ViewOptionSwitch } from '../component/song-view-options';
 import { TopBar } from '../component/top-bar';
 import { UILanguageChooser } from '../component/uilanguagechooser';
 import * as dbModule from '../db';
@@ -79,7 +79,7 @@ const SettingsPageVersion = () => {
         .join('\n');
 
     return (
-        <div className="settings-version-wrap">
+        <div className="settings-version-wrap" dir="ltr">
             <pre className="settings-version">{version_text}</pre>
             <CopyButton text={version_text} className="settings-version-copy" />
         </div>
@@ -95,19 +95,6 @@ const SettingSwitch = ({ setting, label }: { setting: keyof Settings; label: str
             label={label}
             labelPlacement="start"
             control={<Switch checked={isSet} onChange={(_e, checked) => setSetting(checked)} />}
-        />
-    );
-};
-
-const HideLyricsSwitch = () => {
-    const [displayLyrics, setDisplayLyrics] = useSetting('display-lyrics');
-
-    return (
-        <FormControlLabel
-            className="settings-label"
-            label={t`Hide lyrics`}
-            labelPlacement="start"
-            control={<Switch checked={!displayLyrics} onChange={(_e, checked) => setDisplayLyrics(!checked)} />}
         />
     );
 };
@@ -326,9 +313,14 @@ export const PageSettings = () => {
                             </ToggleButtonGroup>
                         </div>
 
+                        <hr className="settings-divider" />
+
                         {isPlayer ? (
                             <div className="settings-list">
-                                <HideLyricsSwitch />
+                                <ViewOptionSwitch
+                                    setting="display-lyrics"
+                                    label={t`Display Lyrics? (security measure for people in countries where phones may be searched)`}
+                                />
                             </div>
                         ) : (
                             <>
@@ -336,10 +328,7 @@ export const PageSettings = () => {
                                     <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
                                 </div>
 
-                                <div className="settings-field">
-                                    <span className="settings-field-label">{t`Bible version`}</span>
-                                    <BibleVersionPicker />
-                                </div>
+                                <BibleVersionPicker showLabel />
 
                                 <Button
                                     color="primary"
@@ -380,13 +369,12 @@ export const PageSettings = () => {
                                 <span className="settings-field-label">{t`Song Database`}</span>
                                 <ToggleButtonGroup
                                     exclusive
-                                    size="small"
                                     value={dbType}
                                     disabled={switchingDb}
                                     onChange={(_e, value) => {
                                         if (value && value !== dbType) switch_db_type(value);
                                     }}
-                                    className="settings-control"
+                                    className="settings-control settings-db-chooser"
                                     aria-label={t`Song Database`}
                                 >
                                     <ToggleButton value="online">

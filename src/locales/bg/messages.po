@@ -275,10 +275,6 @@ msgstr "Няма намерени резултати"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Списъци: {added} добавени, {updated} обновени, {skipped} пропуснати"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Скрий текста"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Фейсбук"
 msgid "Include Capo and Key"
 msgstr "Включи капо и тоналност"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автоматично превъртане"
@@ -424,10 +419,6 @@ msgstr "Постави тунера на пауза"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Индекс"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Обнови"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Благодаря! Песента ви е изпратена. Моля, изчакайте ден или два, за да бъде добавена в базата данни."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Да се показва ли текстът? (защитна мярка за хора в страни, където телефоните могат да бъдат претърсвани)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Инструмент"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Версия на Библията"
 

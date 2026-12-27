@@ -168,6 +168,14 @@ describe('song-list', () => {
             expect(screen.getByTestId('extra-action')).toBeInTheDocument();
         });
 
+        it('sets the reading direction on prefixed title wrappers in RTL UIs', () => {
+            const song = { id: 11, title: 'English Song', lang: 'en' } as any;
+            const { container } = renderWithRouter(<SongListLink song={song} prefix={<span>English: </span>} />);
+            const primary = container.querySelector('.MuiListItemText-primary');
+            expect(primary?.firstElementChild).toHaveAttribute('dir', 'ltr');
+            expect(screen.getByText('English Song')).toHaveAttribute('dir', 'ltr');
+        });
+
         it('renders with stripe class', () => {
             const song = { id: 1, title: 'Test', lang: 'en' } as any;
             renderWithRouter(<SongListLink withStripe song={song} />);

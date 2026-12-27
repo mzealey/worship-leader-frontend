@@ -342,7 +342,8 @@ const ABOUT_SECTIONS: AboutSection[] = [
             },
             {
                 title: 'Song list display',
-                description: 'Show the key, time signature and tempo in song list rows. Player mode has a Hide lyrics switch for the Player song page.',
+                description:
+                    'Show the key, time signature and tempo in song list rows. Player mode has the same Display Lyrics? switch for the Player song page.',
                 access: 'Settings > App.',
             },
             {

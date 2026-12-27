@@ -275,10 +275,6 @@ msgstr "Ti encam nehatin dîtin"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Koman: {added} hate zêdekirin, {updated} hate nûjenkirin, {skipped} hate derbaskirin"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Peyvan veşêre"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo û Tonê Zêde Bike"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Scrolling bixweber"
@@ -424,10 +419,6 @@ msgstr "Tûnerê rawestîne"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Nimînok"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Nûjen Bike"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Sipas! Lavija te hate şandin, ji kerema xwe rojek an du rojan bisekine da ku li agahîdankê were zêdekirin."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Peyvan nîşan bide? (tedbîra ewlehiyê ji bo kesên li welatên ku dibe ku telefonên wan bên lêgerandin)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Amûra muzîkê"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Versiyona Incîlê"
 

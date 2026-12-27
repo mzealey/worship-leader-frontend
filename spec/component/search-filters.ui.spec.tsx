@@ -191,6 +191,27 @@ describe('SearchFilters', () => {
         expect(screen.queryByTestId('language-select')).toBeNull();
     });
 
+    it('shows a clear X on a selected language filter and resets it to all languages', () => {
+        mockFilters.lang = 'tr';
+        renderWithProviders(<SearchFilters />);
+
+        expect(screen.getByTitle('Choose Song Languages')).toHaveTextContent('tr');
+        const clear = screen.getByTitle('Clear text');
+        expect(clear).toBeInTheDocument();
+        fireEvent.click(clear);
+        expect(mockSetFilters).toHaveBeenCalledWith({ lang: 'all' });
+    });
+
+    it('shows the language clear X in Player mode too', () => {
+        mockPlayerMode = true;
+        mockFilters.lang = 'en';
+        renderWithProviders(<SearchFilters />);
+
+        const clear = screen.getByTitle('Clear text');
+        fireEvent.click(clear);
+        expect(mockSetFilters).toHaveBeenCalledWith({ lang: 'all' });
+    });
+
     it('highlights selected tags and sources and allows clearing them', async () => {
         mockSources = { 2: 1 };
         mockTags = { 1: 1 };

@@ -275,10 +275,6 @@ msgstr "Արդյունքներ չեն գտնվել"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Ցանկեր՝ {added} ավելացված, {updated} թարմացված, {skipped} բաց թողնված"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Թաքցնել բառերը"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Ներառել կապոդաստրը և տոնայնությունը"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Ինքնաշարժ ոլորում"
@@ -424,10 +419,6 @@ msgstr "Դադարեցնել լարիչը"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Ցանկ"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Թարմացնել"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Շնորհակալություն։ Ձեր երգն ուղարկվել է, խնդրում ենք սպասել մեկ-երկու օր, որպեսզի այն ավելացվի տվյալների բազայում։"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Ցուցադրե՞լ բառերը (անվտանգության միջոց այն երկրների համար, որտեղ կարող են ստուգել հեռախոսները)։"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Գործիք"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Աստվածաշնչի տարբերակ"
 

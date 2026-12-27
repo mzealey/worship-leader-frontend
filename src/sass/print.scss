@@ -17,6 +17,12 @@
         text-shadow: none !important;
     }
 
+    a,
+    .MuiLink-root,
+    .search-link {
+        text-decoration: none !important;
+    }
+
     // Hide app chrome/navigation which is all MUI-based now
     .desktop-header,
     .desktop-header-spacer,

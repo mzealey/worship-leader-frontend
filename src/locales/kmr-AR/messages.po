@@ -275,10 +275,6 @@ msgstr "تۇ أنجام نَهاتَه دیتْن"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "كومان: {added} زِدَه كْر، {updated} سَروَخت كْر، {skipped} دَرْباس كْر"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "پَیڤان ڤَشِرَه"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "فەیسبووک"
 msgid "Include Capo and Key"
 msgstr "كاپو أوو كَيِه زِدَه بْكَه"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "سكرۆللینگ ب خودبەر"
@@ -424,10 +419,6 @@ msgstr "توونَرێ راوەستینە"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "نْمینوك"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "نوێ بکە"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "سپاس! لاڤْژا تَه هاتَه شاندْن، ژْه كَرَما خوَه رۆژَك آن دوو رۆژان بْسَكینَه دا كۇ وَرَه زِدَه‌كْرْن لْه آگاهیدانكِه."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "پَیڤان نیشان بْدَه؟ (پیڤانا أولَهْیِه ژْه بو كَسِن لْه وَلاتِن كۇ لِه لِگَرینا تَلَفونان تِه كْرْن)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "آموورا مووزیكێ"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "ڤەرسیۆنا ئینجیلێ"
 

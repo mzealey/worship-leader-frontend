@@ -1,7 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createI18nMock } from '../helpers/mocks/i18n';
+import { createI18nMock, createI18nMockForLang } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let SongViewOptions: typeof import('../../src/component/song-view-options').SongViewOptions;
@@ -25,8 +25,7 @@ describe('SongViewOptions', () => {
             'show-chord-boxes': false,
             'use-h-notation': false,
             'use-solfege': false,
-            'auto-scroll-enabled': false,
-            'auto-scroll-speed': 40,
+            'auto-scroll-speed': 10,
             sidebyside: false,
         };
         settingSetters = Object.fromEntries(Object.keys(settingValues).map((key) => [key, vi.fn()]));
@@ -53,6 +52,14 @@ describe('SongViewOptions', () => {
         SongViewOptions = mod.SongViewOptions;
     });
 
+    it('opens the drawer from the left in RTL UI mode', async () => {
+        vi.resetModules();
+        vi.doMock('../../src/i18n', () => createI18nMockForLang('ar'));
+        const mod = await import('../../src/component/song-view-options');
+        renderWithProviders(<mod.SongViewOptions open onClose={vi.fn()} />);
+        expect(document.querySelector('.MuiDrawer-root')).toHaveClass('MuiDrawer-anchorLeft');
+    });
+
     it('does not render when closed', () => {
         renderWithProviders(<SongViewOptions open={false} onClose={vi.fn()} />);
         expect(screen.queryByRole('complementary', { name: 'View options' })).toBeNull();
@@ -73,7 +80,7 @@ describe('SongViewOptions', () => {
         expect(screen.getByText('Chord font size')).toBeInTheDocument();
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Simplify chords' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Simplify chords/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord boxes' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
@@ -84,22 +91,40 @@ describe('SongViewOptions', () => {
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
     });
 
-    it('hides auto-scroll speed until auto-scroll is enabled and allows enabling it', () => {
-        const hidden = renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
-        const toggle = screen.getByRole('switch', { name: 'Auto-scroll' });
-        expect(toggle).not.toBeChecked();
-        expect(screen.queryByRole('slider', { name: 'Auto-scroll speed' })).toBeNull();
-        fireEvent.click(toggle);
-        expect(settingSetters['auto-scroll-enabled']).toHaveBeenCalledWith(true);
-        hidden.unmount();
-
-        settingValues['auto-scroll-enabled'] = true;
+    it('places simplify chords after solfege with an example as subtext', () => {
         renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        const solfege = screen.getByRole('switch', { name: /Chords in Solfège/ });
+        const simplify = screen.getByRole('switch', { name: /Simplify chords/ });
+        expect(solfege.compareDocumentPosition(simplify) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getByText('E7/G -> E')).toBeInTheDocument();
+    });
+
+    it('always shows the auto-scroll speed chooser without a toggle', () => {
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        expect(screen.queryByRole('switch', { name: 'Auto-scroll' })).toBeNull();
         expect(screen.getByText('Auto-scroll speed')).toBeInTheDocument();
-        expect(screen.getByText('40 px/s')).toBeInTheDocument();
+        expect(screen.getByText('10 px/s')).toBeInTheDocument();
         const speed = screen.getByRole('slider', { name: 'Auto-scroll speed' });
         fireEvent.keyDown(speed, { key: 'ArrowRight' });
-        expect(settingSetters['auto-scroll-speed']).toHaveBeenCalledWith(45);
+        expect(settingSetters['auto-scroll-speed']).toHaveBeenCalledWith(12);
+    });
+
+    it('splits the view options with dividers around chords and the auto-scroll speed chooser', () => {
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+
+        const content = document.querySelector('.view-options-content') as HTMLElement;
+        const dividers = [...content.querySelectorAll('.view-options-divider')];
+        expect(dividers).toHaveLength(2);
+        expect(screen.queryByRole('switch', { name: 'Auto-scroll' })).toBeNull();
+        const display_chords = screen.getByRole('switch', { name: 'Display Chords?' });
+        const chord_colour = screen.getByRole('button', { name: 'Chord colour' });
+        const auto_scroll = screen.getByRole('slider', { name: 'Auto-scroll speed' });
+        expect(dividers[0].compareDocumentPosition(display_chords) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(display_chords.compareDocumentPosition(chord_colour) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(chord_colour.compareDocumentPosition(dividers[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(dividers[1].compareDocumentPosition(auto_scroll) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it('hides all other view options when display lyrics is disabled', () => {
@@ -186,7 +211,7 @@ describe('SongViewOptions', () => {
         await user.click(screen.getByRole('switch', { name: 'Display Chords?' }));
         expect(settingSetters['display-chords']).toHaveBeenCalledWith(false);
 
-        await user.click(screen.getByRole('switch', { name: 'Simplify chords' }));
+        await user.click(screen.getByRole('switch', { name: /Simplify chords/ }));
         expect(settingSetters['simplify-chords']).toHaveBeenCalledWith(true);
 
         await user.click(screen.getByRole('switch', { name: 'Show chord boxes' }));
@@ -245,7 +270,6 @@ describe('SongViewOptions', () => {
             'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
-            'auto-scroll-enabled',
             'auto-scroll-speed',
         ]);
     });

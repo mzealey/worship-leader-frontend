@@ -44,33 +44,38 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
+        gap: 12px;
         width: 100%;
         min-width: 0;
-        min-height: 40px;
-        padding: 8px 10px;
+        min-height: 46px;
+        padding-block: 4px;
+        padding-inline: 0 19px;
         box-sizing: border-box;
-        border: 1px solid transparent;
-        border-radius: 12px;
-        background-color: var(--mui-palette-background-grey);
+        border: 0;
+        border-radius: 8px;
+        background-color: transparent;
         color: var(--mui-palette-text-primary);
         font-family: var(--app-font-display);
-        font-size: 0.8125rem;
-        font-weight: 550;
-        line-height: 1.25;
-        text-align: left;
+        font-size: 0.875rem;
+        font-weight: 520;
+        line-height: 1.4;
+        letter-spacing: normal;
+        text-align: start;
         cursor: pointer;
-        transition:
-            border-color var(--app-transition-fast),
-            background-color var(--app-transition-fast),
-            box-shadow var(--app-transition-fast);
 
-        &:hover {
-            background-color: var(--mui-palette-border-main);
+        .chord-color-circle {
+            transition:
+                border-color var(--app-transition-fast),
+                box-shadow var(--app-transition-fast),
+                transform var(--app-transition-fast);
         }
 
-        &[aria-expanded='true'] {
+        &:hover .chord-color-circle,
+        &[aria-expanded='true'] .chord-color-circle {
             border-color: var(--mui-palette-primary-main);
+            box-shadow:
+                inset 0 0 0 2px var(--mui-palette-background-paper),
+                0 0 0 2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.18);
         }
 
         &:focus-visible {
@@ -83,8 +88,8 @@
 .chord-color-circle {
     display: block;
     background-color: var(--swatch-color);
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     border: 1px solid var(--mui-palette-border-main);
     box-shadow: inset 0 0 0 2px var(--mui-palette-background-paper);
@@ -94,12 +99,15 @@
 
 .chord-color-grid {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
     width: 100%;
-    max-width: 300px;
-    padding: 0;
+    padding: 10px;
+    box-sizing: border-box;
     margin: 0;
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 12px;
+    background-color: var(--mui-palette-background-grey);
 
     // Keep the selector nested so these rules win over MUI ButtonBase's
     // injected background/border/padding resets.
@@ -112,7 +120,7 @@
         margin: 0;
         cursor: pointer;
         border: 1px solid var(--mui-palette-border-main);
-        border-radius: 0;
+        border-radius: 6px;
         box-sizing: border-box;
         transition:
             transform var(--app-transition-fast),
@@ -166,4 +174,18 @@
             cursor: pointer;
         }
     }
+}
+
+.view-options-content .view-options-color-row {
+    min-height: 42px;
+    padding-block: 2px;
+    font-size: 0.9375rem;
+    font-weight: 450;
+    line-height: 1.55;
+}
+
+.song-view-options-content .chord-color-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    padding: 8px;
 }

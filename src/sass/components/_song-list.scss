@@ -36,11 +36,21 @@
     }
 
     .MuiListItemText-primary {
+        display: flex;
+        justify-content: flex-start;
         font-size: 0.9375rem;
         font-weight: 570;
         line-height: 1.35;
         color: var(--mui-palette-text-primary);
         letter-spacing: -0.005em;
+
+        > span[dir] {
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     }
 
     .MuiListItemText-secondary {
@@ -160,11 +170,6 @@
     .song-flag-favourite {
         color: var(--mui-palette-error-main);
         opacity: 1;
-    }
-
-    .song-flag-original {
-        color: var(--mui-palette-primary-main);
-        opacity: 0.9;
     }
 
     .song-flag-chord {

@@ -275,10 +275,6 @@ msgstr "Олдсонгүй"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Багцууд: {added} нэмэгдсэн, {updated} шинэчлэгдсэн, {skipped} алгасагдсан"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Үгийг нуух"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Фэйсбүүк"
 msgid "Include Capo and Key"
 msgstr "Капо болон тональ оруулах"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автомат зөөлт"
@@ -424,10 +419,6 @@ msgstr "Хөглүүрийг түр зогсоох"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Жагсаалт"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Шинэчлэх"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Баярлалаа! Таны оруулсан дуу, өгөгдлийн санд нэмэгдэхэд нэгээс хоёр өдөр хүлээгээрэй."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Үгийг харуулах уу? (утас нь шалгагдаж болзошгүй орнуудын хүмүүст зориулсан аюулгүй байдлын арга хэмжээ)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Хөгжмийн зэмсэг"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Библийн хувилбар"
 

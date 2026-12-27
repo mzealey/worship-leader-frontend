@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button, ButtonBase, IconButton, List, ListItem, ListItemButton, ListItemText, Link as MuiLink, Rating, Typography } from '@mui/material';
+import { Button, ButtonBase, IconButton, List, ListItem, ListItemButton, ListItemText, Link as MuiLink, Typography } from '@mui/material';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import clsx from 'clsx';
 import type { ComponentType, ReactNode, SyntheticEvent } from 'react';
@@ -250,6 +250,9 @@ const SheetMusicSection = ({ items }: { items: SheetMusicItem[] }) => {
     return items.map((v) => (
         <Button
             key={v.file.id ?? `${v.file.type}-${v.song.id}`}
+            size="small"
+            className="sidebar-media-button"
+            startIcon={<Icon.Download />}
             onClick={() => {
                 file_feedback('download', v.song.id, v.file.id);
                 song_feedback('download', v.song.id);
@@ -265,7 +268,10 @@ const VideoSection = ({ items }: { items: VideoSectionItem[] }) => {
     return items.map((v) => (
         <Button
             key={v.file.id ?? `${v.file.type}-${v.song.id}`}
+            size="small"
+            className="sidebar-media-button"
             title={t`Youtube`}
+            startIcon={<Icon.Video />}
             onClick={() => {
                 song_feedback('download', v.song.id);
                 open_youtube_video(v.song, v.file, v.youtube_id);
@@ -343,7 +349,7 @@ const RatingSection = ({ song }: { song: Song }) => {
         setMyRating(FAVOURITE_DB.get_rating(song.id));
     }, [song]);
 
-    const rating_update = (_event: SyntheticEvent<Element, Event>, new_rating: number | null) => {
+    const rating_update = (_event: SyntheticEvent<Element, Event> | null, new_rating: number | null) => {
         if (new_rating == null) return;
         const song_id = song.id;
         FAVOURITE_DB.set_rating(song_id, new_rating);
@@ -357,7 +363,25 @@ const RatingSection = ({ song }: { song: Song }) => {
         <div className="rating-section">
             <div className="rating-inner">
                 {t`Rating`}
-                <Rating name="rating" value={my_rating} onChange={rating_update} getLabelText={get_label_text} />
+                <div className="rating-stars" role="radiogroup" aria-label={t`Rating`}>
+                    {[1, 2, 3, 4, 5].map((value) => {
+                        const label = get_label_text(value);
+                        return (
+                            <button
+                                key={value}
+                                type="button"
+                                role="radio"
+                                aria-checked={my_rating === value}
+                                aria-label={label}
+                                title={label}
+                                className={clsx('rating-star', value <= my_rating && 'filled')}
+                                onClick={() => rating_update(null, value)}
+                            >
+                                {value <= my_rating ? <Icon.SymbolStar /> : <Icon.SymbolStarBorder />}
+                            </button>
+                        );
+                    })}
+                </div>
                 {song.rating > 0 && ` (${song.rating / 10})`}
             </div>
         </div>
@@ -560,6 +584,8 @@ export const SongInfoSide = ({
 
             <SongInfoSection song={song} on_filter_change={on_filter_change} />
 
+            <RatingSection song={song} />
+
             {song.tags.length > 0 && (
                 <SidebarHeader section="tags" title={t`Tags`} count={song.tags.length} noPrint>
                     <TagsSection tags={song.tags} on_filter_change={on_filter_change} />
@@ -585,19 +611,17 @@ export const SongInfoSide = ({
             {sections['videos'].length > 0 && (
                 <>
                     <div ref={(e: HTMLDivElement) => update_item_refs('videos', e)} />
-                    <SidebarHeader section="videos" title={t`Videos`} noPrint oneLine count={sections.videos.length} icon={Icon.Video}>
+                    <SidebarHeader section="videos" title={t`Videos`} noPrint count={sections.videos.length} icon={Icon.Video}>
                         <VideoSection items={sections.videos} />
                     </SidebarHeader>
                 </>
             )}
 
             {sections['sheet-music'].length > 0 && (
-                <SidebarHeader noPrint section="sheet-music" title={t`Sheet Music`} count={sections['sheet-music'].length} oneLine>
+                <SidebarHeader noPrint section="sheet-music" title={t`Sheet Music`} count={sections['sheet-music'].length}>
                     <SheetMusicSection items={sections['sheet-music']} />
                 </SidebarHeader>
             )}
-
-            <RatingSection song={song} />
         </div>
     );
 };

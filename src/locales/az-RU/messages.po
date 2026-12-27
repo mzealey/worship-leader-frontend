@@ -275,10 +275,6 @@ msgstr "Һеч нə тапылмады"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Сијаһылар: {added} əлавə едилди, {updated} јенилəнди, {skipped} бурахылды"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Сөзлəри ҝизлəт"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Фаҹебоок"
 msgid "Include Capo and Key"
 msgstr "Капо вə тоналлығы гош"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автоматик сүрүшдүрмә"
@@ -424,10 +419,6 @@ msgstr "Тунеру дајандыр"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Индекс"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Јенилə"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Миннəтдарыг, сизин маһныныз уғурла јүклəнди. Модераторларын мəлумат базасына əлавə етмəсини бир-ики ҝүн ҝөзлəјин"
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Мəтн ҝөстəрилсин? (телефонларынын јохланыла билəҹəји өлкəлəрдә јашајан инсанлар үчүн еһтијат тəдбири)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Алəт"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Мүгəддəс Китаб версијасы"
 

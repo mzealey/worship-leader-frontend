@@ -275,10 +275,6 @@ msgstr "검색 결과가 없습니다"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "세트: {added}개 추가됨, {updated}개 업데이트됨, {skipped}개 건너뜀"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "가사 숨기기"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "카포와 조 포함"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "자동 스크롤"
@@ -424,10 +419,6 @@ msgstr "튜너 일시정지"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "색인"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "업데이트"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "감사합니다! 찬양이 제출되었습니다. 데이터베이스에 추가될 때까지 하루 이틀 정도 기다려 주세요."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "가사 표시? (휴대전화 검사가 이루어질 수 있는 국가의 사용자를 위한 보안 조치)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "악기"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "성경 역본"
 

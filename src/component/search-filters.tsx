@@ -36,11 +36,16 @@ const FilterSelect = (props: React.ComponentProps<typeof NativeSelect>) => (
     </FormControl>
 );
 
-const LanguageFilterButton = ({ text, hasSelection, onOpen }: { text: string; hasSelection: boolean; onOpen: () => void }) => (
+const LanguageFilterButton = ({ text, hasSelection, onOpen, onClear }: { text: string; hasSelection: boolean; onOpen: () => void; onClear: () => void }) => (
     <ButtonGroup variant="text" className="tags-group language-group">
         <Button title={t`Choose Song Languages`} aria-label={t`Choose Song Languages`} className={clsx(hasSelection && 'has-selection')} onClick={onOpen}>
             {text}
         </Button>
+        {hasSelection ? (
+            <Button aria-label={t`Clear text`} title={t`Clear text`} className="tags-clear" onClick={onClear}>
+                <Icon.Clear />
+            </Button>
+        ) : null}
     </ButtonGroup>
 );
 
@@ -214,7 +219,12 @@ export function SearchFilters(props: SearchFiltersProps) {
         return (
             <div className={clsx('search-filters', 'player-search-filters', thin && 'thin')}>
                 <FilterGridItem thin={thin}>
-                    <LanguageFilterButton text={selected_language} hasSelection={has_language_selection} onOpen={() => setShowLanguageSelector(true)} />
+                    <LanguageFilterButton
+                        text={selected_language}
+                        hasSelection={has_language_selection}
+                        onOpen={() => setShowLanguageSelector(true)}
+                        onClear={() => updateFilter({ lang: 'all' })}
+                    />
                 </FilterGridItem>
                 <FilterGridItem thin={thin}>
                     <TagsButtonGroup
@@ -290,7 +300,12 @@ export function SearchFilters(props: SearchFiltersProps) {
                 </FilterSelect>
             </FilterGridItem>
             <FilterGridItem thin={thin}>
-                <LanguageFilterButton text={selected_language} hasSelection={has_language_selection} onOpen={() => setShowLanguageSelector(true)} />
+                <LanguageFilterButton
+                    text={selected_language}
+                    hasSelection={has_language_selection}
+                    onOpen={() => setShowLanguageSelector(true)}
+                    onClear={() => updateFilter({ lang: 'all' })}
+                />
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <TagsButtonGroup

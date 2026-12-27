@@ -32,8 +32,7 @@ let presentationBackgroundImageBrightness = 0;
 let presentationBackgroundImageBlur = 0;
 let presentationTextColor = '#FFFFFF';
 let displayChords = false;
-let autoScrollEnabled = false;
-let autoScrollSpeed = 40;
+let autoScrollSpeed = 10;
 let showChordSheet = false;
 let chordColor = '#000000';
 let useHNotation = false;
@@ -100,8 +99,7 @@ async function loadOther() {
     presentationBackgroundImageBlur = 0;
     presentationTextColor = '#FFFFFF';
     displayChords = false;
-    autoScrollEnabled = false;
-    autoScrollSpeed = 40;
+    autoScrollSpeed = 10;
     showChordSheet = false;
     chordColor = '#000000';
     useHNotation = false;
@@ -147,7 +145,6 @@ async function loadOther() {
             if (key === 'chord-color') return [chordColor, vi.fn()];
             if (key === 'use-h-notation') return [useHNotation, vi.fn()];
             if (key === 'use-solfege') return [useSolfege, vi.fn()];
-            if (key === 'auto-scroll-enabled') return [autoScrollEnabled, vi.fn()];
             if (key === 'auto-scroll-speed') return [autoScrollSpeed, vi.fn()];
             return [false, vi.fn()];
         },
@@ -563,6 +560,7 @@ describe('songinfo-other extended', () => {
             expect(screen.queryByTestId('capo-change')).toBeNull();
             expect(screen.queryByTestId('chord-select')).toBeNull();
             expect(screen.queryByTestId('print-capo')).toBeNull();
+            expect(screen.getByRole('button', { name: 'Auto-scroll' })).toBeInTheDocument();
             first.unmount();
 
             sideBySide = true;
@@ -570,7 +568,9 @@ describe('songinfo-other extended', () => {
                 <SongsDisplay song={mockSong} related_songs={[{ id: 2, lang: 'tr' } as any]} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />,
             );
             await waitFor(() => expect(screen.getAllByTestId('songxml')).toHaveLength(2));
-            expect(document.querySelector('.sidebyside-top')).toBeNull();
+            const top = document.querySelector('.sidebyside-top') as HTMLElement;
+            expect(top).toBeInTheDocument();
+            expect(within(top).getByRole('button', { name: 'Auto-scroll' })).toBeInTheDocument();
             expect(screen.queryByTestId('capo-change')).toBeNull();
             expect(screen.queryByTestId('chord-select')).toBeNull();
         });
@@ -797,12 +797,7 @@ describe('songinfo-other extended', () => {
             expect(getSongXML()).toHaveAttribute('data-songxml', '<chorus>Second</chorus>');
         });
 
-        it('hides auto-scroll by default and shows it alongside chord controls when enabled', () => {
-            const hidden = renderWithProviders(<SongsDisplay song={mockSong} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />);
-            expect(screen.queryByRole('button', { name: 'Auto-scroll' })).toBeNull();
-            hidden.unmount();
-
-            autoScrollEnabled = true;
+        it('shows auto-scroll alongside chord controls without needing a setting', () => {
             displayChords = true;
             renderWithProviders(<SongsDisplay song={mockSong} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />);
             const buttons = document.querySelector('.song-controls-buttons') as HTMLElement;
@@ -813,7 +808,6 @@ describe('songinfo-other extended', () => {
         });
 
         it('auto-scrolls the page and can be paused', () => {
-            autoScrollEnabled = true;
             const frame_callbacks: FrameRequestCallback[] = [];
             const raf = vi.fn((cb: FrameRequestCallback) => {
                 frame_callbacks.push(cb);
@@ -835,11 +829,11 @@ describe('songinfo-other extended', () => {
                 frame_callbacks.shift()?.(0);
                 frame_callbacks.shift()?.(100);
             });
-            expect(document.documentElement.scrollTop).toBeCloseTo(4, 0);
+            expect(document.documentElement.scrollTop).toBeCloseTo(1, 0);
             act(() => {
                 frame_callbacks.shift()?.(200);
             });
-            expect(document.documentElement.scrollTop).toBeCloseTo(8, 0);
+            expect(document.documentElement.scrollTop).toBeCloseTo(2, 0);
 
             fireEvent.click(auto_scroll);
             expect(auto_scroll).toHaveAttribute('aria-pressed', 'false');
@@ -848,8 +842,49 @@ describe('songinfo-other extended', () => {
             delete (document.documentElement as unknown as { scrollHeight?: number }).scrollHeight;
         });
 
+        it('cancels auto-scroll when the user scrolls manually', () => {
+            const frame_callbacks: FrameRequestCallback[] = [];
+            vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
+                frame_callbacks.push(cb);
+                return frame_callbacks.length;
+            });
+            vi.stubGlobal('cancelAnimationFrame', vi.fn());
+            Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
+            document.documentElement.scrollTop = 0;
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+
+            const auto_scroll = screen.getByRole('button', { name: 'Auto-scroll' });
+            fireEvent.click(auto_scroll);
+            expect(auto_scroll).toHaveAttribute('aria-pressed', 'true');
+
+            document.documentElement.scrollTop = 50;
+            act(() => {
+                window.dispatchEvent(new Event('scroll'));
+            });
+            expect(auto_scroll).toHaveAttribute('aria-pressed', 'false');
+            delete (document.documentElement as unknown as { scrollHeight?: number }).scrollHeight;
+        });
+
+        it('cancels auto-scroll on a wheel event', () => {
+            vi.stubGlobal(
+                'requestAnimationFrame',
+                vi.fn(() => 1),
+            );
+            vi.stubGlobal('cancelAnimationFrame', vi.fn());
+            Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
+            document.documentElement.scrollTop = 0;
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+
+            const auto_scroll = screen.getByRole('button', { name: 'Auto-scroll' });
+            fireEvent.click(auto_scroll);
+            act(() => {
+                window.dispatchEvent(new Event('wheel'));
+            });
+            expect(auto_scroll).toHaveAttribute('aria-pressed', 'false');
+            delete (document.documentElement as unknown as { scrollHeight?: number }).scrollHeight;
+        });
+
         it('hides auto-scroll in presentation and sheet music views', () => {
-            autoScrollEnabled = true;
             const presentation = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
             expect(screen.queryByRole('button', { name: 'Auto-scroll' })).toBeNull();
             presentation.unmount();

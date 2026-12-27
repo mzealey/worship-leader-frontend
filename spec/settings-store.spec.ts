@@ -63,8 +63,7 @@ describe('settings-store', function () {
             expect(settings.sidebyside).toBe(false);
             expect(settings.theme).toBe('');
             expect(settings['app-mode']).toBe('worship');
-            expect(settings['auto-scroll-enabled']).toBe(false);
-            expect(settings['auto-scroll-speed']).toBe(40);
+            expect(settings['auto-scroll-speed']).toBe(10);
             expect(settings['bible-version']).toBe('ESV');
             expect(settings['player-shuffle']).toBe(false);
         });
@@ -91,6 +90,46 @@ describe('settings-store', function () {
             expect(stored).toBeTruthy();
             const parsed = JSON.parse(stored!);
             expect(parsed.state.settings['song-zoom']).toBe(200);
+        });
+    });
+
+    describe('settings export/import', function () {
+        it('exports the full zustand settings dump and imports it back', function () {
+            const mod = settingsStoreMod;
+            mod.updateSetting('theme', 'dark');
+            mod.updateSetting('auto-scroll-speed', 20);
+            mod.updateSetting('chord-color', '#123456');
+
+            const dump = mod.export_settings_dump();
+            expect(dump.version).toBe(mod.SETTINGS_STORE_VERSION);
+            expect(dump.state.settings['theme']).toBe('dark');
+            expect(dump.state.settings['auto-scroll-speed']).toBe(20);
+            expect(dump.state.settings['chord-color']).toBe('#123456');
+
+            mod.updateSetting('theme', '');
+            mod.updateSetting('auto-scroll-speed', 10);
+            mod.updateSetting('chord-color', '#000000');
+
+            const parsed = mod.parse_settings_dump(dump);
+            mod.apply_settings_dump(parsed);
+            expect(mod.useSettingsStore.getState().settings['theme']).toBe('dark');
+            expect(mod.useSettingsStore.getState().settings['auto-scroll-speed']).toBe(20);
+            expect(mod.useSettingsStore.getState().settings['chord-color']).toBe('#123456');
+        });
+
+        it('accepts plain settings and fills defaults for newer versions', function () {
+            const parsed = settingsStoreMod.parse_settings_dump({ theme: 'paper', 'auto-scroll-speed': 16 });
+            expect(parsed.theme).toBe('paper');
+            expect(parsed['auto-scroll-speed']).toBe(16);
+            expect(parsed['chord-color']).toBe('#000000');
+            expect(parsed['app-mode']).toBe('worship');
+        });
+
+        it('rejects invalid settings data', function () {
+            expect(() => settingsStoreMod.parse_settings_dump(null)).toThrow('Invalid settings in data file');
+            expect(() => settingsStoreMod.parse_settings_dump('bad')).toThrow('Invalid settings in data file');
+            expect(() => settingsStoreMod.parse_settings_dump({ state: { settings: 'bad' } })).toThrow('Invalid settings in data file');
+            expect(() => settingsStoreMod.parse_settings_dump({ state: 'bad' })).toThrow('Invalid settings in data file');
         });
     });
 

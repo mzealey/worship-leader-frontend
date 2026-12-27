@@ -140,6 +140,9 @@ async function loadSidebar() {
         SymbolNotFavourite: () => <svg data-testid="icon-not-fav" />,
         SymbolHasMP3: () => <svg data-testid="icon-mp3" />,
         Video: () => <svg data-testid="icon-video" />,
+        Download: () => <svg data-testid="icon-download" />,
+        SymbolStar: () => <svg data-testid="icon-star" />,
+        SymbolStarBorder: () => <svg data-testid="icon-star-border" />,
         Logo: () => <svg data-testid="icon-logo" />,
         _logo_width: 100,
         _logo_height: 100,
@@ -465,6 +468,33 @@ describe('songinfo-sidebar extended', () => {
         expect(songFeedbackMock).toHaveBeenCalledTimes(2);
     });
 
+    it('places the rating section above the tags section', async () => {
+        await loadSidebar();
+        const song = { ...baseSong, rating: 40, tags: [{ id: 1, tag: 'praise' }] };
+        renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={song} on_filter_change={vi.fn()} />);
+
+        const rating = document.querySelector('.rating-section')!;
+        const tags = screen.getByText('Tags').closest('.sidebar-header')!;
+        expect(rating.compareDocumentPosition(tags) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('styles sidebar download and video buttons', async () => {
+        await loadSidebar();
+        const song = {
+            ...baseSong,
+            files: [
+                { type: 'sheetpdf', id: 20, path: '/sheet/a.pdf', download_path: '/downloads/a.pdf' },
+                { type: 'video', id: 30, path: 'https://youtube.com/watch?v=abc' },
+            ],
+        };
+        youtubeIds = { 30: 'yt123' };
+        renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={song} on_filter_change={vi.fn()} />);
+        expect(screen.getByRole('button', { name: 'Download' })).toHaveClass('sidebar-media-button');
+        expect(screen.getByRole('button', { name: 'Youtube' })).toHaveClass('sidebar-media-button');
+        expect(screen.getByRole('button', { name: 'Download' }).closest('.sidebar-header-content')).not.toHaveClass('one-line');
+        expect(screen.getByRole('button', { name: 'Youtube' }).closest('.sidebar-header-content')).not.toHaveClass('one-line');
+    });
+
     it('updates song rating and emits the rating event', () => {
         ratings[1] = 3;
         const song = { ...baseSong, rating: 45 };
@@ -475,6 +505,8 @@ describe('songinfo-sidebar extended', () => {
         fireEvent.click(star);
         expect(setRatingMock).toHaveBeenCalledWith(1, 2);
         expect(ratingEventMock).toHaveBeenCalledWith([1, 2], 1);
+        expect(star).toHaveAttribute('aria-checked', 'true');
+        expect(screen.getAllByTestId('icon-star')).toHaveLength(2);
     });
 
     it('shows only matching translations until Show all is clicked', () => {

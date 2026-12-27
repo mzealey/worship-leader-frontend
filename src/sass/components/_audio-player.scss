@@ -1,7 +1,7 @@
 // audio-player.tsx
 
 .audio-player {
-    padding: 8px 10px;
+    padding: 6px 10px;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -12,6 +12,10 @@
     border: 1px solid var(--mui-palette-divider);
     border-radius: 14px;
     font-variant-numeric: tabular-nums;
+
+    & + .audio-player {
+        margin-top: 6px;
+    }
 
     &.sticky {
         @media (max-width: 599.95px) {

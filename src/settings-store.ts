@@ -59,7 +59,6 @@ export function normalize_chord_font_size(value: unknown): number {
 
 export interface Settings {
     'app-mode': AppMode;
-    'auto-scroll-enabled': boolean;
     'auto-scroll-speed': number;
     'bible-version': string;
     'player-shuffle': boolean;
@@ -97,8 +96,7 @@ export interface Settings {
 
 const default_settings: Settings = {
     'app-mode': 'worship',
-    'auto-scroll-enabled': false,
-    'auto-scroll-speed': 40,
+    'auto-scroll-speed': 10,
     'bible-version': 'ESV',
     'player-shuffle': false,
     'chord-color': '#000000',
@@ -214,6 +212,47 @@ const zustandStorage = {
 };
 
 const zustandKey = 'settings-storage';
+export const SETTINGS_STORE_VERSION = 12;
+
+export interface SettingsDump {
+    state: {
+        settings: Settings;
+    };
+    version: number;
+}
+
+function is_object(value: unknown): value is Record<string, unknown> {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function normalize_zustand_settings(persistedSettings: Partial<Settings>, persistedVersion: number): Settings {
+    const cleanedSettings = { ...persistedSettings } as Record<string, unknown>;
+    delete cleanedSettings['hide-toolbar-btn'];
+    delete cleanedSettings['auto-scroll-enabled'];
+
+    const migratedSettings: Settings = {
+        ...default_settings,
+        ...(cleanedSettings as Partial<Settings>),
+        'app-mode': normalize_app_mode(persistedSettings['app-mode']),
+        'player-shuffle': persistedSettings['player-shuffle'] === true,
+        'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
+        'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
+    };
+
+    const persisted_position = persistedSettings['presentation-position'] as unknown;
+    if (persisted_position !== undefined && persisted_position !== 'top' && persisted_position !== 'middle') {
+        migratedSettings['presentation-position'] = default_settings['presentation-position'];
+    }
+
+    // Version 4 briefly defaulted presentation chords to yellow
+    // before the intended light grey default was chosen.
+    if (persistedVersion <= 4 && persistedSettings['presentation-chord-color'] === '#FFFF00') {
+        migratedSettings['presentation-chord-color'] = default_settings['presentation-chord-color'];
+    }
+
+    return migratedSettings;
+}
+
 let initialSettings = default_settings;
 if (!persistentStorage.get(zustandKey)) initialSettings = migrateFromPersistentStorage();
 
@@ -249,36 +288,13 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 12,
+            version: SETTINGS_STORE_VERSION,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
                 if (!persistedSettings) return { settings: default_settings };
 
-                const cleanedSettings = { ...persistedSettings } as Record<string, unknown>;
-                delete cleanedSettings['hide-toolbar-btn'];
-
-                const migratedSettings: Settings = {
-                    ...default_settings,
-                    ...(cleanedSettings as Partial<Settings>),
-                    'app-mode': normalize_app_mode(persistedSettings['app-mode']),
-                    'player-shuffle': persistedSettings['player-shuffle'] === true,
-                    'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
-                    'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
-                };
-
-                const persisted_position = persistedSettings['presentation-position'] as unknown;
-                if (persisted_position !== undefined && persisted_position !== 'top' && persisted_position !== 'middle') {
-                    migratedSettings['presentation-position'] = default_settings['presentation-position'];
-                }
-
-                // Version 4 briefly defaulted presentation chords to yellow
-                // before the intended light grey default was chosen.
-                if (persistedVersion <= 4 && persistedSettings['presentation-chord-color'] === '#FFFF00') {
-                    migratedSettings['presentation-chord-color'] = default_settings['presentation-chord-color'];
-                }
-
-                return { settings: migratedSettings };
+                return { settings: normalize_zustand_settings(persistedSettings, persistedVersion) };
             },
         },
     ),
@@ -317,4 +333,35 @@ export function resetSettings(keys: readonly (keyof Settings)[]): void {
 // TODO: Belongs in cordova-setup.ts but would cause a cyclic dependency
 export function update_poweron() {
     set_wake_lock_always_on(getSetting('poweron'));
+}
+
+export function export_settings_dump(): SettingsDump {
+    return {
+        state: {
+            settings: { ...useSettingsStore.getState().settings },
+        },
+        version: SETTINGS_STORE_VERSION,
+    };
+}
+
+export function parse_settings_dump(raw: unknown): Settings {
+    if (!is_object(raw)) throw new Error('Invalid settings in data file');
+
+    let raw_settings: unknown = raw;
+    let version = SETTINGS_STORE_VERSION;
+
+    if ('state' in raw) {
+        const state = raw.state;
+        if (!is_object(state) || !is_object(state.settings)) throw new Error('Invalid settings in data file');
+        raw_settings = state.settings;
+        if (typeof raw.version === 'number' && Number.isFinite(raw.version)) version = raw.version;
+    }
+
+    if (!is_object(raw_settings)) throw new Error('Invalid settings in data file');
+    return normalize_zustand_settings(raw_settings as Partial<Settings>, version);
+}
+
+export function apply_settings_dump(settings: Settings): void {
+    useSettingsStore.setState({ settings });
+    update_poweron();
 }

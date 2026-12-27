@@ -275,10 +275,6 @@ msgstr "lạ ywjd ntạỷj"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "ạlmjmwʿạt: {added} mḍạfẗ, {updated} mḥdṯẗ, {skipped} mtjạwzẗ"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "ạ̹kẖfạʾ ạlklmạt"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "ạlfysbwk"
 msgid "Include Capo and Key"
 msgstr "tḍmyn ạlkạbw wạlmqạm"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "التمرير التلقائي"
@@ -424,10 +419,6 @@ msgstr "ạ̹yqạf ạlmwạlf mwʾqtạaⁿ"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "ạlfhrs"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "tḥdytẖ"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "sẖkrạaⁿ! tm ạ̹rsạl trnymtk, yrjạ ạlạntẓạr ywmạaⁿ ạ̉w ywmyn lạ̹ḍạfthạ ạ̹ly̱ qạʿdẗ ạlbyạnạt."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "ạ̹ẓhạr ạlklmạt? (ạ̹jrạʾ ạ̉mny llạ̉sẖkẖạṣ fy ạlbldạn ạlty qd ytm fyhạ tftysẖ ạlhwạtf)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "ạlạlẗ ạlmwsyqyẗ"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "nskẖẗ ạlktạb ạlmqds"
 

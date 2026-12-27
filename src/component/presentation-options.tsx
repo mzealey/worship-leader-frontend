@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button, FormControlLabel, IconButton, Slider, Switch, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Button, FormControlLabel, IconButton, NativeSelect, Slider, Switch, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useRef } from 'react';
 import { read_background_image_file } from '../background-image';
 import { get_presentation, useCast } from '../dual-present';
@@ -22,7 +22,7 @@ const PresentationOptionSwitch = ({ setting, label }: { setting: keyof Settings;
     );
 };
 
-const MAX_LINES_OPTIONS = [0, 1, 2, 4, 6, 8];
+const MAX_LINES_OPTIONS = [0, 4, 6, 8, 10];
 
 const PresentationSlider = ({
     label,
@@ -126,40 +126,8 @@ export function PresentationOptions() {
 
     return (
         <div className="presentation-options-content">
+            <PresentationPreview />
             <div className="settings-list">
-                <div className="settings-field">
-                    <ChordColorPicker color={presentationTextColor} onChange={setPresentationTextColor} label={t`Text colour`} />
-                </div>
-                <PresentationSlider label={t`Text shadow`} value={text_shadow} min={0} max={10} step={1} suffix="px" onChange={setPresentationTextShadow} />
-                <PresentationOptionSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
-                {showChordsInPresentation ? (
-                    <div className="settings-field">
-                        <ChordColorPicker color={presentationChordColor} onChange={setPresentationChordColor} label={t`Presentation chord colour`} />
-                    </div>
-                ) : null}
-                <PresentationOptionSwitch setting="show-verses-separately" label={t`Show verses on separate slides`} />
-                {showVersesSeparately ? (
-                    <>
-                        <PresentationOptionSwitch setting="presentation-show-part-title" label={t`Show section headings`} />
-                        <div className="settings-label presentation-inline-field">
-                            <span className="presentation-inline-label">{t`Max lines per slide`}</span>
-                            <TextField
-                                select
-                                size="small"
-                                value={max_lines}
-                                onChange={(e) => setPresentationMaxLines(Number(e.target.value))}
-                                className="presentation-max-lines-select"
-                                slotProps={{ select: { native: true, inputProps: { 'aria-label': t`Max lines per slide` } } }}
-                            >
-                                {MAX_LINES_OPTIONS.map((value) => (
-                                    <option key={value} value={value}>
-                                        {value === 0 ? t`No limit` : value}
-                                    </option>
-                                ))}
-                            </TextField>
-                        </div>
-                    </>
-                ) : null}
                 <div className="settings-field">
                     <span className="settings-field-label">{t`Position`}</span>
                     <ToggleButtonGroup
@@ -182,7 +150,44 @@ export function PresentationOptions() {
                         </ToggleButton>
                     </ToggleButtonGroup>
                 </div>
+                <div className="settings-field">
+                    <ChordColorPicker color={presentationTextColor} onChange={setPresentationTextColor} label={t`Text colour`} />
+                </div>
+                <PresentationSlider label={t`Text shadow`} value={text_shadow} min={0} max={10} step={1} suffix="px" onChange={setPresentationTextShadow} />
+                <PresentationOptionSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
+                {showChordsInPresentation ? (
+                    <div className="settings-field">
+                        <ChordColorPicker color={presentationChordColor} onChange={setPresentationChordColor} label={t`Presentation chord colour`} />
+                    </div>
+                ) : null}
+                <hr className="presentation-options-divider" />
+                <PresentationOptionSwitch setting="show-verses-separately" label={t`Show verses on separate slides`} />
+                {showVersesSeparately ? (
+                    <>
+                        <PresentationOptionSwitch setting="presentation-show-part-title" label={t`Show section headings`} />
+                        <FormControlLabel
+                            className="settings-label settings-language-label presentation-inline-field"
+                            label={t`Max lines per slide`}
+                            labelPlacement="start"
+                            control={
+                                <NativeSelect
+                                    value={max_lines}
+                                    onChange={(e) => setPresentationMaxLines(Number(e.target.value))}
+                                    className="settings-control presentation-max-lines-select"
+                                    inputProps={{ 'aria-label': t`Max lines per slide` }}
+                                >
+                                    {MAX_LINES_OPTIONS.map((value) => (
+                                        <option key={value} value={value}>
+                                            {value === 0 ? t`No limit` : value}
+                                        </option>
+                                    ))}
+                                </NativeSelect>
+                            }
+                        />
+                    </>
+                ) : null}
             </div>
+            <hr className="presentation-options-divider" />
             <div className="presentation-options-subsection">
                 <div className="presentation-options-subsection-title">{t`Background`}</div>
                 <input
@@ -232,15 +237,6 @@ export function PresentationOptions() {
                                 {has_background_image ? (
                                     <div className="presentation-background-image-preview">
                                         <img src={background_image} alt="" />
-                                        <Button
-                                            size="small"
-                                            variant="contained"
-                                            className="presentation-background-image-update"
-                                            onClick={open_background_image_picker}
-                                            startIcon={<Icon.Upload />}
-                                        >
-                                            {t`Update`}
-                                        </Button>
                                         <IconButton
                                             size="small"
                                             className="presentation-background-image-clear"
@@ -293,7 +289,6 @@ export function PresentationOptions() {
                     {t`Rescan for wireless screens`}
                 </Button>
             ) : null}
-            <PresentationPreview />
         </div>
     );
 }

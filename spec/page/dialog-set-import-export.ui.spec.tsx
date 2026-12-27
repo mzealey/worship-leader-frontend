@@ -13,6 +13,9 @@ let mockFAVOURITE_DB: {
     import_favourites: ReturnType<typeof vi.fn>;
 };
 let parseFavouritesExport: ReturnType<typeof vi.fn>;
+let exportSettingsDump: ReturnType<typeof vi.fn>;
+let parseSettingsDump: ReturnType<typeof vi.fn>;
+let applySettingsDump: ReturnType<typeof vi.fn>;
 let playerMode = false;
 
 describe('PageSetImportExport', () => {
@@ -30,8 +33,19 @@ describe('PageSetImportExport', () => {
             import_favourites: vi.fn().mockResolvedValue({ added: 4, skipped: 5 }),
         };
         parseFavouritesExport = vi.fn((raw: unknown) => (Array.isArray(raw) ? raw : []));
+        exportSettingsDump = vi.fn(() => ({ version: 12, state: { settings: { theme: 'dark' } } }));
+        parseSettingsDump = vi.fn((raw: unknown) => {
+            if (!raw || typeof raw !== 'object') throw new Error('Invalid settings in data file');
+            return { theme: 'dark' };
+        });
+        applySettingsDump = vi.fn();
 
         vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('../../src/settings-store', () => ({
+            export_settings_dump: exportSettingsDump,
+            parse_settings_dump: parseSettingsDump,
+            apply_settings_dump: applySettingsDump,
+        }));
         vi.doMock('../../src/set-db', () => ({ SET_DB: mockSET_DB }));
         vi.doMock('../../src/favourite-db', () => ({
             FAVOURITE_DB: mockFAVOURITE_DB,
@@ -73,6 +87,7 @@ describe('PageSetImportExport', () => {
             version: 1,
             sets: [{ uuid: 'set-1', name: 'Set One', create: 100, songs: [] }],
             favourites: [5, 2],
+            settings: { version: 12, state: { settings: { theme: 'dark' } } },
         });
         expect(clickSpy).toHaveBeenCalled();
         expect(screen.getByText('Downloaded')).toBeInTheDocument();
@@ -81,7 +96,8 @@ describe('PageSetImportExport', () => {
     it('imports a selected json file and shows the results', async () => {
         renderWithRouter(<PageSetImportExport />);
 
-        const data = { version: 1, sets: [{ uuid: 'set-1', name: 'Set One', create: 100, songs: [] }], favourites: [1, 2] };
+        const settings = { version: 12, state: { settings: { theme: 'dark' } } };
+        const data = { version: 1, sets: [{ uuid: 'set-1', name: 'Set One', create: 100, songs: [] }], favourites: [1, 2], settings };
         const file = new File([JSON.stringify(data)], 'wl-data.json', { type: 'application/json' });
         const input = document.querySelector('#set-import-file') as HTMLInputElement;
         fireEvent.change(input, { target: { files: [file] } });
@@ -90,8 +106,23 @@ describe('PageSetImportExport', () => {
         expect(screen.getByText('Sets: 1 added, 2 updated, 3 skipped')).toBeInTheDocument();
         expect(screen.getByText('Favourites: 4 added, 5 skipped')).toBeInTheDocument();
         expect(parseFavouritesExport).toHaveBeenCalledWith([1, 2]);
+        expect(parseSettingsDump).toHaveBeenCalledWith(settings);
+        expect(applySettingsDump).toHaveBeenCalledWith({ theme: 'dark' });
         expect(mockSET_DB.import_sets).toHaveBeenCalledWith(data);
         expect(mockFAVOURITE_DB.import_favourites).toHaveBeenCalledWith([1, 2]);
+    });
+
+    it('rejects invalid settings before importing sets or favourites', async () => {
+        renderWithRouter(<PageSetImportExport />);
+
+        const file = new File([JSON.stringify({ version: 1, sets: [], favourites: [], settings: 'bad' })], 'wl-data.json', { type: 'application/json' });
+        const input = document.querySelector('#set-import-file') as HTMLInputElement;
+        fireEvent.change(input, { target: { files: [file] } });
+
+        expect(await screen.findByRole('alert')).toHaveTextContent('Could not import data - check that the file is a valid export');
+        expect(mockSET_DB.import_sets).not.toHaveBeenCalled();
+        expect(mockFAVOURITE_DB.import_favourites).not.toHaveBeenCalled();
+        expect(applySettingsDump).not.toHaveBeenCalled();
     });
 
     it('imports a dropped json file from anywhere on the screen', async () => {

@@ -300,10 +300,11 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
         refresh_songxml();
     }, [refresh_songxml]);
 
-    // Font size changes chord widths, so recalculate chord spacing for live preview
+    // Font size and chord box padding change chord widths, so recalculate
+    // chord spacing for live preview.
     useEffect(() => {
         if (show_chords) rerender();
-    }, [setting_zoom, chord_font_size, show_chords, rerender]);
+    }, [setting_zoom, chord_font_size, show_chord_boxes, show_chords, rerender]);
 
     // Update chords when content changes
     useEffect(() => {

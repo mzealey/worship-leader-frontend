@@ -43,8 +43,9 @@ export function BibleVersionPicker({ showLabel = false, className }: { showLabel
             {showLabel ? <span className="bible-version-label">{t`Bible version`}</span> : null}
             <Button
                 size="small"
-                variant="outlined"
+                variant="text"
                 className="bible-version-button"
+                endIcon={<Icon.ExpandMore fontSize="small" />}
                 onClick={open_dialog}
                 aria-label={t`Bible version`}
                 title={t`Bible version`}

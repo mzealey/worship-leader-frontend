@@ -87,12 +87,14 @@ const DbLanguageSelectorInner = ({
     const [filterText, setFilterText] = useState('');
     // Use deferred value to debounce the filter and avoid blocking typing
     const deferredFilterText = useDeferredValue(filterText);
+    const is_player = useIsPlayerMode();
+    const visibleLangs = useMemo(() => (all_langs ?? []).filter((entry) => (is_player ? entry.quality_mp3_count : entry.count) > 0), [all_langs, is_player]);
 
     useEffect(() => {
-        if (all_langs?.length) {
-            setSelectedLangs(new Set(all_langs.filter((e) => e.selected).map((e) => e.code)));
+        if (visibleLangs.length) {
+            setSelectedLangs(new Set(visibleLangs.filter((e) => e.selected).map((e) => e.code)));
         }
-    }, [all_langs, setSelectedLangs]);
+    }, [visibleLangs, setSelectedLangs]);
 
     const updateSelectedLangs = useCallback(
         (code: DBLangCode, val: boolean) => {
@@ -108,11 +110,11 @@ const DbLanguageSelectorInner = ({
     );
 
     const sortedLangs = useMemo(() => {
-        if (!all_langs?.length) return [];
-        const sorted = [...all_langs];
+        if (!visibleLangs.length) return [];
+        const sorted = [...visibleLangs];
         sorted.sort((a, b) => LOCALE_SORT(lang_name(a.code), lang_name(b.code)));
         return sorted;
-    }, [all_langs]);
+    }, [visibleLangs]);
 
     const { topLangs, bottomLangs } = useMemo(() => {
         if (!sortedLangs.length) return { topLangs: [], bottomLangs: [] };

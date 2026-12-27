@@ -275,10 +275,6 @@ msgstr "Sonuç yok"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Listeler: {added} eklendi, {updated} güncellendi, {skipped} atlandı"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Sözleri gizle"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo ve Ton bilgisini dahil et"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Otomatik kaydırma"
@@ -424,10 +419,6 @@ msgstr "Akort aletini duraklat"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Dizin"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Güncelle"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Teşekkürler! İlahiniz gönderildi, lütfen veritabanına eklenmesi için bir veya iki gün bekleyin."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Sözler gösterilsin mi? (Telefonlarının aranabileceği ülkelerdeki kişiler için bir güvenlik önlemi)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Enstrüman"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Kutsal Kitap sürümü"
 

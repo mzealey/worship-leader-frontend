@@ -85,6 +85,33 @@ describe('DialogDbLangs', () => {
         expect(screen.queryByText('100')).toBeNull();
     });
 
+    it('only shows language packs with songs in the current mode', async () => {
+        mockGetDbLangs.mockResolvedValue([
+            ...defaultLangs,
+            { code: 'de', position: 'bottom', selected: false, count: 20, quality_mp3_count: 0, unidecoded: 'german' },
+            { code: 'es', position: 'bottom', selected: false, count: 0, quality_mp3_count: 0, unidecoded: 'spanish' },
+        ]);
+        renderWithRouter(<DialogDbLangs />);
+
+        await screen.findByText('en');
+        expect(screen.getByText('fr')).toBeInTheDocument();
+        expect(screen.getByText('de')).toBeInTheDocument();
+        expect(screen.queryByText('es')).toBeNull();
+    });
+
+    it('hides packs with no quality MP3 songs in Player mode', async () => {
+        playerMode = true;
+        mockGetDbLangs.mockResolvedValue([
+            ...defaultLangs,
+            { code: 'de', position: 'bottom', selected: false, count: 20, quality_mp3_count: 0, unidecoded: 'german' },
+        ]);
+        renderWithRouter(<DialogDbLangs />);
+
+        await screen.findByText('en');
+        expect(screen.getByText('fr')).toBeInTheDocument();
+        expect(screen.queryByText('de')).toBeNull();
+    });
+
     it('shows an error and retries when language loading resolves empty', async () => {
         mockGetDbLangs.mockResolvedValueOnce(undefined).mockResolvedValueOnce(defaultLangs);
         renderWithRouter(<DialogDbLangs />);

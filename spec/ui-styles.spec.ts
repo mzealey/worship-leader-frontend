@@ -24,6 +24,12 @@ describe('shared UI styles', () => {
         expect(page).toMatch(/max-width:\s*800px/);
     });
 
+    it('lays out the song database chooser horizontally like the app mode chooser', () => {
+        const css = compile_scss('src/sass/pages/_settings.scss');
+        expect(css).toMatch(/\.settings-db-chooser\.MuiToggleButtonGroup-root\s*\{[^}]*display:\s*grid/);
+        expect(css).toMatch(/\.settings-db-chooser\.MuiToggleButtonGroup-root\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
+    });
+
     it('makes the app mode buttons equal height with boxed illustrations', () => {
         const css = compile_scss('src/sass/components/_app-mode-chooser.scss');
         const button = css.match(/\.app-mode-chooser\.MuiToggleButtonGroup-root \.MuiToggleButton-root\s*\{[^}]*\}/)?.[0] ?? '';
@@ -64,6 +70,35 @@ describe('shared UI styles', () => {
         expect(rule).not.toMatch(/blur\(/);
     });
 
+    it('styles the settings section divider', () => {
+        const css = compile_scss('src/sass/pages/_settings.scss');
+        expect(css).toMatch(/\.settings-divider\s*\{[^}]*border-top:\s*1px solid/);
+    });
+
+    it('truncates song list titles in their own reading direction without changing list alignment', () => {
+        const css = compile_scss('src/sass/components/_song-list.scss');
+        expect(css).toMatch(/\.song-list-item \.MuiListItemText-primary\s*\{[^}]*display:\s*flex/);
+        expect(css).toMatch(/\.song-list-item \.MuiListItemText-primary\s*\{[^}]*justify-content:\s*flex-start/);
+        expect(css).toMatch(/\.song-list-item \.MuiListItemText-primary > span\[dir\]\s*\{[^}]*min-width:\s*0/);
+        expect(css).toMatch(/\.song-list-item \.MuiListItemText-primary > span\[dir\]\s*\{[^}]*overflow:\s*hidden/);
+        expect(css).toMatch(/\.song-list-item \.MuiListItemText-primary > span\[dir\]\s*\{[^}]*text-overflow:\s*ellipsis/);
+        expect(css).toMatch(/\.song-list-item \.MuiListItemText-primary > span\[dir\]\s*\{[^}]*white-space:\s*nowrap/);
+    });
+
+    it('mirrors navigation arrows and the view options drawer in RTL', () => {
+        const rtl_css = compile_scss('src/sass/rtl-ui.scss');
+        expect(rtl_css).toMatch(/body\[dir=rtl\] \.icon-prev\s*\{[^}]*scaleX\(-1\)/);
+        expect(rtl_css).toMatch(/body\[dir=rtl\] \.icon-next\s*\{[^}]*scaleX\(-1\)/);
+        expect(rtl_css).toMatch(/body\[dir=rtl\] \.presentation-mover-btn\.pos-left\s*\{[^}]*right:\s*0/);
+        const view_css = compile_scss('src/sass/components/_song-view-options.scss');
+        expect(view_css).toMatch(/\.MuiDrawer-root\.MuiDrawer-anchorLeft \.MuiDrawer-paper\.song-view-options-drawer\s*\{[^}]*border-right:/);
+    });
+
+    it('styles the view options dividers', () => {
+        const css = compile_scss('src/sass/components/_song-view-options.scss');
+        expect(css).toMatch(/\.view-options-divider\s*\{[^}]*border-top:\s*1px solid/);
+    });
+
     it('keeps presentation lyrics white on the black presentation background', () => {
         const css = compile_scss('src/sass/index.scss');
         const presentation_rule = css.match(/\.presentation-area\s+\.songxml\.presentation\s*\{[^}]*\}/)?.[0] ?? '';
@@ -92,6 +127,11 @@ describe('shared UI styles', () => {
             /\.MuiSvgIcon-root\.favourite-heart,\s*\.song-flag\.song-flag-favourite\s*\{[^}]*color:\s*var\(--mui-palette-error-main\) !important/,
         );
         expect(css).toMatch(/\.image-button\.favourite-button \.icon\s*\{[^}]*color:\s*var\(--mui-palette-error-main\) !important/);
+    });
+
+    it('keeps the original flag icon the same colour as the other song flags', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).not.toMatch(/\.song-flag-original\s*\{[^}]*primary-main/);
     });
 
     it('keeps mobile dialogs above the virtual keyboard and dialog content scrollable', () => {
@@ -158,31 +198,62 @@ describe('shared UI styles', () => {
         expect(print_section).toMatch(/\.song-display \.song-and-details\s*\{[^}]*display:\s*block/);
         expect(print_section).toMatch(/\.song-display \.songs\s*\{[^}]*border:\s*none/);
         expect(print_section).toMatch(/\.songxml,\s*\.presentation-area \.songxml,\s*\.songxml\.presentation\s*\{[^}]*color:\s*#000 !important/);
+        expect(print_section).toMatch(/a,\s*\.MuiLink-root,\s*\.search-link\s*\{[^}]*text-decoration:\s*none !important/);
     });
 
-    it('styles the inline chord color picker as a square grid', () => {
+    it('styles the inline chord color picker as a rounded swatch table', () => {
         const css = compile_scss('src/sass/components/_chord.scss');
-        expect(css).toMatch(/\.chord-color-grid\s*\{[^}]*grid-template-columns:\s*repeat\(9, minmax\(0, 1fr\)\)/);
-        expect(css).toMatch(/\.chord-color-grid \.chord-color-swatch\s*\{[^}]*border-radius:\s*0/);
+        expect(css).toMatch(/\.chord-color-grid\s*\{[^}]*grid-template-columns:\s*repeat\(12, minmax\(0, 1fr\)\)/);
+        expect(css).toMatch(/\.chord-color-grid\s*\{[^}]*padding:\s*10px/);
+        expect(css).toMatch(/\.chord-color-grid\s*\{[^}]*border-radius:\s*12px/);
+        expect(css).toMatch(/\.chord-color-grid \.chord-color-swatch\s*\{[^}]*border-radius:\s*6px/);
+        expect(css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*background-color:\s*transparent/);
+        expect(css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*font-family:\s*var\(--app-font-display\)/);
+        expect(css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*font-size:\s*0\.875rem/);
+        expect(css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*font-weight:\s*520/);
+        expect(css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*padding-inline:\s*0 19px/);
+        expect(css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*text-align:\s*start/);
+        expect(css).toMatch(/\.chord-color-circle\s*\{[^}]*width:\s*20px[^}]*height:\s*20px/);
+        expect(css).toMatch(/\.view-options-content \.view-options-color-row\s*\{[^}]*font-size:\s*0\.9375rem[^}]*font-weight:\s*450/);
+        expect(css).toMatch(/\.song-view-options-content \.chord-color-grid\s*\{[^}]*grid-template-columns:\s*repeat\(6, minmax\(0, 1fr\)\)/);
+        expect(css).toMatch(/\.song-view-options-content \.chord-color-grid\s*\{[^}]*padding:\s*8px/);
     });
 
     it('styles presentation subsections, 16:9 background previews and consistent color picker rows', () => {
         const presentation_css = compile_scss('src/sass/components/_presentation-options.scss');
-        expect(presentation_css).toMatch(/\.presentation-options-subsection\s*\{[^}]*border:\s*1px solid/);
+        expect(presentation_css).toMatch(/\.presentation-options-divider\s*\{[^}]*border-top:\s*1px solid/);
+        expect(presentation_css).not.toMatch(/\.presentation-options-subsection\s*\{[^}]*border:/);
         expect(presentation_css).toMatch(/\.presentation-background-image-preview\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9/);
-        expect(presentation_css).toMatch(/\.presentation-inline-field\s*\{[^}]*flex-direction:\s*row/);
-        expect(presentation_css).toMatch(/\.presentation-inline-label\s*\{[^}]*font-family:\s*var\(--app-font-display\)/);
-        expect(presentation_css).toMatch(/\.presentation-max-lines-select select\s*\{[^}]*outline:\s*none/);
+        expect(presentation_css).toMatch(/\.presentation-inline-field\s*\{[^}]*display:\s*flex/);
+        expect(presentation_css).toMatch(/\.presentation-inline-field\s*\{[^}]*justify-content:\s*space-between/);
+        expect(presentation_css).toMatch(/\.settings-page \.presentation-preview\s*\{[^}]*position:\s*sticky/);
+        expect(presentation_css).toMatch(/\.settings-page \.presentation-preview\s*\{[^}]*z-index:\s*2/);
+        expect(presentation_css).toMatch(/\.settings-page \.presentation-preview\s*\{[^}]*margin-inline:\s*-20px/);
+        expect(presentation_css).toMatch(/\.settings-page \.presentation-preview\s*\{[^}]*border-bottom:\s*1px solid/);
+        expect(presentation_css).toMatch(/\.presentation-max-lines-select\s*\.MuiNativeSelect-select\s*\{[^}]*font-family:\s*var\(--app-font-display\)/);
         expect(presentation_css).toMatch(/\.presentation-preview \.presentation-preview-screen\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9[^}]*border-radius:\s*0/);
         expect(presentation_css).toMatch(/\.presentation-background-image-preview \.presentation-background-image-clear\s*\{[^}]*position:\s*absolute/);
-        expect(presentation_css).toMatch(/\.presentation-background-image-preview \.presentation-background-image-update\s*\{[^}]*position:\s*absolute/);
+        expect(presentation_css).toMatch(/\.presentation-background-image-preview\s*\{[^}]*border:\s*0/);
+        expect(presentation_css).not.toMatch(/presentation-background-image-update/);
 
         const chord_css = compile_scss('src/sass/components/_chord.scss');
-        expect(chord_css).toMatch(
-            /\.chord-color-picker \.view-options-color-row\s*\{[^}]*border-radius:\s*12px[^}]*background-color:\s*var\(--mui-palette-background-grey\)/,
-        );
+        expect(chord_css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*background-color:\s*transparent/);
+        expect(chord_css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*border:\s*0/);
         expect(chord_css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*font-family:\s*var\(--app-font-display\)/);
+        expect(chord_css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*font-size:\s*0\.875rem/);
+        expect(chord_css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*font-weight:\s*520/);
         expect(chord_css).toMatch(/\.chord-color-custom-swatch\s*\{[^}]*background-image:\s*conic-gradient/);
+    });
+
+    it('styles the Bible version setting row and picker dialog', () => {
+        const scripture_css = compile_scss('src/sass/components/_scripture.scss');
+        expect(scripture_css).toMatch(/\.bible-version-picker\s*\{[^}]*justify-content:\s*space-between/);
+        expect(scripture_css).toMatch(/\.bible-version-picker \.bible-version-button\.MuiButton-root\.MuiButton-sizeSmall\s*\{[^}]*border-radius:\s*12px/);
+        expect(scripture_css).toMatch(
+            /\.bible-version-picker \.bible-version-button\.MuiButton-root\.MuiButton-sizeSmall\s*\{[^}]*background-color:\s*var\(--mui-palette-background-grey\)/,
+        );
+        expect(scripture_css).toMatch(/\.bible-version-language-count\s*\{[^}]*border-radius:\s*999px/);
+        expect(scripture_css).toMatch(/\.bible-version-item\.Mui-selected[^{]*\{[^}]*background-color:\s*rgba/);
     });
 
     it('keeps the right song details panel inside the viewport', () => {
@@ -193,6 +264,22 @@ describe('shared UI styles', () => {
         expect(rule).toMatch(/max-height:\s*calc\(100vh - 152px\)/);
         expect(rule).toMatch(/max-height:\s*calc\(100dvh - 152px\)/);
         expect(rule).toMatch(/overflow-y:\s*auto/);
+    });
+
+    it('styles sidebar media buttons and audio player spacing', () => {
+        const sidebar_css = compile_scss('src/sass/components/_songinfo-sidebar.scss');
+        expect(sidebar_css).toMatch(/\.sidebar-media-button\.MuiButton-root\s*\{[^}]*min-height:\s*32px/);
+        expect(sidebar_css).toMatch(/\.sidebar-media-button\.MuiButton-root\s*\{[^}]*border-radius:\s*999px/);
+        expect(sidebar_css).toMatch(/\.sidebar-media-button\.MuiButton-root\s*\{[^}]*margin-inline:\s*0 6px/);
+
+        expect(sidebar_css).toMatch(/\.rating-inner\s*\{[^}]*justify-content:\s*space-between[^}]*width:\s*100%/);
+        expect(sidebar_css).toMatch(/\.rating-inner\s*\{[^}]*padding:\s*8px 0/);
+        expect(sidebar_css).not.toMatch(/\.rating-inner\s*\{[^}]*background-color:/);
+        expect(sidebar_css).toMatch(/\.rating-star\s*\{[^}]*width:\s*30px[^}]*height:\s*30px/);
+        expect(sidebar_css).toMatch(/\.rating-star\.filled\s*\{[^}]*color:\s*var\(--mui-palette-secondary-main\)/);
+        const audio_css = compile_scss('src/sass/components/_audio-player.scss');
+        expect(audio_css).toMatch(/\.audio-player\s*\{[^}]*padding:\s*6px 10px/);
+        expect(audio_css).toMatch(/\.audio-player \+ \.audio-player\s*\{[^}]*margin-top:\s*6px/);
     });
 
     it('styles the about guide as a large scrollable dialog with readable feature cards', () => {

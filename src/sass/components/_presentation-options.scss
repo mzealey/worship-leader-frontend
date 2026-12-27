@@ -111,6 +111,25 @@
     color: var(--mui-palette-text-secondary);
 }
 
+.settings-page .presentation-preview {
+    position: sticky;
+    top: 57px;
+    z-index: 2;
+    margin-inline: -20px;
+    padding: 0 20px 12px;
+    background-color: var(--mui-palette-background-paper);
+    border-bottom: 1px solid var(--mui-palette-border-main);
+
+    @media (max-width: 599.95px) {
+        margin-inline: -16px;
+        padding-inline: 16px;
+    }
+
+    @media (min-width: 900px) {
+        top: calc(var(--app-header-height, 60px) + 57px);
+    }
+}
+
 .presentation-preview {
     display: flex;
     flex-direction: column;
@@ -195,65 +214,34 @@
 }
 
 .presentation-inline-field {
+    display: flex;
+    width: 100%;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
 }
 
-.presentation-inline-label {
-    font-family: var(--app-font-display);
-    font-size: 0.875rem;
-    font-weight: 520;
-    line-height: 1.4;
-    color: var(--mui-palette-text-primary);
+.presentation-max-lines-select {
+    .MuiNativeSelect-select {
+        font-family: var(--app-font-display);
+        font-size: 0.875rem;
+        font-weight: 450;
+        color: var(--mui-palette-text-primary);
+    }
 }
 
-.presentation-max-lines-select {
-    width: 116px;
-    flex: 0 0 auto;
-
-    .MuiOutlinedInput-root {
-        height: 38px;
-        border-radius: 12px;
-        background-color: var(--mui-palette-background-grey);
-        color: var(--mui-palette-text-primary);
-        font-family: var(--app-font-display);
-        font-size: 0.8125rem;
-        font-weight: 550;
-        line-height: 1.25;
-
-        fieldset {
-            border-color: transparent;
-        }
-
-        &:hover fieldset,
-        &.Mui-focused fieldset {
-            border-color: var(--mui-palette-primary-main);
-        }
-    }
-
-    select {
-        height: 100%;
-        padding: 0 32px 0 14px;
-        border: 0;
-        outline: none;
-        background-color: transparent;
-        color: inherit;
-        font: inherit;
-        box-sizing: border-box;
-    }
+.presentation-options-divider {
+    width: 100%;
+    margin: 4px 0;
+    border: 0;
+    border-top: 1px solid var(--mui-palette-border-main);
 }
 
 .presentation-options-subsection {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 12px;
-    border: 1px solid var(--mui-palette-border-main);
-    border-radius: 14px;
-    background-color: var(--mui-palette-background-paper);
 }
 
 .presentation-options-subsection-title {
@@ -281,7 +269,7 @@
     aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 12px;
-    border: 1px solid var(--mui-palette-border-main);
+    border: 0;
     background-color: #000;
 
     img {
@@ -301,21 +289,6 @@
 
     &:hover {
         background-color: rgba(0, 0, 0, 0.75) !important;
-    }
-}
-
-.presentation-background-image-preview .presentation-background-image-update {
-    position: absolute;
-    bottom: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    border-radius: 999px !important;
-    background-color: rgba(0, 0, 0, 0.6) !important;
-    color: #fff !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-
-    &:hover {
-        background-color: rgba(0, 0, 0, 0.8) !important;
     }
 }
 

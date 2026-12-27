@@ -275,10 +275,6 @@ msgstr "Nenhum resultado encontrado"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Listas: {added} adicionadas, {updated} atualizadas, {skipped} ignoradas"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Ocultar letra"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Incluir capotraste e tom"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Rolagem automática"
@@ -424,10 +419,6 @@ msgstr "Pausar afinador"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Índice"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Atualizar"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Obrigado! Sua música foi enviada, por favor aguarde alguns dias para que ela seja adicionada à base de dados."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Exibir letra? (medida de segurança para pessoas em países em que seus celulares podem ser vistoriados)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Instrumento"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Versão da Bíblia"
 

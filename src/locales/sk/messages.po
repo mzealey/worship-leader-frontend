@@ -275,10 +275,6 @@ msgstr "Nebol nájdený žiadny výsledok"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Zoznamy: pridané {added}, aktualizované {updated}, preskočené {skipped}"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Skryť text"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Zahrnúť kapodaster a tóninu"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Automatické rolování"
@@ -424,10 +419,6 @@ msgstr "Pozastaviť ladičku"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Zoznam"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Aktualizovať"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Ďakujeme! Vašu pieseň sme prijali. Počkajte prosím pár dní, aby sme ju mohli pridať do databázy."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Zobraziť texty? (bezpečnostné opatrenie pre ľudí z krajín, kde môžu byť telefóny prehľadávané)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Nástroj"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Verzia Biblie"
 

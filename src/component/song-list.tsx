@@ -111,7 +111,7 @@ const SongListLinkHeader = memo(function SongListLinkHeader({ prefix, song, chil
     );
 
     const fullTitle = prefix ? (
-        <span style={whiteSpaceStyle}>
+        <span style={whiteSpaceStyle} dir={is_rtl(title) ? 'rtl' : 'ltr'}>
             {prefix}
             {titleElement}
         </span>

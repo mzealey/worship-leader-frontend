@@ -5,6 +5,14 @@ body[dir='rtl'] {
         direction: rtl;
     }
 
+    .icon-prev {
+        transform: scaleX(-1) translateX(5px) !important;
+    }
+
+    .icon-next {
+        transform: scaleX(-1);
+    }
+
     // MUI v9 button icons still use physical margin-left/right values.
     .MuiButton-root {
         .MuiButton-startIcon {
@@ -194,6 +202,18 @@ body[dir='rtl'] {
             &.one-line {
                 float: right;
             }
+        }
+    }
+
+    .presentation-mover-btn {
+        &.pos-left {
+            left: auto;
+            right: 0;
+        }
+
+        &.pos-right {
+            right: auto;
+            left: 0;
         }
     }
 

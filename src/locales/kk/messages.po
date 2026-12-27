@@ -275,10 +275,6 @@ msgstr "Ештеңе табылмады"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Жинақтар: {added} қосылды, {updated} жаңартылды, {skipped} өткізіп жіберілді"
 
-#: src/page/settings.tsx
-msgid "Hide lyrics"
-msgstr "Мәтінді жасыру"
-
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -382,7 +378,6 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Капо мен тональдікті қосу"
 
-#: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автоматты жылжыту"
@@ -424,10 +419,6 @@ msgstr "Күйге келтіргішті кідірту"
 #: src/songbook-viewer.ts
 msgid "Index"
 msgstr "Индекс"
-
-#: src/component/presentation-options.tsx
-msgid "Update"
-msgstr "Жаңарту"
 
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
@@ -1337,6 +1328,7 @@ msgid "Thanks! Your song has been submitted, please wait a day or two for it to 
 msgstr "Рақмет! Сіздің әніңіз жіберілді. Дерекқорға қосылуы үшін бір-екі күн күте тұрыңыз."
 
 #: src/component/song-view-options.tsx
+#: src/page/settings.tsx
 msgid "Display Lyrics? (security measure for people in countries where phones may be searched)"
 msgstr "Мәтінді көрсету керек пе? (телефондары тексерілуі мүмкін елдердегі адамдар үшін қауіпсіздік шарасы)"
 
@@ -1501,7 +1493,6 @@ msgid "Instrument"
 msgstr "Аспап"
 
 #: src/component/scripture-references.tsx
-#: src/page/settings.tsx
 msgid "Bible version"
 msgstr "Киелі кітап нұсқасы"
 

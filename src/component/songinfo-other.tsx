@@ -386,7 +386,6 @@ export const SongsDisplay = ({
     const [chord_color] = useSetting('chord-color');
     const [use_h_notation] = useSetting('use-h-notation');
     const [use_solfege] = useSetting('use-solfege');
-    const [auto_scroll_enabled] = useSetting('auto-scroll-enabled');
     const [auto_scroll_speed] = useSetting('auto-scroll-speed');
     const [sec_id, setSecId] = useState<number | undefined>(undefined);
     const [sec_song, setSecSong] = useState<Song | null>(null);
@@ -426,16 +425,19 @@ export const SongsDisplay = ({
         let last_time: number | undefined;
         let elapsed_time = 0;
         let start_scroll = 0;
+        let expected_scroll = 0;
         let cancelled = false;
-        const speed = Number.isFinite(auto_scroll_speed) && auto_scroll_speed > 0 ? auto_scroll_speed : 40;
+        const speed = Number.isFinite(auto_scroll_speed) && auto_scroll_speed > 0 ? auto_scroll_speed : 10;
+        const root = document.documentElement;
+        const stop_for_manual_scroll = () => setAutoScrollActive(false);
 
         const step = (timestamp: number) => {
             if (cancelled) return;
-            const root = document.documentElement;
             const max_scroll = Math.max(0, root.scrollHeight - window.innerHeight);
             if (last_time === undefined) {
                 last_time = timestamp;
                 start_scroll = root.scrollTop;
+                expected_scroll = start_scroll;
                 if (start_scroll >= max_scroll - 0.5) {
                     setAutoScrollActive(false);
                     return;
@@ -447,6 +449,7 @@ export const SongsDisplay = ({
                 // deltas: browsers quantise scrollTop and accumulating rounded
                 // increments makes slower speeds crawl and faster ones jump.
                 const next_scroll = Math.min(max_scroll, start_scroll + speed * elapsed_time);
+                expected_scroll = next_scroll;
                 root.scrollTop = next_scroll;
                 if (next_scroll >= max_scroll - 0.5) {
                     setAutoScrollActive(false);
@@ -455,9 +458,20 @@ export const SongsDisplay = ({
             }
             if (typeof window.requestAnimationFrame === 'function') frame = window.requestAnimationFrame(step);
         };
+        // Any scroll that moves away from the programmatic position means the
+        // user (wheel, touch, keyboard or scrollbar) has taken over.
+        const handle_scroll = () => {
+            if (Math.abs(root.scrollTop - expected_scroll) > 2) stop_for_manual_scroll();
+        };
+        window.addEventListener('scroll', handle_scroll, { passive: true });
+        window.addEventListener('wheel', stop_for_manual_scroll, { passive: true });
+        window.addEventListener('touchmove', stop_for_manual_scroll, { passive: true });
         if (typeof window.requestAnimationFrame === 'function') frame = window.requestAnimationFrame(step);
         return () => {
             cancelled = true;
+            window.removeEventListener('scroll', handle_scroll);
+            window.removeEventListener('wheel', stop_for_manual_scroll);
+            window.removeEventListener('touchmove', stop_for_manual_scroll);
             if (frame && typeof window.cancelAnimationFrame === 'function') window.cancelAnimationFrame(frame);
         };
     }, [auto_scroll_active, auto_scroll_speed, in_presentation]);
@@ -556,7 +570,7 @@ export const SongsDisplay = ({
         : undefined;
 
     const show_chord_buttons = !!(display_chords && setup_chord_boxes && transpose);
-    const show_auto_scroll = !!(auto_scroll_enabled && song && !in_presentation && !is_printing && !show_score && !is_copyright_restrict);
+    const show_auto_scroll = !!(song && !in_presentation && !is_printing && !show_score && !is_copyright_restrict);
     const capo_and_chord_controls =
         display_chords || show_auto_scroll ? (
             <>

@@ -52,6 +52,13 @@
         gap: 12px;
     }
 
+    .settings-divider {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-top: 1px solid var(--mui-palette-border-main);
+    }
+
     .settings-db-update-info {
         margin: 0;
         font-size: 0.8125rem;
@@ -219,9 +226,39 @@
 
     .settings-db-option-detail {
         color: var(--mui-palette-text-secondary);
-        font-size: 0.75rem;
+        font-size: 0.8125rem;
         line-height: 1.35;
         font-weight: 450;
+    }
+
+    .settings-db-chooser.MuiToggleButtonGroup-root {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+
+        .MuiToggleButton-root {
+            display: flex;
+            min-width: 0;
+            padding: 12px;
+            border-radius: 16px !important;
+            line-height: 1.25;
+        }
+
+        .settings-db-option {
+            gap: 4px;
+            width: 100%;
+        }
+
+        .settings-db-option-title,
+        .settings-db-option-detail {
+            text-align: center;
+        }
+
+        @media (max-width: 420px) {
+            grid-template-columns: 1fr;
+        }
     }
 
     .settings-list {

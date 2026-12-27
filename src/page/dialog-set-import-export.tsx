@@ -7,6 +7,7 @@ import { AppDialog } from '../component/app-dialog';
 import * as Icon from '../component/icons';
 import { FAVOURITE_DB, parse_favourites_export } from '../favourite-db';
 import { SET_DB } from '../set-db';
+import { apply_settings_dump, export_settings_dump, parse_settings_dump } from '../settings-store';
 import { useDialog } from '../use-dialog';
 
 function read_file_text(file: File): Promise<string> {
@@ -19,7 +20,15 @@ function read_file_text(file: File): Promise<string> {
 }
 
 function download_sets_file() {
-    const json = JSON.stringify({ ...SET_DB.export_sets(), favourites: FAVOURITE_DB.export_favourites() }, null, 2);
+    const json = JSON.stringify(
+        {
+            ...SET_DB.export_sets(),
+            favourites: FAVOURITE_DB.export_favourites(),
+            settings: export_settings_dump(),
+        },
+        null,
+        2,
+    );
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
@@ -75,9 +84,12 @@ export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
                 const data: unknown = JSON.parse(text);
                 if (typeof data !== 'object' || data === null || Array.isArray(data)) throw new Error('Invalid data file');
                 const favourites_raw = (data as Record<string, unknown>).favourites;
+                const settings_raw = (data as Record<string, unknown>).settings;
+                const settings_to_import = settings_raw === undefined ? undefined : parse_settings_dump(settings_raw);
                 parse_favourites_export(favourites_raw);
                 const set_result = await SET_DB.import_sets(data);
                 const favourite_result = await FAVOURITE_DB.import_favourites(favourites_raw);
+                if (settings_to_import) apply_settings_dump(settings_to_import);
                 const { added, updated, skipped } = set_result;
                 const { added: fav_added, skipped: fav_skipped } = favourite_result;
                 setImportResult({
