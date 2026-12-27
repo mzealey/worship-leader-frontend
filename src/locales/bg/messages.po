@@ -425,6 +425,10 @@ msgstr "Постави тунера на пауза"
 msgid "Index"
 msgstr "Индекс"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Обнови"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Опростяване на акордите"
@@ -899,6 +903,10 @@ msgstr "Включи акордите?"
 msgid "Song Database"
 msgstr "База от данни с песни"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Показване на куплетите на отделни слайдове"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Припев"
@@ -1108,10 +1116,6 @@ msgstr "Видеа"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Успешно са свалени и инсталирани базите данни с песни."
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Изберете изображение"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Скрий страничната лента"
@@ -1160,10 +1164,6 @@ msgstr "Импортиране на плейлисти и любими"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "ВК"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Покажи куплетите отделно"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

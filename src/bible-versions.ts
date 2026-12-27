@@ -258,15 +258,21 @@ export const BIBLE_VERSIONS: BibleVersion[] = [
 
 const BIBLE_VERSION_GROUPS = group_bible_versions(BIBLE_VERSIONS);
 
+function sort_groups(groups: BibleVersionGroup[]): BibleVersionGroup[] {
+    return groups.sort((a, b) => a.language.localeCompare(b.language, 'en', { sensitivity: 'base' }));
+}
+
 export function grouped_bible_versions(query = ''): BibleVersionGroup[] {
     const normalized = query.trim().toLocaleLowerCase();
-    if (!normalized) return BIBLE_VERSION_GROUPS;
-    return group_bible_versions(
-        BIBLE_VERSIONS.filter(
-            (item) =>
-                item.code.toLocaleLowerCase().includes(normalized) ||
-                item.name.toLocaleLowerCase().includes(normalized) ||
-                item.language.toLocaleLowerCase().includes(normalized),
+    if (!normalized) return sort_groups(BIBLE_VERSION_GROUPS.map((group) => ({ language: group.language, versions: group.versions })));
+    return sort_groups(
+        group_bible_versions(
+            BIBLE_VERSIONS.filter(
+                (item) =>
+                    item.code.toLocaleLowerCase().includes(normalized) ||
+                    item.name.toLocaleLowerCase().includes(normalized) ||
+                    item.language.toLocaleLowerCase().includes(normalized),
+            ),
         ),
     );
 }

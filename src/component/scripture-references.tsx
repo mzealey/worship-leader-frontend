@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Button, List, ListItem, ListItemButton, ListItemText, ListSubheader, TextField, Typography } from '@mui/material';
 import clsx from 'clsx';
 import { Fragment, useMemo, useState } from 'react';
-import { BIBLE_VERSIONS, DEFAULT_BIBLE_VERSION, grouped_bible_versions } from '../bible-versions';
+import { DEFAULT_BIBLE_VERSION, grouped_bible_versions } from '../bible-versions';
 import { parse_scripture_references, scripture_reference_url } from '../scripture-util';
 import { useSetting } from '../settings-store';
 import { AppDialog } from './app-dialog';
@@ -22,11 +22,10 @@ export function BibleVersionPicker({ showLabel = false, className }: { showLabel
     const query = search.trim();
     const groups = useMemo(() => grouped_bible_versions(query), [query]);
     const searching = query.length > 0;
-    const selected_language = useMemo(() => BIBLE_VERSIONS.find((item) => item.code === version)?.language ?? BIBLE_VERSIONS[0].language, [version]);
 
     const open_dialog = () => {
         set_search('');
-        set_expanded_language(selected_language);
+        set_expanded_language('');
         set_open(true);
     };
 
@@ -146,7 +145,6 @@ export function ScriptureReferences({ value, className }: { value: string; class
                     </a>
                 </Fragment>
             ))}
-            <BibleVersionPicker className="scripture-version-picker" />
         </span>
     );
 }

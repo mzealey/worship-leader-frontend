@@ -425,6 +425,10 @@ msgstr "튜너 일시정지"
 msgid "Index"
 msgstr "색인"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "업데이트"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "코드 단순화"
@@ -899,6 +903,10 @@ msgstr "코드 포함?"
 msgid "Song Database"
 msgstr "찬양 데이터베이스"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "절을 별도 슬라이드로 표시"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "후렴"
@@ -1108,10 +1116,6 @@ msgstr "영상"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "찬양 데이터베이스를 성공적으로 다운로드하고 설치했습니다"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "이미지 선택"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "사이드바 숨기기"
@@ -1160,10 +1164,6 @@ msgstr "재생목록 및 즐겨찾기 가져오기"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "절을 따로 표시"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

@@ -425,6 +425,10 @@ msgstr "Хөглүүрийг түр зогсоох"
 msgid "Index"
 msgstr "Жагсаалт"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Шинэчлэх"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Аккордыг хялбарчлах"
@@ -899,6 +903,10 @@ msgstr "Аккорд оруулах уу?"
 msgid "Song Database"
 msgstr "Дууны өгөгдлийн сан"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Шүлгийг тусдаа слайд дээр харуулах"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Дахилт"
@@ -1108,10 +1116,6 @@ msgstr "Видео"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Дууны санг амжилттай татаж суулгалаа"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Зураг сонгох"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Хажуугийн цэсийг нуух"
@@ -1160,10 +1164,6 @@ msgstr "Тоглуулах жагсаалт болон дуртай дуунуу
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Шүлгийг тусад нь харуулах"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

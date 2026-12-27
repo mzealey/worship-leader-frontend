@@ -425,6 +425,10 @@ msgstr "Тунеру дајандыр"
 msgid "Index"
 msgstr "Индекс"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Јенилə"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Аккордлары садəлəшдир"
@@ -899,6 +903,10 @@ msgstr "Аккордлар гошулсун?"
 msgid "Song Database"
 msgstr "Маһны мəлумат базасы"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Бәндләри ајры слајдларда көрсәт"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Нəгарəт"
@@ -1108,10 +1116,6 @@ msgstr "Видео"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Маһны мəлумат базаларыныз уғурла јүклəнди вə гурашдырылды"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Шәкил сеч"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Кəнар панели ҝизлəт"
@@ -1160,10 +1164,6 @@ msgstr "Сијаһылары вə Сечилмишлəри Импорт Ет"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "ВК"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Бəндлəри ајры ҝөстəр"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

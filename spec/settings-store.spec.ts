@@ -266,35 +266,6 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('presentation-position')).toBe('top');
         });
 
-        it('migrates a legacy background image to image background type', async function () {
-            persistentStorage.set(
-                'settings-storage',
-                JSON.stringify({
-                    state: { settings: { 'presentation-background-image': 'https://example.com/bg.jpg' } },
-                    version: 11,
-                }),
-            );
-
-            vi.resetModules();
-            vi.doMock('../src/splash-util.es5', () => ({ is_bot: () => false }));
-            vi.doMock('../src/util', () => ({ is_cordova: () => false }));
-
-            const freshMod = await import('../src/settings-store');
-            expect(freshMod.getSetting('presentation-background-type')).toBe('image');
-            expect(freshMod.getSetting('presentation-background-image')).toBe('https://example.com/bg.jpg');
-        });
-
-        it('keeps colour background type for persisted settings without an image', async function () {
-            persistentStorage.set('settings-storage', JSON.stringify({ state: { settings: { 'presentation-background-image': '' } }, version: 11 }));
-
-            vi.resetModules();
-            vi.doMock('../src/splash-util.es5', () => ({ is_bot: () => false }));
-            vi.doMock('../src/util', () => ({ is_cordova: () => false }));
-
-            const freshMod = await import('../src/settings-store');
-            expect(freshMod.getSetting('presentation-background-type')).toBe('color');
-        });
-
         it('migrates removed bottom presentation position to middle', async function () {
             persistentStorage.set(
                 'settings-storage',

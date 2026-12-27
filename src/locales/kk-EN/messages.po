@@ -425,6 +425,10 @@ msgstr "Kúıge keltirgishti kidirtý"
 msgid "Index"
 msgstr "Indeks"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Jańartý"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Akkordtardy jeńildetý"
@@ -899,6 +903,10 @@ msgstr "Akkordtardy qosý"
 msgid "Song Database"
 msgstr "Án derekqory"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Şumaqtardı bölek slaydtarda körsetw"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Qaıyrma"
@@ -1108,10 +1116,6 @@ msgstr "Beıne jazba"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ánderdiń derekqory sátti júkteldi jáne ornatyldy"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Swretti tañdaw"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Búıirlik paneldi jasyru"
@@ -1160,10 +1164,6 @@ msgstr "Jınaqtar men tańdaýlylardy importtaý"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Shumaqtardy bólek kórsetý"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

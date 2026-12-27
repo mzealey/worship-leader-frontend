@@ -425,6 +425,10 @@ msgstr "توونَرێ راوەستینە"
 msgid "Index"
 msgstr "نْمینوك"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "نوێ بکە"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "كوردان هيسان بكه"
@@ -899,6 +903,10 @@ msgstr "كوردان لِه زِدَه بْكي؟"
 msgid "Song Database"
 msgstr "آگاهیدانكا لاڤْژِه"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "بێتان د سلایدێن جدادە نیشان بدە"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "نیقار"
@@ -1108,10 +1116,6 @@ msgstr "ڤیدیو"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "آگاهیدانكِن لاڤْژان تَه سَركَفتي داخْست أوو ساز كْر"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "وێنە هلبژێرە"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "رَخستوونِه ڤَشِرَه"
@@ -1160,10 +1164,6 @@ msgstr "لیستَیێن لێدانێ أوو بْژارَه ئیمپۆرت بْ�
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "ڤك"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "بِشان جْدا نیشان بكَه"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

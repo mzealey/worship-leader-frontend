@@ -425,6 +425,10 @@ msgstr "كۉۉ جۅندۅگۉچتۉ تىندىرۇۇ"
 msgid "Index"
 msgstr "ىندەكس"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "جاڭىرتۇۇ"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "اققورددوردۇ جۅنۅكۅيلۅتۉۉ"
@@ -899,6 +903,10 @@ msgstr "اققورددور قوشۇلسۇنبۇ؟"
 msgid "Song Database"
 msgstr "ىرلاردىن بازاسى"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "كۉپلەتتەردى ءۅزۉنچۅ سلايدداردا كۅرسۅتۉۉ"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "قايىرما"
@@ -1108,10 +1116,6 @@ msgstr "ۆيدېولور"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "ىر بازالارىڭىز ىيگىلىكتۉۉ جۉكتۅلۉپ، ورنوتۇلدۇ."
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "سۉرۅت تاندا"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "قاپتالداعى پانەلدى جاشىرۇۇ"
@@ -1160,10 +1164,6 @@ msgstr "جىيناقتار جانا تاندالمالاردى ىمپورتتو�
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "كوپلەتتەردى ۅزۉنچۅ كۅرسۅتۉۉ"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

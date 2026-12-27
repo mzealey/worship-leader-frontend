@@ -425,6 +425,10 @@ msgstr "إيقاف الموالف مؤقتاً"
 msgid "Index"
 msgstr "الفهرس"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "تحديث"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "تبسيط الكوردات"
@@ -899,6 +903,10 @@ msgstr "تضمين الكوردات؟"
 msgid "Song Database"
 msgstr "قاعدة بيانات الترانيم"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "إظهار المقاطع في شرائح منفصلة"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "اللازمة"
@@ -1108,10 +1116,6 @@ msgstr "فيديوهات"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "تم تنزيل قواعد بيانات الترانيم وتثبيتها بنجاح"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "اختيار صورة"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "إخفاء الشريط الجانبي"
@@ -1160,10 +1164,6 @@ msgstr "استيراد قوائم التشغيل والمفضلات"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "إظهار المقاطع بشكل منفصل"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

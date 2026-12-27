@@ -85,8 +85,8 @@ describe('getDbLangs', () => {
     describe('successful path', () => {
         it('returns language entries when all promises resolve', async () => {
             (refresh_song_languages as Mock).mockResolvedValue({
-                en: { count: 1000 },
-                fr: { count: 500 },
+                en: { count: 1000, quality_mp3_count: 120 },
+                fr: { count: 500, quality_mp3_count: 50 },
             });
             (fetch_json as Mock).mockResolvedValue({ languages: ['en', 'fr'] });
 
@@ -98,6 +98,7 @@ describe('getDbLangs', () => {
             const enLang = result!.find((l) => l.code === 'en');
             expect(enLang).toBeDefined();
             expect(enLang!.count).toBe(1000);
+            expect(enLang!.quality_mp3_count).toBe(120);
             expect(enLang!.unidecoded).toBe('english');
         });
 
@@ -324,7 +325,7 @@ describe('getDbLangs', () => {
     describe('DbLangEntry structure', () => {
         it('creates entries with all required fields', async () => {
             (refresh_song_languages as Mock).mockResolvedValue({
-                es: { count: 750 },
+                es: { count: 750, quality_mp3_count: 25 },
             });
             (fetch_json as Mock).mockResolvedValue({ languages: [] });
 
@@ -337,7 +338,12 @@ describe('getDbLangs', () => {
             expect(entry).toHaveProperty('position');
             expect(entry).toHaveProperty('selected');
             expect(entry).toHaveProperty('count', 750);
+            expect(entry).toHaveProperty('quality_mp3_count', 25);
             expect(entry).toHaveProperty('unidecoded');
+
+            (refresh_song_languages as Mock).mockResolvedValue({ en: { count: 5 } });
+            const without_quality = await getDbLangs({ alreadySetup: false, lang_name: mockLangName });
+            expect(without_quality![0].quality_mp3_count).toBe(0);
         });
 
         it('initializes entries with position=bottom and selected=false by default', async () => {

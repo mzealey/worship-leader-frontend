@@ -425,6 +425,10 @@ msgstr "ạ̹yqạf ạlmwạlf mwʾqtạaⁿ"
 msgid "Index"
 msgstr "ạlfhrs"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "tḥdytẖ"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "tbsyṭ ạlkwrdạt"
@@ -899,6 +903,10 @@ msgstr "tḍmyn ạlkwrdạt?"
 msgid "Song Database"
 msgstr "qạʿdẗ byạnạt ạltrạnym"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "إظهار المقاطع في شرائح منفصلة"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "ạllạzmẗ"
@@ -1108,10 +1116,6 @@ msgstr "fydywhạt"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "tm tnzyl qwạʿd byạnạt ạltrạnym wttẖbythạ bnjạḥ"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "اختيار صورة"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "ạ̹kẖfạʾ ạlsẖryṭ ạljạnby"
@@ -1160,10 +1164,6 @@ msgstr "ạstyrạd qwạỷm ạltsẖgẖyl wạlmfḍlạt"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "ạ̹ẓhạr ạlmqạṭʿ bshkl mnfṣl"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

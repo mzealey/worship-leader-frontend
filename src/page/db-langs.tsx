@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, CircularProgress, LinearProgress, List, ListItem, ListSubheader, TextField } from '@mui/material';
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react';
+import { useIsPlayerMode } from '../app-mode';
 import { AppDialog } from '../component/app-dialog';
 import { ThinPage } from '../component/basic';
 import { send_ui_notification } from '../component/notify';
@@ -57,10 +58,18 @@ function LanguageSelectorGroup({
     selectedLangs: Set<DBLangCode>;
     onChange: (code: DBLangCode, selected: boolean) => void;
 }) {
+    const is_player = useIsPlayerMode();
     return (
         <>
             {entries.map((l) => (
-                <LangSelector key={l.code} code={l.code} content={lang_name(l.code)} count={l.count} selected={selectedLangs.has(l.code)} onChange={onChange} />
+                <LangSelector
+                    key={l.code}
+                    code={l.code}
+                    content={lang_name(l.code)}
+                    count={is_player ? l.quality_mp3_count : l.count}
+                    selected={selectedLangs.has(l.code)}
+                    onChange={onChange}
+                />
             ))}
         </>
     );
@@ -116,12 +125,6 @@ const DbLanguageSelectorInner = ({
         if (!deferredFilterText) return bottomLangs;
         return bottomLangs.filter((e) => e.unidecoded.includes(deferredFilterText) || selectedLangs.has(e.code));
     }, [bottomLangs, deferredFilterText, selectedLangs]);
-
-    // TODO: The song counts shown here come from the song language index and
-    // currently count all songs. Player mode only exposes songs with good or
-    // professional quality MP3 recordings, so dbmeta (or the language index)
-    // should provide separate Player-mode counts and this selector should show
-    // the counts relevant to the current app mode.
 
     return (
         <div className="db-langs-selector">

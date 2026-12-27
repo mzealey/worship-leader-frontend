@@ -344,18 +344,23 @@ describe('PresenterView', () => {
         const song = { id: 7, title: 'Background', lang: 'en', songxml: '<verse>Hi</verse>' } as any;
         const color = render(<PresenterView song={song} />);
         await waitFor(() => expect(presentation.send_msg).toHaveBeenCalled());
-        expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ backgroundImage: '' }));
+        expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ backgroundImage: '', backgroundColor: presentationBackgroundColor }));
         color.unmount();
         presentation.send_msg.mockClear();
 
         presentationBackgroundType = 'image';
         const image = render(<PresenterView song={song} />);
-        await waitFor(() => expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ backgroundImage: 'https://example.com/bg.jpg' })));
+        await waitFor(() =>
+            expect(presentation.send_msg).toHaveBeenCalledWith(
+                expect.objectContaining({ backgroundImage: 'https://example.com/bg.jpg', backgroundColor: 'transparent' }),
+            ),
+        );
         image.unmount();
     });
 
     it('paginates slides by max lines and sends section headings and styling', async () => {
         showChordsInPresentation = true;
+        showVersesSeparately = true;
         presentationMaxLines = 2;
         presentationShowPartTitle = true;
         presentationBackgroundType = 'image';

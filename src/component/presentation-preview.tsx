@@ -39,8 +39,8 @@ export function PresentationPreview() {
     const preview = useMemo(() => presentation_preview_song(appLang), [appLang]);
     const max_lines = Number.isFinite(presentation_max_lines) ? presentation_max_lines : 0;
     const slides = useMemo(
-        () => (show_verses_separately || max_lines > 0 || presentation_show_part_title ? get_song_slides(preview.songxml, max_lines) : []),
-        [show_verses_separately, max_lines, presentation_show_part_title, preview.songxml],
+        () => (show_verses_separately ? get_song_slides(preview.songxml, max_lines) : []),
+        [show_verses_separately, max_lines, preview.songxml],
     );
     const active_slide_index = slides.length ? Math.min(section_index, slides.length - 1) : 0;
     const active_slide = slides[active_slide_index];
@@ -54,7 +54,7 @@ export function PresentationPreview() {
     const preview_style = useMemo(
         () =>
             presentation_css_vars({
-                background_color: presentation_background_color,
+                background_color: presentation_background_type === 'image' ? 'transparent' : presentation_background_color,
                 text_color: presentation_text_color,
                 background_image: presentation_background_type === 'image' ? presentation_background_image : '',
                 background_image_brightness: presentation_background_image_brightness,

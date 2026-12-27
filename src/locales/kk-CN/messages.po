@@ -425,6 +425,10 @@ msgstr "كۇيگە كەلتىرگىشتى كىدىرتۋ"
 msgid "Index"
 msgstr "كورسەتكىش"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "جاڭارتۋ"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "اككورتتاردى جەڭىلدەتۋ"
@@ -899,6 +903,10 @@ msgstr "اككوردتاردى قوسايىق پا؟"
 msgid "Song Database"
 msgstr "ٴان دەرەكقورى"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "شۇماقتاردى بولەك سلايدتاردا كورسەتۋ"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "قايرما"
@@ -1108,10 +1116,6 @@ msgstr "بەينە جازبا"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "اندەردىڭ دەرەكقورى ٴساتتى جۇكتەلدى جانە ورناتىلدى"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "سۋرەت تاڭداۋ"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "بۇيىر تاقشاسىن جاسىرۋ"
@@ -1160,10 +1164,6 @@ msgstr "جيناقتار مەن تاڭداۋلىلاردى ەكىرۋ"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "شۇماقتاردى بولەك كورسەتۋ"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

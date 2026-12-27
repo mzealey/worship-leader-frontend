@@ -16,9 +16,10 @@ export function song_language_translations(): Record<DBLangCode, SongLanguage> |
 let _song_languages_last_load: number | undefined;
 let _song_languages_last_promise: Promise<Record<DBLangCode, SongLanguage>> | undefined;
 
-interface SongLanguage {
-    // TODO: Add the other fields
+export interface SongLanguage {
     count: number;
+    quality_mp3_count?: number;
+    size?: number;
     name?: Record<string, string>;
 }
 

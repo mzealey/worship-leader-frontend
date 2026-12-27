@@ -207,6 +207,13 @@ describe('OnlineDB', function () {
             const parsedFilters = JSON.parse(query.filters!);
             expect(parsedFilters.source_id).toBe('123');
         });
+
+        it('sends the has_quality_mp3s filter to the server', function () {
+            const filters = { search: 'grace', advanced_tags: {}, order_by: 'default', has_quality_mp3s: 1 as const };
+            const query = db._prepare_query(filters);
+
+            expect(JSON.parse(query.filters!)).toEqual({ advanced_tags: {}, lang: 'en,es', has_quality_mp3s: 1 });
+        });
     });
 
     describe('_get_total', function () {

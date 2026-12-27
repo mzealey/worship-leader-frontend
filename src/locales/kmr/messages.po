@@ -425,6 +425,10 @@ msgstr "Tûnerê rawestîne"
 msgid "Index"
 msgstr "Nimînok"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Nûjen Bike"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Kordan hêsan bike"
@@ -899,6 +903,10 @@ msgstr "Kordan lê zêde bikî?"
 msgid "Song Database"
 msgstr "Agahîdanka Lavijê"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Bêtan di slideên cuda de nîşan bide"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Nîqar"
@@ -1108,10 +1116,6 @@ msgstr "Vîdyo"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Agahîdankên te yên lavijan bi serkeftî hatin daxistin û sazkirin"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Wêne hilbijêre"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Rexstûnê Veşêre"
@@ -1160,10 +1164,6 @@ msgstr "Lîsteyên Lêdanê û Bijareyan Import Bike"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Beşan cuda xuya bike"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

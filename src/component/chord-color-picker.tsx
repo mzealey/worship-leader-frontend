@@ -32,7 +32,6 @@ const PREDEFINED_COLORS = [
     '00FF00',
     '00FFFF',
     '00CCFF',
-    '993366',
     'C0C0C0',
     'FF99CC',
     'FFCC99',
@@ -61,10 +60,10 @@ export function ChordColorPicker({ color, onChange, label }: ChordColorPickerPro
     const [open, setOpen] = useState(false);
     const unique_id = useId().replace(/:/g, '');
     const grid_id = `chord-color-grid-${unique_id}`;
-    const custom_id = `chord-color-custom-${unique_id}`;
     const display_label = label ?? t`Chord colour`;
     const safe_color = typeof color === 'string' && color ? color : '#000000';
     const normalized_color = safe_color.toLowerCase();
+    const custom_selected = !PREDEFINED_COLORS.includes(normalize_color_for_input(safe_color).slice(1).toUpperCase());
 
     const handleSelectColor = (newColor: string) => {
         onChange('#' + newColor);
@@ -115,17 +114,16 @@ export function ChordColorPicker({ color, onChange, label }: ChordColorPickerPro
                                 />
                             );
                         })}
-                    </div>
-                    <div className="chord-color-custom">
-                        <label htmlFor={custom_id}>{t`Custom colour`}</label>
-                        <input
-                            id={custom_id}
-                            type="color"
-                            className="chord-color-custom-input"
-                            data-testid="chord-color-custom-input"
-                            value={normalize_color_for_input(safe_color)}
-                            onChange={(e) => onChange(e.target.value.toUpperCase())}
-                        />
+                        <label className={clsx('chord-color-swatch', 'chord-color-custom-swatch', custom_selected && 'selected')} title={t`Custom colour`}>
+                            <input
+                                type="color"
+                                className="chord-color-custom-input"
+                                data-testid="chord-color-custom-input"
+                                aria-label={t`Custom colour`}
+                                value={normalize_color_for_input(safe_color)}
+                                onChange={(e) => onChange(e.target.value.toUpperCase())}
+                            />
+                        </label>
                     </div>
                 </>
             ) : null}

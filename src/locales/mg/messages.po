@@ -425,6 +425,10 @@ msgstr "Ajanony ny mpandrefy feo"
 msgid "Index"
 msgstr "Lisitra"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Havaozina"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Hanatsotra ny akora"
@@ -899,6 +903,10 @@ msgstr "Ampidiro ao ny akora?"
 msgid "Song Database"
 msgstr "Angona hira"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Asehoy ny andininy amin'ny takelaka misaraka"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Fihirana"
@@ -1108,10 +1116,6 @@ msgstr "Horonantsary"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Voampidina sy napetraka soa aman-tsara ny angona hiranao"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Misafidiana sary"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Afeno ny sisiny"
@@ -1160,10 +1164,6 @@ msgstr "Ampidiro ny lisitra hira sy ny ankafizina"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Aseho mitokana ny andininy"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

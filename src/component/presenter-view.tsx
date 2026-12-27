@@ -49,10 +49,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [show_options, setShowOptions] = useState<boolean>(false);
 
     const max_lines = Number.isFinite(presentation_max_lines) ? presentation_max_lines : 0;
-    const slides = useMemo(
-        () => (song && (show_verses_separately || max_lines > 0 || presentation_show_part_title) ? get_song_slides(song.songxml, max_lines) : []),
-        [song, show_verses_separately, max_lines, presentation_show_part_title],
-    );
+    const slides = useMemo(() => (song && show_verses_separately ? get_song_slides(song.songxml, max_lines) : []), [song, show_verses_separately, max_lines]);
     const active_section_index = slides.length ? Math.min(section_index, slides.length - 1) : 0;
     const active_slide = slides[active_section_index];
     const songxml = active_slide ? active_slide.songxml : song?.songxml;
@@ -208,7 +205,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             html,
             showChords: show_chords,
             showChordBoxes: show_chord_boxes,
-            backgroundColor: presentation_background_color,
+            backgroundColor: presentation_background_type === 'image' ? 'transparent' : presentation_background_color,
             backgroundImage: presentation_background_type === 'image' ? presentation_background_image : '',
             backgroundImageBrightness: presentation_background_image_brightness,
             backgroundImageBlur: presentation_background_image_blur,

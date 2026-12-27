@@ -425,6 +425,10 @@ msgstr "Pause tuner"
 msgid "Index"
 msgstr "Index"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Update"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Simplify chords"
@@ -899,6 +903,10 @@ msgstr "Include Chords?"
 msgid "Song Database"
 msgstr "Song Database"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Show verses on separate slides"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Chorus"
@@ -1108,10 +1116,6 @@ msgstr "Videos"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Successfully downloaded and installed your song databases"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Choose image"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Hide Sidebar"
@@ -1160,10 +1164,6 @@ msgstr "Import Playlists and Favourites"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Show verses separately"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

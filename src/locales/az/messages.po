@@ -425,6 +425,10 @@ msgstr "Kökləyiciyə fasilə ver"
 msgid "Index"
 msgstr "İndeks"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Yenilə"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Akkordları sadələşdir"
@@ -899,6 +903,10 @@ msgstr "Akkordlar qoşulsun?"
 msgid "Song Database"
 msgstr "Mahnı verilənlər bazası"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Bəndləri ayrı slaydlarda göstər"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Nəqarət"
@@ -1108,10 +1116,6 @@ msgstr "Videolar"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Mahnı verilənlər bazalarınız uğurla yükləndi və quraşdırıldı"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Şəkil seç"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Kənar paneli gizlət"
@@ -1160,10 +1164,6 @@ msgstr "Siyahıları və Seçilmişləri İdxal Et"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Bəndləri ayrı göstər"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

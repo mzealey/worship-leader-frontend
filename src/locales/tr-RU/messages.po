@@ -425,6 +425,10 @@ msgstr "Акорт алетини дураклат"
 msgid "Index"
 msgstr "Ендекс"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Гюнджелле"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Акорларъ баслейтъштыр"
@@ -899,6 +903,10 @@ msgstr "Акорлар дахил ет?"
 msgid "Song Database"
 msgstr "Илахи Веритабанъ"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Кыталарды айры слайдларда көрсет"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Накарат"
@@ -1108,10 +1116,6 @@ msgstr "Видеолар"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Илахи веритабанларънъз башаръйла индирилди ве курулду."
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Көрсил сеч"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Ян панели гизле"
@@ -1160,10 +1164,6 @@ msgstr "Листелери ве Фаворилери Импорт Ет"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "ВК"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Къыталары айры гьостер"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

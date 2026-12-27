@@ -425,6 +425,10 @@ msgstr "Tyunerni to'xtatish"
 msgid "Index"
 msgstr "Indeks"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Yangilash"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Akkordlarni soddalashtirish"
@@ -899,6 +903,10 @@ msgstr "Akkordlar kiritilsinmi?"
 msgid "Song Database"
 msgstr "Qo'shiqlar bazasi"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Bandlarni alohida slaydlarda ko'rsatish"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Naqorat"
@@ -1108,10 +1116,6 @@ msgstr "Videolar"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Qo'shiq ma'lumotlar bazalaringiz muvaffaqiyatli yuklab olindi va o'rnatildi"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Rasm tanlash"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Yon panelni yashirish"
@@ -1160,10 +1164,6 @@ msgstr "Pleylistlar va yoqtirganlarni import qilish"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Bandlarni alohida ko'rsatish"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

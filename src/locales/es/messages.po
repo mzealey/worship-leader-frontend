@@ -425,6 +425,10 @@ msgstr "Pausar afinador"
 msgid "Index"
 msgstr "Índice"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Actualizar"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Simplificar acordes"
@@ -899,6 +903,10 @@ msgstr "¿Incluir Acordes?"
 msgid "Song Database"
 msgstr "Base de datos de las Canciones"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Mostrar versos en diapositivas separadas"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Coro"
@@ -1108,10 +1116,6 @@ msgstr "Vídeos"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Tus bases de datos de canciones se han descargado e instalado con éxito"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Elegir imagen"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Ocultar Barra lateral"
@@ -1160,10 +1164,6 @@ msgstr "Importar listas de reproducción y favoritos"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Mostrar estrofas por separado"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

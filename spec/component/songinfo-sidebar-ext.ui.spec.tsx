@@ -439,7 +439,7 @@ describe('songinfo-sidebar extended', () => {
         const links = screen.getAllByRole('link');
         expect(links.map((link) => link.textContent)).toEqual(['John 3:16', 'Romans 5:8']);
         expect(links[0]).toHaveAttribute('href', 'https://www.biblegateway.com/passage/?search=John%203%3A16&version=ESV');
-        expect(screen.getByRole('button', { name: 'Bible version' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Bible version' })).toBeNull();
     });
 
     it('handles song top info with undefined info', () => {

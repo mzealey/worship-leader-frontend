@@ -12,6 +12,7 @@ export interface DbLangEntry {
     position: 'top' | 'bottom';
     selected: boolean;
     count: number;
+    quality_mp3_count: number;
     unidecoded: string;
 }
 
@@ -37,6 +38,7 @@ export async function getDbLangs({
                 position: 'bottom',
                 selected: false,
                 count: info.count,
+                quality_mp3_count: info.quality_mp3_count ?? 0,
                 unidecoded: await unidecode(lang_name(code).toLowerCase()),
             })),
         );

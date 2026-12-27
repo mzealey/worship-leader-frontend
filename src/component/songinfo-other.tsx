@@ -395,7 +395,7 @@ export const SongsDisplay = ({
     const [auto_scroll_active, setAutoScrollActive] = useState<boolean>(false);
 
     const max_lines = Number.isFinite(presentation_max_lines) ? presentation_max_lines : 0;
-    const use_slides = !!(in_presentation && song && (show_verses_separately || max_lines > 0 || presentation_show_part_title));
+    const use_slides = !!(in_presentation && song && show_verses_separately);
     const slides = useMemo(() => (use_slides && song ? get_song_slides(song.songxml, max_lines) : []), [use_slides, song, max_lines]);
     const active_section_index = slides.length ? Math.min(section_index, slides.length - 1) : 0;
     const active_slide = slides[active_section_index];
@@ -424,26 +424,35 @@ export const SongsDisplay = ({
         if (!auto_scroll_active || in_presentation) return;
         let frame = 0;
         let last_time: number | undefined;
+        let elapsed_time = 0;
+        let start_scroll = 0;
         let cancelled = false;
         const speed = Number.isFinite(auto_scroll_speed) && auto_scroll_speed > 0 ? auto_scroll_speed : 40;
 
         const step = (timestamp: number) => {
             if (cancelled) return;
-            if (last_time !== undefined) {
-                const elapsed = Math.min(0.1, Math.max(0, (timestamp - last_time) / 1000));
-                const root = document.documentElement;
-                const max_scroll = Math.max(0, root.scrollHeight - window.innerHeight);
-                if (root.scrollTop >= max_scroll - 0.5) {
+            const root = document.documentElement;
+            const max_scroll = Math.max(0, root.scrollHeight - window.innerHeight);
+            if (last_time === undefined) {
+                last_time = timestamp;
+                start_scroll = root.scrollTop;
+                if (start_scroll >= max_scroll - 0.5) {
                     setAutoScrollActive(false);
                     return;
                 }
-                root.scrollTop = Math.min(max_scroll, root.scrollTop + speed * elapsed);
-                if (root.scrollTop >= max_scroll - 0.5) {
+            } else {
+                elapsed_time += Math.min(0.1, Math.max(0, (timestamp - last_time) / 1000));
+                last_time = timestamp;
+                // Compute the absolute position instead of adding per-frame
+                // deltas: browsers quantise scrollTop and accumulating rounded
+                // increments makes slower speeds crawl and faster ones jump.
+                const next_scroll = Math.min(max_scroll, start_scroll + speed * elapsed_time);
+                root.scrollTop = next_scroll;
+                if (next_scroll >= max_scroll - 0.5) {
                     setAutoScrollActive(false);
                     return;
                 }
             }
-            last_time = timestamp;
             if (typeof window.requestAnimationFrame === 'function') frame = window.requestAnimationFrame(step);
         };
         if (typeof window.requestAnimationFrame === 'function') frame = window.requestAnimationFrame(step);
@@ -537,7 +546,7 @@ export const SongsDisplay = ({
 
     const presentation_area_style = in_presentation
         ? (presentation_css_vars({
-              background_color: presentation_background_color,
+              background_color: presentation_background_type === 'image' ? 'transparent' : presentation_background_color,
               text_color: presentation_text_color,
               background_image: presentation_background_type === 'image' ? presentation_background_image : '',
               background_image_brightness: presentation_background_image_brightness,

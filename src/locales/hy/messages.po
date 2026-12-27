@@ -425,6 +425,10 @@ msgstr "Դադարեցնել լարիչը"
 msgid "Index"
 msgstr "Ցանկ"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Թարմացնել"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Պարզեցնել ակորդները"
@@ -899,6 +903,10 @@ msgstr "Ներառե՞լ ակորդները։"
 msgid "Song Database"
 msgstr "Երգերի տվյալների բազա"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Ցուցադրել տներն առանձին սլայդներում"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Կրկներգ"
@@ -1108,10 +1116,6 @@ msgstr "Տեսանյութեր"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ձեր երգերի տվյալների բազաները հաջողությամբ ներբեռնվեցին և տեղադրվեցին"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Ընտրել նկար"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Թաքցնել կողային վահանակը"
@@ -1160,10 +1164,6 @@ msgstr "Ներմուծել նվագարկման ցանկերն ու ընտրյա
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Ցուցադրել տները առանձին"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

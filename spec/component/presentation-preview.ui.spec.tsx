@@ -160,6 +160,7 @@ describe('PresentationPreview', () => {
     });
 
     it('paginates long slides with max lines and shows section headings', () => {
+        settings['show-verses-separately'] = true;
         settings['presentation-max-lines'] = 2;
         settings['presentation-show-part-title'] = true;
         renderWithProviders(<PresentationPreview />);
@@ -179,6 +180,18 @@ describe('PresentationPreview', () => {
         expect(screen.getByText('3 / 4')).toBeInTheDocument();
     });
 
+    it('keeps the whole song when separate slides are disabled even if slide options are saved', () => {
+        settings['show-verses-separately'] = false;
+        settings['presentation-max-lines'] = 2;
+        settings['presentation-show-part-title'] = true;
+        renderWithProviders(<PresentationPreview />);
+
+        expect(screen.queryByTestId('presentation-part-title')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+        expect(preview_text()).toContain('O come all ye faithful');
+        expect(preview_text()).toContain('come let us adore Him');
+    });
+
     it('applies background image, brightness, blur and text shadow styles', () => {
         settings['presentation-background-type'] = 'image';
         settings['presentation-background-image'] = 'https://example.com/bg.jpg';
@@ -188,6 +201,7 @@ describe('PresentationPreview', () => {
         renderWithProviders(<PresentationPreview />);
 
         const preview_screen = screen.getByTestId('presentation-preview-screen');
+        expect(preview_screen.style.getPropertyValue('--presentation-background-color')).toBe('transparent');
         expect(preview_screen.style.getPropertyValue('--presentation-background-image')).toContain('https://example.com/bg.jpg');
         expect(preview_screen.style.getPropertyValue('--presentation-background-image-brightness')).toBe('1.25');
         expect(preview_screen.style.getPropertyValue('--presentation-background-image-blur')).toBe('4px');

@@ -425,6 +425,10 @@ msgstr "Pozastaviť ladičku"
 msgid "Index"
 msgstr "Zoznam"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Aktualizovať"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Zjednodušiť akordy"
@@ -899,6 +903,10 @@ msgstr "Zahrnúť akordy?"
 msgid "Song Database"
 msgstr "Databáza piesní"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Zobraziť strofy na samostatných slajdoch"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Refrén"
@@ -1108,10 +1116,6 @@ msgstr "Videá"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Vaše databázy piesní boli úspešne stiahnuté a nainštalované."
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Vybrať obrázok"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Skryť bočný panel"
@@ -1160,10 +1164,6 @@ msgstr "Importovať zoznamy skladieb a obľúbené"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Zobraziť slohy oddelene"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

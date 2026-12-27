@@ -214,21 +214,22 @@ describe('PageSettings', () => {
 
         const text_colour = screen.getByRole('button', { name: 'Text colour' });
         const showChords = screen.getByRole('switch', { name: 'Show chords in presentation' });
-        const showVerses = screen.getByRole('switch', { name: 'Show verses separately' });
-        const showHeadings = screen.getByRole('switch', { name: 'Show section headings' });
+        const showVerses = screen.getByRole('switch', { name: 'Show verses on separate slides' });
         expect(text_colour).toBeInTheDocument();
         expect(text_colour.compareDocumentPosition(showChords) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(showChords).toBeInTheDocument();
         expect(showVerses).toBeInTheDocument();
-        expect(showHeadings).toBeInTheDocument();
-        expect(screen.getByLabelText('Max lines per slide')).toBeInTheDocument();
+        expect(showVerses).not.toBeChecked();
+        expect(screen.queryByRole('switch', { name: 'Show section headings' })).toBeNull();
+        expect(screen.queryByLabelText('Max lines per slide')).toBeNull();
         expect(screen.getByRole('slider', { name: 'Text shadow' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Background colour' })).toBeInTheDocument();
-        expect(screen.queryByLabelText('Background image')).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Choose image' })).toBeNull();
         expect(screen.queryByRole('slider', { name: 'Image brightness' })).toBeNull();
         expect(screen.queryByRole('slider', { name: 'Image blur' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Presentation chord colour' })).toBeNull();
         expect(screen.getByTestId('presentation-preview')).toBeInTheDocument();
+        expect(document.querySelector('.presentation-options-subsection-title')).toHaveTextContent('Background');
 
         const background_group = screen.getByRole('group', { name: 'Background' });
         const colour_button = within(background_group).getByRole('button', { name: 'Colour' });
@@ -236,20 +237,17 @@ describe('PageSettings', () => {
         expect(colour_button).toHaveAttribute('aria-pressed', 'true');
         expect(colour_button.querySelector('svg')).toBeInTheDocument();
         expect(image_button.querySelector('svg')).toBeInTheDocument();
+        const file_input = screen.getByLabelText('Background image') as HTMLInputElement;
+        const file_click = vi.spyOn(file_input, 'click').mockImplementation(() => {});
         fireEvent.click(image_button);
         expect(settingsMock.settingSetters['presentation-background-type']).toHaveBeenCalledWith('image');
+        expect(file_click).toHaveBeenCalled();
 
         fireEvent.click(showChords);
         expect(settingsMock.settingSetters['show-chords-in-presentation']).toHaveBeenCalledWith(true);
 
         fireEvent.click(showVerses);
         expect(settingsMock.settingSetters['show-verses-separately']).toHaveBeenCalledWith(true);
-
-        fireEvent.click(showHeadings);
-        expect(settingsMock.settingSetters['presentation-show-part-title']).toHaveBeenCalledWith(true);
-
-        fireEvent.change(screen.getByLabelText('Max lines per slide'), { target: { value: '4' } });
-        expect(settingsMock.settingSetters['presentation-max-lines']).toHaveBeenCalledWith(4);
 
         const positionGroup = screen.getByRole('group', { name: 'Position' });
         expect(within(positionGroup).queryByRole('button', { name: 'Bottom' })).toBeNull();
@@ -281,7 +279,33 @@ describe('PageSettings', () => {
         ]);
     });
 
-    it('chooses a background image from a file and shows image controls only once selected', async () => {
+    it('shows section headings and the inline max lines picker only when separate slides are enabled', () => {
+        settingsMock.settingValues['show-verses-separately'] = true;
+        renderWithRouter(<PageSettings />);
+
+        const showHeadings = screen.getByRole('switch', { name: 'Show section headings' });
+        expect(showHeadings).toBeInTheDocument();
+        expect(screen.getByRole('combobox', { name: 'Max lines per slide' })).toBeInTheDocument();
+        expect(screen.getByText('Max lines per slide')).toBeInTheDocument();
+        fireEvent.click(showHeadings);
+        expect(settingsMock.settingSetters['presentation-show-part-title']).toHaveBeenCalledWith(true);
+        fireEvent.change(screen.getByLabelText('Max lines per slide'), { target: { value: '4' } });
+        expect(settingsMock.settingSetters['presentation-max-lines']).toHaveBeenCalledWith(4);
+    });
+
+    it('opens the file picker when choosing an image background unless an image is already stored', () => {
+        settingsMock.settingValues['presentation-background-image'] = 'data:image/png;base64,abc';
+        renderWithRouter(<PageSettings />);
+
+        const file_input = screen.getByLabelText('Background image') as HTMLInputElement;
+        const file_click = vi.spyOn(file_input, 'click').mockImplementation(() => {});
+        const background_group = screen.getByRole('group', { name: 'Background' });
+        fireEvent.click(within(background_group).getByRole('button', { name: 'Image' }));
+        expect(settingsMock.settingSetters['presentation-background-type']).toHaveBeenCalledWith('image');
+        expect(file_click).not.toHaveBeenCalled();
+    });
+
+    it('reads a chosen background image file and shows image controls once selected', async () => {
         settingsMock.settingValues['presentation-background-type'] = 'image';
         renderWithRouter(<PageSettings />);
 
@@ -289,7 +313,7 @@ describe('PageSettings', () => {
         expect(screen.queryByRole('slider', { name: 'Image brightness' })).toBeNull();
         expect(screen.queryByRole('slider', { name: 'Image blur' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Remove' })).toBeNull();
-        expect(screen.getByRole('button', { name: 'Choose image' })).toBeInTheDocument();
+        expect(document.querySelector('.presentation-background-image-preview')).toBeNull();
 
         const input = screen.getByLabelText('Background image');
         const file = new File(['fake png'], 'bg.png', { type: 'image/png' });
@@ -299,17 +323,28 @@ describe('PageSettings', () => {
         );
     });
 
-    it('shows image brightness, blur and remove controls when a background image is selected', () => {
+    it('shows a 16:9 preview, brightness/blur and update/clear buttons over the image', () => {
         settingsMock.settingValues['presentation-background-type'] = 'image';
         settingsMock.settingValues['presentation-background-image'] = 'data:image/png;base64,abc';
         renderWithRouter(<PageSettings />);
 
         expect(screen.getByRole('slider', { name: 'Image brightness' })).toBeInTheDocument();
         expect(screen.getByRole('slider', { name: 'Image blur' })).toBeInTheDocument();
-        expect(document.querySelector('.presentation-background-image-preview')).toHaveAttribute('src', 'data:image/png;base64,abc');
+        const preview = document.querySelector('.presentation-background-image-preview') as HTMLElement;
+        expect(preview).toBeInTheDocument();
+        expect(preview.querySelector('img')).toHaveAttribute('src', 'data:image/png;base64,abc');
+        const updateButton = within(preview).getByRole('button', { name: 'Update' });
+        expect(updateButton).toBeInTheDocument();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+        const file_input = screen.getByLabelText('Background image') as HTMLInputElement;
+        const file_click = vi.spyOn(file_input, 'click').mockImplementation(() => {});
+        fireEvent.click(updateButton);
+        expect(file_click).toHaveBeenCalledTimes(1);
+        expect(settingsMock.settingSetters['presentation-background-image']).not.toHaveBeenCalled();
+
+        fireEvent.click(within(preview).getByRole('button', { name: 'Remove' }));
         expect(settingsMock.settingSetters['presentation-background-image']).toHaveBeenCalledWith('');
+        expect(file_click).toHaveBeenCalledTimes(2);
     });
 
     it('shows the presentation chord colour when presentation chords are enabled', () => {

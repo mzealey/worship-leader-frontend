@@ -734,17 +734,20 @@ describe('songinfo-other extended', () => {
         });
 
         it('applies a background image in single screen presentation only when image type is selected', () => {
+            presentationBackgroundColor = '#112233';
             presentationBackgroundImage = 'https://example.com/bg.jpg';
             presentationBackgroundImageBrightness = 25;
             presentationBackgroundImageBlur = 4;
             const color = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
             const color_area = color.container.querySelector('.presentation-area') as HTMLElement;
             expect(color_area.style.getPropertyValue('--presentation-background-image')).toBe('none');
+            expect(color_area.style.getPropertyValue('--presentation-background-color')).toBe('#112233');
             color.unmount();
 
             presentationBackgroundType = 'image';
             renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
             const image_area = document.querySelector('.presentation-area') as HTMLElement;
+            expect(image_area.style.getPropertyValue('--presentation-background-color')).toBe('transparent');
             expect(image_area.style.getPropertyValue('--presentation-background-image')).toContain('https://example.com/bg.jpg');
             expect(image_area.style.getPropertyValue('--presentation-background-image-brightness')).toBe('1.25');
             expect(image_area.style.getPropertyValue('--presentation-background-image-blur')).toBe('4px');
@@ -812,11 +815,13 @@ describe('songinfo-other extended', () => {
         it('auto-scrolls the page and can be paused', () => {
             autoScrollEnabled = true;
             const frame_callbacks: FrameRequestCallback[] = [];
-            const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+            const raf = vi.fn((cb: FrameRequestCallback) => {
                 frame_callbacks.push(cb);
                 return frame_callbacks.length;
             });
-            const cancel = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+            const cancel = vi.fn();
+            vi.stubGlobal('requestAnimationFrame', raf);
+            vi.stubGlobal('cancelAnimationFrame', cancel);
             Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
             document.documentElement.scrollTop = 0;
             const { unmount } = renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
@@ -830,7 +835,11 @@ describe('songinfo-other extended', () => {
                 frame_callbacks.shift()?.(0);
                 frame_callbacks.shift()?.(100);
             });
-            expect(document.documentElement.scrollTop).toBeGreaterThan(0);
+            expect(document.documentElement.scrollTop).toBeCloseTo(4, 0);
+            act(() => {
+                frame_callbacks.shift()?.(200);
+            });
+            expect(document.documentElement.scrollTop).toBeCloseTo(8, 0);
 
             fireEvent.click(auto_scroll);
             expect(auto_scroll).toHaveAttribute('aria-pressed', 'false');

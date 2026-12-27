@@ -425,6 +425,10 @@ msgstr "Akort aletini duraklat"
 msgid "Index"
 msgstr "Dizin"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Güncelle"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Akorları basitleştir"
@@ -899,6 +903,10 @@ msgstr "Akorlar dahil edilsin mi?"
 msgid "Song Database"
 msgstr "İlahi Veritabanı"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Kıtaları ayrı slaytlarda göster"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Nakarat"
@@ -1108,10 +1116,6 @@ msgstr "Videolar"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "İlahi veritabanlarınız başarıyla indirildi ve kuruldu"
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Görsel seç"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Kenar Çubuğunu Gizle"
@@ -1160,10 +1164,6 @@ msgstr "Listeleri ve Favori İlahileri İçe Aktar"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Kıtaları ayrı göster"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

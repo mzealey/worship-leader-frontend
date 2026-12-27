@@ -166,6 +166,25 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.chord-color-grid \.chord-color-swatch\s*\{[^}]*border-radius:\s*0/);
     });
 
+    it('styles presentation subsections, 16:9 background previews and consistent color picker rows', () => {
+        const presentation_css = compile_scss('src/sass/components/_presentation-options.scss');
+        expect(presentation_css).toMatch(/\.presentation-options-subsection\s*\{[^}]*border:\s*1px solid/);
+        expect(presentation_css).toMatch(/\.presentation-background-image-preview\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9/);
+        expect(presentation_css).toMatch(/\.presentation-inline-field\s*\{[^}]*flex-direction:\s*row/);
+        expect(presentation_css).toMatch(/\.presentation-inline-label\s*\{[^}]*font-family:\s*var\(--app-font-display\)/);
+        expect(presentation_css).toMatch(/\.presentation-max-lines-select select\s*\{[^}]*outline:\s*none/);
+        expect(presentation_css).toMatch(/\.presentation-preview \.presentation-preview-screen\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9[^}]*border-radius:\s*0/);
+        expect(presentation_css).toMatch(/\.presentation-background-image-preview \.presentation-background-image-clear\s*\{[^}]*position:\s*absolute/);
+        expect(presentation_css).toMatch(/\.presentation-background-image-preview \.presentation-background-image-update\s*\{[^}]*position:\s*absolute/);
+
+        const chord_css = compile_scss('src/sass/components/_chord.scss');
+        expect(chord_css).toMatch(
+            /\.chord-color-picker \.view-options-color-row\s*\{[^}]*border-radius:\s*12px[^}]*background-color:\s*var\(--mui-palette-background-grey\)/,
+        );
+        expect(chord_css).toMatch(/\.chord-color-picker \.view-options-color-row\s*\{[^}]*font-family:\s*var\(--app-font-display\)/);
+        expect(chord_css).toMatch(/\.chord-color-custom-swatch\s*\{[^}]*background-image:\s*conic-gradient/);
+    });
+
     it('keeps the right song details panel inside the viewport', () => {
         const css = compile_scss('src/sass/index.scss');
         const rule = css.match(/\.song-display \.song-and-details > #song-right\s*\{[^}]*\}/)?.[0] ?? '';

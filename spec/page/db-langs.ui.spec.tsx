@@ -13,20 +13,27 @@ let DialogDbLangs: typeof import('../../src/page/db-langs').DialogDbLangs;
 let PageDbLangs: typeof import('../../src/page/db-langs').PageDbLangs;
 
 const defaultLangs = [
-    { code: 'en', position: 'top', selected: true, count: 100, unidecoded: 'english' },
-    { code: 'fr', position: 'bottom', selected: false, count: 50, unidecoded: 'french' },
+    { code: 'en', position: 'top', selected: true, count: 100, quality_mp3_count: 12, unidecoded: 'english' },
+    { code: 'fr', position: 'bottom', selected: false, count: 50, quality_mp3_count: 5, unidecoded: 'french' },
 ];
+let playerMode = false;
 
 describe('DialogDbLangs', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
+        playerMode = false;
 
         mockGetDbLangs = vi.fn().mockResolvedValue(defaultLangs);
         refreshLanguagesMock = vi.fn().mockResolvedValue(undefined);
         populateDbMock = vi.fn().mockResolvedValue(undefined);
 
         vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('../../src/app-mode', () => ({
+            useIsPlayerMode: () => playerMode,
+            useAppMode: () => (playerMode ? 'player' : 'worship'),
+            getAppMode: () => (playerMode ? 'player' : 'worship'),
+        }));
         vi.doMock('../../src/use-dialog', createUseDialogMock);
         vi.doMock('../../src/db-language-utils', () => ({
             getDbLangs: mockGetDbLangs,
@@ -61,9 +68,21 @@ describe('DialogDbLangs', () => {
         expect(document.querySelector('.MuiDialogContent-root')).toHaveClass('dialog-input-content');
         expect(await screen.findByText('en')).toBeInTheDocument();
         expect(screen.getByText('fr')).toBeInTheDocument();
+        expect(screen.getByText('100')).toBeInTheDocument();
+        expect(screen.getByText('50')).toBeInTheDocument();
         expect(screen.getByLabelText('Filter')).toBeInTheDocument();
         expect(mockGetDbLangs).toHaveBeenCalledWith(expect.objectContaining({ ui_lang: 'en' }));
         expect(screen.queryByText('Please select one or more song databases that you wish to download')).not.toBeInTheDocument();
+    });
+
+    it('shows quality MP3 counts in Player mode', async () => {
+        playerMode = true;
+        renderWithRouter(<DialogDbLangs />);
+
+        await screen.findByText('en');
+        expect(screen.getByText('12')).toBeInTheDocument();
+        expect(screen.getByText('5')).toBeInTheDocument();
+        expect(screen.queryByText('100')).toBeNull();
     });
 
     it('shows an error and retries when language loading resolves empty', async () => {

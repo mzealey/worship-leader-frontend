@@ -71,11 +71,23 @@ describe('ChordColorPicker', () => {
         renderWithProviders(<ChordColorPicker color="#FF0000" onChange={onChange} />);
 
         await user.click(screen.getByRole('button', { name: 'Chord colour' }));
+        const grid = screen.getByRole('group', { name: 'Chord colour' });
+        expect(grid.children).toHaveLength(36);
+        expect(grid.lastElementChild).toHaveClass('chord-color-custom-swatch');
+        expect(screen.queryByTestId('color-swatch-993366')).toBeNull();
         const input = screen.getByLabelText('Custom colour') as HTMLInputElement;
         expect(input).toHaveValue('#ff0000');
 
         fireEvent.input(input, { target: { value: '#123456' } });
         expect(onChange).toHaveBeenCalledWith('#123456');
+    });
+
+    it('marks the custom swatch when the current colour is not in the palette', async () => {
+        const user = userEvent.setup();
+        renderWithProviders(<ChordColorPicker color="#123456" onChange={vi.fn()} />);
+
+        await user.click(screen.getByRole('button', { name: 'Chord colour' }));
+        expect(screen.getByLabelText('Custom colour').closest('label')).toHaveClass('selected');
     });
 
     it('falls back to a valid colour value for the custom picker when the stored colour is invalid', async () => {

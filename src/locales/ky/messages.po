@@ -425,6 +425,10 @@ msgstr "Күү жөндөгүчтү тындырып туруу"
 msgid "Index"
 msgstr "Индекс"
 
+#: src/component/presentation-options.tsx
+msgid "Update"
+msgstr "Жаңыртуу"
+
 #: src/component/song-view-options.tsx
 msgid "Simplify chords"
 msgstr "Аккорддорду жөнөкөйлөтүү"
@@ -899,6 +903,10 @@ msgstr "Аккорддор кошулсунбу?"
 msgid "Song Database"
 msgstr "Ырлардын базасы"
 
+#: src/component/presentation-options.tsx
+msgid "Show verses on separate slides"
+msgstr "Куплеттерди өзүнчө слайддарда көрсөтүү"
+
 #: src/i18n/messages.ts
 msgid "Chorus"
 msgstr "Кайырма"
@@ -1108,10 +1116,6 @@ msgstr "Видеолор"
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ыр базалары жүктөлүп, орнотулду."
 
-#: src/component/presentation-options.tsx
-msgid "Choose image"
-msgstr "Сүрөт танда"
-
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
 msgstr "Капталдагы панелди жашыруу"
@@ -1160,10 +1164,6 @@ msgstr "Жыйнактарды жана тандалмаларды импорт�
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
-
-#: src/component/presentation-options.tsx
-msgid "Show verses separately"
-msgstr "Куплеттерди өзүнчө көрсөтүү"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"

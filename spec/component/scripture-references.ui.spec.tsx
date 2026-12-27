@@ -36,7 +36,7 @@ describe('ScriptureReferences', () => {
         expect(links[0]).toHaveAttribute('rel', 'noopener noreferrer');
         expect(links[1]).toHaveTextContent('Psalm 23');
         expect(screen.getByText(';')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Bible version' })).toHaveTextContent('NIV');
+        expect(screen.queryByRole('button', { name: 'Bible version' })).toBeNull();
     });
 
     it('falls back to plain text when there are no references', () => {
@@ -71,18 +71,18 @@ describe('ScriptureReferences', () => {
         expect(await screen.findByText('No results found')).toBeInTheDocument();
     });
 
-    it('groups versions by language and only renders the expanded language', async () => {
+    it('groups versions alphabetically by language with all languages collapsed by default', async () => {
         render(<BibleVersionPicker />);
         fireEvent.click(screen.getByRole('button', { name: 'Bible version' }));
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
 
-        // The current version (English) starts expanded, but Spanish versions are collapsed.
-        expect(screen.getByText('King James Version (KJV)')).toBeInTheDocument();
+        const group_buttons = screen.getAllByRole('button', { expanded: false });
+        expect(group_buttons[0]).toHaveAccessibleName(/^Albanian \(\d+\)$/);
+        expect(group_buttons.every((button) => button.getAttribute('aria-expanded') === 'false')).toBe(true);
+        expect(screen.queryByText('King James Version (KJV)')).toBeNull();
         expect(screen.queryByText('Nueva Versión Internacional (NVI)')).toBeNull();
-        const spanish = screen.getByRole('button', { name: /^Spanish \(\d+\)$/ });
-        expect(spanish).toHaveAttribute('aria-expanded', 'false');
-        expect(screen.getByRole('button', { name: /^English \(\d+\)$/ })).toHaveAttribute('aria-expanded', 'true');
 
+        const spanish = screen.getByRole('button', { name: /^Spanish \(\d+\)$/ });
         fireEvent.click(spanish);
         expect(spanish).toHaveAttribute('aria-expanded', 'true');
         expect(screen.getByText('Nueva Versión Internacional (NVI)')).toBeInTheDocument();
@@ -108,14 +108,16 @@ describe('ScriptureReferences', () => {
         expect(screen.getByText('Korean Living Bible (KLB)')).toBeInTheDocument();
     });
 
-    it('expands the language of the remembered version', async () => {
+    it('keeps languages collapsed by default even for the remembered version', async () => {
         bibleVersion = 'NVI';
         render(<BibleVersionPicker />);
         fireEvent.click(screen.getByRole('button', { name: 'Bible version' }));
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
 
-        expect(screen.getByRole('button', { name: /^Spanish \(\d+\)$/ })).toHaveAttribute('aria-expanded', 'true');
+        const spanish = screen.getByRole('button', { name: /^Spanish \(\d+\)$/ });
+        expect(spanish).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.queryByText('Nueva Versión Internacional (NVI)')).toBeNull();
+        fireEvent.click(spanish);
         expect(screen.getByText('Nueva Versión Internacional (NVI)')).toBeInTheDocument();
-        expect(screen.queryByText('King James Version (KJV)')).toBeNull();
     });
 });
