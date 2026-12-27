@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Megjelenítési beállítások bezárása"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Következő szakasz"
 
@@ -298,10 +297,15 @@ msgstr "Nyomtatás"
 msgid "Text colour"
 msgstr "Szövegszín"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Nem sikerült betölteni a képet"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Hozzáadás Set-hez"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Capo és hangnem megjelenítése"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Automatikus görgetés"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Vetítés"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Előző szakasz"
 
@@ -582,6 +586,10 @@ msgstr "Szakaszcímek megjelenítése"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Háttér"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Másolás"
@@ -589,6 +597,10 @@ msgstr "Másolás"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "A hangnemek jegyzékének megjelenítése"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Kép"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Kezdőlap"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Alkalmazás adatai"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Automatikus továbblépés időköze"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Akkord betűméret csökkentése"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Háttérszín"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Szín"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Egy dal a Worship Leader alkalmazásból"
 msgid "No limit"
 msgstr "Korlátlan"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Automatikus továbblépés"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Importálj egy fájlt, vagy húzz ide egyet. A meglévő Set-ek és kedvencek megmaradnak; az azonos ID-vel rendelkező Set-ek frissülnek, ha az importált példány újabb."
@@ -1099,6 +1107,10 @@ msgstr "Videók"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "A kiválasztott daladatbázisok letöltése és telepítése sikeres volt."
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Kép kiválasztása"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Versszakok külön megjelenítése"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Eltávolítás"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Válassz nyelvet a dalokhoz"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Részletek"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Dal vezérlői"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

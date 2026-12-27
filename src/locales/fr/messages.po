@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Fermer les options d'affichage"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Section suivante"
 
@@ -298,10 +297,15 @@ msgstr "Imprimer"
 msgid "Text colour"
 msgstr "Couleur du texte"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Impossible de charger l'image"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Ajouter à la sélection"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Inclure le capo et la tonalité"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Défilement automatique"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Présentation"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Section précédente"
 
@@ -582,6 +586,10 @@ msgstr "Afficher les titres des sections"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Arrière-plan"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Copier"
@@ -589,6 +597,10 @@ msgstr "Copier"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Inclure l'index des tonalités des chants"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Image"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Accueil"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informations sur l'application"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Intervalle d'avance automatique"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Diminuer la taille de police des accords"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Couleur d'arrière-plan"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Couleur"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Un chant de Worship Leader"
 msgid "No limit"
 msgstr "Sans limite"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Avance automatique"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Importez un fichier ou glissez-déposez-le. Les sélections et favoris existants sont conservés ; les sélections ayant le même identifiant sont mises à jour si la copie importée est plus récente."
@@ -1099,6 +1107,10 @@ msgstr "Vidéos"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Les bases de données de chants ont été téléchargées et installées avec succès"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Choisir une image"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Afficher les couplets séparément"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Supprimer"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Sélectionnez les langues des chants"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Détails"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Contrôles de la chanson"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

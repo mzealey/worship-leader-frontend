@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Гьорюнтю сеченеклерини капат"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Сонраки болюм"
 
@@ -298,10 +297,15 @@ msgstr "Яздър"
 msgid "Text colour"
 msgstr "Метин ренги"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Көрсил жүкленмеди"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Листейе Екле"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Фаджебоок"
 msgid "Include Capo and Key"
 msgstr "Капо ве тон дахил ет"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автоматик кайдырма"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Сунум"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "ЬОнджеки болюм"
 
@@ -582,6 +586,10 @@ msgstr "Бөлюм башлыкларыны гөстер"
 msgid "Mi"
 msgstr "Ми"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Арка план"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Күчереп алу"
@@ -589,6 +597,10 @@ msgstr "Күчереп алу"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Илахи Тонларъ Дизини Дахил Ет"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Көрсил"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Ана саифа"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Уйгулама Билгиси"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Автоматик илерлеў аралығы"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Акор язъ бойутуну кючюлт"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Арка план ренги"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Ренк"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Тапънма ЬОндеринден бир илахи"
 msgid "No limit"
 msgstr "Сыныр йок"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Автоматик илерле"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Бир досяйъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ID'йе сахип листелер, импорт едилен копя даха йенисе гюнджелленир."
@@ -1099,6 +1107,10 @@ msgstr "Видеолар"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Илахи веритабанларънъз башаръйла индирилди ве курулду."
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Көрсил сеч"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "ВК"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Къыталары айры гьостер"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Калдыр"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Илахи Диллерини Сечиниз"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Детайлар"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Йыр контроллери"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

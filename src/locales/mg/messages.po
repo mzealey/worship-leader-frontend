@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Akatona ny safidin'ny jerena"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Fizarana manaraka"
 
@@ -298,10 +297,15 @@ msgstr "Pirinty"
 msgid "Text colour"
 msgstr "Lokon'ny lahatsoratra"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Tsy afaka nampiditra ny sary"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Ampiana amin'ny andiany"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Ampidiro ao ny Capo sy ny tonony"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Fihodin' ny tenany"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Fampisehoana"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Fizarana teo aloha"
 
@@ -582,6 +586,10 @@ msgstr "Asehoy ny lohatenin'ny fizarana"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Fiavana"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Adikao"
@@ -589,6 +597,10 @@ msgstr "Adikao"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ampidiro ao ny lisitry ny tonon'ny hira"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Sary"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Fandraisana"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Fampahalalana momba ny app"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Elanelan'ny fandrosoana ho azy"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Ahena ny haben'ny soratr'akora"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Lokon'ny ambadika"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Loko"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Hira avy ao amin'ny Mpitarika Fiderana"
 msgid "No limit"
 msgstr "Tsy misy fetra"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Fandrosoana ho azy"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Ampidiro na tarito ary ario eto ny rakitra. Tsy hamafana ny andiany sy ankafizina efa misy; havaozina ireo andiany mitovy ID raha vaovao kokoa ny kopia nafindrana."
@@ -1099,6 +1107,10 @@ msgstr "Horonantsary"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Voampidina sy napetraka soa aman-tsara ny angona hiranao"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Misafidiana sary"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Aseho mitokana ny andininy"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Esorina"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Safidio ny fiteny ampiasain'ny hira"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Antsipiriany"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Fifehezana ny hira"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

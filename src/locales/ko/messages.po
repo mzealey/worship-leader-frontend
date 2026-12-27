@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "보기 옵션 닫기"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "다음 섹션"
 
@@ -298,10 +297,15 @@ msgstr "인쇄"
 msgid "Text colour"
 msgstr "텍스트 색상"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "이미지를 불러올 수 없습니다"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "세트에 추가"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "카포와 조 포함"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "자동 스크롤"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "프레젠테이션"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "이전 섹션"
 
@@ -582,6 +586,10 @@ msgstr "섹션 제목 표시"
 msgid "Mi"
 msgstr "미"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "배경"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "복사"
@@ -589,6 +597,10 @@ msgstr "복사"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "곡의 조 색인 포함"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "이미지"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "홈"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "앱 정보"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "자동 진행 간격"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "코드 글꼴 크기 줄이기"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "배경 색상"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "색상"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Worship Leader의 찬양"
 msgid "No limit"
 msgstr "제한 없음"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "자동 진행"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "파일을 가져오거나 끌어다 놓으세요. 기존 세트와 즐겨찾기는 유지되며, 가져온 사본이 더 최신인 경우 같은 ID의 세트가 업데이트됩니다."
@@ -1099,6 +1107,10 @@ msgstr "영상"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "찬양 데이터베이스를 성공적으로 다운로드하고 설치했습니다"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "이미지 선택"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "절을 따로 표시"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "제거"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "찬양 언어 선택"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "상세 정보"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "노래 컨트롤"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

@@ -193,6 +193,40 @@
     }
 }
 
+.presentation-background-image-field {
+    position: relative;
+}
+
+.presentation-background-image-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.presentation-background-image-choose {
+    position: relative;
+    overflow: hidden;
+}
+
+.presentation-background-image-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.presentation-background-image-preview {
+    display: block;
+    max-width: 100%;
+    max-height: 96px;
+    border-radius: 10px;
+    border: 1px solid var(--mui-palette-border-main);
+    object-fit: cover;
+}
+
 .presentation-options-dialog-content {
     padding-top: 8px;
 }

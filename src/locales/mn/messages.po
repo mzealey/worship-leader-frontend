@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Харагдах сонголтыг хаах"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Дараагийн хэсэг"
 
@@ -298,10 +297,15 @@ msgstr "Хэвлэх"
 msgid "Text colour"
 msgstr "Текстийн өнгө"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Зургийг ачаалж чадсангүй"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Багцад нэмэх"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Фэйсбүүк"
 msgid "Include Capo and Key"
 msgstr "Капо болон тональ оруулах"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автомат зөөлт"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Үзүүлэх"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Өмнөх хэсэг"
 
@@ -582,6 +586,10 @@ msgstr "Хэсгийн гарчгийг харуулах"
 msgid "Mi"
 msgstr "Ми"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Арын дэвсгэр"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Хуулах"
@@ -589,6 +597,10 @@ msgstr "Хуулах"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Дууны тональ жагсаалт оруулах"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Зураг"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Нүүр хуудас"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Аппын мэдээлэл"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Автомат шилжилтийн интервал"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Аккордын фонтын хэмжээг багасгах"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Арын өнгө"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Өнгө"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Worship Leader-ийн дуу"
 msgid "No limit"
 msgstr "Хязгааргүй"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Автомат дараагийн"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Файлыг импортлох эсвэл чирж тавина уу. Одоо байгаа багц болон дуртай дуунууд хадгалагдана; ижил ID-тай багцууд нь импортолсон хуулбар нь илүү шинэ байвал шинэчлэгдэнэ."
@@ -1099,6 +1107,10 @@ msgstr "Видео"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Дууны санг амжилттай татаж суулгалаа"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Зураг сонгох"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Шүлгийг тусад нь харуулах"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Хасах"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Дууны хэл сонгох"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Дэлгэрэнгүй"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Дууны удирдлага"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

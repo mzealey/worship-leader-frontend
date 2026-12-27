@@ -14,6 +14,7 @@ export function createSettingsStoreMock(overrides: Record<string, unknown> = {})
         'observe-copyright': true,
         'presentation-background-color': '#000000',
         'presentation-background-image': '',
+        'presentation-background-type': 'color',
         'presentation-background-image-brightness': 0,
         'presentation-background-image-blur': 0,
         'presentation-chord-color': '#C0C0C0',

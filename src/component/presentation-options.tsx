@@ -1,9 +1,12 @@
 import { t } from '@lingui/core/macro';
-import { Button, FormControlLabel, NativeSelect, Slider, Switch, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Button, FormControlLabel, NativeSelect, Slider, Switch, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { useRef } from 'react';
+import { read_background_image_file } from '../background-image';
 import { get_presentation, useCast } from '../dual-present';
-import { useSetting, type Settings } from '../settings-store';
+import { resetSettings, useSetting, type Settings } from '../settings-store';
 import { ChordColorPicker } from './chord-color-picker';
 import * as Icon from './icons';
+import { send_ui_notification } from './notify';
 import { PresentationPreview } from './presentation-preview';
 
 const PresentationOptionSwitch = ({ setting, label }: { setting: keyof Settings; label: string }) => {
@@ -65,6 +68,7 @@ export function PresentationOptions() {
     const [presentationBackgroundImage, setPresentationBackgroundImage] = useSetting('presentation-background-image');
     const [presentationBackgroundImageBrightness, setPresentationBackgroundImageBrightness] = useSetting('presentation-background-image-brightness');
     const [presentationBackgroundImageBlur, setPresentationBackgroundImageBlur] = useSetting('presentation-background-image-blur');
+    const [presentationBackgroundType, setPresentationBackgroundType] = useSetting('presentation-background-type');
     const [presentationMaxLines, setPresentationMaxLines] = useSetting('presentation-max-lines');
     const [presentationTextColor, setPresentationTextColor] = useSetting('presentation-text-color');
     const [presentationTextShadow, setPresentationTextShadow] = useSetting('presentation-text-shadow');
@@ -74,10 +78,48 @@ export function PresentationOptions() {
     const brightness = Number.isFinite(presentationBackgroundImageBrightness) ? presentationBackgroundImageBrightness : 0;
     const blur = Number.isFinite(presentationBackgroundImageBlur) ? presentationBackgroundImageBlur : 0;
     const text_shadow = Number.isFinite(presentationTextShadow) ? presentationTextShadow : 0;
+    const file_input_ref = useRef<HTMLInputElement>(null);
+    const background_type = presentationBackgroundType === 'image' ? 'image' : 'color';
+    const background_image = typeof presentationBackgroundImage === 'string' ? presentationBackgroundImage : '';
+    const has_background_image = background_type === 'image' && background_image.trim().length > 0;
+
+    const handle_background_image_change = async (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (!file) return;
+        try {
+            const data_url = await read_background_image_file(file);
+            setPresentationBackgroundImage(data_url);
+        } catch {
+            send_ui_notification({ message: t`Could not load image` });
+        }
+    };
+
+    const resetPresentationOptions = () => {
+        resetSettings([
+            'presentation-chord-color',
+            'presentation-background-color',
+            'presentation-background-type',
+            'presentation-background-image',
+            'presentation-background-image-brightness',
+            'presentation-background-image-blur',
+            'presentation-max-lines',
+            'presentation-position',
+            'presentation-show-part-title',
+            'presentation-text-color',
+            'presentation-text-shadow',
+            'show-chords-in-presentation',
+            'show-verses-separately',
+        ]);
+    };
 
     return (
         <div className="presentation-options-content">
             <div className="settings-list">
+                <div className="settings-field">
+                    <ChordColorPicker color={presentationTextColor} onChange={setPresentationTextColor} label={t`Text colour`} />
+                </div>
+                <PresentationSlider label={t`Text shadow`} value={text_shadow} min={0} max={10} step={1} suffix="px" onChange={setPresentationTextShadow} />
                 <PresentationOptionSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
                 {showChordsInPresentation ? (
                     <div className="settings-field">
@@ -102,33 +144,90 @@ export function PresentationOptions() {
                     </NativeSelect>
                 </div>
                 <div className="settings-field">
-                    <ChordColorPicker color={presentationBackgroundColor} onChange={setPresentationBackgroundColor} label={t`Background colour`} />
-                </div>
-                <div className="settings-field">
-                    <TextField
-                        label={t`Background image`}
-                        value={typeof presentationBackgroundImage === 'string' ? presentationBackgroundImage : ''}
-                        onChange={(e) => setPresentationBackgroundImage(e.target.value)}
-                        placeholder="https://..."
+                    <span className="settings-field-label">{t`Background`}</span>
+                    <ToggleButtonGroup
+                        exclusive
                         size="small"
-                        fullWidth
-                        className="presentation-image-field"
-                    />
+                        value={background_type}
+                        onChange={(_e, value) => {
+                            if (value === 'color' || value === 'image') setPresentationBackgroundType(value);
+                        }}
+                        className="settings-control"
+                        aria-label={t`Background`}
+                    >
+                        <ToggleButton value="color">
+                            <Icon.Palette fontSize="small" />
+                            {t`Colour`}
+                        </ToggleButton>
+                        <ToggleButton value="image">
+                            <Icon.Image fontSize="small" />
+                            {t`Image`}
+                        </ToggleButton>
+                    </ToggleButtonGroup>
                 </div>
-                <PresentationSlider
-                    label={t`Image brightness`}
-                    value={brightness}
-                    min={-50}
-                    max={50}
-                    step={5}
-                    suffix="%"
-                    onChange={setPresentationBackgroundImageBrightness}
-                />
-                <PresentationSlider label={t`Image blur`} value={blur} min={0} max={20} step={1} suffix="px" onChange={setPresentationBackgroundImageBlur} />
-                <div className="settings-field">
-                    <ChordColorPicker color={presentationTextColor} onChange={setPresentationTextColor} label={t`Text colour`} />
-                </div>
-                <PresentationSlider label={t`Text shadow`} value={text_shadow} min={0} max={10} step={1} suffix="px" onChange={setPresentationTextShadow} />
+                {background_type === 'color' ? (
+                    <div className="settings-field">
+                        <ChordColorPicker color={presentationBackgroundColor} onChange={setPresentationBackgroundColor} label={t`Background colour`} />
+                    </div>
+                ) : (
+                    <>
+                        <div className="settings-field presentation-background-image-field">
+                            <div className="presentation-background-image-actions">
+                                <Button
+                                    variant="outlined"
+                                    size="small"
+                                    startIcon={<Icon.Upload />}
+                                    className="presentation-background-image-choose"
+                                    onClick={() => file_input_ref.current?.click()}
+                                >
+                                    {t`Choose image`}
+                                </Button>
+                                <input
+                                    ref={file_input_ref}
+                                    type="file"
+                                    accept="image/*"
+                                    className="presentation-background-image-input"
+                                    aria-label={t`Background image`}
+                                    onChange={handle_background_image_change}
+                                />
+                                {has_background_image ? (
+                                    <Button
+                                        variant="outlined"
+                                        size="small"
+                                        color="secondary"
+                                        startIcon={<Icon.Delete />}
+                                        onClick={() => setPresentationBackgroundImage('')}
+                                    >
+                                        {t`Remove`}
+                                    </Button>
+                                ) : null}
+                            </div>
+                            {has_background_image ? <img src={background_image} alt="" className="presentation-background-image-preview" /> : null}
+                        </div>
+                        {has_background_image ? (
+                            <>
+                                <PresentationSlider
+                                    label={t`Image brightness`}
+                                    value={brightness}
+                                    min={-50}
+                                    max={50}
+                                    step={5}
+                                    suffix="%"
+                                    onChange={setPresentationBackgroundImageBrightness}
+                                />
+                                <PresentationSlider
+                                    label={t`Image blur`}
+                                    value={blur}
+                                    min={0}
+                                    max={20}
+                                    step={1}
+                                    suffix="px"
+                                    onChange={setPresentationBackgroundImageBlur}
+                                />
+                            </>
+                        ) : null}
+                    </>
+                )}
                 <div className="settings-field">
                     <span className="settings-field-label">{t`Position`}</span>
                     <ToggleButtonGroup
@@ -152,6 +251,9 @@ export function PresentationOptions() {
                     </ToggleButtonGroup>
                 </div>
             </div>
+            <Button variant="outlined" color="primary" fullWidth startIcon={<Icon.ReloadSong />} onClick={resetPresentationOptions}>
+                {t`Reset to defaults`}
+            </Button>
             {show_cast_scan ? (
                 <Button
                     color="primary"

@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Zavřít možnosti zobrazení"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Další část"
 
@@ -298,10 +297,15 @@ msgstr "Tisknout"
 msgid "Text colour"
 msgstr "Barva textu"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Obrázek se nepodařilo načíst"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Přidat do sestavy"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Zahrnout kapodaster a tóninu"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Automatické rolování"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Prezentace"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Předchozí část"
 
@@ -582,6 +586,10 @@ msgstr "Zobrazit nadpisy částí"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Pozadí"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Kopírovat"
@@ -589,6 +597,10 @@ msgstr "Kopírovat"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Zahrnout rejstřík tónin písní"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Obrázek"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Domů"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informace o aplikaci"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Interval automatického posunu"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Zmenšit velikost písma akordů"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Barva pozadí"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Barva"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Píseň z aplikace Worship Leader"
 msgid "No limit"
 msgstr "Bez limitu"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Automatický posun"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Importujte soubor nebo ho sem přetáhněte. Stávající sestavy a oblíbené zůstanou zachovány; sestavy se stejným ID se aktualizují, pokud je importovaná kopie novější."
@@ -1099,6 +1107,10 @@ msgstr "Videa"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Vaše databáze písní byly úspěšně staženy a nainstalovány."
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Vybrat obrázek"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Zobrazit sloky odděleně"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Odebrat"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Vyberte jazyky písní"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Podrobnosti"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Ovládání skladby"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

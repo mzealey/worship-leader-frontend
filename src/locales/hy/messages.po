@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Փակել դիտման ընտրանքները"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Հաջորդ հատված"
 
@@ -298,10 +297,15 @@ msgstr "Տպել"
 msgid "Text colour"
 msgstr "Տեքստի գույնը"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Չհաջողվեց նկարը բեռնել"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Ավելացնել ցանկում"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Ներառել կապոդաստրը և տոնայնությունը"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Ինքնաշարժ ոլորում"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Ներկայացում"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Նախորդ հատված"
 
@@ -582,6 +586,10 @@ msgstr "Ցուցադրել բաժինների վերնագրերը"
 msgid "Mi"
 msgstr "Մի"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Ֆոն"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Պատճենել"
@@ -589,6 +597,10 @@ msgstr "Պատճենել"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ներառել երգերի տոնայնությունների ցանկը"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Նկար"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Գլխավոր"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Հավելվածի մասին"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Ինքնաշարժ անցման միջակայք"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Փոքրացնել ակորդների տառաչափը"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Ֆոնի գույնը"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Գույն"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Երգ Worship Leader-ից"
 msgid "No limit"
 msgstr "Առանց սահմանի"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Ինքնաշարժ անցում"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Ներմուծեք ֆայլ կամ քաշեք և գցեք այն։ Առկա ցանկերը և ընտրյալները պահպանվում են։ Նույն ID ունեցող ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
@@ -1099,6 +1107,10 @@ msgstr "Տեսանյութեր"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ձեր երգերի տվյալների բազաները հաջողությամբ ներբեռնվեցին և տեղադրվեցին"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Ընտրել նկար"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Ցուցադրել տները առանձին"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Հեռացնել"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Ընտրել երգերի լեզուները"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Մանրամասներ"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Երգի կառավարում"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

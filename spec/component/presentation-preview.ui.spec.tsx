@@ -41,6 +41,7 @@ describe('PresentationPreview', () => {
             'presentation-chord-color': '#C0C0C0',
             'presentation-background-color': '#000000',
             'presentation-background-image': '',
+            'presentation-background-type': 'color',
             'presentation-background-image-brightness': 0,
             'presentation-background-image-blur': 0,
             'presentation-max-lines': 0,
@@ -179,6 +180,7 @@ describe('PresentationPreview', () => {
     });
 
     it('applies background image, brightness, blur and text shadow styles', () => {
+        settings['presentation-background-type'] = 'image';
         settings['presentation-background-image'] = 'https://example.com/bg.jpg';
         settings['presentation-background-image-brightness'] = 25;
         settings['presentation-background-image-blur'] = 4;
@@ -191,5 +193,14 @@ describe('PresentationPreview', () => {
         expect(preview_screen.style.getPropertyValue('--presentation-background-image-blur')).toBe('4px');
         expect(preview_screen.style.getPropertyValue('--presentation-text-shadow')).toContain('3px');
         expect(preview_screen.querySelector('.presentation-background')).toBeInTheDocument();
+    });
+
+    it('does not apply a stored background image when colour background is selected', () => {
+        settings['presentation-background-type'] = 'color';
+        settings['presentation-background-image'] = 'https://example.com/bg.jpg';
+        renderWithProviders(<PresentationPreview />);
+
+        const preview_screen = screen.getByTestId('presentation-preview-screen');
+        expect(preview_screen.style.getPropertyValue('--presentation-background-image')).toBe('none');
     });
 });

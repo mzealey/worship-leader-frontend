@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Görüntü seçeneklerini kapat"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Sonraki bölüm"
 
@@ -298,10 +297,15 @@ msgstr "Yazdır"
 msgid "Text colour"
 msgstr "Metin rengi"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Görsel yüklenemedi"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Listeye Ekle"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo ve Ton bilgisini dahil et"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Otomatik kaydırma"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Sunum"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Önceki bölüm"
 
@@ -582,6 +586,10 @@ msgstr "Bölüm başlıklarını göster"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Arka plan"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Kopyala"
@@ -589,6 +597,10 @@ msgstr "Kopyala"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "İlahi Tonları Dizini Dahil Et"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Görsel"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Ana sayfa"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Uygulama bilgileri"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Otomatik ilerleme aralığı"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Akor yazı boyutunu küçült"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Arka plan rengi"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Renk"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Tapınma Önderinden bir ilahi"
 msgid "No limit"
 msgstr "Sınır yok"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Otomatik ilerle"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Bir dosyayı içe aktarın ya da sürükleyip bırakın. Mevcut listeler ve favori ilahiler korunur; aynı ID'ye sahip listeler, içe aktarılan kopya daha yeniyse güncellenir."
@@ -1099,6 +1107,10 @@ msgstr "Videolar"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "İlahi veritabanlarınız başarıyla indirildi ve kuruldu"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Görsel seç"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Kıtaları ayrı göster"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Kaldır"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "İlahi Dillerini Seçin"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Ayrıntılar"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Şarkı kontrolleri"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

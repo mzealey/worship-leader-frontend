@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Көрүү параметрлерин жабуу"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Кийинки бөлүм"
 
@@ -298,10 +297,15 @@ msgstr "Басып чыгаруу"
 msgid "Text colour"
 msgstr "Тексттин түсү"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Сүрөт жүктөлбөдү"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Жыйнакка кошуу"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Каподастр менен тоналдуулукту кошуу"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автоматтык жылдыруу"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Көрсөтүү"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Мурунку бөлүм"
 
@@ -582,6 +586,10 @@ msgstr "Бөлүм аталыштарын көрсөтүү"
 msgid "Mi"
 msgstr "Ми"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Фон"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Көчүрүү"
@@ -589,6 +597,10 @@ msgstr "Көчүрүү"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ыр тоналдуулуктарынын индексин кошуу"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Сүрөт"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Башкы бет"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Колдонмо жөнүндө маалымат"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Автоматтык өтүү аралыгы"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Аккорд шрифтинин өлчөмүн кичирейтүү"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Фондун түсү"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Түс"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Табынуу лидеринен ыр"
 msgid "No limit"
 msgstr "Чек жок"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Автоматтык кийинки"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Файлды импорттоңуз же сүрүп таштаңыз. Жыйнактар жана тандалмалар сакталат; эгер импорттолгон көчүрмө жаңыраак болсо, IDси бирдей жыйнактар жаңыланат."
@@ -1099,6 +1107,10 @@ msgstr "Видеолор"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ыр базалары жүктөлүп, орнотулду."
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Сүрөт танда"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Куплеттерди өзүнчө көрсөтүү"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Өчүрүү"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Ыр тилдерин тандаңыз"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Чоо-жайы"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Ыр башкаруу элементтери"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

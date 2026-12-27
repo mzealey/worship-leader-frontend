@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ بْگِرَه"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "بِشا پِشڤَه"
 
@@ -298,10 +297,15 @@ msgstr "چاپكْرْن"
 msgid "Text colour"
 msgstr "رەنگێ نڤیسێ"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "وێنە نەهات بارکرن"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "لْه كومِه زِدَه بْكَه"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "فەیسبووک"
 msgid "Include Capo and Key"
 msgstr "كاپو أوو كَيِه زِدَه بْكَه"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "سكرۆللینگ ب خودبەر"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "پِشكِشكْرْن"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "بِشا پاشڤَه"
 
@@ -582,6 +586,10 @@ msgstr "سەرناڤێن بەشان نیشان بدە"
 msgid "Mi"
 msgstr "ميه"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "پاشبنگەه"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "کۆپیا بکە"
@@ -589,6 +597,10 @@ msgstr "کۆپیا بکە"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "نْمینوكا كَیِن لاڤْژان زِدَه بْكَه"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "وێنە"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "دَستپێك"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "آگهیێن آپپ"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "ناڤبەرا پێشڤەچوونا ب خودبەر"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "قَبارَیا تیپِن كوردان كێم بْكَه"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "رەنگێ پاشا"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "ڕەنگ"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "لاڤْژَكِه ژْه رِڤَبَرا پَرَستْنِه"
 msgid "No limit"
 msgstr "بێ سنۆر"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "پێشڤەچوونا ب خودبەر"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "دوسیَه‌یِهك ئیمپۆرت بْكَه یان بْكیشینَه أوو بَرْدَه. كومان أوو بْژارَیێن هَیِه دْمێنِن؛ كومانێن هَمان ئایدی، گَر كوپیا ئیمپۆرت‌كْری نووژَنتر بْبِت، سَروَخت دْبْن."
@@ -1099,6 +1107,10 @@ msgstr "ڤیدیو"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "آگاهیدانكِن لاڤْژان تَه سَركَفتي داخْست أوو ساز كْر"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "وێنە هلبژێرە"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "ڤك"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "بِشان جْدا نیشان بكَه"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "ڕاکە"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "زْمانِن لاڤْژان هْلبْژِرَه"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "هوورگيلي"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "كۆنترۆلێن سترانێ"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

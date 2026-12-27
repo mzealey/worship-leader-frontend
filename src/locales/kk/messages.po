@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Көру параметрлерін жабу"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Келесі бөлім"
 
@@ -298,10 +297,15 @@ msgstr "Басып шығару"
 msgid "Text colour"
 msgstr "Мәтін түсі"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Суретті жүктеу мүмкін болмады"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Жинаққа қосу"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Капо мен тональдікті қосу"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автоматты жылжыту"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Көрсетілім"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Алдыңғы бөлім"
 
@@ -582,6 +586,10 @@ msgstr "Бөлім тақырыптарын көрсету"
 msgid "Mi"
 msgstr "ми"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Фон"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Көшіру"
@@ -589,6 +597,10 @@ msgstr "Көшіру"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ән тональдіктерінің көрсеткішін қосу"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Сурет"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Басты бет"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Қосымша туралы ақпарат"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Автоматты ауысу аралығы"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Аккорд қаріп өлшемін кішірейту"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Фон түсі"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Түс"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Мадақтау жетекшісі қосымшасының әні"
 msgid "No limit"
 msgstr "Шектеусіз"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Автоматты келесі"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Файлды импорттаңыз немесе сүйреп тастаңыз. Бар жинақтар мен таңдаулылар сақталады; бірдей ID-мен жинақтар импортталған көшірме жаңарақ болса жаңартылады."
@@ -1099,6 +1107,10 @@ msgstr "Бейне жазбалар"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Әндердің дерекқоры сәтті жүктелді және орнатылды"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Суретті таңдау"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Шумақтарды бөлек көрсету"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Жою"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Ән тілдерін таңдау"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Толығырақ"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Ән басқару элементтері"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

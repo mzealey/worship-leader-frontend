@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Kóru parametrlerin jabý"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Kelesi bólim"
 
@@ -298,10 +297,15 @@ msgstr "Basyp shyǵarý"
 msgid "Text colour"
 msgstr "Mátin túsi"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Swret jüktelw mümkin bolmadı"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Jınaqqa qosý"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Facebook"
 msgid "Include Capo and Key"
 msgstr "Kapo men tonaldyqty qosý"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Avtomattı jıljıtw"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Kórsetilim"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Aldyńǵy bólim"
 
@@ -582,6 +586,10 @@ msgstr "Bólim taqyryptaryn kórsetý"
 msgid "Mi"
 msgstr "mı"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Fon"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Köşirw"
@@ -589,6 +597,10 @@ msgstr "Köşirw"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ánderdiń tonaldyqtarynyń indeksin qosý"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Swret"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Basty bet"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Qosymsha turaly málimet"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Avtomattı awısw aralığı"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Akkord áriptiń ólshemin kishireıtu"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Fon túsi"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Tüs"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 msgid "No limit"
 msgstr "Shektewsiz"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Avtomattı kelesi"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Faıldy importtańyz nemese sürlep tastańyz. Bar jınaqtar men tańdaýlylar saqtalady; ID-leri birdeı jınaqtar, importtalǵan kóshirme jańaraq bolsa jańartylady."
@@ -1099,6 +1107,10 @@ msgstr "Beıne jazba"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ánderdiń derekqory sátti júkteldi jáne ornatyldy"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Swretti tañdaw"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Shumaqtardy bólek kórsetý"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Joyw"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Ánderdiń tilderin tańdaý"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Tolyq aqparat"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Än basqarw elementteri"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

@@ -212,19 +212,32 @@ describe('PageSettings', () => {
     it('renders and updates presentation settings', () => {
         renderWithRouter(<PageSettings />);
 
+        const text_colour = screen.getByRole('button', { name: 'Text colour' });
         const showChords = screen.getByRole('switch', { name: 'Show chords in presentation' });
         const showVerses = screen.getByRole('switch', { name: 'Show verses separately' });
         const showHeadings = screen.getByRole('switch', { name: 'Show section headings' });
+        expect(text_colour).toBeInTheDocument();
+        expect(text_colour.compareDocumentPosition(showChords) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(showChords).toBeInTheDocument();
         expect(showVerses).toBeInTheDocument();
         expect(showHeadings).toBeInTheDocument();
         expect(screen.getByLabelText('Max lines per slide')).toBeInTheDocument();
-        expect(screen.getByLabelText('Background image')).toBeInTheDocument();
-        expect(screen.getByRole('slider', { name: 'Image brightness' })).toBeInTheDocument();
-        expect(screen.getByRole('slider', { name: 'Image blur' })).toBeInTheDocument();
         expect(screen.getByRole('slider', { name: 'Text shadow' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Background colour' })).toBeInTheDocument();
+        expect(screen.queryByLabelText('Background image')).toBeNull();
+        expect(screen.queryByRole('slider', { name: 'Image brightness' })).toBeNull();
+        expect(screen.queryByRole('slider', { name: 'Image blur' })).toBeNull();
         expect(screen.queryByRole('button', { name: 'Presentation chord colour' })).toBeNull();
         expect(screen.getByTestId('presentation-preview')).toBeInTheDocument();
+
+        const background_group = screen.getByRole('group', { name: 'Background' });
+        const colour_button = within(background_group).getByRole('button', { name: 'Colour' });
+        const image_button = within(background_group).getByRole('button', { name: 'Image' });
+        expect(colour_button).toHaveAttribute('aria-pressed', 'true');
+        expect(colour_button.querySelector('svg')).toBeInTheDocument();
+        expect(image_button.querySelector('svg')).toBeInTheDocument();
+        fireEvent.click(image_button);
+        expect(settingsMock.settingSetters['presentation-background-type']).toHaveBeenCalledWith('image');
 
         fireEvent.click(showChords);
         expect(settingsMock.settingSetters['show-chords-in-presentation']).toHaveBeenCalledWith(true);
@@ -238,9 +251,6 @@ describe('PageSettings', () => {
         fireEvent.change(screen.getByLabelText('Max lines per slide'), { target: { value: '4' } });
         expect(settingsMock.settingSetters['presentation-max-lines']).toHaveBeenCalledWith(4);
 
-        fireEvent.input(screen.getByLabelText('Background image'), { target: { value: 'https://example.com/bg.jpg' } });
-        expect(settingsMock.settingSetters['presentation-background-image']).toHaveBeenCalledWith('https://example.com/bg.jpg');
-
         const positionGroup = screen.getByRole('group', { name: 'Position' });
         expect(within(positionGroup).queryByRole('button', { name: 'Bottom' })).toBeNull();
         const middle_button = within(positionGroup).getByRole('button', { name: 'Middle' });
@@ -251,6 +261,55 @@ describe('PageSettings', () => {
         fireEvent.click(top_button);
         expect(settingsMock.settingSetters['presentation-position']).toHaveBeenCalledWith('top');
         expect(screen.getByRole('button', { name: 'Rescan for wireless screens' }).querySelector('svg')).toBeInTheDocument();
+
+        const presentation_section = screen.getByRole('heading', { name: 'Presentation' }).closest('section')!;
+        fireEvent.click(within(presentation_section).getByRole('button', { name: 'Reset to defaults' }));
+        expect(settingsMock.resetSettings).toHaveBeenCalledWith([
+            'presentation-chord-color',
+            'presentation-background-color',
+            'presentation-background-type',
+            'presentation-background-image',
+            'presentation-background-image-brightness',
+            'presentation-background-image-blur',
+            'presentation-max-lines',
+            'presentation-position',
+            'presentation-show-part-title',
+            'presentation-text-color',
+            'presentation-text-shadow',
+            'show-chords-in-presentation',
+            'show-verses-separately',
+        ]);
+    });
+
+    it('chooses a background image from a file and shows image controls only once selected', async () => {
+        settingsMock.settingValues['presentation-background-type'] = 'image';
+        renderWithRouter(<PageSettings />);
+
+        expect(screen.queryByRole('button', { name: 'Background colour' })).toBeNull();
+        expect(screen.queryByRole('slider', { name: 'Image brightness' })).toBeNull();
+        expect(screen.queryByRole('slider', { name: 'Image blur' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Remove' })).toBeNull();
+        expect(screen.getByRole('button', { name: 'Choose image' })).toBeInTheDocument();
+
+        const input = screen.getByLabelText('Background image');
+        const file = new File(['fake png'], 'bg.png', { type: 'image/png' });
+        fireEvent.change(input, { target: { files: [file] } });
+        await waitFor(() =>
+            expect(settingsMock.settingSetters['presentation-background-image']).toHaveBeenCalledWith(expect.stringMatching(/^data:image\/png;base64,/)),
+        );
+    });
+
+    it('shows image brightness, blur and remove controls when a background image is selected', () => {
+        settingsMock.settingValues['presentation-background-type'] = 'image';
+        settingsMock.settingValues['presentation-background-image'] = 'data:image/png;base64,abc';
+        renderWithRouter(<PageSettings />);
+
+        expect(screen.getByRole('slider', { name: 'Image brightness' })).toBeInTheDocument();
+        expect(screen.getByRole('slider', { name: 'Image blur' })).toBeInTheDocument();
+        expect(document.querySelector('.presentation-background-image-preview')).toHaveAttribute('src', 'data:image/png;base64,abc');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Remove' }));
+        expect(settingsMock.settingSetters['presentation-background-image']).toHaveBeenCalledWith('');
     });
 
     it('shows the presentation chord colour when presentation chords are enabled', () => {
@@ -282,6 +341,8 @@ describe('PageSettings', () => {
         expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Chords in Solfège\?/ })).toBeInTheDocument();
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Auto-scroll' })).not.toBeChecked();
+        expect(screen.queryByRole('slider', { name: 'Auto-scroll speed' })).toBeNull();
 
         fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
         expect(settingsMock.settingSetters['song-zoom']).toHaveBeenCalledWith(150);
@@ -301,7 +362,8 @@ describe('PageSettings', () => {
         fireEvent.click(screen.getByRole('switch', { name: /Chords in Solfège\?/ }));
         expect(settingsMock.settingSetters['use-solfege']).toHaveBeenCalledWith(true);
 
-        const reset_button = screen.getByRole('button', { name: 'Reset to defaults' });
+        const view_options_section = screen.getByRole('heading', { name: 'View options' }).closest('section')!;
+        const reset_button = within(view_options_section).getByRole('button', { name: 'Reset to defaults' });
         expect(reset_button.querySelector('svg')).toBeInTheDocument();
         fireEvent.click(reset_button);
         expect(settingsMock.resetSettings).toHaveBeenCalledWith([
@@ -316,8 +378,8 @@ describe('PageSettings', () => {
             'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
-            'auto-scroll-speed',
             'auto-scroll-enabled',
+            'auto-scroll-speed',
         ]);
     });
 

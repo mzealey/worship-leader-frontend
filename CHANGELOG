@@ -2,6 +2,7 @@
 - Add an optional auto-scroll button alongside the song chord controls, enabled from View options along with an adjustable scroll speed
 - Make song scripture references clickable BibleGateway links with a remembered Bible version picker, grouped by language and searchable
 - Add presentation slide pagination with max lines per slide, optional section headings, background images with brightness/blur and text shadow
+- Add a Reset to defaults button for presentation options, move text colour and shadow above the chord settings, and choose background images from local files with a colour/image switch; brightness and blur only show once an image is selected
 - Add Simplify chords and Show chord boxes view options, plus a custom colour picker for arbitrary chord and presentation colours
 - Add an External window option to the presentation dialog with configurable presentation background and text colours, chord box styling and synchronised scrolling
 - Keep the screen awake automatically while viewing a song page on supported browsers and Cordova

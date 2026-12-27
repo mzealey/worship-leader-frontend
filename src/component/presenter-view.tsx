@@ -33,6 +33,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [presentation_chord_color] = useSetting('presentation-chord-color');
     const [presentation_background_color] = useSetting('presentation-background-color');
     const [presentation_background_image] = useSetting('presentation-background-image');
+    const [presentation_background_type] = useSetting('presentation-background-type');
     const [presentation_background_image_brightness] = useSetting('presentation-background-image-brightness');
     const [presentation_background_image_blur] = useSetting('presentation-background-image-blur');
     const [presentation_max_lines] = useSetting('presentation-max-lines');
@@ -208,7 +209,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             showChords: show_chords,
             showChordBoxes: show_chord_boxes,
             backgroundColor: presentation_background_color,
-            backgroundImage: presentation_background_image,
+            backgroundImage: presentation_background_type === 'image' ? presentation_background_image : '',
             backgroundImageBrightness: presentation_background_image_brightness,
             backgroundImageBlur: presentation_background_image_blur,
             textColor: presentation_text_color,
@@ -236,6 +237,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         presentation_chord_color,
         presentation_background_color,
         presentation_background_image,
+        presentation_background_type,
         presentation_background_image_brightness,
         presentation_background_image_blur,
         presentation_text_color,

@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "إغلاق خيارات العرض"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "المقطع التالي"
 
@@ -298,10 +297,15 @@ msgstr "طباعة"
 msgid "Text colour"
 msgstr "لون النص"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "تعذّر تحميل الصورة"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "أضف إلى المجموعة"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "الفيسبوك"
 msgid "Include Capo and Key"
 msgstr "تضمين الكابو والمقام"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "التمرير التلقائي"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "العرض"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "المقطع السابق"
 
@@ -582,6 +586,10 @@ msgstr "إظهار عناوين المقاطع"
 msgid "Mi"
 msgstr "مي"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "الخلفية"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "نسخ"
@@ -589,6 +597,10 @@ msgstr "نسخ"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "تضمين فهرس مقامات الترانيم"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "صورة"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "الرئيسية"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "معلومات التطبيق"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "فاصل التقدّم التلقائي"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "تصغير حجم خط الكوردات"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "لون الخلفية"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "لون"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "ترنيمة من تطبيق قائد التسبيح"
 msgid "No limit"
 msgstr "بلا حد"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "التقدّم التلقائي"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "استيراد ملف أو سحبه وإفلاته. يتم الاحتفاظ بالمجموعات والمفضلات الموجودة؛ وتُحدَّث المجموعات ذات المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
@@ -1099,6 +1107,10 @@ msgstr "فيديوهات"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "تم تنزيل قواعد بيانات الترانيم وتثبيتها بنجاح"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "اختيار صورة"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "إظهار المقاطع بشكل منفصل"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "إزالة"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "اختر لغات الترانيم"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "التفاصيل"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "عناصر تحكّم الأغنية"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

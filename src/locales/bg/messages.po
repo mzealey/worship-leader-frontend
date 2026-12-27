@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "Затваряне на опциите за преглед"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "Следващ раздел"
 
@@ -298,10 +297,15 @@ msgstr "Разпечатай"
 msgid "Text colour"
 msgstr "Цвят на текста"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "Изображението не можа да се зареди"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Добави в списък"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "Фейсбук"
 msgid "Include Capo and Key"
 msgstr "Включи капо и тоналност"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "Автоматично превъртане"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "Представяне"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "Предишен раздел"
 
@@ -582,6 +586,10 @@ msgstr "Покажи заглавията на разделите"
 msgid "Mi"
 msgstr "Ми"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "Фон"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Копиране"
@@ -589,6 +597,10 @@ msgstr "Копиране"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Включи индекс на тоналностите на песните"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "Изображение"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "Начало"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Информация за приложението"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "Интервал на автоматичното преминаване"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "Намали размера на шрифта на акордите"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Цвят на фона"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "Цвят"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "Песен от Водач на поклонение"
 msgid "No limit"
 msgstr "Без ограничение"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "Автоматично преминаване"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Импортирайте или плъзнете и пуснете файл. Съществуващите списъци и любими се запазват; списъци с едно и също ID се обновяват, ако импортираното копие е по-ново."
@@ -1099,6 +1107,10 @@ msgstr "Видеа"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Успешно са свалени и инсталирани базите данни с песни."
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "Изберете изображение"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "ВК"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "Покажи куплетите отделно"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "Премахване"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "Избери езици на песните"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "Детайли"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "Контроли на песента"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

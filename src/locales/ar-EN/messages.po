@@ -12,7 +12,6 @@ msgid "Close view options"
 msgstr "ạlgẖlạq kẖyạrạt ạlʿrḍ"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Next section"
 msgstr "ạlmqṭʿ ạltạly"
 
@@ -298,10 +297,15 @@ msgstr "ṭbʿ"
 msgid "Text colour"
 msgstr "lwn ạlnṣ"
 
+#: src/component/presentation-options.tsx
+msgid "Could not load image"
+msgstr "تعذر تحميل الصورة"
+
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "ạ̉ḍf ạ̹ly̱ ạlmjmwʿẗ"
 
+#: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Reset to defaults"
@@ -378,7 +382,8 @@ msgstr "ạlfysbwk"
 msgid "Include Capo and Key"
 msgstr "tḍmyn ạlkạbw wạlmqạm"
 
-#: src/component/song-reading-controls.tsx
+#: src/component/song-view-options.tsx
+#: src/component/songinfo-other.tsx
 msgid "Auto-scroll"
 msgstr "التمرير التلقائي"
 
@@ -495,7 +500,6 @@ msgid "Presentation"
 msgstr "ạlʿrḍ"
 
 #: src/component/presenter-view.tsx
-#: src/component/song-reading-controls.tsx
 msgid "Previous section"
 msgstr "ạlmqṭʿ ạlsạbq"
 
@@ -582,6 +586,10 @@ msgstr "ạ̹ẓhạr ʿnạwyn ạlmqṭʿạt"
 msgid "Mi"
 msgstr "my"
 
+#: src/component/presentation-options.tsx
+msgid "Background"
+msgstr "الخلفية"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Naskh"
@@ -589,6 +597,10 @@ msgstr "Naskh"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "tḍmyn fhrs mqạmạt ạltrạnym"
+
+#: src/component/presentation-options.tsx
+msgid "Image"
+msgstr "صورة"
 
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
@@ -630,10 +642,6 @@ msgstr "ạlrỷysyẗ"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "mʿlwmạt ạltṭbyq"
-
-#: src/component/song-view-options.tsx
-msgid "Auto-advance interval"
-msgstr "فاصل التقدم التلقائي"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -765,6 +773,10 @@ msgstr "tṣgẖyr ḥjm kẖṭ ạlkordạt"
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "lwn ạlkẖlfyẗ"
+
+#: src/component/presentation-options.tsx
+msgid "Colour"
+msgstr "لون"
 
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
@@ -1070,10 +1082,6 @@ msgstr "trnymẗ mn tṭbyq qạỷd ạltsbyḥ"
 msgid "No limit"
 msgstr "blạ ḥd"
 
-#: src/component/song-reading-controls.tsx
-msgid "Auto-advance"
-msgstr "التقدم التلقائي"
-
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "ạstyrạd mlf ạ̉w ạ̹sqạṭh. ytm ạlḥfạẓ ʿly̱ ạlmjmwʿạt wạlmfḍlạt ạlmwjwdẗ; wtḥdytẖ ạlmjmwʿạt ạlty lhạ nfs ạlmʿrf ạ̹dẖạ kạnt ạlnskẖẗ ạlmstwrdẗ ạ̉ḥdṯ."
@@ -1099,6 +1107,10 @@ msgstr "fydywhạt"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "tm tnzyl qwạʿd byạnạt ạltrạnym wttẖbythạ bnjạḥ"
+
+#: src/component/presentation-options.tsx
+msgid "Choose image"
+msgstr "اختيار صورة"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1152,6 +1164,10 @@ msgstr "VK"
 #: src/component/presentation-options.tsx
 msgid "Show verses separately"
 msgstr "ạ̹ẓhạr ạlmqạṭʿ bshkl mnfṣl"
+
+#: src/component/presentation-options.tsx
+msgid "Remove"
+msgstr "إزالة"
 
 #: src/page/edit.tsx
 msgid "Your Email Address"
@@ -1259,10 +1275,6 @@ msgstr "ạkẖtr lgẖạt ạltrạnym"
 #: src/component/songinfo-sidebar.tsx
 msgid "Details"
 msgstr "ạltfạṣyl"
-
-#: src/component/song-reading-controls.tsx
-msgid "Song controls"
-msgstr "عناصر تحكم الأغنية"
 
 #: src/component/songinfo-chords.tsx
 msgid "Transpose by Semitones"

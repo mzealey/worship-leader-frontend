@@ -26,6 +26,10 @@ let showChordsInPresentation = false;
 let showVersesSeparately = false;
 let presentationPosition: 'top' | 'middle' = 'middle';
 let presentationBackgroundColor = '#000000';
+let presentationBackgroundImage = '';
+let presentationBackgroundType: 'color' | 'image' = 'color';
+let presentationBackgroundImageBrightness = 0;
+let presentationBackgroundImageBlur = 0;
 let presentationTextColor = '#FFFFFF';
 let displayChords = false;
 let autoScrollEnabled = false;
@@ -90,6 +94,10 @@ async function loadOther() {
     showVersesSeparately = false;
     presentationPosition = 'middle';
     presentationBackgroundColor = '#000000';
+    presentationBackgroundImage = '';
+    presentationBackgroundType = 'color';
+    presentationBackgroundImageBrightness = 0;
+    presentationBackgroundImageBlur = 0;
     presentationTextColor = '#FFFFFF';
     displayChords = false;
     autoScrollEnabled = false;
@@ -129,6 +137,10 @@ async function loadOther() {
             if (key === 'show-verses-separately') return [showVersesSeparately, vi.fn()];
             if (key === 'presentation-position') return [presentationPosition, vi.fn()];
             if (key === 'presentation-background-color') return [presentationBackgroundColor, vi.fn()];
+            if (key === 'presentation-background-image') return [presentationBackgroundImage, vi.fn()];
+            if (key === 'presentation-background-type') return [presentationBackgroundType, vi.fn()];
+            if (key === 'presentation-background-image-brightness') return [presentationBackgroundImageBrightness, vi.fn()];
+            if (key === 'presentation-background-image-blur') return [presentationBackgroundImageBlur, vi.fn()];
             if (key === 'presentation-text-color') return [presentationTextColor, vi.fn()];
             if (key === 'display-chords') return [displayChords, vi.fn()];
             if (key === 'show-chord-sheet') return [showChordSheet, vi.fn()];
@@ -719,6 +731,23 @@ describe('songinfo-other extended', () => {
 
             renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
             expect((document.querySelector('.presentation-area') as HTMLElement).style.getPropertyValue('--presentation-background-color')).toBe('');
+        });
+
+        it('applies a background image in single screen presentation only when image type is selected', () => {
+            presentationBackgroundImage = 'https://example.com/bg.jpg';
+            presentationBackgroundImageBrightness = 25;
+            presentationBackgroundImageBlur = 4;
+            const color = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            const color_area = color.container.querySelector('.presentation-area') as HTMLElement;
+            expect(color_area.style.getPropertyValue('--presentation-background-image')).toBe('none');
+            color.unmount();
+
+            presentationBackgroundType = 'image';
+            renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            const image_area = document.querySelector('.presentation-area') as HTMLElement;
+            expect(image_area.style.getPropertyValue('--presentation-background-image')).toContain('https://example.com/bg.jpg');
+            expect(image_area.style.getPropertyValue('--presentation-background-image-brightness')).toBe('1.25');
+            expect(image_area.style.getPropertyValue('--presentation-background-image-blur')).toBe('4px');
         });
 
         it('shows verses separately in presentation and navigates between them', () => {

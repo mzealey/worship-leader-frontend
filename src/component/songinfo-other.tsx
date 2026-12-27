@@ -374,6 +374,7 @@ export const SongsDisplay = ({
     const [presentation_position] = useSetting('presentation-position');
     const [presentation_background_color] = useSetting('presentation-background-color');
     const [presentation_background_image] = useSetting('presentation-background-image');
+    const [presentation_background_type] = useSetting('presentation-background-type');
     const [presentation_background_image_brightness] = useSetting('presentation-background-image-brightness');
     const [presentation_background_image_blur] = useSetting('presentation-background-image-blur');
     const [presentation_max_lines] = useSetting('presentation-max-lines');
@@ -538,7 +539,7 @@ export const SongsDisplay = ({
         ? (presentation_css_vars({
               background_color: presentation_background_color,
               text_color: presentation_text_color,
-              background_image: presentation_background_image,
+              background_image: presentation_background_type === 'image' ? presentation_background_image : '',
               background_image_brightness: presentation_background_image_brightness,
               background_image_blur: presentation_background_image_blur,
               text_shadow: presentation_text_shadow,

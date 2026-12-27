@@ -23,6 +23,7 @@ let presentationPosition: 'top' | 'middle';
 let presentationMaxLines: number;
 let presentationShowPartTitle: boolean;
 let presentationBackgroundImage: string;
+let presentationBackgroundType: 'color' | 'image';
 let presentationBackgroundImageBrightness: number;
 let presentationBackgroundImageBlur: number;
 let presentationTextShadow: number;
@@ -59,6 +60,7 @@ describe('PresenterView', () => {
         presentationMaxLines = 0;
         presentationShowPartTitle = false;
         presentationBackgroundImage = '';
+        presentationBackgroundType = 'color';
         presentationBackgroundImageBrightness = 0;
         presentationBackgroundImageBlur = 0;
         presentationTextShadow = 0;
@@ -82,6 +84,7 @@ describe('PresenterView', () => {
                 if (key === 'presentation-max-lines') return [presentationMaxLines, vi.fn()];
                 if (key === 'presentation-show-part-title') return [presentationShowPartTitle, vi.fn()];
                 if (key === 'presentation-background-image') return [presentationBackgroundImage, vi.fn()];
+                if (key === 'presentation-background-type') return [presentationBackgroundType, vi.fn()];
                 if (key === 'presentation-background-image-brightness') return [presentationBackgroundImageBrightness, vi.fn()];
                 if (key === 'presentation-background-image-blur') return [presentationBackgroundImageBlur, vi.fn()];
                 if (key === 'presentation-text-shadow') return [presentationTextShadow, vi.fn()];
@@ -139,6 +142,11 @@ describe('PresenterView', () => {
             VerticalAlignTop: () => <svg data-testid="icon-top" />,
             VerticalAlignCenter: () => <svg data-testid="icon-middle" />,
             CastConnected: () => <svg data-testid="icon-cast-connected" />,
+            ReloadSong: () => <svg data-testid="icon-reload" />,
+            Palette: () => <svg data-testid="icon-palette" />,
+            Image: () => <svg data-testid="icon-image" />,
+            Upload: () => <svg data-testid="icon-upload" />,
+            Delete: () => <svg data-testid="icon-delete" />,
         }));
 
         const mod = await import('../../src/component/presenter-view');
@@ -331,10 +339,26 @@ describe('PresenterView', () => {
         unmount();
     });
 
+    it('only sends the background image when image background type is selected', async () => {
+        presentationBackgroundImage = 'https://example.com/bg.jpg';
+        const song = { id: 7, title: 'Background', lang: 'en', songxml: '<verse>Hi</verse>' } as any;
+        const color = render(<PresenterView song={song} />);
+        await waitFor(() => expect(presentation.send_msg).toHaveBeenCalled());
+        expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ backgroundImage: '' }));
+        color.unmount();
+        presentation.send_msg.mockClear();
+
+        presentationBackgroundType = 'image';
+        const image = render(<PresenterView song={song} />);
+        await waitFor(() => expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ backgroundImage: 'https://example.com/bg.jpg' })));
+        image.unmount();
+    });
+
     it('paginates slides by max lines and sends section headings and styling', async () => {
         showChordsInPresentation = true;
         presentationMaxLines = 2;
         presentationShowPartTitle = true;
+        presentationBackgroundType = 'image';
         presentationBackgroundImage = 'https://example.com/bg.jpg';
         presentationBackgroundImageBrightness = -20;
         presentationBackgroundImageBlur = 5;

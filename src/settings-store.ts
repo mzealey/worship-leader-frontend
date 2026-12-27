@@ -82,6 +82,7 @@ export interface Settings {
     poweron: boolean;
     'presentation-background-color': string;
     'presentation-background-image': string;
+    'presentation-background-type': 'color' | 'image';
     'presentation-background-image-brightness': number;
     'presentation-background-image-blur': number;
     'presentation-chord-color': string;
@@ -117,6 +118,7 @@ const default_settings: Settings = {
     poweron: false,
     'presentation-background-color': '#000000',
     'presentation-background-image': '',
+    'presentation-background-type': 'color',
     'presentation-background-image-brightness': 0,
     'presentation-background-image-blur': 0,
     'presentation-chord-color': '#C0C0C0',
@@ -247,7 +249,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 12,
+            version: 13,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
@@ -268,6 +270,15 @@ export const useSettingsStore = create<SettingsStore>()(
                 const persisted_position = persistedSettings['presentation-position'] as unknown;
                 if (persisted_position !== undefined && persisted_position !== 'top' && persisted_position !== 'middle') {
                     migratedSettings['presentation-position'] = default_settings['presentation-position'];
+                }
+
+                const persisted_background_type = persistedSettings['presentation-background-type'] as unknown;
+                if (persisted_background_type !== 'color' && persisted_background_type !== 'image') {
+                    migratedSettings['presentation-background-type'] =
+                        typeof persistedSettings['presentation-background-image'] === 'string' &&
+                        persistedSettings['presentation-background-image'].trim().length > 0
+                            ? 'image'
+                            : 'color';
                 }
 
                 // Version 4 briefly defaulted presentation chords to yellow
