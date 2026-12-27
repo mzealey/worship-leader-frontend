@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "Shrift o'lchamini kattalashtirish"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Qidirish"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "Yaqinlashtirish"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Natijalar topilmadi"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com dan chop etilgan"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "Hamma tillar"
 
@@ -324,6 +329,7 @@ msgstr "Hamma tillar"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "Bekor qilish"
@@ -477,7 +483,7 @@ msgstr "Eng so'ngi ko'rganim"
 msgid "Could not export data"
 msgstr "Ma'lumotlarni eksport qilib bo'lmadi"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "Ko'proq tillarni yoqish"
 
@@ -1155,6 +1161,7 @@ msgstr "Qo'shiq tanlanmagan"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Qo'shiq tillarini tanlang"

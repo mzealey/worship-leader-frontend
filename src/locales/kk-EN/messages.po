@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "Árip ólshemin úlkeıtu"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Izdeý"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "Jaqyndatý"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Eshteńe tabylmady"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com saytynan basyp shyǵarý"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "Barlyq tilder"
 
@@ -324,6 +329,7 @@ msgstr "Barlyq tilder"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "Bas tartý"
@@ -477,7 +483,7 @@ msgstr "Meniń sońǵy qaraǵandarym"
 msgid "Could not export data"
 msgstr "Derekterdi eksporttaý múmkin bolmady"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "Kóbіrek tilderdi qosý"
 
@@ -1155,6 +1161,7 @@ msgstr "Án tańdalmaǵan"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Ánderdiń tilderin tańdaý"

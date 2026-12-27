@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "글꼴 크기 늘리기"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "검색"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "확대"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "검색 결과가 없습니다"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com에서 인쇄함"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "모든 언어"
 
@@ -324,6 +329,7 @@ msgstr "모든 언어"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "취소"
@@ -477,7 +483,7 @@ msgstr "내가 최근에 본 순"
 msgid "Could not export data"
 msgstr "데이터를 내보낼 수 없습니다"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "더 많은 언어 활성화"
 
@@ -1155,6 +1161,7 @@ msgstr "선택된 찬양 없음"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "찬양 언어 선택"

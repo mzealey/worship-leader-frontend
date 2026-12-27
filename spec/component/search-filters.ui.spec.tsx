@@ -109,6 +109,22 @@ describe('SearchFilters', () => {
                 </div>
             ),
         }));
+        vi.doMock('../../src/page/language_select', () => ({
+            PageLanguageSelect: ({ value, languages, onSelect, onEnableMoreLanguages, onClose }: any) => (
+                <div data-testid="language-select" data-value={value ?? ''} data-languages={languages.join(',')}>
+                    <button onClick={() => onSelect('tr')}>select-tr</button>
+                    <button
+                        onClick={() => {
+                            onEnableMoreLanguages?.();
+                            onClose?.();
+                        }}
+                    >
+                        enable-more-languages
+                    </button>
+                    <button onClick={onClose}>close-language-select</button>
+                </div>
+            ),
+        }));
         vi.doMock('../../src/page/db-langs', () => ({
             DialogDbLangs: ({ onClose }: any) => (
                 <div data-testid="db-langs-dialog">
@@ -144,27 +160,35 @@ describe('SearchFilters', () => {
     it('renders language filter', () => {
         renderWithProviders(<SearchFilters />);
 
-        expect(screen.getByTitle('Choose Song Languages')).toBeInTheDocument();
+        const languageButton = screen.getByTitle('Choose Song Languages');
+        expect(languageButton.tagName).toBe('BUTTON');
+        expect(languageButton).toHaveTextContent('All Languages');
     });
 
-    it('shows Enable More Languages as the second language option and opens the language dialog', async () => {
+    it('opens the searchable language picker and can enable more languages from it', async () => {
         mockChosenLangs = ['en', 'tr'];
         renderWithProviders(<SearchFilters />);
 
-        const title = screen.getByTitle('Choose Song Languages');
-        const select = (title.tagName === 'SELECT' ? title : title.querySelector('select')) as HTMLSelectElement;
-        const options = [...select.options].map((option) => [option.value, option.textContent]);
-        expect(options.slice(0, 2)).toEqual([
-            ['all', 'All Languages'],
-            ['__enable_more_languages__', 'Enable More Languages'],
-        ]);
-        expect(options.slice(2).map((option) => option[0])).toEqual(['en', 'tr']);
+        fireEvent.click(screen.getByTitle('Choose Song Languages'));
+        const dialog = await screen.findByTestId('language-select');
+        expect(dialog).toHaveAttribute('data-languages', 'en,tr');
 
-        fireEvent.change(select, { target: { value: '__enable_more_languages__' } });
+        fireEvent.click(screen.getByText('enable-more-languages'));
         expect(mockSetFilters).not.toHaveBeenCalled();
         expect(await screen.findByTestId('db-langs-dialog')).toBeInTheDocument();
+        expect(screen.queryByTestId('language-select')).toBeNull();
         fireEvent.click(screen.getByText('close-db-langs'));
         expect(screen.queryByTestId('db-langs-dialog')).toBeNull();
+    });
+
+    it('selects a language from the language picker', async () => {
+        mockChosenLangs = ['en', 'tr'];
+        renderWithProviders(<SearchFilters />);
+
+        fireEvent.click(screen.getByTitle('Choose Song Languages'));
+        fireEvent.click(await screen.findByText('select-tr'));
+        expect(mockSetFilters).toHaveBeenCalledWith({ lang: 'tr' });
+        expect(screen.queryByTestId('language-select')).toBeNull();
     });
 
     it('highlights selected tags and sources and allows clearing them', async () => {
@@ -250,9 +274,8 @@ describe('SearchFilters', () => {
         mockPlayerMode = true;
         renderWithProviders(<SearchFilters />);
 
-        expect(screen.getByTitle('Choose Song Languages')).toBeInTheDocument();
-        const languageSelect = document.querySelector('.player-search-filters select') as HTMLSelectElement;
-        expect([...languageSelect.options].slice(0, 2).map((option) => option.textContent)).toEqual(['All Languages', 'Enable More Languages']);
+        const languageButton = screen.getByTitle('Choose Song Languages');
+        expect(languageButton).toHaveTextContent('All Languages');
         expect(screen.getByRole('button', { name: 'Tags' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Album' })).toBeInTheDocument();
         expect(screen.queryByTitle('Sort Order: Default')).toBeNull();
@@ -280,8 +303,8 @@ describe('SearchFilters', () => {
         mockFilters.album_id = '5,6';
         renderWithProviders(<SearchFilters />);
 
-        const select = document.querySelector('.player-search-filters select') as HTMLSelectElement;
-        fireEvent.change(select, { target: { value: 'tr' } });
+        fireEvent.click(screen.getByTitle('Choose Song Languages'));
+        fireEvent.click(await screen.findByText('select-tr'));
         expect(mockSetFilters).toHaveBeenCalledWith({ lang: 'tr' });
 
         expect(await screen.findByText('Tags: Praise')).toBeInTheDocument();

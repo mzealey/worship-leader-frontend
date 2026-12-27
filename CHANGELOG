@@ -1,4 +1,6 @@
 10.2.1 - 22/12/2026
+- Keep the screen awake automatically while viewing a song page on supported browsers and Cordova
+- Make the language filter a searchable picker and add tag search to the tags dialog
 - Remove the pointless Hide top button text setting and its styling
 - Reorder the song action menu into favourite/add/share/present/print, editing actions and view/presentation options, with separators between sections
 - Fix clipped floating input labels in Rename Set, New Playlist and other dialog forms, and enlarge dropdown menus, search filters and song selects on mobile

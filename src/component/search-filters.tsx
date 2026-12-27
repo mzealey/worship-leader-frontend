@@ -20,9 +20,8 @@ import * as Icon from './icons';
 const LazyPageSourceSelect = lazy(() => import('../page/source-select').then((m) => ({ default: m.PageSourceSelect })));
 const LazyPageTagSelect = lazy(() => import('../page/tag_select').then((m) => ({ default: m.PageTagSelect })));
 const LazyPageAlbumSelect = lazy(() => import('../page/album_select').then((m) => ({ default: m.PageAlbumSelect })));
+const LazyPageLanguageSelect = lazy(() => import('../page/language_select').then((m) => ({ default: m.PageLanguageSelect })));
 const LazyDialogDbLangs = lazy(() => import('../page/db-langs').then((m) => ({ default: m.DialogDbLangs })));
-
-const MORE_LANGUAGES_VALUE = '__enable_more_languages__';
 
 type SourceInfo = {
     id: number;
@@ -35,6 +34,14 @@ const FilterSelect = (props: React.ComponentProps<typeof NativeSelect>) => (
     <FormControl fullWidth className={clsx('filter-select', props.className)}>
         <NativeSelect input={<InputBase />} {...props} />
     </FormControl>
+);
+
+const LanguageFilterButton = ({ text, hasSelection, onOpen }: { text: string; hasSelection: boolean; onOpen: () => void }) => (
+    <ButtonGroup variant="text" className="tags-group language-group">
+        <Button title={t`Choose Song Languages`} aria-label={t`Choose Song Languages`} className={clsx(hasSelection && 'has-selection')} onClick={onOpen}>
+            {text}
+        </Button>
+    </ButtonGroup>
 );
 
 const TagsButtonGroup = ({
@@ -114,6 +121,7 @@ export function SearchFilters(props: SearchFiltersProps) {
     const [show_tag_selector, setShowTagSelector] = useState(false);
     const [show_source_selector, setShowSourceSelector] = useState(false);
     const [show_album_selector, setShowAlbumSelector] = useState(false);
+    const [show_language_selector, setShowLanguageSelector] = useState(false);
     const [show_more_langs, setShowMoreLangs] = useState(false);
     const [chosen_langs, setChosenLangs] = useState<DBLangCode[]>(() => get_db_chosen_langs([]));
     const [albums, setAlbums] = useState<Array<{ id: number; title: string; lang?: string }>>([]);
@@ -142,15 +150,6 @@ export function SearchFilters(props: SearchFiltersProps) {
     const resetTags = () => useSearchStore.getState().resetTagFilter();
     const updateFilter = useSearchStore.getState().setFilters;
 
-    const change_lang = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const value = e.target.value;
-        if (value === MORE_LANGUAGES_VALUE) {
-            setShowMoreLangs(true);
-            return;
-        }
-        updateFilter({ lang: value });
-    };
-
     const db_langs_dialog = show_more_langs ? (
         <Suspense fallback={null}>
             <LazyDialogDbLangs
@@ -163,6 +162,25 @@ export function SearchFilters(props: SearchFiltersProps) {
     ) : null;
 
     const sorted_langs = sorted_language_codes(chosen_langs);
+    const selected_language = filters.lang && filters.lang !== 'all' ? lang_name(filters.lang) : t`All Languages`;
+    const has_language_selection = !!filters.lang && filters.lang !== 'all';
+
+    const language_selector_dialog = show_language_selector ? (
+        <div className="theme-base-dialog">
+            <Suspense fallback={null}>
+                <LazyPageLanguageSelect
+                    value={filters.lang}
+                    languages={sorted_langs}
+                    onClose={() => setShowLanguageSelector(false)}
+                    onSelect={(lang) => {
+                        updateFilter({ lang });
+                        setShowLanguageSelector(false);
+                    }}
+                    onEnableMoreLanguages={() => setShowMoreLangs(true)}
+                />
+            </Suspense>
+        </div>
+    ) : null;
 
     let sources_text, tags_text;
     if (source_list && Object.keys(sources).length > 0) {
@@ -196,20 +214,7 @@ export function SearchFilters(props: SearchFiltersProps) {
         return (
             <div className={clsx('search-filters', 'player-search-filters', thin && 'thin')}>
                 <FilterGridItem thin={thin}>
-                    <FilterSelect
-                        title={t`Choose Song Languages`}
-                        value={filters.lang || 'all'}
-                        className={clsx('filter-select-language', filters.lang && filters.lang != 'all' && 'has-selection')}
-                        onChange={change_lang}
-                    >
-                        <option value="all">{t`All Languages`}</option>
-                        <option value={MORE_LANGUAGES_VALUE}>{t`Enable More Languages`}</option>
-                        {sorted_langs.map((code) => (
-                            <option key={code} value={code}>
-                                {lang_name(code)}
-                            </option>
-                        ))}
-                    </FilterSelect>
+                    <LanguageFilterButton text={selected_language} hasSelection={has_language_selection} onOpen={() => setShowLanguageSelector(true)} />
                 </FilterGridItem>
                 <FilterGridItem thin={thin}>
                     <TagsButtonGroup
@@ -255,6 +260,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                         }
                     />
                 </FilterGridItem>
+                {language_selector_dialog}
                 {db_langs_dialog}
             </div>
         );
@@ -284,20 +290,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                 </FilterSelect>
             </FilterGridItem>
             <FilterGridItem thin={thin}>
-                <FilterSelect
-                    title={t`Choose Song Languages`}
-                    value={filters.lang || 'all'}
-                    className={clsx('filter-select-language', filters.lang && filters.lang != 'all' && 'has-selection')}
-                    onChange={change_lang}
-                >
-                    <option value="all">{t`All Languages`}</option>
-                    <option value={MORE_LANGUAGES_VALUE}>{t`Enable More Languages`}</option>
-                    {sorted_langs.map((code) => (
-                        <option key={code} value={code}>
-                            {lang_name(code)}
-                        </option>
-                    ))}
-                </FilterSelect>
+                <LanguageFilterButton text={selected_language} hasSelection={has_language_selection} onOpen={() => setShowLanguageSelector(true)} />
             </FilterGridItem>
             <FilterGridItem thin={thin}>
                 <TagsButtonGroup
@@ -373,6 +366,7 @@ export function SearchFilters(props: SearchFiltersProps) {
                     </TristateCheckbox>
                 </FilterGridItem>
             )}
+            {language_selector_dialog}
             {db_langs_dialog}
         </div>
     );

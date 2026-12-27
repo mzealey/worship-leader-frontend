@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "Қаріп өлшемін үлкейту"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Іздеу"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "Жақындату"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Ештеңе табылмады"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com сайтынан басылған"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "Барлық тілдер"
 
@@ -324,6 +329,7 @@ msgstr "Барлық тілдер"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "Болдырмау"
@@ -477,7 +483,7 @@ msgstr "Менің соңғы қарағандарым"
 msgid "Could not export data"
 msgstr "Деректерді экспорттау мүмкін болмады"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "Көбірек тілдерді қосу"
 
@@ -1155,6 +1161,7 @@ msgstr "Ән таңдалмаған"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Ән тілдерін таңдау"

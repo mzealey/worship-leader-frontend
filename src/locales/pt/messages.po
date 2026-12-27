@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "Aumentar tamanho da fonte"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Buscar"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "Ampliar"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Nenhum resultado encontrado"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "Impresso em https://worshipleaderapp.com"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "Todos os idiomas"
 
@@ -324,6 +329,7 @@ msgstr "Todos os idiomas"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "Cancelar"
@@ -477,7 +483,7 @@ msgstr "Mais recentes vistas por mim"
 msgid "Could not export data"
 msgstr "Não foi possível exportar os dados"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "Ativar mais idiomas"
 
@@ -1155,6 +1161,7 @@ msgstr "Nenhuma música selecionada"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Escolha os idiomas das músicas"

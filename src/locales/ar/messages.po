@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "زيادة حجم الخط"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "بحث"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "تكبير"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "لا توجد نتائج"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "مطبوع من https://worshipleaderapp.com"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "كل اللغات"
 
@@ -324,6 +329,7 @@ msgstr "كل اللغات"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "إلغاء"
@@ -477,7 +483,7 @@ msgstr "الأكثر مشاهدة حديثاً من قبلي"
 msgid "Could not export data"
 msgstr "تعذر تصدير البيانات"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "تفعيل المزيد من اللغات"
 
@@ -1155,6 +1161,7 @@ msgstr "لم يتم اختيار ترنيمة"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "اختر لغات الترانيم"

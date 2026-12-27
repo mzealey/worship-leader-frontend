@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "بْگَرَه"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "مەزن بكَه"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "تۇ أنجام نَهاتَه دیتْن"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "ژْه https://worshipleaderapp.com هاتْیَه چاپ كْرْن"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "هَموو زْمانان"
 
@@ -324,6 +329,7 @@ msgstr "هَموو زْمانان"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "بَتال بْكَه"
@@ -477,7 +483,7 @@ msgstr "لاڤْژِن كۇ ڤِه داوْیِه ژْه آلْیِه مْن ڤ�
 msgid "Could not export data"
 msgstr "دانە نایِه ئێكسپۆرت كْرْن"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "زێدَه‌تر زْمانان چالاك بْكَه"
 
@@ -1155,6 +1161,7 @@ msgstr "تۇ لاڤْژ نَهاتِیَه هْلبْژارتْن"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "زْمانِن لاڤْژان هْلبْژِرَه"

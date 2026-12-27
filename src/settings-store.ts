@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { BUILD_TYPE } from './globals';
 import { persistentStorage } from './persistent-storage.es5';
 import { is_bot } from './splash-util.es5';
-import { is_cordova } from './util';
+import { set_wake_lock_always_on } from './wake-lock';
 
 export type AppMode = 'worship' | 'player';
 
@@ -288,8 +288,5 @@ export function resetSettings(keys: readonly (keyof Settings)[]): void {
 
 // TODO: Belongs in cordova-setup.ts but would cause a cyclic dependency
 export function update_poweron() {
-    if (is_cordova() && window.plugins && window.plugins.insomnia) {
-        if (getSetting('poweron')) window.plugins.insomnia.keepAwake();
-        else window.plugins.insomnia.allowSleepAgain();
-    }
+    set_wake_lock_always_on(getSetting('poweron'));
 }

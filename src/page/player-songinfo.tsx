@@ -20,6 +20,7 @@ import type { Song, SongShortData } from '../song';
 import { get_adjacent_song_id, type SongNavigationDirection } from '../song-navigation';
 import { get_text_title } from '../song-utils';
 import { LOCALE_SORT } from '../sort-helpers';
+import { useWakeLock } from '../wake-lock';
 
 export interface PlayerSongInfoProps {
     requested_song_id?: number;
@@ -29,6 +30,7 @@ export interface PlayerSongInfoProps {
 export const PlayerSongInfo = ({ requested_song_id, set_id }: PlayerSongInfoProps) => {
     const [display_lyrics] = useSetting('display-lyrics');
     const [song, setSong] = useState<Song | undefined>(undefined);
+    useWakeLock(display_lyrics && !!song);
     const [related_songs, setRelatedSongs] = useState<SongShortData[]>([]);
     const [song_loading, setSongLoading] = useState<boolean>(true);
     const [show_all_translations, setShowAllTranslations] = useState<boolean>(false);

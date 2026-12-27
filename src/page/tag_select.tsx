@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button, List, ListItem, ListItemButton, ListItemIcon, ListItemSecondaryAction, ListItemText } from '@mui/material';
+import { Button, List, ListItem, ListItemButton, ListItemIcon, ListItemSecondaryAction, ListItemText, TextField, Typography } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { useIsPlayerMode } from '../app-mode';
 import { AppDialog } from '../component/app-dialog';
@@ -57,9 +57,10 @@ interface TagFilterSectionProps {
     filter_tags: TagFilterMap;
     onTagToggle: (tag_id: number, value: 1 | 0 | undefined) => void;
     title: string;
+    search: string;
 }
 
-const TagFilterSection = ({ tag_group, tag_counts, filter_tags, onTagToggle, title }: TagFilterSectionProps) => {
+const TagFilterSection = ({ tag_group, tag_counts, filter_tags, onTagToggle, title, search }: TagFilterSectionProps) => {
     const { appLang } = useAppLang();
     const [metaDb, setMetaDb] = useState<MetaDb | null>(null);
     const [showing, setShowing] = useState(false);
@@ -79,19 +80,30 @@ const TagFilterSection = ({ tag_group, tag_counts, filter_tags, onTagToggle, tit
         return null;
     }
 
+    const query = search.trim().toLocaleLowerCase();
+    const searching = query.length > 0;
     const items: TagWithName[] = tag_group.tags
-        .filter((tag) => showing || filter_tags[tag.id] !== undefined)
-        .filter((tag) => !tag_counts || tag_counts[tag.id] > 0) // remove unused tags if we have counts
         .map((tag) => ({ ...tag, name: getTagName(tag.tag_code) }))
+        .filter((tag) => searching || showing || filter_tags[tag.id] !== undefined)
+        .filter((tag) => !tag_counts || tag_counts[tag.id] > 0) // remove unused tags if we have counts
+        .filter((tag) => !searching || tag.name.toLocaleLowerCase().includes(query) || tag.tag_code.toLocaleLowerCase().includes(query))
         .sort((a, b) => LOCALE_SORT(a.name, b.name));
+
+    if (searching && items.length === 0) {
+        return null;
+    }
 
     return (
         <List dense disablePadding>
             <ListItem disablePadding>
-                <ListItemButton onClick={() => setShowing(!showing)}>
+                {searching ? (
                     <ListItemText primary={<b>{title}</b>} />
-                    <DropDownIcon collapsed={!showing} />
-                </ListItemButton>
+                ) : (
+                    <ListItemButton onClick={() => setShowing(!showing)}>
+                        <ListItemText primary={<b>{title}</b>} />
+                        <DropDownIcon collapsed={!showing} />
+                    </ListItemButton>
+                )}
             </ListItem>
             {items.map((tag) => (
                 <TagFilterItem key={tag.id} tag={tag} tag_counts={tag_counts} value={filter_tags[tag.id]} onToggle={onTagToggle} />
@@ -113,6 +125,7 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
     const [tagGroups, setTagGroups] = useState<TagGroupData[]>([]);
     const [metaDb, setMetaDb] = useState<MetaDb | null>(null);
     const [tagCounts, setTagCounts] = useState<TagCountMap | undefined>();
+    const [search, setSearch] = useState('');
 
     const handleDialogClose = () => {
         useSearchStore.getState().updateTagFilter(filterTags);
@@ -180,6 +193,17 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
         .map((tag_group) => ({ ...tag_group, title: metaDb?.tag_groups[tag_group.code]?.[appLang ?? ''] ?? tag_group.code }))
         .sort((a, b) => LOCALE_SORT(a.title, b.title));
 
+    const query = search.trim().toLocaleLowerCase();
+    const hasSearchResults =
+        !query ||
+        sortedGroups.some((tag_group) =>
+            tag_group.tags.some((tag) => {
+                if (tagCounts && !(tagCounts[tag.id] > 0)) return false;
+                const name = metaDb?.tags[tag.tag_code]?.[appLang ?? ''] ?? tag.tag_code;
+                return name.toLocaleLowerCase().includes(query) || tag.tag_code.toLocaleLowerCase().includes(query);
+            }),
+        );
+
     return (
         <AppDialog
             open={!closed}
@@ -190,16 +214,32 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
             contentDividers
             actions={<Button onClick={handleClose}>{t`Continue`}</Button>}
         >
-            {sortedGroups.map((tag_group) => (
-                <TagFilterSection
-                    key={tag_group.code}
-                    title={tag_group.title}
-                    tag_group={tag_group}
-                    tag_counts={tagCounts}
-                    filter_tags={filterTags}
-                    onTagToggle={toggleTagFilter}
-                />
-            ))}
+            <TextField
+                autoFocus
+                fullWidth
+                size="small"
+                label={t`Search`}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="tag-select-search"
+            />
+            {hasSearchResults ? (
+                sortedGroups.map((tag_group) => (
+                    <TagFilterSection
+                        key={tag_group.code}
+                        title={tag_group.title}
+                        tag_group={tag_group}
+                        tag_counts={tagCounts}
+                        filter_tags={filterTags}
+                        onTagToggle={toggleTagFilter}
+                        search={search}
+                    />
+                ))
+            ) : (
+                <Typography component="p" variant="body2" className="tag-select-empty">
+                    {t`No results found`}
+                </Typography>
+            )}
         </AppDialog>
     );
 };

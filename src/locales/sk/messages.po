@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "Zväčšiť veľkosť písma"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Hľadať"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "Priblížiť"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Nebol nájdený žiadny výsledok"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "Vytlačené z https://worshipleaderapp.com"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "Všetky jazyky"
 
@@ -324,6 +329,7 @@ msgstr "Všetky jazyky"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "Zrušiť"
@@ -477,7 +483,7 @@ msgstr "Naposledy mnou zobrazené"
 msgid "Could not export data"
 msgstr "Nepodarilo sa exportovať údaje"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "Povoliť ďalšie jazyky"
 
@@ -1155,6 +1161,7 @@ msgstr "Nie je vybraná žiadna pieseň"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Vyberte jazyky piesní"

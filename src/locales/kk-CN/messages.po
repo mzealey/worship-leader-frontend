@@ -225,6 +225,8 @@ msgid "Increase font size"
 msgstr "ٴارىپ ولشەمىن ۇلكەيتۋ"
 
 #: src/component/container.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "Search"
 msgstr "ىزدەۋ"
 
@@ -250,6 +252,8 @@ msgid "Zoom in"
 msgstr "جاقىنداتۋ"
 
 #: src/component/song-list.tsx
+#: src/page/language_select.tsx
+#: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "ەشتەنە تابىلمادى"
 
@@ -313,6 +317,7 @@ msgid "Printed from https://worshipleaderapp.com"
 msgstr "https://worshipleaderapp.com سايتىنان باسىلعان"
 
 #: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "All Languages"
 msgstr "بارلىق تىلدەر"
 
@@ -324,6 +329,7 @@ msgstr "بارلىق تىلدەر"
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
 #: src/page/edit.tsx
+#: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
 msgstr "باس تارتۋ"
@@ -477,7 +483,7 @@ msgstr "وزىم جۋىردا قاراعاندار"
 msgid "Could not export data"
 msgstr "دەرەكتەردى شىعارۋ مۇمكىن بولمادى"
 
-#: src/component/search-filters.tsx
+#: src/page/language_select.tsx
 msgid "Enable More Languages"
 msgstr "قوسىمشا تىلدەردى قوسۋ"
 
@@ -1155,6 +1161,7 @@ msgstr "ٴان تاڭدالماعان"
 
 #: src/component/search-filters.tsx
 #: src/page/db-langs.tsx
+#: src/page/language_select.tsx
 #: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "اندەردىڭ ٴتىلىن تاڭداۋ"

@@ -144,4 +144,46 @@ describe('PageTagSelect', () => {
         expect(screen.getByText('Worship')).toBeInTheDocument();
         expect(screen.getByText('25')).toBeInTheDocument();
     });
+
+    it('searches tags by translated name across collapsed groups and keeps selections hidden by the search', async () => {
+        storedTags = { 2: 1 };
+        renderWithProviders(<PageTagSelect />);
+        await screen.findByText('Theme');
+
+        const search = screen.getByLabelText('Search');
+        fireEvent.input(search, { target: { value: 'wors' } });
+
+        expect(screen.getByText('Worship')).toBeInTheDocument();
+        expect(screen.queryByText('Praise')).toBeNull();
+        expect(screen.queryByText('Easter')).toBeNull();
+        expect(screen.queryByText('Season')).toBeNull();
+
+        fireEvent.click(screen.getByText('Worship'));
+        fireEvent.click(screen.getByText('Continue'));
+
+        await waitFor(() => {
+            expect(updateTagFilterMock).toHaveBeenCalledWith({ 2: 1, 1: 1 });
+        });
+    });
+
+    it('searches tags by tag code and shows a no results message', async () => {
+        renderWithProviders(<PageTagSelect />);
+        await screen.findByText('Theme');
+
+        const search = screen.getByLabelText('Search');
+        fireEvent.input(search, { target: { value: 'east' } });
+        expect(screen.getByText('Easter')).toBeInTheDocument();
+        expect(screen.queryByText('Theme')).toBeNull();
+
+        fireEvent.input(search, { target: { value: 'missing-tag' } });
+        expect(screen.getByText('No results found')).toBeInTheDocument();
+        expect(screen.queryByText('Theme')).toBeNull();
+        expect(screen.queryByText('Season')).toBeNull();
+
+        fireEvent.input(search, { target: { value: '' } });
+        expect(await screen.findByText('Theme')).toBeInTheDocument();
+        expect(screen.queryByText('Praise')).toBeNull();
+        fireEvent.click(screen.getByText('Theme'));
+        expect(screen.getByText('Praise')).toBeInTheDocument();
+    });
 });

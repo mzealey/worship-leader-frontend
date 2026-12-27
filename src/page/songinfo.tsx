@@ -39,6 +39,7 @@ import { get_adjacent_song_id, type SongNavigationDirection } from '../song-navi
 import { LOCALE_SORT } from '../sort-helpers';
 import { TransposeDetails } from '../transpose-details';
 import { scroll_to, try_to_run_fn } from '../util';
+import { useWakeLock } from '../wake-lock';
 import { DialogAddToSet } from './add-to-set';
 import { PageCopyTextarea } from './copy';
 import { PlayerSongInfo } from './player-songinfo';
@@ -72,6 +73,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
     const [in_presentation, setInPresentation] = useState<boolean>(false);
     const [song_loading, setSongLoading] = useState<boolean>(true);
     const [set_switcher, setSetSwitcher] = useState<SetSwitcher | undefined>(undefined);
+    useWakeLock(display_lyrics && !!song);
     const [show_scroller, setShowScroller] = useState<boolean>(false);
     const [show_copy, setShowCopy] = useState<boolean>(false);
     const [show_present, setShowPresent] = useState<boolean>(false);
