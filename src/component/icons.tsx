@@ -30,6 +30,7 @@ export { default as EditSong, default as Rename } from '@mui/icons-material/Edit
 export { default as Mail, default as ShareEmail } from '@mui/icons-material/Email';
 export { default as ExitPresent, default as ExitSet } from '@mui/icons-material/ExitToApp';
 export { default as ExpandLess } from '@mui/icons-material/ExpandLess';
+export { default as ExpandMore } from '@mui/icons-material/ExpandMore';
 export { default as Copy } from '@mui/icons-material/FileCopy';
 export { default as PresentFullScreen } from '@mui/icons-material/Fullscreen';
 export { default as Headphones } from '@mui/icons-material/Headphones';

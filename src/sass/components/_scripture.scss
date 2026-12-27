@@ -50,6 +50,60 @@
     margin-bottom: 8px;
 }
 
+.bible-version-list {
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.bible-version-language-toggle,
+.bible-version-language-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 36px;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: var(--mui-palette-text-secondary);
+}
+
+.bible-version-language-header {
+    padding: 6px 16px 2px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.bible-version-language-toggle {
+    border-radius: 8px;
+    padding: 4px 16px;
+
+    .MuiListItemText-root {
+        margin: 0;
+    }
+
+    .MuiSvgIcon-root {
+        color: var(--mui-palette-text-secondary);
+    }
+}
+
+.bible-version-language-name {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.bible-version-language-count {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--mui-palette-text-secondary);
+}
+
+.bible-version-item .MuiListItemText-primary {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
 .bible-version-empty {
     padding: 8px 0;
     color: var(--mui-palette-text-secondary);

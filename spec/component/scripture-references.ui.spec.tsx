@@ -70,4 +70,52 @@ describe('ScriptureReferences', () => {
         fireEvent.input(screen.getByLabelText('Search'), { target: { value: 'zzzz-no-version' } });
         expect(await screen.findByText('No results found')).toBeInTheDocument();
     });
+
+    it('groups versions by language and only renders the expanded language', async () => {
+        render(<BibleVersionPicker />);
+        fireEvent.click(screen.getByRole('button', { name: 'Bible version' }));
+        expect(await screen.findByRole('dialog')).toBeInTheDocument();
+
+        // The current version (English) starts expanded, but Spanish versions are collapsed.
+        expect(screen.getByText('King James Version (KJV)')).toBeInTheDocument();
+        expect(screen.queryByText('Nueva Versión Internacional (NVI)')).toBeNull();
+        const spanish = screen.getByRole('button', { name: /^Spanish \(\d+\)$/ });
+        expect(spanish).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.getByRole('button', { name: /^English \(\d+\)$/ })).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.click(spanish);
+        expect(spanish).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByText('Nueva Versión Internacional (NVI)')).toBeInTheDocument();
+        expect(screen.queryByText('King James Version (KJV)')).toBeNull();
+
+        fireEvent.click(spanish);
+        expect(spanish).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.queryByText('Nueva Versión Internacional (NVI)')).toBeNull();
+    });
+
+    it('searches across languages and shows matching grouped results', async () => {
+        render(<BibleVersionPicker />);
+        fireEvent.click(screen.getByRole('button', { name: 'Bible version' }));
+        expect(await screen.findByRole('dialog')).toBeInTheDocument();
+
+        fireEvent.input(screen.getByLabelText('Search'), { target: { value: 'Reina-Valera' } });
+        expect(await screen.findByText('Spanish')).toBeInTheDocument();
+        expect(screen.getByText('Reina-Valera 1960 (RVR1960)')).toBeInTheDocument();
+        expect(screen.queryByText('King James Version (KJV)')).toBeNull();
+
+        fireEvent.input(screen.getByLabelText('Search'), { target: { value: 'Korean' } });
+        expect(await screen.findByText('Korean')).toBeInTheDocument();
+        expect(screen.getByText('Korean Living Bible (KLB)')).toBeInTheDocument();
+    });
+
+    it('expands the language of the remembered version', async () => {
+        bibleVersion = 'NVI';
+        render(<BibleVersionPicker />);
+        fireEvent.click(screen.getByRole('button', { name: 'Bible version' }));
+        expect(await screen.findByRole('dialog')).toBeInTheDocument();
+
+        expect(screen.getByRole('button', { name: /^Spanish \(\d+\)$/ })).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByText('Nueva Versión Internacional (NVI)')).toBeInTheDocument();
+        expect(screen.queryByText('King James Version (KJV)')).toBeNull();
+    });
 });
