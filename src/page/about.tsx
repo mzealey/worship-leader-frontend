@@ -341,9 +341,8 @@ const ABOUT_SECTIONS: AboutSection[] = [
                 access: 'Settings > App.',
             },
             {
-                title: 'Song list and toolbar display',
-                description:
-                    'Show the key, time signature and tempo in song list rows, or hide top button text so titles get more room. Player mode has a Hide lyrics switch for the Player song page.',
+                title: 'Song list display',
+                description: 'Show the key, time signature and tempo in song list rows. Player mode has a Hide lyrics switch for the Player song page.',
                 access: 'Settings > App.',
             },
             {

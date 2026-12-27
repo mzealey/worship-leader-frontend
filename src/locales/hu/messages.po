@@ -648,10 +648,6 @@ msgstr "Kapcsolat"
 msgid "Default on device mode"
 msgstr "Az eszköz alapértelmezett módja"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Felső gomb szövegének elrejtése, hogy a címek szélesebbek legyenek"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Még nincs egyetlen lejátszási listád sem. Dalt a dal oldaláról hozzáadva hozhatsz létre egyet."

@@ -648,10 +648,6 @@ msgstr "بايلانىس"
 msgid "Default on device mode"
 msgstr "قۇرعىداعى ادەپكى رەجىم"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "اتاۋلاردى كەڭىرەك ەتۋ ٴۇشىن جوعارعى باتىرماداعى ٴماتىندى جاسىرۋ"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "سىزدە ازىرىنشا ەشقانداي جيناق جوق. جيناق قۇرۋ ٴۇشىن ٴان بەتىنەن اندەر قوسىڭىز."

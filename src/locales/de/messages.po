@@ -648,10 +648,6 @@ msgstr "Kontakt"
 msgid "Default on device mode"
 msgstr "Gerätestandard"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Text der oberen Schaltflächen ausblenden, um die Titel breiter zu machen"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Sie haben noch keine Playlists. Fügen Sie Songs von einer Songseite hinzu, um eine zu erstellen."

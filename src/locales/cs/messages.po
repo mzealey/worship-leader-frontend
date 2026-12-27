@@ -648,10 +648,6 @@ msgstr "Kontaktovat"
 msgid "Default on device mode"
 msgstr "Výchozí podle režimu zařízení"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Skrýt text horního tlačítka, aby byly nadpisy širší"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Zatím nemáte žádné seznamy skladeb. Vytvořte jej přidáním písní ze stránky písně."

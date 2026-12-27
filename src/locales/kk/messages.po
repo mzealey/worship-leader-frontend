@@ -648,10 +648,6 @@ msgstr "Байланыс"
 msgid "Default on device mode"
 msgstr "Құрылғы режимі бойынша әдепкі"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Тақырыптар кеңірек болуы үшін жоғарғы түйменің мәтінін жасырыңыз"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Сізде әзірге ешқандай жинақ жоқ. Жинақ құру үшін ән бетінен әндер қосыңыз."

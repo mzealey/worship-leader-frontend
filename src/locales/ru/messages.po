@@ -648,10 +648,6 @@ msgstr "Связь"
 msgid "Default on device mode"
 msgstr "По умолчанию (как на устройстве)"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Скройте текст верхней кнопки, чтобы сделать заголовки шире"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "У вас ещё нет плейлистов. Добавьте песни со страницы песни, чтобы создать его."

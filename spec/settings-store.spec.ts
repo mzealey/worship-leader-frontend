@@ -38,7 +38,6 @@ describe('settings-store', function () {
             expect(settings['chord-font-size']).toBe(100);
             expect(settings['display-chords']).toBe(true);
             expect(settings['display-lyrics']).toBe(true);
-            expect(settings['hide-toolbar-btn']).toBe(false);
             expect(settings['observe-copyright']).toBe(false);
             expect(settings['show-fingering']).toBe(true);
             expect(settings['show-chord-sheet']).toBe(false);
@@ -128,9 +127,9 @@ describe('settings-store', function () {
 
     describe('updateSetting', function () {
         it('updates a setting value', function () {
-            settingsStoreMod.updateSetting('hide-toolbar-btn', true);
+            settingsStoreMod.updateSetting('show-key-in-list', true);
 
-            expect(settingsStoreMod.getSetting('hide-toolbar-btn')).toBe(true);
+            expect(settingsStoreMod.getSetting('show-key-in-list')).toBe(true);
         });
     });
 
@@ -186,8 +185,9 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('chord-font-size')).toBe(150);
         });
 
-        it('drops obsolete JQM transitions setting during migration', async function () {
+        it('drops obsolete JQM transitions and removed toolbar text settings during migration', async function () {
             persistentStorage.set('setting-transitions', 'true');
+            persistentStorage.set('setting-hide-toolbar-btn', 'true');
             persistentStorage.set('setting-song-zoom', 'large');
 
             vi.resetModules();
@@ -202,6 +202,7 @@ describe('settings-store', function () {
 
             expect(freshMod.getSetting('song-zoom')).toBe(180);
             expect(persistentStorage.get('setting-transitions')).toBeUndefined();
+            expect(persistentStorage.get('setting-hide-toolbar-btn')).toBeUndefined();
         });
 
         it('migrates legacy persisted song-zoom values', async function () {
@@ -299,6 +300,24 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('app-mode')).toBe('worship');
             expect(freshMod.getSetting('player-shuffle')).toBe(false);
             expect(freshMod.getSetting('theme')).toBe('dark');
+        });
+
+        it('drops the removed hide-toolbar-btn setting from persisted state', async function () {
+            persistentStorage.set(
+                'settings-storage',
+                JSON.stringify({
+                    state: { settings: { 'hide-toolbar-btn': true, theme: 'dark' } },
+                    version: 7,
+                }),
+            );
+
+            vi.resetModules();
+            vi.doMock('../src/splash-util.es5', () => ({ is_bot: () => false }));
+            vi.doMock('../src/util', () => ({ is_cordova: () => false }));
+
+            const freshMod = await import('../src/settings-store');
+            expect(freshMod.getSetting('theme')).toBe('dark');
+            expect(freshMod.useSettingsStore.getState().settings).not.toHaveProperty('hide-toolbar-btn');
         });
 
         it('keeps player mode and shuffle when already valid', async function () {

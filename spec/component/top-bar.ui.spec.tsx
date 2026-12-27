@@ -4,7 +4,6 @@ import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 let TopBar: typeof import('../../src/component/top-bar').TopBar;
-let hideToolbarBtn = false;
 
 describe('TopBar', () => {
     const originalTitle = document.title;
@@ -14,21 +13,13 @@ describe('TopBar', () => {
         vi.clearAllMocks();
 
         vi.doMock('../../src/i18n', createI18nMock);
-        hideToolbarBtn = false;
-        vi.doMock('../../src/settings-store', () => ({
-            useSetting: (key: string) => (key === 'hide-toolbar-btn' ? [hideToolbarBtn, vi.fn()] : [undefined, vi.fn()]),
-            updateSetting: vi.fn(),
-        }));
-
         const mod = await import('../../src/component/top-bar');
         TopBar = mod.TopBar;
 
         document.title = originalTitle;
-        document.documentElement.classList.remove('no-header-btn-text');
     });
 
     afterEach(() => {
-        document.documentElement.classList.remove('no-header-btn-text');
         vi.restoreAllMocks();
     });
 
@@ -301,12 +292,5 @@ describe('TopBar', () => {
 
         expect(document.title).toContain('JSX Page');
         expect(document.title).toContain('Worship Leader');
-    });
-
-    it('applies the no-header-btn-text class when hide-toolbar-btn is enabled', () => {
-        hideToolbarBtn = true;
-        renderWithProviders(<TopBar title="Test" />);
-
-        expect(document.documentElement.classList.contains('no-header-btn-text')).toBe(true);
     });
 });

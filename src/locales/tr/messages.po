@@ -648,10 +648,6 @@ msgstr "İletişim"
 msgid "Default on device mode"
 msgstr "Cihaz modunda varsayılan"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Başlıkları genişletmek için üst düğme metnini gizle"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Henüz bir listeniz yok. Bir liste oluşturmak için ilahi sayfasından ilahi ekleyin."

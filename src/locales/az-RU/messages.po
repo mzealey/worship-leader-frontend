@@ -648,10 +648,6 @@ msgstr "Әлагə"
 msgid "Default on device mode"
 msgstr "Ҹиһазын стандарт режими"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Башлыглары ҝенишлəндирмəк үчүн јухары дүјмəнин мəтни ҝизлəт"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Һəлə һеч бир сијаһыныз јохдур. Јаратмаг үчүн маһны сəһифəсиндəн маһны əлавə един."

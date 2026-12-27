@@ -199,7 +199,7 @@ describe('PageSettings', () => {
         const viewOptionsSection = screen.getByRole('heading', { name: 'View options' }).closest('section')!;
 
         expect(within(appSection).getByText('Show key, time signature and tempo in song list')).toBeInTheDocument();
-        expect(within(appSection).getByText('Hide top button text to make titles wider')).toBeInTheDocument();
+        expect(within(appSection).queryByText('Hide top button text to make titles wider')).toBeNull();
         expect(within(appSection).queryByText('Display Lyrics?')).toBeNull();
         expect(screen.queryByRole('heading', { name: 'Display' })).toBeNull();
         expect(within(viewOptionsSection).getByText('Display Lyrics?')).toBeInTheDocument();
@@ -503,7 +503,6 @@ describe('PageSettings', () => {
         expect(screen.queryByText('View options')).toBeNull();
         expect(screen.queryByText('Presentation')).toBeNull();
         expect(screen.queryByText('Show key, time signature and tempo in song list')).toBeNull();
-        expect(screen.queryByText('Hide top button text to make titles wider')).toBeNull();
         expect(screen.queryByRole('button', { name: 'Import/Export' })).toBeNull();
         expect(screen.queryByText(/Song font size/)).toBeNull();
         expect(screen.queryByText(/Display Lyrics\?/)).toBeNull();

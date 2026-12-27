@@ -648,10 +648,6 @@ msgstr "Fifandraisana"
 msgid "Default on device mode"
 msgstr "Mahazatra araka ny fitaovana"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Afeno ny soratry ny bokotra ambony mba hidadasika ny lohateny"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Mbola tsy manana lisitra hira ianao. Ampio hira avy amin'ny pejin'ny hira hamoronana iray."

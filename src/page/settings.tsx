@@ -333,7 +333,6 @@ export const PageSettings = () => {
                             <>
                                 <div className="settings-list">
                                     <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
-                                    <SettingSwitch setting="hide-toolbar-btn" label={t`Hide top button text to make titles wider`} />
                                 </div>
 
                                 <Button

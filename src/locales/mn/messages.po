@@ -648,10 +648,6 @@ msgstr "Холбогдох"
 msgid "Default on device mode"
 msgstr "Төхөөрөмжийн өгөгдмөл горим"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "Дууны нэр илүү өргөн болгохын тулд дээд товчны текстийг нуух"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Танд одоогоор тоглуулах жагсаалт байхгүй байна. Үүсгэхийн тулд дууны хуудаснаас дуу нэмнэ үү."

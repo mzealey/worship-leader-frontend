@@ -648,10 +648,6 @@ msgstr "قونتاقت"
 msgid "Default on device mode"
 msgstr "تۉزمۅكتۉن دەمەيكى رەجىمى"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "اتتاردى چوڭۇرااق قىلىش ۉچۉن جوعورۇ جاقتاعى باسقىچتىن تەكستىن جاشىرۇۇ"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "سىزدە ازىرىنچا ەچ قانداي جىيناق جوق. جىيناق جاراتىش ۉچۉن ىر بەتىنەن ىرلاردى قوشۇڭۇز."

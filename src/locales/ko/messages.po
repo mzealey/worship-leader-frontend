@@ -648,10 +648,6 @@ msgstr "연락처"
 msgid "Default on device mode"
 msgstr "기기 모드 기본값"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "제목이 더 넓게 보이도록 상단 버튼 텍스트 숨기기"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "아직 재생목록이 없습니다. 찬양 페이지에서 찬양을 추가하여 만드세요."

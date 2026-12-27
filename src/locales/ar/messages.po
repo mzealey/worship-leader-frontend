@@ -648,10 +648,6 @@ msgstr "اتصال بنا"
 msgid "Default on device mode"
 msgstr "الوضع الافتراضي على الجهاز"
 
-#: src/page/settings.tsx
-msgid "Hide top button text to make titles wider"
-msgstr "إخفاء نص الزر العلوي لجعل العناوين أعرض"
-
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "ليس لديك أي قوائم تشغيل بعد. أضف ترانيم من صفحة الترنيمة لإنشاء واحدة."

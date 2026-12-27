@@ -64,7 +64,6 @@ export interface Settings {
     'chord-font-size': number;
     'display-chords': boolean;
     'display-lyrics': boolean;
-    'hide-toolbar-btn': boolean;
     'observe-copyright': boolean;
     'show-chord-sheet': boolean;
     'show-chords-in-presentation': boolean;
@@ -89,7 +88,6 @@ const default_settings: Settings = {
     'chord-font-size': CHORD_FONT_SIZE_DEFAULT,
     'display-chords': !is_bot(), // Don't show chords by default if it is a bot
     'display-lyrics': true,
-    'hide-toolbar-btn': false,
     'observe-copyright': BUILD_TYPE == 'www' ? false : true,
     'show-chord-sheet': false,
     'show-chords-in-presentation': false,
@@ -138,9 +136,13 @@ function migrateFromPersistentStorage(): Settings {
     };
 
     // Migrate each setting from persistentStorage
-    // Remove JQM-only settings that are obsolete in the React app. Page
-    // transitions were controlled by JQM and have no React equivalent.
-    if (typeof persistentStorage.remove === 'function') persistentStorage.remove('setting-transitions');
+    // Remove settings that are obsolete in the React app. Page transitions
+    // were controlled by JQM and have no React equivalent; hide-toolbar-btn
+    // was removed from the settings UI.
+    if (typeof persistentStorage.remove === 'function') {
+        persistentStorage.remove('setting-transitions');
+        persistentStorage.remove('setting-hide-toolbar-btn');
+    }
 
     for (const setting of Object.keys(default_settings) as Array<keyof Settings>) {
         const storageKey = setting === 'observe-copyright' ? setting : `setting-${setting}`;
@@ -219,15 +221,18 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 7,
+            version: 8,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
                 if (!persistedSettings) return { settings: default_settings };
 
+                const cleanedSettings = { ...persistedSettings } as Record<string, unknown>;
+                delete cleanedSettings['hide-toolbar-btn'];
+
                 const migratedSettings: Settings = {
                     ...default_settings,
-                    ...persistedSettings,
+                    ...(cleanedSettings as Partial<Settings>),
                     'app-mode': normalize_app_mode(persistedSettings['app-mode']),
                     'player-shuffle': persistedSettings['player-shuffle'] === true,
                     'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),

@@ -4,7 +4,6 @@ import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import { Children, Fragment, isValidElement, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
-import { useSetting } from '../settings-store';
 import * as Icon from './icons';
 
 const load_top_bar_popover = () => import('./top-bar-popover');
@@ -79,7 +78,6 @@ function flatten_children(children: ReactNode): ReactNode[] {
 }
 
 export function TopBar({ style, noMenu, noSpacer, className, menuOnly, menuSections, before, documentTitle, title, children }: TopBarProps) {
-    const [hide_toolbar_btn] = useSetting('hide-toolbar-btn');
     const toolbarRef = useRef<HTMLDivElement | null>(null);
     const actionsRef = useRef<HTMLDivElement | null>(null);
     const items = useMemo(() => Children.toArray(flatten_children(children)), [children]);
@@ -91,10 +89,6 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, menuSecti
     useEffect(() => {
         document.title = (doc_title ? `${doc_title} - ` : '') + t`Worship Leader`;
     }, [doc_title]);
-
-    useEffect(() => {
-        document.documentElement.classList.toggle('no-header-btn-text', !!hide_toolbar_btn);
-    }, [hide_toolbar_btn]);
 
     const has_menu_only = !!menuOnly || !!menuSections;
     const measure_actions = () => {
