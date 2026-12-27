@@ -176,6 +176,22 @@
             }
         }
 
+        .song-controls-auto-scroll .MuiButton-root {
+            min-height: 34px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1.2;
+            text-transform: none;
+            white-space: nowrap;
+
+            .MuiButton-startIcon {
+                margin-inline-end: 5px;
+                margin-inline-start: 0;
+            }
+        }
+
         @media (max-width: 599.95px) {
             .MuiFormControlLabel-root {
                 min-height: 44px;
@@ -189,6 +205,11 @@
             .MuiNativeSelect-root {
                 font-size: 0.9375rem;
                 padding: 6px 30px 6px 6px;
+            }
+
+            .song-controls-auto-scroll .MuiButton-root {
+                min-height: 42px;
+                font-size: 0.875rem;
             }
         }
     }

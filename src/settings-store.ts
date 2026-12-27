@@ -59,7 +59,7 @@ export function normalize_chord_font_size(value: unknown): number {
 
 export interface Settings {
     'app-mode': AppMode;
-    'auto-advance-interval': number;
+    'auto-scroll-enabled': boolean;
     'auto-scroll-speed': number;
     'bible-version': string;
     'player-shuffle': boolean;
@@ -96,7 +96,7 @@ export interface Settings {
 
 const default_settings: Settings = {
     'app-mode': 'worship',
-    'auto-advance-interval': 30,
+    'auto-scroll-enabled': false,
     'auto-scroll-speed': 40,
     'bible-version': 'ESV',
     'player-shuffle': false,

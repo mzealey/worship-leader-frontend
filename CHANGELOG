@@ -1,5 +1,5 @@
 10.2.1 - 22/12/2026
-- Add song reading controls with section navigation, auto-scroll (adjustable speed) and auto-advance between sections, plus matching sliders in View options
+- Add an optional auto-scroll button alongside the song chord controls, enabled from View options along with an adjustable scroll speed
 - Make song scripture references clickable BibleGateway links with a remembered Bible version picker, grouped by language and searchable
 - Add presentation slide pagination with max lines per slide, optional section headings, background images with brightness/blur and text shadow
 - Add Simplify chords and Show chord boxes view options, plus a custom colour picker for arbitrary chord and presentation colours

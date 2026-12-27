@@ -25,8 +25,8 @@ describe('SongViewOptions', () => {
             'show-chord-boxes': false,
             'use-h-notation': false,
             'use-solfege': false,
+            'auto-scroll-enabled': false,
             'auto-scroll-speed': 40,
-            'auto-advance-interval': 30,
             sidebyside: false,
         };
         settingSetters = Object.fromEntries(Object.keys(settingValues).map((key) => [key, vi.fn()]));
@@ -84,21 +84,22 @@ describe('SongViewOptions', () => {
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
     });
 
-    it('shows and updates the auto-scroll speed and auto-advance interval', () => {
-        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+    it('hides auto-scroll speed until auto-scroll is enabled and allows enabling it', () => {
+        const hidden = renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
+        const toggle = screen.getByRole('switch', { name: 'Auto-scroll' });
+        expect(toggle).not.toBeChecked();
+        expect(screen.queryByRole('slider', { name: 'Auto-scroll speed' })).toBeNull();
+        fireEvent.click(toggle);
+        expect(settingSetters['auto-scroll-enabled']).toHaveBeenCalledWith(true);
+        hidden.unmount();
 
+        settingValues['auto-scroll-enabled'] = true;
+        renderWithProviders(<SongViewOptions open onClose={vi.fn()} />);
         expect(screen.getByText('Auto-scroll speed')).toBeInTheDocument();
         expect(screen.getByText('40 px/s')).toBeInTheDocument();
-        expect(screen.getByText('Auto-advance interval')).toBeInTheDocument();
-        expect(screen.getByText('30 s')).toBeInTheDocument();
-
         const speed = screen.getByRole('slider', { name: 'Auto-scroll speed' });
         fireEvent.keyDown(speed, { key: 'ArrowRight' });
         expect(settingSetters['auto-scroll-speed']).toHaveBeenCalledWith(45);
-
-        const interval = screen.getByRole('slider', { name: 'Auto-advance interval' });
-        fireEvent.keyDown(interval, { key: 'ArrowLeft' });
-        expect(settingSetters['auto-advance-interval']).toHaveBeenCalledWith(25);
     });
 
     it('hides all other view options when display lyrics is disabled', () => {
@@ -244,8 +245,8 @@ describe('SongViewOptions', () => {
             'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
+            'auto-scroll-enabled',
             'auto-scroll-speed',
-            'auto-advance-interval',
         ]);
     });
 });

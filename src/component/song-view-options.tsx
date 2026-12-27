@@ -55,10 +55,9 @@ export function SongViewOptionsContent() {
     const [chordFontSize, setChordFontSize] = useSetting('chord-font-size');
     const [color, setColor] = useSetting('chord-color');
     const [displayChords] = useSetting('display-chords');
+    const [autoScrollEnabled] = useSetting('auto-scroll-enabled');
     const [autoScrollSpeed, setAutoScrollSpeed] = useSetting('auto-scroll-speed');
-    const [autoAdvanceInterval, setAutoAdvanceInterval] = useSetting('auto-advance-interval');
     const scroll_speed = typeof autoScrollSpeed === 'number' && Number.isFinite(autoScrollSpeed) ? autoScrollSpeed : 40;
-    const advance_interval = typeof autoAdvanceInterval === 'number' && Number.isFinite(autoAdvanceInterval) ? autoAdvanceInterval : 30;
 
     const changeZoom = (delta: number) => {
         setZoom(normalize_song_zoom(zoom + delta));
@@ -81,8 +80,8 @@ export function SongViewOptionsContent() {
             'show-chord-boxes',
             'use-h-notation',
             'use-solfege',
+            'auto-scroll-enabled',
             'auto-scroll-speed',
-            'auto-advance-interval',
         ]);
     };
 
@@ -94,37 +93,25 @@ export function SongViewOptionsContent() {
                 <>
                     <ViewOptionSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} />
 
-                    <div className="view-options-field">
-                        <div className="view-options-slider-header">
-                            <span className="view-options-field-label">{t`Auto-scroll speed`}</span>
-                            <span className="view-options-slider-value">{scroll_speed} px/s</span>
-                        </div>
-                        <Slider
-                            size="small"
-                            min={10}
-                            max={120}
-                            step={5}
-                            value={scroll_speed}
-                            onChange={(_e, value) => setAutoScrollSpeed(Array.isArray(value) ? value[0] : value)}
-                            aria-label={t`Auto-scroll speed`}
-                        />
-                    </div>
+                    <ViewOptionSwitch setting="auto-scroll-enabled" label={t`Auto-scroll`} />
 
-                    <div className="view-options-field">
-                        <div className="view-options-slider-header">
-                            <span className="view-options-field-label">{t`Auto-advance interval`}</span>
-                            <span className="view-options-slider-value">{advance_interval} s</span>
+                    {autoScrollEnabled ? (
+                        <div className="view-options-field">
+                            <div className="view-options-slider-header">
+                                <span className="view-options-field-label">{t`Auto-scroll speed`}</span>
+                                <span className="view-options-slider-value">{scroll_speed} px/s</span>
+                            </div>
+                            <Slider
+                                size="small"
+                                min={10}
+                                max={120}
+                                step={5}
+                                value={scroll_speed}
+                                onChange={(_e, value) => setAutoScrollSpeed(Array.isArray(value) ? value[0] : value)}
+                                aria-label={t`Auto-scroll speed`}
+                            />
                         </div>
-                        <Slider
-                            size="small"
-                            min={5}
-                            max={120}
-                            step={5}
-                            value={advance_interval}
-                            onChange={(_e, value) => setAutoAdvanceInterval(Array.isArray(value) ? value[0] : value)}
-                            aria-label={t`Auto-advance interval`}
-                        />
-                    </div>
+                    ) : null}
 
                     <div className="view-options-field">
                         <span className="view-options-field-label">{t`Song font size`}</span>

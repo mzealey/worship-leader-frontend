@@ -317,7 +317,7 @@ describe('PageSettings', () => {
             'use-h-notation',
             'use-solfege',
             'auto-scroll-speed',
-            'auto-advance-interval',
+            'auto-scroll-enabled',
         ]);
     });
 

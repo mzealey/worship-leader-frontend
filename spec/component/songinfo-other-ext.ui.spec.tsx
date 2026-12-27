@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { createUseDialogMock } from '../helpers/mocks/use-dialog';
@@ -28,8 +28,8 @@ let presentationPosition: 'top' | 'middle' = 'middle';
 let presentationBackgroundColor = '#000000';
 let presentationTextColor = '#FFFFFF';
 let displayChords = false;
+let autoScrollEnabled = false;
 let autoScrollSpeed = 40;
-let autoAdvanceInterval = 30;
 let showChordSheet = false;
 let chordColor = '#000000';
 let useHNotation = false;
@@ -92,8 +92,8 @@ async function loadOther() {
     presentationBackgroundColor = '#000000';
     presentationTextColor = '#FFFFFF';
     displayChords = false;
+    autoScrollEnabled = false;
     autoScrollSpeed = 40;
-    autoAdvanceInterval = 30;
     showChordSheet = false;
     chordColor = '#000000';
     useHNotation = false;
@@ -135,8 +135,8 @@ async function loadOther() {
             if (key === 'chord-color') return [chordColor, vi.fn()];
             if (key === 'use-h-notation') return [useHNotation, vi.fn()];
             if (key === 'use-solfege') return [useSolfege, vi.fn()];
+            if (key === 'auto-scroll-enabled') return [autoScrollEnabled, vi.fn()];
             if (key === 'auto-scroll-speed') return [autoScrollSpeed, vi.fn()];
-            if (key === 'auto-advance-interval') return [autoAdvanceInterval, vi.fn()];
             return [false, vi.fn()];
         },
     }));
@@ -765,56 +765,23 @@ describe('songinfo-other extended', () => {
             expect(getSongXML()).toHaveAttribute('data-songxml', '<chorus>Second</chorus>');
         });
 
-        it('shows reading section navigation and scrolls between sections', () => {
-            const song = {
-                ...mockSong,
-                songxml: '<verse>First</verse><chorus>Second</chorus><verse>Third</verse>',
-            };
-            renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
+        it('hides auto-scroll by default and shows it alongside chord controls when enabled', () => {
+            const hidden = renderWithProviders(<SongsDisplay song={mockSong} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />);
+            expect(screen.queryByRole('button', { name: 'Auto-scroll' })).toBeNull();
+            hidden.unmount();
 
-            const toolbar = screen.getByRole('toolbar', { name: 'Song controls' });
-            expect(toolbar).toBeInTheDocument();
-            expect(screen.getByText('Verse 1')).toBeInTheDocument();
-            expect(screen.getByText('1 / 3')).toBeInTheDocument();
-            expect(screen.getByLabelText('Previous section')).toBeDisabled();
-
-            fireEvent.click(screen.getByLabelText('Next section'));
-            expect(screen.getByText('Chorus 1')).toBeInTheDocument();
-            expect(screen.getByText('2 / 3')).toBeInTheDocument();
-            expect(scrollToMock).toHaveBeenCalledWith(document.documentElement, 0, 300);
-
-            fireEvent.click(screen.getByLabelText('Previous section'));
-            expect(screen.getByText('Verse 1')).toBeInTheDocument();
-            expect(screen.getByText('1 / 3')).toBeInTheDocument();
-        });
-
-        it('auto-advances through sections and stops after the last section', () => {
-            vi.useFakeTimers();
-            autoAdvanceInterval = 2;
-            const song = {
-                ...mockSong,
-                songxml: '<verse>First</verse><chorus>Second</chorus>',
-            };
-            renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
-
-            const auto_advance = screen.getByRole('button', { name: 'Auto-advance' });
-            expect(auto_advance).toHaveAttribute('aria-pressed', 'false');
-            fireEvent.click(auto_advance);
-            expect(auto_advance).toHaveAttribute('aria-pressed', 'true');
-
-            act(() => {
-                vi.advanceTimersByTime(2000);
-            });
-            expect(screen.getByText('Chorus 1')).toBeInTheDocument();
-            expect(screen.getByText('2 / 2')).toBeInTheDocument();
-
-            act(() => {
-                vi.advanceTimersByTime(2000);
-            });
-            expect(auto_advance).toHaveAttribute('aria-pressed', 'false');
+            autoScrollEnabled = true;
+            displayChords = true;
+            renderWithProviders(<SongsDisplay song={mockSong} transpose={{ id: 1 } as any} update_item_refs={vi.fn()} />);
+            const buttons = document.querySelector('.song-controls-buttons') as HTMLElement;
+            expect(buttons).toBeInTheDocument();
+            expect(within(buttons).getByRole('button', { name: 'Auto-scroll' })).toBeInTheDocument();
+            expect(buttons.querySelector('[data-testid="capo-change"]')).toBeInTheDocument();
+            expect(buttons.querySelector('[data-testid="chord-select"]')).toBeInTheDocument();
         });
 
         it('auto-scrolls the page and can be paused', () => {
+            autoScrollEnabled = true;
             const frame_callbacks: FrameRequestCallback[] = [];
             const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
                 frame_callbacks.push(cb);
@@ -823,11 +790,7 @@ describe('songinfo-other extended', () => {
             const cancel = vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
             Object.defineProperty(document.documentElement, 'scrollHeight', { configurable: true, value: 2000 });
             document.documentElement.scrollTop = 0;
-            const song = {
-                ...mockSong,
-                songxml: '<verse>First</verse><chorus>Second</chorus>',
-            };
-            const { unmount } = renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
+            const { unmount } = renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
 
             const auto_scroll = screen.getByRole('button', { name: 'Auto-scroll' });
             fireEvent.click(auto_scroll);
@@ -847,15 +810,16 @@ describe('songinfo-other extended', () => {
             delete (document.documentElement as unknown as { scrollHeight?: number }).scrollHeight;
         });
 
-        it('hides reading controls in presentation and disables auto-advance for single-section songs', () => {
-            const song = { ...mockSong, songxml: '<verse>Only</verse>' };
-            const normal = renderWithProviders(<SongsDisplay song={song} update_item_refs={vi.fn()} />);
-            expect(screen.getByRole('button', { name: 'Auto-advance' })).toBeDisabled();
-            expect(screen.getByText('1 / 1')).toBeInTheDocument();
-            normal.unmount();
+        it('hides auto-scroll in presentation and sheet music views', () => {
+            autoScrollEnabled = true;
+            const presentation = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            expect(screen.queryByRole('button', { name: 'Auto-scroll' })).toBeNull();
+            presentation.unmount();
 
-            renderWithProviders(<SongsDisplay song={song} in_presentation update_item_refs={vi.fn()} />);
-            expect(screen.queryByRole('toolbar', { name: 'Song controls' })).toBeNull();
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+            expect(screen.getByRole('button', { name: 'Auto-scroll' })).toBeInTheDocument();
+            fireEvent.click(screen.getByRole('tab', { name: 'Sheet Music' }));
+            expect(screen.queryByRole('button', { name: 'Auto-scroll' })).toBeNull();
         });
 
         it('keeps the whole song when separate verses are disabled or not presenting', () => {
