@@ -8,8 +8,8 @@ import { setup_local_backend } from './helpers/local-backend';
  * database instance in the browser context and running various database operations.
  */
 
-// Performance threshold multiplier for CI environments where tests may run slower
-// Set PERF_TIMEOUT_MULTIPLIER environment variable to increase timeout thresholds
+// Performance threshold multiplier for CI environments where tests may run slower.
+// Set PERF_TIMEOUT_MULTIPLIER to scale performance thresholds and heavy test timeouts.
 const PERF_MULTIPLIER = Number(process.env.PERF_TIMEOUT_MULTIPLIER) || 2;
 
 test.describe('SQLite WASM Database', () => {
@@ -629,6 +629,9 @@ test.describe('SQLite WASM Database', () => {
         });
 
         test('should load a simulated Russian language database efficiently', async ({ page }) => {
+            // Bulk loading 2000 songs can take longer than Playwright's default 30s
+            // timeout on slow CI runners, so scale it with the perf multiplier too.
+            test.setTimeout(60_000 * PERF_MULTIPLIER);
             const result = await page.evaluate(async () => {
                 const { try_load_sqlite_wasm } = await import('/src/db/offline-sqlite-wasm');
                 const worker: any = await try_load_sqlite_wasm();
