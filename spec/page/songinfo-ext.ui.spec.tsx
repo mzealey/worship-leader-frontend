@@ -245,8 +245,8 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
             ) : null,
     }));
     vi.doMock('../../src/component/top-bar', () => ({
-        TopBar: ({ title, before, children, menuOnly, className }: any) => (
-            <div data-testid="topbar" className={className}>
+        TopBar: ({ title, before, children, menuOnly, menuSections, className }: any) => (
+            <div data-testid="topbar" className={className} data-menu-sections={JSON.stringify(menuSections)}>
                 <div data-testid="topbar-before">{before}</div>
                 <div data-testid="topbar-title">{title}</div>
                 <div data-testid="topbar-menu">{menuOnly}</div>
@@ -508,6 +508,14 @@ describe('PageSongInfo extended', () => {
         expect(screen.getByText('Submit New Song')).toBeInTheDocument();
         expect(screen.getByTestId('present-btn')).toBeInTheDocument();
         expect(screen.getByText('Share')).toBeInTheDocument();
+        expect(screen.getByTestId('topbar')).toHaveAttribute(
+            'data-menu-sections',
+            JSON.stringify([
+                ['favourite', 'set-toggle', 'share', 'present', 'print'],
+                ['copy', 'correct', 'refresh', 'new'],
+                ['view-options', 'presentation-options'],
+            ]),
+        );
         expect(setLastButtonHandler).toHaveBeenCalledWith(expect.objectContaining({ to: '/song/1' }));
         expect(matchMediaWatcherMock).toHaveBeenCalledWith('print', expect.any(Function));
         expect(matchMediaWatcherMock).toHaveBeenCalledWith('(max-width: 599.95px)', expect.any(Function));

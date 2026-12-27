@@ -500,29 +500,30 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                     menuOnly={
                         <Fragment>
                             {display_lyrics && canPrint ? (
-                                <ImageButton icon={Icon.Print} onClick={do_print}>
+                                <ImageButton key="print" icon={Icon.Print} onClick={do_print}>
                                     {t`Print`}
                                 </ImageButton>
                             ) : null}
 
                             {display_lyrics ? (
-                                <ImageButton icon={Icon.Copy} onClick={do_show_copy}>
+                                <ImageButton key="copy" icon={Icon.Copy} onClick={do_show_copy}>
                                     {t`Copy Song`}
                                 </ImageButton>
                             ) : null}
 
                             {display_lyrics ? (
-                                <ImageButton icon={Icon.EditSong} onClick={do_show_edit}>
+                                <ImageButton key="correct" icon={Icon.EditSong} onClick={do_show_edit}>
                                     {t`Correct Song`}
                                 </ImageButton>
                             ) : null}
                             {display_lyrics ? (
-                                <ImageButton icon={Icon.NewSong} onClick={show_new}>
+                                <ImageButton key="new" icon={Icon.NewSong} onClick={show_new}>
                                     {t`Submit New Song`}
                                 </ImageButton>
                             ) : null}
 
                             <ImageButton
+                                key="presentation-options"
                                 onClick={() => setShowPresentationOptions((show) => !show)}
                                 icon={Icon.PresentCast}
                                 aria-expanded={show_presentation_options}
@@ -531,24 +532,30 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                                 {t`Presentation Options`}
                             </ImageButton>
 
-                            <SongRefreshBtn onClick={refresh_song} />
+                            <SongRefreshBtn key="refresh" onClick={refresh_song} />
                         </Fragment>
                     }
+                    menuSections={[
+                        ['favourite', 'set-toggle', 'share', 'present', 'print'],
+                        ['copy', 'correct', 'refresh', 'new'],
+                        ['view-options', 'presentation-options'],
+                    ]}
                 >
-                    <FavouriteButton song={song} />
+                    <FavouriteButton key="favourite" song={song} />
 
                     {set_id ? (
-                        <ImageButton component={Link} to={`/song/${requested_song_id}`} icon={Icon.ExitSet}>
+                        <ImageButton key="set-toggle" component={Link} to={`/song/${requested_song_id}`} icon={Icon.ExitSet}>
                             {t`Exit Set`}
                         </ImageButton>
                     ) : (
-                        <ImageButton onClick={show_add_to_set} icon={Icon.AddToSet}>
+                        <ImageButton key="set-toggle" onClick={show_add_to_set} icon={Icon.AddToSet}>
                             {t`Add to Set`}
                         </ImageButton>
                     )}
 
                     {display_lyrics ? (
                         <SongPresentBtn
+                            key="present"
                             show_dialog={do_show_present}
                             enter_single_presentor_mode={enter_single_presentor_mode}
                             auto_present={present_on_load}
@@ -556,11 +563,12 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                         />
                     ) : null}
 
-                    <ImageButton onClick={show_share} icon={Icon.Share}>
+                    <ImageButton key="share" onClick={show_share} icon={Icon.Share}>
                         {t`Share`}
                     </ImageButton>
 
                     <ImageButton
+                        key="view-options"
                         onClick={() => setShowViewOptions((show) => !show)}
                         icon={Icon.Tune}
                         aria-expanded={show_view_options}

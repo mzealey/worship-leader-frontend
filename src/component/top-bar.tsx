@@ -53,6 +53,12 @@ interface TopBarProps {
     noSpacer?: boolean;
     className?: string;
     menuOnly?: ReactNode;
+    /**
+     * Optional ordered sections for the overflow menu, expressed as item keys.
+     * Items are the children passed to TopBar plus menuOnly entries, and a
+     * divider is rendered between non-empty sections.
+     */
+    menuSections?: string[][];
     before?: ReactNode;
     documentTitle?: string;
     title?: ReactNode | string;
@@ -72,11 +78,12 @@ function flatten_children(children: ReactNode): ReactNode[] {
     return result;
 }
 
-export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, documentTitle, title, children }: TopBarProps) {
+export function TopBar({ style, noMenu, noSpacer, className, menuOnly, menuSections, before, documentTitle, title, children }: TopBarProps) {
     const [hide_toolbar_btn] = useSetting('hide-toolbar-btn');
     const toolbarRef = useRef<HTMLDivElement | null>(null);
     const actionsRef = useRef<HTMLDivElement | null>(null);
     const items = useMemo(() => Children.toArray(flatten_children(children)), [children]);
+    const menu_only_items = useMemo(() => flatten_children(menuOnly), [menuOnly]);
     const [visible_count, set_visible_count] = useState(items.length);
 
     const doc_title = documentTitle || (typeof title === 'string' ? title : '') || '';
@@ -89,7 +96,7 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
         document.documentElement.classList.toggle('no-header-btn-text', !!hide_toolbar_btn);
     }, [hide_toolbar_btn]);
 
-    const has_menu_only = !!menuOnly;
+    const has_menu_only = !!menuOnly || !!menuSections;
     const measure_actions = () => {
         const toolbar = toolbarRef.current;
         const actions = actionsRef.current;
@@ -185,6 +192,35 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
     const show_menu = !noMenu && (has_menu_only || hidden_items.length > 0);
     const has_content = !!before || !!title || !!children || show_menu;
 
+    let menu_content: ReactNode;
+    if (menuSections) {
+        const items_by_key = new Map<string, ReactNode>();
+        for (const item of [...items, ...menu_only_items]) {
+            if (isValidElement(item) && item.key != null) items_by_key.set(String(item.key), item);
+        }
+        const sections = menuSections
+            .map((keys) =>
+                keys.flatMap((key) => {
+                    const item = items_by_key.get(key);
+                    return item === undefined ? [] : [item];
+                }),
+            )
+            .filter((section) => section.length > 0);
+        menu_content = sections.map((section, index) => (
+            <Fragment key={index}>
+                {index > 0 ? <hr className="menu-popover-divider" /> : null}
+                {section}
+            </Fragment>
+        ));
+    } else {
+        menu_content = (
+            <>
+                {items}
+                {menuOnly}
+            </>
+        );
+    }
+
     return (
         <div className="topbar">
             {has_content ? (
@@ -226,10 +262,7 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, before, d
                     </Toolbar>
                     {show_menu ? (
                         <div className="topbar-menu">
-                            <MenuButton>
-                                {items}
-                                {menuOnly}
-                            </MenuButton>
+                            <MenuButton>{menu_content}</MenuButton>
                         </div>
                     ) : null}
                 </AppBar>

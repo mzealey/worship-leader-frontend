@@ -214,6 +214,35 @@ describe('TopBar', () => {
         expect(visible_action_count()).toBe(3);
     });
 
+    it('orders grouped menu sections and separates them with dividers', async () => {
+        mock_widths({ appbar: 1000, before: 100, item_widths: [100] });
+        renderWithProviders(
+            <TopBar
+                title="Song"
+                menuOnly={
+                    <>
+                        <button key="share">Share</button>
+                        <button key="copy">Copy Song</button>
+                        <button key="refresh">Refresh Song</button>
+                    </>
+                }
+                menuSections={[['favourite', 'add-to-set', 'share'], ['copy', 'refresh'], ['view-options']]}
+            >
+                <button key="favourite">My Favourite</button>
+                <button key="add-to-set">Add to Set</button>
+                <button key="view-options">View Options</button>
+            </TopBar>,
+        );
+
+        fireEvent.click(screen.getByRole('button', { name: 'Menu' }));
+        await waitFor(() => expect(document.querySelector('.menu-popover-content')).toBeInTheDocument());
+
+        const menu = document.querySelector('.menu-popover-content')!;
+        const entries = Array.from(menu.children).map((el) => (el.tagName === 'HR' ? '---' : el.textContent));
+        expect(entries).toEqual(['My Favourite', 'Add to Set', 'Share', '---', 'Copy Song', 'Refresh Song', '---', 'View Options']);
+        expect(menu.querySelectorAll('.menu-popover-divider')).toHaveLength(2);
+    });
+
     it('keeps the ellipsis menu for menuOnly options and includes fitting toolbar actions in it', async () => {
         mock_widths({ appbar: 1000, before: 100, item_widths: [100] });
         renderWithProviders(

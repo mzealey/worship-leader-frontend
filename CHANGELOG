@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Reorder the song action menu into favourite/add/share/present/print, editing actions and view/presentation options, with separators between sections
 - Fix clipped floating input labels in Rename Set, New Playlist and other dialog forms, and enlarge dropdown menus, search filters and song selects on mobile
 - Hide the Capo selector on songs without chords, and always include top bar action buttons in the dropdown menu as well as inline
 - Keep the Add to playlist dialog actions above the mobile virtual keyboard, keep the name field fixed above the scrolling list and stop its label being clipped when focused

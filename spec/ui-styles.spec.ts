@@ -134,6 +134,7 @@ describe('shared UI styles', () => {
         const css = compile_scss('src/sass/index.scss');
         expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.menu-popover-content\s*\{[^}]*min-width:\s*236px/);
         expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.menu-popover-content > \*\s*\{[^}]*min-height:\s*48px/);
+        expect(css).toMatch(/\.menu-popover-content \.menu-popover-divider\s*\{[^}]*border-top:\s*1px solid var\(--mui-palette-divider\)/);
         expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.search-filters \.filter-select \.MuiInputBase-root\s*\{[^}]*height:\s*48px/);
         expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.search-filters \.tags-group \.MuiButton-root\s*\{[^}]*min-height:\s*48px/);
         expect(css).toMatch(/@media \(max-width: 599\.95px\)\s*\{[^@]*\.MuiMenuItem-root\s*\{[^}]*min-height:\s*48px/);

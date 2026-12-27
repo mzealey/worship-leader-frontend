@@ -175,6 +175,16 @@
         display: inline;
     }
 
+    .menu-popover-divider {
+        width: auto;
+        min-height: 0;
+        margin: 4px 8px;
+        padding: 0;
+        border: 0;
+        border-top: 1px solid var(--mui-palette-divider);
+        border-radius: 0;
+    }
+
     @media (max-width: 599.95px) {
         min-width: 236px;
         padding: 8px;
