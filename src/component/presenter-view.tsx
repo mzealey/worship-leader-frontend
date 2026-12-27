@@ -4,11 +4,12 @@ import clsx from 'clsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PresentationCommon } from '../dual-present';
 import { get_presentation, useCast } from '../dual-present';
+import { song_slide_title } from '../i18n/messages';
 import { persistentStorage } from '../persistent-storage.es5';
 import { on_resize } from '../resize-watcher';
 import { useSetting } from '../settings-store';
 import type { Song } from '../song';
-import { simplify_songxml_chords, songxml_to_divs, split_songxml_sections } from '../songxml-util';
+import { get_song_slides, simplify_songxml_chords, songxml_to_divs } from '../songxml-util';
 import { is_rtl, is_vertical_lang } from '../util';
 import { AppDialog } from './app-dialog';
 import * as Icon from './icons';
@@ -31,7 +32,13 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
     const [presentation_chord_color] = useSetting('presentation-chord-color');
     const [presentation_background_color] = useSetting('presentation-background-color');
+    const [presentation_background_image] = useSetting('presentation-background-image');
+    const [presentation_background_image_brightness] = useSetting('presentation-background-image-brightness');
+    const [presentation_background_image_blur] = useSetting('presentation-background-image-blur');
+    const [presentation_max_lines] = useSetting('presentation-max-lines');
+    const [presentation_show_part_title] = useSetting('presentation-show-part-title');
     const [presentation_text_color] = useSetting('presentation-text-color');
+    const [presentation_text_shadow] = useSetting('presentation-text-shadow');
     const [show_chord_boxes] = useSetting('show-chord-boxes');
     const [simplify_chords] = useSetting('simplify-chords');
     const [chord_font_size] = useSetting('chord-font-size');
@@ -40,14 +47,19 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [section_index, setSectionIndex] = useState<number>(0);
     const [show_options, setShowOptions] = useState<boolean>(false);
 
-    const sections = useMemo(() => (song && show_verses_separately ? split_songxml_sections(song.songxml) : []), [song, show_verses_separately]);
-    const active_section_index = sections.length ? Math.min(section_index, sections.length - 1) : 0;
-    const songxml = sections.length > 1 ? sections[active_section_index] : song?.songxml;
+    const max_lines = Number.isFinite(presentation_max_lines) ? presentation_max_lines : 0;
+    const slides = useMemo(
+        () => (song && (show_verses_separately || max_lines > 0 || presentation_show_part_title) ? get_song_slides(song.songxml, max_lines) : []),
+        [song, show_verses_separately, max_lines, presentation_show_part_title],
+    );
+    const active_section_index = slides.length ? Math.min(section_index, slides.length - 1) : 0;
+    const active_slide = slides[active_section_index];
+    const songxml = active_slide ? active_slide.songxml : song?.songxml;
     const show_chords = !!(display_chords && show_chords_in_presentation && songxml && /<chord>/i.test(songxml));
 
     useEffect(() => {
         setSectionIndex(0);
-    }, [song?.id, song?.songxml, show_verses_separately]);
+    }, [song?.id, song?.songxml, show_verses_separately, max_lines, presentation_show_part_title]);
 
     const containerRef = useRef<HTMLDivElement>(null);
     const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -180,7 +192,14 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             const content_songxml = simplify_chords && songxml ? simplify_songxml_chords(songxml) : songxml;
             const content = songxml_to_divs(content_songxml, !show_chords, presentation_chord_color);
             const chord_scale = (Number.isFinite(chord_font_size) ? chord_font_size : 100) / 100;
-            html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}" style="--chord-font-scale: ${chord_scale}">${content}</div>`;
+            const part_title =
+                presentation_show_part_title && active_slide
+                    ? `<div class="presentation-part-title">${song_slide_title(active_slide)
+                          .replace(/&/g, '&amp;')
+                          .replace(/</g, '&lt;')
+                          .replace(/>/g, '&gt;')}</div>`
+                    : '';
+            html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}" style="--chord-font-scale: ${chord_scale}">${part_title}${content}</div>`;
         }
         sendMessageAllDisplays({
             scrollX: 0,
@@ -189,7 +208,11 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             showChords: show_chords,
             showChordBoxes: show_chord_boxes,
             backgroundColor: presentation_background_color,
+            backgroundImage: presentation_background_image,
+            backgroundImageBrightness: presentation_background_image_brightness,
+            backgroundImageBlur: presentation_background_image_blur,
             textColor: presentation_text_color,
+            textShadow: presentation_text_shadow,
             position: presentation_position,
             vertical: isVertical(),
             zoom: zoom,
@@ -204,13 +227,19 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     }, [
         song,
         songxml,
+        active_slide,
         blanked,
         show_chords,
         show_chord_boxes,
         simplify_chords,
+        presentation_show_part_title,
         presentation_chord_color,
         presentation_background_color,
+        presentation_background_image,
+        presentation_background_image_brightness,
+        presentation_background_image_blur,
         presentation_text_color,
+        presentation_text_shadow,
         chord_font_size,
         presentation_position,
         zoom,
@@ -266,7 +295,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     }, [song, updateSong]);
 
     useEffect(() => {
-        if (!show_verses_separately || sections.length <= 1) return;
+        if (slides.length <= 1) return;
 
         const handler = (e: KeyboardEvent) => {
             if (e.altKey) return;
@@ -277,7 +306,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                 e.preventDefault();
                 e.stopPropagation();
                 setSectionIndex(active_section_index - 1);
-            } else if (e.keyCode === 39 && active_section_index < sections.length - 1) {
+            } else if (e.keyCode === 39 && active_section_index < slides.length - 1) {
                 e.preventDefault();
                 e.stopPropagation();
                 setSectionIndex(active_section_index + 1);
@@ -285,7 +314,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         };
         window.addEventListener('keydown', handler, true);
         return () => window.removeEventListener('keydown', handler, true);
-    }, [show_verses_separately, sections.length, active_section_index]);
+    }, [slides.length, active_section_index]);
 
     const scrollUp = () => scrollDelta(0, -200);
     const scrollDown = () => scrollDelta(0, 200);
@@ -319,7 +348,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             </div>
 
             <div>
-                {show_verses_separately && sections.length > 1 ? (
+                {slides.length > 1 ? (
                     <>
                         <IconButton
                             onClick={() => setSectionIndex(active_section_index - 1)}
@@ -331,7 +360,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                         </IconButton>
                         <IconButton
                             onClick={() => setSectionIndex(active_section_index + 1)}
-                            disabled={active_section_index >= sections.length - 1}
+                            disabled={active_section_index >= slides.length - 1}
                             aria-label={t`Next section`}
                             title={t`Next section`}
                         >

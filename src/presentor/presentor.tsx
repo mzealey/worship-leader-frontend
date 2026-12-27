@@ -1,5 +1,11 @@
 import { BUILD_TYPE } from '../globals';
 import '../main.scss';
+import {
+    presentation_background_blur_css,
+    presentation_background_brightness_factor,
+    presentation_background_image_css,
+    presentation_text_shadow_css,
+} from '../presentation-style';
 
 interface PresentationMessage {
     vertical?: boolean;
@@ -7,7 +13,11 @@ interface PresentationMessage {
     showChords?: boolean;
     showChordBoxes?: boolean;
     backgroundColor?: string;
+    backgroundImage?: string;
+    backgroundImageBrightness?: number;
+    backgroundImageBlur?: number;
     textColor?: string;
+    textShadow?: number;
     position?: 'top' | 'middle';
     zoom?: string | number;
     scrollX?: number;
@@ -75,6 +85,25 @@ function handle_message_common(data: PresentationMessage): void {
 
     if (typeof data.textColor === 'string') {
         document.documentElement.style.setProperty('--presentation-text-color', data.textColor);
+    }
+
+    if ('backgroundImage' in data) {
+        document.documentElement.style.setProperty('--presentation-background-image', presentation_background_image_css(data.backgroundImage));
+    }
+
+    if ('backgroundImageBrightness' in data) {
+        document.documentElement.style.setProperty(
+            '--presentation-background-image-brightness',
+            presentation_background_brightness_factor(data.backgroundImageBrightness),
+        );
+    }
+
+    if ('backgroundImageBlur' in data) {
+        document.documentElement.style.setProperty('--presentation-background-image-blur', presentation_background_blur_css(data.backgroundImageBlur));
+    }
+
+    if ('textShadow' in data) {
+        document.documentElement.style.setProperty('--presentation-text-shadow', presentation_text_shadow_css(data.textShadow));
     }
 
     if (data.position) {

@@ -62,6 +62,10 @@ msgstr "Формат:"
 msgid "WhatsApp"
 msgstr "Ватсап"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Фон шəкли"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Башлыглара əсасəн, əксинə"
@@ -173,6 +177,10 @@ msgstr "Копјаланды"
 msgid "Scroll right"
 msgstr "Саға сүрүшдүр"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Мəтн көлҝəси"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Јени əлавə олунанлар"
@@ -205,6 +213,10 @@ msgstr "Мəлумат базасы тəтбиги ачдығынызда һəр
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Маһны китабларыны сеч"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Шəкил буланыглығы"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Микрофону башлатмаг мүмкүн дејил. Зəһм�
 msgid "Add to playlist"
 msgstr "Сијаһыја əлавə ет"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Бөлмə башлыгларыны ҝөстəр"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Ми"
@@ -639,6 +655,10 @@ msgstr "Сијаһынызы силмəк истəдијинизə əминси�
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Һеч бир сијаһыныз јохдур, јаратмаг үчүн маһны сечин вə 'Сијаһыја əлавə ет' дүјмəсини басын"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Кечид"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Тунер"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Сечилмишлəр: {fav_added} əлавə едилди, {fav_skipped} бурахылды"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Слайдда максимал сəтир"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Јүклəмəк"
 msgid "Select Key"
 msgstr "Тоналлығы сеч"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Бəнд"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Аккордлар гошулсун?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Маһны мəлумат базасы"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Нəгарəт"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Тəрҹүмə мəнбəји маһнынын башлығыны гош
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader тəрəфиндəн бир сијаһы"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Нəгарəтдəн əввəл"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Солфеҹиода аккордлар (до ре ми)?"
 msgid "A song from Worship Leader"
 msgstr "Илаһи маһнылар програмындан маһны"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Мəһдудијјəт јохдур"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Фајлы импорт един вə ја сүрүшдүрүб бурахын. Мөвҹуд сијаһылар вə сечилмишлəр сахланылыр; ејни ID-ли сијаһылар, əҝəр импорт едилəн нүсхə даһа јенидирсə, јенилəнир."
@@ -1141,6 +1181,10 @@ msgstr "Албом гапағы"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Илаһи маһнылар"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Шəкил парлаглығы"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

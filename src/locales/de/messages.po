@@ -62,6 +62,10 @@ msgstr "Format:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Hintergrundbild"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Titel, rückwärts"
@@ -173,6 +177,10 @@ msgstr "Kopiert"
 msgid "Scroll right"
 msgstr "Nach rechts scrollen"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Textschatten"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Kürzlich hinzugefügt"
@@ -205,6 +213,10 @@ msgstr "Die Datenbank wird automatisch alle 7 Tage aktualisiert, wenn Sie die Ap
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Songbücher auswählen"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Bildunschärfe"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Das Mikrofon konnte nicht gestartet werden. Bitte versuchen Sie es erneu
 msgid "Add to playlist"
 msgstr "Zur Playlist hinzufügen"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Abschnittsüberschriften anzeigen"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
@@ -639,6 +655,10 @@ msgstr "Wollen Sie diese Playlist wirklich löschen?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Sie haben noch keine Sets. Wählen Sie einen Song und klicken Sie auf \"Song zum Set hinzufügen\", um eines zu erstellen"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Bridge"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Stimmgerät"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favoriten: {fav_added} hinzugefügt, {fav_skipped} übersprungen"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Max. Zeilen pro Folie"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Herunterladen"
 msgid "Select Key"
 msgstr "Tonart auswählen"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Strophe"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Akkorde einbeziehen?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Songdatenbank"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Refrain"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Titel des Quelllieds einbeziehen"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Eine Playlist von Worship Leader"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Pre-Chorus"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Akkorde in Solmisation (Do Re Mi)?"
 msgid "A song from Worship Leader"
 msgstr "Ein Song von Worship Leader"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Keine Begrenzung"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Importieren Sie eine Datei oder ziehen Sie sie per Drag & Drop hierher. Bestehende Sets und Favoriten bleiben erhalten; Sets mit derselben ID werden aktualisiert, wenn die importierte Kopie neuer ist."
@@ -1141,6 +1181,10 @@ msgstr "Albumcover"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Bildhelligkeit"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

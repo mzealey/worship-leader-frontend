@@ -94,12 +94,31 @@
     }
 }
 
+.presentation-slider-field {
+    gap: 2px;
+}
+
+.presentation-slider-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.presentation-slider-value {
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--mui-palette-text-secondary);
+}
+
 .presentation-preview {
     display: flex;
     flex-direction: column;
     gap: 8px;
 
     .presentation-preview-screen {
+        position: relative;
+        isolation: isolate;
         display: flex;
         flex-direction: column;
         min-height: 240px;
@@ -118,6 +137,21 @@
         &.presentation-position-middle {
             justify-content: center;
         }
+    }
+
+    .presentation-preview-screen > .presentation-part-title,
+    .presentation-preview-screen > .songxml {
+        position: relative;
+        z-index: 1;
+    }
+
+    .presentation-preview-screen .presentation-part-title {
+        font-size: 0.82rem;
+        margin-bottom: 6px;
+    }
+
+    .presentation-preview-screen .songxml {
+        text-shadow: var(--presentation-text-shadow, none);
     }
 
     .presentation-preview-controls {

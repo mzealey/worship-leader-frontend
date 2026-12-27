@@ -62,6 +62,10 @@ msgstr "Формат:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Фон суреті"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Атауы бойынша кері ретпен"
@@ -173,6 +177,10 @@ msgstr "Көшірілді"
 msgid "Scroll right"
 msgstr "Оңға сырғыту"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Мәтін көлеңкесі"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Қосылған күніне байланысты сұрыптау"
@@ -205,6 +213,10 @@ msgstr "Дерекқор қосымшаны ашқан кезде әр 7 күн 
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Ән жинақтарын таңдау"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Суретті бұлдырлату"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Микрофонды іске қосу мүмкін болмады. Қа
 msgid "Add to playlist"
 msgstr "Жинаққа қосу"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Бөлім тақырыптарын көрсету"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "ми"
@@ -639,6 +655,10 @@ msgstr "Осы жинақты шынымен өшіріп тастағыңыз �
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Сізде бірде-бір жинақ жоқ, әнді таңдап «Әнді жинаққа қосу» басыңыз"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Көпір"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Күйге келтіргіш"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Таңдаулылар: {fav_added} қосылды, {fav_skipped} өткізіп жіберілді"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Слайдтағы ең көп жолдар"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Жүктеу"
 msgid "Select Key"
 msgstr "Тональдікті таңдау"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Шумақ"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Аккордтарды қосу"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Әндер дерекқоры"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Қайырма"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Аударма көзінің атауын қосу"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader қосымшасының жинағы"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Қайырма алды"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Сольфеджио бойынша аккордтар (до ре ми)?
 msgid "A song from Worship Leader"
 msgstr "Мадақтау жетекшісі қосымшасының әні"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Шектеусіз"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Файлды импорттаңыз немесе сүйреп тастаңыз. Бар жинақтар мен таңдаулылар сақталады; бірдей ID-мен жинақтар импортталған көшірме жаңарақ болса жаңартылады."
@@ -1141,6 +1181,10 @@ msgstr "Альбом мұқабасы"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Мадақтау жетекшісі"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Сурет жарықтығы"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

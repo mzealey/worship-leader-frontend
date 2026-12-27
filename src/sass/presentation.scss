@@ -1,4 +1,54 @@
+.presentation-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--presentation-background-color, #000);
+    background-image: var(--presentation-background-image, none);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(var(--presentation-background-image-blur, 0px)) brightness(var(--presentation-background-image-brightness, 1));
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+.presentation-part-title {
+    margin: 0 0 0.5em;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--presentation-text-color, #fff);
+    text-shadow: var(--presentation-text-shadow, none);
+}
+
 .presentation {
+    .presentation-background {
+        position: fixed;
+    }
+
+    #songinfo {
+        position: relative;
+        z-index: 1;
+    }
+
+    .presentation-part-title,
+    .songxml {
+        text-shadow: var(--presentation-text-shadow, none);
+    }
+
+    .presentation-part-title {
+        font-size: 13pt;
+
+        @media (min-width: 600px) {
+            font-size: 18pt;
+        }
+
+        @media (min-width: 900px) {
+            font-size: 22pt;
+        }
+    }
+
     &,
     body {
         background-color: var(--presentation-background-color, #000);
@@ -110,9 +160,37 @@ html.presentation-active {
 }
 
 .presentation-screen {
+    position: relative;
+    isolation: isolate;
     color: var(--presentation-text-color, #fff);
     background-color: var(--presentation-background-color, #000);
     overflow: auto;
+
+    > .presentation-background {
+        position: fixed;
+    }
+
+    > .presentation-song-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .presentation-part-title {
+        font-size: 13pt;
+
+        @media (min-width: 600px) {
+            font-size: 18pt;
+        }
+
+        @media (min-width: 900px) {
+            font-size: 22pt;
+        }
+    }
+
+    .presentation-part-title,
+    .songxml {
+        text-shadow: var(--presentation-text-shadow, none);
+    }
 
     .presentation-mover-btn {
         position: fixed;

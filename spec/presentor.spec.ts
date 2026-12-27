@@ -150,7 +150,11 @@ describe('presentor screen', () => {
                     showChords: true,
                     showChordBoxes: true,
                     backgroundColor: '#102030',
+                    backgroundImage: 'https://example.com/bg.jpg',
+                    backgroundImageBrightness: 20,
+                    backgroundImageBlur: 3,
                     textColor: '#f0f0f0',
+                    textShadow: 2,
                     scrollX: 5,
                     scrollY: 120,
                 }),
@@ -162,7 +166,11 @@ describe('presentor screen', () => {
         expect(songxml.classList.contains('chord-boxes')).toBe(true);
         expect(document.documentElement.classList.contains('presentation-chord-boxes')).toBe(true);
         expect(document.documentElement.style.getPropertyValue('--presentation-background-color')).toBe('#102030');
+        expect(document.documentElement.style.getPropertyValue('--presentation-background-image')).toContain('https://example.com/bg.jpg');
+        expect(document.documentElement.style.getPropertyValue('--presentation-background-image-brightness')).toBe('1.2');
+        expect(document.documentElement.style.getPropertyValue('--presentation-background-image-blur')).toBe('3px');
         expect(document.documentElement.style.getPropertyValue('--presentation-text-color')).toBe('#f0f0f0');
+        expect(document.documentElement.style.getPropertyValue('--presentation-text-shadow')).toContain('2px');
         expect(scrollTo).toHaveBeenCalledWith(5, 120);
 
         scrollTo.mockClear();

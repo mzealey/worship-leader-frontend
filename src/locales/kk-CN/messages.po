@@ -62,6 +62,10 @@ msgstr "ٴپىشىم"
 msgid "WhatsApp"
 msgstr "Whatsapp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "فون سۋرەتى"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "اتاۋى، كەرى رەتپەن"
@@ -173,6 +177,10 @@ msgstr "كوشىرىلدى"
 msgid "Scroll right"
 msgstr "وڭعا سىرعىتۋ"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "ماتىن كولەڭكەسى"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "قوسىلعان كۇنىنە بايلانىستى سۇرىپتاۋ"
@@ -205,6 +213,10 @@ msgstr "دەرەكقور قوسىمشانى اشقانىڭىزدا ٴاربىر 
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "ٴان كىتاپتارىن تاڭداۋ"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "سۋرەتتى بۇلدىرلاتۋ"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "ميكروفوندى ىسكە قوسۋ مۇمكىن بولمادى. قا
 msgid "Add to playlist"
 msgstr "جيناققا قوسۋ"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "بولىم تاقىرىپتارىن كورسەتۋ"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "مي"
@@ -639,6 +655,10 @@ msgstr "ٴسىز وسى جيناقتى ٴوشىرىپ تاستاعىڭىز كە�
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "سىزدە بىردە-ٴبىر جيناق جوق، ٴاندى تاڭداپ «ٴاندى جيناققا قوسۋ» باسىڭىز"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "كوپىر"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "كۇيگە كەلتىرگىش"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "تاڭداۋلىلار: {fav_added} قوسىلدى، {fav_skipped} اتتالىپ كەتتى"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "سلايدتاعى ەڭ كوپ جولدار"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "جۇكتەۋ"
 msgid "Select Key"
 msgstr "ۇندەستىلىكتى تاڭداۋ"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "شۋماق"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "اككوردتاردى قوسايىق پا؟"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "ٴان دەرەكقورى"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "قايرما"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "اۋدارما تۇپنۇسقا اتاۋىن قوسۋ"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader قوسىمشاسىنان جيناق"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "قايرما الدى"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "اككوردتار سولفەجو تۇرىندە (دو رە مي) بە؟
 msgid "A song from Worship Leader"
 msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنىڭ ٴانى"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "شەكتەۋسىز"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "فايلدى ەكىرىڭىز نەمەسە سۇيرەپ تاستاڭىز. بار جيناقتار مەن تاڭداۋلىلار ساقتالادى؛ ID-لەرى بىردەي جيناقتار، ەكىرىلگەن كوشىرمە جاڭاراق بولسا، جاڭارتىلادى."
@@ -1141,6 +1181,10 @@ msgstr "البوم مۇقاباسى"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "ماداقتاۋ جەتەكشى"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "سۋرەت جارىقتىعى"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

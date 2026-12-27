@@ -40,7 +40,13 @@ describe('PresentationPreview', () => {
             'presentation-position': 'middle',
             'presentation-chord-color': '#C0C0C0',
             'presentation-background-color': '#000000',
+            'presentation-background-image': '',
+            'presentation-background-image-brightness': 0,
+            'presentation-background-image-blur': 0,
+            'presentation-max-lines': 0,
+            'presentation-show-part-title': false,
             'presentation-text-color': '#FFFFFF',
+            'presentation-text-shadow': 0,
             'show-chord-boxes': false,
             'simplify-chords': false,
             'chord-font-size': 100,
@@ -150,5 +156,40 @@ describe('PresentationPreview', () => {
         expect(chord_texts).toContain('\u202DG');
         expect(chord_texts.join(' ')).not.toContain('Dsus');
         expect(chord_texts.join(' ')).not.toContain('G/B');
+    });
+
+    it('paginates long slides with max lines and shows section headings', () => {
+        settings['presentation-max-lines'] = 2;
+        settings['presentation-show-part-title'] = true;
+        renderWithProviders(<PresentationPreview />);
+
+        // English preview song has a 3-line verse (2 slides) and 4-line chorus (2 slides).
+        expect(screen.getByTestId('presentation-part-title')).toHaveTextContent('Verse 1 (1/2)');
+        expect(screen.getByText('1 / 4')).toBeInTheDocument();
+        expect(preview_text()).toContain('O come all ye faithful');
+        expect(preview_text()).not.toContain('Come and behold Him');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+        expect(screen.getByTestId('presentation-part-title')).toHaveTextContent('Verse 1 (2/2)');
+        expect(preview_text()).toContain('Come and behold Him');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+        expect(screen.getByTestId('presentation-part-title')).toHaveTextContent('Chorus 1 (1/2)');
+        expect(screen.getByText('3 / 4')).toBeInTheDocument();
+    });
+
+    it('applies background image, brightness, blur and text shadow styles', () => {
+        settings['presentation-background-image'] = 'https://example.com/bg.jpg';
+        settings['presentation-background-image-brightness'] = 25;
+        settings['presentation-background-image-blur'] = 4;
+        settings['presentation-text-shadow'] = 3;
+        renderWithProviders(<PresentationPreview />);
+
+        const preview_screen = screen.getByTestId('presentation-preview-screen');
+        expect(preview_screen.style.getPropertyValue('--presentation-background-image')).toContain('https://example.com/bg.jpg');
+        expect(preview_screen.style.getPropertyValue('--presentation-background-image-brightness')).toBe('1.25');
+        expect(preview_screen.style.getPropertyValue('--presentation-background-image-blur')).toBe('4px');
+        expect(preview_screen.style.getPropertyValue('--presentation-text-shadow')).toContain('3px');
+        expect(preview_screen.querySelector('.presentation-background')).toBeInTheDocument();
     });
 });

@@ -62,6 +62,10 @@ msgstr "Format:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Fon rasmi"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Sarlavha, teskari"
@@ -173,6 +177,10 @@ msgstr "Nusxalandi"
 msgid "Scroll right"
 msgstr "O'ngga surish"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Matn soyasi"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Eng yangi qo'shilgan"
@@ -205,6 +213,10 @@ msgstr "Ma'lumotlar bazasi ilovani ochganingizda har 7 kunda avtomatik yangilana
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Qo'shiq kitoblarini tanlang"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Rasm xiralashishi"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Mikrofonni ishga tushirib bo'lmadi. Iltimos, qaytadan urinib ko'ring."
 msgid "Add to playlist"
 msgstr "Pleylistga qo'shish"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Bo'lim sarlavhalarini ko'rsatish"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
@@ -639,6 +655,10 @@ msgstr "Ushbu pleylistni o'chirishni xohlaysizmi?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Sizda hali to'plamlar yo'q, to'plam yaratish uchun qo'shiqni tanlang va \"Qo'shiqni to'plamga qo'shish\" tugmasini bosing"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Ko'prik"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Tyuner"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Yoqtirganlar: {fav_added} qo'shildi, {fav_skipped} o'tkazib yuborildi"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Har bir slaydda maksimal satrlar"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Yuklab olish"
 msgid "Select Key"
 msgstr "Tonni tanlash"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Band"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Akkordlar kiritilsinmi?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Qo'shiqlar bazasi"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Naqorat"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Tarjima manbasi sarlavhasini kiritish"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leaderdan pleylist"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Naqoratdan oldin"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Solfegedagi akkordlar (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Worship Leaderdan qo'shiq"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Cheklovsiz"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Faylni import qiling yoki bu yerga tortib tashlang. Mavjud to'plamlar va yoqtirganlar saqlanadi; bir xil IDga ega to'plamlar, agar import qilingan nusxa yangiroq bo'lsa, yangilanadi."
@@ -1141,6 +1181,10 @@ msgstr "Albom muqovasi"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Rasm yorqinligi"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

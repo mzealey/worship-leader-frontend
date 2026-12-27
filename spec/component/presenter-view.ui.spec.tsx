@@ -20,7 +20,14 @@ let showChordBoxes: boolean;
 let simplifyChords: boolean;
 let chordFontSize: number;
 let presentationPosition: 'top' | 'middle';
+let presentationMaxLines: number;
+let presentationShowPartTitle: boolean;
+let presentationBackgroundImage: string;
+let presentationBackgroundImageBrightness: number;
+let presentationBackgroundImageBlur: number;
+let presentationTextShadow: number;
 let simplifySongxmlMock: ReturnType<typeof vi.fn>;
+let actualGetSongSlides: typeof import('../../src/songxml-util').get_song_slides;
 
 describe('PresenterView', () => {
     beforeEach(async () => {
@@ -49,7 +56,14 @@ describe('PresenterView', () => {
         simplifyChords = false;
         chordFontSize = 100;
         presentationPosition = 'middle';
+        presentationMaxLines = 0;
+        presentationShowPartTitle = false;
+        presentationBackgroundImage = '';
+        presentationBackgroundImageBrightness = 0;
+        presentationBackgroundImageBlur = 0;
+        presentationTextShadow = 0;
         songxmlToDivsMock = vi.fn().mockReturnValue('<div>songxml content</div>');
+        actualGetSongSlides = (await vi.importActual<typeof import('../../src/songxml-util')>('../../src/songxml-util')).get_song_slides;
         simplifySongxmlMock = vi.fn((xml: string) => (xml ? xml.replace('Cmaj7', 'C') : xml));
 
         vi.doMock('../../src/settings-store', () => ({
@@ -65,6 +79,12 @@ describe('PresenterView', () => {
                 if (key === 'simplify-chords') return [simplifyChords, vi.fn()];
                 if (key === 'chord-font-size') return [chordFontSize, vi.fn()];
                 if (key === 'presentation-position') return [presentationPosition, vi.fn()];
+                if (key === 'presentation-max-lines') return [presentationMaxLines, vi.fn()];
+                if (key === 'presentation-show-part-title') return [presentationShowPartTitle, vi.fn()];
+                if (key === 'presentation-background-image') return [presentationBackgroundImage, vi.fn()];
+                if (key === 'presentation-background-image-brightness') return [presentationBackgroundImageBrightness, vi.fn()];
+                if (key === 'presentation-background-image-blur') return [presentationBackgroundImageBlur, vi.fn()];
+                if (key === 'presentation-text-shadow') return [presentationTextShadow, vi.fn()];
                 return [false, vi.fn()];
             },
         }));
@@ -90,11 +110,8 @@ describe('PresenterView', () => {
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs: songxmlToDivsMock,
             simplify_songxml_chords: simplifySongxmlMock,
+            get_song_slides: actualGetSongSlides,
             format_html_chords: vi.fn(),
-            split_songxml_sections: (xml?: string | null) => {
-                if (!xml) return [];
-                return Array.from(xml.matchAll(/<(verse|chorus|bridge|prechorus)\b[^>]*>[\s\S]*?<\/\1>/gi)).map((match) => match[0]);
-            },
         }));
         vi.doMock('../../src/util', () => ({
             is_rtl: () => false,
@@ -311,6 +328,34 @@ describe('PresenterView', () => {
                 textColor: '#AABBCC',
             }),
         );
+        unmount();
+    });
+
+    it('paginates slides by max lines and sends section headings and styling', async () => {
+        showChordsInPresentation = true;
+        presentationMaxLines = 2;
+        presentationShowPartTitle = true;
+        presentationBackgroundImage = 'https://example.com/bg.jpg';
+        presentationBackgroundImageBrightness = -20;
+        presentationBackgroundImageBlur = 5;
+        presentationTextShadow = 4;
+        const song = { id: 8, title: 'Slides', lang: 'en', songxml: '<verse>One<br />Two<br />Three</verse><chorus>Four<br />Five</chorus>' } as any;
+        const { unmount } = render(<PresenterView song={song} />);
+
+        await waitFor(() => expect(songxmlToDivsMock).toHaveBeenCalledWith('<verse>One<br />Two</verse>', true, '#C0C0C0'));
+        expect(presentation.send_msg).toHaveBeenCalledWith(
+            expect.objectContaining({
+                backgroundImage: 'https://example.com/bg.jpg',
+                backgroundImageBrightness: -20,
+                backgroundImageBlur: 5,
+                textShadow: 4,
+                html: expect.stringContaining('Verse 1 (1/2)'),
+            }),
+        );
+
+        fireEvent.click(screen.getByLabelText('Next section'));
+        await waitFor(() => expect(songxmlToDivsMock).toHaveBeenLastCalledWith('<verse>Three</verse>', true, '#C0C0C0'));
+        expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ html: expect.stringContaining('Verse 1 (2/2)') }));
         unmount();
     });
 });

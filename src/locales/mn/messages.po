@@ -62,6 +62,10 @@ msgstr "Хэлбэр:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Арын зураг"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Нэр, гэдрэг"
@@ -173,6 +177,10 @@ msgstr "Хуулагдсан"
 msgid "Scroll right"
 msgstr "Баруун тийш гүйлгэх"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Текстийн сүүдэр"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Сүүлд нэмэгдсэн"
@@ -205,6 +213,10 @@ msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног �
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Дууны ном сонгох"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Зургийн бүдгэрэл"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Микрофоныг эхлүүлж чадсангүй. Дахин ор�
 msgid "Add to playlist"
 msgstr "Тоглуулах жагсаалтад нэмэх"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Хэсгийн гарчгийг харуулах"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Ми"
@@ -639,6 +655,10 @@ msgstr "Энэ тоглуулах жагсаалтыг устгахдаа итг
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Танд одоогоор багц байхгүй байна. Дуу сонгоод \"Багцад нэмэх\" товчийг дарж багц үүсгэнэ үү."
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Гүүр"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Хөглүүр"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Дуртай: {fav_added} нэмэгдсэн, {fav_skipped} алгасагдсан"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Слайд дахь дээд мөр"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Татах"
 msgid "Select Key"
 msgstr "Тональ сонгох"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Шүлэг"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Аккорд оруулах уу?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Дууны өгөгдлийн сан"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Дахилт"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Орчуулгын эх дууны нэрийг оруулах"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader-ийн тоглуулах жагсаалт"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Дахилтын өмнөх"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Аккордыг сольфеджиогоор (до ре ми) хару�
 msgid "A song from Worship Leader"
 msgstr "Worship Leader-ийн дуу"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Хязгааргүй"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Файлыг импортлох эсвэл чирж тавина уу. Одоо байгаа багц болон дуртай дуунууд хадгалагдана; ижил ID-тай багцууд нь импортолсон хуулбар нь илүү шинэ байвал шинэчлэгдэнэ."
@@ -1141,6 +1181,10 @@ msgstr "Цомгийн зураг"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Зургийн гэрэлтүүлэг"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

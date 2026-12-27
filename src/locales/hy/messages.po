@@ -62,6 +62,10 @@ msgstr "Ձևաչափ:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Ֆոնային պատկեր"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Վերնագիր, հակառակ կարգով"
@@ -173,6 +177,10 @@ msgstr "Պատճենվել է"
 msgid "Scroll right"
 msgstr "Ոլորել աջ"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Տեքստի ստվեր"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Վերջերս ավելացվածները"
@@ -205,6 +213,10 @@ msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվ
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Ընտրել երգարաններ"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Պատկերի մշուշում"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Չհաջողվեց միացնել միկրոֆոնը։ Խնդրում ե
 msgid "Add to playlist"
 msgstr "Ավելացնել նվագարկման ցանկում"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Ցուցադրել բաժինների վերնագրերը"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Մի"
@@ -639,6 +655,10 @@ msgstr "Իրո՞ք ցանկանում եք ջնջել այս նվագարկմա�
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Դուք դեռ ցանկեր չունեք։ Ընտրեք երգ և սեղմեք «Ավելացնել երգը ցանկում»՝ ցանկ ստեղծելու համար"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Կամուրջ"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Լարիչ"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ընտրյալներ՝ {fav_added} ավելացված, {fav_skipped} բաց թողնված"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Առավելագույն տողեր մեկ սլայդում"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Ներբեռնել"
 msgid "Select Key"
 msgstr "Ընտրել տոնայնությունը"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Տուն"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Ներառե՞լ ակորդները։"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Երգերի տվյալների բազա"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Կրկներգ"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Ներառել թարգմանության աղբյուրի վերնագ�
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Նվագարկման ցանկ Worship Leader-ից"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Նախակրկներգ"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 msgid "A song from Worship Leader"
 msgstr "Երգ Worship Leader-ից"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Առանց սահմանի"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Ներմուծեք ֆայլ կամ քաշեք և գցեք այն։ Առկա ցանկերը և ընտրյալները պահպանվում են։ Նույն ID ունեցող ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
@@ -1141,6 +1181,10 @@ msgstr "Ալբոմի կազմը"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Պատկերի պայծառություն"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

@@ -62,6 +62,10 @@ msgstr "التنسيق:"
 msgid "WhatsApp"
 msgstr "واتساب"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "صورة الخلفية"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "العنوان، عكسياً"
@@ -173,6 +177,10 @@ msgstr "تم النسخ"
 msgid "Scroll right"
 msgstr "التمرير لليمين"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "ظل النص"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "المضافة حديثاً"
@@ -205,6 +213,10 @@ msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أي�
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "اختر كتب الترانيم"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "ضبابية الصورة"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "تعذر تشغيل الميكروفون. يرجى المحاولة مر
 msgid "Add to playlist"
 msgstr "إضافة إلى قائمة التشغيل"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "إظهار عناوين المقاطع"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "مي"
@@ -639,6 +655,10 @@ msgstr "هل تريد حقاً حذف قائمة التشغيل هذه؟"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "ليس لديك أي مجموعات بعد، اختر ترنيمة وانقر على 'إضافة ترنيمة إلى المجموعة' لإنشاء واحدة"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "الجسر"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "الموالف"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "المفضلات: {fav_added} مضافة، {fav_skipped} متجاوزة"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "الحد الأقصى للأسطر في الشريحة"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "تنزيل"
 msgid "Select Key"
 msgstr "اختر المقام"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "المقطع"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "تضمين الكوردات؟"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "قاعدة بيانات الترانيم"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "اللازمة"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "تضمين عنوان ترنيمة المصدر"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "قائمة تشغيل من تطبيق قائد التسبيح"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "ما قبل اللازمة"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "كوردات صولفيج (دو ري مي)؟"
 msgid "A song from Worship Leader"
 msgstr "ترنيمة من تطبيق قائد التسبيح"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "بلا حد"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "استيراد ملف أو سحبه وإفلاته. يتم الاحتفاظ بالمجموعات والمفضلات الموجودة؛ وتُحدَّث المجموعات ذات المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
@@ -1141,6 +1181,10 @@ msgstr "غلاف الألبوم"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "قائد التسبيح"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "سطوع الصورة"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

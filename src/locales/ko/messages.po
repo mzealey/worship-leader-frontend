@@ -62,6 +62,10 @@ msgstr "형식:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "배경 이미지"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "제목, 역순"
@@ -173,6 +177,10 @@ msgstr "복사됨"
 msgid "Scroll right"
 msgstr "오른쪽으로 스크롤"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "텍스트 그림자"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "최근에 추가된 순"
@@ -205,6 +213,10 @@ msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "찬양집 선택"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "이미지 흐림"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "마이크를 시작할 수 없습니다. 다시 시도하세요."
 msgid "Add to playlist"
 msgstr "재생목록에 추가"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "섹션 제목 표시"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "미"
@@ -639,6 +655,10 @@ msgstr "이 재생목록을 정말로 삭제하시겠습니까?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "아직 세트가 없습니다. 찬양을 선택하고 '세트에 찬양 추가'를 클릭하여 만드세요"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "브리지"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "튜너"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "즐겨찾기: {fav_added}개 추가됨, {fav_skipped}개 건너뜀"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "슬라이드당 최대 줄 수"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "다운로드"
 msgid "Select Key"
 msgstr "조 선택"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "절"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "코드 포함?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "찬양 데이터베이스"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "후렴"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "번역 원곡 제목 포함"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader의 재생목록"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "프리코러스"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "솔페즈(도 레 미)로 코드 표시?"
 msgid "A song from Worship Leader"
 msgstr "Worship Leader의 찬양"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "제한 없음"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "파일을 가져오거나 끌어다 놓으세요. 기존 세트와 즐겨찾기는 유지되며, 가져온 사본이 더 최신인 경우 같은 ID의 세트가 업데이트됩니다."
@@ -1141,6 +1181,10 @@ msgstr "앨범 아트"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "이미지 밝기"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

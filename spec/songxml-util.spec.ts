@@ -11,6 +11,7 @@ import {
     convert_to_elvanto,
     convert_to_pre,
     format_html_chords,
+    get_song_slides,
     render_chord,
     simplify_chord,
     simplify_songxml_chords,
@@ -18,6 +19,48 @@ import {
     split_songxml_chords,
     split_songxml_sections,
 } from '../src/songxml-util';
+
+describe('presentation slides', function () {
+    const xml = '<verse>Line 1<br />Line 2<br />Line 3</verse><chorus>Chorus line<br />Chorus 2</chorus>';
+
+    it('returns one slide per section without a max line limit', () => {
+        const slides = get_song_slides(xml, 0);
+        expect(slides.map((slide) => slide.songxml)).toEqual(['<verse>Line 1<br />Line 2<br />Line 3</verse>', '<chorus>Chorus line<br />Chorus 2</chorus>']);
+        expect(slides.map((slide) => [slide.section_type, slide.section_number, slide.part_index, slide.part_count])).toEqual([
+            ['verse', 1, 0, 1],
+            ['chorus', 1, 0, 1],
+        ]);
+    });
+
+    it('splits long sections into numbered slides while preserving chords and nested wrappers', () => {
+        const with_chords =
+            '<verse><chord>C</chord>One<br /><chord>G</chord>Two<br /><repeat><chord>Am</chord>Three<br /><chord>F</chord>Four</repeat></verse>';
+        const slides = get_song_slides(with_chords, 2);
+        expect(slides).toHaveLength(2);
+        expect(slides[0]).toMatchObject({ section_type: 'verse', section_number: 1, part_index: 0, part_count: 2 });
+        expect(slides[0].songxml).toBe('<verse><chord>C</chord>One<br /><chord>G</chord>Two</verse>');
+        expect(slides[1]).toMatchObject({ section_type: 'verse', section_number: 1, part_index: 1, part_count: 2 });
+        expect(slides[1].songxml).toContain('<repeat><chord>Am</chord>Three</repeat>');
+        expect(slides[1].songxml).toContain('<repeat><chord>F</chord>Four</repeat>');
+        expect(slides[1].songxml).toContain('<chord>F</chord>Four');
+    });
+
+    it('returns no slides for empty or missing songxml', () => {
+        expect(get_song_slides(null)).toEqual([]);
+        expect(get_song_slides('')).toEqual([]);
+        expect(get_song_slides('<song>no sections</song>', 2)).toEqual([]);
+    });
+
+    it('handles missing trailing lines and keeps section numbering separate per type', () => {
+        const slides = get_song_slides('<verse>V1</verse><verse>V2<br /></verse><chorus>C1</chorus>', 2);
+        expect(slides.map((slide) => [slide.section_type, slide.section_number, slide.part_index])).toEqual([
+            ['verse', 1, 0],
+            ['verse', 2, 0],
+            ['chorus', 1, 0],
+        ]);
+        expect(slides[1].songxml).toBe('<verse>V2</verse>');
+    });
+});
 
 describe('chord simplification', function () {
     it('keeps roots and minor quality while stripping extensions and slash bass', () => {

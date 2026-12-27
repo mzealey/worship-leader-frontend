@@ -62,6 +62,10 @@ msgstr "Formát:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Obrázek pozadí"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Název (od konce)"
@@ -173,6 +177,10 @@ msgstr "Zkopírováno"
 msgid "Scroll right"
 msgstr "Posunout doprava"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Stín textu"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Nedávno přidané"
@@ -205,6 +213,10 @@ msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Vyberte zpěvníky"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Rozmazání obrázku"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Mikrofon se nepodařilo spustit. Zkuste to prosím znovu."
 msgid "Add to playlist"
 msgstr "Přidat do seznamu skladeb"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Zobrazit nadpisy částí"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
@@ -639,6 +655,10 @@ msgstr "Opravdu chcete smazat tento seznam skladeb?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Zatím nemáte žádné sestavy. Vyberte píseň a klikněte na „Přidat píseň do sestavy“, čímž vytvoříte sestavu."
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Bridge"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Ladička"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Oblíbené: {fav_added} přidáno, {fav_skipped} přeskočeno"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Maximální počet řádků na snímek"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Stáhnout"
 msgid "Select Key"
 msgstr "Výběr tóniny"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Sloka"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Zahrnout akordy?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Databáze písní"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Refrén"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Zahrnout název zdrojové písně překladu"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Seznam skladeb z Worship Leader"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Předrefrén"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Akordy v solmizačních slabikách (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Píseň z aplikace Worship Leader"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Bez limitu"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Importujte soubor nebo ho sem přetáhněte. Stávající sestavy a oblíbené zůstanou zachovány; sestavy se stejným ID se aktualizují, pokud je importovaná kopie novější."
@@ -1141,6 +1181,10 @@ msgstr "Obal alba"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Jas obrázku"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

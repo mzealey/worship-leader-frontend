@@ -30,6 +30,8 @@ import { DB, on_db_change } from '../db';
 import type { PresentationCommon } from '../dual-present';
 import { get_presentation, useCast } from '../dual-present';
 import { lang_name } from '../i18n';
+import { song_slide_title } from '../i18n/messages';
+import { presentation_css_vars } from '../presentation-style';
 
 import { usePagePadding } from '../page-padding';
 import { SET_DB } from '../set-db';
@@ -37,7 +39,7 @@ import type { SetSwitcher } from '../set-switcher';
 import { useSetting } from '../settings-store';
 import type { Song, SongShortData } from '../song';
 import { get_text_title } from '../song-utils';
-import { split_songxml_sections } from '../songxml-util';
+import { get_song_slides } from '../songxml-util';
 import type { TransposeDetails } from '../transpose-details';
 import { useDialog } from '../use-dialog';
 import { is_rtl, is_vertical_lang, scroll_to } from '../util';
@@ -371,7 +373,13 @@ export const SongsDisplay = ({
     const [show_verses_separately] = useSetting('show-verses-separately');
     const [presentation_position] = useSetting('presentation-position');
     const [presentation_background_color] = useSetting('presentation-background-color');
+    const [presentation_background_image] = useSetting('presentation-background-image');
+    const [presentation_background_image_brightness] = useSetting('presentation-background-image-brightness');
+    const [presentation_background_image_blur] = useSetting('presentation-background-image-blur');
+    const [presentation_max_lines] = useSetting('presentation-max-lines');
+    const [presentation_show_part_title] = useSetting('presentation-show-part-title');
     const [presentation_text_color] = useSetting('presentation-text-color');
+    const [presentation_text_shadow] = useSetting('presentation-text-shadow');
     const [display_chords] = useSetting('display-chords');
     const [show_chord_sheet] = useSetting('show-chord-sheet');
     const [chord_color] = useSetting('chord-color');
@@ -382,17 +390,19 @@ export const SongsDisplay = ({
     const [prefer_score, setPreferScore] = useState<number>(0);
     const [section_index, setSectionIndex] = useState<number>(0);
 
-    const separate_verses = !!(in_presentation && show_verses_separately);
-    const sections = useMemo(() => (separate_verses && song ? split_songxml_sections(song.songxml) : []), [separate_verses, song]);
-    const active_section_index = sections.length ? Math.min(section_index, sections.length - 1) : 0;
+    const max_lines = Number.isFinite(presentation_max_lines) ? presentation_max_lines : 0;
+    const use_slides = !!(in_presentation && song && (show_verses_separately || max_lines > 0 || presentation_show_part_title));
+    const slides = useMemo(() => (use_slides && song ? get_song_slides(song.songxml, max_lines) : []), [use_slides, song, max_lines]);
+    const active_section_index = slides.length ? Math.min(section_index, slides.length - 1) : 0;
+    const active_slide = slides[active_section_index];
     const display_song = useMemo(
-        () => (separate_verses && sections.length > 1 && song ? { ...song, songxml: sections[active_section_index] } : song),
-        [separate_verses, sections, active_section_index, song],
+        () => (use_slides && slides.length > 1 && song && active_slide ? { ...song, songxml: active_slide.songxml } : song),
+        [use_slides, slides.length, active_slide, song],
     );
 
     useEffect(() => {
         setSectionIndex(0);
-    }, [song?.id, show_verses_separately]);
+    }, [song?.id, show_verses_separately, max_lines, presentation_show_part_title]);
 
     // Some helper functions...
     const abc_file = () => (song ? song.files || [] : []).find((file: Song['files'][number]) => file.type == 'abccache');
@@ -434,7 +444,7 @@ export const SongsDisplay = ({
     }, [prefer_score]);
 
     useEffect(() => {
-        if (!separate_verses || sections.length <= 1) return;
+        if (slides.length <= 1) return;
 
         const handler = (e: KeyboardEvent) => {
             if (e.altKey) return;
@@ -445,7 +455,7 @@ export const SongsDisplay = ({
                 e.preventDefault();
                 e.stopPropagation();
                 setSectionIndex(active_section_index - 1);
-            } else if (e.keyCode === 39 && active_section_index < sections.length - 1) {
+            } else if (e.keyCode === 39 && active_section_index < slides.length - 1) {
                 e.preventDefault();
                 e.stopPropagation();
                 setSectionIndex(active_section_index + 1);
@@ -453,7 +463,7 @@ export const SongsDisplay = ({
         };
         window.addEventListener('keydown', handler, true);
         return () => window.removeEventListener('keydown', handler, true);
-    }, [separate_verses, sections.length, active_section_index]);
+    }, [slides.length, active_section_index]);
 
     const sec_change = (e: React.ChangeEvent<HTMLSelectElement>) => update_sec_display(parseInt(e.target.value, 10));
     const tab_change = (_event: React.SyntheticEvent, value: number) => setPreferScore(value);
@@ -475,6 +485,17 @@ export const SongsDisplay = ({
         song &&
         /<chord>/i.test(song.songxml)
     );
+
+    const presentation_area_style = in_presentation
+        ? (presentation_css_vars({
+              background_color: presentation_background_color,
+              text_color: presentation_text_color,
+              background_image: presentation_background_image,
+              background_image_brightness: presentation_background_image_brightness,
+              background_image_blur: presentation_background_image_blur,
+              text_shadow: presentation_text_shadow,
+          }) as CSSProperties)
+        : undefined;
 
     const capo_and_chord_controls = display_chords ? (
         <>
@@ -571,33 +592,34 @@ export const SongsDisplay = ({
                                     in_presentation && 'presentation-screen',
                                     in_presentation && `presentation-position-${presentation_position}`,
                                 )}
-                                style={
-                                    in_presentation
-                                        ? ({
-                                              '--presentation-background-color': presentation_background_color,
-                                              '--presentation-text-color': presentation_text_color,
-                                          } as CSSProperties)
-                                        : undefined
-                                }
+                                style={presentation_area_style}
                                 ref={set_presentation_area}
                             >
                                 {in_presentation ? (
                                     <MouseHider className="presentation-screen-wrapper">
                                         <div className="presentation-screen">
+                                            <div className="presentation-background" aria-hidden="true" />
                                             <PresentationMover
                                                 set_switcher={set_switcher}
                                                 exit_single_presentor_mode={exit_single_presentor_mode}
                                                 onPrevSection={
-                                                    separate_verses && active_section_index > 0 ? () => setSectionIndex(active_section_index - 1) : undefined
+                                                    slides.length > 1 && active_section_index > 0 ? () => setSectionIndex(active_section_index - 1) : undefined
                                                 }
                                                 onNextSection={
-                                                    separate_verses && active_section_index < sections.length - 1
+                                                    slides.length > 1 && active_section_index < slides.length - 1
                                                         ? () => setSectionIndex(active_section_index + 1)
                                                         : undefined
                                                 }
                                             />
 
-                                            <div className="presentation-song-content">{primary_song_display}</div>
+                                            <div className="presentation-song-content">
+                                                {presentation_show_part_title && active_slide ? (
+                                                    <div className="presentation-part-title" data-testid="presentation-part-title">
+                                                        {song_slide_title(active_slide)}
+                                                    </div>
+                                                ) : null}
+                                                {primary_song_display}
+                                            </div>
                                         </div>
                                     </MouseHider>
                                 ) : (

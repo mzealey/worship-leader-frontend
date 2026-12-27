@@ -426,6 +426,121 @@ export function songxml_to_divs(songxml: string | null | undefined, without_chor
 // Reduce a chord to its root (plus minor/major quality when explicitly
 // minor) so musicians who want simple chords don't get extensions or slash
 // bass notes. For example Cmaj7 -> C, C/G -> C, C#m7 -> C#m, Bbsus4 -> Bb.
+type SongSectionType = 'verse' | 'chorus' | 'bridge' | 'prechorus';
+
+export interface SongSlide {
+    songxml: string;
+    section_type: SongSectionType;
+    section_number: number;
+    section_index: number;
+    part_index: number;
+    part_count: number;
+}
+
+function split_section_into_lines(inner: string): string[] {
+    const lines: string[] = [];
+    const stack: Array<{ open: string; close: string; name: string }> = [];
+    let current = '';
+
+    const close_stack = () =>
+        stack
+            .slice()
+            .reverse()
+            .map((entry) => entry.close)
+            .join('');
+    const reopen_stack = () => stack.map((entry) => entry.open).join('');
+
+    const push_line = () => {
+        lines.push((current + close_stack()).trim());
+        current = reopen_stack();
+    };
+
+    const tokens = inner.match(/<[^>]*>|[^<]+/g) ?? [];
+    for (const token of tokens) {
+        if (/^<br\b[^>]*>$/i.test(token)) {
+            push_line();
+            continue;
+        }
+        if (/^<\//.test(token)) {
+            const name = token
+                .slice(2)
+                .replace(/[^a-zA-Z0-9].*$/, '')
+                .toLowerCase();
+            const reverse_index = stack
+                .slice()
+                .reverse()
+                .findIndex((entry) => entry.name === name);
+            if (reverse_index >= 0) stack.splice(stack.length - 1 - reverse_index, 1);
+            current += token;
+            continue;
+        }
+        if (/^<[a-zA-Z]/.test(token) && !/\/\s*>$/.test(token)) {
+            const name = token
+                .slice(1)
+                .replace(/[^a-zA-Z0-9].*$/, '')
+                .toLowerCase();
+            stack.push({ open: token, close: `</${name}>`, name });
+            current += token;
+            continue;
+        }
+        current += token;
+    }
+    lines.push((current + close_stack()).trim());
+
+    // Trailing <br /> tags shouldn't create an extra blank slide line.
+    while (lines.length > 1 && !lines[lines.length - 1].replace(/<[^>]+>/g, '').trim()) lines.pop();
+    return lines;
+}
+
+// Return ordered song slides, one per section or split into chunks of max_lines
+// lines when a positive limit is given. When max_lines is 0 the original
+// section markup is preserved exactly.
+export function get_song_slides(songxml: string | null | undefined, max_lines = 0): SongSlide[] {
+    if (!songxml) return [];
+    const slides: SongSlide[] = [];
+    const counters: Record<SongSectionType, number> = { verse: 0, chorus: 0, bridge: 0, prechorus: 0 };
+    const section_re = /<(verse|chorus|bridge|prechorus)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+    let section_index = 0;
+    let match: RegExpExecArray | null;
+
+    while ((match = section_re.exec(songxml))) {
+        const section_type = match[1].toLowerCase() as SongSectionType;
+        const section_number = ++counters[section_type];
+        const current_section_index = section_index++;
+        const inner = match[2];
+        const limit = Number.isFinite(max_lines) && max_lines > 0 ? Math.floor(max_lines) : 0;
+
+        if (!limit) {
+            slides.push({
+                songxml: match[0],
+                section_type,
+                section_number,
+                section_index: current_section_index,
+                part_index: 0,
+                part_count: 1,
+            });
+            continue;
+        }
+
+        const opening_tag = match[0].slice(0, match[0].indexOf('>') + 1);
+        const lines = split_section_into_lines(inner);
+        const part_count = Math.max(1, Math.ceil(lines.length / limit));
+        for (let part_index = 0; part_index < part_count; part_index++) {
+            const chunk = lines.slice(part_index * limit, (part_index + 1) * limit);
+            slides.push({
+                songxml: `${opening_tag}${chunk.join('<br />')}</${section_type}>`,
+                section_type,
+                section_number,
+                section_index: current_section_index,
+                part_index,
+                part_count,
+            });
+        }
+    }
+
+    return slides;
+}
+
 export function simplify_chord(chord: string): string {
     if (!chord) return chord;
     const match = chord.match(/^(\s*)([([]?)([A-GH][b#&\u266D\u266F]?)(m(?!aj))?/);

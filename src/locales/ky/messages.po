@@ -62,6 +62,10 @@ msgstr "Формат:"
 msgid "WhatsApp"
 msgstr "Whatsapp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Фон сүрөтү"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Аты, тескери"
@@ -173,6 +177,10 @@ msgstr "Көчүрүлдү"
 msgid "Scroll right"
 msgstr "Оңго сыдыруу"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Текст көлөкөсү"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Эң жакында кошулгандар"
@@ -205,6 +213,10 @@ msgstr "База колдонмону ачканда ар 7 күндө авто�
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Ыр китептерин тандаңыз"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Сүрөттү бүдөмүктөө"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Микрофонду иштете албадык. Кайра араке�
 msgid "Add to playlist"
 msgstr "Жыйнакка кошуу"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Бөлүм аталыштарын көрсөтүү"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Ми"
@@ -639,6 +655,10 @@ msgstr "Бул жыйнакты чын эле өчүрөсүзбү?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Сизде азырынча эч кандай жыйнак жок, ырды тандап, жыйнак жаратыш үчүн \"Жыйнакка кошуу\" баскычына басыңыз"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Көпүрө"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Күү жөндөгүч"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Тандалмалар: {fav_added} кошулду, {fav_skipped} өткөрүп жиберилди"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Слайдда максималдуу саптар"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Жүктөп алуу"
 msgid "Select Key"
 msgstr "Тоналдуулукту тандоо"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Күплет"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Аккорддор кошулсунбу?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Ырлардын базасы"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Кайырма"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Котормо жасалган булактын атын кошуу"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader колдонмосунан жыйнак"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Кайырмадан мурун"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Аккорддор сольфеджио түрүндө (до, ре, ми
 msgid "A song from Worship Leader"
 msgstr "Табынуу лидеринен ыр"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Чек жок"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Файлды импорттоңуз же сүрүп таштаңыз. Жыйнактар жана тандалмалар сакталат; эгер импорттолгон көчүрмө жаңыраак болсо, IDси бирдей жыйнактар жаңыланат."
@@ -1141,6 +1181,10 @@ msgstr "Альбомдун мукабасы"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Табынуу лидери"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Сүрөт жарыктыгы"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

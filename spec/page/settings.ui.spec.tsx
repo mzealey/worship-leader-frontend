@@ -212,8 +212,15 @@ describe('PageSettings', () => {
 
         const showChords = screen.getByRole('switch', { name: 'Show chords in presentation' });
         const showVerses = screen.getByRole('switch', { name: 'Show verses separately' });
+        const showHeadings = screen.getByRole('switch', { name: 'Show section headings' });
         expect(showChords).toBeInTheDocument();
         expect(showVerses).toBeInTheDocument();
+        expect(showHeadings).toBeInTheDocument();
+        expect(screen.getByLabelText('Max lines per slide')).toBeInTheDocument();
+        expect(screen.getByLabelText('Background image')).toBeInTheDocument();
+        expect(screen.getByRole('slider', { name: 'Image brightness' })).toBeInTheDocument();
+        expect(screen.getByRole('slider', { name: 'Image blur' })).toBeInTheDocument();
+        expect(screen.getByRole('slider', { name: 'Text shadow' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Presentation chord colour' })).toBeNull();
         expect(screen.getByTestId('presentation-preview')).toBeInTheDocument();
 
@@ -222,6 +229,15 @@ describe('PageSettings', () => {
 
         fireEvent.click(showVerses);
         expect(settingsMock.settingSetters['show-verses-separately']).toHaveBeenCalledWith(true);
+
+        fireEvent.click(showHeadings);
+        expect(settingsMock.settingSetters['presentation-show-part-title']).toHaveBeenCalledWith(true);
+
+        fireEvent.change(screen.getByLabelText('Max lines per slide'), { target: { value: '4' } });
+        expect(settingsMock.settingSetters['presentation-max-lines']).toHaveBeenCalledWith(4);
+
+        fireEvent.input(screen.getByLabelText('Background image'), { target: { value: 'https://example.com/bg.jpg' } });
+        expect(settingsMock.settingSetters['presentation-background-image']).toHaveBeenCalledWith('https://example.com/bg.jpg');
 
         const positionGroup = screen.getByRole('group', { name: 'Position' });
         expect(within(positionGroup).queryByRole('button', { name: 'Bottom' })).toBeNull();
@@ -455,9 +471,9 @@ describe('PageSettings', () => {
         await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
 
         fireEvent.click(getDbButton(/Online/));
-        expect(await screen.findByText('0%')).toBeInTheDocument();
+        expect(document.querySelector('.settings-progress-value')?.textContent).toBe('0%');
         act(() => report_progress?.(0.42));
-        expect(await screen.findByText('42%')).toBeInTheDocument();
+        await waitFor(() => expect(document.querySelector('.settings-progress-value')?.textContent).toBe('42%'));
     });
 
     it('shows an error and retries when switching database type fails', async () => {

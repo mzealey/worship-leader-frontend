@@ -62,6 +62,10 @@ msgstr "Şikil:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Wêneya paşbingehê"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Sernav, Berevajkî"
@@ -173,6 +177,10 @@ msgstr "Hate kopî kirin"
 msgid "Scroll right"
 msgstr "Rast ve bigere"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Siya nivîsê"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Yên Vê Dawiyê Hatine Lêzêdekirin"
@@ -205,6 +213,10 @@ msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûj
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Pirtûkên Lavijan Bibijêre"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Mijiya wêneyê"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Mîkrofon nayê destpêkirin. Ji kerema xwe dîsa hewl bike."
 msgid "Add to playlist"
 msgstr "Li Lîsteya Lêdanê Zêde Bike"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Sernavên beşan nîşan bide"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
@@ -639,6 +655,10 @@ msgstr "Tu bi rastî dixwazî vê lîsteya lêdanê jêbibî?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Hîna komeke te tune, lavijekê hilbijêre û li 'Lavijekê li Komê Zêde Bike' bitepisîne da ku yekê çêbikî"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Pire"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Tûner"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Bijare: {fav_added} hate zêdekirin, {fav_skipped} hate derbaskirin"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Max rêz li her slaydê"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Daxe"
 msgid "Select Key"
 msgstr "Tonê Hilbijêre"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Bend"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Kordan lê zêde bikî?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Agahîdanka Lavijê"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Nîqar"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Sernavê Çavkaniya Wergerê Zêde Bike"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Lîsteyeke lêdanê ji Rêvebera Perestinê"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Berî nîqarê"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Kordan bi awayê Solfêjê (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "Lavijek ji Rêvebera Perestinê"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Bê sînor"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Dosyeyekê import bike an jî bikişîne û berde. Koman û bijareyên heyî têne parastin; komanên ku ID-ya wan heman e, eger kopiya importkirî nûtir be, têne nûjenkirin."
@@ -1141,6 +1181,10 @@ msgstr "Wêneya albûmê"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Rêvebera Perestinê"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Ronahiya wêneyê"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

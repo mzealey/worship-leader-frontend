@@ -62,6 +62,10 @@ msgstr "Формат: "
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Фоновое изображение"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Сортировать по названию в обратном порядке"
@@ -173,6 +177,10 @@ msgstr "Скопировано"
 msgid "Scroll right"
 msgstr "Прокрутить вправо"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Тень текста"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Недавно добавленные"
@@ -205,6 +213,10 @@ msgstr "База данных автоматически обновляется 
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Выбрать песенники"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Размытие изображения"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Не удалось запустить микрофон. Попробу�
 msgid "Add to playlist"
 msgstr "Добавить в плейлист"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Показывать заголовки разделов"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Ми"
@@ -639,6 +655,10 @@ msgstr "Вы действительно хотите удалить этот п�
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "У вас ещё нет списков. Выберите песню и нажмите «Добавить песню в список», чтобы создать его."
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Бридж"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Тюнер"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Избранное: добавлено {fav_added}, пропущено {fav_skipped}"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Макс. строк на слайд"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Скачать"
 msgid "Select Key"
 msgstr "Выбрать тональность"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Куплет"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Включить аккорды?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Песенная база данных"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Припев"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Включить название исходной песни"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Плейлист из Worship Leader"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Пре-припев"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Аккорды в слоговой нотации (до ре ми)?"
 msgid "A song from Worship Leader"
 msgstr "Песня из приложения Песни Прославления"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Без ограничений"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Импортируйте или перетащите файл. Существующие списки и избранное сохраняются; списки с тем же ID обновляются, если импортированная копия новее."
@@ -1141,6 +1181,10 @@ msgstr "Обложка альбома"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Песни Прославления"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Яркость изображения"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

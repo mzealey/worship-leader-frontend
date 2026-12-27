@@ -46,8 +46,14 @@ describe('settings-store', function () {
             expect(settings['show-verses-separately']).toBe(false);
             expect(settings['simplify-chords']).toBe(false);
             expect(settings['presentation-background-color']).toBe('#000000');
+            expect(settings['presentation-background-image']).toBe('');
+            expect(settings['presentation-background-image-brightness']).toBe(0);
+            expect(settings['presentation-background-image-blur']).toBe(0);
             expect(settings['presentation-chord-color']).toBe('#C0C0C0');
+            expect(settings['presentation-max-lines']).toBe(0);
+            expect(settings['presentation-show-part-title']).toBe(false);
             expect(settings['presentation-text-color']).toBe('#FFFFFF');
+            expect(settings['presentation-text-shadow']).toBe(0);
             expect(settings['presentation-position']).toBe('middle');
             expect(settings['song-zoom']).toBe(140);
             expect(settings['use-h-notation']).toBeUndefined();

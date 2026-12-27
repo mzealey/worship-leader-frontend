@@ -62,6 +62,10 @@ msgstr "Format :"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Image d'arrière-plan"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Titre, à l'envers"
@@ -173,6 +177,10 @@ msgstr "Copié"
 msgid "Scroll right"
 msgstr "Défiler vers la droite"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Ombre du texte"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Ajoutés dernièrement"
@@ -205,6 +213,10 @@ msgstr "La base de données se met automatiquement à jour tous les 7 jours lors
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Sélectionnez les recueils de chants"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Flou de l'image"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Impossible de démarrer le microphone. Veuillez réessayer."
 msgid "Add to playlist"
 msgstr "Ajouter à la liste de lecture"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Afficher les titres des sections"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
@@ -639,6 +655,10 @@ msgstr "Voulez-vous vraiment supprimer cette liste de lecture ?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Il n'y a pas encore de sélection. Sélectionnez un chant et cliquez sur « Ajouter le chant à la sélection » pour en créer une"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Pont"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Accordeur"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favoris : {fav_added} ajoutés, {fav_skipped} ignorés"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Lignes max par diapositive"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Télécharger"
 msgid "Select Key"
 msgstr "Sélectionnez la tonalité"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Couplet"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Inclure les accords ?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Base de données des chants"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Refrain"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Inclure le titre du chant source de la traduction"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Une liste de lecture de Worship Leader"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Pré-refrain"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Accords en Do Ré Mi ?"
 msgid "A song from Worship Leader"
 msgstr "Un chant de Worship Leader"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Sans limite"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Importez un fichier ou glissez-déposez-le. Les sélections et favoris existants sont conservés ; les sélections ayant le même identifiant sont mises à jour si la copie importée est plus récente."
@@ -1141,6 +1181,10 @@ msgstr "Pochette de l'album"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Worship Leader"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Luminosité de l'image"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

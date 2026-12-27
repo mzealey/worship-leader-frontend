@@ -78,5 +78,5 @@ export function sorted_language_codes(languages: string[]) {
 }
 
 export { DEFAULT_LOCALE, is_locale, locale_dir, LOCALE_NAMES, LOCALES, type Locale } from './locales';
-export { solfege_label, song_info_label } from './messages';
+export { solfege_label, song_info_label, song_section_label, song_slide_title } from './messages';
 export { i18n } from './runtime';

@@ -50,3 +50,27 @@ export function solfege_label(letter: string): string {
             return letter;
     }
 }
+
+export function song_section_label(type: string, number: number): string {
+    let label = type;
+    switch (type) {
+        case 'verse':
+            label = t`Verse`;
+            break;
+        case 'chorus':
+            label = t`Chorus`;
+            break;
+        case 'bridge':
+            label = t`Bridge`;
+            break;
+        case 'prechorus':
+            label = t`Pre-chorus`;
+            break;
+    }
+    return `${label} ${number}`;
+}
+
+export function song_slide_title(slide: { section_type: string; section_number: number; part_index: number; part_count: number }): string {
+    const label = song_section_label(slide.section_type, slide.section_number);
+    return slide.part_count > 1 ? `${label} (${slide.part_index + 1}/${slide.part_count})` : label;
+}

@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import { is_locale, locale_dir, LOCALE_NAMES, LOCALES } from '../../../src/i18n/locales';
-import { solfege_label, song_info_label } from '../../../src/i18n/messages';
+import { solfege_label, song_info_label, song_section_label, song_slide_title } from '../../../src/i18n/messages';
 
 export function createI18nMock() {
     const appLangStore = {
@@ -21,5 +21,7 @@ export function createI18nMock() {
         locale_dir,
         solfege_label,
         song_info_label,
+        song_section_label,
+        song_slide_title,
     };
 }

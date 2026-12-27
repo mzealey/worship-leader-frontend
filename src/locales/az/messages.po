@@ -62,6 +62,10 @@ msgstr "Format:"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Fon şəkli"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Başlıq, tərsinə"
@@ -173,6 +177,10 @@ msgstr "Kopyalandı"
 msgid "Scroll right"
 msgstr "Sağa sürüşdür"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Mətn kölgəsi"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Yeni əlavə olunanlar"
@@ -205,6 +213,10 @@ msgstr "Verilənlər bazası proqramı açdığınızda hər 7 gündə avtomatik
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Mahnı kitablarını seç"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Şəkil bulanıqlığı"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Mikrofonu işə salmaq mümkün olmadı. Zəhmət olmasa yenidən cəhd 
 msgid "Add to playlist"
 msgstr "Siyahıya əlavə et"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Bölmə başlıqlarını göstər"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "Mi"
@@ -639,6 +655,10 @@ msgstr "Siyahınızı silmək istədiyinizə əminsinizmi?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Heç bir siyahınız yoxdur. Yaratmaq üçün mahnı seçin və 'Mahnını siyahıya əlavə et' düyməsini klikləyin"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Keçid"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Kökləyici"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Seçilmişlər: {fav_added} əlavə edildi, {fav_skipped} atlandı"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Slaydda maksimum sətir"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Yükləmək"
 msgid "Select Key"
 msgstr "Tonallığı seç"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Bənd"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Akkordlar qoşulsun?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Mahnı verilənlər bazası"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Nəqarət"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Tərcümə mənbəyinin adını qoş"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader tərəfindən bir siyahı"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Nəqarətdən əvvəl"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Solfej notasiyasında akkordlar (do re mi)?"
 msgid "A song from Worship Leader"
 msgstr "İlahi mahnılar proqramından mahnı"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Məhdudiyyət yoxdur"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Faylı idxal edin və ya sürüyüb buraxın. Mövcud siyahılar və seçilmişlər saxlanılır; eyni ID-li siyahılar idxal edilən nüsxə daha yenidirsə yenilənir."
@@ -1141,6 +1181,10 @@ msgstr "Albom qapağı"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "İlahi mahnılar"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Şəkil parlaqlığı"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

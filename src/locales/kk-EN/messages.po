@@ -62,6 +62,10 @@ msgstr "Format"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
+#: src/component/presentation-options.tsx
+msgid "Background image"
+msgstr "Fon swreti"
+
 #: src/component/search-filters.tsx
 msgid "Title, Backwards"
 msgstr "Ataýy, keri baǵytta"
@@ -173,6 +177,10 @@ msgstr "Kóshirildi"
 msgid "Scroll right"
 msgstr "Ońǵa syrǵytý"
 
+#: src/component/presentation-options.tsx
+msgid "Text shadow"
+msgstr "Mátin kóleńkesi"
+
 #: src/component/search-filters.tsx
 msgid "Most Recently Added"
 msgstr "Eń sońǵy qosylǵandar"
@@ -205,6 +213,10 @@ msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańarty
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Án jınaqtaryn tańdaý"
+
+#: src/component/presentation-options.tsx
+msgid "Image blur"
+msgstr "Swretti buldyrratý"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -553,6 +565,10 @@ msgstr "Mikrofondy iske qosý múmkin bolmady. Qaıtalap kórińiz."
 msgid "Add to playlist"
 msgstr "Jınaqqa qosý"
 
+#: src/component/presentation-options.tsx
+msgid "Show section headings"
+msgstr "Bólim taqyryptaryn kórsetý"
+
 #: src/i18n/messages.ts
 msgid "Mi"
 msgstr "mı"
@@ -639,6 +655,10 @@ msgstr "Siz osy jınaqty óshirip tastaǵyńyz keledi me?"
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
 msgstr "Sizde birde-bir jınaq joq, ándi tańdap «Ándi jınaqqa qosý» basyńyz"
+
+#: src/i18n/messages.ts
+msgid "Bridge"
+msgstr "Kópir"
 
 #: src/component/song-view-options.tsx
 #: src/page/settings.tsx
@@ -746,6 +766,10 @@ msgstr "Kúıge keltirgish"
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Tańdaýlylar: {fav_added} qosyldy, {fav_skipped} ótkizilip jiberildi"
 
+#: src/component/presentation-options.tsx
+msgid "Max lines per slide"
+msgstr "Slaıdtagy eń kóp joldar"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -832,6 +856,10 @@ msgstr "Júkteý"
 msgid "Select Key"
 msgstr "Tonaldyqty tańdaý"
 
+#: src/i18n/messages.ts
+msgid "Verse"
+msgstr "Shýmaq"
+
 #: src/component/songinfo-other.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
@@ -845,6 +873,10 @@ msgstr "Akkordtardy qosý"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Án derekqory"
+
+#: src/i18n/messages.ts
+msgid "Chorus"
+msgstr "Qaıyrma"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Albums"
@@ -879,6 +911,10 @@ msgstr "Aýdarma derekkóziniń ataýyn qosý"
 #: src/page/set-view.tsx
 msgid "A playlist from Worship Leader"
 msgstr "Worship Leader qosymshasynyń jınaǵy"
+
+#: src/i18n/messages.ts
+msgid "Pre-chorus"
+msgstr "Qaıyrma aldy"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1013,6 +1049,10 @@ msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 msgid "A song from Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 
+#: src/component/presentation-options.tsx
+msgid "No limit"
+msgstr "Shektewsiz"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
 msgstr "Faıldy importtańyz nemese sürlep tastańyz. Bar jınaqtar men tańdaýlylar saqtalady; ID-leri birdeı jınaqtar, importtalǵan kóshirme jańaraq bolsa jańartylady."
@@ -1141,6 +1181,10 @@ msgstr "Albom muqabasy"
 #: src/page/sharer.tsx
 msgid "Worship Leader"
 msgstr "Madaqtaý jetekshi"
+
+#: src/component/presentation-options.tsx
+msgid "Image brightness"
+msgstr "Swret jarqtyǵy"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "My Favourite"

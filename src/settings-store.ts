@@ -78,9 +78,15 @@ export interface Settings {
     lang?: string;
     poweron: boolean;
     'presentation-background-color': string;
+    'presentation-background-image': string;
+    'presentation-background-image-brightness': number;
+    'presentation-background-image-blur': number;
     'presentation-chord-color': string;
+    'presentation-max-lines': number;
     'presentation-position': 'top' | 'middle';
+    'presentation-show-part-title': boolean;
     'presentation-text-color': string;
+    'presentation-text-shadow': number;
     sidebyside: boolean;
     theme: 'light' | 'dark' | 'paper' | 'dusk' | 'legacy' | '';
 }
@@ -104,9 +110,15 @@ const default_settings: Settings = {
     'use-solfege': false,
     poweron: false,
     'presentation-background-color': '#000000',
+    'presentation-background-image': '',
+    'presentation-background-image-brightness': 0,
+    'presentation-background-image-blur': 0,
     'presentation-chord-color': '#C0C0C0',
+    'presentation-max-lines': 0,
     'presentation-position': 'middle',
+    'presentation-show-part-title': false,
     'presentation-text-color': '#FFFFFF',
+    'presentation-text-shadow': 0,
     sidebyside: false,
     theme: '',
 };
@@ -229,7 +241,7 @@ export const useSettingsStore = create<SettingsStore>()(
             name: zustandKey,
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
-            version: 9,
+            version: 10,
             migrate: (persistedState: unknown, persistedVersion: number) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
