@@ -169,6 +169,19 @@ describe('ChordPopup extended', () => {
         expect(document.querySelector('.chord-popup-index')?.textContent).toBe('1/2');
     });
 
+    it('redraws the fingering diagram when the selected chord changes', async () => {
+        await loadPopup();
+        const { rerender } = renderWithProviders(<ChordPopup selected_chord={selectedChord({ chord: 'Am', display_chord: 'Am' })} />);
+        await waitFor(() => expect(chordInstances).toHaveLength(1));
+        expect(chordInstances[0].fingering).toBe('0 0 2 2 1 0');
+
+        rerender(<ChordPopup selected_chord={selectedChord({ chord: 'C', display_chord: 'C' })} />);
+        await waitFor(() => expect(chordInstances).toHaveLength(2));
+        expect(chordInstances[1].fingering).toBe('0 1 0 2 3 0');
+        expect(document.querySelector('h4')?.textContent).toBe('C');
+        expect(document.querySelector('.chord-popup-index')).toBeNull();
+    });
+
     it('normalizes chord names before lookup', async () => {
         await loadPopup();
         renderWithProviders(<ChordPopup selected_chord={selectedChord({ chord: 'Amin()', display_chord: 'A min' })} />);

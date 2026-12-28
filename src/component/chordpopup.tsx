@@ -17,11 +17,22 @@ interface ChordPopupProps extends Omit<PaperProps, 'children'> {
 }
 
 export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }: ChordPopupProps) {
-    const [displayIdx, setDisplayIdx] = useState(0);
+    const [display, setDisplay] = useState<{ chord: string; index: number }>({ chord: '', index: 0 });
     const [chordData, setChordData] = useState<ChordDictionary | undefined>(undefined);
     const abcRef = useRef<ABC | null>(null);
     const [canvasEl, setCanvasEl] = useState<HTMLButtonElement | null>(null);
-    const fingeringRef = useRef<string | undefined>(undefined);
+
+    const chord = normalize_chord_name(selected_chord.chord);
+    const fingerings = chordData?.[chord];
+    let normalizedIdx = display.chord === chord ? display.index : 0;
+    if (fingerings?.length) {
+        if (normalizedIdx < 0) {
+            normalizedIdx += fingerings.length;
+        } else if (normalizedIdx >= fingerings.length) {
+            normalizedIdx = normalizedIdx % fingerings.length;
+        }
+    }
+    const fingering = fingerings?.[normalizedIdx];
 
     useEffect(() => {
         load_chord_data().then((chord_data) => setChordData(chord_data));
@@ -34,15 +45,15 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
     }, []);
 
     useLayoutEffect(() => {
-        if (canvasEl && fingeringRef.current) {
+        if (canvasEl && fingering) {
             canvasEl.innerHTML = '';
             const size = 5;
             // Canvas fillStyle cannot resolve CSS variables, so read the computed colour.
             const color = getComputedStyle(canvasEl).color || '#333';
-            const diagram = new Chord('', fingeringRef.current).getDiagram(size, { color });
+            const diagram = new Chord('', fingering).getDiagram(size, { color });
             canvasEl.appendChild(diagram);
         }
-    }, [canvasEl, displayIdx, chordData]);
+    }, [canvasEl, fingering]);
 
     const anchorEl = useMemo(
         () => ({
@@ -56,13 +67,13 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
     );
 
     const play_chord = () => {
-        if (!fingeringRef.current) return;
+        if (!fingering) return;
 
         // Fingerings for the standard guitar tuning in ABC internal notation
         const notes = [52, 57, 62, 67, 71, 76];
 
         // Generate the audio for the fingering
-        const play_notes = fingeringRef.current
+        const play_notes = fingering
             .split(/\s+/)
             .map((finger, idx) => notes[idx] + parseInt(finger))
             .filter((note) => !isNaN(note));
@@ -83,27 +94,15 @@ export const ChordPopup = memo(function ChordPopup({ selected_chord, ...props }:
         abcRef.current.toggle_playing(true);
     };
 
-    const prev_chord = () => setDisplayIdx(displayIdx - 1);
-    const next_chord = () => setDisplayIdx(displayIdx + 1);
+    const prev_chord = () => setDisplay({ chord, index: normalizedIdx - 1 });
+    const next_chord = () => setDisplay({ chord, index: normalizedIdx + 1 });
 
     if (!chordData) return null;
 
-    const chord = normalize_chord_name(selected_chord.chord);
-
-    const fingerings = chordData[chord];
     if (!fingerings || fingerings.length === 0) {
         console.log('could not find fingering for chord "' + chord + '"');
         return null;
     }
-
-    let normalizedIdx = displayIdx;
-    if (normalizedIdx < 0) {
-        normalizedIdx += fingerings.length;
-    } else if (normalizedIdx >= fingerings.length) {
-        normalizedIdx = normalizedIdx % fingerings.length;
-    }
-
-    fingeringRef.current = fingerings[normalizedIdx];
 
     return (
         <Popper open anchorEl={anchorEl} placement="bottom" sx={(theme) => ({ zIndex: theme.zIndex.appBar - 1, '@media print': { display: 'none' } })}>
