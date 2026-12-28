@@ -1,5 +1,6 @@
 import { act, fireEvent } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { display_chord } from '../../src/songxml-util';
 import { createI18nMock } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
@@ -87,6 +88,7 @@ async function loadDisplay() {
     vi.doMock('../../src/songxml-util', () => ({
         songxml_to_divs: songxmlToDivs,
         format_html_chords: formatHtmlChords,
+        display_chord,
     }));
     vi.doMock('../../src/transpose', () => ({
         Transpose: class {

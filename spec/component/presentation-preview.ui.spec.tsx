@@ -48,9 +48,12 @@ describe('PresentationPreview', () => {
             'presentation-show-part-title': false,
             'presentation-text-color': '#FFFFFF',
             'presentation-text-shadow': 0,
+            'presentation-font-size': 100,
             'show-chord-boxes': false,
             'simplify-chords': false,
             'chord-font-size': 100,
+            'use-solfege': false,
+            'use-h-notation': false,
         };
 
         vi.doMock('../../src/i18n', () => createI18nMockForLang(() => currentLang));
@@ -76,7 +79,7 @@ describe('PresentationPreview', () => {
         expect(chords.length).toBeGreaterThan(0);
         expect(chords[0].getAttribute('style')).toContain('color: #C0C0C0');
         expect(document.querySelector('.songxml')).toHaveClass('showchords', 'presentation-show-chords');
-        expect((document.querySelector('.songxml') as HTMLElement).style.getPropertyValue('--chord-font-scale')).toBe('1');
+        expect(screen.getByTestId('presentation-preview-screen').style.getPropertyValue('--presentation-font-scale')).toBe('1');
         expect(document.querySelector('.songxml')).toHaveAttribute('lang', 'en');
         expect(document.querySelector('.songxml')).toHaveAttribute('dir', 'ltr');
     });
@@ -130,13 +133,29 @@ describe('PresentationPreview', () => {
         expect(preview_text()).toContain('O come all ye faithful');
     });
 
-    it('applies the selected vertical position and chord font scale', () => {
+    it('applies the selected vertical position and presentation font size', () => {
         settings['presentation-position'] = 'top';
-        settings['chord-font-size'] = 150;
+        settings['presentation-font-size'] = 150;
         renderWithProviders(<PresentationPreview />);
 
         expect(screen.getByTestId('presentation-preview-screen')).toHaveClass('presentation-position-top');
-        expect((document.querySelector('.songxml') as HTMLElement).style.getPropertyValue('--chord-font-scale')).toBe('1.5');
+        expect(screen.getByTestId('presentation-preview-screen').style.getPropertyValue('--presentation-font-scale')).toBe('1.5');
+        expect((document.querySelector('.songxml') as HTMLElement).style.getPropertyValue('--chord-font-scale')).toBe('');
+    });
+
+    it('formats chord accidentals and applies H notation in the preview', () => {
+        currentLang = 'hu';
+        const first = renderWithProviders(<PresentationPreview />);
+        const chord_texts = () => Array.from(document.querySelectorAll('.chord-inner')).map((chord) => chord.textContent);
+        expect(chord_texts()).toContain('\u202DB\u266D');
+        expect(chord_texts()).toContain('\u202DBm');
+        expect(chord_texts().join(' ')).not.toContain('B&');
+        first.unmount();
+
+        settings['use-h-notation'] = true;
+        renderWithProviders(<PresentationPreview />);
+        expect(chord_texts()).toContain('\u202DB');
+        expect(chord_texts()).toContain('\u202DHm');
     });
 
     it('applies presentation background and text colours, chord boxes and simplified chords', () => {

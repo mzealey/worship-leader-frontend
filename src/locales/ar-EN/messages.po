@@ -340,6 +340,8 @@ msgstr "ạ̉zrạr ạlṣygẖẗ"
 msgid "Don't allow screen to turn off while using program"
 msgstr "lạ tsmḥ bạ̹ṭfạʾ ạlsẖạsẖẗ ạ̉tẖnạʾ ạstkẖdạm ạlbrnạmj"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "lạ twjd trnymẗ qyd ạltsẖgẖyl"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "fy ạntẓạr ạ̹dẖn ạlmykrwfwn..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "tkbyr"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "qwạỷm ạltsẖgẖyl"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "rạ̉s sṭḥ ạlmktb"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "tṣgẖyr"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "ṣdr kl ạlmjmwʿạt ạ̉w qwạỷm ạltsẖgẖyl wạlmfḍlạt
 msgid "Position"
 msgstr "ạlmwḍʿ"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "ạllgẖạt ạlsẖạỷʿẗ fy mnṭqtk"
 msgid "Copy Song"
 msgstr "ạnskẖ ạltrnymẗ"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "ḥjm ạlkẖṭ"

@@ -340,6 +340,8 @@ msgstr "бутони за формати"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Не позволявай екранът да изгасва, докато се използва програмата"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "Няма възпроизвеждана песен"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Изчакване на разрешение за микрофона..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "Увеличи"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "Плейлисти"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "Заглавна лента за компютър"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "Намали"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "Експортирайте всички списъци или плейл
 msgid "Position"
 msgstr "Позиция"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "Най-разпространени езици във вашия рай�
 msgid "Copy Song"
 msgstr "Копирай песента"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Размер на шрифта"

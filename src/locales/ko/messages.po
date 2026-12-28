@@ -340,6 +340,8 @@ msgstr "형식 버튼"
 msgid "Don't allow screen to turn off while using program"
 msgstr "프로그램 사용 중 화면이 꺼지지 않도록 함"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "재생 중인 찬양 없음"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "마이크 권한을 기다리는 중..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "확대"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "재생목록"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "데스크톱 헤더"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "축소"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "모든 세트 또는 재생목록, 즐겨찾기, 설정을 Worship Leade
 msgid "Position"
 msgstr "위치"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "해당 지역의 주요 언어"
 msgid "Copy Song"
 msgstr "찬양 복사"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "글꼴 크기"

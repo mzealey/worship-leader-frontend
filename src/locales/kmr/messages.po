@@ -340,6 +340,8 @@ msgstr "bişkokên şikilê"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Dema ku tu programê bikar tînî, nehêle ku ekran were vemirandin"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "Tu lavij nayê lêdan"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Li benda destûra mîkrofonê..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "Mezin bike"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "Lîsteyên Lêdanê"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "Serpêla sermaseyê"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "Biçûk bike"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "Hemû koman an lîsteyên lêdanê, bijareyan û eyarkirinan wekî dosye
 msgid "Position"
 msgstr "Cîh"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "Zimanên li herêma te yên sereke"
 msgid "Copy Song"
 msgstr "Lavijê Kopî Bike"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Qebareya tîpan"

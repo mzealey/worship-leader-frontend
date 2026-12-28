@@ -189,7 +189,7 @@
         color: var(--presentation-text-color, #fff);
         text-align: center;
         padding-bottom: 0;
-        font-size: 16px;
+        font-size: calc(16px * var(--presentation-font-scale, 1));
         max-width: none;
         flex-shrink: 0;
 

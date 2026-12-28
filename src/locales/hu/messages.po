@@ -340,6 +340,8 @@ msgstr "formátum gombok"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Képernyő kikapcsolásának megakadályozása, amíg a program fut"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "Nincs lejátszott dal"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Várakozás a mikrofonengedélyre..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "Nagyítás"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "Lejátszási listák"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "Asztali fejléc"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "Kicsinyítés"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "Exportáld az összes Set-et vagy lejátszási listát, kedvencet és be
 msgid "Position"
 msgstr "Pozíció"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "A környékeden legnépszerűbb nyelvek"
 msgid "Copy Song"
 msgstr "Dal másolása"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Betűméret"

@@ -595,10 +595,44 @@ export function split_songxml_chords(songxml: string): string {
     });
 }
 
-export function render_chord(chord: string): string {
+export function display_chord(
+    chord: string,
+    use_solfege: boolean = !!getSetting('use-solfege'),
+    use_h_notation: boolean = !!getSetting('use-h-notation'),
+): string {
     // Map # and &/b into sharp/flat symbols
-    chord = chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F');
+    const with_symbols = chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F');
 
-    // Ensure each chord has 1 and 1 only utf8 ltr forcer
-    return '\u202D' + convert_chord_notation(maybe_convert_solfege(chord), !!getSetting('use-h-notation'));
+    // Apply solfege before H notation so Bb keeps its flat when converted to solfege
+    return convert_chord_notation(maybe_convert_solfege(with_symbols, use_solfege), use_h_notation);
+}
+
+// Ensure each chord has 1 and 1 only utf8 ltr forcer
+export function render_chord(chord: string): string {
+    return '\u202D' + display_chord(chord);
+}
+
+function decode_chord_text(value: string): string {
+    return value
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#0*39;|&#x0*27;|&apos;/gi, "'")
+        .replace(/&nbsp;/g, '\u00a0')
+        .replace(/&amp;/g, '&');
+}
+
+function escape_chord_text(value: string): string {
+    return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Format chords inside a songxml string for display without needing a DOM pass.
+// Used by the presentation preview and cast display, which render directly from
+// songxml HTML rather than going through SongXMLDisplay's render_chords().
+export function format_songxml_chords(songxml: string, use_solfege?: boolean, use_h_notation?: boolean): string {
+    return songxml.replace(/(<chord\b[^>]*>)([\s\S]*?)(<\/chord>)/gi, (_match, open, content: string, close) => {
+        const decoded = decode_chord_text(content);
+        const formatted = decoded.replace(/\S+/g, (token) => display_chord(token, use_solfege, use_h_notation));
+        return open + escape_chord_text(formatted) + close;
+    });
 }

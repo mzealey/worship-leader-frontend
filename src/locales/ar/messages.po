@@ -340,6 +340,8 @@ msgstr "أزرار التنسيق"
 msgid "Don't allow screen to turn off while using program"
 msgstr "لا تسمح بإطفاء الشاشة أثناء استخدام البرنامج"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "لا توجد ترنيمة قيد التشغيل"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "في انتظار إذن الميكروفون..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "تكبير"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "قوائم التشغيل"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "رأس سطح المكتب"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "تصغير"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "صدّر جميع المجموعات أو قوائم التشغيل وا
 msgid "Position"
 msgstr "الموضع"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "اللغات الشائعة في منطقتك"
 msgid "Copy Song"
 msgstr "انسخ الترنيمة"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "حجم الخط"

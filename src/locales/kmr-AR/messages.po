@@ -340,6 +340,8 @@ msgstr "دوگمایێن شێوەیی"
 msgid "Don't allow screen to turn off while using program"
 msgstr "دَما بْكارانینا پروگرامِه، نَهِلَه كۇ أكران بْتَمْرَه"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "تۇ لاڤْژ نایِه لێدان"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "لْه بَندا دَستوورا میكروفونێ..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "مەزن بكَه"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "لیستَیێن لێدانێ"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "سەرناڤا دێسکتۆپێ"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "بچووک بكَه"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "هەمی کومان یان لیستەیێن لێدانێ، بژارە أ
 msgid "Position"
 msgstr "شوین"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "زْمانێن هَرِه باو ل دَڤَهرا تَه"
 msgid "Copy Song"
 msgstr "لاڤْژِه كوپي بْكَه"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "قَبارَیا تیپان"

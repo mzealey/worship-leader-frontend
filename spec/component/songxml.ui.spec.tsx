@@ -32,6 +32,7 @@ describe('SongXMLDisplay', () => {
         }));
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs: vi.fn().mockReturnValue('<div class="verse">Amazing grace</div>'),
+            display_chord: (chord: string) => chord,
             format_html_chords: vi.fn(),
         }));
         vi.doMock('../../src/transpose', () => {
@@ -89,6 +90,7 @@ describe('SongXMLDisplay', () => {
         }));
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs: vi.fn().mockReturnValue(''),
+            display_chord: (chord: string) => chord,
             format_html_chords: vi.fn(),
         }));
         vi.doMock('../../src/transpose', () => ({
@@ -146,6 +148,7 @@ describe('SongXMLDisplay', () => {
         }));
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs: vi.fn().mockReturnValue('<div class="verse">Amazing grace</div>'),
+            display_chord: (chord: string) => chord,
             format_html_chords: vi.fn(),
         }));
         vi.doMock('../../src/transpose', () => ({
@@ -193,6 +196,7 @@ describe('SongXMLDisplay', () => {
         }));
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs: vi.fn().mockReturnValue('<div>content</div>'),
+            display_chord: (chord: string) => chord,
             format_html_chords: vi.fn(),
         }));
         vi.doMock('../../src/transpose', () => ({

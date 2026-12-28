@@ -51,6 +51,7 @@ describe('settings-store', function () {
             expect(settings['presentation-background-image-brightness']).toBe(0);
             expect(settings['presentation-background-image-blur']).toBe(0);
             expect(settings['presentation-chord-color']).toBe('#C0C0C0');
+            expect(settings['presentation-font-size']).toBe(100);
             expect(settings['presentation-max-lines']).toBe(0);
             expect(settings['presentation-show-part-title']).toBe(false);
             expect(settings['presentation-text-color']).toBe('#FFFFFF');
@@ -145,6 +146,7 @@ describe('settings-store', function () {
                 'auto-scroll-speed': 9999,
                 'presentation-position': 'bottom',
                 'presentation-background-type': 'video',
+                'presentation-font-size': 'huge',
                 'bible-version': 123,
                 'show-key-in-list': 'yes',
             });
@@ -160,6 +162,7 @@ describe('settings-store', function () {
             expect(parsed['auto-scroll-speed']).toBe(40);
             expect(parsed['presentation-position']).toBe('middle');
             expect(parsed['presentation-background-type']).toBe('color');
+            expect(parsed['presentation-font-size']).toBe(100);
             expect(parsed['bible-version']).toBe('ESV');
             expect(parsed['show-key-in-list']).toBeUndefined();
         });
@@ -417,6 +420,23 @@ describe('settings-store', function () {
             expect(settingsStoreMod.normalize_chord_font_size(10)).toBe(50);
             expect(settingsStoreMod.normalize_chord_font_size(1000)).toBe(200);
             expect(settingsStoreMod.normalize_chord_font_size('invalid')).toBe(100);
+        });
+
+        it('normalizes presentation font size values', function () {
+            expect(settingsStoreMod.normalize_presentation_font_size(100)).toBe(100);
+            expect(settingsStoreMod.normalize_presentation_font_size('150')).toBe(150);
+            expect(settingsStoreMod.normalize_presentation_font_size(10)).toBe(60);
+            expect(settingsStoreMod.normalize_presentation_font_size(1000)).toBe(400);
+            expect(settingsStoreMod.normalize_presentation_font_size('invalid')).toBe(100);
+        });
+
+        it('persists and resets the presentation font size', function () {
+            settingsStoreMod.updateSetting('presentation-font-size', 160);
+            const parsed = JSON.parse(persistentStorage.get('settings-storage')!);
+            expect(parsed.state.settings['presentation-font-size']).toBe(160);
+
+            settingsStoreMod.resetSettings(['presentation-font-size']);
+            expect(settingsStoreMod.getSetting('presentation-font-size')).toBe(100);
         });
 
         it('handles malformed boolean values', async function () {

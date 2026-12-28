@@ -77,14 +77,14 @@
         text-align: center;
         padding-bottom: 500px;
         color: var(--presentation-text-color, #fff);
-        font-size: 20pt;
+        font-size: calc(20pt * var(--presentation-font-scale, 1));
 
         @media (min-width: 600px) {
-            font-size: 30pt;
+            font-size: calc(30pt * var(--presentation-font-scale, 1));
         }
 
         @media (min-width: 900px) {
-            font-size: 40pt;
+            font-size: calc(40pt * var(--presentation-font-scale, 1));
         }
 
         .chordsonly {

@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { simplify_chord, songxml_to_divs } from '../../src/songxml-util';
+import { display_chord, simplify_chord, songxml_to_divs } from '../../src/songxml-util';
 import { TransposeDetails } from '../../src/transpose-details';
 import { createI18nMock } from '../helpers/mocks/i18n';
 
@@ -33,6 +33,7 @@ describe('SongXMLDisplay chord escaping', () => {
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs,
             simplify_chord,
+            display_chord,
             format_html_chords: formatHtmlChordsMock,
         }));
         vi.doMock('../../src/resize-watcher', () => ({

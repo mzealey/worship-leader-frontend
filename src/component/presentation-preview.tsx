@@ -5,7 +5,7 @@ import { locale_dir, useAppLang } from '../i18n';
 import { song_slide_title } from '../i18n/messages';
 import { presentation_css_vars } from '../presentation-style';
 import { useSetting } from '../settings-store';
-import { get_song_slides, simplify_songxml_chords, songxml_to_divs } from '../songxml-util';
+import { format_songxml_chords, get_song_slides, simplify_songxml_chords, songxml_to_divs, split_songxml_chords } from '../songxml-util';
 import * as Icon from './icons';
 import { presentation_preview_song } from './presentation-preview-songs';
 
@@ -30,9 +30,11 @@ export function PresentationPreview() {
     const [presentation_show_part_title] = useSetting('presentation-show-part-title');
     const [presentation_text_color] = useSetting('presentation-text-color');
     const [presentation_text_shadow] = useSetting('presentation-text-shadow');
+    const [presentation_font_size] = useSetting('presentation-font-size');
     const [show_chord_boxes] = useSetting('show-chord-boxes');
     const [simplify_chords] = useSetting('simplify-chords');
-    const [chord_font_size] = useSetting('chord-font-size');
+    const [use_solfege] = useSetting('use-solfege');
+    const [use_h_notation] = useSetting('use-h-notation');
     const [section_index, setSectionIndex] = useState(0);
     const appLang = useAppLang((state) => state.appLang);
 
@@ -46,11 +48,11 @@ export function PresentationPreview() {
     const active_slide = slides[active_slide_index];
     const songxml = active_slide ? active_slide.songxml : preview.songxml;
     const show_chords = !!(display_chords && show_chords_in_presentation && /<chord>/i.test(songxml));
-    const chord_scale = (Number.isFinite(chord_font_size) ? chord_font_size : 100) / 100;
     const preview_html = useMemo(() => {
         const source = simplify_chords ? simplify_songxml_chords(songxml) : songxml;
-        return mark_chord_sections(songxml_to_divs(source, !show_chords, presentation_chord_color));
-    }, [songxml, show_chords, presentation_chord_color, simplify_chords]);
+        const formatted = format_songxml_chords(split_songxml_chords(source), !!use_solfege, !!use_h_notation);
+        return mark_chord_sections(songxml_to_divs(formatted, !show_chords, presentation_chord_color));
+    }, [songxml, show_chords, presentation_chord_color, simplify_chords, use_solfege, use_h_notation]);
     const preview_style = useMemo(
         () =>
             presentation_css_vars({
@@ -60,6 +62,7 @@ export function PresentationPreview() {
                 background_image_brightness: presentation_background_image_brightness,
                 background_image_blur: presentation_background_image_blur,
                 text_shadow: presentation_text_shadow,
+                font_size: presentation_font_size,
             }) as CSSProperties,
         [
             presentation_background_color,
@@ -69,6 +72,7 @@ export function PresentationPreview() {
             presentation_background_image_brightness,
             presentation_background_image_blur,
             presentation_text_shadow,
+            presentation_font_size,
         ],
     );
 
@@ -102,7 +106,6 @@ export function PresentationPreview() {
                         .join(' ')}
                     lang={preview.lang}
                     dir={locale_dir(preview.lang)}
-                    style={{ '--chord-font-scale': chord_scale } as CSSProperties}
                     dangerouslySetInnerHTML={{ __html: preview_html }}
                 />
             </div>

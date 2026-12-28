@@ -237,6 +237,14 @@ describe('PageSettings', () => {
         expect(screen.getByTestId('presentation-preview')).toBeInTheDocument();
         expect(document.querySelector('.presentation-options-subsection-title')).toHaveTextContent('Background');
 
+        const presentation_section = screen.getByRole('heading', { name: 'Presentation' }).closest('section')!;
+        expect(within(presentation_section).getByText('Font size')).toBeInTheDocument();
+        expect(within(presentation_section).getByText('100%')).toBeInTheDocument();
+        fireEvent.click(within(presentation_section).getByRole('button', { name: 'Increase font size' }));
+        expect(settingsMock.settingSetters['presentation-font-size']).toHaveBeenCalledWith(110);
+        fireEvent.click(within(presentation_section).getByRole('button', { name: 'Decrease font size' }));
+        expect(settingsMock.settingSetters['presentation-font-size']).toHaveBeenCalledWith(90);
+
         const background_group = screen.getByRole('group', { name: 'Background' });
         const colour_button = within(background_group).getByRole('button', { name: 'Colour' });
         const image_button = within(background_group).getByRole('button', { name: 'Image' });
@@ -266,7 +274,6 @@ describe('PageSettings', () => {
         expect(settingsMock.settingSetters['presentation-position']).toHaveBeenCalledWith('top');
         expect(screen.getByRole('button', { name: 'Rescan for wireless screens' }).querySelector('svg')).toBeInTheDocument();
 
-        const presentation_section = screen.getByRole('heading', { name: 'Presentation' }).closest('section')!;
         fireEvent.click(within(presentation_section).getByRole('button', { name: 'Reset to defaults' }));
         expect(settingsMock.resetSettings).toHaveBeenCalledWith([
             'presentation-chord-color',
@@ -275,6 +282,7 @@ describe('PageSettings', () => {
             'presentation-background-image',
             'presentation-background-image-brightness',
             'presentation-background-image-blur',
+            'presentation-font-size',
             'presentation-max-lines',
             'presentation-position',
             'presentation-show-part-title',
@@ -369,11 +377,12 @@ describe('PageSettings', () => {
 
     it('renders and updates song view options', () => {
         renderWithRouter(<PageSettings />);
+        const view_options_section = screen.getByRole('heading', { name: 'View options' }).closest('section')!;
 
-        expect(screen.getByText('Song font size')).toBeInTheDocument();
-        expect(screen.getByText('140%')).toBeInTheDocument();
-        expect(screen.getByText('Chord font size')).toBeInTheDocument();
-        expect(screen.getByText('100%')).toBeInTheDocument();
+        expect(within(view_options_section).getByText('Song font size')).toBeInTheDocument();
+        expect(within(view_options_section).getByText('140%')).toBeInTheDocument();
+        expect(within(view_options_section).getByText('Chord font size')).toBeInTheDocument();
+        expect(within(view_options_section).getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Simplify chords/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord boxes' })).toBeInTheDocument();
@@ -384,7 +393,6 @@ describe('PageSettings', () => {
         expect(screen.getByText(/Chord colour/)).toBeInTheDocument();
         expect(screen.queryByRole('switch', { name: 'Auto-scroll' })).toBeNull();
         expect(screen.getByRole('slider', { name: 'Auto-scroll speed' })).toBeInTheDocument();
-        const view_options_section = screen.getByRole('heading', { name: 'View options' }).closest('section')!;
         const dividers = [...view_options_section.querySelectorAll('.view-options-divider')];
         expect(dividers).toHaveLength(2);
         const display_chords = screen.getByRole('switch', { name: 'Display Chords?' });
@@ -392,7 +400,7 @@ describe('PageSettings', () => {
         expect(display_chords.compareDocumentPosition(dividers[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(dividers[1].compareDocumentPosition(screen.getByRole('slider', { name: 'Auto-scroll speed' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
+        fireEvent.click(within(view_options_section).getByRole('button', { name: 'Increase font size' }));
         expect(settingsMock.settingSetters['song-zoom']).toHaveBeenCalledWith(150);
 
         fireEvent.click(screen.getByRole('button', { name: 'Increase chord font size' }));

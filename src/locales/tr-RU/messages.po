@@ -340,6 +340,8 @@ msgstr "бичим дюгмелери"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Уйгуламайъ кулланъркен екран капанмасън"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "Чалънан илахи йок"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Микрофон изни бекленийор..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "Якынлаштър"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "Листелер"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "Масаюстю башлъгъ"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "Узаклаштър"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "Тюм листелери, фаворилери ве аярларъ би
 msgid "Position"
 msgstr "Позицион"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "Бьолгениздеки ен йайгън диллер"
 msgid "Copy Song"
 msgstr "Илахийи копяла"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Язъ бойуту"

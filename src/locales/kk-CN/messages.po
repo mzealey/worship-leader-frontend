@@ -340,6 +340,8 @@ msgstr "پىشىم باتىرمالارى"
 msgid "Don't allow screen to turn off while using program"
 msgstr "قوسىمشانى قولدانۋ كەزىندە ەكراننىڭ جارىعىنىڭ وشپەۋى"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "ٴان ويناتىلىپ جاتقان جوق"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "ميكروفون رۇقساتى كۇتىلۋدە..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "جاقىنداتۋ"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "جيناقتار"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "دەسكتوپ باس جاعى"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "الىستاتۋ"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "بارلىق جيناقتار، تاڭداۋلىلار جانە باپت
 msgid "Position"
 msgstr "ورنى"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "ايماگىزداعى ەڭ كوپ تارالعان تىلدەر"
 msgid "Copy Song"
 msgstr "ٴاندى كوشىرۋ"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "ٴارىپ ولشەمى"

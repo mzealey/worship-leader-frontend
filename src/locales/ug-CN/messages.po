@@ -340,6 +340,8 @@ msgstr "فورمات كۇنۇپكىلىرى"
 msgid "Don't allow screen to turn off while using program"
 msgstr "ئەپ ئىشلەۋاتقاندا ئېكراننىڭ ئۆچۈشىگە يول بەرمەڭ"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "ھازىر ناخشا قويۇلۇۋاتقىنى يوق"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "مىكروفون رۇخسىتى كۈتۈلمەكتە..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "چوڭايتىش"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "قويۇش تىزىملىكلىرى"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "ئۈستەلئۈستى باشلىقى"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "كىچىكلىتىش"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "بارلىق توپلانمىلار ياكى قويۇش تىزىملىك
 msgid "Position"
 msgstr "ئورنى"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "رايونىڭىزدىكى ئاساسلىق تىللار"
 msgid "Copy Song"
 msgstr "ناخشا كۆچۈرۈڭ"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "خەت رازمېرى"

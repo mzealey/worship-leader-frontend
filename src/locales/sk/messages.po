@@ -340,6 +340,8 @@ msgstr "tlačidlá formátu"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Zabrániť vypnutiu obrazovky počas používania programu"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "Žiadna pieseň sa neprehráva"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Čaká sa na povolenie mikrofónu..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "Priblížiť"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "Zoznamy skladieb"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "Záhlavie na počítači"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "Oddialiť"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "Exportujte všetky zoznamy alebo zoznamy skladieb, obľúbené a nastave
 msgid "Position"
 msgstr "Pozícia"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "Najpoužívanejšie jazyky vo vašej oblasti"
 msgid "Copy Song"
 msgstr "Kopírovať pieseň"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Veľkosť písma"

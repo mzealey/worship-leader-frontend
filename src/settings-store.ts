@@ -2,8 +2,17 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { BUILD_TYPE } from './globals';
 import { persistentStorage } from './persistent-storage.es5';
+import { PRESENTATION_FONT_SIZE_DEFAULT, normalize_presentation_font_size } from './presentation-style';
 import { is_bot } from './splash-util.es5';
 import { set_wake_lock_always_on } from './wake-lock';
+
+export {
+    PRESENTATION_FONT_SIZE_DEFAULT,
+    PRESENTATION_FONT_SIZE_MAX,
+    PRESENTATION_FONT_SIZE_MIN,
+    PRESENTATION_FONT_SIZE_STEP,
+    normalize_presentation_font_size,
+} from './presentation-style';
 
 export type AppMode = 'worship' | 'player';
 
@@ -85,6 +94,7 @@ export interface Settings {
     'presentation-background-image-brightness': number;
     'presentation-background-image-blur': number;
     'presentation-chord-color': string;
+    'presentation-font-size': number;
     'presentation-max-lines': number;
     'presentation-position': 'top' | 'middle';
     'presentation-show-part-title': boolean;
@@ -120,6 +130,7 @@ const default_settings: Settings = {
     'presentation-background-image-brightness': 0,
     'presentation-background-image-blur': 0,
     'presentation-chord-color': '#C0C0C0',
+    'presentation-font-size': PRESENTATION_FONT_SIZE_DEFAULT,
     'presentation-max-lines': 0,
     'presentation-position': 'middle',
     'presentation-show-part-title': false,
@@ -279,6 +290,8 @@ function normalize_setting_value<K extends keyof Settings>(key: K, value: unknow
             return normalize_color(value, fallback as string) as Settings[K];
         case 'chord-font-size':
             return normalize_chord_font_size(value) as Settings[K];
+        case 'presentation-font-size':
+            return normalize_presentation_font_size(value) as Settings[K];
         case 'song-zoom':
             return normalize_song_zoom(value) as Settings[K];
         case 'lang':

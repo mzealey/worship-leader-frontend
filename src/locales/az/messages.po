@@ -340,6 +340,8 @@ msgstr "format düymələri"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Proqramdan istifadə edərkən ekranın sönməsinə icazə vermə"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "Heç bir mahnı çalmır"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Mikrofon icazəsi gözlənilir..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "Yaxınlaşdır"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "Siyahılar"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "Masaüstü başlığı"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "Uzaqlaşdır"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "Bütün siyahıları, seçilmişləri və ayarları Worship Leader məlu
 msgid "Position"
 msgstr "Mövqe"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "Ərazinizdə ən çox yayılmış dillər"
 msgid "Copy Song"
 msgstr "Mahnını kopyala"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Şriftin ölçüsü"

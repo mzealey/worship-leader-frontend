@@ -75,7 +75,16 @@ describe('presentor screen', () => {
 
         window.dispatchEvent(
             new MessageEvent('message', {
-                data: JSON.stringify({ vertical: true, html: '<p>song</p>', zoom: 2, scrollX: 10, scrollY: 20 }),
+                data: JSON.stringify({
+                    vertical: true,
+                    html: '<p>song</p>',
+                    fontSize: 150,
+                    viewportWidth: 1200,
+                    viewportHeight: 900,
+                    zoom: 2,
+                    scrollX: 10,
+                    scrollY: 20,
+                }),
             }),
         );
         const songxml = document.getElementById('songxml')!;
@@ -83,6 +92,9 @@ describe('presentor screen', () => {
         expect(songxml.classList.contains('vertical-lr')).toBe(true);
         expect(songxml.innerHTML).toBe('<p>song</p>');
         expect(songxml.className).toContain('zoom-2');
+        expect(document.documentElement.style.getPropertyValue('--presentation-font-scale')).toBe('1.5');
+        expect(document.documentElement.style.getPropertyValue('--presentation-viewport-width')).toBe('1200px');
+        expect(document.documentElement.style.getPropertyValue('--presentation-viewport-height')).toBe('900px');
         expect(scrollTo).not.toHaveBeenCalled();
 
         window.dispatchEvent(new MessageEvent('message', { data: JSON.stringify({ showChords: true }) }));

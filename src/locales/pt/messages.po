@@ -340,6 +340,8 @@ msgstr "botões de formato"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Não permitir que a tela apague enquanto usar o programa"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Increase font size"
@@ -373,10 +375,6 @@ msgstr "Nenhuma música tocando"
 #: src/page/tuner.tsx
 msgid "Waiting for microphone permission..."
 msgstr "Aguardando permissão para usar o microfone..."
-
-#: src/component/presenter-view.tsx
-msgid "Zoom in"
-msgstr "Ampliar"
 
 #: src/page/about.tsx
 msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
@@ -726,10 +724,6 @@ msgstr "Listas de reprodução"
 #: src/page/about.tsx
 msgid "Desktop header"
 msgstr "Cabeçalho do computador"
-
-#: src/component/presenter-view.tsx
-msgid "Zoom out"
-msgstr "Reduzir"
 
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
@@ -1480,6 +1474,8 @@ msgstr "Exporte todas as listas ou listas de reprodução, favoritas e configura
 msgid "Position"
 msgstr "Posição"
 
+#: src/component/presentation-options.tsx
+#: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease font size"
@@ -1558,6 +1554,7 @@ msgstr "Principais idiomas na sua região"
 msgid "Copy Song"
 msgstr "Copiar música"
 
+#: src/component/presentation-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Font size"
 msgstr "Tamanho da fonte"

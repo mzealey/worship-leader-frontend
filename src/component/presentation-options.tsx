@@ -3,7 +3,15 @@ import { Button, FormControlLabel, IconButton, NativeSelect, ToggleButton, Toggl
 import { useRef } from 'react';
 import { read_background_image_file } from '../background-image';
 import { get_presentation, useCast } from '../dual-present';
-import { resetSettings, useSetting, type Settings } from '../settings-store';
+import {
+    normalize_presentation_font_size,
+    PRESENTATION_FONT_SIZE_MAX,
+    PRESENTATION_FONT_SIZE_MIN,
+    PRESENTATION_FONT_SIZE_STEP,
+    resetSettings,
+    useSetting,
+    type Settings,
+} from '../settings-store';
 import { ChordColorPicker } from './chord-color-picker';
 import * as Icon from './icons';
 import { send_ui_notification } from './notify';
@@ -20,6 +28,7 @@ export function PresentationOptions() {
     const [presentationBackgroundImageBrightness, setPresentationBackgroundImageBrightness] = useSetting('presentation-background-image-brightness');
     const [presentationBackgroundImageBlur, setPresentationBackgroundImageBlur] = useSetting('presentation-background-image-blur');
     const [presentationBackgroundType, setPresentationBackgroundType] = useSetting('presentation-background-type');
+    const [presentationFontSize, setPresentationFontSize] = useSetting('presentation-font-size');
     const [presentationMaxLines, setPresentationMaxLines] = useSetting('presentation-max-lines');
     const [presentationTextColor, setPresentationTextColor] = useSetting('presentation-text-color');
     const [presentationTextShadow, setPresentationTextShadow] = useSetting('presentation-text-shadow');
@@ -30,6 +39,7 @@ export function PresentationOptions() {
     const brightness = Number.isFinite(presentationBackgroundImageBrightness) ? presentationBackgroundImageBrightness : 0;
     const blur = Number.isFinite(presentationBackgroundImageBlur) ? presentationBackgroundImageBlur : 0;
     const text_shadow = Number.isFinite(presentationTextShadow) ? presentationTextShadow : 0;
+    const font_size = Number.isFinite(presentationFontSize) ? presentationFontSize : 100;
     const file_input_ref = useRef<HTMLInputElement>(null);
     const background_type = presentationBackgroundType === 'image' ? 'image' : 'color';
     const background_image = typeof presentationBackgroundImage === 'string' ? presentationBackgroundImage : '';
@@ -43,6 +53,10 @@ export function PresentationOptions() {
     const clear_background_image = () => {
         setPresentationBackgroundImage('');
         open_background_image_picker();
+    };
+
+    const change_font_size = (delta: number) => {
+        setPresentationFontSize(normalize_presentation_font_size(font_size + delta));
     };
 
     const handle_background_image_change = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -65,6 +79,7 @@ export function PresentationOptions() {
             'presentation-background-image',
             'presentation-background-image-brightness',
             'presentation-background-image-blur',
+            'presentation-font-size',
             'presentation-max-lines',
             'presentation-position',
             'presentation-show-part-title',
@@ -100,6 +115,30 @@ export function PresentationOptions() {
                             {t`Middle`}
                         </ToggleButton>
                     </ToggleButtonGroup>
+                </div>
+                <div className="view-options-field" data-help-target="setting-presentation-font-size">
+                    <span className="view-options-field-label">{t`Font size`}</span>
+                    <div className="view-options-zoom">
+                        <IconButton
+                            onClick={() => change_font_size(-PRESENTATION_FONT_SIZE_STEP)}
+                            title={t`Decrease font size`}
+                            aria-label={t`Decrease font size`}
+                            disabled={font_size <= PRESENTATION_FONT_SIZE_MIN}
+                        >
+                            <Icon.Remove />
+                        </IconButton>
+                        <span className="view-options-zoom-value" aria-live="polite">
+                            {font_size}%
+                        </span>
+                        <IconButton
+                            onClick={() => change_font_size(PRESENTATION_FONT_SIZE_STEP)}
+                            title={t`Increase font size`}
+                            aria-label={t`Increase font size`}
+                            disabled={font_size >= PRESENTATION_FONT_SIZE_MAX}
+                        >
+                            <Icon.Add />
+                        </IconButton>
+                    </div>
                 </div>
                 <div className="settings-field" data-help-target="setting-presentation-text-color">
                     <ChordColorPicker color={presentationTextColor} onChange={setPresentationTextColor} label={t`Text colour`} />

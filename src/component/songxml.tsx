@@ -5,12 +5,10 @@ import type { ComponentType, CSSProperties } from 'react';
 import { Fragment, memo, useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 
-import { convert_chord_notation } from '../chord-notation-util';
 import { on_resize } from '../resize-watcher';
 import { useSetting } from '../settings-store';
-import { maybe_convert_solfege } from '../solfege-util';
 import type { Song } from '../song';
-import { format_html_chords, simplify_chord, songxml_to_divs } from '../songxml-util';
+import { display_chord, format_html_chords, simplify_chord, songxml_to_divs } from '../songxml-util';
 import { Transpose } from '../transpose';
 import type { TransposeDetails } from '../transpose-details';
 import { is_rtl, is_vertical_lang } from '../util';
@@ -134,15 +132,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const transWatcherRef = useRef<{ unsubscribe: () => void } | null>(null);
     const selectedChordRef = useRef<SelectedChord | undefined>(undefined);
 
-    const display_chord = useCallback(
-        (chord: string) => {
-            // Map # and &/b into sharp/flat symbols
-            const with_symbols = chord.replace(/[&b]/, '\u266D').replace(/#/, '\u266F');
-            // Apply solfege before H notation so Bb keeps its flat when converted to solfege
-            return convert_chord_notation(maybe_convert_solfege(with_symbols, use_solfege), !!use_h_notation);
-        },
-        [use_solfege, use_h_notation],
-    );
+    const format_display_chord = useCallback((chord: string) => display_chord(chord, use_solfege, !!use_h_notation), [use_solfege, use_h_notation]);
 
     const rerender = useCallback(() => {
         // Width of chords may have changed - re-do the space stuff
@@ -168,11 +158,11 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
             // Ensure each chord has 1 and 1 only utf8 ltr forcer
             const inner = el.children[0];
             if (!inner) return;
-            inner.textContent = '\u202D' + display_chord(chord);
+            inner.textContent = '\u202D' + format_display_chord(chord);
         });
 
         rerender();
-    }, [transpose, display_chord, rerender, simplify_chords]);
+    }, [transpose, format_display_chord, rerender, simplify_chords]);
 
     const refresh_songxml = useCallback(() => {
         if (!song) {
@@ -249,10 +239,10 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
                 return;
             }
 
-            selectedChordRef.current = { chord, display_chord: display_chord(chord), pageX: e.pageX, pageY: e.pageY };
+            selectedChordRef.current = { chord, display_chord: format_display_chord(chord), pageX: e.pageX, pageY: e.pageY };
             setSelectedChord(selectedChordRef.current);
         },
-        [display_chord, stopHideChordTimer],
+        [format_display_chord, stopHideChordTimer],
     );
 
     const onMouseOut = useCallback(

@@ -4,6 +4,7 @@ import {
     presentation_background_blur_css,
     presentation_background_brightness_factor,
     presentation_background_image_css,
+    presentation_font_scale,
     presentation_text_shadow_css,
 } from '../presentation-style';
 
@@ -19,6 +20,9 @@ interface PresentationMessage {
     textColor?: string;
     textShadow?: number;
     position?: 'top' | 'middle';
+    fontSize?: number;
+    viewportWidth?: number;
+    viewportHeight?: number;
     zoom?: string | number;
     scrollX?: number;
     scrollY?: number;
@@ -110,6 +114,18 @@ function handle_message_common(data: PresentationMessage): void {
         for (const position of ['top', 'middle'] as const) {
             document.documentElement.classList.toggle(`presentation-position-${position}`, data.position === position);
         }
+    }
+
+    if (data.fontSize !== undefined) {
+        document.documentElement.style.setProperty('--presentation-font-scale', presentation_font_scale(data.fontSize));
+    }
+
+    if (typeof data.viewportWidth === 'number' && Number.isFinite(data.viewportWidth) && data.viewportWidth > 0) {
+        document.documentElement.style.setProperty('--presentation-viewport-width', `${data.viewportWidth}px`);
+    }
+
+    if (typeof data.viewportHeight === 'number' && Number.isFinite(data.viewportHeight) && data.viewportHeight > 0) {
+        document.documentElement.style.setProperty('--presentation-viewport-height', `${data.viewportHeight}px`);
     }
 
     if (songxml && 'vertical' in data) {
