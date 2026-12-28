@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "تعرض صفحة ترنيمة المشغل تسجيلات MP3 للترنيمة. علّم تسجيلاً كالتسجيل المفضل لتلك الترنيمة؛ يصبح الافتراضي عند بدء الترنيمة، ويمكنك مع ذلك تشغيل أي تسجيل آخر من القائمة."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "إظهار الكوردات مرة واحدة لكل تتابع (إخفاء تسميات الكوردات المكررة)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "إظهار مربعات الكوردات"

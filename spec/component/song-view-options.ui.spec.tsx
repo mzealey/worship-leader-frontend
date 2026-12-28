@@ -23,6 +23,7 @@ describe('SongViewOptions', () => {
             'show-chord-sheet': false,
             'simplify-chords': false,
             'show-chord-boxes': false,
+            'show-chords-once': false,
             'use-h-notation': false,
             'use-solfege': false,
             'auto-scroll-speed': 10,
@@ -82,6 +83,8 @@ describe('SongViewOptions', () => {
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Simplify chords/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord boxes' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Show chords once per progression/ })).toBeInTheDocument();
+        expect(screen.getByText('Hide repeated chord labels')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
@@ -217,6 +220,9 @@ describe('SongViewOptions', () => {
         await user.click(screen.getByRole('switch', { name: 'Show chord boxes' }));
         expect(settingSetters['show-chord-boxes']).toHaveBeenCalledWith(true);
 
+        await user.click(screen.getByRole('switch', { name: /Show chords once per progression/ }));
+        expect(settingSetters['show-chords-once']).toHaveBeenCalledWith(true);
+
         await user.click(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' }));
         expect(settingSetters['show-fingering']).toHaveBeenCalledWith(true);
 
@@ -236,6 +242,7 @@ describe('SongViewOptions', () => {
 
         expect(screen.queryByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeNull();
         expect(screen.queryByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeNull();
+        expect(screen.queryByRole('switch', { name: /Show chords once per progression/ })).toBeNull();
         expect(screen.queryByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeNull();
         expect(screen.queryByRole('switch', { name: /Chords in Solfège\?/ })).toBeNull();
         expect(screen.queryByText(/Chord colour/)).toBeNull();
@@ -266,6 +273,7 @@ describe('SongViewOptions', () => {
             'sidebyside',
             'show-fingering',
             'show-chord-sheet',
+            'show-chords-once',
             'simplify-chords',
             'show-chord-boxes',
             'use-h-notation',

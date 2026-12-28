@@ -17,6 +17,7 @@ describe('SongXMLDisplay chord escaping', () => {
             'display-chords': true,
             'show-fingering': false,
             'show-chord-boxes': false,
+            'show-chords-once': false,
             'simplify-chords': false,
             'song-zoom': 140,
             'chord-font-size': 100,
@@ -115,5 +116,70 @@ describe('SongXMLDisplay chord escaping', () => {
 
         const { container } = render(<SongXMLDisplay song={song} transpose={new TransposeDetails(song)} />);
         expect(container.querySelector('.songxml')).toHaveClass('showchords', 'chord-boxes');
+    });
+
+    it('hides chord labels on later sections with the same chord progression', () => {
+        settings['show-chords-once'] = true;
+        const song = {
+            id: 39060,
+            title: 'Repeated sections',
+            lang: 'en',
+            songkey: 'G',
+            songxml: [
+                '<verse><chord>G</chord>First <chord>D</chord>verse</verse>',
+                '<verse><chord>G</chord>Second <chord>D</chord>verse</verse>',
+                '<chorus><chord>D</chord>Different <chord>G</chord>order</chorus>',
+                '<bridge><chord>G</chord>Repeated <chord>D</chord>again</bridge>',
+                '<prechorus><chord>Em</chord>New <chord>C</chord>progression</prechorus>',
+            ].join(''),
+        } as any;
+
+        render(<SongXMLDisplay song={song} transpose={new TransposeDetails(song)} />);
+
+        const sections = [...document.querySelectorAll('.verse, .chorus, .bridge, .prechorus')];
+        expect(sections.map((section) => section.querySelectorAll('.chord').length)).toEqual([2, 0, 2, 0, 2]);
+        const second_verse = sections[1] as HTMLElement;
+        expect(second_verse.textContent).toContain('Second');
+        expect(second_verse.textContent).toContain('verse');
+        expect(second_verse.textContent).not.toContain('G');
+        expect(second_verse.textContent).not.toContain('D');
+    });
+
+    it('keeps repeated section chords when show-chords-once is off and updates when toggled', () => {
+        const song = {
+            id: 39061,
+            title: 'Repeated sections toggle',
+            lang: 'en',
+            songkey: 'G',
+            songxml: '<verse><chord>G</chord>One</verse><verse><chord>G</chord>Two</verse>',
+        } as any;
+        const transpose = new TransposeDetails(song);
+        const { container, rerender } = render(<SongXMLDisplay song={song} transpose={transpose} />);
+        expect(container.querySelectorAll('.chord')).toHaveLength(2);
+
+        settings['show-chords-once'] = true;
+        rerender(<SongXMLDisplay song={song} transpose={transpose} />);
+        expect(container.querySelectorAll('.chord')).toHaveLength(1);
+
+        settings['show-chords-once'] = false;
+        rerender(<SongXMLDisplay song={song} transpose={transpose} />);
+        expect(container.querySelectorAll('.chord')).toHaveLength(2);
+    });
+
+    it('uses simplified chords when comparing repeated progressions', () => {
+        settings['show-chords-once'] = true;
+        settings['simplify-chords'] = true;
+        const song = {
+            id: 39062,
+            title: 'Simplified repeats',
+            lang: 'en',
+            songkey: 'C',
+            songxml: '<verse><chord>Cmaj7</chord>One <chord>G7</chord>two</verse><verse><chord>C</chord>Three <chord>G</chord>four</verse>',
+        } as any;
+
+        render(<SongXMLDisplay song={song} transpose={new TransposeDetails(song)} />);
+
+        const sections = [...document.querySelectorAll('.verse')];
+        expect(sections.map((section) => section.querySelectorAll('.chord').length)).toEqual([2, 0]);
     });
 });

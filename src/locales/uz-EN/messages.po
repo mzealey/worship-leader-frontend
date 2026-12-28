@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Pleyer qo'shiq sahifasida qo'shiqning MP3 yozuvlari ro'yxatlanadi. Birini shu qo'shiq uchun yoqtirgan yozuv sifatida belgilang; u qo'shiq boshlanganda standart bo'ladi, ro'yxatdagi boshqa istalgan yozuvni esa baribir ijro etish mumkin."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Akkordlarni har bir ketma-ketlikda bir marta ko'rsatish (takrorlangan akkord yozuvlarini yashirish)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Akkord ramkalarini ko'rsatish"

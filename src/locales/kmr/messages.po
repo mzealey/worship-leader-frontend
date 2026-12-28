@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Rûpela lavijan a Lêder rîkordên MP3 yên lavijê rêz dike. Yekê wekî rîkorda bijare ya wê lavijê nîşan bike; ew dema lavij dest pê dike dibe standard, û tu hîn jî dikarî rîkordên din ên ji lîsteyê bilîzî."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Akordan carekê li ser her pêşveçûnê nîşan bide (etîketên akordan ên dubarekirî veşêre)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Çarçoveyên kordan nîşan bide"

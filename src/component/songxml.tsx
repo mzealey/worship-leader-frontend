@@ -36,6 +36,34 @@ function escape_html_attr(value: string): string {
     return value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+function hide_repeated_section_chords(songxml: string, simplify_chords: boolean): string {
+    const seen = new Set<string>();
+    const section_re = /<(verse|chorus|bridge|prechorus)\b[^>]*>[\s\S]*?<\/\1>/gi;
+    const chord_re = /<chord(?:\s[^>]*)?>([\s\S]*?)<\/chord>/gi;
+    const strip_chords_re = /<chord(?:\s[^>]*)?>[\s\S]*?<\/chord>/gi;
+
+    return songxml.replace(section_re, (section) => {
+        const chords: string[] = [];
+        let match: RegExpExecArray | null;
+        chord_re.lastIndex = 0;
+        while ((match = chord_re.exec(section))) {
+            const content = decode_html_entities(match[1])
+                .replace(/\u202D/g, '')
+                .trim();
+            if (!content) continue;
+            for (const chord of content.split(/\s+/)) {
+                chords.push(simplify_chords ? simplify_chord(chord) : chord);
+            }
+        }
+
+        if (!chords.length) return section;
+        const key = JSON.stringify(chords);
+        if (seen.has(key)) return section.replace(strip_chords_re, '');
+        seen.add(key);
+        return section;
+    });
+}
+
 interface SongXMLContentProps {
     content: string;
     songLang: string | undefined;
@@ -115,6 +143,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
     const [chord_font_size] = useSetting('chord-font-size');
     const [chord_color] = useSetting('chord-color');
     const [show_chord_boxes] = useSetting('show-chord-boxes');
+    const [show_chords_once] = useSetting('show-chords-once');
     const [simplify_chords] = useSetting('simplify-chords');
     const [presentation_chord_color] = useSetting('presentation-chord-color');
     const [use_h_notation] = useSetting('use-h-notation');
@@ -175,6 +204,8 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
         const showChordsVal = !!(no_chords ? false : /<chord>/i.test(contentStr) && display_chords);
 
         if (showChordsVal) {
+            if (show_chords_once) contentStr = hide_repeated_section_chords(contentStr, simplify_chords);
+
             // split into multiple chord blocks so each only has 1 chord in it. We
             // do this simalar to the songxml_to_divs() function, but as that is
             // shared with the editor we don't want to split there to make it
@@ -205,7 +236,7 @@ export const SongXMLDisplay: ComponentType<SongXMLDisplayProps> = ({ song, trans
         setContent(contentStr);
         setShowChords(showChordsVal);
         setIsRtl(is_rtl(contentStr.replace(/<[^>]+>/g, '')));
-    }, [song, no_chords, display_chords, in_presentation, presentation_chord_color, chord_color]);
+    }, [song, no_chords, display_chords, in_presentation, presentation_chord_color, chord_color, show_chords_once, simplify_chords]);
 
     const closeChordPopup = useCallback(() => {
         lastChordCloseRef.current = null;

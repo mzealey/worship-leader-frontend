@@ -26,6 +26,7 @@ export function createSettingsStoreMock(overrides: Record<string, unknown> = {})
         'show-chord-boxes': false,
         'show-chord-sheet': false,
         'show-chords-in-presentation': false,
+        'show-chords-once': false,
         'show-fingering': true,
         'show-verses-separately': false,
         'simplify-chords': false,

@@ -386,6 +386,7 @@ describe('PageSettings', () => {
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Simplify chords/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord boxes' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: /Show chords once per progression/ })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show chord fingering for guitar?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Show all chord fingerings at the top?' })).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: /Chords in German\/Russian notation\?/ })).toBeInTheDocument();
@@ -415,6 +416,9 @@ describe('PageSettings', () => {
         fireEvent.click(screen.getByRole('switch', { name: 'Show chord boxes' }));
         expect(settingsMock.settingSetters['show-chord-boxes']).toHaveBeenCalledWith(true);
 
+        fireEvent.click(screen.getByRole('switch', { name: /Show chords once per progression/ }));
+        expect(settingsMock.settingSetters['show-chords-once']).toHaveBeenCalledWith(true);
+
         fireEvent.click(screen.getByRole('switch', { name: /Chords in Solfège\?/ }));
         expect(settingsMock.settingSetters['use-solfege']).toHaveBeenCalledWith(true);
 
@@ -429,6 +433,7 @@ describe('PageSettings', () => {
             'sidebyside',
             'show-fingering',
             'show-chord-sheet',
+            'show-chords-once',
             'simplify-chords',
             'show-chord-boxes',
             'use-h-notation',

@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Add a Show chords once per progression view option that hides repeated chord labels on later sections with the same chord progression while keeping the lyrics
 - Fix the song details sidebar overflowing below the viewport and scrolling the page when viewing a song in a set, hide the duplicate song title from the printed sidebar, re-render sheet music after print preview closes, add sheet music tempo controls in a player bar with the capo and key selectors, and keep the details rating average visible with longer labels
 - Add visual Help examples for song list icons, chord boxes and chord sheets, and make the capo and key select boxes open from the whole pill area
 - Preview rating stars on hover without saving until a star is clicked, and fix previous bar navigation in multi-voice sheet music

@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "플레이어 찬양 페이지에는 찬양의 MP3 녹음이 나열됩니다. 하나를 해당 찬양의 즐겨찾는 녹음으로 지정하면 찬양이 시작될 때 기본으로 사용되며, 목록에서 다른 녹음도 계속 재생할 수 있습니다."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "코드 진행당 한 번만 코드 표시 (반복되는 코드 레이블 숨기기)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "코드 상자 표시"

@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "قويغۇچ ناخشا بېتى ناخشىنىڭ MP3 خاتىرىلىرىنى تىزىملىگە قوشىدۇ. بىرىنى شۇ ناخشىنىڭ سۆيۈملۈك خاتىرىسى قىلىپ بەلگىلەڭ؛ ناخشا باشلانغاندا ئۇ كۆڭۈلدىكى بولىدۇ، تىزىملىكتىكى باشقا ھەر قانداق خاتىرىنى يەنىلا قوييالايسىز."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "ھەر بىر ئاككورد تەرتىپىدە بىر قېتىم ئاككورد كۆرسىتىش (تەكرارلانغان ئاككورد بەلگىلىرىنى يوشۇرۇش)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "ئاككورد رامكىسىنى كۆرسىتىش"

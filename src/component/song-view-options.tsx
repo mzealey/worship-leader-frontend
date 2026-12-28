@@ -67,6 +67,7 @@ export function SongViewOptionsContent() {
             'sidebyside',
             'show-fingering',
             'show-chord-sheet',
+            'show-chords-once',
             'simplify-chords',
             'show-chord-boxes',
             'use-h-notation',
@@ -148,6 +149,7 @@ export function SongViewOptionsContent() {
                             </div>
 
                             <ViewOptionSwitch setting="show-chord-boxes" label={t`Show chord boxes`} />
+                            <ViewOptionSwitch setting="show-chords-once" label={t`Show chords once per progression (hide repeated chord labels)`} />
                             <ViewOptionSwitch
                                 setting="show-fingering"
                                 label={t`Show chord fingering for guitar?`}

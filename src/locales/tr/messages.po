@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Oynatıcı ilahi sayfası, ilahinin MP3 kayıtlarını listeler. Birini o ilahi için favori kayıt olarak işaretleyin; ilahi başladığında varsayılan olur ve listeden yine başka bir kaydı oynatabilirsiniz."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Akorları her akor dizisinde bir kez göster (yinelenen akor etiketlerini gizle)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Akor kutularını göster"

@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "ṣfḥẗ ạltrnymẗ fy ạlmsẖgẖl tsrd tsjylạt MP3 lltrnymẗ. ʿlm wạḥdạaⁿ kạltsjyl ạlmfḍl ltlk ạltrnymẗ; yṣbḥ ạlạftrạḍy ʿnd bdʾ ạltrnymẗ, wymknk ạ̉yḍạaⁿ tsẖgẖyl ạ̉y tsjyl ạkẖr mn ạlqạỷmẗ."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "ạ̹ẓhạr ạlkwrdạt mrẗ wạḥdẗ lkl ttạbʿ (ạkẖfạʾ tsmīạt ạlkwrdạt ạlmukrrrẗ)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "ạ̹ẓhạr mrbʿạt ạlkwrdạt"

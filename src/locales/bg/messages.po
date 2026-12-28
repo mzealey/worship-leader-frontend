@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Страницата с песен в Плейър изброява MP3 записите на песента. Отбележете един като любим запис за тази песен; той става по подразбиране при стартиране на песента, а можете да пуснете всеки друг запис от списъка."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Покажи акордите веднъж на последователност (скрий повтарящите се обозначения на акорди)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Покажи рамките на акордите"

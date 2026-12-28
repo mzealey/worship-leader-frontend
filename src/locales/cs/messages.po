@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Stránka písně v Přehrávači uvádí MP3 nahrávky písně. Označte jednu jako oblíbenou nahrávku této písně; stane se výchozí při spuštění písně a stále můžete přehrát jakoukoli jinou nahrávku ze seznamu."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Zobrazit akordy jednou za postup (skrýt opakované popisky akordů)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Zobrazit rámečky akordů"

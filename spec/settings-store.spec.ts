@@ -43,6 +43,7 @@ describe('settings-store', function () {
             expect(settings['show-chord-boxes']).toBe(false);
             expect(settings['show-chord-sheet']).toBe(false);
             expect(settings['show-chords-in-presentation']).toBe(false);
+            expect(settings['show-chords-once']).toBe(false);
             expect(settings['show-verses-separately']).toBe(false);
             expect(settings['simplify-chords']).toBe(false);
             expect(settings['presentation-background-color']).toBe('#000000');

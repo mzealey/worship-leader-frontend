@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Плејер маһны сəһифəси маһнынын MP3 јазылышларыны сијаһылајыр. Бирини һəмин маһнынын сечилмиш јазылышы кими ишарəлə; маһны башлајанда о стандарт олур, сиз исə сијаһыдан башга истинилəн јазылышы да чала билəрсиниз."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Аккордлары һәр ардыҹыллыг үчүн бир дәфә ҝөстәр (тәкрарланан аккорд етикетләрини ҝизләт)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Аккорд чəрчəвəлəрини ҝөстəр"

@@ -79,6 +79,7 @@ export interface Settings {
     'show-chord-boxes': boolean;
     'show-chord-sheet': boolean;
     'show-chords-in-presentation': boolean;
+    'show-chords-once': boolean;
     'show-fingering': boolean;
     'show-key-in-list'?: boolean;
     'show-verses-separately': boolean;
@@ -117,6 +118,7 @@ const default_settings: Settings = {
     'show-chord-boxes': false,
     'show-chord-sheet': false,
     'show-chords-in-presentation': false,
+    'show-chords-once': false,
     'show-fingering': true,
     'show-verses-separately': false,
     'simplify-chords': false,
@@ -272,6 +274,7 @@ function normalize_setting_value<K extends keyof Settings>(key: K, value: unknow
         case 'show-chord-boxes':
         case 'show-chord-sheet':
         case 'show-chords-in-presentation':
+        case 'show-chords-once':
         case 'show-fingering':
         case 'show-verses-separately':
         case 'simplify-chords':

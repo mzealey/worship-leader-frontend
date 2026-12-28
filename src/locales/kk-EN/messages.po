@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Player án beti ánderdiń MP3 jazbalaryn tizedi. Birewin sol án úshin tańdaýly jazba retinde belgileńiz; ol án bastalǵanda ádepki bolady, al tizimnen kez-kelgen basqa jazbany da oınatýyńyzǵa bolady."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Akkordtardy árbir rettildik úshin bir ret kórsetý (qaitalanatyn akkord belgilerin jasyrý)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Akkord jaqtaýlaryn kórsetý"

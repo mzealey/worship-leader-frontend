@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "ويناتقىش رەجىمىندەگى ٴان بەتى ٴاننىڭ MP3 جازبالارىن تىزىمدەيدى. بىرەۋىن وسى ٴان ٴۇشىن تاڭداۋلى جازبا ەتىپ بەلگىلەڭىز؛ ول ٴان باستالعاندا ادەپكى بولادى، ال تىزىمدەگى باسقا كەز كەلگەن جازبانى ٴالى دە ويناتا الاسىز."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "اككورتتاردى ٴاربىر رەتتىلىك ٷشىن بىر رەت كورسەتۋ (قايتالاناتىن اككورت بەلگىلەرىن جاسىرۋ)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "اككورت جاقتاۋلارىن كورسەتۋ"

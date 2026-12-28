@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "A Lejátszó dal oldala listázza a dal MP3 felvételeit. Jelölj meg egyet kedvenc felvételként a dalhoz; ez lesz az alapértelmezett, amikor a dal elindul, és a listából bármelyik másik felvételt lejátszhatod."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Akkordok megjelenítése akkordmenetenként egyszer (az ismétlődő akkordcímkék elrejtése)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Akkordkeretek megjelenítése"

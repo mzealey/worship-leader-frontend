@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Тоглуулагчийн дууны хуудас нь дууны MP3 бичлэгүүдийг жагсаана. Нэгийг нь тухайн дууны дуртай бичлэг болгон тэмдэглэнэ; дуу эхлэхэд энэ нь өгөгдмөл болох бөгөөд жагсаалтаас өөр бичлэгийг мөн тоглуулж болно."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Аккордыг дараалал бүрт нэг удаа харуулах (давтагдсан аккордын шошгыг нуух)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Аккордын хүрээг харуулах"

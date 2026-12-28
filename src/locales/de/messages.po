@@ -1520,6 +1520,10 @@ msgid "The Player song page lists the song MP3 recordings. Mark one as the favou
 msgstr "Die Songseite im Player-Modus listet die MP3-Aufnahmen des Songs auf. Markieren Sie eine als Favoritenaufnahme für diesen Song; sie wird standardmäßig verwendet, wenn der Song startet, und Sie können weiterhin jede andere Aufnahme aus der Liste abspielen."
 
 #: src/component/song-view-options.tsx
+msgid "Show chords once per progression (hide repeated chord labels)"
+msgstr "Akkorde einmal pro Akkordfolge anzeigen (wiederholte Akkordbezeichnungen ausblenden)"
+
+#: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Akkordkästen anzeigen"
