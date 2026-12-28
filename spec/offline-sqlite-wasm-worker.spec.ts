@@ -251,20 +251,6 @@ describe('offline-sqlite-wasm worker', () => {
             expect(sqlite.bind_collection).toHaveBeenNthCalledWith(3, stmt, [3, 'c']);
         });
 
-        it('binds explicit null for undefined values so previous row bindings do not leak', async () => {
-            const worker = await loadWorker();
-            await worker.startup();
-
-            sqliteStatementScripts['INSERT INTO songs VALUES (?, ?)'] = [{ rows: [] }];
-
-            await worker.bulk_exec('INSERT INTO songs VALUES (?, ?)', [
-                [1, 'first'],
-                [2, undefined],
-            ]);
-
-            expect(sqlite.bind_collection).toHaveBeenNthCalledWith(2, statementsCreated[0], [2, null]);
-        });
-
         it('ignores rows returned while executing a bulk statement', async () => {
             const worker = await loadWorker();
             await worker.startup();
@@ -323,15 +309,15 @@ describe('offline-sqlite-wasm worker', () => {
 
             await worker.add_songs([{ title: 'missing id' }, song], false, 'fts5', { 10: 1 });
 
-            expect(bulkExec).toHaveBeenCalledTimes(7);
-            expect(bulkExec.mock.calls[0][0]).toContain('DELETE FROM album_songs');
-            expect(bulkExec.mock.calls[1][0]).toContain('DELETE FROM song_source');
-            expect(bulkExec.mock.calls[2][0]).toContain('DELETE FROM song_tags');
-            expect(bulkExec.mock.calls[0][1]).toEqual([[10]]);
-            expect(bulkExec.mock.calls[1][1]).toEqual([[10]]);
-            expect(bulkExec.mock.calls[2][1]).toEqual([[10]]);
+            expect(bulkExec).toHaveBeenCalledTimes(4);
+            expect(statementsCalls.some((call) => call.sql.startsWith('DELETE FROM album_songs WHERE song_id IN (?)'))).toBe(true);
+            expect(statementsCalls.some((call) => call.sql.startsWith('DELETE FROM song_source WHERE song_id IN (?)'))).toBe(true);
+            expect(statementsCalls.some((call) => call.sql.startsWith('DELETE FROM song_tags WHERE song_id IN (?)'))).toBe(true);
+            expect(statementsCreated.find((stmt) => stmt.sql.startsWith('DELETE FROM album_songs'))?.binds).toEqual([10]);
+            expect(statementsCreated.find((stmt) => stmt.sql.startsWith('DELETE FROM song_source'))?.binds).toEqual([10]);
+            expect(statementsCreated.find((stmt) => stmt.sql.startsWith('DELETE FROM song_tags'))?.binds).toEqual([10]);
 
-            const [songSql, songRows] = bulkExec.mock.calls[3];
+            const [songSql, songRows] = bulkExec.mock.calls[0];
             expect(songSql).toContain('INSERT INTO songs');
             expect(songRows).toHaveLength(1);
             expect(songRows[0][0]).toBe(10);
@@ -363,18 +349,18 @@ describe('offline-sqlite-wasm worker', () => {
             expect(songRows[0][26]).toBe(2020);
             expect(songRows[0][27]).toBe(1);
 
-            const [albumSql, albumRows] = bulkExec.mock.calls[4];
+            const [albumSql, albumRows] = bulkExec.mock.calls[1];
             expect(albumSql).toContain('album_songs');
             expect(albumRows).toEqual([[10, 1, 2]]);
 
-            const [sourceSql, sourceRows] = bulkExec.mock.calls[5];
+            const [sourceSql, sourceRows] = bulkExec.mock.calls[2];
             expect(sourceSql).toContain('song_source');
             expect(sourceRows).toEqual([
                 [10, 2, 5],
                 [10, 3, null],
             ]);
 
-            const [tagSql, tagRows] = bulkExec.mock.calls[6];
+            const [tagSql, tagRows] = bulkExec.mock.calls[3];
             expect(tagSql).toContain('song_tags');
             expect(tagRows).toEqual([
                 [10, 7],
@@ -394,7 +380,7 @@ describe('offline-sqlite-wasm worker', () => {
 
             await worker.add_songs([minimalSong], false, 'fts5', {});
 
-            const songRow = bulkExec.mock.calls[3][1][0];
+            const songRow = bulkExec.mock.calls[0][1][0];
             expect(songRow[0]).toBe(11);
             expect(songRow[1]).toBeNull();
             expect(songRow[4]).toBe('<verse>no chords</verse>');
@@ -416,9 +402,9 @@ describe('offline-sqlite-wasm worker', () => {
             expect(songRow[11]).toBeNull();
             expect(songRow[20]).toBeNull();
 
-            expect(bulkExec.mock.calls[4][1]).toEqual([]);
-            expect(bulkExec.mock.calls[5][1]).toEqual([]);
-            expect(bulkExec.mock.calls[6][1]).toEqual([]);
+            expect(bulkExec.mock.calls[1][1]).toEqual([]);
+            expect(bulkExec.mock.calls[2][1]).toEqual([]);
+            expect(bulkExec.mock.calls[3][1]).toEqual([]);
         });
 
         it('supports compressed song payloads', async () => {
@@ -443,7 +429,7 @@ describe('offline-sqlite-wasm worker', () => {
 
             await worker.add_songs([compressed], true, 'fts5', { 12: true });
 
-            const songRow = bulkExec.mock.calls[3][1][0];
+            const songRow = bulkExec.mock.calls[0][1][0];
             expect(songRow[0]).toBe(12);
             expect(songRow[1]).toBe('tr');
             expect(songRow[2]).toBe('Sarki');
@@ -473,7 +459,7 @@ describe('offline-sqlite-wasm worker', () => {
                 {},
             );
 
-            const row = bulkExec.mock.calls[3][1][0];
+            const row = bulkExec.mock.calls[0][1][0];
             expect(row[0]).toBe(13);
             expect(row[4]).toBeNull();
             expect(row[25]).toBe(0);

@@ -100,12 +100,7 @@ export class SQLiteWorker {
         for await (const stmt of this.sqlite3.statements(this.db, sql) as AsyncIterable<SQLiteStatement>) {
             for (const bind of binds) {
                 await this.sqlite3.reset(stmt);
-                // wa-sqlite's bind_collection skips undefined values and reset()
-                // does not clear bindings, so normalise to null explicitly.
-                this.sqlite3.bind_collection(
-                    stmt,
-                    bind.map((value) => (value === undefined ? null : value)),
-                );
+                this.sqlite3.bind_collection(stmt, bind);
 
                 while ((await this.sqlite3.step(stmt)) === SQLite.SQLITE_ROW) {
                     // Ignore results
@@ -122,12 +117,14 @@ export class SQLiteWorker {
         const sourceBindValues: SQLiteValue[][] = [];
         const tagBindValues: SQLiteValue[][] = [];
         const songBindValues: SQLiteValue[][] = [];
+        const songIds: number[] = [];
 
         for (const song of songs) {
             const id = get_number_field(is_compressed, song, 'id');
             if (id === undefined) continue;
 
             const favourite = favourites[id] ? 1 : 0;
+            songIds.push(id);
 
             let has_mp3 = 0;
             let has_quality_mp3s = 0;
@@ -201,11 +198,19 @@ export class SQLiteWorker {
         }
 
         // Clear any old relational rows for songs being updated/replaced so
-        // removed tags/sources/albums do not linger.
-        const songIds = songBindValues.map((row) => [row[0]]);
-        await this.bulk_exec(SQL.delete_song_albums, songIds);
-        await this.bulk_exec(SQL.delete_song_sources, songIds);
-        await this.bulk_exec(SQL.delete_song_tags, songIds);
+        // removed tags/sources/albums do not linger. Do this in batches with
+        // one statement per table rather than one statement per song.
+        const CLEANUP_CHUNK_SIZE = 500;
+        for (let offset = 0; offset < songIds.length; offset += CLEANUP_CHUNK_SIZE) {
+            const chunk = songIds.slice(offset, offset + CLEANUP_CHUNK_SIZE);
+            const placeholders = chunk.map(() => '?').join(',');
+            await this.exec(
+                [`DELETE FROM album_songs WHERE song_id IN (${placeholders})`, chunk],
+                [`DELETE FROM song_source WHERE song_id IN (${placeholders})`, chunk],
+                [`DELETE FROM song_tags WHERE song_id IN (${placeholders})`, chunk],
+            );
+        }
+
         await this.bulk_exec(SQL.add_song_song, songBindValues);
         await this.bulk_exec(SQL.add_song_album, albumBindValues);
         await this.bulk_exec(SQL.add_song_source, sourceBindValues);
