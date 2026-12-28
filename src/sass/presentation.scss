@@ -1,3 +1,11 @@
+// The standalone presentor page has no MUI CssBaseline, so reset the browser
+// body margin to keep the iframe content height stable when it reports size.
+html.presentation,
+html.presentation body {
+    margin: 0;
+    padding: 0;
+}
+
 .presentation-background {
     position: absolute;
     inset: 0;
@@ -32,6 +40,14 @@
         z-index: 1;
     }
 
+    // Keep extra blank space below the content so scrolling does not stop
+    // with the last line glued to the bottom edge. Apply it outside the flex
+    // content box so vertically centred lyrics stay centred in the viewport.
+    &:not(.vertical) #songinfo {
+        box-sizing: content-box;
+        padding-bottom: 500px;
+    }
+
     .presentation-part-title,
     .songxml {
         text-shadow: var(--presentation-text-shadow, none);
@@ -63,21 +79,21 @@
         }
     }
 
-    // Match the view's chord size percentage relative to the lyrics.
+    // Presentation has one text size; chords stay proportional to the lyrics.
     .showchords .chord > .chord-inner,
     &.showchords .chord > .chord-inner {
-        font-size: calc(0.8em * var(--chord-font-scale, 1));
+        font-size: 0.8em;
     }
 
     &.presentation-position-top #songinfo {
-        min-height: 100vh;
+        min-height: var(--presentation-viewport-height, 100vh);
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
     }
 
     &.presentation-position-middle #songinfo {
-        min-height: 100vh;
+        min-height: var(--presentation-viewport-height, 100vh);
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -114,6 +130,10 @@
         &.zoom-5 > * {
             font-size: 200%;
         }
+    }
+
+    &.presentation-iframe .presentation-background {
+        display: none;
     }
 
     &.presentation-cast,
@@ -219,6 +239,7 @@ html.presentation-active {
 }
 
 .presentation-area.presentation-screen {
+    margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -238,6 +259,20 @@ html.presentation-active {
 
     .presentation-song-content {
         flex-shrink: 0;
+    }
+
+    // Add scrollable space after the content without moving it off centre.
+    &:not(.presentation-vertical) .presentation-song-content {
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            top: 100%;
+            height: 500px;
+            pointer-events: none;
+        }
     }
 
     &.presentation-position-top .presentation-song-content {

@@ -1,22 +1,25 @@
 import { t } from '@lingui/core/macro';
 import { IconButton } from '@mui/material';
 import clsx from 'clsx';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { PresentationCommon } from '../dual-present';
 import { get_presentation, useCast } from '../dual-present';
 import { song_slide_title } from '../i18n/messages';
-import { persistentStorage } from '../persistent-storage.es5';
+import { presentation_css_vars } from '../presentation-style';
 import { on_resize } from '../resize-watcher';
-import { useSetting } from '../settings-store';
+import {
+    normalize_presentation_font_size,
+    PRESENTATION_FONT_SIZE_MAX,
+    PRESENTATION_FONT_SIZE_MIN,
+    PRESENTATION_FONT_SIZE_STEP,
+    useSetting,
+} from '../settings-store';
 import type { Song } from '../song';
-import { get_song_slides, simplify_songxml_chords, songxml_to_divs } from '../songxml-util';
+import { format_songxml_chords, get_song_slides, simplify_songxml_chords, songxml_to_divs, split_songxml_chords } from '../songxml-util';
 import { is_rtl, is_vertical_lang } from '../util';
 import { AppDialog } from './app-dialog';
 import * as Icon from './icons';
 import { PresentationOptions } from './presentation-options';
-
-const ZOOM_MAX = 5;
-const ZOOM_MIN = -2;
 
 type PresentationMessageData = unknown;
 
@@ -26,7 +29,6 @@ interface PresenterViewElementProps {
 }
 
 const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps) => {
-    const [zoom, setZoom] = useState<number>(() => persistentStorage.getObj<number>('dual-zoom', 0));
     const [blanked, setBlanked] = useState<boolean>(false);
     const [show_verses_separately] = useSetting('show-verses-separately');
     const [show_chords_in_presentation] = useSetting('show-chords-in-presentation');
@@ -42,9 +44,11 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const [presentation_text_shadow] = useSetting('presentation-text-shadow');
     const [show_chord_boxes] = useSetting('show-chord-boxes');
     const [simplify_chords] = useSetting('simplify-chords');
-    const [chord_font_size] = useSetting('chord-font-size');
+    const [presentation_font_size, setPresentationFontSize] = useSetting('presentation-font-size');
     const [presentation_position] = useSetting('presentation-position');
     const [display_chords] = useSetting('display-chords');
+    const [use_solfege] = useSetting('use-solfege');
+    const [use_h_notation] = useSetting('use-h-notation');
     const [section_index, setSectionIndex] = useState<number>(0);
     const [show_options, setShowOptions] = useState<boolean>(false);
 
@@ -76,6 +80,29 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         return song && !!is_vertical_lang(song.lang);
     }, [song]);
 
+    const preview_style = useMemo(
+        () =>
+            presentation_css_vars({
+                background_color: presentation_background_type === 'image' ? 'transparent' : presentation_background_color,
+                text_color: presentation_text_color,
+                background_image: presentation_background_type === 'image' ? presentation_background_image : '',
+                background_image_brightness: presentation_background_image_brightness,
+                background_image_blur: presentation_background_image_blur,
+                text_shadow: presentation_text_shadow,
+                font_size: presentation_font_size,
+            }) as CSSProperties,
+        [
+            presentation_background_color,
+            presentation_text_color,
+            presentation_background_image,
+            presentation_background_type,
+            presentation_background_image_brightness,
+            presentation_background_image_blur,
+            presentation_text_shadow,
+            presentation_font_size,
+        ],
+    );
+
     const sendMessageAllDisplays = useCallback(
         (data: unknown) => {
             if (!iframeRef.current) return;
@@ -85,6 +112,12 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         },
         [sendMsg],
     );
+
+    const sendViewportToIframe = useCallback(() => {
+        if (!iframeRef.current) return;
+        const { width, height } = castSizeRef.current;
+        iframeRef.current.contentWindow?.postMessage(JSON.stringify({ viewportWidth: width, viewportHeight: height }), '*');
+    }, []);
 
     const updatePresentationViewSize = useCallback(() => {
         console.log('updating');
@@ -114,20 +147,11 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         });
     }, [isVertical]);
 
-    const handleZoom = useCallback(
+    const handleFontSize = useCallback(
         (delta: number) => {
-            let newZoom = zoom + delta;
-
-            // Limit range of zoom
-            newZoom = Math.min(newZoom, ZOOM_MAX);
-            newZoom = Math.max(newZoom, ZOOM_MIN);
-            setZoom(newZoom);
-
-            persistentStorage.setObj('dual-zoom', newZoom);
-
-            sendMessageAllDisplays({ zoom: newZoom });
+            setPresentationFontSize(normalize_presentation_font_size(presentation_font_size + delta));
         },
-        [zoom, sendMessageAllDisplays],
+        [presentation_font_size, setPresentationFontSize],
     );
 
     const sendScrollEvent = useCallback(() => {
@@ -188,8 +212,10 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         let html = '';
         if (!blanked) {
             const content_songxml = simplify_chords && songxml ? simplify_songxml_chords(songxml) : songxml;
-            const content = songxml_to_divs(content_songxml, !show_chords, presentation_chord_color);
-            const chord_scale = (Number.isFinite(chord_font_size) ? chord_font_size : 100) / 100;
+            const formatted_songxml = content_songxml
+                ? format_songxml_chords(split_songxml_chords(content_songxml), !!use_solfege, !!use_h_notation)
+                : content_songxml;
+            const content = songxml_to_divs(formatted_songxml, !show_chords, presentation_chord_color);
             const part_title =
                 presentation_show_part_title && active_slide
                     ? `<div class="presentation-part-title">${song_slide_title(active_slide)
@@ -197,7 +223,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                           .replace(/</g, '&lt;')
                           .replace(/>/g, '&gt;')}</div>`
                     : '';
-            html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}" style="--chord-font-scale: ${chord_scale}">${part_title}${content}</div>`;
+            html = `<div lang="${song.lang}" dir="${is_rtl(content) ? 'rtl' : 'ltr'}">${part_title}${content}</div>`;
         }
         sendMessageAllDisplays({
             scrollX: 0,
@@ -213,8 +239,9 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             textShadow: presentation_text_shadow,
             position: presentation_position,
             vertical: isVertical(),
-            zoom: zoom,
+            fontSize: presentation_font_size,
         });
+        sendViewportToIframe();
 
         // Reset iframe appropriately
         if (containerRef.current) {
@@ -239,11 +266,13 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
         presentation_background_image_blur,
         presentation_text_color,
         presentation_text_shadow,
-        chord_font_size,
+        presentation_font_size,
         presentation_position,
-        zoom,
+        use_solfege,
+        use_h_notation,
         isVertical,
         sendMessageAllDisplays,
+        sendViewportToIframe,
         updatePresentationViewSize,
     ]);
 
@@ -271,6 +300,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                 updateSong();
             } else if (msg.cast_size) {
                 castSizeRef.current = msg.cast_size;
+                sendViewportToIframe();
                 updatePresentationViewSize();
             }
         });
@@ -286,7 +316,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
             document.body.removeEventListener('mousemove', onMouseMove);
             window.removeEventListener('message', onMessage);
         };
-    }, [onMessage, onMouseUp, onMouseMove, presentation, updateSong, updatePresentationViewSize]);
+    }, [onMessage, onMouseUp, onMouseMove, presentation, sendViewportToIframe, updateSong, updatePresentationViewSize]);
 
     // Update song when prop changes
     useEffect(() => {
@@ -319,8 +349,9 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
     const scrollDown = () => scrollDelta(0, 200);
     const scrollLeft = () => scrollDelta(-200, 0);
     const scrollRight = () => scrollDelta(200, 0);
-    const zoomIn = () => handleZoom(1);
-    const zoomOut = () => handleZoom(-1);
+    const font_size = Number.isFinite(presentation_font_size) ? presentation_font_size : 100;
+    const zoomIn = () => handleFontSize(PRESENTATION_FONT_SIZE_STEP);
+    const zoomOut = () => handleFontSize(-PRESENTATION_FONT_SIZE_STEP);
     const toggleBlank = () => {
         setBlanked((prev) => !prev);
     };
@@ -337,13 +368,16 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
 
     return (
         <div className={clsx('presenter-view', vertical && 'vertical-lang')}>
-            <div
-                className="iframe-container"
-                ref={containerRef}
-                onScroll={() => sendScrollEvent()}
-                onMouseDown={(e) => (curPosRef.current = { x: e.clientX, y: e.clientY })}
-            >
-                <iframe src="presentor.html" ref={setIframe} />
+            <div className="presentation-preview-window" style={preview_style}>
+                <div className="presentation-background" aria-hidden="true" />
+                <div
+                    className="iframe-container"
+                    ref={containerRef}
+                    onScroll={() => sendScrollEvent()}
+                    onMouseDown={(e) => (curPosRef.current = { x: e.clientX, y: e.clientY })}
+                >
+                    <iframe src="presentor.html" ref={setIframe} />
+                </div>
             </div>
 
             <div>
@@ -386,16 +420,26 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
                     </IconButton>
                 )}
 
-                <IconButton onClick={zoomOut} disabled={zoom <= ZOOM_MIN} aria-label={t`Zoom out`} title={t`Zoom out`}>
-                    <Icon.ZoomOut />
+                <IconButton
+                    onClick={zoomOut}
+                    disabled={font_size <= PRESENTATION_FONT_SIZE_MIN}
+                    aria-label={t`Decrease font size`}
+                    title={t`Decrease font size`}
+                >
+                    <Icon.Remove />
                 </IconButton>
-                <IconButton onClick={zoomIn} disabled={zoom >= ZOOM_MAX} aria-label={t`Zoom in`} title={t`Zoom in`}>
-                    <Icon.ZoomIn />
+                <IconButton
+                    onClick={zoomIn}
+                    disabled={font_size >= PRESENTATION_FONT_SIZE_MAX}
+                    aria-label={t`Increase font size`}
+                    title={t`Increase font size`}
+                >
+                    <Icon.Add />
                 </IconButton>
 
                 <IconButton
                     onClick={toggleBlank}
-                    color={blanked ? 'secondary' : 'inherit'}
+                    color={blanked ? 'primary' : 'inherit'}
                     aria-label={blanked ? t`Unblank screen` : t`Blank screen`}
                     title={blanked ? t`Unblank screen` : t`Blank screen`}
                 >
@@ -408,7 +452,7 @@ const PresenterViewElement = ({ song, presentation }: PresenterViewElementProps)
 
                 <IconButton
                     onClick={exitPresentation}
-                    color="secondary"
+                    color="primary"
                     style={{ float: 'right' }}
                     aria-label={t`Exit presentation`}
                     title={t`Exit presentation`}

@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Fix presentation cast preview growth, vertical centring, fixed preview background and scroll padding, reopen the presentation device chooser after it is closed, redraw chord fingering diagrams when selecting another chord, format presentation chord accidentals (B& / flats / H notation), add a remembered presentation font size control that scales chords with lyrics, recover cleanly when casting is rejected or closed, and use the theme primary colour instead of yellow for present highlight, blank and exit controls
 - Consolidate small shared JavaScript modules into vendor and common chunks to avoid loading dozens of tiny asset files on first page view
 - Fix WASM bulk import binding leaks, validate dbmeta responses and background image types, delay sheet music highlighting to match audio output latency and update the highlight immediately when seeking while paused, cancel sheet music long-press on scroll, migrate only legacy settings that existed in the old app, and collapse the song sidebar below 900px
 - Harden offline search filters and sort order against SQL injection and prune unknown key=value filters

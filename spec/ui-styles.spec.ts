@@ -61,6 +61,32 @@ describe('shared UI styles', () => {
         expect(rule).not.toMatch(/max-height/);
     });
 
+    it('resets the standalone presentation page margins and scales presentation text', () => {
+        const presentation_css = compile_scss('src/sass/presentation.scss');
+        expect(presentation_css).toMatch(/html\.presentation,\s*html\.presentation body\s*\{[^}]*margin:\s*0/);
+        expect(presentation_css).toMatch(/html\.presentation,\s*html\.presentation body\s*\{[^}]*padding:\s*0/);
+        expect(presentation_css).toMatch(
+            /\.presentation\.presentation-position-middle #songinfo\s*\{[^}]*min-height:\s*var\(--presentation-viewport-height, 100vh\)/,
+        );
+        expect(presentation_css).toMatch(/\.presentation:not\(\.vertical\) #songinfo\s*\{[^}]*box-sizing:\s*content-box/);
+        expect(presentation_css).toMatch(/\.presentation:not\(\.vertical\) #songinfo\s*\{[^}]*padding-bottom:\s*500px/);
+        expect(presentation_css).toMatch(/\.presentation\.presentation-iframe \.presentation-background\s*\{[^}]*display:\s*none/);
+        expect(presentation_css).toMatch(/\.presentation-area\.presentation-screen\s*\{[^}]*margin:\s*0/);
+        expect(presentation_css).toMatch(
+            /\.presentation-area\.presentation-screen:not\(\.presentation-vertical\) \.presentation-song-content::after\s*\{[^}]*height:\s*500px/,
+        );
+        expect(presentation_css).toMatch(
+            /\.presentation-area\.presentation-screen:not\(\.presentation-vertical\) \.presentation-song-content::after\s*\{[^}]*position:\s*absolute/,
+        );
+        const dual_present_css = compile_scss('src/sass/dual-present.scss');
+        expect(dual_present_css).toMatch(/\.presentation-preview-window > \.presentation-background\s*\{[^}]*position:\s*absolute/);
+        expect(dual_present_css).toMatch(/\.presenter-view \.iframe-container\s*\{[^}]*background-color:\s*transparent/);
+        const score_css = compile_scss('src/sass/components/_score.scss');
+        expect(score_css).toMatch(/font-size:\s*calc\(20pt \* var\(--presentation-font-scale, 1\)\)/);
+        expect(score_css).toMatch(/font-size:\s*calc\(30pt \* var\(--presentation-font-scale, 1\)\)/);
+        expect(score_css).toMatch(/font-size:\s*calc\(40pt \* var\(--presentation-font-scale, 1\)\)/);
+    });
+
     it('keeps the song readable and unblurred behind the View options drawer', () => {
         const css = compile_scss('src/sass/components/_song-view-options.scss');
         const rule = css.match(/\.MuiBackdrop-root\.song-view-options-backdrop\s*\{[^}]*\}/)?.[0] ?? '';
@@ -222,6 +248,7 @@ describe('shared UI styles', () => {
     it('styles presentation subsections, 16:9 background previews and consistent color picker rows', () => {
         const presentation_css = compile_scss('src/sass/components/_presentation-options.scss');
         expect(presentation_css).toMatch(/\.presentation-options-divider\s*\{[^}]*border-top:\s*1px solid/);
+        expect(presentation_css).toMatch(/\.songxml\.presentation\s*\{[^}]*font-size:\s*calc\(16px \* var\(--presentation-font-scale, 1\)\)/);
         expect(presentation_css).not.toMatch(/\.presentation-options-subsection\s*\{[^}]*border:/);
         expect(presentation_css).toMatch(/\.presentation-background-image-preview\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9/);
         expect(presentation_css).toMatch(/\.presentation-inline-field\s*\{[^}]*display:\s*flex/);
@@ -360,6 +387,7 @@ describe('shared UI styles', () => {
     it('keeps song title bar actions on the title row instead of wrapping below long titles', () => {
         const css = compile_scss('src/sass/components/_top-bar.scss');
         expect(css).toMatch(/\.topbar-toolbar\s*\{[^}]*flex-wrap:\s*nowrap/);
+        expect(css).toMatch(/\.topbar-actions \.image-button\.icon-color-primary \.icon\s*\{[^}]*color:\s*var\(--mui-palette-primary-main\)/);
         expect(css).toMatch(/\.topbar-before\s*\{[^}]*min-width:\s*0[^}]*overflow:\s*hidden/);
         expect(css).toMatch(/\.topbar-title\s*\{[^}]*text-overflow:\s*ellipsis/);
         expect(css).toMatch(/\.topbar-action-item\.is-collapsed\s*\{[^}]*position:\s*absolute/);

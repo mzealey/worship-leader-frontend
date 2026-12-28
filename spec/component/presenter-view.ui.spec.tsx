@@ -7,8 +7,11 @@ let presentation: any;
 let presentationSubject: Subject<any>;
 let castState: { supported: boolean; available: boolean; active: boolean };
 let resizeCallback: (() => void) | undefined;
-let initialZoom: number;
+let presentationFontSize: number;
+let setPresentationFontSizeMock: ReturnType<typeof vi.fn>;
 let songxmlToDivsMock: ReturnType<typeof vi.fn>;
+let formatSongxmlChordsMock: ReturnType<typeof vi.fn>;
+let splitSongxmlChordsMock: ReturnType<typeof vi.fn>;
 let showChordsInPresentation: boolean;
 let showVersesSeparately: boolean;
 let displayChords: boolean;
@@ -45,7 +48,8 @@ describe('PresenterView', () => {
         };
         castState = { supported: true, available: true, active: true };
         resizeCallback = undefined;
-        initialZoom = 0;
+        presentationFontSize = 100;
+        setPresentationFontSizeMock = vi.fn();
         showChordsInPresentation = false;
         showVersesSeparately = false;
         displayChords = true;
@@ -65,10 +69,16 @@ describe('PresenterView', () => {
         presentationBackgroundImageBlur = 0;
         presentationTextShadow = 0;
         songxmlToDivsMock = vi.fn().mockReturnValue('<div>songxml content</div>');
+        formatSongxmlChordsMock = vi.fn((xml: string) => xml);
+        splitSongxmlChordsMock = vi.fn((xml: string) => xml);
         actualGetSongSlides = (await vi.importActual<typeof import('../../src/songxml-util')>('../../src/songxml-util')).get_song_slides;
         simplifySongxmlMock = vi.fn((xml: string) => (xml ? xml.replace('Cmaj7', 'C') : xml));
 
         vi.doMock('../../src/settings-store', () => ({
+            normalize_presentation_font_size: (value: number) => Math.min(400, Math.max(60, Math.round(value))),
+            PRESENTATION_FONT_SIZE_MIN: 60,
+            PRESENTATION_FONT_SIZE_MAX: 400,
+            PRESENTATION_FONT_SIZE_STEP: 10,
             useSetting: (key: string) => {
                 if (key === 'show-chords-in-presentation') return [showChordsInPresentation, vi.fn()];
                 if (key === 'show-verses-separately') return [showVersesSeparately, vi.fn()];
@@ -80,7 +90,10 @@ describe('PresenterView', () => {
                 if (key === 'show-chord-boxes') return [showChordBoxes, vi.fn()];
                 if (key === 'simplify-chords') return [simplifyChords, vi.fn()];
                 if (key === 'chord-font-size') return [chordFontSize, vi.fn()];
+                if (key === 'presentation-font-size') return [presentationFontSize, setPresentationFontSizeMock];
                 if (key === 'presentation-position') return [presentationPosition, vi.fn()];
+                if (key === 'use-solfege') return [false, vi.fn()];
+                if (key === 'use-h-notation') return [false, vi.fn()];
                 if (key === 'presentation-max-lines') return [presentationMaxLines, vi.fn()];
                 if (key === 'presentation-show-part-title') return [presentationShowPartTitle, vi.fn()];
                 if (key === 'presentation-background-image') return [presentationBackgroundImage, vi.fn()];
@@ -100,7 +113,7 @@ describe('PresenterView', () => {
             persistentStorage: {
                 get: vi.fn(),
                 set: vi.fn(),
-                getObj: vi.fn(() => initialZoom),
+                getObj: vi.fn(),
                 setObj: vi.fn(),
             },
         }));
@@ -113,6 +126,8 @@ describe('PresenterView', () => {
         vi.doMock('../../src/songxml-util', () => ({
             songxml_to_divs: songxmlToDivsMock,
             simplify_songxml_chords: simplifySongxmlMock,
+            format_songxml_chords: formatSongxmlChordsMock,
+            split_songxml_chords: splitSongxmlChordsMock,
             get_song_slides: actualGetSongSlides,
             format_html_chords: vi.fn(),
         }));
@@ -121,6 +136,8 @@ describe('PresenterView', () => {
             is_vertical_lang: (lang: string) => lang === 'mn-TR',
         }));
         vi.doMock('../../src/component/icons', () => ({
+            Add: () => <svg data-testid="icon-add" />,
+            Remove: () => <svg data-testid="icon-remove" />,
             ZoomIn: () => <svg data-testid="icon-zoom-in" />,
             ZoomOut: () => <svg data-testid="icon-zoom-out" />,
             BlankScreen: () => <svg data-testid="icon-blank" />,
@@ -189,6 +206,7 @@ describe('PresenterView', () => {
             presentationSubject.next({ cast_size: { width: 800, height: 600 } });
         });
         expect(container.style.height).toBe('450px');
+        expect(fakeContentWindow.postMessage).toHaveBeenCalledWith(JSON.stringify({ viewportWidth: 800, viewportHeight: 600 }), '*');
         expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ html: expect.stringContaining('songxml content') }));
 
         act(() => {
@@ -214,10 +232,14 @@ describe('PresenterView', () => {
 
         fireEvent.click(screen.getByTestId('icon-scroll-down').closest('button')!);
         fireEvent.click(screen.getByTestId('icon-scroll-up').closest('button')!);
-        fireEvent.click(screen.getByTestId('icon-zoom-in').closest('button')!);
-        fireEvent.click(screen.getByTestId('icon-zoom-out').closest('button')!);
-        expect(presentation.send_msg).toHaveBeenCalledWith({ zoom: 1 });
+        fireEvent.click(screen.getByTestId('icon-add').closest('button')!);
+        fireEvent.click(screen.getByTestId('icon-remove').closest('button')!);
+        expect(setPresentationFontSizeMock).toHaveBeenCalledWith(110);
+        expect(setPresentationFontSizeMock).toHaveBeenCalledWith(90);
         fireEvent.click(screen.getByTestId('icon-blank').closest('button')!);
+        const unblank_button = screen.getByTestId('icon-unblank').closest('button')!;
+        expect(unblank_button).toHaveClass('MuiIconButton-colorPrimary');
+        expect(unblank_button).not.toHaveClass('MuiIconButton-colorSecondary');
         expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ html: '' }));
 
         act(() => {
@@ -233,26 +255,29 @@ describe('PresenterView', () => {
         });
         expect(presentation.send_msg).toHaveBeenCalled();
 
-        fireEvent.click(screen.getByTestId('icon-exit').closest('button')!);
+        const exit_button = screen.getByTestId('icon-exit').closest('button')!;
+        expect(exit_button).toHaveClass('MuiIconButton-colorPrimary');
+        expect(exit_button).not.toHaveClass('MuiIconButton-colorSecondary');
+        fireEvent.click(exit_button);
         expect(presentation.exit_cast_mode).toHaveBeenCalled();
 
         unmount();
     });
 
-    it('supports vertical languages and zoom bounds', async () => {
-        initialZoom = 5;
+    it('supports vertical languages and font size bounds', async () => {
+        presentationFontSize = 400;
         const song = { id: 2, title: 'Vertical', lang: 'mn-TR', songxml: '<song/>' } as any;
         const { unmount } = render(<PresenterView song={song} />);
         await screen.findByTestId('icon-scroll-left');
-        expect((screen.getByTestId('icon-zoom-in').closest('button') as HTMLButtonElement).disabled).toBe(true);
+        expect((screen.getByTestId('icon-add').closest('button') as HTMLButtonElement).disabled).toBe(true);
         fireEvent.click(screen.getByTestId('icon-scroll-left').closest('button')!);
         fireEvent.click(screen.getByTestId('icon-scroll-right').closest('button')!);
 
         unmount();
-        initialZoom = -2;
+        presentationFontSize = 60;
         render(<PresenterView song={{ ...song, id: 3 }} />);
         await screen.findByTestId('icon-scroll-left');
-        expect((screen.getByTestId('icon-zoom-out').closest('button') as HTMLButtonElement).disabled).toBe(true);
+        expect((screen.getByTestId('icon-remove').closest('button') as HTMLButtonElement).disabled).toBe(true);
 
         // Blanking twice restores the song content
         const blankButton = screen.getByTestId('icon-blank').closest('button')!;
@@ -302,17 +327,19 @@ describe('PresenterView', () => {
         showChordsInPresentation = true;
         chordColor = '#112233';
         presentationChordColor = '#445566';
-        chordFontSize = 150;
         presentationPosition = 'top';
-        const song = { id: 3, title: 'Chords', lang: 'en', songxml: '<verse><chord>Am</chord>Hello</verse>' } as any;
+        const song = { id: 3, title: 'Chords', lang: 'en', songxml: '<verse><chord>B&amp;</chord>Hello</verse>' } as any;
+        formatSongxmlChordsMock.mockImplementation((xml: string) => xml.replace('B&amp;', 'B\u266D'));
         const { unmount } = render(<PresenterView song={song} />);
 
-        await waitFor(() => expect(songxmlToDivsMock).toHaveBeenCalledWith(song.songxml, false, '#445566'));
+        await waitFor(() => expect(formatSongxmlChordsMock).toHaveBeenCalledWith(song.songxml, false, false));
+        expect(songxmlToDivsMock).toHaveBeenCalledWith('<verse><chord>B\u266D</chord>Hello</verse>', false, '#445566');
         expect(presentation.send_msg).toHaveBeenCalledWith(
             expect.objectContaining({
                 showChords: true,
                 position: 'top',
-                html: expect.stringContaining('--chord-font-scale: 1.5'),
+                fontSize: 100,
+                html: expect.not.stringContaining('B&amp;'),
             }),
         );
         unmount();
@@ -345,6 +372,9 @@ describe('PresenterView', () => {
         const color = render(<PresenterView song={song} />);
         await waitFor(() => expect(presentation.send_msg).toHaveBeenCalled());
         expect(presentation.send_msg).toHaveBeenCalledWith(expect.objectContaining({ backgroundImage: '', backgroundColor: presentationBackgroundColor }));
+        const color_wrapper = document.querySelector('.presentation-preview-window') as HTMLElement;
+        expect(color_wrapper.querySelector(':scope > .presentation-background')).not.toBeNull();
+        expect(color_wrapper.style.getPropertyValue('--presentation-background-image')).toBe('none');
         color.unmount();
         presentation.send_msg.mockClear();
 
@@ -355,6 +385,8 @@ describe('PresenterView', () => {
                 expect.objectContaining({ backgroundImage: 'https://example.com/bg.jpg', backgroundColor: 'transparent' }),
             ),
         );
+        const image_wrapper = document.querySelector('.presentation-preview-window') as HTMLElement;
+        expect(image_wrapper.style.getPropertyValue('--presentation-background-image')).toContain('https://example.com/bg.jpg');
         image.unmount();
     });
 

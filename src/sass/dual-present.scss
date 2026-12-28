@@ -1,11 +1,25 @@
+.presentation-preview-window {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--presentation-background-color, #000000);
+
+    > .presentation-background {
+        position: absolute;
+    }
+}
+
 .presenter-view {
     position: relative;
 
     // As mobile safari always expands iframe to full height, we want to do the
-    // same and scroll with the container rather than the iframe itself.
+    // same and scroll with the container rather than the iframe itself. The
+    // background is rendered behind the scrolling container so it stays fixed
+    // in the preview, matching the actual presentation.
     .iframe-container {
         position: relative;
-        background-color: black;
+        z-index: 1;
+        background-color: transparent;
 
         iframe {
             border: none;
