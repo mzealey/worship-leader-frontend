@@ -71,7 +71,17 @@ describe('shared UI styles', () => {
         expect(presentation_css).toMatch(/\.presentation:not\(\.vertical\) #songinfo\s*\{[^}]*box-sizing:\s*content-box/);
         expect(presentation_css).toMatch(/\.presentation:not\(\.vertical\) #songinfo\s*\{[^}]*padding-bottom:\s*500px/);
         expect(presentation_css).toMatch(/\.presentation\.presentation-iframe \.presentation-background\s*\{[^}]*display:\s*none/);
+        expect(presentation_css).toMatch(
+            /\.presentation\.presentation-position-top #songinfo \.songxml,\s*\.presentation\.presentation-position-middle #songinfo \.songxml\s*\{[^}]*padding:\s*5vw/,
+        );
+        expect(presentation_css).toMatch(
+            /\.presentation\.presentation-position-top #songinfo \.songxml,\s*\.presentation\.presentation-position-middle #songinfo \.songxml\s*\{[^}]*box-sizing:\s*border-box/,
+        );
         expect(presentation_css).toMatch(/\.presentation-area\.presentation-screen\s*\{[^}]*margin:\s*0/);
+        expect(presentation_css).toMatch(/\.presentation-area\.presentation-screen \.presentation-song-content\s*\{[^}]*padding:\s*5vw/);
+        expect(presentation_css).toMatch(
+            /\.presentation-area\.presentation-screen\.presentation-position-top \.songxml,\s*\.presentation-area\.presentation-screen\.presentation-position-middle \.songxml\s*\{[^}]*padding-bottom:\s*0/,
+        );
         expect(presentation_css).toMatch(
             /\.presentation-area\.presentation-screen:not\(\.presentation-vertical\) \.presentation-song-content::after\s*\{[^}]*height:\s*500px/,
         );

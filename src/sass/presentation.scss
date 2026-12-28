@@ -99,9 +99,12 @@ html.presentation body {
         justify-content: center;
     }
 
-    &.presentation-position-top .songxml,
-    &.presentation-position-middle .songxml {
-        padding-bottom: 0;
+    // Leave an even 5vw safe border around the lyrics on every presentation
+    // edge, especially the sides where long lines otherwise reach the screen.
+    &.presentation-position-top #songinfo .songxml,
+    &.presentation-position-middle #songinfo .songxml {
+        box-sizing: border-box;
+        padding: 5vw;
     }
 
     .show-score {
@@ -259,6 +262,8 @@ html.presentation-active {
 
     .presentation-song-content {
         flex-shrink: 0;
+        box-sizing: border-box;
+        padding: 5vw;
     }
 
     // Add scrollable space after the content without moving it off centre.
