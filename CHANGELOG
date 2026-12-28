@@ -1,4 +1,5 @@
 10.2.1 - 22/12/2026
+- Fix Help guide RTL support with locale-derived dialog direction, mirrored access arrows and right-aligned text
 - Translate the Help guide and all new settings, sheet music, print songbook and mobile Help strings into all 28 UI languages
 - Rework the Help guide as a tabbed dialog with concise copy, clickable access paths that highlight the destination, inline setting controls and section links, dynamic song format examples, direct song language access, a contact email link and a sheet music help card, and rename About to Help with a question-mark icon
 - Add a Help tab to the mobile bottom bar, replace the mobile Submit New Song tab with Settings then Help, and remove the Set action from the Print Songbook top bar

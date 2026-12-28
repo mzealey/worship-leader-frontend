@@ -54,8 +54,8 @@ layouts that share the same components, rather than only the page you started on
 - **Responsive layouts:** check phone-width and wide desktop layouts, toolbar overflow/menu buttons, bottom navigation
   labels, sticky panels and scroll containers.
 - **RTL and languages:** check an RTL UI language such as Arabic (`ar`/`ar-EN`) or Uyghur (`ug-CN`), plus RTL song
-  content, vertical Mongolian (`mn-TR`), long labels and non-Latin scripts. Check mirrored borders, icons, spacing,
-  form controls and menus.
+  content, vertical Mongolian (`mn-TR`), long labels and non-Latin scripts. Check mirrored borders, icons, arrows, spacing,
+  text alignment, form controls, tabs, dialogs and menus.
 - **Overlays and controls:** check dialogs, drawers and popovers, especially controls that preview live changes; prefer
   inline/collapsible controls where a popover would obscure or clip the content being edited. Check keyboard/focus
   states, disabled states and reduced-motion handling.
@@ -64,6 +64,14 @@ layouts that share the same components, rather than only the page you started on
 
 Add style regression tests under `spec/` for CSS rules fixing these modes/bugs, and use the browser/print preview when
 possible to verify them visually.
+
+## RTL support for new features
+
+Every new page, dialog, tab, card, control and feature must work in RTL as well as LTR. Do not hardcode `dir="ltr"` on a
+dialog, page or shared component; derive direction from `locale_dir(appLang)` or let it inherit from the document, and
+reserve `dir="ltr"` for inherently LTR content such as chord charts, ABC notation and code examples. Use logical CSS
+properties (`margin-inline`, `padding-inline`, `inset-inline`), make arrows and directional icons mirror correctly for
+RTL, and test new UI in both an LTR and an RTL UI locale before considering it complete.
 
 ## About page copy style
 

@@ -307,6 +307,8 @@ describe('shared UI styles', () => {
         expect(css).not.toMatch(/\.about-section-new\b/);
         expect(css).not.toMatch(/\.about-footer-note\b/);
         expect(css).toMatch(/\.about-format-example\s*\{[^}]*white-space:\s*pre/);
+        expect(css).toMatch(/\.about-dialog\[dir=rtl\] \.about-feature-access-arrow\s*\{[^}]*scaleX\(-1\)/);
+        expect(css).toMatch(/\.about-feature-access-wrap \.about-feature-access\s*\{[^}]*text-align:\s*start/);
         expect(css).toMatch(/\.setting-switch-label\s*\{[^}]*justify-content:\s*space-between/);
     });
 

@@ -7,7 +7,7 @@ import { BibleVersionPicker } from '../component/scripture-references';
 import { AutoScrollSpeedControl, SettingSwitch } from '../component/setting-controls';
 import { SongLanguagesControl } from '../component/song-languages-control';
 import { navigate_to_help_target, type HelpTarget } from '../help-navigation';
-import { useAppLang } from '../i18n';
+import { locale_dir, useAppLang } from '../i18n';
 import { convert_to_elvanto, convert_to_pre } from '../songxml-util';
 
 interface AboutFeature {
@@ -622,6 +622,7 @@ function FeatureItem({ feature, onSectionLink, onClose }: FeatureItemProps) {
 
 export function AboutDialog({ onClose }: { onClose?: () => void }) {
     const { appLang } = useAppLang();
+    const direction = locale_dir(appLang);
     const { new_features, sections } = get_about_content(appLang);
     const [active_section, setActiveSection] = useState<string>('new');
     const [pending_target, setPendingTarget] = useState<string | undefined>(undefined);
@@ -667,7 +668,16 @@ export function AboutDialog({ onClose }: { onClose?: () => void }) {
     const tabs = [{ id: 'new', title: t`New in this version` }, ...sections.map((section) => ({ id: section.id, title: section.title }))];
 
     return (
-        <AppDialog open onClose={onClose} dir="ltr" title={t`Help`} maxWidth="lg" fullWidth className="about-dialog" contentClassName="about-dialog-content">
+        <AppDialog
+            open
+            onClose={onClose}
+            dir={direction}
+            title={t`Help`}
+            maxWidth="lg"
+            fullWidth
+            className="about-dialog"
+            contentClassName="about-dialog-content"
+        >
             <AboutScrollContext.Provider value={scroll_to_element}>
                 <div className="about-page">
                     <Tabs

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useHelpFlashStore } from '../../src/help-navigation';
 import { set_navigator } from '../../src/navigation';
 import { AboutDialog } from '../../src/page/about';
+import { createI18nMockForLang } from '../helpers/mocks/i18n';
 import { renderWithProviders } from '../helpers/render';
 
 vi.mock('../../src/page/db-langs', () => ({
@@ -272,6 +273,18 @@ describe('AboutDialog', () => {
         fireEvent.click(within(format_guide).getByRole('button', { name: 'Elvanto' }));
         expect(format_guide.querySelector('pre')?.textContent).toContain('[verse 1]');
         expect(format_guide.querySelector('pre')?.textContent).toContain('[G]');
+    });
+
+    it('uses RTL direction for right-to-left languages', async () => {
+        vi.resetModules();
+        vi.doMock('../../src/i18n', () => createI18nMockForLang('ar'));
+        const { AboutDialog: RtlAboutDialog } = await import('../../src/page/about');
+        renderWithProviders(<RtlAboutDialog onClose={vi.fn()} />);
+
+        const dialog = screen.getByRole('dialog');
+        expect(dialog.closest('.about-dialog')).toHaveAttribute('dir', 'rtl');
+        expect(within(dialog).getByRole('tab', { name: 'New in this version' })).toBeInTheDocument();
+        vi.doUnmock('../../src/i18n');
     });
 
     it('shows no Close action button and closes from the x in the title', () => {

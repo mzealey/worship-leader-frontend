@@ -364,9 +364,16 @@
     transform: translateY(-50%) translateX(2px);
 }
 
-body[dir='rtl'] .about-feature-access-arrow,
-body[dir='rtl'] .about-feature-access-wrap .about-feature-access:hover .about-feature-access-arrow {
+.about-dialog[dir='rtl'] .about-feature-access-arrow {
     transform: translateY(-50%) scaleX(-1);
+}
+
+.about-dialog[dir='rtl'] .about-feature-access-wrap .about-feature-access:hover .about-feature-access-arrow {
+    transform: translateY(-50%) translateX(-2px) scaleX(-1);
+}
+
+.about-dialog[dir='rtl'] .about-feature-access-label {
+    letter-spacing: normal;
 }
 
 .about-feature-title-link {
