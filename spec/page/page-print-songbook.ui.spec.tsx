@@ -271,6 +271,42 @@ describe('PagePrintSongbook', () => {
         expect(printMock).toHaveBeenCalledTimes(2);
     });
 
+    it('intercepts Ctrl-P and Cmd-P to print through the viewer api', async () => {
+        const song = { id: 10, title: 'Song', related_songs: [] };
+        setSongsMock.mockReturnValue([{ song_id: 10 }]);
+        getSongMock.mockResolvedValue(song);
+        const { container, unmount } = renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        const not_ready = new KeyboardEvent('keydown', { key: 'p', ctrlKey: true, bubbles: true, cancelable: true });
+        window.dispatchEvent(not_ready);
+        expect(not_ready.defaultPrevented).toBe(true);
+        expect(printMock).not.toHaveBeenCalled();
+
+        fireEvent.load(container.querySelector('iframe')!);
+        await waitFor(() => expect(setSongbookDataMock).toHaveBeenCalled(), { timeout: 1000 });
+
+        const ctrl_p = new KeyboardEvent('keydown', { key: 'P', ctrlKey: true, bubbles: true, cancelable: true });
+        window.dispatchEvent(ctrl_p);
+        expect(ctrl_p.defaultPrevented).toBe(true);
+        expect(printMock).toHaveBeenCalledTimes(1);
+
+        const cmd_p = new KeyboardEvent('keydown', { key: 'p', metaKey: true, bubbles: true, cancelable: true });
+        window.dispatchEvent(cmd_p);
+        expect(cmd_p.defaultPrevented).toBe(true);
+        expect(printMock).toHaveBeenCalledTimes(2);
+
+        const plain_p = new KeyboardEvent('keydown', { key: 'p', bubbles: true, cancelable: true });
+        window.dispatchEvent(plain_p);
+        expect(plain_p.defaultPrevented).toBe(false);
+        expect(printMock).toHaveBeenCalledTimes(2);
+
+        unmount();
+        const after_unmount = new KeyboardEvent('keydown', { key: 'p', ctrlKey: true, bubbles: true, cancelable: true });
+        window.dispatchEvent(after_unmount);
+        expect(after_unmount.defaultPrevented).toBe(false);
+        expect(printMock).toHaveBeenCalledTimes(2);
+    });
+
     it('stops loading and shows an empty state for an empty set', async () => {
         setSongsMock.mockReturnValue([]);
         const { container } = renderWithRouter(<PagePrintSongbook set_id={1} />);

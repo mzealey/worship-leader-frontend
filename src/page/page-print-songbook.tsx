@@ -292,9 +292,21 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
         setConfig((prev) => ({ ...prev, ...changes }));
     }, []);
 
-    const printSongbook = () => {
+    const printSongbook = useCallback(() => {
         viewerApiRef.current?.print();
-    };
+    }, []);
+
+    useEffect(() => {
+        const handle_keydown = (event: KeyboardEvent) => {
+            if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'p') {
+                event.preventDefault();
+                event.stopPropagation();
+                printSongbook();
+            }
+        };
+        window.addEventListener('keydown', handle_keydown, { capture: true });
+        return () => window.removeEventListener('keydown', handle_keydown, { capture: true });
+    }, [printSongbook]);
 
     return (
         <div className="print-songbook-page settings-page" data-help-target="print-songbook">
