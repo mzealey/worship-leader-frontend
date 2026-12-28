@@ -65,19 +65,20 @@ describe('PagesContainer', () => {
             expect(screen.getByTestId('theme-Bottom')).toBeInTheDocument();
         });
 
-        it('renders the bottom nav entries in the expected order', () => {
+        it('renders the bottom nav entries in the expected order with settings then help', () => {
             renderWithRouter(<PagesContainer />);
             const links = screen.getAllByRole('link');
             expect(links.map((link) => link.getAttribute('href'))).toEqual(['/set-list', '/tuner', '/', '/settings']);
             expect(links.map((link) => link.textContent)).toEqual(['', '', '', '']);
             expect(screen.getByRole('link', { name: 'Tuner' })).toHaveAttribute('href', '/tuner');
-            expect(screen.getByRole('button', { name: 'Submit New Song' })).toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: 'Submit New Song' })).toBeNull();
             expect(screen.queryByRole('link', { name: 'Submit New Song' })).not.toBeInTheDocument();
+            expect(screen.getByRole('button', { name: 'Help' })).toBeInTheDocument();
             expect(screen.queryByRole('link', { name: 'Song list' })).not.toBeInTheDocument();
             expect(document.querySelectorAll('.bottom-tab-label')).toHaveLength(0);
         });
 
-        it('opens Submit New Song as a dialog over the current page without changing route', async () => {
+        it('opens Help as a dialog over the current page without changing route', async () => {
             renderWithRouter(
                 <PagesContainer>
                     <LocationDisplay />
@@ -85,9 +86,9 @@ describe('PagesContainer', () => {
                 ['/settings'],
             );
 
-            fireEvent.click(screen.getByRole('button', { name: 'Submit New Song' }));
+            fireEvent.click(screen.getByRole('button', { name: 'Help' }));
 
-            expect(await screen.findByTestId('page-edit')).toBeInTheDocument();
+            expect(await screen.findByRole('heading', { name: 'Help' })).toBeInTheDocument();
             expect(screen.getByTestId('location')).toHaveTextContent('/settings');
         });
 
@@ -165,7 +166,7 @@ describe('PagesContainer', () => {
             expect(screen.getByTestId('location')).toHaveTextContent('/settings');
         });
 
-        it('opens About from the desktop header without changing route', async () => {
+        it('opens Help from the desktop header without changing route', async () => {
             renderWithRouter(
                 <PagesContainer>
                     <LocationDisplay />
@@ -173,9 +174,9 @@ describe('PagesContainer', () => {
                 ['/settings'],
             );
 
-            fireEvent.click(screen.getByRole('button', { name: 'About' }));
+            fireEvent.click(screen.getByRole('button', { name: 'Help' }));
 
-            expect(await screen.findByRole('heading', { name: 'About Worship Leader' })).toBeInTheDocument();
+            expect(await screen.findByRole('heading', { name: 'Help' })).toBeInTheDocument();
             expect(screen.getByTestId('location')).toHaveTextContent('/settings');
 
             const close_buttons = screen.getAllByRole('button', { name: 'Close' });

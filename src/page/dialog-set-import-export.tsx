@@ -32,7 +32,7 @@ function download_sets_file() {
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'wl-data.json';
+    link.download = 'worship-leader-data.json';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -198,8 +198,8 @@ export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
                 <div className="set-import-export">
                     <DialogContentText>
                         {isPlayer
-                            ? t`Download all your playlists and favourites as a file which can be imported on another device.`
-                            : t`Download all your sets and favourites as a file which can be imported on another device.`}
+                            ? t`Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device.`
+                            : t`Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device.`}
                     </DialogContentText>
                     <Button
                         id="button-set-export"
@@ -218,8 +218,8 @@ export const PageSetImportExport = ({ onClose }: PageSetImportExportProps) => {
                     <div id="set-import-drop-zone" className={clsx('set-import-drop-zone', drag_over && 'drag-over')}>
                         <DialogContentText>
                             {isPlayer
-                                ? t`Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer.`
-                                : t`Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer.`}
+                                ? t`Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer.`
+                                : t`Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer.`}
                         </DialogContentText>
                         <input
                             ref={file_input_ref}

@@ -35,6 +35,7 @@ msgstr "إعادة البحث عن شاشات لاسلكية"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "النوتات الموسيقية"
 
@@ -81,10 +82,6 @@ msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بال�
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "دون اتصال: تنزيل حزم اللغات للاستخدام دون اتصال"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "عرض الترانيم المترجمة جنباً إلى جنب"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "الميزان الزمني"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "قائمة المجموعات"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "إظهار مواضع أصابع الكوردات للغيتار؟"
 
@@ -161,6 +160,7 @@ msgstr "إعادة محاولة"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "يوتيوب"
 
@@ -201,6 +201,7 @@ msgstr "النغمة مضبوطة"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "المقام"
@@ -238,6 +239,7 @@ msgstr "زيادة حجم الخط"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى، أو إ�
 msgid "Ti"
 msgstr "سي"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "لون النص"
 msgid "Could not load image"
 msgstr "تعذّر تحميل الصورة"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "أضف إلى المجموعة"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "تضمين الكابو والمقام"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "التمرير التلقائي"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "تم نسخ الرابط"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "المفضلات فقط"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "الفهرس"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "تبسيط الكوردات"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "استيراد ملف أو سحبه وإفلاته. يتم الاحتفاظ بقوائم التشغيل والمفضلات الموجودة؛ وتُحدَّث قوائم التشغيل ذات المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "الكلمات والكوردات"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "عرض"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "فرز"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "لغات الترانيم"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "إظهار جميع مواضع أصابع الكوردات في الأعلى؟"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "اللغة المستخدمة لنص كتاب الترانيم"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "قوائم التشغيل"
@@ -478,6 +485,7 @@ msgstr "قوائم التشغيل"
 msgid "Zoom out"
 msgstr "تصغير"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "خيارات العرض"
@@ -490,6 +498,7 @@ msgstr "قوائم التشغيل: {added} مضافة، {updated} محدثة، {
 msgid "Paper Size"
 msgstr "حجم الورق"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "العرض"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "موسيقى"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "تشغيل عشوائي"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "تعذر تشغيل الميكروفون. يرجى المحاولة مرة أخرى."
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "إضافة إلى قائمة التشغيل"
 
@@ -597,6 +608,7 @@ msgstr "تضمين فهرس مقامات الترانيم"
 msgid "Image"
 msgstr "صورة"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "الجسر"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "خيارات العرض"
@@ -694,6 +707,7 @@ msgstr "إعادة تسمية قائمة التشغيل"
 msgid "Columns"
 msgstr "الأعمدة"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "اتصال بنا"
@@ -706,6 +720,7 @@ msgstr "الوضع الافتراضي على الجهاز"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "ليس لديك أي قوائم تشغيل بعد. أضف ترانيم من صفحة الترنيمة لإنشاء واحدة."
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "استيراد/تصدير"
 msgid "Translator"
 msgstr "مترجم"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "اخفض النغمة"
 msgid "Increase chord font size"
 msgstr "زيادة حجم خط الكوردات"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "قاعدة البيانات"
@@ -755,6 +772,7 @@ msgstr "ترتيب الفرز: افتراضي"
 msgid "{cents_text} cents"
 msgstr "{cents_text} سنت"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "قائمة تشغيل جديدة"
 msgid "Decrease chord font size"
 msgstr "تصغير حجم خط الكوردات"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "مزيد من المعلومات"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "لون الخلفية"
@@ -773,11 +795,13 @@ msgstr "لون الخلفية"
 msgid "Colour"
 msgstr "لون"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "إظهار المقام والميزان الزمني والإيقاع في قائمة الترانيم"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "الموالف"
@@ -785,6 +809,10 @@ msgstr "الموالف"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "المفضلات: {fav_added} مضافة، {fav_skipped} متجاوزة"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "صفحة الترنيمة"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "حجم خط الكوردات"
 msgid "Search albums"
 msgstr "البحث عن الألبومات"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "التطبيق"
@@ -819,6 +848,10 @@ msgstr "التطبيق"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "اختر جهاز العرض"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "تنزيل جميع قوائم التشغيل والمفضلات والإعدادات كملف بيانات Worship Leader يمكن استيراده على جهاز آخر."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "جارٍ التهيئة..."
 msgid "Presentation chord colour"
 msgstr "لون كوردات العرض"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "تنزيل جميع مجموعاتك ومفضلاتك كملف يمكن استيراده على جهاز آخر."
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "العنوان"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "تنزيل جميع قوائم التشغيل والمفضلات كملف يمكن استيراده على جهاز آخر."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "توزيع"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "كابو"
@@ -890,6 +916,7 @@ msgstr "مجموعة"
 msgid "Include Chords?"
 msgstr "تضمين الكوردات؟"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "قاعدة بيانات الترانيم"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "ترنيمة"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "سرعة التمرير التلقائي"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "ما قبل اللازمة"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "حذف قائمة التشغيل؟"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "فشل تحديث قاعدة البيانات، يرجى التحقق من اتصالك بالإنترنت"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "استيراد ملف بيانات Worship Leader أو سحبه وإفلاته. يتم الاحتفاظ بقوائم التشغيل والمفضلات الحالية؛ يتم تحديث قوائم التشغيل التي تحمل المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "تقليل حجم الخط"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "تسجيلات آلية"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "إعادة تسمية المجموعة"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "إظهار مربعات الكوردات"
 
@@ -1026,6 +1061,7 @@ msgstr "حدث خطأ أثناء تنزيل هذا الملف"
 msgid "Top languages in your area"
 msgstr "اللغات الشائعة في منطقتك"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "لا توجد ترانيم حالياً في الكتاب. يرجى سحب ترنيمة من القائمة إلى هذه المنطقة لإضافتها."
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردات صولفيج (دو ري مي)؟"
 
@@ -1081,11 +1118,8 @@ msgstr "ترنيمة من تطبيق قائد التسبيح"
 msgid "No limit"
 msgstr "بلا حد"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "استيراد ملف أو سحبه وإفلاته. يتم الاحتفاظ بالمجموعات والمفضلات الموجودة؛ وتُحدَّث المجموعات ذات المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "كوردات بالتدوين الألماني/الروسي (H بدلاً من B)؟"
 
@@ -1100,6 +1134,7 @@ msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أي�
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "فيديوهات"
 
@@ -1133,6 +1168,7 @@ msgstr "هل تريد حقاً حذف هذه المجموعة؟"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "تسجيلات الترانيم"
 
@@ -1168,6 +1204,7 @@ msgstr "بريدك الإلكتروني"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "تعذر استيراد البيانات - تحقق من أن الملف تصدير صالح"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "قائمة الترانيم"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "خيارات العرض التقديمي"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "سطوع الصورة"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "المفضلة لدي"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "الإعدادات"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "لم يتم اختيار ترنيمة"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "التفاصيل"
 msgid "Transpose by Semitones"
 msgstr "نقل النغمة بأنصاف الدرجات"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "التسجيلات"
@@ -1283,6 +1327,7 @@ msgstr "حجم خط الترنيمة"
 msgid "Download App"
 msgstr "تنزيل التطبيق"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "تشغيل الموالف"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "كروماتيكي"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "المشغل"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "مصدر"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "كوردات"
@@ -1349,6 +1396,7 @@ msgstr "كوردات"
 msgid "This monitor"
 msgstr "هذه الشاشة"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "تحديث الترانيم"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "نجوم"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "إظهار المزيد من خيارات البحث"
 
@@ -1443,6 +1492,10 @@ msgstr "مشاركة المجموعة المباشرة"
 msgid "Increase reference pitch"
 msgstr "رفع درجة الصوت المرجعية"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "تنزيل جميع المجموعات والمفضلات والإعدادات كملف بيانات Worship Leader يمكن استيراده على جهاز آخر."
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "إغلاق"
 msgid "Rating"
 msgstr "تقييم"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "استيراد ملف بيانات Worship Leader أو سحبه وإفلاته. يتم الاحتفاظ بالمجموعات والمفضلات الحالية؛ يتم تحديث المجموعات التي تحمل المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "الآلة الموسيقية"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "نسخة الكتاب المقدس"
 
@@ -1503,6 +1562,10 @@ msgstr "لا"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "القائمة"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "ترجمات جنباً إلى جنب"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

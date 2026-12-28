@@ -10,6 +10,7 @@ import { match_media_watcher } from '../globals';
 import { useIsPlayerMode } from '../app-mode';
 import { usePagePadding } from '../page-padding';
 import { usePlayerStore } from '../player-store';
+import { HelpTargetHighlighter } from './help-target-highlighter';
 import * as Icon from './icons';
 import { NewSongDialog, open_new_song_dialog } from './new-song-dialog';
 import { Link } from './router-link';
@@ -92,7 +93,6 @@ export interface PagesContainerProps {
 }
 
 export function PagesContainer({ children }: PagesContainerProps) {
-    const { handler: lastButtonHandler } = useLastButtonHandler();
     const isPlayer = useIsPlayerMode();
     const current_track = usePlayerStore((state) => state.current);
     const show_player_bar = isPlayer && !!current_track;
@@ -138,10 +138,16 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <TopButton to="/settings" startIcon={<Icon.Settings />}>
                                     {t`Settings`}
                                 </TopButton>
-                                <Button variant="text" startIcon={<Icon.Details />} className="top-button" onClick={() => setShowAbout(true)}>
-                                    About
+                                <Button variant="text" startIcon={<Icon.Help />} className="top-button" onClick={() => setShowAbout(true)}>
+                                    {t`Help`}
                                 </Button>
-                                <Button variant="text" startIcon={<Icon.NewSong />} className="top-button top-button-primary" onClick={open_new_song_dialog}>
+                                <Button
+                                    variant="text"
+                                    startIcon={<Icon.NewSong />}
+                                    className="top-button top-button-primary"
+                                    onClick={open_new_song_dialog}
+                                    data-help-target="new-song"
+                                >
                                     {t`Submit New Song`}
                                 </Button>
                             </Theme>
@@ -153,6 +159,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
 
             {/* preact bug requires div wrap here otherwise padding can go before it */}
             <div>{children}</div>
+            <HelpTargetHighlighter />
             <NewSongDialog />
             {show_about ? (
                 <Suspense fallback={null}>
@@ -187,12 +194,8 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                 <BottomButton to="/set-list" title={t`Set List`} icon={Icon.Set} />
                                 <BottomButton to="/tuner" title={t`Tuner`} icon={Icon.Tuner} />
                                 <BottomButton to="/" title={t`Home`} scaleSize={1.25} icon={Icon.Logo} />
-                                {lastButtonHandler ? (
-                                    <BottomButton to={lastButtonHandler.to} title={lastButtonHandler.title()} icon={lastButtonHandler.icon} />
-                                ) : (
-                                    <BottomButton onClick={open_new_song_dialog} title={t`Submit New Song`} icon={Icon.NewSong} />
-                                )}
                                 <BottomButton to="/settings" title={t`Settings`} icon={Icon.Settings} />
+                                <BottomButton onClick={() => setShowAbout(true)} title={t`Help`} icon={Icon.Help} />
                             </div>
                         </Theme>
                     </nav>

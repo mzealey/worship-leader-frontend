@@ -77,7 +77,39 @@ const PRESENTATION_PREVIEW_SONGS: Record<Locale, string> = {
         '<verse><chord>A</chord>Kuylashar Farishtalar<br />\nYerga ohang <chord>E</chord>tara<chord>A</chord>lar<br />\n<chord>A</chord>Javoban bunga togʻlar<br />\nShodlik sados<chord>E</chord>in be<chord>A</chord>rar</verse><verse><chord>A</chord>Choʻponlar nechun shodsiz?<br />\nAyting nega t<chord>E</chord>inmays<chord>A</chord>iz?<br />\n<chord>A</chord>Bu qanday Hush xabarki<br />\nOsmon oshdi k<chord>E</chord>uying<chord>A</chord>iz?</verse>',
 };
 
-export function presentation_preview_song(locale: string | undefined): { lang: Locale; songxml: string } {
+const PRESENTATION_PREVIEW_SONG_IDS: Record<Locale, number> = {
+    en: 1474,
+    ar: 105086,
+    'ar-EN': 111119,
+    az: 13318,
+    'az-RU': 14537,
+    bg: 60520,
+    cs: 104280,
+    de: 102787,
+    es: 39404,
+    fr: 24088,
+    hu: 87479,
+    hy: 89693,
+    kk: 6568,
+    'kk-CN': 8595,
+    'kk-EN': 60768,
+    kmr: 2353,
+    'kmr-AR': 49837,
+    ko: 88180,
+    ky: 12459,
+    'ky-CN': 17254,
+    mg: 1474,
+    mn: 4264,
+    pt: 63434,
+    ru: 45124,
+    sk: 112452,
+    tr: 183,
+    'tr-RU': 14714,
+    'ug-CN': 9152,
+    'uz-EN': 90421,
+};
+
+export function presentation_preview_song(locale: string | undefined): { lang: Locale; songxml: string; id: number } {
     const lang: Locale = is_locale(locale) ? locale : DEFAULT_LOCALE;
-    return { lang, songxml: PRESENTATION_PREVIEW_SONGS[lang] };
+    return { lang, songxml: PRESENTATION_PREVIEW_SONGS[lang], id: PRESENTATION_PREVIEW_SONG_IDS[lang] };
 }

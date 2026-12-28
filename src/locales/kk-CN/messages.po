@@ -35,6 +35,7 @@ msgstr "سىمسىز ەكرانداردى قايتا ىزدەۋ"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "نوتالار"
 
@@ -81,10 +82,6 @@ msgstr "تىلدى اۋىستىرۋ مۇمكىن بولمادى - عالامتو
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "عوفلاين: عوفلاين قولدانۋ ٴۇشىن تىل پاكتەرىن جۇكتەڭىز"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "اۋدارىلعان اندەردى قاتار كورسەتۋ كەرەك پە؟"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "تاكتىق ولشەم"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "جيناق ٴتىزىمى"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "گيتارا ٴۇشىن اككوردتاردىڭ بارماقپەن باسۋىن كورسەتۋ بە؟"
 
@@ -161,6 +160,7 @@ msgstr "قايتا سىناپ كورۋ"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -201,6 +201,7 @@ msgstr "دۇرىس كۇيدە"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "ۇندەستىلىك"
@@ -238,6 +239,7 @@ msgstr "ٴارىپ ولشەمىن ۇلكەيتۋ"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "ٴبىر نەرسە قاتە بولدى. ٴوتىنىش، قايتا س�
 msgid "Ti"
 msgstr "سي"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "ماتىن تۇسى"
 msgid "Could not load image"
 msgstr "سۋرەت جۇكتەلە المادى"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "جيناققا قوسۋ"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "كاپو مەن ۇندەستىلىكتى قوسۋ"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "اۆتوماتتى جىلجىتۋ"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "سىلتەمە كوشىرىلدى"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "تەك تاڭداۋلىلار"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "كورسەتكىش"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "اككورتتاردى جەڭىلدەتۋ"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "فايلدى ەكىرىڭىز نەمەسە سۇيرەپ تاستاڭىز. بار جيناقتار مەن تاڭداۋلىلار ساقتالادى؛ ID-لەرى بىردەي جيناقتار، ەكىرىلگەن كوشىرمە جاڭاراق بولسا، جاڭارتىلادى."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "سوزدەر مەن اككوردتار"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "كورسەتۋ"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "سۇرىپتاۋ"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "اندەردىڭ ٴتىلى"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "بارلىق اككوردتاردىڭ بارماقپەن باسۋىن جوعارىدا كورسەتۋ بە؟"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "ٴان كىتابىنداعى ٴماتىن ٴۇشىن قولدانىلاتىن تىل"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "جيناقتار"
@@ -478,6 +485,7 @@ msgstr "جيناقتار"
 msgid "Zoom out"
 msgstr "الىستاتۋ"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "كورۋ پارامەترلەرى"
@@ -490,6 +498,7 @@ msgstr "جيناقتار: {added} قوسىلدى، {updated} جاڭارتىلد�
 msgid "Paper Size"
 msgstr "قاعاز ولشەمى"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "كورسەتىلىم"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "مۋزىكا"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "ارالاستىرۋ"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "ميكروفوندى ىسكە قوسۋ مۇمكىن بولمادى. قايتالاپ كورىڭىز."
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "جيناققا قوسۋ"
 
@@ -597,6 +608,7 @@ msgstr "ٴان ۇندەستىلىكتەرىنىڭ كورسەتكىشىن قوس�
 msgid "Image"
 msgstr "سۋرەت"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "كوپىر"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "كورۋ پارامەترلەرى"
@@ -694,6 +707,7 @@ msgstr "جيناق اتاۋىن وزگەرتۋ"
 msgid "Columns"
 msgstr "باعاندار"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "بايلانىس"
@@ -706,6 +720,7 @@ msgstr "قۇرعىداعى ادەپكى رەجىم"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "سىزدە ازىرىنشا ەشقانداي جيناق جوق. جيناق قۇرۋ ٴۇشىن ٴان بەتىنەن اندەر قوسىڭىز."
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "ەكىرۋ/شىعارۋ"
 msgid "Translator"
 msgstr "اۋدارماشى"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "دىبىسىن تومەندەتۋ"
 msgid "Increase chord font size"
 msgstr "اككورد ٴارىپ ولشەمىن ۇلكەيتۋ"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "دەرەكقور"
@@ -755,6 +772,7 @@ msgstr "سۇرىپتاۋ تارتىبى: ادەپكى"
 msgid "{cents_text} cents"
 msgstr "{cents_text} سەنت"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "جاڭا جيناق"
 msgid "Decrease chord font size"
 msgstr "اككورد ٴارىپ ولشەمىن كىشىرەيتۋ"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "تولىعىراق مالىمەت"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "فون تۇسى"
@@ -773,11 +795,13 @@ msgstr "فون تۇسى"
 msgid "Colour"
 msgstr "تۇس"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "ٴان ٴتىزىمىندە ۇندەستىلىك، تاكتىق ولشەم جانە قارقىندى كورسەتۋ"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "كۇيگە كەلتىرگىش"
@@ -785,6 +809,10 @@ msgstr "كۇيگە كەلتىرگىش"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "تاڭداۋلىلار: {fav_added} قوسىلدى، {fav_skipped} اتتالىپ كەتتى"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "ٴان بەتى"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "اككورد ٴارىپ ولشەمى"
 msgid "Search albums"
 msgstr "البومداردى ىزدەۋ"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "قوسىمشا"
@@ -819,6 +848,10 @@ msgstr "قوسىمشا"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "كورسەتىلىم قۇرعىسىن تاڭداۋ"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "بارلىق جيناقتارىڭىزدى، تاڭداۋلىلارىڭىزدى جانە باپتاۋلارىڭىزدى باسقا قۇرعىدا ەكىرۋگە بولاتىن Worship Leader دەرەك فايلى رەتىندە جۇكتەپ الىڭىز."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "باپتاندىرىپ جاتىر..."
 msgid "Presentation chord colour"
 msgstr "كورسەتىلىمدەگى اككورتتاردىڭ ٴتۇسى"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "بارلىق جيناقتارىڭىز مەن تاڭداۋلىلارىڭىزدى باسقا قۇرعىدا ەكىرۋگە بولاتىن فايل رەتىندە جۇكتەڭىز."
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "اتاۋى"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "بارلىق جيناقتارىڭىز مەن تاڭداۋلىلارىڭىزدى باسقا قۇرعىدا ەكىرۋگە بولاتىن فايل رەتىندە جۇكتەڭىز."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "ورنالاستىرعان"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "كاپو"
@@ -890,6 +916,7 @@ msgstr "جيناق"
 msgid "Include Chords?"
 msgstr "اككوردتاردى قوسايىق پا؟"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "ٴان دەرەكقورى"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "ٴان"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "اۆتوماتتى جىلجىتۋ جىلدىعى"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "قايرما الدى"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "جيناقتى ٴوشىرىپ تاستاۋ ما؟"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "دەرەكقوردى جاڭارتۋ مۇمكىن ەمەس، عالامتورعا قوسىلۋىن تەكسەرىڭىز."
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Worship Leader دەرەك فايلىن ەكىرىڭىز نەمەسە سۇيرەپ تاستاڭىز. بار جيناقتار مەن تاڭداۋلىلار ساقتالادى؛ ID-لەرى بىردەي جيناقتار ەكىرىلگەن كوشىرمە جاڭاراق بولسا جاڭارتىلادى."
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "ٴارىپ ولشەمىن كىشىرەيتۋ"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "ينسترۋمەنتالدى جازبا"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "جيناق اتاۋىن وزگەرتۋ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "اككورت جاقتاۋلارىن كورسەتۋ"
 
@@ -1026,6 +1061,7 @@ msgstr "فايلدى جۇكتەۋ كەزىندە قاتەلىك بولدى."
 msgid "Top languages in your area"
 msgstr "ايماگىزداعى ەڭ كوپ تارالعان تىلدەر"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "كىتاپتا قازىر ەشبىر ٴان جوق. قوسۋ ٴۇشىن تىزىمدەن ٴاندى وسى ورىنعا سۇيرەپ اكەلىڭىز."
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "اككوردتار سولفەجو تۇرىندە (دو رە مي) بە؟"
 
@@ -1081,11 +1118,8 @@ msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنىڭ ٴانى"
 msgid "No limit"
 msgstr "شەكتەۋسىز"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "فايلدى ەكىرىڭىز نەمەسە سۇيرەپ تاستاڭىز. بار جيناقتار مەن تاڭداۋلىلار ساقتالادى؛ ID-لەرى بىردەي جيناقتار، ەكىرىلگەن كوشىرمە جاڭاراق بولسا، جاڭارتىلادى."
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "اككوردتار نەمىس/ورىس جازۋىندا (B ورنىنا H)؟"
 
@@ -1100,6 +1134,7 @@ msgstr "دەرەكقور قوسىمشانى اشقانىڭىزدا ٴاربىر 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "بەينە جازبا"
 
@@ -1133,6 +1168,7 @@ msgstr "ٴسىز جيناقتى ٴوشىرىپ تاستاعىڭىز كەلەدى
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "اندەردىڭ جازىلۋى"
 
@@ -1168,6 +1204,7 @@ msgstr "ٴسىزدىڭ ەلەكتروندى پوشتاڭىز"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "دەرەكتەردى ەكىرۋ مۇمكىن بولمادى - فايلدىڭ دۇرىس شىعارۋ ەكەنىن تەكسەرىڭىز"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "اندەردىڭ ٴتىزىمى"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "كورسەتىلىم پارامەترلەرى"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "سۋرەت جارىقتىعى"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "تاڭداۋلى"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "باپتاۋلار"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "ٴان تاڭدالماعان"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "تولىق مالىمەت"
 msgid "Transpose by Semitones"
 msgstr "جارتى تونعا وزگەرتۋ"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "جازبالار"
@@ -1283,6 +1327,7 @@ msgstr "ٴارىپتىڭ ولشەمى"
 msgid "Download App"
 msgstr "قوسىمشانى جۇكتەپ الۋ"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "كۇيگە كەلتىرگىشتى باستاۋ"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "حروماتيكالىق"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "ويناتقىش"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "دەرەككوز"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "اككوردتار"
@@ -1349,6 +1396,7 @@ msgstr "اككوردتار"
 msgid "This monitor"
 msgstr "بۇل مونيتور"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "اندەردى جاڭارتۋ"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "جۇلدىزدار"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "ىزدەۋ تالدامالارىن كوبىرەك كورسەتۋ"
 
@@ -1443,6 +1492,10 @@ msgstr "تىكەلەي جيناقتى ٴبولىسۋ"
 msgid "Increase reference pitch"
 msgstr "ەتالوندىق دىبىس بيىكتىگىن جوعارىلاتۋ"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "بارلىق جيناقتارىڭىزدى، تاڭداۋلىلارىڭىزدى جانە باپتاۋلارىڭىزدى باسقا قۇرعىدا ەكىرۋگە بولاتىن Worship Leader دەرەك فايلى رەتىندە جۇكتەپ الىڭىز."
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "جابۋ"
 msgid "Rating"
 msgstr "دەرەجە"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Worship Leader دەرەك فايلىن ەكىرىڭىز نەمەسە سۇيرەپ تاستاڭىز. بار جيناقتار مەن تاڭداۋلىلار ساقتالادى؛ ID-لەرى بىردەي جيناقتار ەكىرىلگەن كوشىرمە جاڭاراق بولسا جاڭارتىلادى."
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "اسپاپ"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "كيەلى كىتاب نۇسقاسى"
 
@@ -1503,6 +1562,10 @@ msgstr "لا"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "مازىر"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "قاتار ورنالاسقان اۋدارمالار"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

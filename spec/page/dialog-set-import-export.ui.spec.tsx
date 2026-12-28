@@ -64,7 +64,7 @@ describe('PageSetImportExport', () => {
         renderWithRouter(<PageSetImportExport />);
 
         expect(screen.getByText('Import/Export')).toBeInTheDocument();
-        expect(screen.getByText(/Download all your sets and favourites as a file/)).toBeInTheDocument();
+        expect(screen.getByText(/Download all your sets, favourites and settings as a Worship Leader data file/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Export Sets and Favourites' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Import Sets and Favourites' })).toBeInTheDocument();
     });
@@ -196,7 +196,7 @@ describe('PageSetImportExport', () => {
     it('uses playlist wording in Player mode', async () => {
         playerMode = true;
         renderWithRouter(<PageSetImportExport />);
-        expect(screen.getByText(/Download all your playlists and favourites as a file/)).toBeInTheDocument();
+        expect(screen.getByText(/Download all your playlists, favourites and settings as a Worship Leader data file/)).toBeInTheDocument();
         expect(screen.getByText(/playlists with the same ID/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Export Playlists and Favourites' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Import Playlists and Favourites' })).toBeInTheDocument();

@@ -76,7 +76,7 @@ describe('SongViewOptions', () => {
         expect(displayLyrics.compareDocumentPosition(songFontSize) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(songFontSize).toBeInTheDocument();
         expect(screen.getByText('140%')).toBeInTheDocument();
-        expect(screen.getByRole('switch', { name: 'Do side-by-side display of translated songs' })).toBeInTheDocument();
+        expect(screen.getByRole('switch', { name: 'Side-by-side translations' })).toBeInTheDocument();
         expect(screen.getByText('Chord font size')).toBeInTheDocument();
         expect(screen.getByText('100%')).toBeInTheDocument();
         expect(screen.getByRole('switch', { name: 'Display Chords?' })).toBeInTheDocument();
@@ -133,7 +133,7 @@ describe('SongViewOptions', () => {
 
         expect(screen.getByRole('switch', { name: /Display Lyrics\?/ })).toBeInTheDocument();
         expect(screen.getByText('Security measure for people in countries where phones may be searched')).toBeInTheDocument();
-        expect(screen.queryByRole('switch', { name: 'Do side-by-side display of translated songs' })).toBeNull();
+        expect(screen.queryByRole('switch', { name: 'Side-by-side translations' })).toBeNull();
         expect(screen.queryByText('Song font size')).toBeNull();
         expect(screen.queryByRole('switch', { name: 'Display Chords?' })).toBeNull();
         expect(screen.queryByText(/Chord colour/)).toBeNull();
@@ -147,7 +147,7 @@ describe('SongViewOptions', () => {
         await user.click(screen.getByRole('switch', { name: /Display Lyrics\?/ }));
         expect(settingSetters['display-lyrics']).toHaveBeenCalledWith(false);
 
-        await user.click(screen.getByRole('switch', { name: 'Do side-by-side display of translated songs' }));
+        await user.click(screen.getByRole('switch', { name: 'Side-by-side translations' }));
         expect(settingSetters['sidebyside']).toHaveBeenCalledWith(true);
     });
 

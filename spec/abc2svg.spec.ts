@@ -156,6 +156,39 @@ describe('abc2svg playback wrapper', () => {
         abc.toggle_playing(true);
     });
 
+    it('skips back to the previous bar start', () => {
+        const audio = mockAudio5();
+        const abc = new mod.ABC();
+        const notes = [
+            [10, 0],
+            [11, 0.5],
+            [12, 1],
+            [13, 1.5],
+            [20, 2],
+            [21, 2.5],
+        ] as any;
+        abc.set_audio(notes, [15]);
+        abc.toggle_playing(true);
+        expect(audio.play).toHaveBeenLastCalledWith(0, 100000, notes);
+
+        const options = audio.options();
+        options.onnote(20, true);
+        abc.skip_to_previous_bar();
+        expect(audio.stop).toHaveBeenCalled();
+        expect(audio.play).toHaveBeenLastCalledWith(0, 100000, notes);
+
+        options.onnote(11, true);
+        abc.skip_to_previous_bar();
+        expect(audio.play).toHaveBeenLastCalledWith(0, 100000, notes);
+
+        options.onnote(20, true);
+        abc.toggle_playing(false);
+        audio.play.mockClear();
+        abc.skip_to_previous_bar();
+        abc.toggle_playing(true);
+        expect(audio.play).toHaveBeenLastCalledWith(0, 100000, notes);
+    });
+
     it('handles audio configurations without outputs and default callbacks', () => {
         const Audio5 = vi.fn(() => ({ get_outputs: () => undefined }));
         vi.stubGlobal('Audio5', Audio5);

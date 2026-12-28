@@ -134,11 +134,13 @@ export const SongPresentBtn = ({
     enter_single_presentor_mode,
     auto_present = false,
     song_ready = false,
+    data_help_target,
 }: {
     show_dialog: () => void;
     enter_single_presentor_mode: () => void;
     auto_present?: boolean;
     song_ready?: boolean;
+    data_help_target?: string;
 }) => {
     const cast_active = useCast((state) => state.active);
     const cast_available = useCast((state) => state.available);
@@ -168,6 +170,7 @@ export const SongPresentBtn = ({
             variant={cast_active ? 'contained' : 'text'}
             color={cast_active ? 'secondary' : undefined}
             iconColor={cast_available && !cast_active ? 'primary' : 'inherit'}
+            data-help-target={data_help_target}
         >
             {t`Present`}
         </ImageButton>
@@ -595,6 +598,7 @@ export const SongsDisplay = ({
                                     startIcon={auto_scroll_active ? <Icon.Pause /> : <Icon.Play />}
                                     onClick={toggle_auto_scroll}
                                     aria-pressed={auto_scroll_active}
+                                    data-help-target="song-auto-scroll"
                                 >
                                     {t`Auto-scroll`}
                                 </Button>

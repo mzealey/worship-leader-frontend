@@ -101,7 +101,7 @@ function SearchAreaBase(props: SearchAreaProps) {
     };
 
     return (
-        <div className="search-area">
+        <div className="search-area" data-help-target="search-area">
             {redirect ? <Navigate {...redirect} /> : null}
             <DelayedDBInput
                 placeholder={t`Search by title, phrase or song number`}
@@ -123,6 +123,7 @@ function SearchAreaBase(props: SearchAreaProps) {
                         aria-label={t`Show more search options`}
                         size="small"
                         className={clsx('search-options-btn', has_custom_value && 'has-custom-value')}
+                        data-help-target="search-options"
                     >
                         <DropDownIcon collapsed={!show_dropdown} />
                     </IconButton>

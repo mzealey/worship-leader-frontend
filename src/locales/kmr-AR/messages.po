@@ -35,6 +35,7 @@ msgstr "ژْه نوو ڤَه لْه أكرانِن بِتِل بْگَرَه"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "پَلا مووزیكِه"
 
@@ -81,10 +82,6 @@ msgstr "زْمان نایِه گۇهَرتْن - بَلكي تۇ بْه اْنت
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "بێ‌سَرهێل: پاكێتێن زْمانان ژْه بو بْكارانینا بێ‌سَرهێل داخَه"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "لاڤْژِن وَرگَراندي لْه كِلَكا هَڤ نیشان بْدَه"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "پیڤانا دَمِه"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "لیستَیا كومان"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "جْهِن تْلْیِن كوردان یِن گیتارِه دْیار بْكَه؟"
 
@@ -161,6 +160,7 @@ msgstr "ژْه نوو ڤَه هَول بْكَه"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "یوۇتۇبَه"
 
@@ -201,6 +201,7 @@ msgstr "دَنگ راست هَ"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "كَي"
@@ -238,6 +239,7 @@ msgstr "مَه‌زناهییا تیپان زێدَه بْكَه"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "خَلَتَك روی دا. ژْه كَرَما خوَه دیسا هَو
 msgid "Ti"
 msgstr "سيه"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "رەنگێ نڤیسێ"
 msgid "Could not load image"
 msgstr "وێنە نەهات بارکرن"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "لْه كومِه زِدَه بْكَه"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "كاپو أوو كَيِه زِدَه بْكَه"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "سكرۆللینگ ب خودبەر"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "لینک هات كوپي كْرْن"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "یِن بْژارَه بْه تَنِه"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "نْمینوك"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "كوردان هيسان بكه"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "دوسیَه‌یِهك ئیمپۆرت بْكَه یان بْكیشینَه أوو بَرْدَه. لیستَیێن لێدانێ أوو بْژارَیێن هَیِه دْمێنِن؛ لیستَیێن لێدانێ یێن هَمان ئایدی، گَر كوپیا ئیمپۆرت‌كْری نووژَنتر بْبِت، سَروَخت دْبْن."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "پَیڤ أوو كورد"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "رابَركْرْن"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "رێزكْرْن"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "زْمانِن لاڤْژان"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "هَمِه جْهِن تْلْیِن كوردان لِ سەرِ دْیار بْكَه؟"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "زْمانِه كۇ ژْه بو نْڤیسِه دْه پْرتووكا لاڤْژان دَه وَرَه بْكارانین"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "لیستَیێن لێدانێ"
@@ -478,6 +485,7 @@ msgstr "لیستَیێن لێدانێ"
 msgid "Zoom out"
 msgstr "بچووک بكَه"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
@@ -490,6 +498,7 @@ msgstr "لیستَیێن لێدانێ: {added} زِدَه كْر، {updated} س�
 msgid "Paper Size"
 msgstr "قَبارَیا كاخَزِه"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "پِشكِشكْرْن"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "مووزیك"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "تَڤلْحَڤ بْلْیزَه"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "میكروفون نایِه دَستپێكْرْن. ژْه كَرَما خوَه دیسا هَول بْكَه."
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "لْه لیستَیا لێدانێ زِدَه بْكَه"
 
@@ -597,6 +608,7 @@ msgstr "نْمینوكا كَیِن لاڤْژان زِدَه بْكَه"
 msgid "Image"
 msgstr "وێنە"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "پرە"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ"
@@ -694,6 +707,7 @@ msgstr "لیستَیا لێدانێ ژْه نوو ڤَه بْناڤ بْكَه"
 msgid "Columns"
 msgstr "ستوون"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "تِكْلي"
@@ -706,6 +720,7 @@ msgstr "ستاندارد بْپێی دۆخا ئامێر"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "هینا لیستَیَكِه تَه یا لێدانێ تۇنَه نَه. ژْه بو یَكِه چِبْكي، ژْه رووپَلا لاڤْژان لاڤْژ لێ زِدَه بْكَه."
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "ئیمپۆرت/ئێكسپۆرت"
 msgid "Translator"
 msgstr "وَرگَرڤان"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "دَنگ نْزْم بْكَه"
 msgid "Increase chord font size"
 msgstr "قَبارَیا تیپِن كوردان زێدَه بْكَه"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "آگاهیدانك"
@@ -755,6 +772,7 @@ msgstr "رِزشِوَه: ستاندارد"
 msgid "{cents_text} cents"
 msgstr "{cents_text} سِنت"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "لیستَیا لێدانێ یا نوو"
 msgid "Decrease chord font size"
 msgstr "قَبارَیا تیپِن كوردان كێم بْكَه"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "آگهیێن بِتْر"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "رەنگێ پاشا"
@@ -773,11 +795,13 @@ msgstr "رەنگێ پاشا"
 msgid "Colour"
 msgstr "ڕەنگ"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "كَي، إيمزَیا دَمِه أوو تَمپو دْه لْستَیا لاڤْژان دَه خۇیا بْكَه"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "توونَر"
@@ -785,6 +809,10 @@ msgstr "توونَر"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "بْژارَه: {fav_added} زِدَه كْر، {fav_skipped} دَرْباس كْر"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "رووپَلا لاڤْژِه"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "قَبارَیا تیپِن كوردان"
 msgid "Search albums"
 msgstr "لْه آلبومان بْگَرَه"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "آپپ"
@@ -819,6 +848,10 @@ msgstr "آپپ"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "آموورَكَه پِشكِشكْرْنِه هْلبْژِرَه"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "هَموو لیستَیێن تَه یێن لێدانێ، بْژارەیێن تَه أوو أیاركْرِنێن تَه وەك دوسیەیەكِه دانەیێن Worship Leader داخَه كۇ دْكارِه لْه آموورَكَه دْن وَرَه ئیمپۆرت كْرْن."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "دَست پِه كْرْن..."
 msgid "Presentation chord colour"
 msgstr "رَنگا كوردان ل پِشكِشكْرْنێ"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "هَموو كومان أوو بْژارَیێن خوَه وەك دوسیَه‌یِهك داخَه كۇ لْ ئامێرَكِه دی دْشێت ئیمپۆرت بْبِت."
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "سَرناڤ"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "هَموو لیستَیێن خوَه یێن لێدانێ أوو بْژارَیێن خوَه وەك دوسیَه‌یِهك داخَه كۇ لْ ئامێرَكِه دی دْشێت ئیمپۆرت بْبِت."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "هاتْیَه ڕێکخستْن ژْه آلْیِه"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "كاپو"
@@ -890,6 +916,7 @@ msgstr "كوم"
 msgid "Include Chords?"
 msgstr "كوردان لِه زِدَه بْكي؟"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "آگاهیدانكا لاڤْژِه"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "لاڤْژ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "لەزا سكرۆللینگا ب خودبەر"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "بەری نیقارێ"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "لیستَیا لێدانێ ژِبْبَه؟"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "سَروَختكْرْنا آگاهیدانكِه بْه سَر نَكَت، ژْه كَرَما خوَه پَیوَندْییا خوَه یا اْنتَرنَتِه كَنْترول بْكَه"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "دوسیەیەكِه دانەیێن Worship Leader ئیمپۆرت بْكَه یان ژی بْكیشینَه أوو بَردَه. لیستَیێن لێدانێ أوو بْژارەیێن هَیی دْمینِن؛ لیستَیێن لێدانێ یێن بْ هَمان ID رَه، گَر كوپْیا ئیمپۆرتكرْی نووتر بِه، تێنِه سَروَختكْرْن."
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "مَه‌زناهییا تیپان كێم بْكَه"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "ریكوردِن بێ پەیڤ"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "كومِه ژْه نوو ڤَه بْناڤ بْكَه"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "چارجوڤەيێن كوردان خۇيا بكَه"
 
@@ -1026,6 +1061,7 @@ msgstr "خَلَتَكَه دْه داخْستْنا أڤ دوسیَه دَه ه
 msgid "Top languages in your area"
 msgstr "زْمانێن هَرِه باو ل دَڤَهرا تَه"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "نْها تۇ لاڤْژ دْه پْرتووكِه دَه تۇنَه نَه. ژْه كَرَما خوَه لاڤْژَكِه ژْه لیستَیِه بْكیشینَه ڤِه دَڤَرِه دا كۇ لِه زِدَه بْكي."
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
 
@@ -1081,11 +1118,8 @@ msgstr "لاڤْژَكِه ژْه رِڤَبَرا پَرَستْنِه"
 msgid "No limit"
 msgstr "بێ سنۆر"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "دوسیَه‌یِهك ئیمپۆرت بْكَه یان بْكیشینَه أوو بَرْدَه. كومان أوو بْژارَیێن هَیِه دْمێنِن؛ كومانێن هَمان ئایدی، گَر كوپیا ئیمپۆرت‌كْری نووژَنتر بْبِت، سَروَخت دْبْن."
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "كوردان ب نۆتاسیۆنا ئەلمانی/ڕووسی (H ل جهێ B)؟"
 
@@ -1100,6 +1134,7 @@ msgstr "آگاهیدانك هَر 7 رۆژان ژْه خوَه سَروَخت د
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "ڤیدیو"
 
@@ -1133,6 +1168,7 @@ msgstr "تۇ بْه راستي دْخوازي أڤ كوم ژِبْبي؟"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "ریكوردِن لاڤژِه"
 
@@ -1168,6 +1204,7 @@ msgstr "أماْلا تَه"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "دانە نایِه ئیمپۆرت كْرْن - كَنْترول بْكَه كۇ دوسیَه ئێكسپۆرتەكا راست هَ"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "لیستَیا لاڤْژان"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "ٲوپَنسونگ"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "ڤَه‌بیژارکێن پِشكِشكْرْنێ"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "رۆناهیا وێنەیێ"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "یِن مْن بْژارتْنَه"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "أیاركْرْن"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "تۇ لاڤْژ نَهاتِیَه هْلبْژارتْن"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "هوورگيلي"
 msgid "Transpose by Semitones"
 msgstr "ڤَگۇهاستْنا بْه سَمیتونان"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "ریكورد"
@@ -1283,6 +1327,7 @@ msgstr "قَبارَیا تیپِن لاڤْژان"
 msgid "Download App"
 msgstr "آپپ داخَه"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "توونَرێ دَست پێ بْكَه"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "كروماتیك"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "لێدَر"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "چاڤكاني"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "كوردان"
@@ -1349,6 +1396,7 @@ msgstr "كوردان"
 msgid "This monitor"
 msgstr "أڤ أكران"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "لاڤْژان سَروَخت بْكَه"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "ستێر"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "ڤَبْژاركِن لِگَرینِه یِن بِتْر دْیار بْكَه"
 
@@ -1443,6 +1492,10 @@ msgstr "كوما زْندي پارڤَه بْكَه"
 msgid "Increase reference pitch"
 msgstr "دَنگێ رَفَرَنسێ زێدَه بْكَه"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "هَموو كومانێن تَه، بْژارەیێن تَه أوو أیاركْرِنێن تَه وەك دوسیەیەكِه دانەیێن Worship Leader داخَه كۇ دْكارِه لْه آموورَكَه دْن وَرَه ئیمپۆرت كْرْن."
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "بْگِرَه"
 msgid "Rating"
 msgstr "نْرخاندْن"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "دوسیەیەكِه دانەیێن Worship Leader ئیمپۆرت بْكَه یان ژی بْكیشینَه أوو بَردَه. كومان أوو بْژارەیێن هَیی دْمینِن؛ كومانێن بْ هَمان ID رَه، گَر كوپْیا ئیمپۆرتكرْی نووتر بِه، تێنِه سَروَختكْرْن."
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "آموورا مووزیكێ"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "ڤەرسیۆنا ئینجیلێ"
 
@@ -1503,6 +1562,10 @@ msgstr "لا"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "مێنیو"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "وَرگَرێن لْه رَخ هَڤ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

@@ -2,7 +2,6 @@ import { t } from '@lingui/core/macro';
 import {
     Alert,
     Button,
-    Checkbox,
     CircularProgress,
     FormControl,
     FormControlLabel,
@@ -10,13 +9,13 @@ import {
     InputLabel,
     MenuItem,
     Select,
+    Switch,
     ToggleButton,
     ToggleButtonGroup,
     Typography,
 } from '@mui/material';
 import * as Comlink from 'comlink';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { ImageButton } from '../component/basic';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
@@ -163,7 +162,6 @@ export interface PagePrintSongbookProps {
 
 export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     const { appLang } = useAppLang();
-    const navigate = useNavigate();
 
     const iframeRef = useRef<HTMLIFrameElement | null>(null);
     const viewerApiRef = useRef<Comlink.Remote<SongbookViewerApi> | null>(null);
@@ -299,7 +297,7 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
     };
 
     return (
-        <div className="print-songbook-page">
+        <div className="print-songbook-page settings-page" data-help-target="print-songbook">
             <TopBar
                 before={
                     <IconButton
@@ -319,156 +317,204 @@ export const PagePrintSongbook = ({ set_id }: PagePrintSongbookProps) => {
                 <ImageButton icon={Icon.Print} onClick={printSongbook} disabled={!viewerReady}>
                     {t`Print`}
                 </ImageButton>
-                <ImageButton icon={Icon.Set} onClick={() => navigate(`/set-view/${set_id}`)}>
-                    {t`Set`}
-                </ImageButton>
             </TopBar>
 
             <div className="print-songbook-layout">
                 <div className="print-songbook-settings">
-                    <div className="print-songbook-field">
-                        <span className="print-songbook-field-label">{t`Paper Size`}</span>
-                        <ToggleButtonGroup
-                            exclusive
-                            size="small"
-                            value={config.paperSize}
-                            onChange={(_e, value) => {
-                                if (value) updateConfig({ paperSize: value as PaperSize });
-                            }}
-                            aria-label={t`Paper Size`}
-                        >
-                            <ToggleButton value="a4">A4</ToggleButton>
-                            <ToggleButton value="a5">A5</ToggleButton>
-                        </ToggleButtonGroup>
+                    <div className="settings-content print-songbook-content">
+                        <section className="settings-section">
+                            <Typography component="h2" variant="subtitle1" className="settings-section-heading">
+                                <Icon.Tune className="settings-section-icon" />
+                                <span>{t`Layout`}</span>
+                            </Typography>
+                            <div className="settings-section-content">
+                                <div className="settings-field">
+                                    <span className="settings-field-label">{t`Paper Size`}</span>
+                                    <ToggleButtonGroup
+                                        exclusive
+                                        size="small"
+                                        value={config.paperSize}
+                                        onChange={(_e, value) => {
+                                            if (value) updateConfig({ paperSize: value as PaperSize });
+                                        }}
+                                        aria-label={t`Paper Size`}
+                                        className="settings-control"
+                                    >
+                                        <ToggleButton value="a4">A4</ToggleButton>
+                                        <ToggleButton value="a5">A5</ToggleButton>
+                                    </ToggleButtonGroup>
+                                </div>
+
+                                <StepperSetting
+                                    label={t`Font size`}
+                                    value={config.fontSize}
+                                    min={SONGBOOK_FONT_SIZE_MIN}
+                                    max={SONGBOOK_FONT_SIZE_MAX}
+                                    step={SONGBOOK_FONT_SIZE_STEP}
+                                    format={(value) => `${value}pt`}
+                                    decreaseLabel={t`Decrease font size`}
+                                    increaseLabel={t`Increase font size`}
+                                    onChange={(value) => updateConfig({ fontSize: value })}
+                                />
+
+                                <StepperSetting
+                                    label={t`Chord font size`}
+                                    value={config.chordFontSize}
+                                    min={SONGBOOK_CHORD_SIZE_MIN}
+                                    max={SONGBOOK_CHORD_SIZE_MAX}
+                                    step={SONGBOOK_CHORD_SIZE_STEP}
+                                    format={(value) => `${value}%`}
+                                    decreaseLabel={t`Decrease chord font size`}
+                                    increaseLabel={t`Increase chord font size`}
+                                    onChange={(value) => updateConfig({ chordFontSize: value })}
+                                />
+
+                                <div className="settings-field">
+                                    <span className="settings-field-label">{t`Columns`}</span>
+                                    <ToggleButtonGroup
+                                        exclusive
+                                        size="small"
+                                        value={String(config.columns)}
+                                        onChange={(_e, value) => {
+                                            if (value) updateConfig({ columns: parseInt(value, 10) as Columns });
+                                        }}
+                                        aria-label={t`Columns`}
+                                        className="settings-control"
+                                    >
+                                        <ToggleButton value="1">1</ToggleButton>
+                                        <ToggleButton value="2">2</ToggleButton>
+                                        <ToggleButton value="3">3</ToggleButton>
+                                        <ToggleButton value="4">4</ToggleButton>
+                                    </ToggleButtonGroup>
+                                </div>
+
+                                <div className="settings-field">
+                                    <FormControl fullWidth size="small">
+                                        <InputLabel id="songbook-language-label">{t`Language to use for text in the songbook`}</InputLabel>
+                                        <Select
+                                            labelId="songbook-language-label"
+                                            id="songbook-language"
+                                            value={config.songbookLanguage}
+                                            label={t`Language to use for text in the songbook`}
+                                            onChange={(e) => updateConfig({ songbookLanguage: e.target.value })}
+                                        >
+                                            {songbookLanguages.map((lang) => (
+                                                <MenuItem key={lang} value={lang}>
+                                                    {lang_name(lang)}
+                                                </MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
+                                </div>
+
+                                <div className="settings-field">
+                                    <FormControl fullWidth size="small">
+                                        <InputLabel id="songbook-sidebyside-label">{t`Add in song translations?`}</InputLabel>
+                                        <Select
+                                            labelId="songbook-sidebyside-label"
+                                            id="songbook-sidebyside"
+                                            value={config.songbookSideBySide}
+                                            label={t`Add in song translations?`}
+                                            onChange={(e) => updateConfig({ songbookSideBySide: e.target.value })}
+                                        >
+                                            <MenuItem value="">{t`None`}</MenuItem>
+                                            {sideBySideLanguages.map((lang) => (
+                                                <MenuItem key={lang} value={lang}>
+                                                    {lang_name(lang)}
+                                                </MenuItem>
+                                            ))}
+                                        </Select>
+                                    </FormControl>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="settings-section">
+                            <Typography component="h2" variant="subtitle1" className="settings-section-heading">
+                                <Icon.Set className="settings-section-icon" />
+                                <span>{t`Include`}</span>
+                            </Typography>
+                            <div className="settings-section-content">
+                                <div className="settings-list print-songbook-checkboxes">
+                                    <BoolSetting label={t`Include Chords?`} checked={config.wantChords} onChange={(v) => updateConfig({ wantChords: v })} />
+                                    <BoolSetting
+                                        label={t`Include Front Page`}
+                                        checked={config.includeFrontPage}
+                                        onChange={(v) => updateConfig({ includeFrontPage: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Capo and Key`}
+                                        checked={config.includeCapo}
+                                        onChange={(v) => updateConfig({ includeCapo: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Translation Source Title`}
+                                        checked={config.includeTranslationSource}
+                                        onChange={(v) => updateConfig({ includeTranslationSource: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Song Sources and Numbers`}
+                                        checked={config.includeSources}
+                                        onChange={(v) => updateConfig({ includeSources: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Index of Translation Source Songs`}
+                                        checked={config.includeTranslationSourceIndex}
+                                        onChange={(v) => updateConfig({ includeTranslationSourceIndex: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Index of Song Keys`}
+                                        checked={config.includeKeyIndex}
+                                        onChange={(v) => updateConfig({ includeKeyIndex: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Albums`}
+                                        checked={config.includeAlbums}
+                                        onChange={(v) => updateConfig({ includeAlbums: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Scripture References`}
+                                        checked={config.includeSrefs}
+                                        onChange={(v) => updateConfig({ includeSrefs: v })}
+                                    />
+                                    <BoolSetting
+                                        label={t`Include Authors`}
+                                        checked={config.includeAuthors}
+                                        onChange={(v) => updateConfig({ includeAuthors: v })}
+                                    />
+                                    <BoolSetting label={t`Include song IDs`} checked={config.includeId} onChange={(v) => updateConfig({ includeId: v })} />
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="settings-section">
+                            <Typography component="h2" variant="subtitle1" className="settings-section-heading">
+                                <Icon.Print className="settings-section-icon" />
+                                <span>{t`Print`}</span>
+                            </Typography>
+                            <div className="settings-section-content">
+                                <Button
+                                    variant="contained"
+                                    color="primary"
+                                    fullWidth
+                                    startIcon={<Icon.Print />}
+                                    onClick={printSongbook}
+                                    disabled={!viewerReady}
+                                >
+                                    {t`Print`}
+                                </Button>
+                                <Button
+                                    variant="outlined"
+                                    color="primary"
+                                    fullWidth
+                                    startIcon={<Icon.ReloadSong />}
+                                    onClick={() => setConfig(defaultConfig(appLang || 'en'))}
+                                >
+                                    {t`Reset to defaults`}
+                                </Button>
+                            </div>
+                        </section>
                     </div>
-
-                    <StepperSetting
-                        label={t`Font size`}
-                        value={config.fontSize}
-                        min={SONGBOOK_FONT_SIZE_MIN}
-                        max={SONGBOOK_FONT_SIZE_MAX}
-                        step={SONGBOOK_FONT_SIZE_STEP}
-                        format={(value) => `${value}pt`}
-                        decreaseLabel={t`Decrease font size`}
-                        increaseLabel={t`Increase font size`}
-                        onChange={(value) => updateConfig({ fontSize: value })}
-                    />
-
-                    <StepperSetting
-                        label={t`Chord font size`}
-                        value={config.chordFontSize}
-                        min={SONGBOOK_CHORD_SIZE_MIN}
-                        max={SONGBOOK_CHORD_SIZE_MAX}
-                        step={SONGBOOK_CHORD_SIZE_STEP}
-                        format={(value) => `${value}%`}
-                        decreaseLabel={t`Decrease chord font size`}
-                        increaseLabel={t`Increase chord font size`}
-                        onChange={(value) => updateConfig({ chordFontSize: value })}
-                    />
-
-                    <div className="print-songbook-field">
-                        <span className="print-songbook-field-label">{t`Columns`}</span>
-                        <ToggleButtonGroup
-                            exclusive
-                            size="small"
-                            value={String(config.columns)}
-                            onChange={(_e, value) => {
-                                if (value) updateConfig({ columns: parseInt(value, 10) as Columns });
-                            }}
-                            aria-label={t`Columns`}
-                        >
-                            <ToggleButton value="1">1</ToggleButton>
-                            <ToggleButton value="2">2</ToggleButton>
-                            <ToggleButton value="3">3</ToggleButton>
-                            <ToggleButton value="4">4</ToggleButton>
-                        </ToggleButtonGroup>
-                    </div>
-
-                    <div className="print-songbook-field">
-                        <FormControl fullWidth size="small">
-                            <InputLabel id="songbook-language-label">{t`Language to use for text in the songbook`}</InputLabel>
-                            <Select
-                                labelId="songbook-language-label"
-                                id="songbook-language"
-                                value={config.songbookLanguage}
-                                label={t`Language to use for text in the songbook`}
-                                onChange={(e) => updateConfig({ songbookLanguage: e.target.value })}
-                            >
-                                {songbookLanguages.map((lang) => (
-                                    <MenuItem key={lang} value={lang}>
-                                        {lang_name(lang)}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                        </FormControl>
-                    </div>
-
-                    <div className="print-songbook-field">
-                        <FormControl fullWidth size="small">
-                            <InputLabel id="songbook-sidebyside-label">{t`Add in song translations?`}</InputLabel>
-                            <Select
-                                labelId="songbook-sidebyside-label"
-                                id="songbook-sidebyside"
-                                value={config.songbookSideBySide}
-                                label={t`Add in song translations?`}
-                                onChange={(e) => updateConfig({ songbookSideBySide: e.target.value })}
-                            >
-                                <MenuItem value="">{t`None`}</MenuItem>
-                                {sideBySideLanguages.map((lang) => (
-                                    <MenuItem key={lang} value={lang}>
-                                        {lang_name(lang)}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                        </FormControl>
-                    </div>
-
-                    <div className="print-songbook-checkboxes">
-                        <BoolSetting label={t`Include Chords?`} checked={config.wantChords} onChange={(v) => updateConfig({ wantChords: v })} />
-                        <BoolSetting label={t`Include Front Page`} checked={config.includeFrontPage} onChange={(v) => updateConfig({ includeFrontPage: v })} />
-                        <BoolSetting label={t`Include Capo and Key`} checked={config.includeCapo} onChange={(v) => updateConfig({ includeCapo: v })} />
-                        <BoolSetting
-                            label={t`Include Translation Source Title`}
-                            checked={config.includeTranslationSource}
-                            onChange={(v) => updateConfig({ includeTranslationSource: v })}
-                        />
-                        <BoolSetting
-                            label={t`Include Song Sources and Numbers`}
-                            checked={config.includeSources}
-                            onChange={(v) => updateConfig({ includeSources: v })}
-                        />
-                        <BoolSetting
-                            label={t`Include Index of Translation Source Songs`}
-                            checked={config.includeTranslationSourceIndex}
-                            onChange={(v) => updateConfig({ includeTranslationSourceIndex: v })}
-                        />
-                        <BoolSetting
-                            label={t`Include Index of Song Keys`}
-                            checked={config.includeKeyIndex}
-                            onChange={(v) => updateConfig({ includeKeyIndex: v })}
-                        />
-                        <BoolSetting label={t`Include Albums`} checked={config.includeAlbums} onChange={(v) => updateConfig({ includeAlbums: v })} />
-                        <BoolSetting
-                            label={t`Include Scripture References`}
-                            checked={config.includeSrefs}
-                            onChange={(v) => updateConfig({ includeSrefs: v })}
-                        />
-                        <BoolSetting label={t`Include Authors`} checked={config.includeAuthors} onChange={(v) => updateConfig({ includeAuthors: v })} />
-                        <BoolSetting label={t`Include song IDs`} checked={config.includeId} onChange={(v) => updateConfig({ includeId: v })} />
-                    </div>
-
-                    <Button variant="contained" color="primary" fullWidth startIcon={<Icon.Print />} onClick={printSongbook} disabled={!viewerReady}>
-                        {t`Print`}
-                    </Button>
-                    <Button
-                        variant="outlined"
-                        color="primary"
-                        fullWidth
-                        startIcon={<Icon.ReloadSong />}
-                        onClick={() => setConfig(defaultConfig(appLang || 'en'))}
-                    >
-                        {t`Reset to defaults`}
-                    </Button>
                 </div>
 
                 <div className="print-songbook-viewer-column">
@@ -539,9 +585,9 @@ interface StepperSettingProps {
 }
 
 const StepperSetting = ({ label, value, min, max, step, format, decreaseLabel, increaseLabel, onChange }: StepperSettingProps) => (
-    <div className="print-songbook-field">
-        <span className="print-songbook-field-label">{label}</span>
-        <div className="print-songbook-stepper">
+    <div className="settings-field">
+        <span className="settings-field-label">{label}</span>
+        <div className="settings-control print-songbook-stepper">
             <IconButton onClick={() => onChange(Math.max(min, value - step))} title={decreaseLabel} aria-label={decreaseLabel} disabled={value <= min}>
                 <Icon.Remove />
             </IconButton>
@@ -557,5 +603,12 @@ const StepperSetting = ({ label, value, min, max, step, format, decreaseLabel, i
 
 // Simple boolean toggle for the include-* options
 const BoolSetting = ({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) => (
-    <FormControlLabel label={label} control={<Checkbox size="small" checked={checked} onChange={(e) => onChange(e.target.checked)} />} />
+    <div className="settings-row">
+        <FormControlLabel
+            className="settings-label"
+            label={label}
+            labelPlacement="start"
+            control={<Switch checked={checked} onChange={(e) => onChange(e.target.checked)} />}
+        />
+    </div>
 );

@@ -34,6 +34,9 @@
 }
 
 .bible-version-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
     font-family: var(--app-font-display);
     font-size: 0.875rem;
     font-weight: 520;

@@ -35,6 +35,7 @@ msgstr "Rescan for wireless screens"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "Sheet Music"
 
@@ -81,10 +82,6 @@ msgstr "Could not change the language - perhaps you are not connected to the int
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "Offline: Download language packs for offline usage"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "Do side-by-side display of translated songs"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "Time Signature"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "Set List"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Show chord fingering for guitar?"
 
@@ -161,6 +160,7 @@ msgstr "Retry"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -201,6 +201,7 @@ msgstr "In tune"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "Key"
@@ -238,6 +239,7 @@ msgstr "Increase font size"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "Something went wrong. Please try again, or reload the app if the problem
 msgid "Ti"
 msgstr "Ti"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "Text colour"
 msgid "Could not load image"
 msgstr "Could not load image"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Add to Set"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "Include Capo and Key"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "Auto-scroll"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "Link copied"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "Favourites Only"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "Index"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "Simplify chords"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "Lyrics and Chords"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "Present"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "Sort"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "Song Languages"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Show all chord fingerings at the top?"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "Language to use for text in the songbook"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "Playlists"
@@ -478,6 +485,7 @@ msgstr "Playlists"
 msgid "Zoom out"
 msgstr "Zoom out"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "View Options"
@@ -490,6 +498,7 @@ msgstr "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgid "Paper Size"
 msgstr "Paper Size"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Presentation"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "Music"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "Shuffle"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "Could not start the microphone. Please try again."
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "Add to playlist"
 
@@ -597,6 +608,7 @@ msgstr "Include Index of Song Keys"
 msgid "Image"
 msgstr "Image"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "Bridge"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "View options"
@@ -694,6 +707,7 @@ msgstr "Rename Playlist"
 msgid "Columns"
 msgstr "Columns"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Contact"
@@ -706,6 +720,7 @@ msgstr "Default on device mode"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "You don't have any playlists yet. Add songs from a song page to create one."
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "Import/Export"
 msgid "Translator"
 msgstr "Translator"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "Tune down"
 msgid "Increase chord font size"
 msgstr "Increase chord font size"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Database"
@@ -755,6 +772,7 @@ msgstr "Sort Order: Default"
 msgid "{cents_text} cents"
 msgstr "{cents_text} cents"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "New Playlist"
 msgid "Decrease chord font size"
 msgstr "Decrease chord font size"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "More information"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Background colour"
@@ -773,11 +795,13 @@ msgstr "Background colour"
 msgid "Colour"
 msgstr "Colour"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "Show key, time signature and tempo in song list"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "Tuner"
@@ -785,6 +809,10 @@ msgstr "Tuner"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favourites: {fav_added} added, {fav_skipped} skipped"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "Song page"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "Chord font size"
 msgid "Search albums"
 msgstr "Search albums"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "App"
@@ -819,6 +848,10 @@ msgstr "App"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Choose presentation device"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "Initializing..."
 msgid "Presentation chord colour"
 msgstr "Presentation chord colour"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "Download all your sets and favourites as a file which can be imported on another device."
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Title"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "Download all your playlists and favourites as a file which can be imported on another device."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "Arranged By"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "Capo"
@@ -890,6 +916,7 @@ msgstr "Set"
 msgid "Include Chords?"
 msgstr "Include Chords?"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Song Database"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "Song"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Auto-scroll speed"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "Pre-chorus"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "Delete Playlist?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Database update failed, please check your internet connection"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "Decrease font size"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "Instrumental Recordings"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "Rename Set"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Show chord boxes"
 
@@ -1026,6 +1061,7 @@ msgstr "There was an error downloading this file"
 msgid "Top languages in your area"
 msgstr "Top languages in your area"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "No songs currently in book. Please drag a song from the list into this area to add."
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Chords in Solfège (do re mi)?"
 
@@ -1081,11 +1118,8 @@ msgstr "A song from Worship Leader"
 msgid "No limit"
 msgstr "No limit"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Chords in German/Russian notation (H instead of B)?"
 
@@ -1100,6 +1134,7 @@ msgstr "The database automatically updates every 7 days when you open the app. T
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "Videos"
 
@@ -1133,6 +1168,7 @@ msgstr "Do you really want to delete this set?"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "Song Recordings"
 
@@ -1168,6 +1204,7 @@ msgstr "Your Email Address"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "Could not import data - check that the file is a valid export"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "Song list"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "Presentation Options"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "Image brightness"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "My Favourite"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "Settings"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "No song selected"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "Details"
 msgid "Transpose by Semitones"
 msgstr "Transpose by Semitones"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Recordings"
@@ -1283,6 +1327,7 @@ msgstr "Song font size"
 msgid "Download App"
 msgstr "Download App"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Start tuner"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "Chromatic"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "Player"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "Source"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "Chords"
@@ -1349,6 +1396,7 @@ msgstr "Chords"
 msgid "This monitor"
 msgstr "This monitor"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "Update Songs"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "Stars"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "Show more search options"
 
@@ -1443,6 +1492,10 @@ msgstr "Share Live Set"
 msgid "Increase reference pitch"
 msgstr "Increase reference pitch"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "Close"
 msgid "Rating"
 msgstr "Rating"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "Instrument"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "Bible version"
 
@@ -1503,6 +1562,10 @@ msgstr "La"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "Menu"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "Side-by-side translations"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

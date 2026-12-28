@@ -11,6 +11,7 @@ export type AbcRenderRequest = {
 export type AbcRenderResult = {
     audio: Float32Array[];
     svg: string;
+    bar_starts: number[];
 };
 
 // Type definitions for abc2svg (library doesn't provide proper types)
@@ -49,6 +50,7 @@ export class AbcRenderer {
     abc_render(details: AbcRenderRequest): AbcRenderResult {
         const start = Date.now();
         let svg_buffer = '';
+        const bar_starts: number[] = [];
         const abc_svg = new (abc2svg.Abc as unknown as Abc2SvgConstructor)({
             errmsg(...args: unknown[]) {
                 console.log(args);
@@ -59,6 +61,10 @@ export class AbcRenderer {
             },
             get_abcmodel: this.abc_audio.add,
             anno_stop(type: string, start: number, stop: number, x: number, y: number, w: number, h: number) {
+                if (type === 'bar') {
+                    bar_starts.push(start);
+                    return;
+                }
                 if (!abc_print_types[type]) return;
 
                 // create a rectangle
@@ -97,6 +103,7 @@ export class AbcRenderer {
             // .clear returns the sequence of notes to play
             audio: this.abc_audio.clear(),
             svg: svg_buffer,
+            bar_starts,
         };
     }
 

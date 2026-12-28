@@ -343,6 +343,55 @@ describe('song-list extended', () => {
             expect(screen.queryByTestId('add-to-set')).toBeNull();
         });
 
+        it('opens add-to-set on a touch long press and suppresses the following click', async () => {
+            const wrapper_click = vi.fn();
+            render(
+                <MemoryRouter>
+                    <div onClick={wrapper_click}>
+                        <SongListLink song={createSong()} />
+                    </div>
+                </MemoryRouter>,
+            );
+            const link = document.querySelector('.song-list-item a')!;
+            const start_event = new Event('touchstart', { bubbles: true, cancelable: true });
+            Object.defineProperty(start_event, 'touches', { value: [{ clientX: 100, clientY: 100 }] });
+            act(() => {
+                link.dispatchEvent(start_event);
+            });
+            expect(await screen.findByTestId('add-to-set')).toBeInTheDocument();
+            const end_event = new Event('touchend', { bubbles: true, cancelable: true });
+            Object.defineProperty(end_event, 'changedTouches', { value: [{ clientX: 100, clientY: 100 }] });
+            act(() => {
+                link.dispatchEvent(end_event);
+            });
+            fireEvent.click(link);
+            expect(wrapper_click).not.toHaveBeenCalled();
+        });
+
+        it('cancels a long press when the finger moves', async () => {
+            vi.useFakeTimers();
+            try {
+                renderWithRouter(<SongListLink song={createSong()} />);
+                const link = document.querySelector('.song-list-item a')!;
+                const start_event = new Event('touchstart', { bubbles: true, cancelable: true });
+                Object.defineProperty(start_event, 'touches', { value: [{ clientX: 100, clientY: 100 }] });
+                act(() => {
+                    link.dispatchEvent(start_event);
+                });
+                const move_event = new Event('touchmove', { bubbles: true, cancelable: true });
+                Object.defineProperty(move_event, 'touches', { value: [{ clientX: 140, clientY: 105 }] });
+                act(() => {
+                    link.dispatchEvent(move_event);
+                });
+                act(() => {
+                    vi.advanceTimersByTime(600);
+                });
+                expect(screen.queryByTestId('add-to-set')).toBeNull();
+            } finally {
+                vi.useRealTimers();
+            }
+        });
+
         it('does not open add-to-set when noAddToSet is set', () => {
             renderWithRouter(<SongListLink song={createSong()} noAddToSet />);
             fireEvent.contextMenu(document.querySelector('.song-list-item a')!);

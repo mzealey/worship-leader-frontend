@@ -35,6 +35,7 @@ msgstr "Tadiavo indray ny efijery tsy misy tariby"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "Partitura"
 
@@ -81,10 +82,6 @@ msgstr "Tsy afaka nosoloina ny fiteny - angamba tsy tafiditra amin'ny internet i
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "Tsy an-tserasera: Ampidino ny fonosana fiteny mba hampiasaina tsy an-tserasera"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "Aseho mifanila ny hira nadika"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "Famaritana metatra"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "Lisitry ny andiany"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Aseho ve ny fomba filalaovana akora amin'ny gitara?"
 
@@ -161,6 +160,7 @@ msgstr "Andramo indray"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -201,6 +201,7 @@ msgstr "Mifanaraka amin'ny feo"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "Tonony"
@@ -238,6 +239,7 @@ msgstr "Ampio ny haben'ny soratra"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "Nisy tsy nety. Andramo indray azafady, na avereno ny app raha mbola misy
 msgid "Ti"
 msgstr "Ti"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "Lokon'ny lahatsoratra"
 msgid "Could not load image"
 msgstr "Tsy afaka nampiditra ny sary"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Ampiana amin'ny andiany"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "Ampidiro ao ny Capo sy ny tonony"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "Fihodin' ny tenany"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "Nadika ny rohy"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "Ny ankafizina ihany"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "Lisitra"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "Hanatsotra ny akora"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "Ampidiro na tarito ary ario eto ny rakitra. Tsy hamafana ny lisitra hira sy ny ankafizina efa misy; havaozina ireo lisitra mitovy ID raha vaovao kokoa ny kopia nafindrana."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "Tononkira sy akora"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "Asehoy"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "Mandahatra"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "Fitenin'ny hira"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Aseho eo ambony ve ny akora rehetra?"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "Fiteny ampiasaina amin'ny soratra ao amin'ny boky fihirana"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "Lisitra hira"
@@ -478,6 +485,7 @@ msgstr "Lisitra hira"
 msgid "Zoom out"
 msgstr "Ahena ny zoom"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Safidin'ny jerena"
@@ -490,6 +498,7 @@ msgstr "Lisitra hira: {added} nampiana, {updated} nohavaozina, {skipped} nodinga
 msgid "Paper Size"
 msgstr "Haben'ny taratasy"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Fampisehoana"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "Mozika"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "Fifangaroana kisendrasendra"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "Tsy afaka nanomboka ny mikrô. Andramo indray azafady."
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "Ampiana amin'ny lisitra hira"
 
@@ -597,6 +608,7 @@ msgstr "Ampidiro ao ny lisitry ny tonon'ny hira"
 msgid "Image"
 msgstr "Sary"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "Tetezana"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "Safidin'ny jerena"
@@ -694,6 +707,7 @@ msgstr "Ovay anarana ny lisitra hira"
 msgid "Columns"
 msgstr "Tsanganana"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Fifandraisana"
@@ -706,6 +720,7 @@ msgstr "Mahazatra araka ny fitaovana"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Mbola tsy manana lisitra hira ianao. Ampio hira avy amin'ny pejin'ny hira hamoronana iray."
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "Fampidirana/Famoahana"
 msgid "Translator"
 msgstr "Mpandika"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "Ampidino"
 msgid "Increase chord font size"
 msgstr "Ampio ny haben'ny soratr'akora"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Angona"
@@ -755,6 +772,7 @@ msgstr "Fandaharam-pahazoana: mahazatra"
 msgid "{cents_text} cents"
 msgstr "{cents_text} cents"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "Lisitra hira vaovao"
 msgid "Decrease chord font size"
 msgstr "Ahena ny haben'ny soratr'akora"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "Fampahalalana bebe kokoa"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Lokon'ny ambadika"
@@ -773,11 +795,13 @@ msgstr "Lokon'ny ambadika"
 msgid "Colour"
 msgstr "Loko"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "Aseho ny tonony, ny famaritana metatra ary ny tempo ao amin'ny lisitry ny hira"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "Mpandrefy feo"
@@ -785,6 +809,10 @@ msgstr "Mpandrefy feo"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ankafizina: {fav_added} nampiana, {fav_skipped} nodinganina"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "Pejin'ny hira"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "Haben'ny soratr'akora"
 msgid "Search albums"
 msgstr "Hikaroka rakitsary"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "App"
@@ -819,6 +848,10 @@ msgstr "App"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Safidio ny fitaovana hanaovana ny fampisehoana"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Ampidino ny lisitra hiranao rehetra, ny ankafizinao ary ny fandrindranao ho rakitra angona Worship Leader izay azo ampidirina amin'ny fitaovana hafa."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "Manomboka..."
 msgid "Presentation chord colour"
 msgstr "Lokon'ny akora amin'ny fampisehoana"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "Ampidino ho rakitra ny andiany sy ankafizina rehetra mba hampidirina amin'ny fitaovana hafa."
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Lohateny"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "Ampidino ho rakitra ny lisitra hira sy ankafizina rehetra mba hampidirina amin'ny fitaovana hafa."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "Nandrafitra"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "Capo"
@@ -890,6 +916,7 @@ msgstr "Andiany"
 msgid "Include Chords?"
 msgstr "Ampidiro ao ny akora?"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Angona hira"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "Hira"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Hafainganan'ny fihodinana ho azy"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "Alohan'ny fihirana"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "Hamafana ny lisitra hira?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Tsy nahomby ny fanavaozana ny angona, azafady jereo ny fifandraisana amin'ny internet"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Ampidiro na tarito ary ario ny rakitra angona Worship Leader. Tehirizina ny lisitra hira sy ny ankafizina efa misy; havaozina ny lisitra hira mitovy ID raha vaovao kokoa ny kopia nampidirina."
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "Ahena ny haben'ny soratra"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "Fandraketana instrumentaly"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "Ovay anarana ny andiany"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Asehoy ny boaty akora"
 
@@ -1026,6 +1061,7 @@ msgstr "Nisy fahadisoana tamin'ny fampidinana io rakitra io"
 msgid "Top languages in your area"
 msgstr "Fiteny be mpampiasa indrindra ao amin'ny faritra misy anao"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Tsy misy hira ao amin'ny boky amin'izao. Azafady tarito avy amin'ny lisitra ary ario eto ity faritra ity hanampiana azy."
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akora amin'ny Solfège (do re mi)?"
 
@@ -1081,11 +1118,8 @@ msgstr "Hira avy ao amin'ny Mpitarika Fiderana"
 msgid "No limit"
 msgstr "Tsy misy fetra"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "Ampidiro na tarito ary ario eto ny rakitra. Tsy hamafana ny andiany sy ankafizina efa misy; havaozina ireo andiany mitovy ID raha vaovao kokoa ny kopia nafindrana."
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Akora amin'ny fanoratana alemana/rosiana (H fa tsy B)?"
 
@@ -1100,6 +1134,7 @@ msgstr "Havaozina ho azy isaky ny 7 andro ny angona rehefa manokatra ny app iana
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "Horonantsary"
 
@@ -1133,6 +1168,7 @@ msgstr "Tena te-hamafa ity andiany ity ve ianao?"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "Fandraketana hira"
 
@@ -1168,6 +1204,7 @@ msgstr "Adiresy mailakao"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "Tsy afaka nampiditra angona - jereo raha rakitra fanondranana ara-dalàna ilay rakitra"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "Lisitry ny hira"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "Safidin'ny fampisehoana"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "Fanazavana ny sary"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "Ankafiziko"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "Fandrindrana"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "Tsy misy hira voafidy"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "Antsipiriany"
 msgid "Transpose by Semitones"
 msgstr "Ovay amin'ny semitone"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Fandraketana"
@@ -1283,6 +1327,7 @@ msgstr "Haben'ny soratry ny hira"
 msgid "Download App"
 msgstr "Ampidino ny app"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Atombohy ny mpandrefy feo"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "Kromatika"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "Mpilalao"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "Loharano"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "Akora"
@@ -1349,6 +1396,7 @@ msgstr "Akora"
 msgid "This monitor"
 msgstr "Ity efijery ity"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "Havaozina ny hira"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "Kintana"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "Aseho ny safidy fikarohana bebe kokoa"
 
@@ -1443,6 +1492,10 @@ msgstr "Zarao ny andiany mivantana"
 msgid "Increase reference pitch"
 msgstr "Ampio ny feo fanondro"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Ampidino ny andianao rehetra, ny ankafizinao ary ny fandrindranao ho rakitra angona Worship Leader izay azo ampidirina amin'ny fitaovana hafa."
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "Akatona"
 msgid "Rating"
 msgstr "Naoty"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Ampidiro na tarito ary ario ny rakitra angona Worship Leader. Tehirizina ny andiany sy ny ankafizina efa misy; havaozina ny andiany mitovy ID raha vaovao kokoa ny kopia nampidirina."
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "Zavamaneno"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "Dikan-tenin'ny Baiboly"
 
@@ -1503,6 +1562,10 @@ msgstr "La"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "Menu"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "Fandikana mifanindran-dàlana"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

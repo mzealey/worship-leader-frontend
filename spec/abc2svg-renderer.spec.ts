@@ -33,13 +33,16 @@ L:1/4
 K:G
 "G"GABc|"D"def2|`;
 
-        it('returns an object with svg and audio properties', () => {
+        it('returns an object with svg, audio and bar_starts properties', () => {
             const result = renderer.abc_render({ abc: SIMPLE_ABC, width: 800 });
 
             expect(result).toHaveProperty('svg');
             expect(result).toHaveProperty('audio');
+            expect(result).toHaveProperty('bar_starts');
             expect(typeof result.svg).toBe('string');
             expect(Array.isArray(result.audio)).toBe(true);
+            expect(Array.isArray(result.bar_starts)).toBe(true);
+            expect(result.bar_starts.length).toBeGreaterThan(0);
         });
 
         it('generates SVG output containing svg elements', () => {

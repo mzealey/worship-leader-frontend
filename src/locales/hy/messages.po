@@ -35,6 +35,7 @@ msgstr "Կրկին որոնել անլար էկրանները"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "Նոտագրություն"
 
@@ -81,10 +82,6 @@ msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետ
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթներն անցանց օգտագործման համար"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "Ցուցադրել թարգմանված երգերը կողք-կողքի"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "Չափի նշան"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "Իմ ցանկերը"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Ցույց տա՞լ ակորդների մատների դիրքը կիթառի համար։"
 
@@ -161,6 +160,7 @@ msgstr "Կրկին փորձել"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "YouTube"
 
@@ -201,6 +201,7 @@ msgstr "Կարգավորված է"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "Տոնայնություն"
@@ -238,6 +239,7 @@ msgstr "Մեծացնել տառաչափը"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "Ինչ-որ բան սխալ գնաց։ Խնդրում ենք փորձե�
 msgid "Ti"
 msgstr "Սի"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "Տեքստի գույնը"
 msgid "Could not load image"
 msgstr "Չհաջողվեց նկարը բեռնել"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Ավելացնել ցանկում"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "Ներառել կապոդաստրը և տոնայնությունը"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "Ինքնաշարժ ոլորում"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "Հղումը պատճենվեց"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "Միայն ընտրյալները"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "Ցանկ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "Պարզեցնել ակորդները"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "Ներմուծեք ֆայլ կամ քաշեք և գցեք այն։ Առկա նվագարկման ցանկերը և ընտրյալները պահպանվում են. միևնույն ID-ով նվագարկման ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "Բառեր և ակորդներ"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "Ցուցադրել"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "Դասավորել"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "Երգերի լեզուները"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Ցույց տա՞լ բոլոր ակորդների մատների դիրքերը վերևում։"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "Երգարանի տեքստի լեզուն"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "Նվագարկման ցանկեր"
@@ -478,6 +485,7 @@ msgstr "Նվագարկման ցանկեր"
 msgid "Zoom out"
 msgstr "Փոքրացնել"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Դիտման ընտրանքներ"
@@ -490,6 +498,7 @@ msgstr "Նվագարկման ցանկեր՝ {added} ավելացված, {updated
 msgid "Paper Size"
 msgstr "Թղթի չափը"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Ներկայացում"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "Երաժշտություն"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "Պատահական"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "Չհաջողվեց միացնել միկրոֆոնը։ Խնդրում ենք փորձել կրկին։"
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "Ավելացնել նվագարկման ցանկում"
 
@@ -597,6 +608,7 @@ msgstr "Ներառել երգերի տոնայնությունների ցանկ�
 msgid "Image"
 msgstr "Նկար"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "Կամուրջ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "Դիտման ընտրանքներ"
@@ -694,6 +707,7 @@ msgstr "Վերանվանել նվագարկման ցանկը"
 msgid "Columns"
 msgstr "Սյունակներ"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Կապ"
@@ -706,6 +720,7 @@ msgstr "Լռելյայն՝ ըստ սարքի ռեժիմի"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Դուք դեռ նվագարկման ցանկեր չունեք։ Ստեղծելու համար ավելացրեք երգեր երգի էջից։"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "Ներմուծում/Արտահանում"
 msgid "Translator"
 msgstr "Թարգմանիչ"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "Իջեցնել տոնը"
 msgid "Increase chord font size"
 msgstr "Մեծացնել ակորդների տառաչափը"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Տվյալների բազա"
@@ -755,6 +772,7 @@ msgstr "Դասավորություն՝ լռելյայն"
 msgid "{cents_text} cents"
 msgstr "{cents_text} ցենտ"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "Նոր նվագարկման ցանկ"
 msgid "Decrease chord font size"
 msgstr "Փոքրացնել ակորդների տառաչափը"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "Ավելի շատ տեղեկություններ"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Ֆոնի գույնը"
@@ -773,11 +795,13 @@ msgstr "Ֆոնի գույնը"
 msgid "Colour"
 msgstr "Գույն"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և տեմպն երգերի ցանկում"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "Լարիչ"
@@ -785,6 +809,10 @@ msgstr "Լարիչ"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ընտրյալներ՝ {fav_added} ավելացված, {fav_skipped} բաց թողնված"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "Երգի էջ"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "Ակորդների տառաչափ"
 msgid "Search albums"
 msgstr "Որոնել ալբոմներ"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "Հավելված"
@@ -819,6 +848,10 @@ msgstr "Հավելված"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Ընտրել ցուցադրման սարքը"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Ներբեռնեք ձեր բոլոր նվագարկման ցանկերը, ընտրյալներն ու կարգավորումները որպես Worship Leader տվյալների ֆայլ, որը կարող է ներմուծվել այլ սարքում։"
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "Նախնականացում..."
 msgid "Presentation chord colour"
 msgstr "Ակորդների գույնը ներկայացման մեջ"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "Ներբեռնեք ձեր բոլոր ցանկերն ու ընտրյալները որպես ֆայլ, որը կարող է ներմուծվել այլ սարքում։"
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Վերնագիր"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "Ներբեռնեք ձեր բոլոր նվագարկման ցանկերն ու ընտրյալները որպես ֆայլ, որը կարող է ներմուծվել այլ սարքում։"
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "Մշակել է"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "Կապոդաստր"
@@ -890,6 +916,7 @@ msgstr "Ցանկ"
 msgid "Include Chords?"
 msgstr "Ներառե՞լ ակորդները։"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Երգերի տվյալների բազա"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "Երգ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Ինքնաշարժ ոլորման արագություն"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "Նախակրկներգ"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "Ջնջե՞լ նվագարկման ցանկը։"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Տվյալների բազայի թարմացումը ձախողվեց, խնդրում ենք ստուգել ինտերնետ կապը"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Ներմուծեք Worship Leader տվյալների ֆայլ կամ քաշեք և գցեք այն։ Առկա նվագարկման ցանկերը և ընտրյալները պահպանվում են։ Նույն ID-ն ունեցող նվագարկման ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "Փոքրացնել տառաչափը"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "Գործիքային ձայնագրություններ"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "Վերանվանել ցանկը"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Ցուցադրել ակորդների շրջանակները"
 
@@ -1026,6 +1061,7 @@ msgstr "Ֆայլը ներբեռնելիս սխալ առաջացավ"
 msgid "Top languages in your area"
 msgstr "Ձեր տարածաշրջանի ամենատարածված լեզուները"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Ներկա պահին գրքում երգեր չկան։ Խնդրում ենք ցանկից երգը քաշել և գցել այս տարածք՝ այն ավելացնելու համար։"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 
@@ -1081,11 +1118,8 @@ msgstr "Երգ Worship Leader-ից"
 msgid "No limit"
 msgstr "Առանց սահմանի"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "Ներմուծեք ֆայլ կամ քաշեք և գցեք այն։ Առկա ցանկերը և ընտրյալները պահպանվում են։ Նույն ID ունեցող ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Ակորդները գերմանական/ռուսական նշագրությամբ (B-ի փոխարեն H)։"
 
@@ -1100,6 +1134,7 @@ msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվ
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "Տեսանյութեր"
 
@@ -1133,6 +1168,7 @@ msgstr "Իրո՞ք ցանկանում եք ջնջել այս ցանկը։"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "Երգի ձայնագրություններ"
 
@@ -1168,6 +1204,7 @@ msgstr "Ձեր էլեկտրոնային փոստի հասցեն"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "Չհաջողվեց ներմուծել տվյալները։ Ստուգեք, որ ֆայլը վավեր արտահանում է։"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "Երգերի ցանկ"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "Ներկայացման ընտրանքներ"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "Պատկերի պայծառություն"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "Իմ ընտրյալը"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "Կարգավորումներ"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "Երգ ընտրված չէ"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "Մանրամասներ"
 msgid "Transpose by Semitones"
 msgstr "Տեղափոխել կիսատոններով"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Ձայնագրություններ"
@@ -1283,6 +1327,7 @@ msgstr "Երգի տառաչափ"
 msgid "Download App"
 msgstr "Ներբեռնել հավելվածը"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Սկսել լարիչը"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "Քրոմատիկ"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "Նվագարկիչ"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "Աղբյուր"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "Ակորդներ"
@@ -1349,6 +1396,7 @@ msgstr "Ակորդներ"
 msgid "This monitor"
 msgstr "Այս մոնիտորը"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "Թարմացնել երգերը"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "Աստղեր"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "Ցույց տալ որոնման լրացուցիչ ընտրանքները"
 
@@ -1443,6 +1492,10 @@ msgstr "Կիսվել կենդանի ցանկով"
 msgid "Increase reference pitch"
 msgstr "Բարձրացնել ելակետային տոնը"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Ներբեռնեք ձեր բոլոր ցանկերը, ընտրյալներն ու կարգավորումները որպես Worship Leader տվյալների ֆայլ, որը կարող է ներմուծվել այլ սարքում։"
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "Փակել"
 msgid "Rating"
 msgstr "Գնահատական"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Ներմուծեք Worship Leader տվյալների ֆայլ կամ քաշեք և գցեք այն։ Առկա ցանկերը և ընտրյալները պահպանվում են։ Նույն ID-ն ունեցող ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "Գործիք"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "Աստվածաշնչի տարբերակ"
 
@@ -1503,6 +1562,10 @@ msgstr "Լա"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "Ընտրացանկ"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "Կողք-կողքի թարգմանություններ"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

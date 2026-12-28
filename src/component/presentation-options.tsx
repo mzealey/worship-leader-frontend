@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button, FormControlLabel, IconButton, NativeSelect, Slider, Switch, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Button, FormControlLabel, IconButton, NativeSelect, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useRef } from 'react';
 import { read_background_image_file } from '../background-image';
 import { get_presentation, useCast } from '../dual-present';
@@ -8,58 +8,9 @@ import { ChordColorPicker } from './chord-color-picker';
 import * as Icon from './icons';
 import { send_ui_notification } from './notify';
 import { PresentationPreview } from './presentation-preview';
-
-const PresentationOptionSwitch = ({ setting, label }: { setting: keyof Settings; label: string }) => {
-    const [isSet, setSetting] = useSetting(setting) as [boolean, (_isSet: boolean) => void];
-
-    return (
-        <FormControlLabel
-            className="settings-label"
-            label={label}
-            labelPlacement="start"
-            control={<Switch checked={isSet} onChange={(_e, checked) => setSetting(checked)} />}
-        />
-    );
-};
+import { SettingSlider, SettingSwitch } from './setting-controls';
 
 const MAX_LINES_OPTIONS = [0, 4, 6, 8, 10];
-
-const PresentationSlider = ({
-    label,
-    value,
-    min,
-    max,
-    step,
-    suffix,
-    onChange,
-}: {
-    label: string;
-    value: number;
-    min: number;
-    max: number;
-    step: number;
-    suffix: string;
-    onChange: (value: number) => void;
-}) => (
-    <div className="settings-field presentation-slider-field">
-        <div className="presentation-slider-header">
-            <span className="settings-field-label">{label}</span>
-            <span className="presentation-slider-value">
-                {value}
-                {suffix}
-            </span>
-        </div>
-        <Slider
-            size="small"
-            value={value}
-            min={min}
-            max={max}
-            step={step}
-            onChange={(_e, newValue) => onChange(Array.isArray(newValue) ? newValue[0] : newValue)}
-            aria-label={label}
-        />
-    </div>
-);
 
 export function PresentationOptions() {
     const show_cast_scan = useCast((state) => state.supported && !state.available);
@@ -128,7 +79,7 @@ export function PresentationOptions() {
         <div className="presentation-options-content">
             <PresentationPreview />
             <div className="settings-list">
-                <div className="settings-field">
+                <div className="settings-field" data-help-target="setting-presentation-position">
                     <span className="settings-field-label">{t`Position`}</span>
                     <ToggleButtonGroup
                         exclusive
@@ -150,40 +101,60 @@ export function PresentationOptions() {
                         </ToggleButton>
                     </ToggleButtonGroup>
                 </div>
-                <div className="settings-field">
+                <div className="settings-field" data-help-target="setting-presentation-text-color">
                     <ChordColorPicker color={presentationTextColor} onChange={setPresentationTextColor} label={t`Text colour`} />
                 </div>
-                <PresentationSlider label={t`Text shadow`} value={text_shadow} min={0} max={10} step={1} suffix="px" onChange={setPresentationTextShadow} />
-                <PresentationOptionSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
+                <SettingSlider
+                    label={t`Text shadow`}
+                    value={text_shadow}
+                    min={0}
+                    max={10}
+                    step={1}
+                    suffix="px"
+                    help="Add a shadow behind presentation lyrics to keep them readable over a background image."
+                    target="setting-presentation-text-shadow"
+                    className="settings-field presentation-slider-field"
+                    headerClassName="presentation-slider-header"
+                    labelClassName="settings-field-label"
+                    valueClassName="presentation-slider-value"
+                    onChange={setPresentationTextShadow}
+                />
+                <SettingSwitch setting="show-chords-in-presentation" label={t`Show chords in presentation`} />
                 {showChordsInPresentation ? (
-                    <div className="settings-field">
+                    <div className="settings-field" data-help-target="setting-presentation-chord-color">
                         <ChordColorPicker color={presentationChordColor} onChange={setPresentationChordColor} label={t`Presentation chord colour`} />
                     </div>
                 ) : null}
                 <hr className="presentation-options-divider" />
-                <PresentationOptionSwitch setting="show-verses-separately" label={t`Show verses on separate slides`} />
+                <SettingSwitch
+                    setting="show-verses-separately"
+                    label={t`Show verses on separate slides`}
+                    help="Show one verse or section at a time in presentation, with arrows to move between slides."
+                />
                 {showVersesSeparately ? (
                     <>
-                        <PresentationOptionSwitch setting="presentation-show-part-title" label={t`Show section headings`} />
-                        <FormControlLabel
-                            className="settings-label settings-language-label presentation-inline-field"
-                            label={t`Max lines per slide`}
-                            labelPlacement="start"
-                            control={
-                                <NativeSelect
-                                    value={max_lines}
-                                    onChange={(e) => setPresentationMaxLines(Number(e.target.value))}
-                                    className="settings-control presentation-max-lines-select"
-                                    inputProps={{ 'aria-label': t`Max lines per slide` }}
-                                >
-                                    {MAX_LINES_OPTIONS.map((value) => (
-                                        <option key={value} value={value}>
-                                            {value === 0 ? t`No limit` : value}
-                                        </option>
-                                    ))}
-                                </NativeSelect>
-                            }
-                        />
+                        <SettingSwitch setting="presentation-show-part-title" label={t`Show section headings`} />
+                        <div className="settings-row" data-help-target="setting-presentation-max-lines">
+                            <FormControlLabel
+                                className="settings-label settings-language-label presentation-inline-field"
+                                label={t`Max lines per slide`}
+                                labelPlacement="start"
+                                control={
+                                    <NativeSelect
+                                        value={max_lines}
+                                        onChange={(e) => setPresentationMaxLines(Number(e.target.value))}
+                                        className="settings-control presentation-max-lines-select"
+                                        inputProps={{ 'aria-label': t`Max lines per slide` }}
+                                    >
+                                        {MAX_LINES_OPTIONS.map((value) => (
+                                            <option key={value} value={value}>
+                                                {value === 0 ? t`No limit` : value}
+                                            </option>
+                                        ))}
+                                    </NativeSelect>
+                                }
+                            />
+                        </div>
                     </>
                 ) : null}
             </div>
@@ -228,7 +199,7 @@ export function PresentationOptions() {
                         </ToggleButtonGroup>
                     </div>
                     {background_type === 'color' ? (
-                        <div className="settings-field">
+                        <div className="settings-field" data-help-target="setting-presentation-background">
                             <ChordColorPicker color={presentationBackgroundColor} onChange={setPresentationBackgroundColor} label={t`Background colour`} />
                         </div>
                     ) : (
@@ -251,22 +222,30 @@ export function PresentationOptions() {
                             </div>
                             {has_background_image ? (
                                 <>
-                                    <PresentationSlider
+                                    <SettingSlider
                                         label={t`Image brightness`}
                                         value={brightness}
                                         min={-50}
                                         max={50}
                                         step={5}
                                         suffix="%"
+                                        className="settings-field presentation-slider-field"
+                                        headerClassName="presentation-slider-header"
+                                        labelClassName="settings-field-label"
+                                        valueClassName="presentation-slider-value"
                                         onChange={setPresentationBackgroundImageBrightness}
                                     />
-                                    <PresentationSlider
+                                    <SettingSlider
                                         label={t`Image blur`}
                                         value={blur}
                                         min={0}
                                         max={20}
                                         step={1}
                                         suffix="px"
+                                        className="settings-field presentation-slider-field"
+                                        headerClassName="presentation-slider-header"
+                                        labelClassName="settings-field-label"
+                                        valueClassName="presentation-slider-value"
                                         onChange={setPresentationBackgroundImageBlur}
                                     />
                                 </>

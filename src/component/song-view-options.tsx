@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { Button, Drawer, FormControlLabel, IconButton, Slider, Switch, Typography, useMediaQuery } from '@mui/material';
+import { Button, Drawer, IconButton, Typography, useMediaQuery } from '@mui/material';
 import type { ReactNode } from 'react';
 import { locale_dir, useAppLang } from '../i18n';
 import { usePagePadding } from '../page-padding';
@@ -14,42 +14,32 @@ import {
     SONG_ZOOM_MIN,
     SONG_ZOOM_STEP,
     useSetting,
-    type Settings,
 } from '../settings-store';
 import { capitalize_first } from '../util';
 import { ChordColorPicker } from './chord-color-picker';
 import * as Icon from './icons';
+import { AutoScrollSpeedControl, SettingSwitch, type BooleanSettingKey } from './setting-controls';
 
-const switch_label_with_detail = (title: string, detail: string) => (
-    <span className="view-options-label-text">
-        <Typography component="span" variant="body1" className="view-options-label-title">
-            {title}
-        </Typography>
-        <Typography component="span" variant="body2" color="text.secondary" className="view-options-label-detail">
-            {detail}
-        </Typography>
-    </span>
-);
-
-const format_switch_label = (label: ReactNode) => {
-    if (typeof label !== 'string') return label;
+const parse_switch_label = (label: string): { title: string; detail?: string } => {
     const match = label.match(/^(.*?)\s*\(([^()]+)\)\s*(.*)$/);
-    if (!match) return label;
+    if (!match) return { title: label };
 
-    const title = capitalize_first(`${match[1].trimEnd()}${match[3].trim()}`);
-    const detail = capitalize_first(match[2].trim());
-    return switch_label_with_detail(title, detail);
+    return {
+        title: capitalize_first(`${match[1].trimEnd()}${match[3].trim()}`),
+        detail: capitalize_first(match[2].trim()),
+    };
 };
 
-export const ViewOptionSwitch = ({ setting, label }: { setting: keyof Settings; label: ReactNode }) => {
-    const [isSet, setSetting] = useSetting(setting) as [boolean, (_isSet: boolean) => void];
-
+export const ViewOptionSwitch = ({ setting, label, help }: { setting: BooleanSettingKey; label: ReactNode; help?: string }) => {
+    const parsed: { title: ReactNode; detail?: string } = typeof label === 'string' ? parse_switch_label(label) : { title: label };
     return (
-        <FormControlLabel
-            className="view-options-label"
-            label={format_switch_label(label)}
-            labelPlacement="start"
-            control={<Switch checked={isSet} onChange={(_e, checked) => setSetting(checked)} />}
+        <SettingSwitch
+            setting={setting}
+            label={parsed.title}
+            detail={parsed.detail}
+            help={help}
+            rowClassName="view-options-row"
+            labelClassName="view-options-label"
         />
     );
 };
@@ -60,9 +50,6 @@ export function SongViewOptionsContent() {
     const [chordFontSize, setChordFontSize] = useSetting('chord-font-size');
     const [color, setColor] = useSetting('chord-color');
     const [displayChords] = useSetting('display-chords');
-    const [autoScrollSpeed, setAutoScrollSpeed] = useSetting('auto-scroll-speed');
-    const scroll_speed = typeof autoScrollSpeed === 'number' && Number.isFinite(autoScrollSpeed) ? autoScrollSpeed : 10;
-
     const changeZoom = (delta: number) => {
         setZoom(normalize_song_zoom(zoom + delta));
     };
@@ -94,9 +81,13 @@ export function SongViewOptionsContent() {
 
             {displayLyrics ? (
                 <>
-                    <ViewOptionSwitch setting="sidebyside" label={t`Do side-by-side display of translated songs`} />
+                    <ViewOptionSwitch
+                        setting="sidebyside"
+                        label={t`Side-by-side translations`}
+                        help="Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+                    />
 
-                    <div className="view-options-field">
+                    <div className="view-options-field" data-help-target="setting-song-font-size">
                         <span className="view-options-field-label">{t`Song font size`}</span>
                         <div className="view-options-zoom">
                             <IconButton
@@ -127,7 +118,7 @@ export function SongViewOptionsContent() {
 
                     {displayChords ? (
                         <>
-                            <div className="view-options-field">
+                            <div className="view-options-field" data-help-target="setting-chord-font-size">
                                 <span className="view-options-field-label">{t`Chord font size`}</span>
                                 <div className="view-options-zoom">
                                     <IconButton
@@ -152,34 +143,32 @@ export function SongViewOptionsContent() {
                                 </div>
                             </div>
 
-                            <ChordColorPicker color={color} onChange={setColor} />
+                            <div className="view-options-field" data-help-target="setting-chord-color">
+                                <ChordColorPicker color={color} onChange={setColor} />
+                            </div>
 
                             <ViewOptionSwitch setting="show-chord-boxes" label={t`Show chord boxes`} />
-                            <ViewOptionSwitch setting="show-fingering" label={t`Show chord fingering for guitar?`} />
+                            <ViewOptionSwitch
+                                setting="show-fingering"
+                                label={t`Show chord fingering for guitar?`}
+                                help="Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+                            />
                             <ViewOptionSwitch setting="show-chord-sheet" label={t`Show all chord fingerings at the top?`} />
                             <ViewOptionSwitch setting="use-h-notation" label={t`Chords in German/Russian notation (H instead of B)?`} />
                             <ViewOptionSwitch setting="use-solfege" label={t`Chords in Solfège (do re mi)?`} />
-                            <ViewOptionSwitch setting="simplify-chords" label={switch_label_with_detail(t`Simplify chords`, 'E7/G -> E')} />
+                            <SettingSwitch
+                                setting="simplify-chords"
+                                label={t`Simplify chords`}
+                                detail="E7/G -> E"
+                                rowClassName="view-options-row"
+                                labelClassName="view-options-label"
+                            />
                         </>
                     ) : null}
 
                     <hr className="view-options-divider" />
 
-                    <div className="view-options-field">
-                        <div className="view-options-slider-header">
-                            <span className="view-options-field-label">{t`Auto-scroll speed`}</span>
-                            <span className="view-options-slider-value">{scroll_speed} px/s</span>
-                        </div>
-                        <Slider
-                            size="small"
-                            min={2}
-                            max={40}
-                            step={2}
-                            value={scroll_speed}
-                            onChange={(_e, value) => setAutoScrollSpeed(Array.isArray(value) ? value[0] : value)}
-                            aria-label={t`Auto-scroll speed`}
-                        />
-                    </div>
+                    <AutoScrollSpeedControl />
                 </>
             ) : null}
 

@@ -83,24 +83,18 @@
         margin-right: 12px;
     }
 
-    .view-options-label-text {
-        display: flex;
-        flex-direction: column;
-        gap: 1px;
-    }
-
-    .view-options-label-title,
-    .view-options-label-detail {
+    .setting-label-title,
+    .setting-label-detail {
         line-height: 1.4;
     }
 
-    .view-options-label-title {
+    .setting-label-title {
         font-size: 0.875rem;
         font-weight: 550;
         color: var(--mui-palette-text-primary);
     }
 
-    .view-options-label-detail {
+    .setting-label-detail {
         font-size: 0.75rem;
         color: var(--mui-palette-text-secondary);
     }

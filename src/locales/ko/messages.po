@@ -35,6 +35,7 @@ msgstr "무선 화면 다시 검색"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "악보"
 
@@ -81,10 +82,6 @@ msgstr "언어를 변경할 수 없습니다 - 인터넷에 연결되어 있지 
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "오프라인: 오프라인 사용을 위해 언어 팩 다운로드"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "번역된 찬양 나란히 표시"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "박자표"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "세트 리스트"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "기타 코드 운지법 표시?"
 
@@ -161,6 +160,7 @@ msgstr "다시 시도"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "Youtube"
 
@@ -201,6 +201,7 @@ msgstr "음정 맞음"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "조"
@@ -238,6 +239,7 @@ msgstr "글꼴 크기 늘리기"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "문제가 발생했습니다. 다시 시도하거나 문제가 계속되
 msgid "Ti"
 msgstr "시"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "텍스트 색상"
 msgid "Could not load image"
 msgstr "이미지를 불러올 수 없습니다"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "세트에 추가"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "카포와 조 포함"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "자동 스크롤"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "링크가 복사되었습니다"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "즐겨찾기만"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "색인"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "코드 단순화"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "파일을 가져오거나 끌어다 놓으세요. 기존 재생목록과 즐겨찾기는 유지되며, 가져온 사본이 더 최신인 경우 같은 ID의 재생목록이 업데이트됩니다."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "가사와 코드"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "표시"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "정렬"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "찬양 언어"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "상단에 모든 코드 운지법 표시?"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "찬양집 본문에 사용할 언어"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "재생목록"
@@ -478,6 +485,7 @@ msgstr "재생목록"
 msgid "Zoom out"
 msgstr "축소"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "보기 옵션"
@@ -490,6 +498,7 @@ msgstr "재생목록: {added}개 추가됨, {updated}개 업데이트됨, {skipp
 msgid "Paper Size"
 msgstr "용지 크기"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "프레젠테이션"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "음악"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "셔플"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "마이크를 시작할 수 없습니다. 다시 시도하세요."
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "재생목록에 추가"
 
@@ -597,6 +608,7 @@ msgstr "곡의 조 색인 포함"
 msgid "Image"
 msgstr "이미지"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "브리지"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "보기 옵션"
@@ -694,6 +707,7 @@ msgstr "재생목록 이름 변경"
 msgid "Columns"
 msgstr "단"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "연락처"
@@ -706,6 +720,7 @@ msgstr "기기 모드 기본값"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "아직 재생목록이 없습니다. 찬양 페이지에서 찬양을 추가하여 만드세요."
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "가져오기/내보내기"
 msgid "Translator"
 msgstr "번역자"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "음 내리기"
 msgid "Increase chord font size"
 msgstr "코드 글꼴 크기 늘리기"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "데이터베이스"
@@ -755,6 +772,7 @@ msgstr "정렬 순서: 기본"
 msgid "{cents_text} cents"
 msgstr "{cents_text} 센트"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "새 재생목록"
 msgid "Decrease chord font size"
 msgstr "코드 글꼴 크기 줄이기"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "추가 정보"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "배경 색상"
@@ -773,11 +795,13 @@ msgstr "배경 색상"
 msgid "Colour"
 msgstr "색상"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "찬양 목록에 조, 박자표, 템포 표시"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "튜너"
@@ -785,6 +809,10 @@ msgstr "튜너"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "즐겨찾기: {fav_added}개 추가됨, {fav_skipped}개 건너뜀"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "찬양 페이지"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "코드 글꼴 크기"
 msgid "Search albums"
 msgstr "앨범 검색"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "앱"
@@ -819,6 +848,10 @@ msgstr "앱"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "표시 기기 선택"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "모든 재생목록, 즐겨찾기 및 설정을 다른 기기에서 가져올 수 있는 Worship Leader 데이터 파일로 다운로드하세요."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "초기화 중..."
 msgid "Presentation chord colour"
 msgstr "프레젠테이션 코드 색상"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "모든 세트와 즐겨찾기를 다른 기기에서 가져올 수 있는 파일로 다운로드합니다."
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "제목"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "모든 재생목록과 즐겨찾기를 다른 기기에서 가져올 수 있는 파일로 다운로드합니다."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "편곡"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "카포"
@@ -890,6 +916,7 @@ msgstr "세트"
 msgid "Include Chords?"
 msgstr "코드 포함?"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "찬양 데이터베이스"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "찬양"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "자동 스크롤 속도"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "프리코러스"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "재생목록을 삭제하시겠습니까?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "데이터베이스 업데이트에 실패했습니다. 인터넷 연결을 확인하세요"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Worship Leader 데이터 파일을 가져오거나 끌어다 놓으세요. 기존 재생목록과 즐겨찾기는 유지되며, 같은 ID의 재생목록은 가져온 사본이 더 최신인 경우 업데이트됩니다."
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "글꼴 크기 줄이기"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "연주 녹음"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "세트 이름 변경"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "코드 상자 표시"
 
@@ -1026,6 +1061,7 @@ msgstr "이 파일을 다운로드하는 중 오류가 발생했습니다"
 msgid "Top languages in your area"
 msgstr "해당 지역의 주요 언어"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "현재 책에 찬양이 없습니다. 목록에서 찬양을 이 영역으로 끌어다 놓아 추가하세요."
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "솔페즈(도 레 미)로 코드 표시?"
 
@@ -1081,11 +1118,8 @@ msgstr "Worship Leader의 찬양"
 msgid "No limit"
 msgstr "제한 없음"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "파일을 가져오거나 끌어다 놓으세요. 기존 세트와 즐겨찾기는 유지되며, 가져온 사본이 더 최신인 경우 같은 ID의 세트가 업데이트됩니다."
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "독일/러시아 표기법의 코드 (B 대신 H)?"
 
@@ -1100,6 +1134,7 @@ msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "영상"
 
@@ -1133,6 +1168,7 @@ msgstr "이 세트를 정말로 삭제하시겠습니까?"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "찬양 녹음"
 
@@ -1168,6 +1204,7 @@ msgstr "이메일 주소"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "데이터를 가져올 수 없습니다 - 파일이 유효한 내보내기인지 확인하세요"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "찬양 목록"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "프레젠테이션 옵션"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "이미지 밝기"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "내 즐겨찾기"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "설정"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "선택된 찬양 없음"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "상세 정보"
 msgid "Transpose by Semitones"
 msgstr "반음 단위로 조 변경"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "녹음"
@@ -1283,6 +1327,7 @@ msgstr "찬양 글꼴 크기"
 msgid "Download App"
 msgstr "앱 다운로드"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "튜너 시작"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "크로매틱"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "플레이어"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "출처"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "코드"
@@ -1349,6 +1396,7 @@ msgstr "코드"
 msgid "This monitor"
 msgstr "이 모니터"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "찬양 업데이트"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "별"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "검색 옵션 더 보기"
 
@@ -1443,6 +1492,10 @@ msgstr "라이브 세트 공유"
 msgid "Increase reference pitch"
 msgstr "기준 음높이 높이기"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "모든 세트, 즐겨찾기 및 설정을 다른 기기에서 가져올 수 있는 Worship Leader 데이터 파일로 다운로드하세요."
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "닫기"
 msgid "Rating"
 msgstr "평점"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Worship Leader 데이터 파일을 가져오거나 끌어다 놓으세요. 기존 세트와 즐겨찾기는 유지되며, 같은 ID의 세트는 가져온 사본이 더 최신인 경우 업데이트됩니다."
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "악기"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "성경 역본"
 
@@ -1503,6 +1562,10 @@ msgstr "라"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "메뉴"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "번역 나란히 보기"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

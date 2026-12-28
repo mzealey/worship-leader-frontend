@@ -152,6 +152,12 @@ async function loadSetView() {
     PageSetView = mod.PageSetView;
 }
 
+function swipe_left(element: Element) {
+    fireEvent.touchStart(element, { touches: [{ clientX: 220, clientY: 40 }] });
+    fireEvent.touchMove(element, { touches: [{ clientX: 100, clientY: 42 }] });
+    fireEvent.touchEnd(element, { changedTouches: [{ clientX: 100, clientY: 42 }] });
+}
+
 function renderPage(ui = <PageSetView set_id={1} />) {
     return render(
         <MemoryRouter initialEntries={['/']}>
@@ -276,6 +282,27 @@ describe('PageSetView extended', () => {
         expect(drag_button).toHaveClass('set-drag-handle');
         expect(drag_button).toHaveAttribute('aria-label', 'Sort');
         expect(row.querySelector('.sortable-set-row-content [data-testid="song-link-10"]')).toBeInTheDocument();
+    });
+
+    it('swipes left on a set song to delete it', async () => {
+        renderPage();
+        await screen.findByTestId('song-link-10');
+
+        swipe_left(document.querySelector('.sortable-set-row-content')!);
+
+        expect(setDbDeleteSong).toHaveBeenCalledWith(10, 1);
+        expect(screen.queryByTestId('song-link-10')).toBeNull();
+    });
+
+    it('does not swipe-delete set songs from a read-only set', async () => {
+        shareSet = { ...baseSet, ro: 1 };
+        renderPage();
+        await screen.findByTestId('song-link-10');
+
+        swipe_left(document.querySelector('.sortable-set-row-content')!);
+
+        expect(setDbDeleteSong).not.toHaveBeenCalled();
+        expect(screen.getByTestId('song-link-10')).toBeInTheDocument();
     });
 
     it('hides delete and drag controls for read-only sets', async () => {

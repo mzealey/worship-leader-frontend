@@ -65,9 +65,14 @@ layouts that share the same components, rather than only the page you started on
 Add style regression tests under `spec/` for CSS rules fixing these modes/bugs, and use the browser/print preview when
 possible to verify them visually.
 
+## About page copy style
+
+Keep the About Worship Leader guide short and practical: one or two sentences per feature saying what it does, then a brief "How to get there" path. Keep cards concise and avoid turning feature updates into long documentation. Amend existing cards for minor changes rather than adding new ones; only add a new "New in this version" card for a major feature, and make sure that feature is also documented in the sections below so the temporary new-feature card can be removed later. Put exact UI labels in double quotes (for example "This monitor") and reuse the app's existing translated labels where possible in access paths. Keep setting help text inline with each individual setting control rather than in a central map, and keep its wording in sync with the matching About card description.
+
 ## TypeScript Conversion Rules
 
 ### General Principles
+
 - Do NOT use inline/dynamic imports like `import('...').Type` - always use proper imports at the top of the file. This
   may occasionally be required in the test suite but certainly not in the main code unless clearly documented.
 - Do NOT use ugly workarounds like `{...{} as any}` or spreading empty objects with type assertions

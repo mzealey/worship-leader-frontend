@@ -35,6 +35,7 @@ msgstr "Каблосуз екранъ тара"
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Sheet Music"
 msgstr "Ноталар"
 
@@ -81,10 +82,6 @@ msgstr "Дил деиштирилемеди. Белки интернете ба�
 #: src/page/settings.tsx
 msgid "Offline: Download language packs for offline usage"
 msgstr "Чевримдъшъ: Интернетсиз кулланмак ичин дил пакетлерини индирин"
-
-#: src/component/song-view-options.tsx
-msgid "Do side-by-side display of translated songs"
-msgstr "Терджюме едилмиш илахилери ян яна гьостер"
 
 #: src/page/settings.tsx
 msgid "Database updated"
@@ -138,10 +135,12 @@ msgid "Time Signature"
 msgstr "Заман Ишарети"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Set List"
 msgstr "Листелерим"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord fingering for guitar?"
 msgstr "Гитар ичин акор пармак позиционларънъ гьостер?"
 
@@ -161,6 +160,7 @@ msgstr "Текрар Дене"
 
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Youtube"
 msgstr "Йоутубе"
 
@@ -201,6 +201,7 @@ msgstr "Акортлу"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Key"
 msgstr "Тон"
@@ -238,6 +239,7 @@ msgstr "Язъ бойутуну бюйют"
 
 #: src/component/container.tsx
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 #: src/page/language_select.tsx
 #: src/page/tag_select.tsx
 msgid "Search"
@@ -284,6 +286,7 @@ msgstr "Бир шейлер янлъш гитти. Лютфен текрар д�
 msgid "Ti"
 msgstr "Си"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
@@ -297,6 +300,7 @@ msgstr "Метин ренги"
 msgid "Could not load image"
 msgstr "Көрсил жүкленмеди"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Листейе Екле"
@@ -379,6 +383,7 @@ msgid "Include Capo and Key"
 msgstr "Капо ве тон дахил ет"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll"
 msgstr "Автоматик кайдырма"
 
@@ -409,6 +414,7 @@ msgid "Link copied"
 msgstr "Балантъ копяландъ"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Favourites Only"
 msgstr "Садедже Фавори Илахилерим"
 
@@ -421,12 +427,9 @@ msgid "Index"
 msgstr "Ендекс"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Simplify chords"
 msgstr "Акорларъ баслейтъштыр"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
-msgstr "Бир досяйъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ID'йе сахип листелер, импорт едилен копя даха йенисе гюнджелленир."
 
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
@@ -435,6 +438,7 @@ msgid "Lyrics and Chords"
 msgstr "Сьозлер ве Акорлар"
 
 #: src/component/songinfo-other.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Present"
 msgstr "Сунуджу Моду"
@@ -448,6 +452,7 @@ msgid "Sort"
 msgstr "Сърала"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
@@ -462,6 +467,7 @@ msgid "Song Languages"
 msgstr "Илахи Диллери"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
 msgstr "Тюм акор пармак позиционларънъ юкаръда гьостер?"
 
@@ -470,6 +476,7 @@ msgid "Language to use for text in the songbook"
 msgstr "Илахи китабънда ханги дил кулланайъм"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 msgid "Playlists"
 msgstr "Листелер"
@@ -478,6 +485,7 @@ msgstr "Листелер"
 msgid "Zoom out"
 msgstr "Узаклаштър"
 
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
 msgstr "Гьорюнтю Сеченеклери"
@@ -490,6 +498,7 @@ msgstr "Листелер: {added} екленди, {updated} гюнджеллен
 msgid "Paper Size"
 msgstr "Каът бойуту"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Presentation"
 msgstr "Сунум"
@@ -553,6 +562,7 @@ msgid "Music"
 msgstr "Мюзик"
 
 #: src/component/player-bar.tsx
+#: src/page/about.tsx
 #: src/page/set-view.tsx
 msgid "Shuffle"
 msgstr "Каръштър"
@@ -570,6 +580,7 @@ msgid "Could not start the microphone. Please try again."
 msgstr "Микрофон башлатъламадъ. Лютфен текрар денейин."
 
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 msgid "Add to playlist"
 msgstr "Листейе Екле"
 
@@ -597,6 +608,7 @@ msgstr "Илахи Тонларъ Дизини Дахил Ет"
 msgid "Image"
 msgstr "Көрсил"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 #: src/page/songinfo.tsx
 msgid "Correct Song"
@@ -677,6 +689,7 @@ msgid "Bridge"
 msgstr "Көпрю"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "View options"
 msgstr "Гьорюнтю сеченеклери"
@@ -694,6 +707,7 @@ msgstr "Листе Исмини Деиштир"
 msgid "Columns"
 msgstr "Сютюн Сайъсъ"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Илетишим"
@@ -706,6 +720,7 @@ msgstr "Джихаз модунда варсайълан"
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
 msgstr "Хенюз бир листениз йок. Бир листе олуштурмак ичин илахи сайфасъндан илахи еклейин."
 
+#: src/page/about.tsx
 #: src/page/dialog-set-import-export.tsx
 #: src/page/set-list.tsx
 #: src/page/settings.tsx
@@ -716,6 +731,7 @@ msgstr "Импорт/Експорт"
 msgid "Translator"
 msgstr "Чевирмен"
 
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -730,6 +746,7 @@ msgstr "Песлештир"
 msgid "Increase chord font size"
 msgstr "Акор язъ бойутуну бюйют"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Database"
 msgstr "Веритабанъ"
@@ -755,6 +772,7 @@ msgstr "Съра: Нормал"
 msgid "{cents_text} cents"
 msgstr "{cents_text} сент"
 
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
@@ -765,6 +783,10 @@ msgstr "Йени Листе"
 msgid "Decrease chord font size"
 msgstr "Акор язъ бойутуну кючюлт"
 
+#: src/component/info-tip.tsx
+msgid "More information"
+msgstr "Даха фазла билги"
+
 #: src/component/presentation-options.tsx
 msgid "Background colour"
 msgstr "Арка план ренги"
@@ -773,11 +795,13 @@ msgstr "Арка план ренги"
 msgid "Colour"
 msgstr "Ренк"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Show key, time signature and tempo in song list"
 msgstr "Тон, заман ишарети ве темпо илахи листесинде янсът"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Tuner"
 msgstr "Акорт алети"
@@ -785,6 +809,10 @@ msgstr "Акорт алети"
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Фаворилер: {fav_added} екленди, {fav_skipped} атландъ"
+
+#: src/page/about.tsx
+msgid "Song page"
+msgstr "Илахи сайфасъ"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -812,6 +840,7 @@ msgstr "Акор язъ бойуту"
 msgid "Search albums"
 msgstr "Албюм ара"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "App"
 msgstr "Уйгулама"
@@ -819,6 +848,10 @@ msgstr "Уйгулама"
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Сунуджу моду ичин бир екран сечин"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Тюм листелеринизи, фаворилеринизи ве аярларънъзъ башка бир джихазда импорт едилебилен бир Worship Leader вери досясъ оларак индирин."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -828,17 +861,9 @@ msgstr "Башлатълъйор..."
 msgid "Presentation chord colour"
 msgstr "Сунум акор ренги"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your sets and favourites as a file which can be imported on another device."
-msgstr "Тюм листелеринизи ве фаворилеринизи башка бир джихазда импорт едилебилен бир дося оларак индирин."
-
 #: src/component/search-filters.tsx
 msgid "Title"
 msgstr "Башлък, Исим"
-
-#: src/page/dialog-set-import-export.tsx
-msgid "Download all your playlists and favourites as a file which can be imported on another device."
-msgstr "Тюм листелеринизи ве фаворилеринизи башка бир джихазда импорт едилебилен бир дося оларак индирин."
 
 #: src/component/search-filters.tsx
 msgid "Highest Rated"
@@ -862,6 +887,7 @@ msgstr "Дюзенлейен"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 #: src/songbook-viewer.ts
 msgid "Capo"
 msgstr "Капо"
@@ -890,6 +916,7 @@ msgstr "Листе"
 msgid "Include Chords?"
 msgstr "Акорлар дахил ет?"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Илахи Веритабанъ"
@@ -916,6 +943,7 @@ msgid "Song"
 msgstr "Илахи"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Автоматик кайдырма һызлығы"
 
@@ -945,6 +973,7 @@ msgid "Pre-chorus"
 msgstr "Накарат өнжеси"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
 msgid "App mode"
@@ -963,6 +992,10 @@ msgstr "Листе силинсин ми?"
 #: src/page/settings.tsx
 msgid "Database update failed, please check your internet connection"
 msgstr "Веритабанъ гюнджелленмеси башаръсъз олду. Лютфен интернет балантънъзъ контрол един"
+
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
+msgstr "Бир Worship Leader вери досясънъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ИД'йе сахип листелер, импорт едилен копя даха йенийсе гюнджелленир."
 
 #: src/component/spinner.tsx
 #: src/page/db-langs.tsx
@@ -990,6 +1023,7 @@ msgid "Decrease font size"
 msgstr "Язъ бойутуну кючюлт"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Instrumental Recordings"
 msgstr "Енстрюмантал Кайътлар"
 
@@ -1003,6 +1037,7 @@ msgid "Rename Set"
 msgstr "Листе Исмини Деиштир"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Show chord boxes"
 msgstr "Акор кутуларыны гьостер"
 
@@ -1026,6 +1061,7 @@ msgstr "Дося индирилмесинде бир хата олушту"
 msgid "Top languages in your area"
 msgstr "Бьолгениздеки ен йайгън диллер"
 
+#: src/page/about.tsx
 #: src/page/copy.tsx
 #: src/page/songinfo.tsx
 msgid "Copy Song"
@@ -1068,6 +1104,7 @@ msgid "No songs currently in book. Please drag a song from the list into this ar
 msgstr "Китапта хенюз илахи йок. Лютфен листеден бурая бир илахи сюрюклейин еклемек ичин"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Акорларъ Солфеж'де гьостер (до ре ми)?"
 
@@ -1081,11 +1118,8 @@ msgstr "Тапънма ЬОндеринден бир илахи"
 msgid "No limit"
 msgstr "Сыныр йок"
 
-#: src/page/dialog-set-import-export.tsx
-msgid "Import or drag and drop a file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
-msgstr "Бир досяйъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ID'йе сахип листелер, импорт едилен копя даха йенисе гюнджелленир."
-
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
 msgstr "Акорларъ Алманджа/Русча язмада (B ерине H)?"
 
@@ -1100,6 +1134,7 @@ msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
+#: src/page/about.tsx
 msgid "Videos"
 msgstr "Видеолар"
 
@@ -1133,6 +1168,7 @@ msgstr "Бу листейи силмек истедиинден емин мис�
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "Song Recordings"
 msgstr "Сесли Кайътлар"
 
@@ -1168,6 +1204,7 @@ msgstr "Е-поста Адресиниз"
 #: src/component/player-bar.tsx
 #: src/component/score.tsx
 #: src/component/song-list.tsx
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 #: src/page/set-view.tsx
 msgid "Play"
@@ -1187,14 +1224,17 @@ msgid "Could not import data - check that the file is a valid export"
 msgstr "Верилер импорт едилемеди - досянън гечерли бир експорт олдугъну контрол един."
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 msgid "Song list"
 msgstr "Илахи листеси"
 
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Опенсонг"
 
 #: src/component/presenter-view.tsx
+#: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Presentation Options"
 msgstr "Сунум Сеченеклери"
@@ -1215,10 +1255,12 @@ msgid "Image brightness"
 msgstr "Ресим парлаклыгы"
 
 #: src/component/songinfo-sidebar.tsx
+#: src/page/about.tsx
 msgid "My Favourite"
 msgstr "Фавори Илахим"
 
 #: src/component/container.tsx
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Settings"
 msgstr "Аярлар"
@@ -1256,6 +1298,7 @@ msgid "No song selected"
 msgstr "Илахи сечилмеди"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
 #: src/page/settings.tsx
@@ -1271,6 +1314,7 @@ msgstr "Детайлар"
 msgid "Transpose by Semitones"
 msgstr "Яръм тон кайдърън"
 
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Кайътлар"
@@ -1283,6 +1327,7 @@ msgstr "Илахи язъ бойуту"
 msgid "Download App"
 msgstr "Уйгуламайъ Индир"
 
+#: src/page/about.tsx
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Акорт алетини башлат"
@@ -1308,6 +1353,7 @@ msgid "Chromatic"
 msgstr "Кроматик"
 
 #: src/component/app-mode-chooser.tsx
+#: src/page/about.tsx
 msgid "Player"
 msgstr "Ойнатъджъ"
 
@@ -1341,6 +1387,7 @@ msgid "Source"
 msgstr "Кайнак"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Chords"
 msgstr "Акорлар"
@@ -1349,6 +1396,7 @@ msgstr "Акорлар"
 msgid "This monitor"
 msgstr "Бу екран"
 
+#: src/page/about.tsx
 #: src/page/settings.tsx
 msgid "Update Songs"
 msgstr "Илахилери Гюнджелле"
@@ -1415,6 +1463,7 @@ msgid "Stars"
 msgstr "Йылдыздар"
 
 #: src/component/search-area.tsx
+#: src/page/about.tsx
 msgid "Show more search options"
 msgstr "Даха фазла арама сеченеклери гьостер"
 
@@ -1443,6 +1492,10 @@ msgstr "Джанлъ Листейи Пайлаш"
 msgid "Increase reference pitch"
 msgstr "Реферанс пердейи артър"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Download all your sets, favourites and settings as a Worship Leader data file which can be imported on another device."
+msgstr "Тюм листелеринизи, фаворилеринизи ве аярларънъзъ башка бир джихазда импорт едилебилен бир Worship Leader вери досясъ оларак индирин."
+
 #: src/component/basic.tsx
 #: src/component/song-view-options.tsx
 #: src/component/songinfo-other.tsx
@@ -1455,8 +1508,13 @@ msgstr "Капат"
 msgid "Rating"
 msgstr "Деерлендирме"
 
+#: src/page/dialog-set-import-export.tsx
+msgid "Import or drag and drop a Worship Leader data file. Existing sets and favourites are kept; sets with the same ID are updated if the imported copy is newer."
+msgstr "Бир Worship Leader вери досясънъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ИД'йе сахип листелер, импорт едилен копя даха йенийсе гюнджелленир."
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
+#: src/page/about.tsx
 #: src/page/set-list.tsx
 #: src/page/set-view.tsx
 #: src/page/sharer.tsx
@@ -1493,6 +1551,7 @@ msgid "Instrument"
 msgstr "Енстрюман"
 
 #: src/component/scripture-references.tsx
+#: src/page/about.tsx
 msgid "Bible version"
 msgstr "Инҹил чевириси"
 
@@ -1503,6 +1562,10 @@ msgstr "Ла"
 #: src/component/top-bar.tsx
 msgid "Menu"
 msgstr "Меню"
+
+#: src/component/song-view-options.tsx
+msgid "Side-by-side translations"
+msgstr "Ян яна чевирилер"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"

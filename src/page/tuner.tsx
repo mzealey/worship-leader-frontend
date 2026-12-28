@@ -111,7 +111,7 @@ export const PageTuner = () => {
 
     return (
         <ThinPage>
-            <div className="tuner-page">
+            <div className="tuner-page" data-help-target="tuner">
                 <TopBar title={t`Tuner`} />
 
                 <div className="tuner-content">

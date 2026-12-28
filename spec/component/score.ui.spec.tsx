@@ -38,6 +38,7 @@ describe('SheetMusicDisplay', () => {
                 toggle_playing = vi.fn();
                 set_instrument = vi.fn();
                 reset_play_position = vi.fn();
+                skip_to_previous_bar = vi.fn();
                 abc_render = abcRenderMock;
                 render = vi.fn((_abc: string, _el: HTMLElement, _opts: any, cb?: () => void) => {
                     if (cb) cb();
@@ -72,6 +73,8 @@ describe('SheetMusicDisplay', () => {
             PauseSong: () => <svg data-testid="icon-pause" />,
             Play: () => <svg data-testid="icon-play" />,
             Pause: () => <svg data-testid="icon-pause" />,
+            RestartAlt: () => <svg data-testid="icon-restart" />,
+            SkipPrevious: () => <svg data-testid="icon-skip-previous" />,
         }));
 
         const mod = await import('../../src/component/score');
@@ -247,6 +250,63 @@ describe('SheetMusicDisplay', () => {
         expect(transpose.subscribe).toHaveBeenCalled();
         unmount();
         expect(unsubscribe).toHaveBeenCalled();
+        vi.useRealTimers();
+    });
+
+    it('shows beginning, previous bar and play controls at the top', async () => {
+        render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+        await waitFor(() => expect(abcRenderMock).toHaveBeenCalled());
+
+        const back = screen.getByRole('button', { name: 'Back to beginning' });
+        const previous = screen.getByRole('button', { name: 'Previous bar' });
+        const play = screen.getByRole('button', { name: 'Play' });
+        expect(back).toBeInTheDocument();
+        expect(previous).toBeInTheDocument();
+        expect(play).toBeInTheDocument();
+
+        fireEvent.click(previous);
+        expect(abcInstance.skip_to_previous_bar).toHaveBeenCalled();
+
+        fireEvent.click(back);
+        expect(abcInstance.reset_play_position).toHaveBeenCalled();
+        expect(abcInstance.toggle_playing).not.toHaveBeenCalledWith(true);
+
+        fireEvent.click(play);
+        expect(abcInstance.toggle_playing).toHaveBeenCalledWith(true);
+        expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+    });
+
+    it('restarts from the beginning on a double tap and toggles playback on a single tap', async () => {
+        vi.useFakeTimers();
+        render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+        await act(async () => {
+            await Promise.resolve();
+        });
+        const sheetBox = document.querySelector('.sheet-music')!;
+
+        fireEvent.click(sheetBox);
+        act(() => {
+            vi.advanceTimersByTime(280);
+        });
+        expect(abcInstance.toggle_playing).toHaveBeenCalledWith(true);
+        fireEvent.click(sheetBox);
+        act(() => {
+            vi.advanceTimersByTime(280);
+        });
+        expect(abcInstance.toggle_playing).toHaveBeenLastCalledWith(false);
+
+        abcInstance.toggle_playing.mockClear();
+        abcInstance.reset_play_position.mockClear();
+        fireEvent.click(sheetBox);
+        fireEvent.click(sheetBox);
+        expect(abcInstance.reset_play_position).toHaveBeenCalledTimes(1);
+        expect(abcInstance.toggle_playing).toHaveBeenNthCalledWith(1, false);
+        expect(abcInstance.toggle_playing).toHaveBeenNthCalledWith(2, true);
+        act(() => {
+            vi.advanceTimersByTime(300);
+        });
+        // The second click of the double tap must not trigger a delayed single-click toggle.
+        expect(abcInstance.toggle_playing).toHaveBeenCalledTimes(2);
         vi.useRealTimers();
     });
 });

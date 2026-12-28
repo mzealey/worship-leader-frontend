@@ -62,6 +62,10 @@ export function load_play_script(): Promise<void> {
 
 export class ABC {
     private _current_audio: Float32Array[] = [];
+    private _bar_starts: number[] = [];
+    private _bar_positions: { start_index: number; bar: number }[] = [];
+    private _playback_cursor = 0;
+    private _pending_start_index: number | null = null;
     private _active_notes: Record<string, number> = {};
     private abc_set_note: (note_id: string, is_start: boolean) => void;
     private on_instrument_loading: (loading: boolean) => void;
@@ -132,6 +136,15 @@ export class ABC {
                       if (!this._playing) return;
 
                       this._last_play_pos = note_id;
+                      if (is_start) {
+                          const notes = this._current_audio;
+                          for (let i = this._playback_cursor; i < notes.length; i++) {
+                              if (notes[i][0] === note_id) {
+                                  this._playback_cursor = i;
+                                  break;
+                              }
+                          }
+                      }
                       this.abc_set_note(String(note_id), is_start);
 
                       const noteKey = String(note_id);
@@ -181,8 +194,11 @@ export class ABC {
             const notes = this._current_audio;
             let start_pos = 0;
 
-            // convert the last position note id into the note in the play routine and then rewind a little
-            if (this._last_play_pos) {
+            if (this._pending_start_index !== null) {
+                start_pos = this._pending_start_index;
+                this._pending_start_index = null;
+            } else if (this._last_play_pos) {
+                // convert the last position note id into the note in the play routine and then rewind a little
                 // Find the note
                 let note_offset: number | undefined;
                 for (let i = 0; i < notes.length; i++) {
@@ -203,17 +219,68 @@ export class ABC {
                 }
             }
 
+            this._playback_cursor = start_pos;
             this._abc_play.play(start_pos, 100000, notes);
         } else this._abc_play.stop();
     }
 
     reset_play_position() {
         this._last_play_pos = 0;
+        this._playback_cursor = 0;
+        this._pending_start_index = null;
     }
 
-    set_audio(audio: Float32Array[] = []) {
+    skip_to_previous_bar() {
+        const notes = this._current_audio;
+        if (!notes.length) return;
+
+        let current_bar_pos = 0;
+        for (let i = 0; i < this._bar_positions.length; i++) {
+            if (this._bar_positions[i].start_index <= this._playback_cursor) current_bar_pos = i;
+            else break;
+        }
+        const target = this._bar_positions[Math.max(0, current_bar_pos - 1)]?.start_index ?? 0;
+        this._seek_to_index(target);
+    }
+
+    private _seek_to_index(index: number) {
+        const notes = this._current_audio;
+        if (index < 0 || index >= notes.length) return;
+        this._playback_cursor = index;
+        this._last_play_pos = notes[index]?.[0] ?? 0;
+
+        if (this._playing && this._abc_play) {
+            this._abc_play.stop();
+            for (const note_id in this._active_notes) this.abc_set_note(note_id, false);
+            this._active_notes = {};
+            this._pending_start_index = null;
+            this._abc_play.play(index, 100000, notes);
+        } else {
+            this._pending_start_index = index;
+        }
+    }
+
+    private _build_bar_positions() {
+        this._bar_positions = [];
+        if (!this._current_audio.length) return;
+
+        let last_bar: number | undefined;
+        for (let i = 0; i < this._current_audio.length; i++) {
+            const istart = this._current_audio[i][0];
+            let bar = this._bar_starts.findIndex((bar_start) => bar_start > istart);
+            if (bar === -1) bar = this._bar_starts.length;
+            if (bar !== last_bar) {
+                this._bar_positions.push({ start_index: i, bar });
+                last_bar = bar;
+            }
+        }
+    }
+
+    set_audio(audio: Float32Array[] = [], bar_starts: number[] = []) {
         this.reset_play_position();
         this._current_audio = audio;
+        this._bar_starts = bar_starts;
+        this._build_bar_positions();
     }
 
     async abc_render(details: AbcRenderRequest): Promise<AbcRenderResult> {

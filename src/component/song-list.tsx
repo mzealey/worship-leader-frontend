@@ -200,6 +200,65 @@ export const SongListLink = memo(
             [noAddToSet],
         );
 
+        const long_press_timer_ref = useRef<number | undefined>(undefined);
+        const long_press_start_ref = useRef<{ x: number; y: number } | undefined>(undefined);
+        const long_press_triggered_ref = useRef(false);
+
+        const clearLongPress = useCallback(() => {
+            if (long_press_timer_ref.current !== undefined) {
+                window.clearTimeout(long_press_timer_ref.current);
+                long_press_timer_ref.current = undefined;
+            }
+            long_press_start_ref.current = undefined;
+        }, []);
+
+        useEffect(() => clearLongPress, [clearLongPress]);
+
+        const handleTouchStart = useCallback(
+            (e: React.TouchEvent) => {
+                if (noAddToSet || isPlayer || e.touches.length !== 1) return;
+                const touch = e.touches[0];
+                clearLongPress();
+                long_press_triggered_ref.current = false;
+                long_press_start_ref.current = { x: touch.clientX, y: touch.clientY };
+                long_press_timer_ref.current = window.setTimeout(() => {
+                    long_press_triggered_ref.current = true;
+                    setAddToSet(true);
+                }, 550);
+            },
+            [clearLongPress, isPlayer, noAddToSet],
+        );
+
+        const handleTouchMove = useCallback(
+            (e: React.TouchEvent) => {
+                const start = long_press_start_ref.current;
+                if (!start || e.touches.length !== 1) return;
+                const touch = e.touches[0];
+                if (Math.abs(touch.clientX - start.x) > 10 || Math.abs(touch.clientY - start.y) > 10) clearLongPress();
+            },
+            [clearLongPress],
+        );
+
+        const handleTouchEnd = useCallback(
+            (e: React.TouchEvent) => {
+                clearLongPress();
+                if (long_press_triggered_ref.current) {
+                    e.preventDefault();
+                    window.setTimeout(() => {
+                        long_press_triggered_ref.current = false;
+                    }, 0);
+                }
+            },
+            [clearLongPress],
+        );
+
+        const handleClick = useCallback((e: React.MouseEvent) => {
+            if (!long_press_triggered_ref.current) return;
+            e.preventDefault();
+            e.stopPropagation();
+            long_press_triggered_ref.current = false;
+        }, []);
+
         const path = set_id ? `/song/${song.id}/${set_id}` : `/song/${song.id}`;
         const handlePlay = useCallback(
             (e: React.MouseEvent) => {
@@ -260,8 +319,12 @@ export const SongListLink = memo(
                     disablePadding
                     ref={realRef}
                     className={clsx('song-list-item', withStripe && 'stripe', children && 'with-icons', `songid-${song.id}`)}
+                    onTouchStart={handleTouchStart}
+                    onTouchMove={handleTouchMove}
+                    onTouchEnd={handleTouchEnd}
+                    onTouchCancel={clearLongPress}
                 >
-                    <ListItemButton component={Link} to={path} onContextMenu={handleAddToSet} selected={is_active}>
+                    <ListItemButton component={Link} to={path} onContextMenu={handleAddToSet} onClick={handleClick} selected={is_active}>
                         <SongListLinkHeader song={song} prefix={prefix}>
                             {children}
                         </SongListLinkHeader>

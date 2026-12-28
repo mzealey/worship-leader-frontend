@@ -7,6 +7,7 @@ import { parse_scripture_references, scripture_reference_url } from '../scriptur
 import { useSetting } from '../settings-store';
 import { AppDialog } from './app-dialog';
 import * as Icon from './icons';
+import { InfoTip } from './info-tip';
 
 function useBibleVersion(): [string, (version: string) => void] {
     const [raw_version, set_version] = useSetting('bible-version');
@@ -14,7 +15,7 @@ function useBibleVersion(): [string, (version: string) => void] {
     return [version, set_version];
 }
 
-export function BibleVersionPicker({ showLabel = false, className }: { showLabel?: boolean; className?: string }) {
+export function BibleVersionPicker({ showLabel = false, className, help }: { showLabel?: boolean; className?: string; help?: string }) {
     const [version, set_version] = useBibleVersion();
     const [open, set_open] = useState(false);
     const [search, set_search] = useState('');
@@ -40,7 +41,12 @@ export function BibleVersionPicker({ showLabel = false, className }: { showLabel
 
     return (
         <span className={clsx('bible-version-picker', className)}>
-            {showLabel ? <span className="bible-version-label">{t`Bible version`}</span> : null}
+            {showLabel ? (
+                <span className="bible-version-label">
+                    {t`Bible version`}
+                    {help ? <InfoTip text={help} /> : null}
+                </span>
+            ) : null}
             <Button
                 size="small"
                 variant="text"

@@ -514,12 +514,12 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                             ) : null}
 
                             {display_lyrics ? (
-                                <ImageButton key="correct" icon={Icon.EditSong} onClick={do_show_edit}>
+                                <ImageButton key="correct" icon={Icon.EditSong} onClick={do_show_edit} data-help-target="song-correct">
                                     {t`Correct Song`}
                                 </ImageButton>
                             ) : null}
                             {display_lyrics ? (
-                                <ImageButton key="new" icon={Icon.NewSong} onClick={show_new}>
+                                <ImageButton key="new" icon={Icon.NewSong} onClick={show_new} data-help-target="song-new">
                                     {t`Submit New Song`}
                                 </ImageButton>
                             ) : null}
@@ -543,14 +543,14 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                         ['view-options', 'presentation-options'],
                     ]}
                 >
-                    <FavouriteButton key="favourite" song={song} />
+                    <FavouriteButton key="favourite" song={song} dataHelpTarget="song-favourite" />
 
                     {set_id ? (
                         <ImageButton key="set-toggle" component={Link} to={`/song/${requested_song_id}`} icon={Icon.ExitSet}>
                             {t`Exit Set`}
                         </ImageButton>
                     ) : (
-                        <ImageButton key="set-toggle" onClick={show_add_to_set} icon={Icon.AddToSet}>
+                        <ImageButton key="set-toggle" onClick={show_add_to_set} icon={Icon.AddToSet} data-help-target="song-add-to-set">
                             {t`Add to Set`}
                         </ImageButton>
                     )}
@@ -562,10 +562,11 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                             enter_single_presentor_mode={enter_single_presentor_mode}
                             auto_present={present_on_load}
                             song_ready={!!song && !song_loading}
+                            data_help_target="song-present"
                         />
                     ) : null}
 
-                    <ImageButton key="share" onClick={show_share} icon={Icon.Share}>
+                    <ImageButton key="share" onClick={show_share} icon={Icon.Share} data-help-target="song-share">
                         {t`Share`}
                     </ImageButton>
 
@@ -575,6 +576,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                         icon={Icon.Tune}
                         aria-expanded={show_view_options}
                         aria-controls="song-view-options"
+                        data-help-target="song-view-options"
                     >
                         {t`View Options`}
                     </ImageButton>

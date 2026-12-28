@@ -1,14 +1,17 @@
 import { t } from '@lingui/core/macro';
-import { Alert, Button, FormControlLabel, LinearProgress, Switch, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Alert, Button, FormControlLabel, LinearProgress, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { useAppMode } from '../app-mode';
 import { AppModeChooser } from '../component/app-mode-chooser';
 import { ImageButton, ThinPage } from '../component/basic';
 import { CopyButton } from '../component/copy-button';
 import * as Icon from '../component/icons';
+import { InfoTip } from '../component/info-tip';
 import { send_ui_notification } from '../component/notify';
 import { PresentationOptions } from '../component/presentation-options';
 import { BibleVersionPicker } from '../component/scripture-references';
+import { SettingSwitch } from '../component/setting-controls';
+import { SongLanguagesControl } from '../component/song-languages-control';
 import { SongViewOptionsContent, ViewOptionSwitch } from '../component/song-view-options';
 import { TopBar } from '../component/top-bar';
 import { UILanguageChooser } from '../component/uilanguagechooser';
@@ -23,7 +26,6 @@ import type { Settings } from '../settings-store';
 import { useSetting } from '../settings-store';
 import { capitalize_first, date_as_utc, is_cordova } from '../util';
 import { AboutDialog } from './about';
-import { DialogDbLangs } from './db-langs';
 import { PageSetImportExport } from './dialog-set-import-export';
 
 interface VersionOptions {
@@ -86,19 +88,6 @@ const SettingsPageVersion = () => {
     );
 };
 
-const SettingSwitch = ({ setting, label }: { setting: keyof Settings; label: string }) => {
-    const [isSet, setSetting] = useSetting(setting) as [boolean, (_isSet: boolean) => void];
-
-    return (
-        <FormControlLabel
-            className="settings-label"
-            label={label}
-            labelPlacement="start"
-            control={<Switch checked={isSet} onChange={(_e, checked) => setSetting(checked)} />}
-        />
-    );
-};
-
 interface ReloadDBBtnProps {
     fullWidth?: boolean;
 }
@@ -152,13 +141,15 @@ export function days_until(ts: number, now = Date.now()): number {
 const SettingsSection = ({
     title,
     icon: IconComponent,
+    target,
     children,
 }: {
     title: string;
     icon?: React.ComponentType<{ className?: string }>;
+    target?: string;
     children: ReactNode;
 }) => (
-    <section className="settings-section">
+    <section className="settings-section" data-help-target={target}>
         <Typography component="h2" variant="subtitle1" className="settings-section-heading">
             {IconComponent ? <IconComponent className="settings-section-icon" /> : null}
             <span>{title}</span>
@@ -205,7 +196,6 @@ export const PageSettings = () => {
     const [theme, setTheme] = useSetting('theme');
     const [dbType, setDbType] = useState<string>('');
     const [nextUpdateTs, setNextUpdateTs] = useState<number | null>(null);
-    const [showDbLang, setShowDbLang] = useState<boolean>(false);
     const [showImportExport, setShowImportExport] = useState<boolean>(false);
     const [showAbout, setShowAbout] = useState<boolean>(false);
     const [switchingDb, setSwitchingDb] = useState<boolean>(false);
@@ -248,34 +238,35 @@ export const PageSettings = () => {
         <ThinPage>
             <div className="settings-page">
                 <TopBar title={t`Settings`}>
-                    <ImageButton component="a" href="mailto:contact@worshipleaderapp.com" icon={Icon.Mail}>
+                    <ImageButton component="a" href="mailto:contact@worshipleaderapp.com" icon={Icon.Mail} data-help-target="settings-contact">
                         {t`Contact`}
                     </ImageButton>
                 </TopBar>
                 <div className="settings-content">
-                    <SettingsSection title={t`App`} icon={Icon.Settings}>
+                    <SettingsSection title={t`App`} icon={Icon.Settings} target="settings-app">
                         <FormControlLabel
                             className="settings-label settings-language-label"
                             label={t`App language`}
                             labelPlacement="start"
                             control={<UILanguageChooser className="settings-control" />}
+                            data-help-target="settings-app-language"
                         />
 
-                        <div className="settings-field">
+                        <div className="settings-field" data-help-target="settings-app-mode">
                             <span className="settings-field-label">{t`App mode`}</span>
                             <AppModeChooser />
                         </div>
 
-                        <div className="settings-field">
+                        <div className="settings-field" data-help-target="settings-song-languages">
                             <span className="settings-field-label">{t`Song Languages`}</span>
-                            <Button color="primary" variant="contained" fullWidth startIcon={<Icon.Language />} onClick={() => setShowDbLang(true)}>
-                                {t`Choose Song Languages`}
-                            </Button>
-                            {showDbLang ? <DialogDbLangs onClose={() => setShowDbLang(false)} /> : null}
+                            <SongLanguagesControl />
                         </div>
 
-                        <div className="settings-field">
-                            <span className="settings-field-label">{t`Theme`}</span>
+                        <div className="settings-field" data-help-target="settings-theme">
+                            <span className="settings-field-label">
+                                {t`Theme`}
+                                <InfoTip text="Choose the app colour scheme. Printing always stays black on white." />
+                            </span>
                             <ToggleButtonGroup
                                 exclusive
                                 size="small"
@@ -328,7 +319,9 @@ export const PageSettings = () => {
                                     <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />
                                 </div>
 
-                                <BibleVersionPicker showLabel />
+                                <div className="settings-row" data-help-target="settings-bible-version">
+                                    <BibleVersionPicker showLabel help="The Bible version used when you open a scripture reference." />
+                                </div>
 
                                 <Button
                                     color="primary"
@@ -336,6 +329,7 @@ export const PageSettings = () => {
                                     fullWidth
                                     startIcon={<Icon.ImportExport />}
                                     onClick={() => setShowImportExport(true)}
+                                    data-help-target="settings-import-export"
                                 >
                                     {t`Import/Export`}
                                 </Button>
@@ -353,19 +347,19 @@ export const PageSettings = () => {
 
                     {!isPlayer ? (
                         <>
-                            <SettingsSection title={t`View options`} icon={Icon.Tune}>
+                            <SettingsSection title={t`View options`} icon={Icon.Tune} target="settings-view-options">
                                 <SongViewOptionsContent />
                             </SettingsSection>
 
-                            <SettingsSection title={t`Presentation`} icon={Icon.PresentCast}>
+                            <SettingsSection title={t`Presentation`} icon={Icon.PresentCast} target="settings-presentation">
                                 <PresentationOptions />
                             </SettingsSection>
                         </>
                     ) : null}
 
                     {may_support_offline() && (
-                        <SettingsSection title={t`Database`} icon={Icon.Storage}>
-                            <div className="settings-field">
+                        <SettingsSection title={t`Database`} icon={Icon.Storage} target="settings-database">
+                            <div className="settings-field" data-help-target="song-database">
                                 <span className="settings-field-label">{t`Song Database`}</span>
                                 <ToggleButtonGroup
                                     exclusive
@@ -378,10 +372,14 @@ export const PageSettings = () => {
                                     aria-label={t`Song Database`}
                                 >
                                     <ToggleButton value="online">
-                                        <DbOptionLabel text={t`Online: All languages, but requires internet connection and is slower`} />
+                                        <DbOptionLabel
+                                            text={t`Online: All languages, always the latest songs and uses less storage, but needs internet and is slower`}
+                                        />
                                     </ToggleButton>
                                     <ToggleButton value="offline">
-                                        <DbOptionLabel text={t`Offline: Download language packs for offline usage`} />
+                                        <DbOptionLabel
+                                            text={t`Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible`}
+                                        />
                                     </ToggleButton>
                                 </ToggleButtonGroup>
                                 {switchingDb ? (
@@ -411,16 +409,16 @@ export const PageSettings = () => {
                         </SettingsSection>
                     )}
 
-                    <SettingsSection title={t`App information`} icon={Icon.Details}>
+                    <SettingsSection title={t`App information`} icon={Icon.Details} target="settings-app-information">
                         <Button
                             variant="outlined"
                             color="primary"
                             fullWidth
-                            startIcon={<Icon.Details />}
+                            startIcon={<Icon.Help />}
                             onClick={() => setShowAbout(true)}
                             className="settings-about-button"
                         >
-                            About Worship Leader
+                            {t`Help`}
                         </Button>
                         <SettingsPageVersion />
                     </SettingsSection>

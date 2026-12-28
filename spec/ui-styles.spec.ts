@@ -285,6 +285,7 @@ describe('shared UI styles', () => {
     it('styles the about guide as a large scrollable dialog with readable feature cards', () => {
         const css = compile_scss('src/sass/index.scss');
         expect(css).toMatch(/\.about-dialog \.MuiDialog-paper\s*\{[^}]*width:\s*min\(920px, 100vw - 48px\)/);
+        expect(css).toMatch(/\.about-dialog \.MuiDialog-paper\s*\{[^}]*height:\s*auto/);
         expect(css).toMatch(/\.about-dialog \.MuiDialogContent-root\s*\{[^}]*overflow-y:\s*auto/);
         expect(css).toMatch(/\.about-page \.about-feature-list\s*\{[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
         expect(css).toMatch(/\.about-page \.about-feature-access\s*\{[^}]*overflow-wrap:\s*anywhere/);
@@ -293,6 +294,44 @@ describe('shared UI styles', () => {
     it('moves the About trigger into the desktop header and keeps a mobile settings fallback', () => {
         const css = compile_scss('src/sass/index.scss');
         expect(css).toMatch(/@media \(min-width: 900px\)\s*\{\s*\.settings-page \.settings-about-button\s*\{[^}]*display:\s*none/);
+    });
+
+    it('styles the about guide help links, inline controls and format examples', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.about-feature-access-wrap\s*\{[^}]*margin-top:\s*auto/);
+        expect(css).toMatch(/\.about-feature-access-wrap \.about-feature-access\s*\{[^}]*cursor:\s*pointer/);
+        expect(css).toMatch(/\.about-inline-link\s*\{[^}]*text-decoration:\s*underline/);
+        expect(css).not.toMatch(/\.about-inline-setting\b/);
+        expect(css).not.toMatch(/\.about-inline-slider\b/);
+        expect(css).toMatch(/\.about-tabs\s*\{[^}]*position:\s*sticky/);
+        expect(css).not.toMatch(/\.about-section-new\b/);
+        expect(css).not.toMatch(/\.about-footer-note\b/);
+        expect(css).toMatch(/\.about-format-example\s*\{[^}]*white-space:\s*pre/);
+        expect(css).toMatch(/\.setting-switch-label\s*\{[^}]*justify-content:\s*space-between/);
+    });
+
+    it('styles the print songbook settings with the settings cards and controls', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.print-songbook-page\s*\{[^}]*max-width:\s*100vw/);
+        expect(css).toMatch(/\.print-songbook-stepper\s*\{[^}]*border-radius:\s*14px/);
+        expect(css).toMatch(/\.print-songbook-stepper \.MuiIconButton-root\s*\{[^}]*background-color:\s*var\(--mui-palette-background-paper\)/);
+        expect(css).toMatch(/\.score-play\s*\{[^}]*display:\s*flex/);
+        expect(css).toMatch(/\.score-play\s*\{[^}]*gap:/);
+    });
+
+    it('styles info tip buttons, help target flashes and swipe-to-delete rows', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.info-tip-button\.MuiIconButton-root\s*\{[^}]*width:\s*26px/);
+        expect(css).toMatch(/\.help-target-flash\s*\{[^}]*animation:\s*help-target-flash/);
+        expect(css).toMatch(/@keyframes help-target-flash\s*\{[^}]*outline:/);
+        expect(css).toMatch(/\.set-list-item\s*\{[^}]*touch-action:\s*pan-y/);
+        expect(css).toMatch(/\.sortable-set-list \.sortable-set-row-content\s*\{[^}]*touch-action:\s*pan-y/);
+    });
+
+    it('restricts the details panel and album art when lyrics are hidden', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.songinfo-page > \.songinfo-side-panel\s*\{[^}]*max-width:\s*640px/);
+        expect(css).toMatch(/\.songinfo-page > \.songinfo-side-panel \.sidebar-top-image\s*\{[^}]*width:\s*min\(100%, 320px\)/);
     });
 
     it('styles the tuner with the same cards and controls as the other pages', () => {

@@ -12,8 +12,8 @@
     .MuiDialog-paper {
         width: min(920px, calc(100vw - 48px));
         max-width: 920px;
-        height: min(84vh, 860px);
-        max-height: 86vh;
+        height: auto;
+        max-height: min(86vh, 860px);
         overflow: hidden;
     }
 
@@ -41,6 +41,60 @@
     flex-direction: column;
     gap: 20px;
     padding: 16px 0 8px;
+
+    .about-tabs {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        margin: -16px -22px 0;
+        padding: 0 14px;
+        min-height: 44px;
+        background-color: var(--mui-palette-background-paper);
+        border-bottom: 1px solid var(--mui-palette-border-main);
+
+        .MuiTab-root {
+            min-height: 44px;
+            padding: 8px 12px;
+            font-family: var(--app-font-display);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1.25;
+            text-transform: none;
+            color: var(--mui-palette-text-secondary);
+        }
+
+        .MuiTab-root.Mui-selected {
+            color: var(--mui-palette-primary-main);
+            font-weight: 700;
+        }
+
+        .MuiTabs-indicator {
+            height: 2px;
+            border-radius: 999px;
+            background-color: var(--mui-palette-primary-main);
+        }
+
+        @media (max-width: 599.95px) {
+            margin: -12px -16px 0;
+            padding: 0 10px;
+        }
+    }
+
+    .about-tab-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .about-feature-control {
+        width: 100%;
+        margin-top: auto;
+
+        .MuiButton-root {
+            min-height: 42px;
+            border-radius: 12px;
+        }
+    }
 
     .about-hero {
         display: flex;
@@ -104,17 +158,6 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
-    }
-
-    .about-section-new {
-        padding: 16px;
-        border: 1px solid var(--mui-palette-border-main);
-        border-radius: 18px;
-        background-color: var(--mui-palette-background-grey);
-
-        .about-feature {
-            background-color: var(--mui-palette-background-paper);
-        }
     }
 
     .about-section-heading {
@@ -217,13 +260,6 @@
         line-height: 1.4;
         text-transform: uppercase;
     }
-
-    .about-footer-note {
-        display: block;
-        padding-top: 2px;
-        color: var(--mui-palette-text-secondary);
-        line-height: 1.5;
-    }
 }
 
 @media (max-width: 740px) {
@@ -270,12 +306,168 @@
             }
         }
 
-        .about-section-new {
-            padding: 13px;
-        }
-
         .about-section-heading {
             flex-wrap: wrap;
         }
     }
+}
+
+.about-feature-access-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.about-feature-access-wrap .about-feature-access {
+    position: relative;
+    margin-top: 0;
+    padding-inline-end: 28px;
+    border: 0;
+    width: 100%;
+    text-align: start;
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
+    transition:
+        background-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast);
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--mui-palette-border-main);
+        box-shadow: 0 0 0 1px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.35);
+    }
+
+    &:active {
+        transform: scale(0.995);
+    }
+}
+
+.about-feature-access-text {
+    display: inline;
+}
+
+.about-feature-access-arrow {
+    position: absolute;
+    inset-inline-end: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mui-palette-primary-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform var(--app-transition-fast);
+}
+
+.about-feature-access-wrap .about-feature-access:hover .about-feature-access-arrow {
+    transform: translateY(-50%) translateX(2px);
+}
+
+body[dir='rtl'] .about-feature-access-arrow,
+body[dir='rtl'] .about-feature-access-wrap .about-feature-access:hover .about-feature-access-arrow {
+    transform: translateY(-50%) scaleX(-1);
+}
+
+.about-feature-title-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--mui-palette-text-primary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-align: start;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--mui-palette-primary-main);
+    }
+}
+
+.about-feature-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.about-section-link {
+    padding: 2px 8px;
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 999px;
+    background-color: var(--mui-palette-background-paper);
+    color: var(--mui-palette-primary-main);
+    font-family: inherit;
+    font-size: 0.6875rem;
+    font-weight: 650;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.09);
+    }
+}
+
+.about-inline-link {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--mui-palette-primary-main);
+    font: inherit;
+    line-height: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        text-decoration-thickness: 2px;
+    }
+}
+
+.about-format-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 15px;
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 14px;
+    background-color: var(--mui-palette-background-default);
+}
+
+.about-format-guide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.about-format-tabs .MuiToggleButton-root {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    text-transform: none;
+}
+
+.about-format-example {
+    margin: 0;
+    max-height: 260px;
+    overflow: auto;
+    padding: 10px 12px;
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 10px;
+    background-color: var(--mui-palette-background-grey);
+    color: var(--mui-palette-text-primary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    white-space: pre;
+    tab-size: 4;
 }

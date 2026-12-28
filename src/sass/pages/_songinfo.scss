@@ -56,4 +56,22 @@
             top: calc(var(--app-header-height, 60px) + 68px);
         }
     }
+
+    // When lyrics are hidden the details panel is the main content, so keep
+    // it and its album artwork to a sensible reading width.
+    > .songinfo-side-panel {
+        width: min(100% - 32px, 640px);
+        max-width: 640px;
+        margin: 18px auto 32px;
+        align-self: center;
+
+        .sidebar-top-image {
+            width: min(100%, 320px);
+        }
+
+        @media (max-width: 599.95px) {
+            width: calc(100% - 20px);
+            margin: 10px auto 20px;
+        }
+    }
 }

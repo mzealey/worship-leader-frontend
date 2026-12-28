@@ -30,6 +30,8 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
     const sheetMusicRef = useRef<HTMLDivElement>(null);
     const longpressTimerRef = useRef<number | null>(null);
     const longpressTimerRanRef = useRef<boolean>(false);
+    const clickTimerRef = useRef<number | null>(null);
+    const playingRef = useRef<boolean>(false);
     const lastRequestRef = useRef<AbcRenderRequest | null>(null);
     const renderRequestIdRef = useRef<number>(0);
     const abcRef = useRef<ABC | null>(null);
@@ -56,17 +58,38 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         }
     };
 
+    const clearClickTimer = () => {
+        if (clickTimerRef.current !== null) {
+            clearTimeout(clickTimerRef.current);
+            clickTimerRef.current = null;
+        }
+    };
+
     const togglePlaying = (newPlaying: boolean) => {
-        console.log('togglePlaying', newPlaying, abcRef.current);
         abcRef.current?.toggle_playing(newPlaying);
+        playingRef.current = newPlaying;
         setPlaying(newPlaying);
     };
 
-    const longPress = () => {
+    const restartFromBeginning = () => {
         clearLongpressTimer();
+        clearClickTimer();
         togglePlaying(false);
         abcRef.current?.reset_play_position();
         togglePlaying(true);
+    };
+
+    const playFromBeginning = () => {
+        clearClickTimer();
+        const was_playing = playingRef.current;
+        if (was_playing) togglePlaying(false);
+        abcRef.current?.reset_play_position();
+        if (was_playing) togglePlaying(true);
+    };
+
+    const skipToPreviousBar = () => {
+        clearClickTimer();
+        abcRef.current?.skip_to_previous_bar();
     };
 
     const onTouchStart = () => {
@@ -74,7 +97,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         if (!longpressTimerRef.current) {
             longpressTimerRef.current = window.setTimeout(() => {
                 longpressTimerRanRef.current = true;
-                longPress();
+                restartFromBeginning();
             }, 1000);
         }
     };
@@ -88,13 +111,25 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
     };
 
     const onContextMenu = (e: React.MouseEvent) => {
-        longPress();
+        restartFromBeginning();
         e.preventDefault();
         e.stopPropagation();
     };
 
     const onClick = () => {
-        togglePlaying(!playing);
+        if (longpressTimerRanRef.current) {
+            longpressTimerRanRef.current = false;
+            return;
+        }
+        if (clickTimerRef.current !== null) {
+            clearClickTimer();
+            restartFromBeginning();
+            return;
+        }
+        clickTimerRef.current = window.setTimeout(() => {
+            clickTimerRef.current = null;
+            togglePlaying(!playingRef.current);
+        }, 280);
     };
 
     const rerender = useCallback(() => {
@@ -124,7 +159,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
             .then((render) => {
                 if (request_id !== renderRequestIdRef.current) return;
                 console.log('abc_render', render);
-                abcRef.current?.set_audio(render.audio);
+                abcRef.current?.set_audio(render.audio, render.bar_starts);
 
                 if (!sheetMusicRef.current) return;
 
@@ -165,11 +200,19 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
     useEffect(() => {
         if (!song || !abc_file) return;
 
+        clearClickTimer();
         togglePlaying(false);
         song_feedback('sheet_view', song.id);
         file_feedback('sheet_view', song.id, abc_file.id);
         rerender();
     }, [song, abc_file, rerender]);
+
+    useEffect(() => {
+        return () => {
+            clearLongpressTimer();
+            clearClickTimer();
+        };
+    }, []);
 
     // Watch transpose changes
     useEffect(() => {
@@ -222,9 +265,22 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
             {!in_presentation && (
                 <div className="score-play">
                     {!isLoading && (
-                        <IconButton onClick={onClick} color="primary" aria-label={playing ? t`Pause` : t`Play`}>
-                            {playing ? <Icon.Pause /> : <Icon.Play />}
-                        </IconButton>
+                        <>
+                            <IconButton onClick={playFromBeginning} aria-label={t`Back to beginning`} title={t`Back to beginning`} disabled={!abc_file}>
+                                <Icon.RestartAlt />
+                            </IconButton>
+                            <IconButton onClick={skipToPreviousBar} aria-label={t`Previous bar`} title={t`Previous bar`} disabled={!abc_file}>
+                                <Icon.SkipPrevious />
+                            </IconButton>
+                            <IconButton
+                                onClick={() => togglePlaying(!playing)}
+                                color="primary"
+                                aria-label={playing ? t`Pause` : t`Play`}
+                                title={playing ? t`Pause` : t`Play`}
+                            >
+                                {playing ? <Icon.Pause /> : <Icon.Play />}
+                            </IconButton>
+                        </>
                     )}
                 </div>
             )}

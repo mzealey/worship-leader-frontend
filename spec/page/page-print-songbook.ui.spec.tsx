@@ -88,10 +88,12 @@ describe('PagePrintSongbook', () => {
         vi.useRealTimers();
     });
 
-    it('renders print songbook page', () => {
+    it('renders print songbook page without a Set top bar item', () => {
         renderWithRouter(<PagePrintSongbook set_id={1} />);
 
         expect(screen.getByText('Print Songbook')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Set' })).toBeNull();
+        expect(screen.queryByRole('link', { name: 'Set' })).toBeNull();
     });
 
     it('renders paper size options', () => {
@@ -100,6 +102,19 @@ describe('PagePrintSongbook', () => {
         expect(screen.getByText('Paper Size')).toBeInTheDocument();
         expect(screen.getByText('Font size')).toBeInTheDocument();
         expect(screen.getByText('Columns')).toBeInTheDocument();
+    });
+
+    it('groups the controls into settings-style cards with headings and icons', () => {
+        renderWithRouter(<PagePrintSongbook set_id={1} />);
+
+        const sections = document.querySelectorAll('.print-songbook-settings .settings-section');
+        expect(sections).toHaveLength(3);
+        expect([...sections].map((section) => section.querySelector('.settings-section-heading')?.textContent)).toEqual(['Layout', 'Include', 'Print']);
+        for (const section of sections) {
+            expect(section.querySelector('.settings-section-heading svg')).toBeInTheDocument();
+            expect(section.querySelector('.settings-section-content')).toBeInTheDocument();
+        }
+        expect(document.querySelector('.print-songbook-page')).toHaveClass('settings-page');
     });
 
     it('renders language selector', () => {
@@ -144,19 +159,19 @@ describe('PagePrintSongbook', () => {
         expect(screen.getByText('100%')).toBeInTheDocument();
     });
 
-    it('renders boolean setting checkboxes', () => {
+    it('renders boolean setting switches', () => {
         renderWithRouter(<PagePrintSongbook set_id={1} />);
 
         expect(screen.getByText('Include Chords?')).toBeInTheDocument();
         expect(screen.getByText('Include Front Page')).toBeInTheDocument();
-        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).toBeChecked();
+        expect(screen.getByRole('switch', { name: 'Include Chords?' })).toBeChecked();
     });
 
     it('persists layout settings and resets them to defaults', () => {
         const first = renderWithRouter(<PagePrintSongbook set_id={1} />);
         fireEvent.click(screen.getByRole('button', { name: 'A5' }));
         fireEvent.click(screen.getByRole('button', { name: 'Increase font size' }));
-        fireEvent.click(screen.getByRole('checkbox', { name: 'Include Chords?' }));
+        fireEvent.click(screen.getByRole('switch', { name: 'Include Chords?' }));
         fireEvent.click(screen.getByRole('button', { name: '3' }));
 
         expect(JSON.parse(persistentStorage.get('print-songbook-config')!)).toMatchObject({
@@ -171,13 +186,13 @@ describe('PagePrintSongbook', () => {
         expect(screen.getByRole('button', { name: 'A5' })).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getByText('11pt')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: '3' })).toHaveAttribute('aria-pressed', 'true');
-        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).not.toBeChecked();
+        expect(screen.getByRole('switch', { name: 'Include Chords?' })).not.toBeChecked();
 
         fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
         expect(screen.getByRole('button', { name: 'A4' })).toHaveAttribute('aria-pressed', 'true');
         expect(screen.getByText('10pt')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: '2' })).toHaveAttribute('aria-pressed', 'true');
-        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).toBeChecked();
+        expect(screen.getByRole('switch', { name: 'Include Chords?' })).toBeChecked();
         expect(JSON.parse(persistentStorage.get('print-songbook-config')!)).toMatchObject({
             paperSize: 'a4',
             fontSize: 10,
@@ -200,7 +215,7 @@ describe('PagePrintSongbook', () => {
         expect(screen.getByText('16pt')).toBeInTheDocument();
         expect(screen.getByText('50%')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: '2' })).toHaveAttribute('aria-pressed', 'true');
-        expect(screen.getByRole('checkbox', { name: 'Include Chords?' })).toBeChecked();
+        expect(screen.getByRole('switch', { name: 'Include Chords?' })).toBeChecked();
     });
 
     it('renders an iframe for the songbook viewer', () => {

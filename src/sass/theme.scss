@@ -415,3 +415,136 @@ pre:focus {
         transition: none;
     }
 }
+
+// Help tooltips and flashing target after clicking a "How to get there" link
+.info-tip-button.MuiIconButton-root {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    padding: 3px;
+    margin-inline-start: 4px;
+    color: var(--mui-palette-text-secondary);
+    vertical-align: middle;
+
+    svg {
+        font-size: 17px;
+    }
+
+    &:hover {
+        color: var(--mui-palette-primary-main);
+        background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.09);
+    }
+}
+
+.setting-row {
+    width: 100%;
+
+    > .MuiFormControlLabel-root {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.setting-switch-label {
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    margin: 0;
+
+    .MuiFormControlLabel-label {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin-right: 12px;
+        font-size: 0.875rem;
+        font-weight: 520;
+        line-height: 1.4;
+        color: var(--mui-palette-text-primary);
+    }
+
+    .MuiSwitch-root {
+        flex: 0 0 auto;
+    }
+}
+
+.setting-label-title {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+.setting-label-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.setting-label-detail {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--mui-palette-text-secondary);
+}
+
+.settings-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    > .MuiFormControlLabel-root,
+    > .bible-version-picker {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.view-options-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    > .view-options-label {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.view-options-color-field,
+.settings-field.view-options-color-field {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+
+    .chord-color-picker {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+.help-target-flash {
+    animation: help-target-flash 1.8s ease-out;
+}
+
+@keyframes help-target-flash {
+    0%,
+    35% {
+        outline: 3px solid var(--mui-palette-primary-main);
+        outline-offset: 3px;
+        box-shadow: 0 0 0 6px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.2);
+    }
+
+    100% {
+        outline: 3px solid transparent;
+        outline-offset: 3px;
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .help-target-flash {
+        animation: none;
+        outline: 3px solid var(--mui-palette-primary-main);
+        outline-offset: 3px;
+    }
+}

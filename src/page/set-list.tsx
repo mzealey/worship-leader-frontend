@@ -5,6 +5,7 @@ import { useIsPlayerMode } from '../app-mode';
 import { ImageButton } from '../component/basic';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
+import { useSwipeToDelete } from '../component/swipe-to-delete';
 import { TopBar } from '../component/top-bar';
 
 import { SET_DB, on_set_db_update, type SetEntry } from '../set-db';
@@ -48,6 +49,8 @@ const SetListItem = ({ withActions, set, divider, ...props }: SetListItemProps) 
     const [showRename, setShowRename] = useState(false);
     const [showShareDialog, setShowShareDialog] = useState(false);
     const [shareLink, setShareLink] = useState<string | null>(null);
+    const can_delete = !!(withActions && !set.ro);
+    const swipe = useSwipeToDelete(() => setShowDelete(true), !can_delete);
 
     const shareable_set: ShareableSet = {
         ...set,
@@ -79,7 +82,18 @@ const SetListItem = ({ withActions, set, divider, ...props }: SetListItemProps) 
                 />
             ) : null}
 
-            <ListItem key={set.id} disablePadding divider={divider} className="set-list-item">
+            <ListItem
+                key={set.id}
+                disablePadding
+                divider={divider}
+                className="set-list-item"
+                onTouchStart={swipe.onTouchStart}
+                onTouchMove={swipe.onTouchMove}
+                onTouchEnd={swipe.onTouchEnd}
+                onTouchCancel={swipe.onTouchCancel}
+                onClickCapture={swipe.onClickCapture}
+                style={swipe.style}
+            >
                 <ListItemButton nativeButton={false} component={Link} to={`/set-view/${set.id}`} className="set-list-link" {...props}>
                     <ListItemText
                         primary={
@@ -161,14 +175,14 @@ export const PageSetList = () => {
     const [showCreate, setShowCreate] = useState(false);
 
     return (
-        <div className="set-list-page">
+        <div className="set-list-page" data-help-target="set-list">
             <TopBar title={isPlayer ? t`Playlists` : t`Sets`}>
                 {isPlayer ? (
                     <ImageButton icon={Icon.Add} onClick={() => setShowCreate(true)}>
                         {t`New Playlist`}
                     </ImageButton>
                 ) : null}
-                <ImageButton icon={Icon.ImportExport} onClick={() => setShowImportExport(true)}>
+                <ImageButton icon={Icon.ImportExport} onClick={() => setShowImportExport(true)} data-help-target="set-list-import-export">
                     {t`Import/Export`}
                 </ImageButton>
             </TopBar>

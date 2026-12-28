@@ -4,6 +4,11 @@ export function set_navigator(fn?: (to: string) => void) {
     navigate_fn = fn;
 }
 
+export function navigate_to(to: string): void {
+    if (navigate_fn) navigate_fn(to);
+    else window.location.hash = '#' + to;
+}
+
 export function is_song_list_visible(): boolean {
     const path = window.location.hash.replace(/^#/, '').split('?')[0] || '/';
     if (path === '/' || path === '/page-list') return true;

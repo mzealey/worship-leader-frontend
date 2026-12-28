@@ -137,10 +137,21 @@ interface SidebarHeaderProps {
     noPrint?: boolean;
     count?: number;
     icon?: ComponentType<SvgIconProps>;
+    dataHelpTarget?: string;
     children: ReactNode;
 }
 
-const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false, noPrint = false, count, icon: HeaderIcon, children }: SidebarHeaderProps) => {
+const SidebarHeader = ({
+    section,
+    title,
+    partialDisplay = false,
+    oneLine = false,
+    noPrint = false,
+    count,
+    icon: HeaderIcon,
+    dataHelpTarget,
+    children,
+}: SidebarHeaderProps) => {
     const [collapsed, setCollapsed] = useState(false);
 
     useEffect(() => {
@@ -158,7 +169,7 @@ const SidebarHeader = ({ section, title, partialDisplay = false, oneLine = false
 
     // TODO: In most cases only need to render children if not collapsed
     return (
-        <div className={clsx('sidebar-header', noPrint && 'no-print')} title={titleText}>
+        <div className={clsx('sidebar-header', noPrint && 'no-print')} title={titleText} data-help-target={dataHelpTarget}>
             <IconButton
                 className={clsx('sidebar-header-toggle', oneLine ? 'one-line' : 'two-line')}
                 onClick={toggle_collapse}
@@ -296,7 +307,7 @@ export const SongTopInfoSection = ({ song }: { song: Song }) => {
     );
 };
 
-export const FavouriteButton = ({ song, compact }: { song?: Song; compact?: boolean }) => {
+export const FavouriteButton = ({ song, compact, dataHelpTarget }: { song?: Song; compact?: boolean; dataHelpTarget?: string }) => {
     const favourite_version = useFavouriteVersion();
     const [is_favourite, setIsFavourite] = useState(false);
 
@@ -324,6 +335,7 @@ export const FavouriteButton = ({ song, compact }: { song?: Song; compact?: bool
                 aria-label={t`My Favourite`}
                 title={t`My Favourite`}
                 aria-pressed={is_favourite}
+                data-help-target={dataHelpTarget}
             >
                 {is_favourite ? <Icon.SymbolFavourite className="favourite-heart" /> : <Icon.SymbolNotFavourite className="favourite-heart" />}
             </IconButton>
@@ -336,6 +348,7 @@ export const FavouriteButton = ({ song, compact }: { song?: Song; compact?: bool
             className="favourite-button"
             icon={is_favourite ? Icon.SymbolFavourite : Icon.SymbolNotFavourite}
             onClick={toggle_favourite}
+            data-help-target={dataHelpTarget}
         >
             {t`My Favourite`}
         </ImageButton>
@@ -565,7 +578,7 @@ export const SongInfoSide = ({
     const img = (song.albums || []).map((a) => a.album.image_path).filter((img) => !!img)[0];
 
     return (
-        <div id="song-right" className="songinfo-side-panel" ref={(e: HTMLDivElement) => update_item_refs('details', e)}>
+        <div id="song-right" className="songinfo-side-panel" data-help-target="song-details" ref={(e: HTMLDivElement) => update_item_refs('details', e)}>
             <TopImage img={img} />
 
             <div className="songinfo-side-title">
@@ -597,13 +610,20 @@ export const SongInfoSide = ({
             {sections['mp3-words'].length + sections['mp3-instrumentals'].length > 0 && <div ref={(e: HTMLDivElement) => update_item_refs('music', e)} />}
 
             {sections['mp3-words'].length > 0 && (
-                <SidebarHeader section="mp3" noPrint title={t`Song Recordings`} icon={Icon.SymbolHasMP3} count={sections['mp3-words'].length}>
+                <SidebarHeader
+                    section="mp3"
+                    noPrint
+                    title={t`Song Recordings`}
+                    icon={Icon.SymbolHasMP3}
+                    count={sections['mp3-words'].length}
+                    dataHelpTarget="song-recordings"
+                >
                     <AudioSectionEntries items={sections['mp3-words']} />
                 </SidebarHeader>
             )}
 
             {sections['mp3-instrumentals'].length > 0 && (
-                <SidebarHeader section="mp3" noPrint title={t`Instrumental Recordings`} icon={Icon.SymbolHasMP3}>
+                <SidebarHeader section="mp3" noPrint title={t`Instrumental Recordings`} icon={Icon.SymbolHasMP3} dataHelpTarget="song-recordings">
                     <AudioSectionEntries items={sections['mp3-instrumentals']} />
                 </SidebarHeader>
             )}

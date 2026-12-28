@@ -206,7 +206,7 @@ describe('PageSettings', () => {
         expect(screen.queryByRole('heading', { name: 'Display' })).toBeNull();
         expect(within(viewOptionsSection).getByText('Display Lyrics?')).toBeInTheDocument();
         expect(within(viewOptionsSection).getByText('Security measure for people in countries where phones may be searched')).toBeInTheDocument();
-        expect(within(viewOptionsSection).getByText('Do side-by-side display of translated songs')).toBeInTheDocument();
+        expect(within(viewOptionsSection).getByText('Side-by-side translations')).toBeInTheDocument();
     });
 
     it('renders and updates presentation settings', () => {
@@ -429,18 +429,74 @@ describe('PageSettings', () => {
         ]);
     });
 
-    it('opens the About Worship Leader guide from App information', () => {
+    it('shows the setting help detail in a tooltip when the info button is clicked', async () => {
+        renderWithRouter(<PageSettings />);
+
+        const sidebyside_row = document.querySelector('[data-help-target="setting-sidebyside"]')!;
+        fireEvent.click(within(sidebyside_row as HTMLElement).getByRole('button', { name: 'More information' }));
+
+        expect(
+            await screen.findByText(
+                'Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings.',
+            ),
+        ).toBeInTheDocument();
+    });
+
+    it('keeps only non-redundant info help buttons and places them with the label text', () => {
+        renderWithRouter(<PageSettings />);
+        const info_buttons = screen.getAllByRole('button', { name: 'More information' });
+        expect(info_buttons).toHaveLength(6);
+        for (const button of info_buttons) {
+            expect(button.closest('.setting-label-title, .settings-field-label, .bible-version-label')).not.toBeNull();
+        }
+        expect(screen.queryByText('Show chords above the lyrics.')).toBeNull();
+        expect(screen.queryByText('Change the size of the song text.')).toBeNull();
+    });
+
+    it('shows the Bible version info tooltip next to its label', async () => {
+        renderWithRouter(<PageSettings />);
+        const bible_row = document.querySelector('[data-help-target="settings-bible-version"]')!;
+        expect(
+            within(bible_row as HTMLElement)
+                .getByRole('button', { name: 'More information' })
+                .closest('.bible-version-label'),
+        ).toBeInTheDocument();
+
+        fireEvent.click(within(bible_row as HTMLElement).getByRole('button', { name: 'More information' }));
+        expect(await screen.findByText('The Bible version used when you open a scripture reference.')).toBeInTheDocument();
+    });
+
+    it('keeps the song list display toggle label unwrapped so it aligns with the switch', () => {
+        renderWithRouter(<PageSettings />);
+        const key_row = document.querySelector('[data-help-target="setting-show-key-in-list"]')!;
+        const label = key_row.querySelector('.MuiFormControlLabel-label')!;
+        expect(label.textContent).toBe('Show key, time signature and tempo in song list');
+        expect(label.querySelector('.setting-label-title')).toBeNull();
+        expect(key_row.querySelector('.setting-switch-label')).toBeInTheDocument();
+    });
+
+    it('shows the database details in the toggle buttons without an info tooltip', async () => {
+        renderWithRouter(<PageSettings />);
+        await waitFor(() => expect(getDbButton(/Offline/)).toHaveAttribute('aria-pressed', 'true'));
+
+        expect(screen.getByText(/always the latest songs and uses less storage/)).toBeInTheDocument();
+        expect(screen.getByText(/Works without internet and is quicker/)).toBeInTheDocument();
+        expect(screen.getByText(/The default wherever possible/)).toBeInTheDocument();
+        const database_field = document.querySelector('[data-help-target="song-database"]') as HTMLElement;
+        expect(within(database_field).queryByRole('button', { name: 'More information' })).toBeNull();
+    });
+
+    it('opens the Help guide from App information', () => {
         renderWithRouter(<PageSettings />);
 
         const app_info = screen.getByRole('heading', { name: 'App information' }).closest('section')!;
-        fireEvent.click(within(app_info).getByRole('button', { name: 'About Worship Leader' }));
+        fireEvent.click(within(app_info).getByRole('button', { name: 'Help' }));
 
         const dialog = screen.getByRole('dialog');
-        expect(within(dialog).getByRole('heading', { name: 'About Worship Leader' })).toBeInTheDocument();
-        expect(within(dialog).getByRole('heading', { name: 'New since the previous version' })).toBeInTheDocument();
+        expect(within(dialog).getByRole('heading', { name: 'Help' })).toBeInTheDocument();
+        expect(within(dialog).getByRole('heading', { name: 'New in this version' })).toBeInTheDocument();
 
-        const close_buttons = within(dialog).getAllByRole('button', { name: 'Close' });
-        fireEvent.click(close_buttons[close_buttons.length - 1]);
+        fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
         expect(screen.queryByRole('dialog')).toBeNull();
     });
 

@@ -11,6 +11,7 @@ import { ImageButton } from '../component/basic';
 import * as Icon from '../component/icons';
 import { Link } from '../component/router-link';
 import { SongListLink } from '../component/song-list';
+import { useSwipeToDelete } from '../component/swipe-to-delete';
 import { TopBar } from '../component/top-bar';
 import { DB } from '../db';
 
@@ -39,6 +40,7 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem, onPlay }: SongLi
         transform: CSS.Transform.toString(transform),
         transition,
     };
+    const swipe = useSwipeToDelete(onDeleteItem, !!set.ro);
 
     return (
         <div ref={setNodeRef} style={style} className="sortable-set-row">
@@ -57,7 +59,15 @@ const SongListSortable = ({ id, index, song, set, onDeleteItem, onPlay }: SongLi
                     <Icon.Drag />
                 </IconButton>
             )}
-            <div className="sortable-set-row-content">
+            <div
+                className="sortable-set-row-content"
+                onTouchStart={swipe.onTouchStart}
+                onTouchMove={swipe.onTouchMove}
+                onTouchEnd={swipe.onTouchEnd}
+                onTouchCancel={swipe.onTouchCancel}
+                onClickCapture={swipe.onClickCapture}
+                style={swipe.style}
+            >
                 <SongListLink withStripe={index % 2 == 1} song={song} set_id={set?.id} noAddToSet onPlay={onPlay ? () => onPlay(song) : undefined}>
                     {!set.ro && (
                         <IconButton onClick={onDeleteItem} size="large" title={t`Delete`} aria-label={t`Delete`}>

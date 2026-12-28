@@ -116,6 +116,10 @@
     }
 }
 
+.set-list-item {
+    touch-action: pan-y;
+}
+
 .sortable-set-list {
     padding-top: 6px;
 
@@ -129,6 +133,8 @@
     .sortable-set-row-content {
         flex: 1 1 auto;
         min-width: 0;
+        touch-action: pan-y;
+        transition: transform var(--app-transition-fast);
     }
 
     .set-drag-handle {

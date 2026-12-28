@@ -1,4 +1,12 @@
 10.2.1 - 22/12/2026
+- Rework the Help guide as a tabbed dialog with concise copy, clickable access paths that highlight the destination, inline setting controls and section links, dynamic song format examples, direct song language access, a contact email link and a sheet music help card, and rename About to Help with a question-mark icon
+- Add a Help tab to the mobile bottom bar, replace the mobile Submit New Song tab with Settings then Help, and remove the Set action from the Print Songbook top bar
+- Move setting help text inline into each control, remove redundant info tooltips, place remaining ones with the title text, and show the offline/online database details in the toggle buttons
+- Add sheet music beginning, previous bar and play/pause controls with double-tap or long-press restart, and restyle the Print Songbook settings as Settings-style cards
+- Update OpenSong and Elvanto format notes to document slash repeat counts and remove obsolete markup instructions
+- Add swipe-left to delete sets and set songs, and long-press a song list row to add it to a set
+- Restrict the song details panel and album art width when lyrics are hidden
+- Rename the side-by-side option to Side-by-side translations and call the export file a Worship Leader data file
 - Fix RTL navigation arrows, sidebar toggle, mixed-direction song list title truncation, settings version copy layout and View options drawer side
 - Show the sidebar rating full-width like the other details
 - Add a divider below the Theme picker in Settings

@@ -11,6 +11,12 @@ let mockSET_DB: {
 let playerMode = false;
 let generateShareMock: any;
 
+function swipe_left(element: Element) {
+    fireEvent.touchStart(element, { touches: [{ clientX: 220, clientY: 40 }] });
+    fireEvent.touchMove(element, { touches: [{ clientX: 100, clientY: 42 }] });
+    fireEvent.touchEnd(element, { changedTouches: [{ clientX: 100, clientY: 42 }] });
+}
+
 describe('SetList', () => {
     beforeEach(async () => {
         vi.resetModules();
@@ -121,6 +127,24 @@ describe('SetList', () => {
             expect(screen.getByText('Set One')).toBeInTheDocument();
             expect(screen.getByText('Set Two')).toBeInTheDocument();
             expect(screen.queryByText('Read Only Set')).toBeNull();
+        });
+
+        it('swipes left on a set to open the delete dialog', async () => {
+            renderWithProviders(<SetList withActions />);
+            await screen.findByText('Set One');
+
+            swipe_left(document.querySelector('.set-list-item')!);
+
+            expect(await screen.findByTestId('set-delete-dialog')).toBeInTheDocument();
+        });
+
+        it('ignores swipe-to-delete when actions are not available', async () => {
+            renderWithProviders(<SetList />);
+            await screen.findByText('Set One');
+
+            swipe_left(document.querySelector('.set-list-item')!);
+
+            expect(screen.queryByTestId('set-delete-dialog')).toBeNull();
         });
 
         it('shows a share button on every set item including inline lists', async () => {
