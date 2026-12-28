@@ -174,6 +174,10 @@ function renderSongColumn(song: Song, index: number | null, config: SongbookConf
     return column;
 }
 
+function isVerticalSong(song: Song): boolean {
+    return is_vertical(song.title) || song.alternative_titles.some((title) => is_vertical(title)) || is_vertical(song.songxml);
+}
+
 function renderSong(song: Song, index: number, config: SongbookConfig): HTMLElement {
     const sidebyside = config.songbookSideBySide ? currentData!.translationMap[song.id] : undefined;
 
@@ -181,6 +185,10 @@ function renderSong(song: Song, index: number, config: SongbookConfig): HTMLElem
     div.className = 'song';
     div.id = `song-${song.id}`;
     div.dataset.id = String(song.id);
+
+    if (isVerticalSong(song) || (sidebyside && isVerticalSong(sidebyside))) {
+        div.classList.add('vertical-song');
+    }
 
     if (sidebyside) {
         div.classList.add('song-sidebyside');

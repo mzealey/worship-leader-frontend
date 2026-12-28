@@ -111,6 +111,8 @@ describe('shared UI styles', () => {
         expect(print_css).toMatch(/\.songxml-wrapper\.vertical-lr-wrapper\s*\{[^}]*display:\s*flow-root/);
         expect(print_css).toMatch(/\.songxml\.vertical-lr\s*\{[^}]*overflow:\s*visible/);
         expect(print_css).toMatch(/\.songxml\.vertical-lr\s*\{[^}]*padding-bottom:\s*0/);
+        const songbook_viewer_css = compile_scss('src/songbook-viewer.scss');
+        expect(songbook_viewer_css).toMatch(/\.song\.vertical-song\s*\{[^}]*column-span:\s*all/);
         const score_css = compile_scss('src/sass/components/_score.scss');
         expect(score_css).toMatch(/font-size:\s*calc\(20pt \* var\(--presentation-font-scale, 1\)\)/);
         expect(score_css).toMatch(/font-size:\s*calc\(30pt \* var\(--presentation-font-scale, 1\)\)/);

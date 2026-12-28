@@ -71,6 +71,10 @@ body {
     padding-bottom: 0.5em;
 }
 
+.song.vertical-song {
+    column-span: all;
+}
+
 .song-sidebyside {
     display: flex;
     gap: 1em;

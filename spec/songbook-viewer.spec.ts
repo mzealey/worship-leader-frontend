@@ -165,6 +165,8 @@ describe('songbook viewer', () => {
         expect(songbook.textContent).toContain('ID: i10');
         expect(songbook.textContent).toContain('Vertical Alt');
         expect(songbook.querySelector('.vertical-lr')).not.toBeNull();
+        expect(songbook.querySelector('#song-13')).toHaveClass('vertical-song');
+        expect(songbook.querySelector('#song-10')).not.toHaveClass('vertical-song');
         expect(songbook.textContent).toContain('العربية Index');
         expect(songbook.textContent).toContain('Монгол Index');
         expect(songbook.textContent).toContain('Index of Song Keys');
