@@ -314,7 +314,22 @@ export default defineConfig(({ command, mode }) => {
             onLog: on_build_log,
             checks: { bundlerTimings: false },
             output: {
-                codeSplitting: true,
+                // Rolldown's default automatic splitting creates a separate tiny chunk for every
+                // module shared by a different combination of lazy routes/components. Merge small
+                // shared modules into vendor and app-common chunks loaded with the app, while
+                // leaving larger shared modules as separate chunks so lazy features stay lazy.
+                codeSplitting: {
+                    groups: [
+                        {
+                            name: 'vendor',
+                            test: /[\\/]node_modules[\\/]/,
+                            minShareCount: 2,
+                            maxModuleSize: 20000,
+                            priority: 20,
+                        },
+                        { name: 'common', minShareCount: 2, maxModuleSize: 20000, priority: 10 },
+                    ],
+                },
                 assetFileNames: ({ originalFileNames }) => {
                     if (originalFileNames.length == 1) {
                         if (originalFileNames[0].endsWith('.wasm')) return originalFileNames[0];
