@@ -475,6 +475,10 @@ msgstr "لِگَرینا لێدەری"
 msgid "Just listen to worship and see the lyrics"
 msgstr "تَنێ پَرَستْنِه گوهدارى بْكَه أوو پَیڤان ببینە"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "تَمپویا كێم بْكَه"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "گرێدانێن كتێبا پیرۆز أوو وەرسیۆنێن ئینجیلێ"
@@ -1039,6 +1043,10 @@ msgstr "پارچَیا مۇزیكِه"
 msgid "Rename Playlist"
 msgstr "لیستَیا لێدانێ ژْه نوو ڤَه بْناڤ بْكَه"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "لێدان/خولەك"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "دْه {link} دا سندوقا لِگەرینێ تەنێ ب زمان، نیشانان أوو ئالبومێ پارزوون دْکِه. تەنێ لاڤژێن کو ریکوردێن MP3 یێن کوالیتیێن باش یان پیشەیی هەبن لیست دبن، أوو هژمارا نیشانان تەنێ وان لاڤژان دْژمێرِه. هلبژێرێن زمان أوو نیشانان دْکارِن بێن لِگەرین."
@@ -1396,6 +1404,10 @@ msgstr "کومەک ڤەکە أوو \"Print Songbook\" هلبژێرە دا کو �
 msgid "Email"
 msgstr "أماْل"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "تَمپویا زێدَه بْكَه"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "پارزوون"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "هوورگيليێن چەوتیێ كوپي بْكَه"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "نَه وَرگَراندي"
 
@@ -1774,6 +1787,7 @@ msgstr "بۆ چەپ یان راست بکێشە"
 msgid "SMS"
 msgstr "سمس"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

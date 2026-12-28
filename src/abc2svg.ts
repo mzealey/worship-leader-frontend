@@ -49,6 +49,7 @@ interface AudioLatencyContext {
 interface Audio5Config {
     gain: number;
     speed: number;
+    new_speed?: number;
     errmsg: (msg: AbcErrorMsg) => void;
     instr_load: (instr: string, done: (data: Uint8Array) => void, fail: (reason?: AbcErrorReason) => void) => void;
     onnote: (note_id: number, is_start: boolean) => void;
@@ -89,6 +90,7 @@ export class ABC {
     private on_instrument_loading: (loading: boolean) => void;
     private _last_play_pos = 0;
     private _playing = false;
+    private _speed = 1;
     private _audio_setup_done = false;
     private _pending_play = false;
     private _audio_setup_promise: Promise<boolean> | null = null;
@@ -119,7 +121,7 @@ export class ABC {
         }
         const config: Audio5Config = {
             gain: 0.7,
-            speed: 1,
+            speed: this._speed,
             errmsg: (msg: AbcErrorMsg) => {
                 console.log('audio play issue', msg);
             },
@@ -245,6 +247,27 @@ export class ABC {
         return this._audio_setup_promise;
     }
 
+    private _commit_pending_speed(): void {
+        const config = this._audio_config;
+        if (config?.new_speed) {
+            config.speed = config.new_speed;
+            config.new_speed = 0;
+        }
+    }
+
+    set_speed(speed: number): void {
+        const next_speed = Number.isFinite(speed) && speed > 0 ? speed : 1;
+        this._speed = next_speed;
+        const config = this._audio_config;
+        if (!config) return;
+        if (this._playing) {
+            config.new_speed = next_speed;
+        } else {
+            config.speed = next_speed;
+            config.new_speed = 0;
+        }
+    }
+
     toggle_playing(play: boolean = !this._playing) {
         if (!this._abc_play) {
             if (!play) return;
@@ -304,6 +327,7 @@ export class ABC {
             this._resume_audio_context();
         } else {
             this._abc_play.stop();
+            this._commit_pending_speed();
             this._cancel_pending_visuals();
         }
     }
@@ -335,6 +359,7 @@ export class ABC {
         this._last_play_pos = notes[index]?.[0] ?? 0;
 
         if (this._playing && this._abc_play) {
+            this._commit_pending_speed();
             this._abc_play.stop();
             this._clear_active_notes();
             this._pending_start_index = null;
@@ -351,13 +376,68 @@ export class ABC {
         this._bar_positions = [];
         if (!this._current_audio.length) return;
 
+        const events = this._current_audio.map((note, index) => ({
+            id: note[0],
+            time: note[1],
+            voice: note[6] ?? 0,
+            index,
+        }));
+
+        // With multiple voices, abc2svg reports barlines for each voice and
+        // not in chronological order. Group events by voice so each barline id
+        // can be matched to the next event in that voice, then derive the
+        // shared bar boundary times from all voices.
+        const voice_groups = new Map<number, typeof events>();
+        for (const event of events) {
+            let group = voice_groups.get(event.voice);
+            if (!group) {
+                group = [];
+                voice_groups.set(event.voice, group);
+            }
+            group.push(event);
+        }
+        const groups = Array.from(voice_groups.values()).map((group) => {
+            const sorted = [...group].sort((a, b) => a.id - b.id || a.time - b.time);
+            return {
+                first_id: sorted[0].id,
+                last_id: sorted[sorted.length - 1].id,
+                events: sorted,
+            };
+        });
+
+        const boundary_times: number[] = [];
+        for (const bar_start of this._bar_starts) {
+            let best_group: (typeof groups)[number] | undefined;
+            let best_distance = Infinity;
+            for (const group of groups) {
+                const distance = bar_start < group.first_id ? group.first_id - bar_start : bar_start > group.last_id ? bar_start - group.last_id : 0;
+                if (distance < best_distance) {
+                    best_distance = distance;
+                    best_group = group;
+                }
+            }
+            if (!best_group) continue;
+            const next_event = best_group.events.find((event) => event.id >= bar_start);
+            if (next_event && Number.isFinite(next_event.time)) boundary_times.push(next_event.time);
+        }
+
+        boundary_times.sort((a, b) => a - b);
+        const unique_boundaries: number[] = [];
+        for (const time of boundary_times) {
+            if (!unique_boundaries.length || Math.abs(time - unique_boundaries[unique_boundaries.length - 1]) > 1e-6) {
+                unique_boundaries.push(time);
+            }
+        }
+
+        let boundary_index = 0;
         let last_bar: number | undefined;
-        for (let i = 0; i < this._current_audio.length; i++) {
-            const istart = this._current_audio[i][0];
-            let bar = this._bar_starts.findIndex((bar_start) => bar_start > istart);
-            if (bar === -1) bar = this._bar_starts.length;
+        for (const event of events) {
+            while (boundary_index < unique_boundaries.length && unique_boundaries[boundary_index] <= event.time + 1e-6) {
+                boundary_index++;
+            }
+            const bar = boundary_index;
             if (bar !== last_bar) {
-                this._bar_positions.push({ start_index: i, bar });
+                this._bar_positions.push({ start_index: event.index, bar });
                 last_bar = bar;
             }
         }

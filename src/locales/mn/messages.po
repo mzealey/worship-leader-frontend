@@ -475,6 +475,10 @@ msgstr "Тоглуулагчийн хайлт"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Зөвхөн магтаалыг сонсож, үгийг хараарай"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Темпо багасгах"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Библийн лавлагааны холбоос ба Библийн хувилбарууд"
@@ -1039,6 +1043,10 @@ msgstr "Трек"
 msgid "Rename Playlist"
 msgstr "Тоглуулах жагсаалтын нэрийг өөрчлөх"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "цохилт/мин"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "{link}-д хайлтын хайрцаг нь зөвхөн хэл, тэмдэглэгээ болон цомгоор шүүнэ. Зөвхөн сайн эсвэл мэргэжлийн чанарын MP3 бичлэгтэй дууг жагсаах бөгөөд тэмдэглэгээний тоо зөвхөн тэдгээр дууг тооцно. Хэл болон тэмдэглэгээ сонгогч нь хайлттай."
@@ -1396,6 +1404,10 @@ msgstr "Багц нээгээд Дууны ном хэвлэхийг сонго�
 msgid "Email"
 msgstr "Цахим хаяг"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Темпо нэмэгдүүлэх"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Шүүлтүүр"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Алдааны дэлгэрэнгүйг хуулах"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Орчуулга биш"
 
@@ -1774,6 +1787,7 @@ msgstr "зүүн эсвэл баруун тийш шудрах"
 msgid "SMS"
 msgstr "Мессеж"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

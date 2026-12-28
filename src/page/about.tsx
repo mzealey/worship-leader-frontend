@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Tab, Tabs, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { createContext, Fragment, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppDialog } from '../component/app-dialog';
+import * as Icon from '../component/icons';
 import { presentation_preview_song } from '../component/presentation-preview-songs';
 import { BibleVersionPicker } from '../component/scripture-references';
 import { AutoScrollSpeedControl, SettingSwitch } from '../component/setting-controls';
@@ -13,6 +14,7 @@ import { convert_to_elvanto, convert_to_pre } from '../songxml-util';
 interface AboutFeature {
     title: string;
     description: ReactNode;
+    example?: ReactNode;
     access: string;
     target: HelpTarget;
     sectionId?: string;
@@ -55,6 +57,106 @@ function AboutLink({ target, children }: { target: string; children: ReactNode }
         <button type="button" className="about-inline-link" onClick={() => scroll_to(target)}>
             {children}
         </button>
+    );
+}
+
+function SongListIconLegend() {
+    const items = [
+        { label: t`Favourites Only`, icon: <Icon.SymbolFavourite className="song-flag song-flag-favourite" /> },
+        { label: t`Not a translation`, icon: <Icon.SymbolOriginal className="song-flag song-flag-original" /> },
+        { label: t`Chords`, icon: <Icon.SymbolHasChord className="song-flag song-flag-chord" /> },
+        { label: t`Song Recordings`, icon: <Icon.SymbolHasMP3 className="song-flag song-flag-mp3" /> },
+        { label: t`Sheet Music`, icon: <Icon.SymbolHasSheet className="song-flag song-flag-sheet" /> },
+    ];
+
+    return (
+        <ul className="about-song-icons">
+            {items.map(({ label, icon }) => (
+                <li key={label}>
+                    {icon}
+                    <span>{label}</span>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+function ChordBoxExample() {
+    return (
+        <div className="about-chord-box-example">
+            <div className="songxml showchords chord-boxes">
+                <div className="verse has-chords">
+                    <span className="word-with-chord">
+                        <span className="chord" style={{ color: 'var(--mui-palette-primary-main)' }}>
+                            <span className="chord-inner">G</span>
+                        </span>
+                        Amazing
+                    </span>{' '}
+                    <span className="word-with-chord">
+                        <span className="chord" style={{ color: 'var(--mui-palette-primary-main)' }}>
+                            <span className="chord-inner">C</span>
+                        </span>
+                        grace
+                    </span>{' '}
+                    <span className="word-with-chord">
+                        <span className="chord" style={{ color: 'var(--mui-palette-primary-main)' }}>
+                            <span className="chord-inner">D</span>
+                        </span>
+                        how sweet
+                    </span>{' '}
+                    the sound
+                </div>
+            </div>
+        </div>
+    );
+}
+
+type ChordExampleFret = number | 'x';
+
+function HelpChordDiagram({ name, frets }: { name: string; frets: ChordExampleFret[] }) {
+    const width = 68;
+    const height = 82;
+    const left = 9;
+    const right = 59;
+    const top = 10;
+    const bottom = 70;
+    const string_gap = (right - left) / (frets.length - 1);
+    const fret_gap = (bottom - top) / 5;
+
+    return (
+        <div className="chord-sheet-item">
+            <span className="chord-sheet-name" style={{ color: 'var(--mui-palette-primary-main)' }}>
+                {name}
+            </span>
+            <div className="chord-sheet-diagram" role="img" aria-label={name}>
+                <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    {Array.from({ length: 6 }, (_, index) => (
+                        <line key={`f${index}`} x1={left} y1={top + index * fret_gap} x2={right} y2={top + index * fret_gap} />
+                    ))}
+                    {frets.map((_, index) => (
+                        <line key={`s${index}`} x1={left + index * string_gap} y1={top} x2={left + index * string_gap} y2={bottom} />
+                    ))}
+                    {frets.map((fret, index) => {
+                        const x = left + index * string_gap;
+                        if (fret === 'x') {
+                            return <path key={`m${index}`} d={`M${x - 3} 4 l6 6 m0 -6 l-6 6`} strokeLinecap="round" />;
+                        }
+                        if (fret === 0) return <circle key={`o${index}`} cx={x} cy={4.5} r={2.4} />;
+                        return <circle key={`p${index}`} cx={x} cy={top + (fret - 0.5) * fret_gap} r={3.2} fill="currentColor" stroke="none" />;
+                    })}
+                </svg>
+            </div>
+        </div>
+    );
+}
+
+function ChordSheetExample() {
+    return (
+        <div className="chord-sheet about-chord-sheet-example">
+            <HelpChordDiagram name="G" frets={[3, 2, 0, 0, 0, 3]} />
+            <HelpChordDiagram name="C" frets={['x', 3, 2, 0, 1, 0]} />
+            <HelpChordDiagram name="D" frets={['x', 'x', 0, 2, 3, 2]} />
+        </div>
     );
 }
 
@@ -153,6 +255,7 @@ function get_about_content(appLang: string | undefined) {
         {
             title: t`Chord diagrams and the all-chord sheet`,
             description: t`Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns.`,
+            example: <ChordSheetExample />,
             access: `${t`View options`} > ${t`Show chord fingering for guitar?`} ${t`and`} ${t`Show all chord fingerings at the top?`}`,
             target: song_page('[data-help-target="song-view-options"]'),
             sectionId: 'song-page',
@@ -234,6 +337,7 @@ function get_about_content(appLang: string | undefined) {
                 {
                     title: t`Song rows`,
                     description: t`Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show "Favourites Only", "Not a translation", "Chords", "Song Recordings" and "Sheet Music".`,
+                    example: <SongListIconLegend />,
                     access: path(t`Song list`, t`any song row`),
                     target: search,
                 },
@@ -290,6 +394,7 @@ function get_about_content(appLang: string | undefined) {
                 {
                     title: t`Chord diagrams and chord sheet`,
                     description: t`Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped.`,
+                    example: <ChordSheetExample />,
                     access: `${path(t`Song page`, t`View Options`)} > ${t`Show chord fingering for guitar?`} ${t`and`} ${t`Show all chord fingerings at the top?`}`,
                     target: settings('[data-help-target="setting-show-fingering"]'),
                 },
@@ -303,6 +408,7 @@ function get_about_content(appLang: string | undefined) {
                 {
                     title: t`Chord boxes`,
                     description: t`Draw a box around each chord.`,
+                    example: <ChordBoxExample />,
                     access: path(t`Song page`, t`View Options`, t`Show chord boxes`),
                     target: settings('[data-help-target="setting-show-chord-boxes"]'),
                     control: <SettingSwitch setting="show-chord-boxes" label={t`Show chord boxes`} />,
@@ -598,6 +704,7 @@ function FeatureItem({ feature, onSectionLink, onClose }: FeatureItemProps) {
                 <Typography component="p" variant="body2" className="about-feature-description">
                     {feature.description}
                 </Typography>
+                {feature.example ? <div className="about-feature-example">{feature.example}</div> : null}
             </div>
             <div className="about-feature-access-wrap">
                 <button

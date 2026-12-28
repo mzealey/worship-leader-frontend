@@ -301,10 +301,6 @@
         .sidebar-top-image {
             display: none;
         }
-
-        .songinfo-side-title {
-            display: none;
-        }
     }
 
     .songinfo-side-title h5 {
@@ -329,6 +325,10 @@
         display: flex;
         flex-direction: column;
         gap: 2px;
+
+        @media only print {
+            display: none;
+        }
     }
 
     .songinfo-side-panel .MuiList-root,
@@ -395,14 +395,28 @@
 
         .rating-inner {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 4px 12px;
             width: 100%;
             box-sizing: border-box;
             padding: 8px 0;
             font-weight: 600;
             color: var(--mui-palette-text-primary);
+        }
+
+        .rating-stars-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-inline-start: auto;
+        }
+
+        .rating-average {
+            color: var(--mui-palette-text-secondary);
+            font-size: 0.75rem;
+            white-space: nowrap;
         }
 
         .rating-stars {

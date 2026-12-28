@@ -475,6 +475,10 @@ msgstr "Fikarohana ao amin'ny Mpilalao"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Mihainoa fiderana fotsiny ary jereo ny tononkira"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Ahena tempo"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Rohin'ny andininy ao amin'ny Baiboly sy dikan-tenin'ny Baiboly"
@@ -1039,6 +1043,10 @@ msgstr "Lalam-peo"
 msgid "Rename Playlist"
 msgstr "Ovay anarana ny lisitra hira"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "tsip/seg"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "Ao amin'ny {link}, ny boaty fikarohana dia manivana amin'ny fiteny, marika ary rakitsary ihany. Tsy mitanisa afa-tsy hira manana fandraketana MP3 tsara kvalite na matihanina, ary ny isan'ny marika dia manisa ireo hira ireo ihany. Azo karohina ny mpifidy fiteny sy marika."
@@ -1396,6 +1404,10 @@ msgstr "Sokafy ny andiany ary safidio ny Pirinty ny boky fihirana hamoronana bok
 msgid "Email"
 msgstr "Mailaka"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Ampitomboa tempo"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Sivana"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Adikao ny antsipirian'ny fahadisoana"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Tsy fandikana"
 
@@ -1774,6 +1787,7 @@ msgstr "tsindrio miankavia na miankavanana"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

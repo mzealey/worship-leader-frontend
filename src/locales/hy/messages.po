@@ -475,6 +475,10 @@ msgstr "Նվագարկիչի որոնում"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Պարզապես լսեք փառաբանությունը և տեսեք բառերը"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Նվազեցնել տեմպը"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Սուրբ Գրքի հղումներ և Աստվածաշնչի տարբերակներ"
@@ -1039,6 +1043,10 @@ msgstr "Համար"
 msgid "Rename Playlist"
 msgstr "Վերանվանել նվագարկման ցանկը"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "հարված/րոպե"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "{link}-ում որոնման դաշտը զտում է միայն ըստ լեզվի, պիտակների և ալբոմի։ Ցուցադրվում են միայն լավ կամ պրոֆեսիոնալ որակի MP3 ձայնագրություններ ունեցող երգերը, և պիտակների հաշվարկները հաշվում են միայն այդ երգերը։ Լեզվի և պիտակների ընտրիչները որոնելի են։"
@@ -1396,6 +1404,10 @@ msgstr "Բացեք ցանկը և ընտրեք «Տպել երգարանը»՝ կ
 msgid "Email"
 msgstr "Էլ. փոստ"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Ավելացնել տեմպը"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Զտել"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Պատճենել սխալի մանրամասները"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Թարգմանություն չէ"
 
@@ -1774,6 +1787,7 @@ msgstr "սահեցրեք ձախ կամ աջ"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

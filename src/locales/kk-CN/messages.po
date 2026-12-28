@@ -475,6 +475,10 @@ msgstr "ويناتقىش ىزدەۋى"
 msgid "Just listen to worship and see the lyrics"
 msgstr "ماداقتاۋدى تىڭداپ، سوزدەرىن كورىڭىز"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "تەمپتى ازايتۋ"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "قاسيەتتى جازبا سىلتەمەلەرى مەن كيەلى كىتاب نۇسقالارى"
@@ -1039,6 +1043,10 @@ msgstr "ترەك"
 msgid "Rename Playlist"
 msgstr "جيناق اتاۋىن وزگەرتۋ"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "سوققى/مين"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "{link} ىشىندە ىزدەۋ تەرەزەسى تەك تىل، تەگتەر جانە البوم بويىنشا سۇزگىلەيدى. تەك جاقسى نەمەسە كاسىبي ساپالى MP3 جازبالارى بار اندەر كورسەتىلەدى، ال تەگ ساندارى تەك وسى اندەردى سانيدى. تىل مەن تەگ تاڭداۋ تىزىمدەرىن ىزدەۋگە بولادى."
@@ -1396,6 +1404,10 @@ msgstr "جيناقتى اشىپ، تىكەلەي الدىن الا كورۋى ب
 msgid "Email"
 msgstr "Email"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "تەمپتى ارتتىرۋ"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "سۇزگى"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "قاتە مالىمەتتەرىن كوشىرۋ"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "اۋدارما ەمەس"
 
@@ -1774,6 +1787,7 @@ msgstr "سولعا نەمەسە وڭعا سىرعىتۋ"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

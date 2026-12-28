@@ -475,6 +475,10 @@ msgstr "Hľadanie v režime Prehrávač"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Len počúvajte chvály a sledujte text"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Spomaliť tempo"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Odkazy na Písmo a verzie Biblie"
@@ -1039,6 +1043,10 @@ msgstr "Skladba"
 msgid "Rename Playlist"
 msgstr "Premenovať zoznam skladieb"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "údery/min"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "V {link} pole hľadania filtruje iba podľa jazyka, štítkov a albumu. Zobrazujú sa iba piesne s dobrými alebo profesionálnymi MP3 nahrávkami a počty štítkov počítajú iba tieto piesne. Výbery jazyka a štítkov sú prehľadávateľné."
@@ -1396,6 +1404,10 @@ msgstr "Otvorte zoznam a zvoľte Tlačiť spevník na vytvorenie spevníka so ž
 msgid "Email"
 msgstr "Email"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Zrýchliť tempo"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Filter"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Kopírovať podrobnosti chyby"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Nie je prekladom"
 
@@ -1774,6 +1787,7 @@ msgstr "potiahnutie doľava alebo doprava"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

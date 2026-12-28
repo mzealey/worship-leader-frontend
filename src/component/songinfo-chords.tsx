@@ -14,6 +14,22 @@ import type { TransposeDetails } from '../transpose-details';
 
 const trans = new Transpose();
 
+const open_select = (e: React.MouseEvent<HTMLLabelElement>) => {
+    const select = e.currentTarget.querySelector('select');
+    if (!select || e.target === select) return;
+    e.preventDefault();
+    const picker_select = select as HTMLSelectElement & { showPicker?: () => void };
+    if (typeof picker_select.showPicker === 'function') {
+        try {
+            picker_select.showPicker();
+            return;
+        } catch {
+            // Fall back to focusing the select if the browser rejects showPicker.
+        }
+    }
+    select.focus();
+};
+
 export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; transpose: TransposeDetails; set_switcher?: SetSwitcher }) => {
     const [use_h_notation] = useSetting('use-h-notation');
     const [key, setKey] = useState<string | number>('');
@@ -84,6 +100,7 @@ export const ChordSelect = ({ song, transpose, set_switcher }: { song: Song; tra
         <FormControlLabel
             label={title}
             labelPlacement="start"
+            onClick={open_select}
             control={
                 <NativeSelect title={title} value={key} onChange={update_save_key}>
                     {options}
@@ -127,6 +144,7 @@ export const CapoChange = ({ song_id, transpose, set_switcher }: { song_id: numb
         <FormControlLabel
             label={t`Capo`}
             labelPlacement="start"
+            onClick={open_select}
             control={
                 <NativeSelect title={t`Capo`} value={capoValue} onChange={update_save_capo} data-value={capoValue}>
                     {' '}

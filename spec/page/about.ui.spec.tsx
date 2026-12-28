@@ -97,6 +97,12 @@ describe('AboutDialog', () => {
         const song_list = await open_section('Song list');
         expect(within(song_list).getByText(/Long-press a song/)).toBeInTheDocument();
         expect(within(song_list).getAllByText(/Favourites Only/).length).toBeGreaterThan(0);
+        const icon_legend = song_list.querySelector('.about-song-icons') as HTMLElement;
+        expect(within(icon_legend).getAllByRole('listitem')).toHaveLength(5);
+        for (const label of ['Favourites Only', 'Not a translation', 'Chords', 'Song Recordings', 'Sheet Music']) {
+            expect(within(icon_legend).getByText(label)).toBeInTheDocument();
+        }
+        expect(icon_legend.querySelectorAll('.song-flag')).toHaveLength(5);
 
         const song_page = await open_section('Song page');
         expect(within(song_page).queryByText(/ABC/)).toBeNull();
@@ -105,6 +111,15 @@ describe('AboutDialog', () => {
         expect(within(song_page).getByRole('heading', { name: 'Sheet music' })).toBeInTheDocument();
         expect(within(song_page).getByText(/Tap the sheet music to play or pause/)).toBeInTheDocument();
         expect(within(song_page).getByText(/Long-press the sheet music.*double-tap it, to start again from the beginning/)).toBeInTheDocument();
+        const chord_sheet_card = within(song_page).getByRole('heading', { name: 'Chord diagrams and chord sheet' }).closest('li')!;
+        const chord_sheet_example = chord_sheet_card.querySelector('.about-chord-sheet-example') as HTMLElement;
+        expect(chord_sheet_example.querySelectorAll('.chord-sheet-item')).toHaveLength(3);
+        expect([...chord_sheet_example.querySelectorAll('.chord-sheet-name')].map((el) => el.textContent)).toEqual(['G', 'C', 'D']);
+        expect(chord_sheet_example.querySelectorAll('svg')).toHaveLength(3);
+        const chord_boxes_card = within(song_page).getByRole('heading', { name: 'Chord boxes' }).closest('li')!;
+        const chord_boxes_example = chord_boxes_card.querySelector('.about-chord-box-example .chord-boxes') as HTMLElement;
+        expect(chord_boxes_example).toBeInTheDocument();
+        expect([...chord_boxes_example.querySelectorAll('.chord-inner')].map((el) => el.textContent)).toEqual(['G', 'C', 'D']);
 
         const sets = await open_section('Sets and playlists');
         expect(within(sets).getByText(/as a Worship Leader data file/)).toBeInTheDocument();

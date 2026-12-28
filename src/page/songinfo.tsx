@@ -464,7 +464,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
             {show_sidebar && song ? <SongPageSidebar active_song_id={song.id} /> : null}
 
             <div
-                className={clsx('songinfo-page', show_sidebar && 'with-sidebar')}
+                className={clsx('songinfo-page', show_sidebar && 'with-sidebar', set_switcher && 'with-set-nav')}
                 style={{ minHeight: `calc(100vh - ${verticalPagePadding}px)` }}
                 {...swipe_handlers}
             >

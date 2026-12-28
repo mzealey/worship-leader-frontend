@@ -37,6 +37,7 @@ describe('SheetMusicDisplay', () => {
                 set_audio = vi.fn();
                 toggle_playing = vi.fn();
                 set_instrument = vi.fn();
+                set_speed = vi.fn();
                 reset_play_position = vi.fn();
                 skip_to_previous_bar = vi.fn();
                 abc_render = abcRenderMock;
@@ -75,6 +76,8 @@ describe('SheetMusicDisplay', () => {
             Pause: () => <svg data-testid="icon-pause" />,
             RestartAlt: () => <svg data-testid="icon-restart" />,
             SkipPrevious: () => <svg data-testid="icon-skip-previous" />,
+            Add: () => <svg data-testid="icon-add" />,
+            Remove: () => <svg data-testid="icon-remove" />,
         }));
 
         const mod = await import('../../src/component/score');
@@ -303,6 +306,174 @@ describe('SheetMusicDisplay', () => {
         fireEvent.click(play);
         expect(abcInstance.toggle_playing).toHaveBeenCalledWith(true);
         expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+    });
+
+    it('uses the ABC tempo first, then song info, and resets per song or score', async () => {
+        const song_with_tempo = { ...baseSong, info: [{ type: 'tempo', value: '90' }] };
+        const abc_with_tempo = { ...abcFile, abc: 'X:1\nT:Test\nQ:1/4=100\nK:C\nCDEF\n' };
+        const { rerender } = render(<SheetMusicDisplay song={song_with_tempo} abc_file={abc_with_tempo} />);
+        const tempo_input = screen.getByRole('spinbutton', { name: 'Tempo' });
+        await waitFor(() => expect(tempo_input).toHaveValue(100));
+
+        rerender(<SheetMusicDisplay song={song_with_tempo} abc_file={abcFile} />);
+        await waitFor(() => expect(tempo_input).toHaveValue(90));
+
+        rerender(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+        await waitFor(() => expect(tempo_input).toHaveValue(120));
+    });
+
+    it('adjusts playback speed with the tempo plus/minus buttons and input without persisting it', async () => {
+        const set_item = vi.spyOn(Storage.prototype, 'setItem');
+        const song_with_tempo = { ...baseSong, info: [{ type: 'tempo', value: '100' }] };
+        render(<SheetMusicDisplay song={song_with_tempo} abc_file={abcFile} />);
+        const tempo_input = screen.getByRole('spinbutton', { name: 'Tempo' });
+        await waitFor(() => expect(tempo_input).toHaveValue(100));
+        await waitFor(() => expect(abcInstance.set_speed).toHaveBeenLastCalledWith(1));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Increase tempo' }));
+        await waitFor(() => expect(tempo_input).toHaveValue(105));
+        await waitFor(() => expect(abcInstance.set_speed).toHaveBeenLastCalledWith(1.05));
+
+        fireEvent.click(screen.getByRole('button', { name: 'Decrease tempo' }));
+        await waitFor(() => expect(tempo_input).toHaveValue(100));
+        await waitFor(() => expect(abcInstance.set_speed).toHaveBeenLastCalledWith(1));
+
+        fireEvent.input(tempo_input, { target: { value: '120' } });
+        await waitFor(() => expect(tempo_input).toHaveValue(120));
+        await waitFor(() => expect(abcInstance.set_speed).toHaveBeenLastCalledWith(1.2));
+
+        fireEvent.input(tempo_input, { target: { value: '999' } });
+        fireEvent.blur(tempo_input);
+        await waitFor(() => expect(tempo_input).toHaveValue(300));
+        await waitFor(() => expect(abcInstance.set_speed).toHaveBeenLastCalledWith(3));
+        expect(set_item).not.toHaveBeenCalled();
+    });
+
+    it('re-renders at screen width after leaving print mode', async () => {
+        const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth');
+        let sheet_width = 720;
+        Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+            configurable: true,
+            get(this: HTMLElement) {
+                return this.classList?.contains('sheet-music') ? sheet_width : 0;
+            },
+        });
+        try {
+            const render_width = (index: number) => (abcRenderMock.mock.calls as unknown as Array<[{ width: number }]>)[index]?.[0]?.width;
+            const { rerender } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(1));
+            expect(render_width(0)).toBe(900);
+
+            rerender(<SheetMusicDisplay song={baseSong} abc_file={abcFile} is_printing={true} />);
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(2));
+            expect(render_width(1)).toBe(1000);
+
+            // Simulate the print layout still being measured as print mode exits.
+            sheet_width = 800;
+            rerender(<SheetMusicDisplay song={baseSong} abc_file={abcFile} is_printing={false} />);
+            sheet_width = 720;
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(3));
+            expect(render_width(2)).toBe(900);
+        } finally {
+            if (original) Object.defineProperty(HTMLElement.prototype, 'offsetWidth', original);
+            else delete (HTMLElement.prototype as unknown as { offsetWidth?: number }).offsetWidth;
+        }
+    });
+
+    it('re-renders at screen width when print media ends after the print flag was cleared early', async () => {
+        const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth');
+        const sheet_width = 720;
+        Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+            configurable: true,
+            get(this: HTMLElement) {
+                return this.classList?.contains('sheet-music') ? sheet_width : 0;
+            },
+        });
+        const listeners = new Set<() => void>();
+        const print_query = {
+            matches: false,
+            addEventListener: vi.fn((_event: string, callback: () => void) => listeners.add(callback)),
+            removeEventListener: vi.fn((_event: string, callback: () => void) => listeners.delete(callback)),
+        };
+        vi.stubGlobal(
+            'matchMedia',
+            vi.fn((query: string) => (query === 'print' ? print_query : { matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+        );
+        try {
+            const render_width = (index: number) => (abcRenderMock.mock.calls as unknown as Array<[{ width: number }]>)[index]?.[0]?.width;
+            const { rerender } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(1));
+            expect(render_width(0)).toBe(900);
+
+            print_query.matches = true;
+            act(() => {
+                for (const listener of listeners) listener();
+            });
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(2));
+            expect(render_width(1)).toBe(1000);
+
+            // The app may clear is_printing before the browser exits print media.
+            rerender(<SheetMusicDisplay song={baseSong} abc_file={abcFile} is_printing={false} />);
+            await Promise.resolve();
+            print_query.matches = false;
+            act(() => {
+                for (const listener of listeners) listener();
+            });
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(3));
+            expect(render_width(2)).toBe(900);
+        } finally {
+            vi.unstubAllGlobals();
+            if (original) Object.defineProperty(HTMLElement.prototype, 'offsetWidth', original);
+            else delete (HTMLElement.prototype as unknown as { offsetWidth?: number }).offsetWidth;
+        }
+    });
+
+    it('re-renders after browser print events even without the app print flag', async () => {
+        const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetWidth');
+        let sheet_width = 720;
+        Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+            configurable: true,
+            get(this: HTMLElement) {
+                return this.classList?.contains('sheet-music') ? sheet_width : 0;
+            },
+        });
+        try {
+            const render_width = (index: number) => (abcRenderMock.mock.calls as unknown as Array<[{ width: number }]>)[index]?.[0]?.width;
+            render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(1));
+            expect(render_width(0)).toBe(900);
+
+            act(() => {
+                window.dispatchEvent(new Event('beforeprint'));
+            });
+            await waitFor(() => expect(abcRenderMock).toHaveBeenCalledTimes(2));
+            expect(render_width(1)).toBe(1000);
+
+            sheet_width = 800;
+            act(() => {
+                window.dispatchEvent(new Event('afterprint'));
+            });
+            sheet_width = 720;
+            await waitFor(() => {
+                const calls = abcRenderMock.mock.calls as unknown as Array<[{ width: number }]>;
+                expect(calls.length).toBeGreaterThanOrEqual(3);
+                expect(calls[calls.length - 1][0].width).toBe(900);
+            });
+        } finally {
+            if (original) Object.defineProperty(HTMLElement.prototype, 'offsetWidth', original);
+            else delete (HTMLElement.prototype as unknown as { offsetWidth?: number }).offsetWidth;
+        }
+    });
+
+    it('renders the playback and tempo controls into a supplied player box', async () => {
+        const target = document.createElement('div');
+        document.body.appendChild(target);
+        const { container } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} controls_target={target} />);
+        await waitFor(() => expect(target.querySelector('.score-play')).not.toBeNull());
+        expect(container.querySelector('.score-play')).toBeNull();
+        expect(target.querySelector('[aria-label="Play"]')).not.toBeNull();
+        expect(target.querySelector('[aria-label="Tempo"]')).not.toBeNull();
+        target.remove();
     });
 
     it('restarts from the beginning on a double tap and toggles playback on a single tap', async () => {

@@ -475,6 +475,10 @@ msgstr "Plejer axtarışı"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Sadəcə ilahiləri dinlə və sözləri gör"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Tempu azalt"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Müqəddəs Kitab keçidləri və Bibliya versiyaları"
@@ -1039,6 +1043,10 @@ msgstr "Trek"
 msgid "Rename Playlist"
 msgstr "Siyahının adını dəyiş"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "Vuruş/dəq"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "{link} bölməsində axtarış xanası yalnız dil, teqlər və alboma görə filtrləyir. Yalnız yaxşı və ya peşəkar keyfiyyətli MP3 səsyazması olan mahnılar göstərilir və teq sayları yalnız həmin mahnıları sayır. Dil və teq seçicilərində axtarış etmək olar."
@@ -1396,6 +1404,10 @@ msgstr "Siyahını açın və canlı önizləmə ilə mahnı kitabı yaratmaq ü
 msgid "Email"
 msgstr "E-poçt"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Tempu artır"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Filtr"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Xəta təfərrüatlarını kopyala"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Tərcümə deyil"
 
@@ -1774,6 +1787,7 @@ msgstr "sola və ya sağa sürüşdür"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

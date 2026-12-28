@@ -259,6 +259,14 @@ describe('shared UI styles', () => {
         expect(print_section).toMatch(/a,\s*\.MuiLink-root,\s*\.search-link\s*\{[^}]*text-decoration:\s*none !important/);
     });
 
+    it('hides the duplicate song title in the sidebar when printing', () => {
+        const sidebar_css = compile_scss('src/sass/components/_songinfo-sidebar.scss');
+        const normal = sidebar_css.search(/\.songinfo-side-panel \.songinfo-side-title\s*\{[^}]*display:\s*flex/);
+        const print = sidebar_css.search(/@media only print\s*\{\s*\.songinfo-side-panel \.songinfo-side-title\s*\{[^}]*display:\s*none/);
+        expect(normal).toBeGreaterThanOrEqual(0);
+        expect(print).toBeGreaterThan(normal);
+    });
+
     it('styles the inline chord color picker as a rounded swatch table', () => {
         const css = compile_scss('src/sass/components/_chord.scss');
         expect(css).toMatch(/\.chord-color-grid\s*\{[^}]*grid-template-columns:\s*repeat\(12, minmax\(0, 1fr\)\)/);
@@ -325,6 +333,15 @@ describe('shared UI styles', () => {
         expect(rule).toMatch(/overflow-y:\s*auto/);
     });
 
+    it('shortens the right song details panel below the set navigation bar', () => {
+        const css = compile_scss('src/sass/index.scss');
+        const rule = css.match(/\.songinfo-page\.with-set-nav \.song-display \.song-and-details > #song-right\s*\{[^}]*\}/)?.[0] ?? '';
+
+        expect(rule).toMatch(/top:\s*194px/);
+        expect(rule).toMatch(/max-height:\s*calc\(100vh - 210px\)/);
+        expect(rule).toMatch(/max-height:\s*calc\(100dvh - 210px\)/);
+    });
+
     it('styles sidebar media buttons and audio player spacing', () => {
         const sidebar_css = compile_scss('src/sass/components/_songinfo-sidebar.scss');
         expect(sidebar_css).toMatch(/\.sidebar-media-button\.MuiButton-root\s*\{[^}]*min-height:\s*32px/);
@@ -334,6 +351,8 @@ describe('shared UI styles', () => {
         expect(sidebar_css).toMatch(/\.rating-inner\s*\{[^}]*justify-content:\s*space-between[^}]*width:\s*100%/);
         expect(sidebar_css).toMatch(/\.rating-inner\s*\{[^}]*padding:\s*8px 0/);
         expect(sidebar_css).not.toMatch(/\.rating-inner\s*\{[^}]*background-color:/);
+        expect(sidebar_css).toMatch(/\.rating-inner\s*\{[^}]*flex-wrap:\s*wrap/);
+        expect(sidebar_css).toMatch(/\.rating-stars-wrap\s*\{[^}]*display:\s*inline-flex/);
         expect(sidebar_css).toMatch(/\.rating-star\s*\{[^}]*width:\s*30px[^}]*height:\s*30px/);
         expect(sidebar_css).toMatch(/\.rating-star\.filled\s*\{[^}]*color:\s*var\(--mui-palette-secondary-main\)/);
         const audio_css = compile_scss('src/sass/components/_audio-player.scss');
@@ -367,7 +386,10 @@ describe('shared UI styles', () => {
         expect(css).not.toMatch(/\.about-footer-note\b/);
         expect(css).toMatch(/\.about-format-example\s*\{[^}]*white-space:\s*pre/);
         expect(css).toMatch(/\.about-dialog\[dir=rtl\] \.about-feature-access-arrow\s*\{[^}]*scaleX\(-1\)/);
+        expect(css).toMatch(/\.about-chord-sheet-example \.chord-sheet-diagram\s*\{[^}]*color:\s*var\(--mui-palette-text-secondary\)/);
         expect(css).toMatch(/\.about-feature-access-wrap \.about-feature-access\s*\{[^}]*text-align:\s*start/);
+        expect(css).toMatch(/\.about-song-icons\s*\{[^}]*display:\s*flex/);
+        expect(css).toMatch(/\.about-chord-box-example\s*\{[^}]*border:\s*1px solid/);
         expect(css).toMatch(/\.setting-switch-label\s*\{[^}]*justify-content:\s*space-between/);
     });
 
@@ -378,6 +400,9 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.print-songbook-stepper \.MuiIconButton-root\s*\{[^}]*background-color:\s*var\(--mui-palette-background-paper\)/);
         expect(css).toMatch(/\.score-play\s*\{[^}]*display:\s*flex/);
         expect(css).toMatch(/\.score-play\s*\{[^}]*gap:/);
+        expect(css).toMatch(/\.score-divider\s*\{[^}]*width:\s*1px/);
+        expect(css).toMatch(/\.score-divider\s*\{[^}]*background-color:\s*var\(--mui-palette-text-secondary\)/);
+        expect(css).toMatch(/\.score-tempo\s*\{[^}]*display:\s*inline-flex/);
     });
 
     it('styles info tip buttons, help target flashes and swipe-to-delete rows', () => {

@@ -475,6 +475,10 @@ msgstr "Player search"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Just listen to worship and see the lyrics"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Decrease tempo"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Scripture links and Bible versions"
@@ -1039,6 +1043,10 @@ msgstr "Track"
 msgid "Rename Playlist"
 msgstr "Rename Playlist"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "BPM"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
@@ -1396,6 +1404,10 @@ msgstr "Open a set and choose Print Songbook to build a songbook with a live pre
 msgid "Email"
 msgstr "Email"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Increase tempo"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Filter"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Copy Error Details"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Not a translation"
 
@@ -1774,6 +1787,7 @@ msgstr "swipe left or right"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

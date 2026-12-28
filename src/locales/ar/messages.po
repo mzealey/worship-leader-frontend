@@ -475,6 +475,10 @@ msgstr "بحث المشغل"
 msgid "Just listen to worship and see the lyrics"
 msgstr "استمع فقط للترانيم وشاهد الكلمات"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "إبطاء الإيقاع"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "روابط الكتاب المقدس ونسخه"
@@ -1039,6 +1043,10 @@ msgstr "المسار"
 msgid "Rename Playlist"
 msgstr "إعادة تسمية قائمة التشغيل"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "نبضة/د"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "في {link} يصفى مربع البحث اللغة والوسوم والألبوم فقط. تُعرض فقط الترانيم التي تحتوي على تسجيلات MP3 بجودة جيدة أو احترافية، وتعرض أعداد الوسوم تلك الترانيم فقط. قوائم اختيار اللغة والوسوم قابلة للبحث."
@@ -1396,6 +1404,10 @@ msgstr "افتح مجموعة واختر طباعة كتاب الترانيم ل
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "تسريع الإيقاع"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "تصفية"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "نسخ تفاصيل الخطأ"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "ليست مترجمة"
 
@@ -1774,6 +1787,7 @@ msgstr "اسحب لليسار أو لليمين"
 msgid "SMS"
 msgstr "رسائل قصيرة"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

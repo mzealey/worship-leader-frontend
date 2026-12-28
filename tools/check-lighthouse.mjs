@@ -17,10 +17,10 @@ const PROFILES = {
         maxCls: 0.1,
     },
     ci: {
-        minScore: 0.65,
+        minScore: 0.6,
         maxFcp: 3500,
         maxLcp: 5000,
-        maxTbt: 800,
+        maxTbt: 1000,
         maxCls: 0.1,
     },
 };

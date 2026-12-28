@@ -106,6 +106,32 @@ describe('songinfo chord controls', () => {
         expect(transpose.update_capo).toHaveBeenCalledWith(4, true);
     });
 
+    it('opens the capo and key dropdowns when clicking anywhere in their boxes', () => {
+        const transpose = mockTranspose();
+        const key_view = render(<ChordSelect song={song} transpose={transpose as any} />);
+        const key_select = screen.getByRole('combobox');
+        const key_picker = vi.fn();
+        Object.defineProperty(key_select, 'showPicker', { configurable: true, value: key_picker });
+        fireEvent.click(screen.getByText('Select Key'));
+        expect(key_picker).toHaveBeenCalledTimes(1);
+        fireEvent.click(key_select.closest('.MuiNativeSelect-root')!);
+        expect(key_picker).toHaveBeenCalledTimes(2);
+        fireEvent.click(key_select);
+        expect(key_picker).toHaveBeenCalledTimes(2);
+        key_view.unmount();
+
+        render(<CapoChange song_id={42} transpose={transpose as any} />);
+        const capo_select = screen.getByRole('combobox');
+        const capo_picker = vi.fn();
+        Object.defineProperty(capo_select, 'showPicker', { configurable: true, value: capo_picker });
+        fireEvent.click(screen.getByText('Capo'));
+        expect(capo_picker).toHaveBeenCalledTimes(1);
+        fireEvent.click(capo_select.closest('.MuiNativeSelect-root')!);
+        expect(capo_picker).toHaveBeenCalledTimes(2);
+        fireEvent.click(capo_select);
+        expect(capo_picker).toHaveBeenCalledTimes(2);
+    });
+
     it('handles missing set details safely', async () => {
         getSongSetDetails.mockResolvedValue(undefined);
         const transpose = mockTranspose({ song_capo: undefined });

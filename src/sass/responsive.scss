@@ -29,6 +29,15 @@
         }
     }
 
+    // The floating set navigation bar adds 58px (12px margin + 46px bar)
+    // above the song card. Shift the details panel down by the same amount
+    // and shorten its max-height so it still fits inside the viewport.
+    .songinfo-page.with-set-nav .song-display .song-and-details > #song-right {
+        top: 194px;
+        max-height: calc(100vh - 210px);
+        max-height: calc(100dvh - 210px);
+    }
+
     .song-display .songs > .flex {
         display: flex;
         gap: 18px;

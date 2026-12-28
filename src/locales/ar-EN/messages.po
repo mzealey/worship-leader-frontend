@@ -475,6 +475,10 @@ msgstr "bḥtẖ ạlmsẖgẖl"
 msgid "Just listen to worship and see the lyrics"
 msgstr "ạstmʿ fqṭ lltrạnym wạẓhr ạlklmạt"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "tqlyl ạlạ̹yqạʿ"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "rwạbṭ ạlktạb ạlmqds wnskẖ ạlktạb"
@@ -1039,6 +1043,10 @@ msgstr "ạlmsạr"
 msgid "Rename Playlist"
 msgstr "ạ̹ʿạdẗ tsmyẗ qạỷmẗ ạltsẖgẖyl"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "BPM"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "fy {link} mrbʿ ạlbḥtẖ yṣfy fqṭ ḥsb ạllgẖẗ wạlwswm wạlạ̉lbwm. tʿrḍ fqṭ ạltrạnym ạlty lhạ tsjylạt MP3 bjwdẗ jydẗ ạ̉w ạḥtrạfyẗ, wʿdạdạt ạlwswm tḥsb tlk ạltrạnym fqṭ. mntqyạt ạllgẖẗ wạlwswm qạblẗ llbḥtẖ."
@@ -1396,6 +1404,10 @@ msgstr "ạftḥ mjmwʿẗ wạkẖtr ṭbạʿẗ ktạb ạltrạnym lbnạʾ 
 msgid "Email"
 msgstr "ạlbryd ạlạlktrwny"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "zyạdẗ ạlạ̹yqạʿ"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "tṣfyẗ"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "nskẖ tfạṣyl ạlkẖṭạ"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "lyst mtrjmẗ"
 
@@ -1774,6 +1787,7 @@ msgstr "ạsḥb llysạr ạ̉w llymyn"
 msgid "SMS"
 msgstr "rsạỷl qṣyrẗ"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

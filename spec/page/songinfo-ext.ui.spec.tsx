@@ -525,6 +525,18 @@ describe('PageSongInfo extended', () => {
         expect(matchMediaWatcherMock).toHaveBeenCalledWith('(max-width: 599.95px)', expect.any(Function));
     });
 
+    it('marks the song page with set navigation so the details panel fits below it', async () => {
+        renderPage({ set_id: 7 });
+        await waitForSongLoaded();
+        await waitFor(() => expect(getPageEl()).toHaveClass('with-set-nav'));
+    });
+
+    it('does not offset the details panel outside a set', async () => {
+        renderPage();
+        await waitForSongLoaded();
+        expect(getPageEl()).not.toHaveClass('with-set-nav');
+    });
+
     it('shows loading, missing song title and handles a rejected request', async () => {
         const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
         let rejectRequest!: (err: Error) => void;

@@ -475,6 +475,10 @@ msgstr "플레이어 검색"
 msgid "Just listen to worship and see the lyrics"
 msgstr "찬양을 듣고 가사만 보세요"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "템포 낮추기"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "성경 구절 링크 및 성경 역본"
@@ -1039,6 +1043,10 @@ msgstr "트랙"
 msgid "Rename Playlist"
 msgstr "재생목록 이름 변경"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "분당 박자"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "{link}에서는 검색 상자가 언어, 태그, 앨범으로만 필터링합니다. 좋음 또는 전문가 품질의 MP3 녹음이 있는 찬양만 나열되며, 태그 수는 해당 찬양만 계산합니다. 언어 및 태그 선택기는 검색할 수 있습니다."
@@ -1396,6 +1404,10 @@ msgstr "세트를 열고 찬양집 인쇄를 선택하여 실시간 미리보기
 msgid "Email"
 msgstr "이메일"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "템포 높이기"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "필터"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "오류 세부정보 복사"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "번역이 아님"
 
@@ -1774,6 +1787,7 @@ msgstr "왼쪽 또는 오른쪽으로 쓸기"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

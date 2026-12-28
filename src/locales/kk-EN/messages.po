@@ -475,6 +475,10 @@ msgstr "Player izdeýi"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Madaqtaýdy tyńdap, sózderin kórińiz"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Tempti azaytu"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Kıeli jazba siltemeleri jáne Injil nusqalary"
@@ -1039,6 +1043,10 @@ msgstr "Trek"
 msgid "Rename Playlist"
 msgstr "Jınaqtyń atyn ózgertý"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "soqqı/min"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "{link} ishinde izdeý órisi tek til, tegter jáne albom boıynsha súziledi. Tek jaqsy nemese kásipty MP3 jazbalary bar ánder tizimge kiredi jáne teg sanary tek sol ánderdi sanaıdy. Til jáne teg tańdaǵyshtary izdeuge bolady."
@@ -1396,6 +1404,10 @@ msgstr "Jınaqty ashyp, «Án jınaǵyn basyp shyǵarý» túımesin tańdańyz 
 msgid "Email"
 msgstr "Elektrondyq poşta"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Tempti arttyru"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Súzgi"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Qate málimetterin kóshirý"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Aýdarma emes"
 
@@ -1774,6 +1787,7 @@ msgstr "solǵa nemese ońǵa syrǵytyńyz"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

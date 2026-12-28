@@ -156,6 +156,33 @@ describe('abc2svg playback wrapper', () => {
         abc.toggle_playing(true);
     });
 
+    it('applies playback speed changes while paused and during playback', () => {
+        const audio = mockAudio5();
+        const abc = new mod.ABC(vi.fn(), vi.fn());
+        const options = audio.options();
+        expect(options.speed).toBe(1);
+
+        abc.set_audio([
+            [4, 1],
+            [5, 2],
+        ] as any);
+        abc.set_speed(1.5);
+        expect(options.speed).toBe(1.5);
+        expect(options.new_speed).toBeFalsy();
+
+        abc.toggle_playing(true);
+        abc.set_speed(0.75);
+        expect(options.speed).toBe(1.5);
+        expect(options.new_speed).toBe(0.75);
+
+        abc.toggle_playing(false);
+        expect(options.speed).toBe(0.75);
+        expect(options.new_speed).toBeFalsy();
+
+        abc.set_speed(Number.NaN);
+        expect(options.speed).toBe(1);
+    });
+
     it('delays visual note highlighting by the audio output latency', () => {
         vi.useFakeTimers();
         const audio = mockAudio5();
@@ -208,6 +235,40 @@ describe('abc2svg playback wrapper', () => {
         setNote.mockClear();
         abc.reset_play_position();
         expect(setNote).toHaveBeenCalledWith('10', true);
+    });
+
+    it('skips to the previous bar across multiple voices with interleaved barlines', () => {
+        const audio = mockAudio5();
+        const abc = new mod.ABC(vi.fn(), vi.fn());
+        const notes = [
+            [167, 0, 0, 60, 0.5, 1, 0],
+            [941, 0, 0, 60, 0.5, 1, 1],
+            [171, 0.5, 0, 60, 1, 1, 0],
+            [945, 0.5, 0, 60, 1, 1, 1],
+            [180, 2.5, 0, 60, 1, 1, 0],
+            [954, 2.5, 0, 60, 1, 1, 1],
+            [188, 4.5, 0, 60, 1, 1, 0],
+            [962, 4.5, 0, 60, 1, 1, 1],
+        ] as any;
+        // abc2svg emits each voice's barline together, not in chronological order.
+        const bar_starts = [169, 943, 178, 952, 186, 960];
+
+        abc.set_audio(notes, bar_starts);
+        abc.toggle_playing(true);
+        audio.options().onnote(188, true);
+        expect(audio.play).toHaveBeenLastCalledWith(0, 100000, notes);
+
+        audio.play.mockClear();
+        abc.skip_to_previous_bar();
+        expect(audio.play).toHaveBeenLastCalledWith(4, 100000, notes);
+
+        audio.play.mockClear();
+        abc.skip_to_previous_bar();
+        expect(audio.play).toHaveBeenLastCalledWith(2, 100000, notes);
+
+        audio.play.mockClear();
+        abc.skip_to_previous_bar();
+        expect(audio.play).toHaveBeenLastCalledWith(0, 100000, notes);
     });
 
     it('skips MIDI control events when highlighting a seek position', () => {

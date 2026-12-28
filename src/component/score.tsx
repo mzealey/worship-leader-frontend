@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, CircularProgress, IconButton } from '@mui/material';
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ABC } from '../abc2svg';
 import type { AbcRenderRequest } from '../abc2svg-renderer';
 import { file_feedback, song_feedback } from '../feedback';
@@ -12,15 +13,51 @@ import { ensure_visible, is_equal } from '../util';
 import * as Icon from './icons';
 import { SongXMLDisplay } from './songxml';
 
+const DEFAULT_TEMPO = 120;
+const MIN_TEMPO = 30;
+const MAX_TEMPO = 300;
+const TEMPO_STEP = 5;
+
+const clamp_tempo = (value: number) => Math.min(MAX_TEMPO, Math.max(MIN_TEMPO, Math.round(value)));
+
+function get_abc_tempo(abc?: string): number | undefined {
+    const abc_tempo = abc?.match(/^[ \t]*Q:[ \t]*(?:(?:[^\r\n=]*=)[ \t]*)?(\d+(?:\.\d+)?)/m);
+    if (!abc_tempo) return undefined;
+    const parsed = Number.parseFloat(abc_tempo[1]);
+    return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : undefined;
+}
+
+function get_default_tempo(song?: Song, abc?: string): number {
+    const abc_tempo = get_abc_tempo(abc);
+    if (abc_tempo !== undefined) return clamp_tempo(abc_tempo);
+
+    const info_tempo = song?.info?.find((d) => d.type === 'tempo');
+    if (info_tempo) {
+        const match = String(info_tempo.value).match(/\d+(?:\.\d+)?/);
+        if (match) {
+            const parsed = Number.parseFloat(match[0]);
+            if (Number.isFinite(parsed) && parsed > 0) return clamp_tempo(parsed);
+        }
+    }
+
+    return DEFAULT_TEMPO;
+}
+
 interface SheetMusicDisplayProps {
     song?: Song;
     abc_file?: SongFile;
     transpose?: TransposeDetails;
     is_printing?: boolean;
     in_presentation?: boolean;
+    controls_target?: HTMLElement | null;
 }
 
-export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_presentation }: SheetMusicDisplayProps) => {
+export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_presentation, controls_target }: SheetMusicDisplayProps) => {
+    const abc_text = typeof abc_file?.abc === 'string' ? abc_file.abc : undefined;
+    const base_tempo = useMemo(() => get_default_tempo(song, abc_text), [song, abc_text]);
+    const [tempo, setTempo] = useState(base_tempo);
+    const [tempo_input, setTempoInput] = useState(String(base_tempo));
+    const [print_media, setPrintMedia] = useState<boolean>(false);
     const [playing, setPlaying] = useState<boolean>(false);
     const [instrumentLoading, setInstrumentLoading] = useState<boolean>(false);
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -149,13 +186,16 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         }, 280);
     };
 
+    const printing = !!is_printing || print_media;
+    const rerender_ref = useRef<(() => void) | null>(null);
+
     const rerender = useCallback(() => {
         if (!sheetMusicRef.current || !abc_file || !abcRef.current) return;
 
         const abc = abc_file.abc as string;
 
         let requestedWidth = 0;
-        if (is_printing) requestedWidth = 1000;
+        if (printing) requestedWidth = 1000;
 
         const renderParams: AbcRenderRequest = {
             abc,
@@ -196,7 +236,10 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
             .finally(() => {
                 if (request_id === renderRequestIdRef.current) setIsLoading(false);
             });
-    }, [abc_file, transpose, is_printing]);
+    }, [abc_file, transpose, printing]);
+
+    rerender_ref.current = rerender;
+    const after_print_timeout_ref = useRef<number | undefined>(undefined);
 
     const watchTranspose = useCallback(() => {
         if (transpose) {
@@ -213,6 +256,64 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         );
     }, []);
 
+    // Track actual print media as well as the app's print button state. Browsers
+    // can return from window.print() before the print preview has closed, so
+    // the media query is the reliable signal for resizing back to the screen.
+    useEffect(() => {
+        if (typeof window.matchMedia !== 'function') return;
+        const print_query = window.matchMedia('print');
+        const update_print_media = () => setPrintMedia(print_query.matches);
+        update_print_media();
+        print_query.addEventListener?.('change', update_print_media);
+
+        const before_print = () => setPrintMedia(true);
+        const after_print = () => {
+            setPrintMedia(false);
+            lastRequestRef.current = null;
+            if (after_print_timeout_ref.current !== undefined) window.clearTimeout(after_print_timeout_ref.current);
+            after_print_timeout_ref.current = window.setTimeout(() => {
+                after_print_timeout_ref.current = undefined;
+                rerender_ref.current?.();
+            }, 50);
+        };
+        window.addEventListener('beforeprint', before_print);
+        window.addEventListener('afterprint', after_print);
+        return () => {
+            print_query.removeEventListener?.('change', update_print_media);
+            window.removeEventListener('beforeprint', before_print);
+            window.removeEventListener('afterprint', after_print);
+            if (after_print_timeout_ref.current !== undefined) window.clearTimeout(after_print_timeout_ref.current);
+        };
+    }, []);
+
+    // Tempo is local to the current song/score and is never persisted.
+    useEffect(() => {
+        setTempo(base_tempo);
+        setTempoInput(String(base_tempo));
+        abcRef.current?.set_speed(1);
+    }, [song?.id, abc_file?.id, base_tempo]);
+
+    useEffect(() => {
+        abcRef.current?.set_speed(tempo / base_tempo);
+    }, [tempo, base_tempo]);
+
+    const apply_tempo = (next: number) => {
+        const clamped = clamp_tempo(next);
+        setTempo(clamped);
+        setTempoInput(String(clamped));
+    };
+
+    const change_tempo_input = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setTempoInput(e.target.value);
+        const parsed = Number.parseInt(e.target.value, 10);
+        if (Number.isFinite(parsed) && parsed >= MIN_TEMPO && parsed <= MAX_TEMPO) setTempo(parsed);
+    };
+
+    const normalize_tempo_input = () => {
+        const parsed = Number.parseInt(tempo_input, 10);
+        apply_tempo(Number.isFinite(parsed) ? parsed : tempo);
+    };
+
     // Song changed
     useEffect(() => {
         if (!song || !abc_file) return;
@@ -221,8 +322,8 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         togglePlaying(false);
         song_feedback('sheet_view', song.id);
         file_feedback('sheet_view', song.id, abc_file.id);
-        rerender();
-    }, [song, abc_file, rerender]);
+        rerender_ref.current?.();
+    }, [song, abc_file]);
 
     useEffect(() => {
         return () => {
@@ -241,10 +342,19 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         };
     }, [watchTranspose]);
 
-    // Rerender on transpose or printing changes
+    // Rerender on transpose or printing changes. After leaving print mode wait
+    // for the screen layout to return before measuring its width.
+    const was_printing_ref = useRef(false);
     useEffect(() => {
+        const was_printing = was_printing_ref.current;
+        was_printing_ref.current = printing;
+        if (was_printing && !printing) {
+            lastRequestRef.current = null;
+            const timeout = window.setTimeout(() => rerender(), 50);
+            return () => window.clearTimeout(timeout);
+        }
         rerender();
-    }, [transpose, is_printing, rerender]);
+    }, [transpose, printing, rerender]);
 
     // Resize watcher
     useEffect(() => {
@@ -253,6 +363,69 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
             resizeWatcher.unsubscribe();
         };
     }, [rerender]);
+
+    const score_controls = !in_presentation ? (
+        <div className="score-play">
+            {!isLoading && (
+                <div className="score-transport">
+                    <IconButton onClick={playFromBeginning} aria-label={t`Back to beginning`} title={t`Back to beginning`} disabled={!abc_file}>
+                        <Icon.RestartAlt />
+                    </IconButton>
+                    <IconButton onClick={skipToPreviousBar} aria-label={t`Previous bar`} title={t`Previous bar`} disabled={!abc_file}>
+                        <Icon.SkipPrevious />
+                    </IconButton>
+                    <IconButton
+                        onClick={() => togglePlaying(!playing)}
+                        color="primary"
+                        className="score-play-toggle"
+                        aria-label={playing ? t`Pause` : t`Play`}
+                        title={playing ? t`Pause` : t`Play`}
+                    >
+                        {playing ? <Icon.Pause /> : <Icon.Play />}
+                    </IconButton>
+                </div>
+            )}
+            <span className="score-divider" aria-hidden="true" />
+            <div className="score-tempo" role="group" aria-label={t`Tempo`}>
+                <IconButton
+                    size="small"
+                    onClick={() => apply_tempo(tempo - TEMPO_STEP)}
+                    disabled={tempo <= MIN_TEMPO}
+                    aria-label={t`Decrease tempo`}
+                    title={t`Decrease tempo`}
+                >
+                    <Icon.Remove />
+                </IconButton>
+                <input
+                    className="score-tempo-input"
+                    type="number"
+                    min={MIN_TEMPO}
+                    max={MAX_TEMPO}
+                    step={1}
+                    value={tempo_input}
+                    onChange={change_tempo_input}
+                    onBlur={normalize_tempo_input}
+                    aria-label={t`Tempo`}
+                    title={t`Tempo`}
+                />
+                <span className="score-tempo-unit" aria-hidden="true">
+                    {t`BPM`}
+                </span>
+                <IconButton
+                    size="small"
+                    onClick={() => apply_tempo(tempo + TEMPO_STEP)}
+                    disabled={tempo >= MAX_TEMPO}
+                    aria-label={t`Increase tempo`}
+                    title={t`Increase tempo`}
+                >
+                    <Icon.Add />
+                </IconButton>
+            </div>
+        </div>
+    ) : null;
+
+    const rendered_score_controls =
+        controls_target !== undefined ? (controls_target && score_controls ? createPortal(score_controls, controls_target) : null) : score_controls;
 
     return (
         <Fragment>
@@ -279,28 +452,7 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
                 </div>
             ) : null}
 
-            {!in_presentation && (
-                <div className="score-play">
-                    {!isLoading && (
-                        <>
-                            <IconButton onClick={playFromBeginning} aria-label={t`Back to beginning`} title={t`Back to beginning`} disabled={!abc_file}>
-                                <Icon.RestartAlt />
-                            </IconButton>
-                            <IconButton onClick={skipToPreviousBar} aria-label={t`Previous bar`} title={t`Previous bar`} disabled={!abc_file}>
-                                <Icon.SkipPrevious />
-                            </IconButton>
-                            <IconButton
-                                onClick={() => togglePlaying(!playing)}
-                                color="primary"
-                                aria-label={playing ? t`Pause` : t`Play`}
-                                title={playing ? t`Pause` : t`Play`}
-                            >
-                                {playing ? <Icon.Pause /> : <Icon.Play />}
-                            </IconButton>
-                        </>
-                    )}
-                </div>
-            )}
+            {rendered_score_controls}
 
             <div
                 className="sheet-music"

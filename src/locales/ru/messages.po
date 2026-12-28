@@ -475,6 +475,10 @@ msgstr "Поиск в режиме «Плеер»"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Просто слушайте прославление и смотрите текст"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Замедлить темп"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Ссылки на Писание и переводы Библии"
@@ -1039,6 +1043,10 @@ msgstr "Дорожка"
 msgid "Rename Playlist"
 msgstr "Переименовать плейлист"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "уд/мин"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "В {link} поле поиска фильтрует только по языку, тегам и альбому. Показываются только песни с хорошими или профессиональными MP3-записями, и счётчики тегов учитывают только эти песни. Списки выбора языка и тегов поддерживают поиск."
@@ -1396,6 +1404,10 @@ msgstr "Откройте список и выберите «Печать пес�
 msgid "Email"
 msgstr "Электронная почта"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Ускорить темп"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Фильтр"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Копировать подробности ошибки"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Не перевод"
 
@@ -1774,6 +1787,7 @@ msgstr "свайп влево или вправо"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

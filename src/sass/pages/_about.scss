@@ -238,6 +238,69 @@
         color: var(--mui-palette-text-secondary);
     }
 
+    .about-feature-example {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 4px;
+    }
+
+    .about-song-icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        margin: 0;
+        padding: 8px 10px;
+        border: 1px solid var(--mui-palette-divider);
+        border-radius: 10px;
+        background-color: var(--mui-palette-background-paper);
+        list-style: none;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--mui-palette-text-secondary);
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .song-flag {
+            font-size: 17px;
+            color: var(--mui-palette-text-secondary);
+            opacity: 0.85;
+        }
+
+        .song-flag-favourite {
+            opacity: 1;
+        }
+    }
+
+    .about-chord-box-example {
+        padding: 18px 12px 10px;
+        border: 1px solid var(--mui-palette-divider);
+        border-radius: 10px;
+        background-color: var(--mui-palette-background-paper);
+
+        .songxml {
+            color: var(--mui-palette-text-primary);
+            font-size: 0.875rem;
+        }
+
+        .verse {
+            margin: 0;
+            padding: 0;
+        }
+    }
+
+    .about-feature-example .chord-sheet {
+        margin: 0;
+    }
+
+    .about-chord-sheet-example .chord-sheet-diagram {
+        color: var(--mui-palette-text-secondary);
+    }
+
     .about-feature-access {
         display: block;
         margin-top: auto;

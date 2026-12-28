@@ -509,6 +509,32 @@ describe('songinfo-sidebar extended', () => {
         expect(screen.getAllByTestId('icon-star')).toHaveLength(2);
     });
 
+    it('previews rating stars on hover without saving until a star is clicked', () => {
+        ratings[1] = 2;
+        renderWithProviders(<SongInfoSide update_item_refs={vi.fn()} related_songs={[]} song={{ ...baseSong, rating: 45 }} on_filter_change={vi.fn()} />);
+        const stars = screen.getAllByRole('radio');
+        expect(screen.getAllByTestId('icon-star')).toHaveLength(2);
+        setRatingMock.mockClear();
+
+        fireEvent.mouseEnter(stars[3]);
+        expect(screen.getAllByTestId('icon-star')).toHaveLength(4);
+        expect(stars[3]).toHaveAttribute('aria-checked', 'false');
+        expect(setRatingMock).not.toHaveBeenCalled();
+        expect(ratingEventMock).not.toHaveBeenCalled();
+
+        fireEvent.mouseLeave(document.querySelector('.rating-stars')!);
+        expect(screen.getAllByTestId('icon-star')).toHaveLength(2);
+        expect(setRatingMock).not.toHaveBeenCalled();
+
+        fireEvent.mouseEnter(stars[4]);
+        expect(screen.getAllByTestId('icon-star')).toHaveLength(5);
+        expect(setRatingMock).not.toHaveBeenCalled();
+        fireEvent.click(stars[4]);
+        expect(setRatingMock).toHaveBeenCalledWith(1, 5);
+        expect(ratingEventMock).toHaveBeenCalledWith([1, 5], 1);
+        expect(stars[4]).toHaveAttribute('aria-checked', 'true');
+    });
+
     it('shows only matching translations until Show all is clicked', () => {
         const related = [
             { id: 2, lang: 'fr', is_original: 0 },

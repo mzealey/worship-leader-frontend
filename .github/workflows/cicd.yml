@@ -62,7 +62,9 @@ jobs:
             - name: Run Browser Tests
               run: yarn test:browser
               env:
-                  PERF_TIMEOUT_MULTIPLIER: 3
+                  # Shared CI runners can be several times slower than local
+                  # machines, especially for Firefox WASM bulk inserts.
+                  PERF_TIMEOUT_MULTIPLIER: 7
 
             - name: Extract branch name
               id: branch

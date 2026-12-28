@@ -357,6 +357,7 @@ export const FavouriteButton = ({ song, compact, dataHelpTarget }: { song?: Song
 
 const RatingSection = ({ song }: { song: Song }) => {
     const [my_rating, setMyRating] = useState(0);
+    const [preview_rating, setPreviewRating] = useState<number | null>(null);
 
     useEffect(() => {
         setMyRating(FAVOURITE_DB.get_rating(song.id));
@@ -371,31 +372,37 @@ const RatingSection = ({ song }: { song: Song }) => {
     };
 
     const get_label_text = (value: number) => `${value} ${value === 1 ? t`Star` : t`Stars`}`;
+    const displayed_rating = preview_rating ?? my_rating;
 
     return (
         <div className="rating-section">
             <div className="rating-inner">
-                {t`Rating`}
-                <div className="rating-stars" role="radiogroup" aria-label={t`Rating`}>
-                    {[1, 2, 3, 4, 5].map((value) => {
-                        const label = get_label_text(value);
-                        return (
-                            <button
-                                key={value}
-                                type="button"
-                                role="radio"
-                                aria-checked={my_rating === value}
-                                aria-label={label}
-                                title={label}
-                                className={clsx('rating-star', value <= my_rating && 'filled')}
-                                onClick={() => rating_update(null, value)}
-                            >
-                                {value <= my_rating ? <Icon.SymbolStar /> : <Icon.SymbolStarBorder />}
-                            </button>
-                        );
-                    })}
+                <span className="rating-label">{t`Rating`}</span>
+                <div className="rating-stars-wrap">
+                    <div className="rating-stars" role="radiogroup" aria-label={t`Rating`} onMouseLeave={() => setPreviewRating(null)}>
+                        {[1, 2, 3, 4, 5].map((value) => {
+                            const label = get_label_text(value);
+                            return (
+                                <button
+                                    key={value}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={my_rating === value}
+                                    aria-label={label}
+                                    title={label}
+                                    className={clsx('rating-star', value <= displayed_rating && 'filled')}
+                                    onMouseEnter={() => setPreviewRating(value)}
+                                    onFocus={() => setPreviewRating(value)}
+                                    onBlur={() => setPreviewRating(null)}
+                                    onClick={() => rating_update(null, value)}
+                                >
+                                    {value <= displayed_rating ? <Icon.SymbolStar /> : <Icon.SymbolStarBorder />}
+                                </button>
+                            );
+                        })}
+                    </div>
+                    {song.rating > 0 ? <span className="rating-average">({song.rating / 10})</span> : null}
                 </div>
-                {song.rating > 0 && ` (${song.rating / 10})`}
             </div>
         </div>
     );

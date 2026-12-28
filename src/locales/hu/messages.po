@@ -475,6 +475,10 @@ msgstr "Lejátszó keresés"
 msgid "Just listen to worship and see the lyrics"
 msgstr "Csak hallgasd a dicsőítést és nézd a szöveget"
 
+#: src/component/score.tsx
+msgid "Decrease tempo"
+msgstr "Tempó csökkentése"
+
 #: src/page/about.tsx
 msgid "Scripture links and Bible versions"
 msgstr "Szentírási hivatkozások és Bibliafordítások"
@@ -1039,6 +1043,10 @@ msgstr "Szám"
 msgid "Rename Playlist"
 msgstr "Lejátszási lista átnevezése"
 
+#: src/component/score.tsx
+msgid "BPM"
+msgstr "ütés/perc"
+
 #: src/page/about.tsx
 msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
 msgstr "{link} nézetben a keresőmező csak nyelv, címkék és album szerint szűr. Csak jó vagy professzionális minőségű MP3 felvételeket tartalmazó dalok jelennek meg, és a címkeszámok csak ezeket a dalokat számolják. A nyelv- és címkeválasztók kereshetők."
@@ -1396,6 +1404,10 @@ msgstr "Nyiss meg egy Set-et, és válaszd a Dalos könyv nyomtatása lehetősé
 msgid "Email"
 msgstr "E-mail"
 
+#: src/component/score.tsx
+msgid "Increase tempo"
+msgstr "Tempó növelése"
+
 #: src/page/db-langs.tsx
 msgid "Filter"
 msgstr "Szűrés"
@@ -1588,6 +1600,7 @@ msgid "Copy Error Details"
 msgstr "Hiba részleteinek másolása"
 
 #: src/component/search-filters.tsx
+#: src/page/about.tsx
 msgid "Not a translation"
 msgstr "Eredeti nyelvű (nem fordítás)"
 
@@ -1774,6 +1787,7 @@ msgstr "húzz balra vagy jobbra"
 msgid "SMS"
 msgstr "SMS"
 
+#: src/component/score.tsx
 #: src/component/song-list.tsx
 #: src/i18n/messages.ts
 msgid "Tempo"

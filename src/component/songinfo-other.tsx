@@ -396,6 +396,7 @@ export const SongsDisplay = ({
     const [prefer_score, setPreferScore] = useState<number>(0);
     const [section_index, setSectionIndex] = useState<number>(0);
     const [auto_scroll_active, setAutoScrollActive] = useState<boolean>(false);
+    const [score_controls_target, setScoreControlsTarget] = useState<HTMLDivElement | null>(null);
     const display_ref = useRef<HTMLDivElement>(null);
     const is_vertical = !!(song && is_vertical_lang(song.lang));
 
@@ -592,37 +593,36 @@ export const SongsDisplay = ({
     const show_chord_buttons = !!(display_chords && setup_chord_boxes && transpose);
     const show_auto_scroll = !!(song && !in_presentation && !is_printing && !show_score && !is_copyright_restrict);
     const capo_and_chord_controls =
-        display_chords || show_auto_scroll ? (
+        display_chords || show_auto_scroll || show_score ? (
             <>
                 {display_chords ? <PrintCapoDisplay transpose={transpose} /> : null}
-                {show_chord_buttons || show_auto_scroll ? (
-                    <div className="song-controls-buttons">
-                        {show_chord_buttons ? (
-                            <>
-                                <div>
-                                    <CapoChange song_id={song!.id} set_switcher={set_switcher} transpose={transpose} />
-                                </div>
-                                <div>
-                                    <ChordSelect set_switcher={set_switcher} song={song} transpose={transpose} />
-                                </div>
-                            </>
-                        ) : null}
-                        {show_auto_scroll ? (
-                            <div className="song-controls-auto-scroll">
-                                <Button
-                                    size="small"
-                                    variant={auto_scroll_active ? 'contained' : 'outlined'}
-                                    startIcon={auto_scroll_active ? <Icon.Pause /> : <Icon.Play />}
-                                    onClick={toggle_auto_scroll}
-                                    aria-pressed={auto_scroll_active}
-                                    data-help-target="song-auto-scroll"
-                                >
-                                    {t`Auto-scroll`}
-                                </Button>
+                <div className={clsx('song-controls-buttons', show_score && 'with-score-controls')}>
+                    {show_chord_buttons ? (
+                        <>
+                            <div>
+                                <CapoChange song_id={song!.id} set_switcher={set_switcher} transpose={transpose} />
                             </div>
-                        ) : null}
-                    </div>
-                ) : null}
+                            <div>
+                                <ChordSelect set_switcher={set_switcher} song={song} transpose={transpose} />
+                            </div>
+                        </>
+                    ) : null}
+                    {show_auto_scroll ? (
+                        <div className="song-controls-auto-scroll">
+                            <Button
+                                size="small"
+                                variant={auto_scroll_active ? 'contained' : 'outlined'}
+                                startIcon={auto_scroll_active ? <Icon.Pause /> : <Icon.Play />}
+                                onClick={toggle_auto_scroll}
+                                aria-pressed={auto_scroll_active}
+                                data-help-target="song-auto-scroll"
+                            >
+                                {t`Auto-scroll`}
+                            </Button>
+                        </div>
+                    ) : null}
+                    {show_score ? <div className="score-controls-slot" ref={setScoreControlsTarget} /> : null}
+                </div>
             </>
         ) : null;
 
@@ -631,7 +631,14 @@ export const SongsDisplay = ({
             {t`Unfortunately, due to copyright reasons this song cannot be displayed`}
         </Typography>
     ) : show_score ? (
-        <SheetMusicDisplay song={display_song} transpose={transpose} is_printing={is_printing} abc_file={abc_file_obj} in_presentation={in_presentation} />
+        <SheetMusicDisplay
+            song={display_song}
+            transpose={transpose}
+            is_printing={is_printing}
+            abc_file={abc_file_obj}
+            in_presentation={in_presentation}
+            controls_target={score_controls_target}
+        />
     ) : (
         <SongXMLDisplay
             song={display_song}
