@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ug-CN\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "قويۇش تىزىملىكلىرى بېتىدىن قويۇش تىزىملىكى قۇرۇپ، ھەر قانداق قويغۇچ ناخشا بېتى ياكى سىزىقىدىن ناخشا قوشۇپ، پۈتۈن تىزىملىكنى قويۇشقا ياكى ئارىلاشتۇرۇشقا بولىدۇ. قويۇش تىزىملىكلىرىنىڭ ئىسمىنى ئۆزگەرتىش، ئۆچۈرۈش، تەرتىپىنى ئالماشتۇرۇش ۋە نۇسخا قىلىپ ھەمبەھىرلەشكە بولىدۇ."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "مەدھىيە كىتابى"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "كۆرۈنۈش تاللانمىلىرىنى تاقاش"
@@ -24,6 +32,10 @@ msgstr "مەدھىيە يېتەكچىدىن بىر توپلانما"
 msgid "Tune up"
 msgstr "ئاھاڭنى كۆتۈرۈش"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "ئۆزلۈكىدىن سىيرىلىش ناخشىنى سىز تاللىغان سۈرئەتتە ئېكران بويىچە تۆۋەنگە سىيرىپ، سىز ئۆزىڭىز سىيرىسىڭىز توختايدۇ. قوللايدىغان ئۈسكۈنىلەردە ناخشا ئوچۇق تۇرغاندا ئېكرانمۇ ئويغاق تۇرىدۇ."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "ھۆججەت مۇۋەپپەقىيەتلىك چۈشۈرۈلدى"
@@ -31,6 +43,10 @@ msgstr "ھۆججەت مۇۋەپپەقىيەتلىك چۈشۈرۈلدى"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "سىمسىز ئېكرانلارنى قايتا ئىزدەش"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "سولفېژ"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "نوتىلار"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "ئۇلانمىنى كۆچۈرگىلى بولمىدى - ھازىر كۆچۈرۈش ئۈچۈن Ctrl+C نى بېسىڭ"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "ناخشا ئېچىپ بېسىڭ"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "مۇقەددەس كىتاپ ئاياتلىرىنى قوشۇش"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "سۆزلەر، ئاككوردلار ۋە نوتىلار"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "ئۇكۇلېلې"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "تورلۇق: ھەممە تىللار، ئەمما ئىنتېرنېت ئۇلىنىشى تەلەپ قىلىدۇ ۋە ئاستىراق"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "فورمات"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "ناخشا بېتىدىكى يان تارتمىسى بولۇپ، ئارقىسىدا جانلىق ئالدىن كۆرۈش بار ۋە غۇڭلاشتۇرۇش يوق. ناخشا ۋە ئاككورد خەت رازمېرىنى، ئاككورد رەڭگىنى، ئاككوردلارنى ئاددىيلاشتۇرۇشنى، ئاككورد رامكىلىرىنى، يانمۇ-يان تەرجىمىلەرنى، ئاككورد بارماق ئورۇنلىرىنى، بارلىق ئاككوردلار جەدۋىلىنى، H يېزىلىشىنى، سولفېژنى ۋە ئۆزلۈكىدىن سىيرىلىش سۈرئىتىنى تەڭشەڭ، ياكى ھەممىنى كۆڭۈلدىكىگە قايتۇرۇڭ."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "تورسىز: ئىنتېرنېتسىز ئىشلەيدۇ ۋە چۈشۈرۈلگەن تىل بولاقلىرى بىلەن تېخىمۇ تېز. ئىمكانىيەت بولغان يەردە كۆڭۈلدىكى."
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "توپلانما بېتى"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "تىلنى ئۆزگەرتكىلى بولمىدى - ئىنتېرنېتقا ئۇلانمىغانمۇ؟"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "تورسىز: تورسىز ئىشلىتىش ئۈچۈن تىل بوغچىلىرىنى چۈشۈرۈڭ"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "ساندان يېڭىلاندى"
 
@@ -98,6 +126,18 @@ msgstr "ئىسمىنى ئۆزگەرتىش"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "سۆيۈملۈك خاتىرە"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "تېلېفوندا ناخشا بېتىدە سولغا ياكى ئوڭغا سىيرىپ، ئىزدەش نەتىجىلىرى ياكى توپلانمىدىكى كېيىنكى ياكى ئالدىنقى ناخشىغا يۆتكىلىڭ. تىك سىيرىش يەنىلا بەتنى سىيرىيدۇ."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "ناخشىلار ئارىسىدا سىيرىش"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "ئاككوردلار بىلەن يېتەكچىلىك قىلىش ئەمەس، بەلكى ناخشا قويۇش ئۈچۈن ياسالغان ئىككىنچى ئەپ ھالىتى. ئۇ پەقەت ياخشى ياكى كەسپىي سۈپەتلىك MP3 خاتىرىلىرى بار ناخشىلارنى تىزىملىگە قوشۇپ، تىزىم، ئارىلاشتۇرۇش، يۆتكەش ۋە بۇفېرلاش ئىقتىدارلىرى بار داۋاملىق قويغۇچ سىزىقىنى قوشىدۇ ھەمدە ھەر بىر ناخشىغا سۆيۈملۈك خاتىرە بەلگىلىيەلەيسىز."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "ئېكراننى كۆرسىتىش"
 msgid "Translation of"
 msgstr "تەرجىمىسى:"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "ئىزدەش سۈزگۈچلىرى"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "ئىمپورت تاماملاندى"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "ئۆزگەرتكەندە ھەممە ئادەم ئۈچۈن يېڭىلىنىدىغان جانلىق توپلانمىنى ھەمبەھىرلەڭ، ياكى ئۆزگەرمەيدىغان نۇسخىنى ھەمبەھىرلەڭ. قويغۇچ قويۇش تىزىملىكلىرى نۇسخا قىلىپ ھەمبەھىرلىنىدۇ. ھەمبەھىرلەش ناخشىلاردىكى ئوخشاش ھەمبەھىرلەش جەدۋىلىنى ئىشلىتىدۇ."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "نەشر ھوقۇقى"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "ھەر بىر ئاككوردنىڭ ئەتراپىغا رامكا سىزىڭ."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "ئاككورد رامكىلىرى"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "كۆرسىتىشتە ئاككوردلارنىڭ كۆرسىتىلىشىنى تاللاپ، تېكىست ۋە ئاككورد رەڭلىرىنى تەڭشەپ، يورۇقلۇق ۋە غۇڭلۇقى بار ئارقا كۆرۈنۈش سۈرىتى، تېكىست سايىسى، ئۈستى ياكى ئوتتۇرىدىكى تېكىست، ماۋزۇلۇق ئايرىم بۆلۈم سىلايدلىرى ۋە ھەر سىلايددىكى ئەڭ كۆپ قۇرنى قوشۇپ، ئۆزگىرىشلەرنى جانلىق كۆرۈپ بېقىڭ. كۆڭۈلدىكىگە قايتۇرۇش ئەسلى كۆرۈنۈشنى تىكلەيدۇ."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "ۋاقىت ئۆلچىمى"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ئاككوردلارنى سۆزلەرنىڭ ئۈستىدىكى قۇرغا قويۇپ، ئۆزگىرىدىغان سۆزنىڭ ئۈستىگە توغرىلاڭ. بوش قۇرلار بۆلۈملەرنى ئايرىيدۇ؛ بىر پارچىنى ئىككى بوشلۇق چەكتىرىپ قايتىما قىلىڭ. سىزىق (-) ۋە ئاستى سىزىق (_) توغرىلاش ئۈچۈن بوشلۇق تولدۇرىدۇ ۋە ھېسابقا ئېلىنمايدۇ. بىر قۇرنى // ئىچىگە ئالسىڭىز ئىككى قېتىم، /// ئۈچ قېتىم قايتىلىنىدۇ، تېخىمۇ كۆپ سىزىق تېخىمۇ كۆپ قايتىلاندۇرىدۇ."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "سۆزلەر"
 msgid "Retry"
 msgstr "قايتا سىناش"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "ناخشا كىرگۈزۈش فورماتلىرى"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "Youtube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(دەسلەپكى)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "ناخشا كىتابى قۇرغۇچ"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "ھەر قانداق ناخشا قۇرى"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "سو"
 msgid "Name"
 msgstr "ئىسمى"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "قويغۇچ ھالىتىنى قايتا ئاچقاندا ئاخىرقى قويۇش تىزىملىكى ۋە قويۇش ئورنىنى ئەسلىگە كەلتۈرۈپ، داۋاملاشتۇرۇشقا تەييار بولىدۇ."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "ئاھاڭى توغرا"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "ساندان يېڭىلاشلىرى"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "كۆڭۈلدىكى تەڭشەكلەر"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "كۈي"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "ساندان ئەپنى ئاچقاندا ھەر 7 كۈندە ئاپتوماتىك يېڭىلىنىدۇ. كېيىنكى يېڭىلاش بۈگۈن بولۇشى كېرەك"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "كۆرسىتىشتە ئاككوردلارنىڭ كۆرسىتىلىشىنى تاللاپ، كۆرسىتىش تېكىستى ۋە ئاككورد رەڭلىرىنى تەڭشەپ، يورۇقلۇق ۋە غۇڭلۇقى بار ئارقا كۆرۈنۈش سۈرىتى، تېكىست سايىسى، ئۈستى ياكى ئوتتۇرىدىكى تېكىست، ماۋزۇلۇق ئايرىم بۆلۈم سىلايدلىرى ۋە ھەر سىلايددىكى ئەڭ كۆپ قۇرنى قوشۇپ، ئۆزگىرىشلەرنى جانلىق كۆرۈپ بېقىڭ. توپلانما بېتى پۈتۈن توپلانمىنى كۆرسىتىش قىلىپ باشلىيالايدۇ، ياكى ماسلاشقان سىيرىلىشى بار سىرتقى كۆرسەتكۈچ كۆزنىكىنى ئاچالايدۇ."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "ئاككورد دىئاگراممىلىرى ۋە بارلىق ئاككوردلار جەدۋىلى"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "كۆرسىتىش تاللانمىلىرى ۋە توپلانمىنى كۆرسىتىش"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "ناخشا كىتابلىرىنى تاللاڭ"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "ھەر قانداق قۇردىن ناخشا ئېچىپ، سۆيۈملۈككە قوشۇپ، توپلانما ياكى قويۇش تىزىملىكىگە قوشۇپ، ياكى ھەمبەھىرلىيەلەيسىز. ناخشىنى ئۇزۇن بېسىپ (ياكى ئوڭ تەرىپىنى چېكىپ) ئۇنى بىۋاسىتە توپلانمىغا قوشالايسىز. قويغۇچ ھالىتىدە ھەر بىر قۇردا قويۇش كۇنۇپكىسىمۇ بار. قۇرنىڭ ئاخىرىدىكى بەلگىلەر «پەقەت سۆيۈملۈكلەر»، «تەرجىمە ئەمەس»، «ئاككوردلار»، «خاتىرىلەنگەن ناخشىلار» ۋە «نوتىلار» نى كۆرسىتىدۇ."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "سۈرەت غۇڭلۇقى"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "بۇنى قانداق ھەمبەھىرلەمسىز؟"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "فورمات كۇنۇپكىلىرى"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "خەت رازمېرىنى چوڭايتىش"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "ئىزدەش"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "تېلېفونى تەكشۈرۈلىدىغان جايلار ئۈچۈن سۆزلەرنى بىخەتەرلىك ئېكرانىنىڭ ئارقىسىغا يوشۇرۇش."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "مىكروفون رۇخسىتى كۈتۈلمەكتە..."
 msgid "Zoom in"
 msgstr "چوڭايتىش"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "گېرمان ۋە رۇسچە ئاككورد يېزىلىشى ئۈچۈن B ئورنىغا H ئىشلىتىڭ، ياكى ھەرپلەر ئورنىغا دو رې مى ئاككورد ناملىرىنى ئىشلىتىڭ."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "نەتىجە يوق"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "توپلانمىلار: {added} قوشۇلدى، {updated} يېڭىلاندى، {skipped} ئاتلاپ كېتىلدى"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "ناخشا كىتابى ۋە پلاستىنكا ماسلىشىشلىرى"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "ناخشا تەپسىلاتلىرى، تەرجىمىلەر ۋە مۇقەددەس كىتاپ ئاياتلىرى"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "مىكروفون ئاھاڭ تەڭشىگۈچ"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "ناخشىلارنى توپلانمىلار ياكى قويۇش تىزىملىكلىرىگە قوشۇش"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "ناخشا كىرگۈزۈش فورماتى"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "تى"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "ياكى"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "باس"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "بىر ئېكرانلىق كۆرسىتىشنى باشلاڭ ياكى سۆزلەرنى ئىككىنچى ئېكران ياكى سىمسىز ئېكرانغا ئەۋەتىڭ. F11 كۆرسىتىشنى ئالماشتۇرىدۇ، Esc چىقىدۇ، ئوق كۇنۇپكىلىرى پارچىلار ياكى توپلانما ناخشىلىرى ئارىسىدا يۆتكىلىدۇ، كاست قىلغاندا كۆرسەتكۈچ كونتروللىرى بۇ ئۈسكۈنىدە قالىدۇ. تاللانمىلار ئۈچۈن {link} نى كۆرۈڭ."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "تېكىست رەڭگى"
 msgid "Could not load image"
 msgstr "رەسىمنى يۈكلىگىلى بولمىدى"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "ياردەم"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "توپلانمىغا قوشۇڭ"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "نوتىلار"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "توپلانمىغا قوشۇڭ"
 msgid "Reset to defaults"
 msgstr "كۆڭۈلدىكىگە قايتۇرۇش"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "كۆرسىتىشتە بىرلا ۋاقىتتا بىر پارچە ياكى بۆلۈمنى كۆرسىتىپ، سىلايدلار ئارىسىدا يۆتكىلىش ئۈچۈن ئوق كۇنۇپكىلىرىنى ئىشلىتىڭ."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "قويغۇچ ئىزدىشى"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "پەقەت مەدھىيەنى ئاڭلاپ، سۆزلەرنى كۆرۈڭ"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "مۇقەددەس كىتاپ ئايات ئۇلانمىلىرى ۋە ئىنجىل نەشرىلىرى"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "ئەپنىڭ تىلى"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "ئۆچۈر"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "ئەپ ئىچىدىكى YouTube كىچىك قويغۇچى"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "https://worshipleaderapp.com دىن بېسىلغان"
 msgid "All Languages"
 msgstr "ھەممە تىللار"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "بىر ئېكران ۋە ئىككى ئېكران"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "ھەممە تىللار"
 msgid "Cancel"
 msgstr "بىكار قىلىش"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "توپلانمىنى ئېچىش"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "ئىزدەش ئىزدەش رامكىسىدىن باشلىنىدۇ. ئاددىي تېكىست، ئالامەتلىك بەلگىلەر، ناخشا نومۇرى ياكى ئېنىق ناخشا ID سىنى يېزىڭ."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "رې"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "ئەڭ ناملىق"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "ئالدىنقى"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "ناخشىنى سۆيۈملۈك دەپ بەلگىلەپ، ئۇنىڭغا 1 دىن 5 كىچە يۇلتۇز بېرىڭ. تورسىز سانداندا سۆيۈملۈكلەرنى سۈزگىلى بولىدۇ، قويغۇچ ھالىتىدە يەنە مەلۇم بىر خاتىرىنى سۆيۈملۈك قىلىپ بەلگىلىيەلەيسىز."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "{count} تەرجىمىنىڭ ھەممىسىنى كۆرسىتىش"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "تېكىستنى تازىلاش"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "يان تاختىسى"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "سۆزلەرنى كۆرسىتىش"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "ئىندېكس"
 msgid "Simplify chords"
 msgstr "ئاككوردلارنى ئاددىيلاشتۇرۇش"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "ناخشىنى سىز تاللىغان سۈرئەتتە ئېكران بويىچە تۆۋەنگە سىيرىپ، سىز ئۆزىڭىز سىيرىغاندا توختايدۇ. ئۇنى كۈي ۋە كاپو كونتروللىرىنىڭ يېنىدىكى «ئۆزلۈكىدىن سىيرىلىش» كۇنۇپكىسى بىلەن باشلاڭ ياكى توختىتىڭ."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "«...» مېنيۇسى ئاستىدا"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "ئاساسىي ناخشىنىڭ يېنىدا ئىككى تەڭ كەڭلىكتىكى ئىستوندا ئىككىنچى تەرجىمىنى كۆرسىتىڭ. ئىككىنچى ئىستوندا پەقەت سۆزلەر بولۇپ، ئاككورد ياكى ئاككورد بارماق ئورۇنلىرى بولمايدۇ. تىزىملىكتىن باشقا تەرجىمىنى تاللاڭ ياكى ناخشىلارنى ئالماشتۇرۇڭ."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "قايتا ئىزدەش ئاستىدا"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H يېزىلىشى"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "سۆزلەر ۋە ئاككوردلار"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "رۇخسەت ئۇچۇرى"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "قويغۇچ ھالىتىدە"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "باس گىتار"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "تەرتىپلەش"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "ئوڭ تاختىدا نامى، باشقا ناملىرى، ئەسلى ۋە مۇناسىۋەتلىك تەرجىمىلەر، مەنبە ناخشا كىتابى ۋە نومۇرى، ئاپتورلار، مۇزىكا ۋە مۇقەددەس كىتاپ ئايات ئەسكەرتىشلىرى، يىلى، تىل، خەتكۈشلەر، پلاستىنكىلار، دەرىجىلەر ۋە خاتىرىلەر كۆرسىتىلىدۇ. مۇقەددەس كىتاپ ئايات ئىشارەتلىرى {link} دا ئېچىلىدۇ؛ مەنبە، ئاپتور، خەتكۈش ياكى پلاستىنكىنى چەكسىڭىز ئىزدەش تىزىملىكى سۈزۈلىدۇ."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "ھەر بىر ناخشا تىزىملىكى قۇرىدا كۈي، ۋاقىت ئۆلچىمى ۋە تىمپونى كۆرسىتىڭ."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "تېما"
 msgid "Song Languages"
 msgstr "ناخشا تىللىرى"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "ئالامەتلىك بەلگىلەر"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "ناخشا كىتابىدىكى تېكىست ئۈچۈن ئىشلىتىل
 msgid "Playlists"
 msgstr "قويۇش تىزىملىكلىرى"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "ئۈستەلئۈستى باشلىقى"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "كىچىكلىتىش"
@@ -490,9 +732,17 @@ msgstr "كىچىكلىتىش"
 msgid "View Options"
 msgstr "كۆرۈنۈش تاللانمىلىرى"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "سۆزلەردىكى ھەر بىر ئاككوردنىڭ يېنىدا گىتار ئاككورد دىئاگراممىسىنى، باشقا بارماق ئورۇنلىرى ۋە ئاۋاز قويۇش بىلەن بىرگە كۆرسىتىش."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "قويۇش تىزىملىكلىرى: {added} قوشۇلدى، {updated} يېڭىلاندى، {skipped} ئاتلاپ كېتىلدى"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "توپلانمىلار ۋە قويۇش تىزىملىكلىرىنى باشقۇرۇش"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "مەلۇماتلارنى ئېكسپورت قىلغىلى بولمىدى"
 msgid "Enable More Languages"
 msgstr "تېخىمۇ كۆپ تىللارنى قوزغىتىش"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "ناخشا نومۇرلىرى ۋە ID لىرى"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "پايدىلىنىش ئاھاڭى"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "نامنىڭ بىر قىسمىنى، سۆز بىرىكمىسىنى، ئاپتورنى ياكى باشقا ناخشا مېتامەلۇماتلىرىنى يېزىڭ. ماسلاشتۇرۇشتا چوڭ-كىچىك ھەرپ، ئۇرغۇ ۋە تىنىش بەلگىلىرى ھېسابقا ئېلىنمايدۇ، بوشلۇق سۆزلەرنى بىر سۆز بىرىكمىسى قىلىپ بىرلەشتۈرىدۇ؛ مەسىلەن 'hes' «He's» نى، 'amazing grace' بولسا شۇ سۆز بىرىكمىسىنى تاپىدۇ. تىل سۈزگۈچى بولمىسا، يۈكلەنگەن بارلىق ناخشا تىللىرىدىن ئىزدەيدۇ."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "بېسىش"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "ئۈسكۈنىڭىز ئۈچۈن يەرلىك ئەپ بار"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "ئىزدەش سۈزگۈچلىرى"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "سولغا سىيرىش"
 msgid "Add Song to Playlist"
 msgstr "ناخشىنى قويۇش تىزىملىكىگە قوشۇش"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "توپلانمىنى كۆرسىتىش"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "كۆرسىتىشتىن چىقىش"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "تورسىز ھالەت ھېچقانداق ئىنتېرنېت ئۇلىنىشىسىز ئىشلەيدۇ ۋە تېخىمۇ تېز. توردا ھالەتتە ناخشىلارنىڭ ئەڭ يېڭى نۇسخىسى ھەمىشە بار ۋە تېخىمۇ ئاز ساقلاش بوشلۇقى ئېلىدۇ. ئەپ ئىمكانىيەت بولغان يەردە كۆڭۈلدىكى ھالەتتە تورسىز ئىشلىتىلىدۇ. چۈشۈرۈلگەن بولاقلارنى ئۆزگەرتىش ئۈچۈن {link} نى كۆرۈڭ."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "ناخشىنىڭ نامى"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "ئىختىيارىي رەڭ"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "بېشىغا قايتىش"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "مىكروفوننى باشلىغىلى بولمىدى. قايتا سى�
 msgid "Add to playlist"
 msgstr "قويۇش تىزىملىكىگە قوشۇش"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "ھازىرقى ناخشىنى مەۋجۇت توپلانما ياكى قويۇش تىزىملىكىگە قوشۇڭ، ياكى يېڭى ئىسىم يېزىپ شۇنىڭ بىلەن بىر ۋاقىتتا يېڭىسىنى قۇرۇڭ. ئوخشاش ناخشىنى ئوخشاش توپلانمىغا ئىككى قېتىم قوشقىلى بولمايدۇ."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "بۆلۈم ماۋزۇلىرىنى كۆرسىتىش"
@@ -592,9 +874,21 @@ msgstr "بۆلۈم ماۋزۇلىرىنى كۆرسىتىش"
 msgid "Mi"
 msgstr "مى"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "توپلانما ياكى قويۇش تىزىملىكى قۇرى"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "ئارقا كۆرۈنۈش"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "كۆرسىتىش"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "ناخشىنى ئىزدەش قۇرىدىن، قويۇش تىزىملىكىدىن، ناخشا بېتىدىن ياكى قويغۇچ سىزىقىدىن باشلاڭ. داۋاملىق سىزىق ئاستىدا تۇرۇپ، پلاستىنكا مۇقاۋىسى، نامى، سۆيۈملۈك، قويۇش تىزىملىكىگە قوشۇش، ھەمبەھىرلەش، ئارىلاشتۇرۇش، ئالدىنقى، قويۇش/توختىتىش، كېيىنكى، ئىلگىرىلەش يۆتكىشى ۋە بۇفېرلاشنى ئۆز ئىچىگە ئالىدۇ. بىر نەرسە قويۇلماي تۇرۇپ يوشۇرۇن تۇرىدۇ."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "ناخشىنى تۈزىتىش"
 msgid "Update Song Languages"
 msgstr "ناخشا تىللىرىنى يېڭىلاش"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "ناخشىنى «ئاككوردلار» ياكى «Opensong» قىلىپ ئۇنىڭ «كۆچۈرۈش» كۇنۇپكىسى بىلەن كۆچۈرۈڭ، ئەپنىڭ قوشۇمچىلىرىسىز ئاق ئۈستىدە قارا رەڭلىك پاكىز ناخشا بېسىڭ، ياكى ئۇلانمىنى WhatsApp، ئېلخەت، Facebook، VK، SMS، ئۇلانما كۆچۈرۈش ياكى ئۈسكۈنە ھەمبەھىرلەش جەدۋىلى ئارقىلىق ھەمبەھىرلەڭ. پۈتۈن توپلانما ناخشىلارنى بېسىش ئۈچۈن {link} نى كۆرۈڭ."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "ئاساسىي يولباشلاش"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "قويغۇچ ھالىتى ۋە قويۇش تىزىملىكلىرى"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "ئىزدەش تېكىستىدە ئىككى خىل ئالامەتلىك بەلگە ئىشلىتىلىدۇ. '*' ھېچقانداق ھەرپ بولمىسىمۇ، ھەر قانداق ھەرپ ئۇزۇنلۇقىنى بىلدۈرىدۇ، '.' بولسا دەل بىر ھەرپنى بىلدۈرىدۇ. Silent Night نى تېپىش ئۈچۈن 'sil*nt' ياكى 'silen.' نى سىناپ بېقىڭ. كۆپىنچە تىنىش بەلگىلىرى ھېسابقا ئېلىنمايدۇ، '*' ۋە '.' بولسا ئالامەتلىك بەلگە قىلىپ ساقلىنىدۇ."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "توپلانمىنى ئېچىڭ"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "كېيىنكى"
 msgid "Create"
 msgstr "قۇرۇش"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "ۋە"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "سۆز ۋە مۇزىكا"
@@ -642,6 +956,10 @@ msgstr "سۆز ۋە مۇزىكا"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "تۆۋەندىكى ناخشىنى تۈزىتىڭ، ياكى ئۆزىڭىز يازغان بىر ناخشىنى قوشۇپ ئاندىن «يۈكلەش» كۇنۇپكىسىنى بېسىڭ. ئەگەر سىزدە MP3 بولسا، ئۇلارنى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> ئادرېسىغا ئېلخەت قىلىپ ئەۋەتىڭ."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "ناخشا بېتى بەتكۈچلىرى ۋە {key_label} {and_label} {capo_label} كونتروللىرى"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "باش بەت"
@@ -649,6 +967,10 @@ msgstr "باش بەت"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "ئەپ ئۇچۇرى"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "سۆيۈملۈكلەر ۋە دەرىجىلەر"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "ۋاقىتلىق توختىتىش"
 msgid "Back"
 msgstr "قايتىش"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "بۇ نۇسخىدىكى يېڭىلىق"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "بۇ قويۇش تىزىملىكىنى راستىنلا ئۆچۈرەمسىز؟"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "توردا: بارلىق تىللار، ھەمىشە ئەڭ يېڭى ناخشىلار ۋە تېخىمۇ ئاز ساقلاش بوشلۇقى ئېلىدۇ، ئەمما ئىنتېرنېت كېرەك ۋە تېخىمۇ ئاستا."
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "ناخشا يوللاش ياكى تۈزىتىش"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "ئاددىي سان ھەر قانداق ناخشا كىتابىدىكى ناخشا نومۇرىدىن ئىزدەيدۇ، مەسىلەن '123'. 'i1471' غا ئوخشاش ID بولسا شۇ ناخشىنى بىۋاسىتە ئاچىدۇ. ناخشا نومۇرى بويىچە تەرتىپلەش نومۇرلۇق ناخشىلارنى ناخشا كىتابى بويىچە گۇرۇپپىلەيدۇ."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "ئاۋاز يولى"
 msgid "Rename Playlist"
 msgstr "قويۇش تىزىملىكى ئىسمىنى ئۆزگەرتىش"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link} دا ئىزدەش رامكىسى پەقەت تىل، خەتكۈش ۋە پلاستىنكا بويىچە سۈزىدۇ. پەقەت ياخشى ياكى كەسپىي سۈپەتلىك MP3 خاتىرىلىرى بار ناخشىلار تىزىملىنىدۇ، خەتكۈش سانلىرى پەقەت شۇ ناخشىلارنى سانايدۇ. تىل ۋە خەتكۈش تاللىغۇچلىرىدىن ئىزدەشكە بولىدۇ."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "ئىستونلار"
@@ -711,6 +1053,14 @@ msgstr "ئىستونلار"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "ئالاقىلىشىڭ"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "يانفون ئاستى سىزىقى"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "نوتىلار"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "تەرجىمان"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "قويۇلۇۋاتقاننى ئەسلىگە كەلتۈرۈش"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "ناخشا كىتابىنى بېسىش"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "ئاھاڭنى چۈشۈرۈش"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "ناملىقلىق، نامى، دەرىجە، قوشۇلغان چېسلا، يېڭىلانغان چېسلا، ناخشا نومۇرى ياكى يىلى بويىچە تەرتىپلەڭ. تىل، خەتكۈشلەر، ناخشا كىتابلىرى، كۈي، خاتىرىلەر، ئاككوردلار، نوتىلار، ئەسلى ناخشىلار ياكى تورسىز سۆيۈملۈكلەر بويىچە تارايتىڭ؛ قويغۇچ ھالىتى پلاستىنكىنىمۇ قوشىدۇ. خەتكۈش تاللانما رامكىلىرى ئۈچ ھالەتلىك: قوشۇش ئۈچۈن بەلگە قويۇڭ، چىقىرىۋېتىش ئۈچۈن ئېلىپ تاشلاڭ، ئىككىسى ئۈچۈن بوش قالدۇرۇڭ، ناخشا سانلىرى كۆرسىتىلىدۇ. تىل ۋە خەتكۈش تاللىغۇچلىرىدىن ئىزدەشكە بولىدۇ. ئىلغار سۈزگۈچ تاللانغاندا ئىزدەش رامكىسىنىڭ يېنىدىكى ئوق كۇنۇپكىسى رەڭلىك بولۇپ قالىدۇ."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "ئىچىدە"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "ساندان"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "ئېكراننى يوشۇرۇش"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "ئاككورد دىئاگراممىلىرى ۋە ئاككورد جەدۋىلى"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} سېنت"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "ئاككوردلارنى ئاساسىي شەكلىگە چۈشۈرۈڭ، مەسىلەن E7/G، E غا ئايلىنىدۇ."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "يېڭى قويۇش تىزىملىكى"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "ئالدىنقى ئۆلچەم"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "ئاككورد خەت رازمېرىنى كىچىكلىتىش"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "ناخشا ئېچىڭ"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "ناخشا تىزىملىكىدە كۈي، ۋاقىت ئۆلچىمى ۋ�
 msgid "Tuner"
 msgstr "ئاھاڭ تەڭشىگۈچ"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "تورسىز ئىشلىتىش ئۈچۈن قايسى ناخشا تىللىرىنى چۈشۈرىدىغانلىقىڭىزنى تاللاڭ. بارلىق تىللارنى ئىشلىتىش ئۈچۈن {link} نى «توردا» غا، ياكى بۇ ئۈسكۈنىدىكى تىل بولاقلىرىنى ئىشلىتىش ئۈچۈن «تورسىز» غا ئالماشتۇرۇڭ."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "سۆيۈملۈكلەر: {fav_added} قوشۇلدى، {fav_skipped} ئاتلاپ كېتىلدى"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "ناخشا بېتى"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "تەڭشەكلەر ۋە مەلۇماتلار"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "سۆزلەرنى كۆرسىتىش؟"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "ئاككورد ناملىرى"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "پلاستىنكا ئىزدەش"
 msgid "App"
 msgstr "ئەپ"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "ئاككوردلار (تاب)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "كۆرسىتىش ئۈسكۈنىسىنى تاللاڭ"
@@ -852,6 +1255,10 @@ msgstr "كۆرسىتىش ئۈسكۈنىسىنى تاللاڭ"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "بارلىق قويۇش تىزىملىكلىرىڭىز، سۆيۈملۈكلىرىڭىز ۋە تەڭشەكلىرىڭىزنى باشقا بىر ئۈسكۈنىدە ئىمپورت قىلغىلى بولىدىغان Worship Leader مەلۇمات ھۆججىتى قىلىپ چۈشۈرۈڭ."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "توپلانمىنى ئېچىپ ئۇنىڭ ناخشىلىرى ۋە جەمئىي سانىنى كۆرۈڭ، قۇرلارنى سۆرەپ تەرتىپىنى ئۆزگەرتىڭ، توپلانما ياكى توپلانما ناخشىسىنى ئۆچۈرۈش ئۈچۈن سولغا سىيرىڭ. تىزىملىكتىن توپلانمىنىڭ ئىسمىنى ئۆزگەرتىڭ ياكى ئۇنى ئۆچۈرۈڭ، قويغۇچ ھالىتىدە پۈتۈن قويۇش تىزىملىكىنى قويۇڭ ياكى ئارىلاشتۇرۇڭ."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "ناخشا تەرجىمىلىرىنى قوشامسىز؟"
 msgid "Welcome to Worship Leader"
 msgstr "مەدھىيە يېتەكچىگە قارشى ئالىمىز!"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "سۆزلەرنىڭ كۆرۈنۈشى، يانمۇ-يان ھالىتى، ناخشا ۋە ئاككورد خەت رازمېرى، ئاككوردلارنىڭ ئوچۇق/تاقاقلىقى، ئاككورد رەڭگى، ئاككوردلارنى ئاددىيلاشتۇرۇش، ئاككورد رامكىلىرى، گىتار بارماق ئورۇنلىرى، ئاككورد جەدۋىلى، H يېزىلىشى، سولفېژ ۋە ئۆزلۈكىدىن سىيرىلىش سۈرئىتىنى ئۆزگەرتىش ئۈچۈن ناخشا ئۈستىدىكى كۆرۈنۈش تاللانمىلىرى تارتمىسىنى ئېچىڭ. ئۆزگەرىشلەر تارتمىنىڭ ئارقىسىدا غۇڭلاشتۇرۇشسىز دەرھال كۆرۈنىدۇ، كۆڭۈلدىكىگە قايتۇرۇش ئۇلارنى ئەسلىگە كەلتۈرىدۇ."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "«يېڭى ناخشا يوللاش» تەھرىرلىگۈچنى ھازىر تۇرغان بېتىڭىزنىڭ ئۈستىدە سۆزلىشىش كۆزنىكى قىلىپ ئاچىدۇ، شۇڭا ئىزدىشىڭىز ياكى توپلانمىدىكى ئورنىڭىزنى يوقاتمايسىز. «ناخشىنى تۈزىتىش» مەۋجۇت ناخشا ئۈچۈن ئوخشاش تەھرىرلىگۈچنى ئاچىدۇ. ئىككىسىمۇ «ئاككوردلار»، «Opensong» ۋە «Elvanto» فورماتلىرىنى قوبۇل قىلىدۇ."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "ئاھاڭ تەڭشىگۈچكە مىكروفون ۋە ئاۋازنى قوللايدىغان تور كۆرگۈچ كېرەك."
@@ -884,6 +1299,14 @@ msgstr "ئاھاڭ تەڭشىگۈچكە مىكروفون ۋە ئاۋازنى ق�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "تەرتىپلىگەن"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "ئاككورد بارماق ئورۇنلىرى سۆزلەردىكى ئاككوردنىڭ يېنىدا باشقا بارماق ئورۇنلىرى ۋە ئاۋاز قويۇش بىلەن ئېچىلىدۇ. شۇنداقلا ناخشىنىڭ ئۈستىدە بارلىق ئاككورد بارماق ئورۇنلىرىنى كۆرسەتكىلى بولىدۇ؛ يانمۇ-يان ھالىتىدە شۇ جەدۋەل ۋە ئاككورد كونتروللىرى ئىككى ئىستوننى ئېتىۋالىدۇ."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "قويۇش ياكى توختىتىش ئۈچۈن نوتىلارنى چېكىڭ. ئۈستىدىكى كونتروللارنى ئىشلىتىپ بېشىغا قايتىڭ، ئالدىنقى ئۆلچەمنىڭ بېشىغا سەكرەڭ، ياكى قويۇڭ ۋە توختىتىڭ. نوتىلارنى ئۇزۇن بېسىپ (ياكى ئوڭ تەرىپىنى چېكىپ)، ياكى ئۇنى قوش چېكىپ بېشىدىن قايتا باشلاڭ."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "چۈشۈرۈش"
 msgid "Select Key"
 msgstr "كۈي تاللاڭ"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "ناخشا قۇرلىرى"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "ناخشا تەھرىرلەش"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "پارچە"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "توپلانما"
@@ -920,6 +1350,15 @@ msgstr "ئاككوردلارنى قوشامسىز؟"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "ناخشا ساندانى"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "مۇقەددەس كىتاپ ئايات ئىشارىتىنى ئاچقاندا ئىشلىتىلىدىغان ئىنجىل نەشرى."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "ناخشا تىزىملىكى كۆرسىتىشى"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "پلاستىنكالارنى قوشۇش"
 msgid "Song"
 msgstr "ناخشا"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "ئۆزلۈكىدىن سىيرىلىش سۈرئىتى"
@@ -950,6 +1389,10 @@ msgstr "ئۆزلۈكىدىن سىيرىلىش سۈرئىتى"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "قويۇش تىزىملىكى قۇرۇش ۋە ناخشىنى قوشۇش"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "توپلانمىنى ئېچىپ «ناخشا كىتابىنى بېسىش» نى تاللاپ جانلىق ئالدىن كۆرۈش بىلەن ناخشا كىتابى قۇرۇڭ. قەغەز چوڭلۇقى، خەت ۋە ئاككورد رازمېرىنى، ئىستونلارنى، ناخشا كىتابى تىلى ۋە يانمۇ-يان تەرجىمىلەرنى تاللاپ، ئاندىن ئاككوردلارنى، ئالدى بەتنى، كاپو ۋە كۈينى، تەرجىمە مەنبىسى نامىنى، مەنبىلەر ۋە نومۇرلارنى، تەرجىمە مەنبە ناخشىلىرى ئىندېكسىنى، كۈي ئىندېكسىنى، پلاستىنكىلارنى، مۇقەددەس كىتاپ ئاياتلىرىنى، ئاپتورلارنى ۋە ناخشا ID لىرىنى قوشۇڭ ياكى چىقىرىۋېتىڭ. بېسىڭ، كۆڭۈلدىكىگە قايتۇرۇڭ، تەڭشەكلەر بۇ ئۈسكۈنىدە ئەسلىدىكىدەك ساقلىنىدۇ."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "قايتىمىدىن ئىلگىرى"
 msgid "App mode"
 msgstr "ئەپ ھالىتى"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "ئاساسىي ناخشىنىڭ يېنىدا ئىككى تەڭ كەڭلىكتىكى ئىستوندا ئىككىنچى تەرجىمىنى كۆرسىتىڭ. ئىككىنچى ئىستوندا پەقەت سۆزلەر بولۇپ، ئاككورد ياكى ئاككورد بارماق ئورۇنلىرى بولمايدۇ."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "ئاھاڭ تەڭشىگۈچنى داۋاملاشتۇرۇش"
@@ -993,6 +1440,10 @@ msgstr "قويۇش تىزىملىكىنى ئۆچۈرەمسىز؟"
 msgid "Database update failed, please check your internet connection"
 msgstr "ساندان يېڭىلىنىشى مەغلۇپ بولدى,  تۇتاش تور ئۇلىنىشىنى تەكشۈرۈڭ."
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "يېزىۋاتقاندا ئىزدەش"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Worship Leader مەلۇمات ھۆججىتىنى ئىمپورت قىلىڭ ياكى سۆرەپ تاشلاڭ. مەۋجۇت قويۇش تىزىملىكلىرى ۋە سۆيۈملۈكلەر ساقلىنىپ قالىدۇ؛ ئوخشاش ID غا ئىگە قويۇش تىزىملىكلىرى، ئىمپورت قىلىنغان نۇسخا يېڭىراق بولسا يېڭىلىنىدۇ."
@@ -1003,6 +1454,10 @@ msgstr "Worship Leader مەلۇمات ھۆججىتىنى ئىمپورت قىلى
 msgid "Updating the database..."
 msgstr "مەلۇمات ئامبىرى يېڭىلانماقتا..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "بۆلۈملەرنى [V1] بىلەن پارچە، [C1] بىلەن قايتىما، [B1] بىلەن كۆۋرۈك ۋە [P1] بىلەن قايتىمىدىن ئىلگىرى قىلىپ باشلاڭ. ئاككوردلارنى نۇقتا (.) بىلەن باشلانغان قۇرغا، سۆز قۇرىنىڭ ئۈستىگە قويۇڭ، سۆز قۇرى بوشلۇق بىلەن باشلىنىدۇ. ئاستى سىزىق (_) ۋە ئارتۇقچە بوشلۇقلار ھېسابقا ئېلىنمايدۇ. بىر قۇرنى // ئىچىگە ئالسىڭىز ئىككى قېتىم قايتىلىنىدۇ؛ /// ئۈچ قېتىم قايتىلىنىدۇ، تېخىمۇ كۆپ سىزىق تېخىمۇ كۆپ قايتىلاندۇرىدۇ."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "باشقا تىللار"
@@ -1012,6 +1467,10 @@ msgstr "باشقا تىللار"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "خەتكۈشلەر"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "بارلىق توپلانمىلار ياكى قويۇش تىزىملىكلىرى، سۆيۈملۈكلەر ۋە تەڭشەكلەرنى Worship Leader مەلۇمات ھۆججىتى قىلىپ ئېكسپورت قىلىپ، ئاندىن باشقا بىر ئۈسكۈنىدە ھۆججەتنى ئىمپورت قىلىڭ ياكى سۆرەپ تاشلاڭ. مەۋجۇت تۈرلەر ساقلىنىپ قالىدۇ، ئىمپورت قىلىنغان نۇسخا يېڭىراق بولسا ماسلاشقان توپلانمىلار يېڭىلىنىدۇ."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "خەت رازمېرىنى كىچىكلىتىش"
 msgid "Instrumental Recordings"
 msgstr "ئەسۋاب مۇزىكىسى خاتىرىلىرى"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "سۆزلەردىكى ئاككوردنىڭ ئۈستىدە تۇرۇڭ ياكى ئۇنى چېكىپ گىتار دىئاگراممىسىنى كۆرسىتىڭ، باشقا بارماق ئورۇنلىرى ئارىسىدا ئالماشتۇرۇڭ ۋە ئاككوردنى قويۇڭ. «كۆرۈنۈش تاللانمىلىرى» دىن ناخشىنىڭ ئۈستىدە بارلىق ئاككورد بارماق ئورۇنلىرىنى كۆرسىتىڭ؛ بىر قانچە بارماق ئورۇنى بار دىئاگراممىلار چېكىلگەندە ئالمىشىدۇ."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "بىر نوتا چېلىڭ"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "بايقىغان نوتىنى، چاستوتىنى، سېنتلارنى، ئاھاڭ تەڭشەش شكالىسىنى ۋە ئاھاڭنى كۆتۈرۈش ياكى چۈشۈرۈش ئىشارىتىنى كۆرسىتىدۇ. خромаتىك، گىتار، باس گىتار، ئۇكۇلېلې ياكى سكرىپكىنى تاللاڭ، تاللانغان چالغۇنىڭ كۈتۈلگەن تارلىرىنى كۆرۈڭ ۋە A4 پايدىلىنىش ئاھاڭىنى تەڭشەڭ. بەت يوشۇرۇنغاندا ياكى «ئاھاڭ تەڭشىگۈچنى ۋاقىتلىق توختىتىش» نى باسقاندا مىكروفون توختايدۇ."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "توپلانما ئىسمىنى ئۆزگەرتىش"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "قويغۇچ ناخشا بېتى ناخشىنىڭ MP3 خاتىرىلىرىنى تىزىملىگە قوشىدۇ. بىرىنى شۇ ناخشىنىڭ سۆيۈملۈك خاتىرىسى قىلىپ بەلگىلەڭ؛ ناخشا باشلانغاندا ئۇ كۆڭۈلدىكى بولىدۇ، تىزىملىكتىكى باشقا ھەر قانداق خاتىرىنى يەنىلا قوييالايسىز."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "ئاككورد رامكىسىنى كۆرسىتىش"
 msgid "Refresh Song"
 msgstr "ناخشىنى يېڭىلاش"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "كۆرسىتىش تاللانمىلىرى"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "ھەر قانداق ۋاقىتتا Worship Leader ۋە قويغۇچ ئارىسىدا ئالماشتۇرۇڭ. قويغۇچ ھالىتى پەقەت ياخشى ياكى كەسپىي سۈپەتلىك MP3 خاتىرىلىرى بار ناخشىلارنى تىزىملىگە قوشىدۇ، ئۇنىڭ ئىزدىشى تىل، خەتكۈش ۋە پلاستىنكا بويىچە سۈزىدۇ."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "ناخشا ID لىرىنى قوشۇش"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "ئەپنىڭ رەڭ ئورۇنلاشتۇرۇشىنى تاللاڭ. بېسىشتا ھەمىشە ئاق ئۈستىدە قارا رەڭدە قالىدۇ."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "بۇ ناخشا بۇ قويۇش تىزىملىكىدە ئاللىقاچان بار، ئىككىنچى قېتىم قوشقىلى بولمايدۇ."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "توپلانمىلار ۋە قويۇش تىزىملىكلىرى"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "خەت رازمېرى"
 msgid "External window"
 msgstr "سىرتقى كۆزنەك"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "بۆلۈملەرنى [Verse 1]، [Chorus]، [Bridge] ياكى [Prechorus] بىلەن باشلاڭ؛ باشقا ماۋزۇلار پارچە دەپ قارىلىدۇ. ئاككوردلار بوغۇمدىن ئىلگىرى كۇۋادرات تىرناق ئىچىدە قىستۇرۇلىدۇ، مەسىلەن [G]Amazing grace. ئاستى سىزىق (_) ۋە ئارتۇقچە بوشلۇقلار ھېسابقا ئېلىنمايدۇ. بىر قۇرنى // ئىچىگە ئالسىڭىز ئىككى قېتىم قايتىلىنىدۇ؛ /// ئۈچ قېتىم قايتىلىنىدۇ، تېخىمۇ كۆپ سىزىق تېخىمۇ كۆپ قايتىلاندۇرىدۇ."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "ناخشىنى يۈكلەڭ"
@@ -1082,6 +1573,10 @@ msgstr "ناخشىنى يۈكلەڭ"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ناخشا ساندانلىرىنى چۈشۈرۈش ياكى قاچىلاشتا خاتالىق كۆرۈلدى. ئۈسكۈنىڭىزنىڭ ساقلاش بوشلۇقى توشۇپ قالغان ياكى ئىنتېرنېت ئۇلىنىشىڭىزدا مەسىلە بولۇشى مۇمكىن. تەكشۈرۈپ قايتا سىناپ بېقىڭ."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "قۇر ھەرىكەتلىرىنى ئىشلىتىڭ ياكى ئېچىڭ"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "ھازىر كىتابدا ناخشا يوق. قوشۇش ئۈچۈن تى�
 msgid "Chords in Solfège (do re mi)?"
 msgstr "ئاككوردلار سولفېژ بىلەن (دو رې مى)؟"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "كۆچۈرۈش، بېسىش ۋە ھەمبەھىرلەش"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "مەدھىيە يېتەكچىدىن بىر ناخشا"
 msgid "No limit"
 msgstr "چەكلىمە يوق"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "پەقەت Worship Leader ھالىتىدە"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "ناخشىنىڭ نوتىسى بولغاندا سۆزلەر ۋە ئاككوردلار بىلەن {link} ئارىسىدا ئالماشتۇرۇڭ. كۈي ۋە كاپو كونتروللىرى ئىككى كۆرۈنۈشنى جانلىق يېڭىلايدۇ، ناخشا ئوچۇق تۇرغاندا ئېكران ئويغاق تۇرىدۇ، كاپو تەڭشىكىنى توپلانمىدىكى ناخشا بىلەن بىرگە ساقلىغىلى بولىدۇ."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "ئېكسپورت ۋە ئىمپورت"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "ناخشا كىتابى نامى ياكى پلاستىنكا نامىغا ماس كېلىدىغان تېكىست ناخشىلارنىڭ ئۈستىدە ماس كېلىدىغان ناخشا كىتابلىرى ۋە پلاستىنكىلارنىمۇ كۆرسىتىدۇ. ناخشا كىتابىنى چېكىپ شۇنىڭغا سۈزۈڭ ياكى پلاستىنكىنى چېكىپ ئۇنىڭ ناخشىلىرىنى كۆرسىتىڭ."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "ئاككوردلار گېرمان/رۇسچە يېزىلىشىدا (B ئ�
 msgid "Display Chords?"
 msgstr "ئاككوردلارنى كۆرسىتىمسىز؟"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "ئورۇنلاشتۇرۇش"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "ساندان ئەپنى ئاچقاندا ھەر 7 كۈندە ئاپتوماتىك يېڭىلىنىدۇ. كېيىنكى يېڭىلاش ئەتە بولۇشى كېرەك"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "تورسىز ھالەتتە ساندان ھەر 7 كۈندە ئاپتوماتىك يېڭىلىنىدۇ، تەڭشەكلەر كېيىنكى يېڭىلاش ۋاقتىنى كۆرسىتىدۇ. قولدا يېڭىلاش ئۈچۈن «ناخشىلارنى يېڭىلاش» نى ئىشلىتىڭ؛ ساندان تۈرىنى ئالماشتۇرغاندا ئىلگىرىلەش كۆرسىتىلىدۇ، مەغلۇپ بولسا قايتا سىناش تاللانمىسى چىقىدۇ."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "خاتىرىلەر ۋە سىنلار"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "سىنلار"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "ناخشا ساندانلىرىڭىز مۇۋەپپەقىيەتلىك چۈشۈرۈلدى ۋە قاچىلاندى."
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "ناخشىدىن كۆرسىتىش"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "پلاستىنكىنى تاللاڭ"
 msgid "Delete Set?"
 msgstr "توپلانمىنى ئۆچۈرەمسىز؟"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "يانفون ئاستى سىزىقى"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "MP3 ۋە ئەسۋاب مۇزىكىسى خاتىرىلىرىنى قويۇڭ، سىنلارنى كىچىك قويغۇچتا ئېچىڭ ۋە نوتىلار PDF لىرىنى چۈشۈرۈڭ. ھەر بىر ئاۋاز قويغۇچتا قويۇش/توختىتىش، يۆتكەش سىزىقى ۋە ۋاقىتلار بار. ئاخىرىدا ھەمبەھىرلەش كۇنۇپكىسى بار، خاتىرىنى چۈشۈرگىلى بولغاندا چۈشۈرۈش كۇنۇپكىسى (ياكى چۈشۈرۈش بېتىگە ئۇلانما كۇنۇپكىسى) بار؛ چۈشۈرۈشى يوق ناخشىلار ئۇلارنى يوشۇرىدۇ."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "ئەپنى قايتا يۈكلەش"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "كونا"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "مىكروفون رۇخسىتى ئۇچۇرلىرى"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "قويغۇچ ھالىتى باشلانغاندا ئاپتوماتىك."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "قويۇش تىزىملىكلىرى ۋە سۆيۈملۈكلەرنى ئى
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "شام مەدھىيىسى"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "قويغۇچ ھالىتى"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "ئېلخەت ئادرېسىڭىز"
 msgid "Play"
 msgstr "چېلىش"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "سولغا ياكى ئوڭغا سىيرىش"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "قىسقا ئۇچۇر مۇلازىمىتى"
@@ -1218,6 +1781,10 @@ msgstr "قىسقا ئۇچۇر مۇلازىمىتى"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "تىمپو"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "قانداق بېرىش يولى:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "ناخشا تىزىملىكى"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "تاللانغان ئىنجىل نەشرى"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "خاتىرىلەر ۋە سۆيۈملۈك خاتىرە"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "سۈرەت يورۇقلۇقى"
 msgid "My Favourite"
 msgstr "مېنىڭ سۆيۈملۈكلىرىم"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "قوشۇش"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "تەڭشەكلەر"
 msgid "No Lyrics"
 msgstr "سۆزلەر مەۋجۇت ئەمەس"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "سىنلار سىزنى YouTube غا ئەۋەتىشنىڭ ئورنىغا ئەپ ئىچىدىكى لەۋلەپ تۇرىدىغان كىچىك قويغۇچتا ئېچىلىدۇ. ئۇ ئاكتىپ تېمىغا ئەگىشىدۇ، ئاۋاز قويغۇچنى توختىتىدۇ ۋە ئەسلى YouTube ئۇلانمىسىنى بىر چېكىش ئۇزۇنلۇقتا ساقلايدۇ."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "دو"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "بۇ ئۈسكۈنىدە پۈتۈن ئېكرانلىق كۆرسىتىش ئۈچۈن «بۇ ئېكران» نى، كاست ئېكرانى بولغاندا «ئىككىنچى ئېكران ياكى سىمسىز ئېكران» نى، ياكى ماسلاشقان سىيرىلىشى بار ئايرىم كۆرۈنۈشلۈك كۆزنەك ئۈچۈن «سىرتقى كۆزنەك» نى تاللاڭ. بىر ئېكرانلىق كۆرسىتىشتە چوڭ ئالدىنقى، كېيىنكى ۋە تاقاش كونتروللىرى بار؛ ئىككى ئېكرانلىق كۆرسىتىشتە كۆرسەتكۈچ كونتروللىرى بۇ ئۈسكۈنىدە قالىدۇ."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "بۇ ناخشا بۇ توپلانمىدا ئاللىقاچان بار، 
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "مىكروفون باشقا بىر ئەپ تەرىپىدىن ئىشلىتىلىۋاتىدۇ."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "ئەپ ھالىتىنى ئالماشتۇرۇش"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "ناخشا بېتىنىڭ ئوڭ تەرەپ تەپسىلات تاختىسى"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "دەسلەپلەشتۈرۈش سانلىق مەلۇماتلىرىنى ئ�
 msgid "No song selected"
 msgstr "ناخشا تاللانمىدى"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "مىكروفوننى ئاڭلاپ نوتىنى، سېنتلارنى ۋە ھەرىكەتچان ئاھاڭ تەڭشەش شكالىسىنى كۆرسىتىدۇ. خромаتىك، گىتار، باس گىتار، ئۇكۇلېلې ياكى سكرىپكىنى تاللاڭ، A4 پايدىلىنىش ئاھاڭىنى تەڭشەڭ ۋە خالىغان ۋاقىتتا مىكروفوننى توختىتىڭ."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "ناخشا تىللىرىنى تاللاڭ"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "يېرىم ئاھاڭ بويىچە ئورۇن ئالماشتۇرۇش"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "ياردەم بۆلۈملىرى"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "خاتىرىلەر"
@@ -1322,6 +1925,10 @@ msgstr "خاتىرىلەر"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "ناخشىنىڭ خەت رازمېرى"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "سۈرئىتى"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "ئەپ چۈشۈرۈش"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "ئاھاڭ تەڭشىگۈچنى باشلاش"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "ناخشا كۆرۈنۈش تاللانمىلىرى تارتمىسى"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "ھەممىنى كۆرسىتىش: ئىلغار ئىزدەش، ئاككو�
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "خромаتىك"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "قويۇش ۋە تىزىم"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "سۆزلەرنى كۆرسىتىش؟ (تېلېفونى تەكشۈرۈلى
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "نەتىجىلەر {first} دىن {last} غىچە، جەمئىي {total}"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "ناخشا تەپسىلاتلىرىدىكى مۇقەددەس كىتاپ ئايات ئىشارەتلىرى سىز تاللىغان ئىنجىل نەشرىدە ئېچىلىدۇ. نەشرىلەر تىل بويىچە گۇرۇپپىلانغان بولۇپ، نەشرىنى تەڭشەكلەر ئاستىدا تاللاپ ئەسلىدە ساقلاڭ."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "مەنبە"
@@ -1392,9 +2011,17 @@ msgstr "مەنبە"
 msgid "Chords"
 msgstr "ئاككوردلار"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "توپلانمىلار ۋە قويۇش تىزىملىكلىرىنى ھەمبەھىرلەش"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "بۇ ئېكران"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "ئىزدەش"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "ناخشىڭىزنى يوللىغىلى بولمىدى - ئىنتېرن�
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "ئەڭ يېقىندا يېڭىلانغان"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "ئاھاڭ تەڭشىگۈچ مىكروفون رۇخسىتىنى كۈتۈۋاتقانلىقىنى، رۇخسەت رەت قىلىنغانلىقىنى، مىكروفون تېپىلمىغانلىقىنى ياكى باشقا ئەپ مىكروفوننى ئىشلىتىۋاتقانلىقىنى ئېنىق بىلدۈرىدۇ."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "تۆۋەندىكى مىسال ھەر بىر كىرگۈزۈش فورماتى ئۈچۈن ناخشىنىڭ ئالدىنقى بۆلۈملىرىنى كۆرۈنمە يۈزى تىلىڭىزدە كۆرسىتىدۇ."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "يۇلتۇزلار"
 msgid "Show more search options"
 msgstr "تېخىمۇ كۆپ ئىزدەش تاللانمىلىرىنى كۆرسىتىش"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "ناخشا تىللىرى"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "قاراڭغۇ كۆرۈنۈش"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "ئۆزلۈكىدىن سىيرىلىش ۋە ئېكران ئويغاق ساقلاش"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "تورسىز ۋە توردا ساندانلىرى"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "ناخشا كۈيلىرى ئىندېكسى"
 msgid "Chord colour"
 msgstr "ئاككوردنىڭ رەڭى"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "ئاھاڭ تەڭشىگۈچ ئەپى"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "مۇقەددەس كىتاپ ئاياتى"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "جانلىق توپلانمىنى ھەمبەھىرلەش"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "نام سىزىقى"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "بارلىق توپلانمىلىرىڭىز، سۆيۈملۈكلىرىڭ
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "تاقاش"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "ئىزدەش رامكىسى"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "ناخشا بېتى"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "قويغۇچ ھالىتى ساندان، توپلانمىلار/قويۇش تىزىملىكلىرى ۋە تەڭشەكلەرنى Worship Leader ھالىتى بىلەن ئورتاقلىشىدۇ، ئەمما ئاككوردلار، بېسىش، تەھرىرلەش ۋە جانلىق توپلانما ھەمبەھىرلەش قاتارلىق يېتەكچىلىك قوراللىرىنى چىقىرىۋېتىدۇ."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Worship Leader مەلۇمات ھۆججىتىنى ئىمپورت قىلى
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "ھەمبەھىرلەش"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "ئارقا كۆرۈنۈش سۈرىتى ئۈستىدە ئوقۇشقا ئاسان بولۇشى ئۈچۈن، كۆرسىتىش سۆزلىرىنىڭ ئارقىسىغا سايە قوشۇڭ."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "تۈزىتىشلەر، خاتىرىلەر ياكى باشقا ئىشلار توغرىسىدا ئەپنىڭ ئالاقە ئادرېسىغا ئېلخەت يوللاڭ: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "چالغۇ"
 msgid "Bible version"
 msgstr "ئىنجىل نەشرى"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "توپلانمىنى بىرىنچى ناخشىسىدىن باشلاپ كۆرسىتىش قىلىپ باشلىغىلى بولىدۇ. توپلانمىنى كۆرسىتىۋاتقاندا ئوق كۇنۇپكىلىرى ئالدىنقى ياكى كېيىنكى ناخشىغا يۆتكىلىدۇ، كۆرسەتكۈچ توپلانما نامى ۋە ئورنىنى كۆرسىتىدۇ."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "لا"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "مېنيۇ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "يانمۇ-يان تەرجىمىلەر"
 

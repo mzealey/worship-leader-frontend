@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "A Lejátszási listák oldalon hozhatsz létre lejátszási listákat, a Lejátszó mód bármely dal oldaláról vagy lejátszósávjából adhatsz hozzá dalokat, és az egész listát lejátszhatod vagy keverheted. A lejátszási listák átnevezhetők, törölhetők, átrendezhetők és másolatként megoszthatók."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Énekeskönyv"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Megjelenítési beállítások bezárása"
@@ -24,6 +32,10 @@ msgstr "Egy Set a Worship Leader alkalmazásból"
 msgid "Tune up"
 msgstr "Felfelé hangolás"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Az automatikus görgetés általad választott sebességgel görgeti lefelé a dalt a képernyőn, és megáll, ha te magad görgetsz. A támogatott eszközökön a képernyő is ébren marad, amíg egy dal nyitva van."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "A fájl sikeresen letöltve"
@@ -31,6 +43,10 @@ msgstr "A fájl sikeresen letöltve"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Vezeték nélküli képernyők újrakeresése"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Szolmizáció"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Kotta"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "A hivatkozás nem másolható – nyomd meg most a Ctrl+C-t a másoláshoz"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "nyiss meg egy dalt, és nyomd meg a"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Szentírási hivatkozások megjelenítése"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Dalszöveg, akkordok és kotta"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Online: az összes nyelv elérhető, de internet kapcsolat szükséges és így általában lassabb is"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Formátum:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Oldalsó fiók a dal oldalán élő előnézettel mögötte, elmosás nélkül. Állítsd a dal- és akkord betűméreteket, akkord színt, akkordok egyszerűsítését, akkordkereteket, egymás melletti fordításokat, akkord ujjrendeket, az összes akkord jegyzékét, H jelölést, szolmizációt és az automatikus görgetés sebességét, vagy állíts vissza mindent az alapértelmezett értékekre."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Offline: Internet nélkül is működik, és gyorsabb a letöltött nyelvi csomagokkal. Alapértelmezett, ahol csak lehetséges"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "Set oldala"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs internetkapcsolatod?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Offline: nyelvi csomagok letöltése offline használathoz"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Adatbázis sikeresen frissítve"
 
@@ -98,6 +126,18 @@ msgstr "Átnevezés"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Kedvenc felvétel"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Telefonon dal oldalán balra vagy jobbra húzva léphetsz a következő vagy előző dalra a keresési találatokban vagy a Set-ben. A függőleges húzás továbbra is görgeti az oldalt."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Húzással váltás dalok között"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Második app mód a dalok lejátszásához, inkább akkordokkal vezetés helyett. Csak jó vagy professzionális minőségű MP3 felvételekkel rendelkező dalokat listáz, állandó lejátszósávot ad hozzá sorral, keveréssel, tekeréssel és puffereléssel, és minden dalnál megjelölhetsz egy kedvenc felvételt."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Képernyő megjelenítése"
 msgid "Translation of"
 msgstr "Fordítás:"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Keresési szűrők"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Az importálás befejeződött"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Élő Set megosztása, amely mindenkinél frissül, amikor módosítod, vagy fix másolat megosztása. A Lejátszó lejátszási listái másolatként oszthatók meg. A megosztás ugyanazt a megosztási lapot használja, mint a dalok."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Szerzői jog"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Keret rajzolása minden akkord köré."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Akkordkeretek"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Válaszd ki, hogy a vetítés mutasson-e akkordokat, állítsd be a vetített szöveg és akkord színeit, adj hozzá háttérképet fényerővel és elmosással, szövegárnyékot, fent vagy középen elhelyezett szöveget, külön szakaszdiákat címsorokkal és max. sorok számát diánként, és nézd meg élőben a változásokat. Az alapértelmezett értékekre állítás visszaadja az eredeti kinézetet."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Ütemjelzés"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Tedd az akkordokat a dalszöveg fölötti sorba, a szó fölé igazítva, ahol váltanak. Üres sorok választják el a szakaszokat; egy blokk két szóközzel behúzva refrén lesz. A kötőjelek (-) és aláhúzások (_) igazításra töltenek helyet, és figyelmen kívül maradnak. Egy sort // közé téve kétszer ismétlődik; a /// háromszor ismétli, és több perjel többször."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Szöveg"
 msgid "Retry"
 msgstr "Újrapróbálás"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Dal bemeneti formátumok"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "Youtube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(eredeti hangnem)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Daloskönyv-készítő"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "bármely dalsor"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Szó"
 msgid "Name"
 msgstr "Név"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Amikor újra megnyitod a Lejátszó módot, visszaállítja az utolsó lejátszási listát és lejátszási pozíciót, hogy folytathasd."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Hangolt"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Adatbázis-frissítések"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "alapértelmezett értékek:"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Hangnem"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Az adatbázis 7 naponta automatikusan frissül, amikor megnyitod az alkalmazást. A következő frissítésre ma kerül sor."
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Válaszd ki, hogy a vetítés mutasson-e akkordokat, állítsd be a vetített szöveg és akkord színeit, adj hozzá háttérképet fényerővel és elmosással, szövegárnyékot, fent vagy középen elhelyezett szöveget, külön szakaszdiákat címsorokkal és max. sorok számát diánként, és nézd meg élőben a változásokat. Egy Set oldala elindíthatja az egész Set-et vetítésként, vagy külső megjelenítő ablakot nyithat szinkronizált görgetéssel."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Akkorddiagramok és az összes akkord jegyzéke"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Vetítési beállítások és Set vetítése"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Dalos könyvek kiválasztása"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Nyiss meg egy dalt bármely sorból, jelöld kedvencnek, add hozzá egy Set-hez vagy lejátszási listához, vagy oszd meg. Hosszan nyomva tartva egy dalt (vagy jobb klikkel) közvetlenül egy Set-hez adhatod. Lejátszó módban minden soron van lejátszás gomb is. A sor végén lévő szimbólumok a \"Csak a kedvenceim\", \"Eredeti nyelvű (nem fordítás)\", \"Akkordok\", \"Hanganyagok, felvételek\" és \"Kotta\" jelentést mutatják."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Kép elmosása"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Hogyan szeretnéd megosztani?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "formátum gombok"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Betűméret növelése"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Keresés"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "A dalszöveg elrejtése biztonsági képernyő mögé olyan helyeken, ahol ellenőrizhetik a telefonokat."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Várakozás a mikrofonengedélyre..."
 msgid "Zoom in"
 msgstr "Nagyítás"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "H használata B helyett a német és orosz akkordjelöléshez, vagy akkordnevek do re mi formában betűk helyett."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Nincs találat"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Set-ek: {added} hozzáadva, {updated} frissítve, {skipped} kihagyva"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Daloskönyv- és albumtalálatok"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Dal részletei, fordítások és szentírás"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Mikrofonos hangoló"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Dalok hozzáadása Set-ekhez vagy lejátszási listákhoz"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Dal bemeneti formátuma"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Ti"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "vagy"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Nyomtatás"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Egyképernyős vetítés indítása vagy dalszöveg küldése második monitorra vagy vezeték nélküli képernyőre. Az F11 váltja a vetítést, az Esc kilép, a nyilak a versszakok vagy a Set dalai között lépnek, és vetítés közben a megjelenítő vezérlők ezen az eszközön maradnak. A beállításokért lásd: {link}."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Szövegszín"
 msgid "Could not load image"
 msgstr "Nem sikerült betölteni a képet"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Súgó"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Hozzáadás Set-hez"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Kotta"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Hozzáadás Set-hez"
 msgid "Reset to defaults"
 msgstr "Visszaállítás alapértelmezett értékekre"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Vetítéskor egyszerre egy versszak vagy szakasz jelenjen meg, nyilakkal lehet a diák között lépni."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Lejátszó keresés"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Csak hallgasd a dicsőítést és nézd a szöveget"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Szentírási hivatkozások és Bibliafordítások"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "App nyelve"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Törlés"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Beépített YouTube mini lejátszó"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "Nyomtatva innen: https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Összes nyelv"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Egy képernyő és két képernyő"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Összes nyelv"
 msgid "Cancel"
 msgstr "Mégse"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Egy Set megnyitása"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "A keresés a keresőmezővel kezdődik. Írhatsz egyszerű szöveget, helyettesítő karaktereket, dalszámot vagy pontos dal azonosítót."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Ré"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Legnépszerűbb"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Előző"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Jelölj meg egy dalt kedvencként, és adj neki 1–5 csillagot. A kedvencek az offline adatbázisban szűrhetők, és a Lejátszó módban egy konkrét felvételt is kedvencnek jelölhetsz."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Összes {count} fordítás megjelenítése"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Szöveg törlése"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "oldalsáv"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Dalszöveg megjelenítése"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Tartalomjegyzék"
 msgid "Simplify chords"
 msgstr "Akkordok egyszerűsítése"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "A dalt általad választott sebességgel görgeti lefelé a képernyőn, és megáll, amikor te magad görgetsz. Az \"Automatikus görgetés\" gombbal indíthatod vagy állíthatod meg a hangnem és Capo vezérlők mellett."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "a ... menü alatt"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Második fordítás megjelenítése a fő dal mellett két egyenlő szélességű oszlopban. A másodlagos oszlop csak dalszöveget tartalmaz, akkordok és akkord ujjrendek nélkül. Válassz másik fordítást a legördülő listából, vagy válts dalt."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "újrakeresés:"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H jelölés"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Dalszöveg és akkordok"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "engedélyüzenet"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "Lejátszó módban"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Basszusgitár"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Rendezés"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "A jobb panel a címet, alternatív címeket, eredeti és kapcsolódó fordításokat, forrás daloskönyvet és számot, szerzőket, zenei és szentírási jegyzeteket, évet, nyelvet, címkéket, albumokat, értékeléseket és felvételeket mutatja. A szentírási hivatkozások a {link} oldalon nyílnak meg; egy forrásra, szerzőre, címkére vagy albumra koppintva szűröd a keresési listát."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "A hangnem, ütemjelzés és tempó megjelenítése minden dalsorban."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Téma"
 msgid "Song Languages"
 msgstr "Dalok nyelvei"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Helyettesítő karakterek"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "A dalos könyv szövegének nyelve"
 msgid "Playlists"
 msgstr "Lejátszási listák"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Asztali fejléc"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Kicsinyítés"
@@ -490,9 +732,17 @@ msgstr "Kicsinyítés"
 msgid "View Options"
 msgstr "Megjelenítési beállítások"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "A gitár akkorddiagramjának megjelenítése a dalszöveg minden akkordja mellett, alternatív ujjrendekkel és hanglejátszással."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Lejátszási listák: {added} hozzáadva, {updated} frissítve, {skipped} kihagyva"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Set-ek és lejátszási listák kezelése"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Nem sikerült exportálni az adatokat"
 msgid "Enable More Languages"
 msgstr "További nyelvek engedélyezése"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Dalszámok és azonosítók"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referencia hangmagasság"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Írd be egy cím egy részét, egy dalszövegrészletet, szerzőt vagy más daladatot. Az egyezés figyelmen kívül hagyja a kis- és nagybetűket, ékezeteket és írásjeleket, a szóköz pedig együtt tartja a szavakat kifejezésként; pl. a 'hes' megtalálja a \"He's\"-t, az 'amazing grace' pedig a kifejezést. Nyelvi szűrő nélkül minden betöltött dalnyelvben keres."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Nyomtatás"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "App elérhető a készülékedre"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "keresési szűrők"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Görgetés balra"
 msgid "Add Song to Playlist"
 msgstr "Dal hozzáadása lejátszási listához"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Set vetítése"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Kilépés a vetítésből"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Az offline mód internetkapcsolat nélkül is működik, és gyorsabb. Az online mindig a dalok legújabb verzióját tartalmazza, és kevesebb tárhelyet igényel. Az app lehetőség szerint offline módot használ. A letöltött csomagok módosításához lásd: {link}."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Dal címe"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Egyéni szín"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Vissza az elejére"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Nem sikerült elindítani a mikrofont. Próbáld újra."
 msgid "Add to playlist"
 msgstr "Hozzáadás lejátszási listához"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Az aktuális dal hozzáadása meglévő Set-hez vagy lejátszási listához, vagy írj be új nevet, hogy létrehozz egyet egyben. Ugyanaz a dal nem adható hozzá kétszer ugyanahhoz a Set-hez."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Szakaszcímek megjelenítése"
@@ -592,9 +874,21 @@ msgstr "Szakaszcímek megjelenítése"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Set- vagy lejátszási lista sor"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Háttér"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Vetítés közben"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Indíts el egy dalt egy keresési sorból, lejátszási listából, dal oldalról vagy a lejátszósávból. Az állandó sáv alul helyezkedik el, és tartalmazza az albumképet, címet, kedvencet, hozzáadást lejátszási listához, megosztást, véletlenszerű lejátszást, előzőt, lejátszás/szüneteltetést, következőt, a haladás tekerését és a pufferelést. Rejtve marad, amíg valami nem játszik."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Dal szerkesztése"
 msgid "Update Song Languages"
 msgstr "Dalok nyelveinek frissítése"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Másold a dalt \"Akkordok\" vagy \"Opensong\" formátumban a \"Másolás\" gombjával, nyomtasd fehér alapon fekete, letisztult dalt az app felülete nélkül, vagy oszd meg egy linket WhatsAppon, e-mailben, Facebookon, VK-n, SMS-ben, hivatkozás másolásával vagy az eszköz megosztási lapján. Egy egész Set dalainak nyomtatásához lásd: {link}."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Főnavigáció"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Lejátszó mód és lejátszási listák"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Két helyettesítő karakter működik a keresőszövegben. A '*' bármilyen karakterláncot jelent, akár üreset is, a '.' pedig pontosan egy karaktert. Próbáld a 'sil*nt' vagy 'silen.' keresést a Silent Night megtalálásához. A legtöbb írásjel figyelmen kívül marad, míg a '*' és '.' helyettesítő karakterként megmarad."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "nyisd meg a Set-et"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Következő"
 msgid "Create"
 msgstr "Létrehozás"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "és"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Szöveg és zene"
@@ -642,6 +956,10 @@ msgstr "Szöveg és zene"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Kérlek, javítsd az alábbi dalt, vagy adj hozzá egy olyat, amit te magad írtál, és nyomd meg a \"Dal feltöltése\" gombot. Ha van MP3 hanganyagod hozzá, kérlek, küldd el emailben a <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> címre."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Dal oldali fülek és a {key_label} {and_label} {capo_label} vezérlők"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Kezdőlap"
@@ -649,6 +967,10 @@ msgstr "Kezdőlap"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Alkalmazás adatai"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Kedvencek és értékelések"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Szüneteltetés"
 msgid "Back"
 msgstr "Vissza"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Újdonságok ebben a verzióban"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Biztos törölni akarod ezt a lejátszási listát?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Online: Minden nyelv, mindig a legújabb dalok, és kevesebb tárhelyet használ, de internetet igényel és lassabb"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Dal beküldése vagy javítása"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Az egyszerű szám bármely daloskönyv dalszámában keres, pl. '123'. Az olyan azonosító, mint az 'i1471', közvetlenül megnyitja azt a dalt. A Dalszám szerinti rendezés daloskönyv szerint csoportosítja a számozott dalokat."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Szám"
 msgid "Rename Playlist"
 msgstr "Lejátszási lista átnevezése"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link} nézetben a keresőmező csak nyelv, címkék és album szerint szűr. Csak jó vagy professzionális minőségű MP3 felvételeket tartalmazó dalok jelennek meg, és a címkeszámok csak ezeket a dalokat számolják. A nyelv- és címkeválasztók kereshetők."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Oszlopok"
@@ -711,6 +1053,14 @@ msgstr "Oszlopok"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Kapcsolat"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Mobil alsó sáv"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "kotta"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Fordította"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "A legutóbb játszott visszaállítása"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Dalos könyv nyomtatása"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Lefelé hangolás"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Rendezés népszerűség, cím, értékelés, hozzáadás dátuma, frissítés dátuma, dalszám vagy év szerint. Szűkíts nyelv, címkék, daloskönyvek, hangnem, felvételek, akkordok, kotta, eredetiek vagy offline kedvencek szerint; a Lejátszó módban az album is bekerül. A címke jelölőnégyzetek háromállapotúak: pipa a belefoglaláshoz, kereszt a kizáráshoz, üres bármelyikhez, dalszámokkal együtt. A nyelv- és címkeválasztók kereshetők. A keresőmező melletti nyíl gomb színes lesz, ha bármelyik haladó szűrő ki van választva."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "itt:"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Adatbázis"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Képernyő elrejtése"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Akkorddiagramok és akkordjegyzék"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} cent"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Az akkordok egyszerűsítése alapformájukra, pl. az E7/G-ből E lesz."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Új lejátszási lista"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Előző ütem"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akkord betűméret csökkentése"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "nyiss meg egy dalt"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Hangnem, ütemjelzés és tempó megjelenítése a dallistában"
 msgid "Tuner"
 msgstr "Hangoló"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Válaszd ki, mely dalnyelveket töltsd le offline használathoz. Váltsd a {link} elemet \"Online\"-ra az összes nyelv használatához, vagy \"Offline\"-ra az eszközön lévő nyelvi csomagok használatához."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Kedvencek: {fav_added} hozzáadva, {fav_skipped} kihagyva"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Dal oldala"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Beállítások és adatok"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Dalszöveg megjelenítése?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Akkordnevek"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Albumok keresése"
 msgid "App"
 msgstr "App"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Akkordok (tab)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Válassz megjelenítő eszközt"
@@ -852,6 +1255,10 @@ msgstr "Válassz megjelenítő eszközt"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Töltsd le az összes lejátszási listádat, kedvencedet és beállításodat egyetlen Worship Leader adatfájlként, amelyet egy másik eszközön importálhatsz."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Nyiss meg egy Set-et a dalai és összesítése megtekintéséhez, húzd a sorokat az átrendezéshez, és húzz balra egy Set-en vagy Set dalán a törléshez. A listából átnevezhetsz vagy törölhetsz egy Set-et, és a Lejátszó módban lejátszhatod vagy keverheted az egész lejátszási listát."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Dalok fordításainak hozzáadása?"
 msgid "Welcome to Worship Leader"
 msgstr "Üdvözöl a Worship Leader"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Nyisd meg a Megjelenítési beállítások fiókot a dal fölött a dalszöveg láthatóságának, egymás melletti módnak, dal- és akkord betűméreteknek, akkordok ki/be, akkord színének, akkordok egyszerűsítésének, akkordkereteknek, gitár ujjrendeknek, akkordjegyzéknek, H jelölésnek, szolmizációnak és az automatikus görgetés sebességének módosításához. A változások azonnal megjelennek a fiók mögötti elmosás nélkül, és az Alapértelmezett értékekre állítás visszaállítja őket."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Az Új dal beküldése ugyanabban az ablakban nyitja meg a szerkesztőt a jelenlegi oldal felett, így nem veszíted el a keresést vagy a helyedet egy Set-ben. A Dal szerkesztése ugyanezt a szerkesztőt nyitja meg egy meglévő dalhoz. Mindkettő elfogadja az \"Akkordok\", \"Opensong\" és \"Elvanto\" formátumokat."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "A hangolóhoz mikrofon- és hangtámogatással rendelkező böngésző szükséges."
@@ -884,6 +1299,14 @@ msgstr "A hangolóhoz mikrofon- és hangtámogatással rendelkező böngésző s
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Hangszerelte"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Az akkord ujjrendek a dalszöveg akkordja mellett nyílnak meg alternatív ujjrendekkel és hanglejátszással. Az összes akkord ujjrendjét a dal tetején is megjelenítheted; egymás melletti módban az a jegyzék és az akkord vezérlők mindkét oszlopon átnyúlnak."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Koppints a kottára a lejátszáshoz vagy szüneteltetéshez. A felette lévő vezérlőkkel visszatérhetsz az elejére, az előző ütem elejére ugorhatsz, vagy lejátszhatsz és szüneteltethetsz. Hosszan nyomva tartva (vagy jobb klikkel), vagy dupla koppintással elölről kezdheted."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Letöltés"
 msgid "Select Key"
 msgstr "Hangnem kiválasztása"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Dalsorok"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Dalszerkesztés"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Versszak"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Set"
@@ -920,6 +1350,15 @@ msgstr "Akkordok megjelenítése?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Daladatbázis"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "A szentírási hivatkozás megnyitásakor használt Bibliafordítás."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Dallista megjelenítése"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Albumok megjelenítése"
 msgid "Song"
 msgstr "Dal"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Automatikus görgetés sebessége"
@@ -950,6 +1389,10 @@ msgstr "Automatikus görgetés sebessége"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Lejátszási lista létrehozása és a dal hozzáadása"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Nyiss meg egy Set-et, és válaszd a Dalos könyv nyomtatása lehetőséget egy élő előnézetű daloskönyv készítéséhez. Válaszd ki a papírméretet, a betű- és akkordméreteket, az oszlopokat, a daloskönyv nyelvét és az egymás melletti fordításokat, majd vedd bele vagy hagyd ki az akkordokat, a címlapot, a Capo és hangnem adatokat, a fordítás forráscímét, a forrásokat és számokat, a fordítás forrásdalainak jegyzékét, a hangnemek jegyzékét, az albumokat, a szentírási hivatkozásokat, a szerzőket és a dal azonosítókat. Nyomtass, állíts vissza alapértelmezett értékekre; a beállítások megmaradnak ezen az eszközön."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Előrefrén"
 msgid "App mode"
 msgstr "App mód"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Második fordítás megjelenítése a fő dal mellett két egyenlő szélességű oszlopban. A másodlagos oszlop csak dalszöveget tartalmaz, akkordok és akkord ujjrendek nélkül."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Hangoló folytatása"
@@ -993,6 +1440,10 @@ msgstr "Törlöd a lejátszási listát?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Az adatbázis frissítése nem sikerült, kérlek ellenőrizd az internetkapcsolatodat."
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Keresés gépelés közben"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Importálj egy Worship Leader adatfájlt, vagy húzz ide egyet. A meglévő lejátszási listák és kedvencek megmaradnak; az azonos ID-val rendelkező lejátszási listák frissülnek, ha az importált példány újabb."
@@ -1003,6 +1454,10 @@ msgstr "Importálj egy Worship Leader adatfájlt, vagy húzz ide egyet. A meglé
 msgid "Updating the database..."
 msgstr "Adatbázis frissítése..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Kezdd a szakaszokat [V1] jelöléssel a versszakhoz, [C1] a refrénhez, [B1] az áthidaló részhez és [P1] az előrefrénhez. Tedd az akkordokat egy .-tal kezdődő sorba a dalszövegsor fölé, amely szóközzel kezdődik. Az aláhúzások (_) és a felesleges szóközök figyelmen kívül maradnak. Egy sort // közé téve kétszer ismétlődik; a /// háromszor ismétli, és több perjel többször."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Egyéb nyelvek"
@@ -1012,6 +1467,10 @@ msgstr "Egyéb nyelvek"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Címkék"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Exportáld az összes Set-et vagy lejátszási listát, kedvencet és beállítást egyetlen Worship Leader adatfájlként, majd importáld vagy húzd át a fájlt egy másik eszközön. A meglévő elemek megmaradnak, és az egyező Set-ek frissülnek, ha az importált példány újabb."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Betűméret csökkentése"
 msgid "Instrumental Recordings"
 msgstr "Hangszeres felvételek"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Vidd az egérmutatót egy akkord fölé a dalszövegben, vagy koppints rá, hogy megjelenjen a gitár diagramja, körbeváltva az alternatív ujjrendeket és megszólaltatva az akkordot. A Megjelenítési beállításokból az összes akkord ujjrendjét a dal tetején is megjelenítheted; a több ujjrenddel rendelkező diagramok koppintásra váltanak."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Játssz egy hangot"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Megjeleníti a felismert hangot, frekvenciát, centeket, egy hangolási mérőműszert és a felfelé vagy lefelé hangolás tippjét. Válassz kromatikus, gitár, basszusgitár, ukulele vagy hegedű hangolást, nézd meg a választott hangszer várható húrjait, és állítsd az A4 referencia hangmagasságot. A mikrofon szünetel, amikor az oldal el van rejtve, vagy megnyomod a \"Hangoló szüneteltetése\" gombot."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Set átnevezése"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "A Lejátszó dal oldala listázza a dal MP3 felvételeit. Jelölj meg egyet kedvenc felvételként a dalhoz; ez lesz az alapértelmezett, amikor a dal elindul, és a listából bármelyik másik felvételt lejátszhatod."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Akkordkeretek megjelenítése"
 msgid "Refresh Song"
 msgstr "Dal újratöltése"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Vetítési beállítások"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Bármikor válthatsz a Worship Leader és a Lejátszó mód között. A Lejátszó mód csak jó vagy professzionális minőségű MP3 felvételekkel rendelkező dalokat listáz, és a keresése nyelv, címkék és album szerint szűr."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "A dalok azonosítóinak megjelenítése"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Válaszd ki az app színsémáját. A nyomtatás mindig fehér alapon fekete marad."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Ez a dal már szerepel ebben a lejátszási listában. Nem adható hozzá másodszor."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Set-ek és lejátszási listák"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Betűméret"
 msgid "External window"
 msgstr "Külső ablak"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Kezdd a szakaszokat [Verse 1], [Chorus], [Bridge] vagy [Prechorus] jelöléssel; más címsorok versszakként kezelhetők. Az akkordok szögletes zárójelben, közvetlenül a szótag előtt mennek, pl. [G]Amazing grace. Az aláhúzások (_) és a felesleges szóközök figyelmen kívül maradnak. Egy sort // közé téve kétszer ismétlődik; a /// háromszor ismétli, és több perjel többször."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Dal feltöltése"
@@ -1082,6 +1573,10 @@ msgstr "Dal feltöltése"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Hiba történt a daladatbázisok letöltése vagy telepítése közben. Lehetséges, hogy az eszközön elfogyott a tárhely, vagy probléma akadt az internetkapcsolattal. Kérlek, ellenőrizd, és próbáld újra."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "használd a sor műveleteit, vagy nyisd meg a"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Jelenleg nincs dal a könyvben. Kérlek, húzz ide egy dalt a listából
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Másolás, nyomtatás és megosztás"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Egy dal a Worship Leader alkalmazásból"
 msgid "No limit"
 msgstr "Korlátlan"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Csak Worship Leader módban"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Válts a dalszöveg és akkordok, valamint a {link} között, ha a dalhoz tartozik kotta. A hangnem és Capo vezérlők mindkét nézetet élőben frissítik, a képernyő ébren marad, amíg egy dal nyitva van, és a Capo beállítás elmenthető a dallal egy Set-ben."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Exportálás és importálás"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "A daloskönyv nevére vagy album címére illeszkedő szöveg a dalok fölött megjeleníti az egyező daloskönyveket és albumokat is. Koppints egy daloskönyvre a szűréshez, vagy egy albumra a dalai megjelenítéséhez."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Akkordok német/orosz jelöléssel (H a B helyett)?"
 msgid "Display Chords?"
 msgstr "Akkordok megjelenítése?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Elrendezés"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Az adatbázis 7 naponta automatikusan frissül, amikor megnyitod az alkalmazást. A következő frissítésre holnap kerül sor."
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Offline módban az adatbázis 7 naponta automatikusan frissül, és a Beállítások mutatják, mikor esedékes a következő frissítés. A \"Dalok frissítése\" gombbal manuálisan frissítheted; az adatbázis típusának váltása előrehaladást mutat, és hiba esetén újrapróbálási lehetőséget."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Felvételek és videók"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Videók"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "A kiválasztott daladatbázisok letöltése és telepítése sikeres volt."
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Vetítés dalból"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Album kiválasztása"
 msgid "Delete Set?"
 msgstr "Törlöd a Set-et?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "mobil alsó sáv"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "MP3 és hangszeres felvételek lejátszása, videók megnyitása a mini lejátszóban, és kotta PDF-ek letöltése. Minden hanglejátszónak van lejátszás/szüneteltetés, tekerősáv és időkijelzés. A végén van egy megosztás gomb, és ha a felvétel letölthető, egy letöltés gomb (vagy egy hivatkozás gomb a letöltési oldalra); a letöltéssel nem rendelkező dalok elrejtik ezeket."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Alkalmazás újratöltése"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Klasszikus"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Mikrofonengedély üzenetek"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Automatikus, amikor a Lejátszó mód elindul."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Lejátszási listák és kedvencek importálása"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Lejátszó mód"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "E-mail-címed"
 msgid "Play"
 msgstr "Lejátszás"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "húzz balra vagy jobbra"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempó"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Hogyan jutok el ide:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Dalok listája"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "választott Bibliafordítás"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Felvételek és kedvenc felvétel"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Kép fényessége"
 msgid "My Favourite"
 msgstr "Kedvenc"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Tartalmaz"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Beállítások"
 msgid "No Lyrics"
 msgstr "Nincs dalszöveg"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "A videók az appon belüli lebegő mini lejátszóban nyílnak meg, ahelyett hogy a YouTube-ra vinnének. Követi az aktív témát, szünetelteti a hanglejátszót, és egy koppintásra elérhetően tartja az eredeti YouTube hivatkozást."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "Dó"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Válaszd a \"Ez a megjelenítő\" lehetőséget teljes képernyős vetítéshez ezen az eszközön, a \"Másodlagos megjelenítő vagy vezeték nélküli képernyő\" lehetőséget, ha elérhető vetítő kijelző, vagy a \"Külső ablak\" lehetőséget egy külön stílusozott ablakhoz szinkronizált görgetéssel. Az egyképernyős vetítés nagy előző, következő és bezárás vezérlőkkel rendelkezik; a két képernyős mód a megjelenítő vezérlőket ezen az eszközön tartja."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Ez a dal már a Set tagja. Nem tudod még egyszer hozzáadni."
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "A mikrofont már egy másik alkalmazás használja."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "App mód váltása"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Dal oldal jobb oldali részletek panel"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Hiba történt az inicializálási adatok lekérdezésekor. Kérlek, kap
 msgid "No song selected"
 msgstr "Nincs kijelölt dal"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Figyeli a mikrofont, és megjeleníti a hangot, a centeket és egy mozgó hangolási mérőműszert. Válassz kromatikus, gitár, basszusgitár, ukulele vagy hegedű hangolást, állítsd az A4 referencia hangmagasságot, és bármikor szüneteltetheted a mikrofont."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Válassz nyelvet a dalokhoz"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Transzponálás (félhangonként)"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Súgó szakaszok"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Felvételek"
@@ -1322,6 +1925,10 @@ msgstr "Felvételek"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Dalszöveg betűmérete"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "sebesség:"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "App letöltése"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Hangoló indítása"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Dal Megjelenítési beállítások fiók"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Minden megjelenítése: fejlett keresés, akkordok és kotta"
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatikus"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Lejátszás és sor"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Dalszöveg megjelenítése? (biztonsági intézkedés azoknak, akik olya
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "{first}–{last} megjelenítése a {total} találatból"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "A dal részleteiben lévő szentírási hivatkozások a választott Bibliafordításodban nyílnak meg. Válaszd ki és jegyezd meg a fordítást a Beállításokban, a fordítások nyelv szerint csoportosítva."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Forrás"
@@ -1392,9 +2011,17 @@ msgstr "Forrás"
 msgid "Chords"
 msgstr "Akkordok"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Set-ek és lejátszási listák megosztása"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Ez a megjelenítő"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Keresés"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Nem sikerült a dalt beküldeni – csatlakoztál az internethez?"
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Legutoljára frissült"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "A hangoló egyértelműen jelzi, hogy a mikrofonengedélyre vár, az engedélyt megtagadták, nem található mikrofon, vagy egy másik app használja a mikrofont."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Az alábbi példa egy dal első szakaszait mutatja a felületed nyelvén, minden bemeneti formátumhoz."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Csillagok"
 msgid "Show more search options"
 msgstr "További keresési lehetőségek megjelenítése"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Dalok nyelvei"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Sötét mód"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Automatikus görgetés és képernyő ébren tartása"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Offline és online adatbázisok"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Hangnemek jegyzéke"
 msgid "Chord colour"
 msgstr "Akkord színe"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Hangoló app"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Szentírási hivatkozás"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Élő Set megosztása"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "címsor"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Töltsd le az összes Set-edet, kedvencedet és beállításodat egyetle
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Bezárás"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "keresőmező"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "dal oldala"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "A Lejátszó mód ugyanazt az adatbázist, Set-eket/lejátszási listákat és beállításokat használja, mint a Worship Leader mód, de kihagyja a vezetéshez szükséges eszközöket, mint az akkordok, nyomtatás, szerkesztés és élő Set megosztás."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Importálj egy Worship Leader adatfájlt, vagy húzz ide egyet. A meglé
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Megosztás"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Árnyék hozzáadása a vetített dalszöveg mögé, hogy háttérképen is olvasható maradjon."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Küldj e-mailt az app kapcsolattartási címére javításokról, felvételekről vagy bármi másról: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Hangszer"
 msgid "Bible version"
 msgstr "Bibliafordítás"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Egy Set az első dalától kezdve vetítésként indítható. Set vetítése közben a nyilak az előző vagy következő dalra lépnek, a megjelenítő pedig a Set nevét és pozícióját mutatja."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Lá"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Menü"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Egymás melletti fordítások"
 

@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hy\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Ստեղծեք նվագարկման ցանկեր «Նվագարկման ցանկեր» էջից, ավելացրեք երգեր Նվագարկիչի ցանկացած երգի էջից կամ գոտուց և նվագարկեք կամ խառնեք ամբողջ ցանկը։ Նվագարկման ցանկերը կարելի է վերանվանել, ջնջել, վերադասավորել և կիսվել որպես պատճեններ։"
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Օրհներգարան"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Փակել դիտման ընտրանքները"
@@ -24,6 +32,10 @@ msgstr "Ցանկ Worship Leader-ից"
 msgid "Tune up"
 msgstr "Բարձրացնել տոնը"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Ինքնաշարժ ոլորումը երգը շարժում է էկրանով ներքև ձեր ընտրած արագությամբ և կանգ է առնում, եթե ինքներդ ոլորեք։ Աջակցվող սարքերում էկրանը նաև չի անջատվում, քանի դեռ երգը բաց է։"
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Ֆայլը հաջողությամբ ներբեռնվեց"
@@ -31,6 +43,10 @@ msgstr "Ֆայլը հաջողությամբ ներբեռնվեց"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Կրկին որոնել անլար էկրանները"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Սոլֆեջո"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Նոտագրություն"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Հղումը չհաջողվեց պատճենել։ Սեղմեք Ctrl+C՝ այն պատճենելու համար"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "բացեք երգը և սեղմեք"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Ներառել Սուրբ Գրքի հղումները"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Բառեր, ակորդներ և նոտագրություն"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ուկուլելե"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Առցանց՝ բոլոր լեզուները, բայց պահանջում է ինտերնետ կապ և ավելի դանդաղ է"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Ձևաչափ:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Կողային դարակ երգի էջում՝ կենդանի նախադիտմամբ և առանց մշուշման։ Կարգավորեք երգի և ակորդների տառաչափերը, ակորդների գույնը, ակորդների պարզեցումը, ակորդների շրջանակները, կողք-կողքի թարգմանությունները, ակորդների մատների դիրքերը, բոլոր ակորդների թերթիկը, H նշագրությունը, սոլֆեջոն և ինքնաշարժ ոլորման արագությունը, կամ վերականգնեք ամեն ինչ լռելյայն արժեքներին։"
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Անցանց. աշխատում է առանց ինտերնետի և ավելի արագ է ներբեռնված լեզվական փաթեթներով։ Լռելյայն՝ որտեղ հնարավոր է"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "ցանկի էջ"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Չհաջողվեց փոխել լեզուն։ Գուցե ինտերնետին միացած չե՞ք։"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Անցանց՝ ներբեռնեք լեզվական փաթեթներն անցանց օգտագործման համար"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Տվյալների բազան թարմացվել է"
 
@@ -98,6 +126,18 @@ msgstr "Վերանվանել"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Ընտրյալ ձայնագրություն"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Հեռախոսում երգի էջում սահեցրեք ձախ կամ աջ՝ որոնման արդյունքների կամ ցանկի հաջորդ կամ նախորդ երգին անցնելու համար։ Ուղղահայաց սահեցումները դեռ ոլորում են էջը։"
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Սահել երգերի միջև"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Հավելվածի երկրորդ ռեժիմ՝ երգեր նվագարկելու համար, այլ ոչ թե ակորդներով ղեկավարելու։ Այն ցուցադրում է միայն լավ կամ պրոֆեսիոնալ որակի MP3 ձայնագրություններ ունեցող երգերը, ավելացնում է մշտական նվագարկիչի գոտի՝ հերթով, պատահական նվագարկմամբ, տեղափոխմամբ և բուֆերացմամբ, և թույլ է տալիս յուրաքանչյուր երգի համար նշել ընտրյալ ձայնագրություն։"
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Ցուցադրել էկրանը"
 msgid "Translation of"
 msgstr "Թարգմանությունը՝"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Որոնման զտիչներ"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Ներմուծումն ավարտված է"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Կիսվեք կենդանի ցանկով, որը թարմացվում է բոլորի մոտ, երբ փոխում եք այն, կամ կիսվեք պատճենով, որը մնում է անփոփոխ։ Նվագարկիչի նվագարկման ցանկերը կիսվում են որպես պատճեններ։ Կիսվելը օգտագործում է նույն կիսման վահանակը, ինչ երգերի դեպքում։"
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Հեղինակային իրավունք"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Յուրաքանչյուր ակորդի շուրջ շրջանակ գծել։"
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Ակորդների շրջանակներ"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Ընտրեք՝ արդյոք ներկայացումը ցույց է տալիս ակորդները, սահմանեք տեքստի և ակորդների գույները, ավելացրեք ֆոնային պատկեր՝ պայծառությամբ և մշուշմամբ, տեքստի ստվեր, վերևի կամ մեջտեղի տեքստ, առանձին հատվածների սլայդներ՝ վերնագրերով և առավելագույն տողերով մեկ սլայդում, և կենդանի նախադիտեք փոփոխությունները։ Վերականգնել լռելյայն արժեքները վերադարձնում է սկզբնական տեսքը։"
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Չափի նշան"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Տեղադրեք ակորդները բառերի վերևի տողում՝ տարածելով այն բառի վրա, որտեղ դրանք փոխվում են։ Դատարկ տողերը բաժանում են հատվածները, բլոկը երկու բացատով ներքև գցելով այն դարձվում է կրկներգ։ Գծիկները (-) և ընդգծումները (_) լրացնում են տարածքը հավասարեցման համար և անտեսվում են։ Շրջապատեք տողը //-ով՝ այն երկու անգամ կրկնելու համար, ///-ը կրկնում է երեք անգամ, իսկ ավելի շատ թեք գծերը՝ ավելի շատ։"
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Բառեր"
 msgid "Retry"
 msgstr "Կրկին փորձել"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Երգի ներմուծման ձևաչափեր"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "YouTube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(Բնօրինակ)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Երգարանի ստեղծիչ"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "ցանկացած երգի տող"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Սոլ"
 msgid "Name"
 msgstr "Անուն"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Երբ կրկին բացում եք Նվագարկիչի ռեժիմը, այն վերականգնում է վերջին նվագարկման ցանկը և նվագարկման դիրքը՝ շարունակելու պատրաստ։"
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Կարգավորված է"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Տվյալների բազայի թարմացումներ"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "լռելյայն արժեքները՝"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Տոնայնություն"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվում է 7 օրը մեկ, երբ բացում եք հավելվածը։ Հաջորդ թարմացումը նախատեսված է այսօր։"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Ընտրեք՝ արդյոք ներկայացումը ցույց է տալիս ակորդները, սահմանեք ներկայացման տեքստի և ակորդների գույները, ավելացրեք ֆոնային պատկեր՝ պայծառությամբ և մշուշմամբ, տեքստի ստվեր, վերևի կամ մեջտեղի տեքստ, առանձին հատվածների սլայդներ՝ վերնագրերով և առավելագույն տողերով մեկ սլայդում, և կենդանի նախադիտեք փոփոխությունները։ Ցանկի էջը կարող է ամբողջ ցանկը սկսել որպես ներկայացում կամ բացել արտաքին ներկայացնողի պատուհան՝ համաժամեցված ոլորմամբ։"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Ակորդների դիագրամներ և բոլոր ակորդների թերթիկ"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Ներկայացման ընտրանքներ և ցանկի ներկայացում"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Ընտրել երգարաններ"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Բացեք երգը ցանկացած տողից, դարձրեք ընտրյալ, ավելացրեք ցանկում կամ նվագարկման ցանկում, կամ կիսվեք դրանով։ Երկար սեղմեք երգի վրա (կամ աջ սեղմեք)՝ այն ուղիղ ցանկին ավելացնելու համար։ Նվագարկիչի ռեժիմում յուրաքանչյուր տող ունի նաև նվագարկելու կոճակ։ Տողի վերջում գտնվող նշանները ցույց են տալիս «Միայն ընտրյալները», «Թարգմանություն չէ», «Ակորդներ», «Երգի ձայնագրություններ» և «Նոտագրություն»։"
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Պատկերի մշուշում"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Ինչպե՞ս եք ցանկանում կիսվել սրանով։"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "ձևաչափի կոճակները"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Մեծացնել տառաչափը"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Որոնել"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Թաքցնել բառերը անվտանգության էկրանի հետևում այն վայրերի համար, որտեղ կարող են ստուգել հեռախոսները։"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Սպասում ենք միկրոֆոնի թույլտվությանը...
 msgid "Zoom in"
 msgstr "Մեծացնել"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Օգտագործել H՝ B-ի փոխարեն գերմանական և ռուսական ակորդների նշագրության համար, կամ օգտագործել do re mi ակորդների անուններ՝ տառերի փոխարեն։"
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Արդյունքներ չեն գտնվել"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Ցանկեր՝ {added} ավելացված, {updated} թարմացված, {skipped} բաց թողնված"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Երգարանների և ալբոմների համընկնումներ"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Երգի մանրամասներ, թարգմանություններ և Սուրբ Գիրք"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Միկրոֆոնի լարիչ"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Ավելացնել երգեր ցանկերում կամ նվագարկման ցանկերում"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Երգի ներմուծման ձևաչափ"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Սի"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "կամ"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Տպել"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Սկսեք մեկ էկրանով ներկայացում կամ բառերն ուղարկեք երկրորդ մոնիտորին կամ անլար էկրանին։ F11-ը միացնում/անջատում է ներկայացումը, Esc-ը՝ դուրս գալիս, սլաքների ստեղներով տեղաշարժվում եք տներով կամ ցանկի երգերով, իսկ հեռարձակման ժամանակ ներկայացնողի կառավարման տարրերը մնում են այս սարքում։ Ընտրանքների համար տես {link}։"
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Տեքստի գույնը"
 msgid "Could not load image"
 msgstr "Չհաջողվեց նկարը բեռնել"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Օգնություն"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Ավելացնել ցանկում"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Նոտագրություն"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Ավելացնել ցանկում"
 msgid "Reset to defaults"
 msgstr "Վերականգնել լռելյայն արժեքները"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Ներկայացման մեջ ցուցադրել մեկ տուն կամ հատված միաժամանակ՝ սլայդների միջև տեղաշարժվելու սլաքներով։"
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Նվագարկիչի որոնում"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Պարզապես լսեք փառաբանությունը և տեսեք բառերը"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Սուրբ Գրքի հղումներ և Աստվածաշնչի տարբերակներ"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Հավելվածի լեզուն"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Ջնջել"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Հավելվածի ներսում YouTube-ի մինի նվագարկիչ"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "Տպագրված է https://worshipleaderapp.com կայքից"
 msgid "All Languages"
 msgstr "Բոլոր լեզուները"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Մեկ էկրան և երկու էկրան"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Բոլոր լեզուները"
 msgid "Cancel"
 msgstr "Չեղարկել"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Բացեք ցանկը"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Որոնումը սկսվում է որոնման դաշտից։ Մուտքագրեք պարզ տեքստ, նիշերի փոխարինիչներ, երգի համար կամ երգի ճշգրիտ ID։"
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Ռե"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Ամենահայտնիները"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Նախորդ"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Նշեք երգը որպես ընտրյալ և տվեք նրան 1-ից 5 աստղ։ Ընտրյալները կարելի է զտել անցանց տվյալների բազայում, իսկ Նվագարկիչի ռեժիմը նաև թույլ է տալիս ընտրյալ նշել կոնկրետ ձայնագրություն։"
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Ցույց տալ բոլոր {count} թարգմանություններ�
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Մաքրել տեքստը"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "կողային վահանակ"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Ցուցադրել բառերը"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Ցանկ"
 msgid "Simplify chords"
 msgstr "Պարզեցնել ակորդները"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Երգը շարժում է էկրանով ներքև ձեր ընտրած արագությամբ և կանգ է առնում, երբ ինքներդ ոլորեք։ Միացրեք կամ անջատեք այն «Ինքնաշարժ ոլորում» կոճակով՝ տոնայնության և կապոդաստրի կառավարման տարրերի կողքին։"
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "«...» ընտրացանկի ներքո"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Ցուցադրել երկրորդ թարգմանությունը հիմնական երգի կողքին՝ երկու հավասար լայնությամբ սյունակներում։ Երկրորդ սյունակը պարունակում է միայն բառերը՝ առանց ակորդների կամ ակորդների մատների դիրքերի։ Ընտրեք այլ թարգմանություն բացվող ցանկից կամ փոխեք երգը։"
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "Կրկին որոնել՝"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H նշագրություն"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Բառեր և ակորդներ"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "թույլտվության հաղորդագրությունը"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "Նվագարկիչի ռեժիմում"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Բաս"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Դասավորել"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Աջ վահանակը ցույց է տալիս վերնագիրը, այլընտրանքային վերնագրերը, բնօրինակ և հարակից թարգմանությունները, աղբյուր երգարանը և համարը, հեղինակներին, երաժշտության և Սուրբ Գրքի նշումները, տարին, լեզուն, պիտակները, ալբոմները, գնահատականները և ձայնագրությունները։ Սուրբ Գրքի հղումները բացվում են {link}-ում, իսկ աղբյուրի, հեղինակի, պիտակի կամ ալբոմի վրա սեղմելը զտում է որոնման ցանկը։"
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և տեմպը երգերի ցանկի յուրաքանչյուր տողում։"
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Թեմա"
 msgid "Song Languages"
 msgstr "Երգերի լեզուները"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Նիշերի փոխարինիչներ"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Երգարանի տեքստի լեզուն"
 msgid "Playlists"
 msgstr "Նվագարկման ցանկեր"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Աշխատասեղանի վերնագիր"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Փոքրացնել"
@@ -490,9 +732,17 @@ msgstr "Փոքրացնել"
 msgid "View Options"
 msgstr "Դիտման ընտրանքներ"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Ցուցադրել կիթառի ակորդի դիագրամը բառերի մեջ յուրաքանչյուր ակորդի կողքին՝ այլընտրանքային մատների դիրքերով և ձայնային նվագարկմամբ։"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Նվագարկման ցանկեր՝ {added} ավելացված, {updated} թարմացված, {skipped} բաց թողնված"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Կառավարել ցանկերն ու նվագարկման ցանկերը"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Չհաջողվեց արտահանել տվյալները"
 msgid "Enable More Languages"
 msgstr "Միացնել ավելի շատ լեզուներ"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Երգերի համարներ և ID-ներ"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Ելակետային տոն"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Մուտքագրեք վերնագրի մի մասը, բառերի արտահայտություն, հեղինակ կամ այլ երգի մետատվյալներ։ Համընկնումը անտեսում է մեծատառ/փոքրատառ տարբերությունը, շեշտները և կետադրությունը, իսկ բացատը պահում է բառերը որպես արտահայտություն. օրինակ՝ 'hes'-ը գտնում է «He's»-ը, իսկ 'amazing grace'-ը՝ արտահայտությունը։ Առանց լեզվի զտիչի այն որոնում է բոլոր բեռնված երգերի լեզուներում։"
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Տպում"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Հասանելի է բնիկ հավելված"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "որոնման զտիչներ"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Ոլորել ձախ"
 msgid "Add Song to Playlist"
 msgstr "Ավելացնել երգը նվագարկման ցանկում"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Ցանկի ներկայացում"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Դուրս գալ ներկայացումից"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Անցանց ռեժիմը աշխատում է առանց ինտերնետ կապի և ավելի արագ է։ Առցանց ռեժիմը միշտ ունի երգերի վերջին տարբերակները և ավելի քիչ հիշողություն է պահանջում։ Հավելվածը հնարավորության դեպքում լռելյայն օգտագործում է անցանց ռեժիմը։ Ներբեռնված փաթեթները փոխելու համար տես {link}։"
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Երգի վերնագիր"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Հատուկ գույն"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Վերադառնալ սկիզբ"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Չհաջողվեց միացնել միկրոֆոնը։ Խնդրում ե
 msgid "Add to playlist"
 msgstr "Ավելացնել նվագարկման ցանկում"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Ավելացրեք ընթացիկ երգը գոյություն ունեցող ցանկում կամ նվագարկման ցանկում, կամ մուտքագրեք նոր անուն՝ միաժամանակ նորը ստեղծելու համար։ Նույն երգը չի կարող երկու անգամ ավելացվել նույն ցանկում։"
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Ցուցադրել բաժինների վերնագրերը"
@@ -592,9 +874,21 @@ msgstr "Ցուցադրել բաժինների վերնագրերը"
 msgid "Mi"
 msgstr "Մի"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Ցանկի կամ նվագարկման ցանկի տող"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Ֆոն"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Ներկայացում"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Սկսեք երգը որոնման տողից, նվագարկման ցանկից, երգի էջից կամ նվագարկիչի գոտուց։ Մշտական գոտին գտնվում է ներքևում և ներառում է ալբոմի կազմը, վերնագիրը, ընտրյալը, նվագարկման ցանկին ավելացնելը, կիսվելը, պատահականությունը, նախորդը, նվագարկել/դադար, հաջորդը, առաջընթացի տեղափոխումը և բուֆերացումը։ Այն թաքնված է մնում, քանի դեռ ինչ-որ բան չի նվագարկվում։"
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Ուղղել երգը"
 msgid "Update Song Languages"
 msgstr "Թարմացնել երգերի լեզուները"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Պատճենեք երգը որպես «Ակորդներ» կամ «Opensong»՝ «Պատճենել» կոճակով, տպեք մաքուր սև-սպիտակ երգ առանց հավելվածի ինտերֆեյսի, կամ կիսվեք հղումով WhatsApp-ով, էլ. փոստով, Facebook-ով, VK-ով, SMS-ով, հղման պատճենմամբ կամ սարքի կիսման վահանակով։ Ամբողջ ցանկը տպելու համար տես {link}։"
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Հիմնական նավիգացիա"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Նվագարկիչի ռեժիմ և նվագարկման ցանկեր"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Որոնման տեքստում աշխատում են երկու նիշերի փոխարինիչ։ '*' նշանակում է ցանկացած քանակի նիշեր, ներառյալ՝ զրո, իսկ '.'-ը՝ ճիշտ մեկ նիշ։ Փորձեք 'sil*nt' կամ 'silen.'՝ Silent Night-ը գտնելու համար։ Կետադրության մեծ մասը անտեսվում է, մինչդեռ '*' և '.'-ը պահվում են որպես նիշերի փոխարինիչներ։"
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "բացեք ցանկը"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Հաջորդ"
 msgid "Create"
 msgstr "Ստեղծել"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "և"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Բառեր և երաժշտություն"
@@ -642,6 +956,10 @@ msgstr "Բառեր և երաժշտություն"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Խնդրում ենք ուղղել ստորև նշված երգը կամ ավելացնել ձեր հեղինակած երգը, ապա սեղմել «Վերբեռնել» կոճակը։ Եթե ունեք MP3 ֆայլեր, խնդրում ենք ուղարկել դրանք էլեկտրոնային փոստով՝ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>։"
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Երգի էջի ներդիրները և {key_label} {and_label} {capo_label} կառավարման տարրերը"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Գլխավոր"
@@ -649,6 +967,10 @@ msgstr "Գլխավոր"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Հավելվածի մասին"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Ընտրյալներ և գնահատականներ"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Դադար"
 msgid "Back"
 msgstr "Հետ"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Նոր այս տարբերակում"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Իրո՞ք ցանկանում եք ջնջել այս նվագարկման ցանկը։"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Առցանց. բոլոր լեզուները, միշտ վերջին երգերը և ավելի քիչ հիշողություն է զբաղեցնում, բայց պահանջում է ինտերնետ և ավելի դանդաղ է"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Ուղարկել կամ ուղղել երգը"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Պարզ թիվը որոնում է երգի համարը ցանկացած երգարանում, օրինակ՝ '123'։ 'i1471'-ի նման ID-ն ուղղակիորեն բացում է այդ երգը։ «Երգի համարով» դասավորելը խմբավորում է համարակալված երգերը ըստ երգարանի։"
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Համար"
 msgid "Rename Playlist"
 msgstr "Վերանվանել նվագարկման ցանկը"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link}-ում որոնման դաշտը զտում է միայն ըստ լեզվի, պիտակների և ալբոմի։ Ցուցադրվում են միայն լավ կամ պրոֆեսիոնալ որակի MP3 ձայնագրություններ ունեցող երգերը, և պիտակների հաշվարկները հաշվում են միայն այդ երգերը։ Լեզվի և պիտակների ընտրիչները որոնելի են։"
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Սյունակներ"
@@ -711,6 +1053,14 @@ msgstr "Սյունակներ"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Կապ"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Բջջային ներքևի գոտի"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "նոտագրություն"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Թարգմանիչ"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Վերականգնել նախորդ նվագարկումը"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Տպել երգարանը"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Իջեցնել տոնը"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Դասավորեք ըստ հայտնիության, վերնագրի, գնահատականի, ավելացման ամսաթվի, թարմացման ամսաթվի, երգի համարի կամ տարվա։ Նեղացրեք ըստ լեզվի, պիտակների, երգարանների, տոնայնության, ձայնագրությունների, ակորդների, նոտագրության, բնօրինակների կամ անցանց ընտրյալների, իսկ Նվագարկիչի ռեժիմում ավելանում է ալբոմը։ Պիտակների վանդակները եռարժեք են՝ նշումը՝ ներառելու համար, խաչը՝ բացառելու համար, դատարկը՝ երկուսի համար էլ, ցուցադրված երգերի հաշվարկներով։ Լեզվի և պիտակների ընտրիչները որոնելի են։ Որոնման դաշտի կողքի սլաքի կոճակը գունավորվում է, երբ ընտրված է որևէ ընդլայնված զտիչ։"
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "մեջ"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Տվյալների բազա"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Թաքցնել էկրանը"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Ակորդների դիագրամներ և ակորդների թերթիկ"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} ցենտ"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Պարզեցնել ակորդները մինչև հիմնական ձևը, օրինակ՝ E7/G-ն դառնում է E։"
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Նոր նվագարկման ցանկ"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Նախորդ տակտ"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Փոքրացնել ակորդների տառաչափը"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "բացեք երգը"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և �
 msgid "Tuner"
 msgstr "Լարիչ"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Ընտրեք, թե երգերի որ լեզուները ներբեռնել անցանց օգտագործման համար։ Փոխեք {link}-ը «Առցանց»՝ բոլոր լեզուները օգտագործելու համար, կամ «Անցանց»՝ այս սարքում առկա լեզվական փաթեթները օգտագործելու համար։"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ընտրյալներ՝ {fav_added} ավելացված, {fav_skipped} բաց թողնված"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Երգի էջ"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Կարգավորումներ և տվյալներ"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Ցուցադրե՞լ բառերը։"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Ակորդների անուններ"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Որոնել ալբոմներ"
 msgid "App"
 msgstr "Հավելված"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Ակորդներ (տաբ)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Ընտրել ցուցադրման սարքը"
@@ -852,6 +1255,10 @@ msgstr "Ընտրել ցուցադրման սարքը"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Ներբեռնեք ձեր բոլոր նվագարկման ցանկերը, ընտրյալներն ու կարգավորումները որպես Worship Leader տվյալների ֆայլ, որը կարող է ներմուծվել այլ սարքում։"
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Բացեք ցանկը՝ տեսնելու դրա երգերն ու ընդհանուրը, քաշեք տողերը՝ դրանք վերադասավորելու համար, և ցանկի կամ ցանկի երգի վրա ձախ սահեցրեք՝ այն ջնջելու համար։ Վերանվանեք կամ ջնջեք ցանկը ցանկից, իսկ Նվագարկիչի ռեժիմում նվագարկեք կամ պատահականացրեք ամբողջ նվագարկման ցանկը։"
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Ավելացնե՞լ երգերի թարգմանությունները։
 msgid "Welcome to Worship Leader"
 msgstr "Բարի գալուստ Worship Leader"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Բացեք «Դիտման ընտրանքներ» դարակը երգի վրա՝ բառերի տեսանելիությունը, կողք-կողքի ռեժիմը, երգի և ակորդների տառաչափերը, ակորդները միացնել/անջատելը, ակորդների գույնը, ակորդների պարզեցումը, ակորդների շրջանակները, կիթառի մատների դիրքերը, ակորդների թերթիկը, H նշագրությունը, սոլֆեջոն և ինքնաշարժ ոլորման արագությունը փոխելու համար։ Փոփոխությունները անմիջապես նախադիտվում են՝ առանց դարակի հետևում մշուշման, իսկ «Վերականգնել լռելյայն արժեքները» վերադարձնում է դրանք։"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "«Ուղարկել նոր երգ»-ը բացում է խմբագրիչը որպես երկխոսության պատուհան ընթացիկ էջի վրա, որպեսզի չկորցնեք ձեր որոնումը կամ ցանկում ունեցած տեղը։ «Ուղղել երգը» բացում է նույն խմբագրիչը առկա երգի համար։ Երկուսն էլ ընդունում են «Ակորդներ», «Opensong» և «Elvanto» ձևաչափերը։"
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Լարիչը պահանջում է վեբ զննարկիչ՝ միկրոֆոնի և ձայնի աջակցությամբ։"
@@ -884,6 +1299,14 @@ msgstr "Լարիչը պահանջում է վեբ զննարկիչ՝ միկրո�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Մշակել է"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Ակորդների մատների դիրքերը բացվում են բառերի մեջ ակորդի կողքին՝ այլընտրանքային դիրքերով և ձայնային նվագարկմամբ։ Կարող եք նաև ցույց տալ բոլոր ակորդների մատների դիրքերը երգի վերևում, իսկ կողք-կողքի ռեժիմում այդ թերթիկն ու ակորդների կառավարման տարրերը տարածվում են երկու սյունակների վրա։"
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Սեղմեք նոտագրության վրա՝ նվագարկելու կամ դադարեցնելու համար։ Օգտագործեք դրա վերևի կառավարման տարրերը՝ սկիզբ վերադառնալու, նախորդ տակտի սկզբին անցնելու կամ նվագարկելու և դադարեցնելու համար։ Երկար սեղմեք նոտագրության վրա (կամ աջ սեղմեք), կամ կրկնակի սեղմեք՝ սկզբից նորից սկսելու համար։"
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Ներբեռնել"
 msgid "Select Key"
 msgstr "Ընտրել տոնայնությունը"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Երգերի տողեր"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Երգի խմբագրում"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Տուն"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Ցանկ"
@@ -920,6 +1350,15 @@ msgstr "Ներառե՞լ ակորդները։"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Երգերի տվյալների բազա"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Աստվածաշնչի տարբերակը, որն օգտագործվում է Սուրբ Գրքի հղումը բացելիս։"
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Երգերի ցանկի ցուցադրում"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Ներառել ալբոմները"
 msgid "Song"
 msgstr "Երգ"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Ինքնաշարժ ոլորման արագություն"
@@ -950,6 +1389,10 @@ msgstr "Ինքնաշարժ ոլորման արագություն"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Ստեղծել նվագարկման ցանկ և ավելացնել երգը"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Բացեք ցանկը և ընտրեք «Տպել երգարանը»՝ կենդանի նախադիտմամբ երգարան կառուցելու համար։ Ընտրեք թղթի չափը, տառաչափը և ակորդների չափերը, սյունակները, երգարանի լեզուն և կողք-կողքի թարգմանությունները, ապա ներառեք կամ բաց թողեք ակորդները, տիտղոսաթերթը, կապոդաստրն ու տոնայնությունը, թարգմանության աղբյուրի վերնագիրը, աղբյուրներն ու համարները, թարգմանության աղբյուրի ցանկը, տոնայնությունների ցանկը, ալբոմները, Սուրբ Գրքի հղումները, հեղինակներին և երգերի ID-ները։ Տպեք, վերականգնեք լռելյայն արժեքները, և կարգավորումները պահվում են այս սարքում։"
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Նախակրկներգ"
 msgid "App mode"
 msgstr "Հավելվածի ռեժիմ"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Ցուցադրել երկրորդ թարգմանությունը հիմնական երգի կողքին՝ երկու հավասար լայնությամբ սյունակներում։ Երկրորդ սյունակը պարունակում է միայն բառերը՝ առանց ակորդների կամ ակորդների մատների դիրքերի։"
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Վերսկսել լարիչը"
@@ -993,6 +1440,10 @@ msgstr "Ջնջե՞լ նվագարկման ցանկը։"
 msgid "Database update failed, please check your internet connection"
 msgstr "Տվյալների բազայի թարմացումը ձախողվեց, խնդրում ենք ստուգել ինտերնետ կապը"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Որոնել մուտքագրելիս"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Ներմուծեք Worship Leader տվյալների ֆայլ կամ քաշեք և գցեք այն։ Առկա նվագարկման ցանկերը և ընտրյալները պահպանվում են։ Նույն ID-ն ունեցող նվագարկման ցանկերը թարմացվում են, եթե ներմուծված պատճենն ավելի նոր է։"
@@ -1003,6 +1454,10 @@ msgstr "Ներմուծեք Worship Leader տվյալների ֆայլ կամ ք�
 msgid "Updating the database..."
 msgstr "Տվյալների բազան թարմացվում է..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Սկսեք հատվածները [V1]-ով՝ տան համար, [C1]-ով՝ կրկներգի, [B1]-ով՝ կամրջի և [P1]-ով՝ նախակրկներգի։ Տեղադրեք ակորդները .-ով սկսվող տողում՝ բառերի տողից վերև, որն սկսվում է բացատով։ Ընդգծումները (_) և ավելորդ բացատները անտեսվում են։ Շրջապատեք տողը //-ով՝ այն երկու անգամ կրկնելու համար, ///-ը կրկնում է երեք անգամ, իսկ ավելի շատ թեք գծերը՝ ավելի շատ։"
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Այլ լեզուներ"
@@ -1012,6 +1467,10 @@ msgstr "Այլ լեզուներ"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Պիտակներ"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Արտահանեք բոլոր ցանկերը կամ նվագարկման ցանկերը, ընտրյալները և կարգավորումները որպես Worship Leader տվյալների ֆայլ, ապա ներմուծեք կամ քաշեք ու գցեք ֆայլը այլ սարքում։ Առկա տարրերը պահպանվում են, իսկ համապատասխան ցանկերը թարմացվում են, երբ ներմուծված պատճենն ավելի նոր է։"
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Փոքրացնել տառաչափը"
 msgid "Instrumental Recordings"
 msgstr "Գործիքային ձայնագրություններ"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Սավառնեք կամ սեղմեք բառերի մեջ ակորդի վրա՝ դրա կիթառի դիագրամը ցույց տալու, այլընտրանքային մատների դիրքերով անցնելու և ակորդը նվագելու համար։ Ցույց տվեք բոլոր ակորդների մատների դիրքերը երգի վերևում «Դիտման ընտրանքներից». բազմաթիվ դիրքերով դիագրամները սեղմելիս անցնում են հաջորդին։"
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Նվագեք մեկ նոտա։"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Ցույց է տալիս հայտնաբերված նոտան, հաճախությունը, ցենտերը, լարման ցուցիչը և տոնը բարձրացնելու կամ իջեցնելու հուշում։ Ընտրեք քրոմատիկ, կիթառ, բաս, ուկուլելե կամ ջութակ, տեսեք ընտրված գործիքի սպասվող լարերը և կարգավորեք A4 ելակետային տոնը։ Միկրոֆոնը դադարում է, երբ էջը թաքնված է կամ սեղմում եք «Դադարեցնել լարիչը»։"
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Վերանվանել ցանկը"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Նվագարկիչի երգի էջը ցուցադրում է երգի MP3 ձայնագրությունները։ Նշեք մեկը որպես այդ երգի ընտրյալ ձայնագրություն. այն դառնում է լռելյայն, երբ երգը սկսվում է, և դուք դեռ կարող եք նվագարկել ցանկի ցանկացած այլ ձայնագրություն։"
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Ցուցադրել ակորդների շրջանակները"
 msgid "Refresh Song"
 msgstr "Թարմացնել երգը"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Ներկայացման ընտրանքներ"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Ցանկացած ժամանակ փոխեք Worship Leader-ի և Նվագարկիչի միջև։ Նվագարկիչի ռեժիմը ցուցադրում է միայն լավ կամ պրոֆեսիոնալ որակի MP3 ձայնագրություններ ունեցող երգերը, և նրա որոնումը զտում է ըստ լեզվի, պիտակների և ալբոմի։"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Ներառել երգերի ID-ները"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Ընտրեք հավելվածի գունային սխեման։ Տպումը միշտ մնում է սև՝ սպիտակի վրա։"
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Այս երգն արդեն այս նվագարկման ցանկում է։ Հնարավոր չէ ավելացնել երկրորդ անգամ։"
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Ցանկեր և նվագարկման ցանկեր"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Տառաչափ"
 msgid "External window"
 msgstr "Արտաքին պատուհան"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Սկսեք հատվածները [Verse 1]-ով, [Chorus]-ով, [Bridge]-ով կամ [Prechorus]-ով. այլ վերնագրերը համարվում են տներ։ Ակորդները գրվում են տողի մեջ՝ քառակուսի փակագծերում անմիջապես վանկից առաջ, օրինակ՝ [G]Amazing grace։ Ընդգծումները (_) և ավելորդ բացատները անտեսվում են։ Շրջապատեք տողը //-ով՝ այն երկու անգամ կրկնելու համար, ///-ը կրկնում է երեք անգամ, իսկ ավելի շատ թեք գծերը՝ ավելի շատ։"
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Վերբեռնել երգը"
@@ -1082,6 +1573,10 @@ msgstr "Վերբեռնել երգը"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Սխալ առաջացավ երգերի տվյալների բազաները ներբեռնելիս կամ տեղադրելիս։ Կամ սարքի հիշողությունը լցված է, կամ ինտերնետ կապի խնդիր կա։ Խնդրում ենք ստուգել և փորձել կրկին։"
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "Օգտագործեք տողի գործողությունները կամ բացեք՝"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Ներկա պահին գրքում երգեր չկան։ Խնդրում 
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Պատճենել, տպել և կիսվել"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Երգ Worship Leader-ից"
 msgid "No limit"
 msgstr "Առանց սահմանի"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Միայն Worship Leader-ի ռեժիմ"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Անցում կատարեք բառերի ու ակորդների և {link}-ի միջև, երբ երգն ունի նոտագրություն։ Տոնայնության և կապոդաստրի կառավարման տարրերը կենդանի կերպով թարմացնում են երկու տեսքը, էկրանը չի անջատվում, քանի դեռ երգը բաց է, և կապոդաստրի կարգավորումը կարելի է պահել երգի հետ ցանկում։"
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Արտահանում և ներմուծում"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Տեքստը, որը համընկնում է երգարանի անվան կամ ալբոմի վերնագրի հետ, նաև ցույց է տալիս համապատասխան երգարաններն ու ալբոմները երգերից վերև։ Սեղմեք երգարանի վրա՝ դրանով զտելու համար, կամ ալբոմի վրա՝ դրա երգերը ցույց տալու համար։"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Ակորդները գերմանական/ռուսական նշագրու�
 msgid "Display Chords?"
 msgstr "Ցուցադրե՞լ ակորդները։"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Դասավորություն"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Տվյալների բազան ավտոմատ կերպով թարմացվում է 7 օրը մեկ, երբ բացում եք հավելվածը։ Հաջորդ թարմացումը կլինի վաղը։"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Անցանց ռեժիմում տվյալների բազան ինքնաշարժ թարմացվում է 7 օրը մեկ, և Կարգավորումները ցույց են տալիս, թե երբ է հաջորդ թարմացումը։ Օգտագործեք «Թարմացնել երգերը»՝ այն ձեռքով թարմացնելու համար. տվյալների բազայի տեսակը փոխելիս ցուցադրվում է առաջընթացը և ձախողման դեպքում՝ կրկին փորձելու տարբերակ։"
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Ձայնագրություններ և տեսանյութեր"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Տեսանյութեր"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ձեր երգերի տվյալների բազաները հաջողությամբ ներբեռնվեցին և տեղադրվեցին"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Ներկայացնել երգից"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Ընտրել ալբոմը"
 msgid "Delete Set?"
 msgstr "Ջնջե՞լ ցանկը։"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "բջջային ներքևի գոտի"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "Նվագարկեք MP3 և գործիքային ձայնագրություններ, բացեք տեսանյութերը մինի նվագարկիչում և ներբեռնեք նոտագրության PDF-ներ։ Յուրաքանչյուր ձայնանվագարկիչ ունի նվագարկել/դադար, տեղափոխման գոտի և ժամանակներ։ Վերջում այն ունի կիսման կոճակ և, երբ ձայնագրությունը հասանելի է ներբեռնման համար՝ ներբեռնելու կոճակ (կամ հղման կոճակ դեպի ներբեռնման էջ). ներբեռնումներ չունեցող երգերը դրանք թաքցնում են։"
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Վերաբեռնել հավելվածը"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Ժառանգություն"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Միկրոֆոնի թույլտվության հաղորդագրություններ"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Ավտոմատ, երբ սկսվում է Նվագարկիչի ռեժիմը։"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Ներմուծել նվագարկման ցանկերն ու ընտրյա
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Վեսպեր"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Նվագարկիչի ռեժիմ"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Ձեր էլեկտրոնային փոստի հասցեն"
 msgid "Play"
 msgstr "Նվագարկել"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "սահեցրեք ձախ կամ աջ"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Տեմպ"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Ինչպես գտնել՝"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Երգերի ցանկ"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "ընտրված Աստվածաշնչի տարբերակը"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Ձայնագրություններ և ընտրյալ ձայնագրություն"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Պատկերի պայծառություն"
 msgid "My Favourite"
 msgstr "Իմ ընտրյալը"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Ներառել"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Կարգավորումներ"
 msgid "No Lyrics"
 msgstr "Բառեր չկան"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Տեսանյութերը բացվում են լողացող մինի նվագարկիչում հավելվածի ներսում՝ ձեզ YouTube դուրս ուղարկելու փոխարեն։ Այն հետևում է ակտիվ թեմային, դադարեցնում է ձայնանվագարկիչը և բնօրինակ YouTube հղումը պահում է մեկ հպումով հասանելի։"
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "Դո"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Ընտրեք «Այս մոնիտորը»՝ այս սարքում ամբողջ էկրանով ներկայացման համար, «Երկրորդ մոնիտոր կամ անլար էկրան», երբ հասանելի է հեռարձակվող էկրան, կամ «Արտաքին պատուհան»՝ համաժամեցված ոլորմամբ առանձին ձևավորված պատուհանի համար։ Մեկ էկրանով ներկայացումն ունի մեծ նախորդ, հաջորդ և փակելու կառավարման տարրեր, իսկ երկու էկրանի դեպքում ներկայացնողի կառավարումը մնում է այս սարքում։"
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Այս երգն արդեն այս ցանկում է։ Հնարավոր �
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Միկրոֆոնն արդեն օգտագործվում է այլ հավելվածի կողմից։"
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Փոխել հավելվածի ռեժիմը"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Երգի էջի աջ կողմի մանրամասների վահանակ"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Սխալ՝ նախնական տվյալները ստանալիս։ Խնդ
 msgid "No song selected"
 msgstr "Երգ ընտրված չէ"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Լսում է միկրոֆոնին և ցույց է տալիս նոտան, ցենտերը և շարժվող լարման ցուցիչը։ Ընտրեք քրոմատիկ, կիթառ, բաս, ուկուլելե կամ ջութակ, կարգավորեք A4 ելակետային տոնը և ցանկացած պահի դադարեցրեք միկրոֆոնը։"
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Ընտրել երգերի լեզուները"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Տեղափոխել կիսատոններով"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Օգնության բաժիններ"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Ձայնագրություններ"
@@ -1322,6 +1925,10 @@ msgstr "Ձայնագրություններ"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Երգի տառաչափ"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "արագությունը՝"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Ներբեռնել հավելվածը"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Սկսել լարիչը"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Երգի դիտման ընտրանքների դարակ"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Ցույց տալ ամեն ինչ՝ ընդլայնված որոնում,
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Քրոմատիկ"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Նվագարկում և հերթ"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Ցուցադրե՞լ բառերը (անվտանգության միջոց
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Ցուցադրվում են արդյունքները՝ {first}-ից մինչև {last}-ը՝ {total}-ից"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "Երգի մանրամասների Սուրբ Գրքի հղումները բացվում են ձեր ընտրած Աստվածաշնչի տարբերակում։ Ընտրեք և հիշեք տարբերակը Կարգավորումներում, որտեղ տարբերակները խմբավորված են ըստ լեզվի։"
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Աղբյուր"
@@ -1392,9 +2011,17 @@ msgstr "Աղբյուր"
 msgid "Chords"
 msgstr "Ակորդներ"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Կիսվել ցանկերով և նվագարկման ցանկերով"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Այս մոնիտորը"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Որոնում"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Չհաջողվեց ուղարկել ձեր երգը։ Միացա՞ծ ե�
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Վերջերս թարմացվածները"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Լարիչը հստակ նշում է՝ արդյոք սպասում է միկրոֆոնի թույլտվությանը, թույլտվությունը մերժվել է, միկրոֆոն չի հայտնաբերվել, թե մեկ այլ հավելված է օգտագործում միկրոֆոնը։"
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Ստորև բերված օրինակը ցույց է տալիս երգի առաջին հատվածները ձեր ինտերֆեյսի լեզվով՝ յուրաքանչյուր ներմուծման ձևաչափի համար։"
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Աստղեր"
 msgid "Show more search options"
 msgstr "Ցույց տալ որոնման լրացուցիչ ընտրանքները"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Երգերի լեզուները"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Մուգ ռեժիմ"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Ինքնաշարժ ոլորում և էկրանի արթուն պահում"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Անցանց և առցանց տվյալների բազաներ"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Երգերի տոնայնությունների ցանկ"
 msgid "Chord colour"
 msgstr "Ակորդների գույնը"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Լարիչ հավելված"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Սուրբ Գրքի հղում"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Կիսվել կենդանի ցանկով"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "վերնագրի գոտի"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Ներբեռնեք ձեր բոլոր ցանկերը, ընտրյալնե�
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Փակել"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "որոնման դաշտ"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "երգի էջ"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Նվագարկիչի ռեժիմը կիսում է տվյալների բազան, ցանկերը/նվագարկման ցանկերը և կարգավորումները Worship Leader-ի ռեժիմի հետ, բայց հեռացնում է ղեկավարման գործիքները, ինչպիսիք են ակորդները, տպումը, խմբագրումը և կենդանի ցանկի կիսումը։"
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Ներմուծեք Worship Leader տվյալների ֆայլ կամ ք�
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Կիսվել"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Ավելացնել ստվեր ներկայացման բառերի հետևում, որպեսզի դրանք ընթեռնելի մնան ֆոնային պատկերի վրա։"
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Էլ. փոստով գրեք հավելվածի կոնտակտային հասցեին ուղղումների, ձայնագրությունների կամ այլ հարցերի մասին՝ {link}։"
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Գործիք"
 msgid "Bible version"
 msgstr "Աստվածաշնչի տարբերակ"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Ցանկը կարելի է սկսել որպես ներկայացում նրա առաջին երգից։ Ցանկը ներկայացնելիս սլաքների ստեղները տեղափոխվում են նախորդ կամ հաջորդ երգին, իսկ ներկայացնողը ցույց է տալիս ցանկի անունը և դիրքը։"
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Լա"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Ընտրացանկ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Կողք-կողքի թարգմանություններ"
 

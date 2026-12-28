@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ko\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "재생목록 페이지에서 재생목록을 만들고, 플레이어의 찬양 페이지나 플레이어 막대에서 찬양을 추가하며, 전체 목록을 재생하거나 셔플할 수 있습니다. 재생목록은 이름 변경, 삭제, 순서 변경이 가능하며 사본으로 공유할 수 있습니다."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "찬송가"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "보기 옵션 닫기"
@@ -24,6 +32,10 @@ msgstr "Worship Leader의 세트"
 msgid "Tune up"
 msgstr "음 올리기"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "자동 스크롤은 선택한 속도로 찬양을 화면 아래로 이동시키며 직접 스크롤하면 멈춥니다. 지원되는 기기에서는 찬양을 여는 동안 화면도 켜진 상태로 유지됩니다."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "파일이 성공적으로 다운로드되었습니다"
@@ -31,6 +43,10 @@ msgstr "파일이 성공적으로 다운로드되었습니다"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "무선 화면 다시 검색"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "솔페즈"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "악보"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "링크를 복사할 수 없습니다 - 지금 Ctrl+C를 눌러 복사하세요"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "찬양을 열고 누르세요"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "성경 구절 포함"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "가사, 코드 및 악보"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "우쿨렐레"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "온라인: 모든 언어, 단 인터넷 연결이 필요하고 더 느립니다"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "형식:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "찬양 페이지의 사이드 서랍으로, 뒤에 블러 없이 실시간 미리보기가 표시됩니다. 찬양 및 코드 글꼴 크기, 코드 색상, 코드 단순화, 코드 상자, 나란히 보기 번역, 코드 운지법, 전체 코드 시트, H 표기법, 솔페즈, 자동 스크롤 속도를 조정하거나 모든 것을 기본값으로 재설정합니다."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "오프라인: 인터넷 없이 작동하며 다운로드한 언어 팩이 있으면 더 빠릅니다. 가능한 한 기본값입니다"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "세트 페이지"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "언어를 변경할 수 없습니다 - 인터넷에 연결되어 있지 않은 것 같습니다."
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "오프라인: 오프라인 사용을 위해 언어 팩 다운로드"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "데이터베이스가 업데이트되었습니다"
 
@@ -98,6 +126,18 @@ msgstr "이름 변경"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "즐겨찾는 녹음"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "휴대전화에서 찬양 페이지를 왼쪽이나 오른쪽으로 쓸어 검색 결과나 세트의 다음 또는 이전 찬양으로 이동합니다. 세로로 쓸면 페이지가 계속 스크롤됩니다."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "찬양 간에 쓸어 넘기기"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "코드로 인도하기보다 찬양을 재생하기 위한 두 번째 앱 모드입니다. 좋음 또는 전문가 품질의 MP3 녹음이 있는 찬양만 나열하고, 대기열, 셔플, 탐색, 버퍼링이 있는 고정 플레이어 막대를 추가하며, 각 찬양의 즐겨찾는 녹음을 지정할 수 있습니다."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "화면 표시"
 msgid "Translation of"
 msgstr "번역 원곡"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "검색 필터"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "가져오기 완료"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "변경하면 모든 사람에게 업데이트되는 라이브 세트를 공유하거나, 고정된 사본을 공유합니다. 플레이어 재생목록은 사본으로 공유됩니다. 공유는 찬양과 같은 공유 시트를 사용합니다."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "저작권"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "각 코드 주위에 상자를 그립니다."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "코드 상자"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "프레젠테이션에 코드를 표시할지 여부를 선택하고, 텍스트 및 코드 색상을 설정하며, 밝기와 흐림이 있는 배경 이미지, 텍스트 그림자, 위/가운데 텍스트, 제목과 슬라이드당 최대 줄 수가 있는 별도 섹션 슬라이드, 실시간 미리보기를 설정합니다. 기본값으로 재설정하면 원래 모양이 복원됩니다."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "박자표"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "가사 위 줄에 코드를 배치하고, 코드가 바뀌는 단어 위에 맞춰 간격을 둡니다. 빈 줄로 섹션을 구분하며, 블록을 두 칸 들여쓰기하면 후렴이 됩니다. 대시(-)와 밑줄(_)은 정렬용 공백을 채우며 무시됩니다. 줄을 //로 감싸면 두 번 반복, ///는 세 번 반복하며, 슬래시가 많을수록 더 반복됩니다."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "가사"
 msgid "Retry"
 msgstr "다시 시도"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "찬양 입력 형식"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "Youtube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(원곡)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "찬양집 생성기"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "아무 찬양 행"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "솔"
 msgid "Name"
 msgstr "이름"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "플레이어 모드를 다시 열면 마지막 재생목록과 재생 위치가 복원되어 이어서 사용할 수 있습니다."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "음정 맞음"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "데이터베이스 업데이트"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "기본값:"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "조"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 업데이트는 오늘 예정입니다"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "프레젠테이션에 코드를 표시할지 여부를 선택하고, 프레젠테이션 텍스트 및 코드 색상을 설정하며, 밝기와 흐림이 있는 배경 이미지, 텍스트 그림자, 위/가운데 텍스트, 제목과 슬라이드당 최대 줄 수가 있는 별도 섹션 슬라이드, 실시간 미리보기를 설정합니다. 세트 페이지에서 전체 세트를 프레젠테이션으로 시작하거나 동기화 스크롤이 있는 외부 발표자 창을 열 수 있습니다."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "코드 다이어그램 및 전체 코드 시트"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "프레젠테이션 옵션 및 세트 프레젠테이션"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "찬양집 선택"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "아무 행에서 찬양을 열고, 즐겨찾기로 지정하고, 세트나 재생목록에 추가하거나 공유합니다. 찬양을 길게 누르거나(또는 마우스 오른쪽 버튼으로 클릭) 세트에 바로 추가합니다. 플레이어 모드에서는 각 행에 재생 버튼도 있습니다. 행 끝의 기호는 \"즐겨찾기만\", \"번역이 아님\", \"코드\", \"찬양 녹음\", \"악보\"를 나타냅니다."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "이미지 흐림"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "어떻게 공유하시겠습니까?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "형식 버튼"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "글꼴 크기 늘리기"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "검색"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "휴대전화 검사가 있을 수 있는 곳을 위해 보안 화면 뒤에 가사를 숨깁니다."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "마이크 권한을 기다리는 중..."
 msgid "Zoom in"
 msgstr "확대"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "독일어 및 러시아어 코드 표기법에는 B 대신 H를 사용하거나, 문자 대신 도 레 미 코드 이름을 사용합니다."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "검색 결과가 없습니다"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "세트: {added}개 추가됨, {updated}개 업데이트됨, {skipped}개 건너뜀"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "찬양집 및 앨범 일치 항목"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "찬양 상세 정보, 번역 및 성경 구절"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "마이크 튜너"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "세트 또는 재생목록에 찬양 추가"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "찬양 입력 형식"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "시"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "또는"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "인쇄"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "단일 화면 프레젠테이션을 시작하거나 두 번째 모니터 또는 무선 화면으로 가사를 보냅니다. F11은 프레젠테이션을 전환하고 Esc는 종료하며, 화살표 키는 절이나 세트의 찬양 간에 이동합니다. 캐스팅 중에는 발표자 컨트롤이 이 기기에 유지됩니다. 옵션은 {link}을 참조하세요."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "텍스트 색상"
 msgid "Could not load image"
 msgstr "이미지를 불러올 수 없습니다"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "도움말"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "세트에 추가"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "악보"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "세트에 추가"
 msgid "Reset to defaults"
 msgstr "기본값으로 재설정"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "프레젠테이션에서 한 번에 한 절 또는 섹션만 표시하며, 화살표로 슬라이드 간에 이동합니다."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "플레이어 검색"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "찬양을 듣고 가사만 보세요"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "성경 구절 링크 및 성경 역본"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "앱 언어"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "삭제"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "앱 내 YouTube 미니 플레이어"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "https://worshipleaderapp.com에서 인쇄함"
 msgid "All Languages"
 msgstr "모든 언어"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "단일 화면 및 이중 화면"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "모든 언어"
 msgid "Cancel"
 msgstr "취소"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "세트 열기"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "검색은 검색 상자에서 시작합니다. 일반 텍스트, 와일드카드, 곡 번호 또는 정확한 찬양 ID를 입력하세요."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "레"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "인기순"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "이전"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "찬양을 즐겨찾기로 표시하고 별 1개에서 5개까지 평가할 수 있습니다. 오프라인 데이터베이스에서 즐겨찾기를 필터링할 수 있으며, 플레이어 모드에서는 특정 녹음도 즐겨찾기로 지정할 수 있습니다."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "번역 {count}개 모두 보기"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "텍스트 지우기"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "사이드바"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "가사 표시"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "색인"
 msgid "Simplify chords"
 msgstr "코드 단순화"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "선택한 속도로 찬양을 화면 아래로 이동시키며 직접 스크롤하면 멈춥니다. 조 및 카포 컨트롤 옆의 \"자동 스크롤\" 버튼으로 시작하거나 중지합니다."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "... 메뉴 아래"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "메인 찬양 옆에 두 번째 번역을 동일한 너비의 두 열로 표시합니다. 보조 열은 가사만 표시하며 코드와 코드 운지법은 없습니다. 드롭다운에서 다른 번역을 선택하거나 찬양을 전환하세요."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "다시 검색:"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H 표기법"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "가사와 코드"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "권한 메시지"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "플레이어 모드에서"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "베이스"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "정렬"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "오른쪽 패널에는 제목, 대체 제목, 원곡 및 관련 번역, 출처 찬양집과 번호, 작사·작곡가, 음악 및 성경 메모, 연도, 언어, 태그, 앨범, 평점 및 녹음이 표시됩니다. 성경 구절은 {link}에서 열리며, 출처, 작사·작곡가, 태그 또는 앨범을 누르면 검색 목록이 필터링됩니다."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "각 찬양 목록 행에 조, 박자표, 템포를 표시합니다."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "테마"
 msgid "Song Languages"
 msgstr "찬양 언어"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "와일드카드"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "찬양집 본문에 사용할 언어"
 msgid "Playlists"
 msgstr "재생목록"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "데스크톱 헤더"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "축소"
@@ -490,9 +732,17 @@ msgstr "축소"
 msgid "View Options"
 msgstr "보기 옵션"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "가사의 각 코드 옆에 기타 코드 다이어그램을 표시하며, 대체 운지법과 오디오 재생을 제공합니다."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "재생목록: {added}개 추가됨, {updated}개 업데이트됨, {skipped}개 건너뜀"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "세트 및 재생목록 관리"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "데이터를 내보낼 수 없습니다"
 msgid "Enable More Languages"
 msgstr "더 많은 언어 활성화"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "곡 번호 및 ID"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "기준 음높이"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "제목, 가사 구절, 작사·작곡가 또는 기타 찬양 메타데이터의 일부를 입력하세요. 일치는 대소문자, 악센트, 구두점을 무시하며, 공백은 단어를 구문으로 묶습니다. 예: 'hes'는 \"He's\"를 찾고 'amazing grace'는 해당 구문을 찾습니다. 언어 필터가 없으면 로드된 모든 찬양 언어를 검색합니다."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "인쇄"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "네이티브 앱 사용 가능"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "검색 필터"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "왼쪽으로 스크롤"
 msgid "Add Song to Playlist"
 msgstr "재생목록에 찬양 추가"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "세트 프레젠테이션"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "프레젠테이션 종료"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "오프라인은 인터넷 연결 없이 작동하며 더 빠릅니다. 온라인은 항상 최신 버전의 찬양을 제공하고 저장 공간을 덜 사용합니다. 앱은 가능한 한 기본적으로 오프라인을 사용합니다. 다운로드한 팩을 변경하려면 {link}을 참조하세요."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "찬양 제목"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "사용자 지정 색상"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "처음으로 돌아가기"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "마이크를 시작할 수 없습니다. 다시 시도하세요."
 msgid "Add to playlist"
 msgstr "재생목록에 추가"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "현재 찬양을 기존 세트나 재생목록에 추가하거나, 새 이름을 입력하여 동시에 새로 만들 수 있습니다. 같은 찬양은 같은 세트에 두 번 추가할 수 없습니다."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "섹션 제목 표시"
@@ -592,9 +874,21 @@ msgstr "섹션 제목 표시"
 msgid "Mi"
 msgstr "미"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "세트 또는 재생목록 행"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "배경"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "프레젠테이션"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "검색 행, 재생목록, 찬양 페이지 또는 플레이어 막대에서 찬양을 시작합니다. 고정 막대는 하단에 위치하며 앨범 아트, 제목, 즐겨찾기, 재생목록에 추가, 공유, 셔플, 이전, 재생/일시정지, 다음, 진행 탐색 및 버퍼링을 포함합니다. 재생 중인 항목이 없으면 숨겨져 있습니다."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "찬양 수정"
 msgid "Update Song Languages"
 msgstr "찬양 언어 업데이트"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "\"복사\" 버튼으로 찬양을 \"코드\" 또는 \"Opensong\"으로 복사하거나, 앱 크롬 없이 깔끔한 검정 글자/흰색 배경으로 인쇄하거나, WhatsApp, 이메일, Facebook, VK, SMS, 링크 복사 또는 기기 공유 시트로 링크를 공유합니다. 전체 세트를 인쇄하려면 {link}을 참조하세요."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "주요 탐색"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "플레이어 모드 및 재생목록"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "검색 텍스트에서는 두 가지 와일드카드가 작동합니다. '*'는 길이에 관계없이(0개 포함) 모든 문자를 나타내고, '.'는 정확히 한 문자를 나타냅니다. 'sil*nt' 또는 'silen.'로 Silent Night를 찾아보세요. '*'와 '.'는 와일드카드로 유지되며 대부분의 구두점은 무시됩니다."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "세트 열기"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "다음"
 msgid "Create"
 msgstr "만들기"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "및"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "작사 및 작곡"
@@ -642,6 +956,10 @@ msgstr "작사 및 작곡"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "아래 찬양을 수정하거나 직접 작성한 찬양을 추가한 후 '업로드' 버튼을 클릭하세요. MP3 파일이 있으시면 <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>으로 이메일로 보내 주세요."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "찬양 페이지 탭 및 {key_label} {and_label} {capo_label} 컨트롤"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "홈"
@@ -649,6 +967,10 @@ msgstr "홈"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "앱 정보"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "즐겨찾기 및 평점"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "일시정지"
 msgid "Back"
 msgstr "뒤로"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "이 버전의 새 기능"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "이 재생목록을 정말로 삭제하시겠습니까?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "온라인: 모든 언어, 항상 최신 찬양, 저장 공간을 덜 사용하지만 인터넷이 필요하고 느립니다"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "찬양 제출 또는 수정"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "일반 숫자는 모든 찬양집에서 곡 번호를 검색합니다. 예: '123'. 'i1471'과 같은 ID는 해당 찬양을 바로 엽니다. 곡 번호순으로 정렬하면 번호가 있는 찬양이 찬양집별로 그룹화됩니다."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "트랙"
 msgid "Rename Playlist"
 msgstr "재생목록 이름 변경"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link}에서는 검색 상자가 언어, 태그, 앨범으로만 필터링합니다. 좋음 또는 전문가 품질의 MP3 녹음이 있는 찬양만 나열되며, 태그 수는 해당 찬양만 계산합니다. 언어 및 태그 선택기는 검색할 수 있습니다."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "단"
@@ -711,6 +1053,14 @@ msgstr "단"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "연락처"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "모바일 하단 막대"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "악보"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "번역자"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "재생 중이던 항목 복원"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "찬양집 인쇄"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "음 내리기"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "인기순, 제목, 평점, 추가 날짜, 수정 날짜, 곡 번호 또는 연도로 정렬합니다. 언어, 태그, 찬양집, 조, 녹음, 코드, 악보, 원곡 또는 오프라인 즐겨찾기로 범위를 좁힙니다. 플레이어 모드에서는 앨범이 추가됩니다. 태그 확인란은 삼상태입니다. 체크하면 포함, 엑스하면 제외, 비우면 둘 다이며 찬양 수가 표시됩니다. 언어 및 태그 선택기는 검색할 수 있습니다. 고급 필터가 선택되면 검색 상자 옆의 화살표 버튼이 색상이 변합니다."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "위치:"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "데이터베이스"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "화면 숨기기"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "코드 다이어그램 및 코드 시트"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} 센트"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "코드를 기본 형태로 단순화합니다. 예: E7/G는 E가 됩니다."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "새 재생목록"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "이전 마디"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "코드 글꼴 크기 줄이기"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "찬양 열기"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "찬양 목록에 조, 박자표, 템포 표시"
 msgid "Tuner"
 msgstr "튜너"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "오프라인 사용을 위해 다운로드할 찬양 언어를 선택하세요. {link}을 \"온라인\"으로 전환하면 모든 언어를 사용하고, \"오프라인\"으로 전환하면 이 기기의 언어 팩을 사용합니다."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "즐겨찾기: {fav_added}개 추가됨, {fav_skipped}개 건너뜀"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "찬양 페이지"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "설정 및 데이터"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "가사를 표시하시겠습니까?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "코드 이름"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "앨범 검색"
 msgid "App"
 msgstr "앱"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "코드 (탭)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "표시 기기 선택"
@@ -852,6 +1255,10 @@ msgstr "표시 기기 선택"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "모든 재생목록, 즐겨찾기 및 설정을 다른 기기에서 가져올 수 있는 Worship Leader 데이터 파일로 다운로드하세요."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "세트를 열면 찬양과 총 개수가 표시되고, 행을 끌어 순서를 바꾸며, 세트나 세트 찬양을 왼쪽으로 쓸어 삭제합니다. 목록에서 세트 이름을 변경하거나 삭제할 수 있으며, 플레이어 모드에서는 전체 재생목록을 재생하거나 셔플할 수 있습니다."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "찬양 번역도 추가?"
 msgid "Welcome to Worship Leader"
 msgstr "Worship Leader에 오신 것을 환영합니다"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "찬양 위의 보기 옵션 서랍을 열어 가사 표시, 나란히 보기 모드, 찬양 및 코드 글꼴 크기, 코드 켜기/끄기, 코드 색상, 코드 단순화, 코드 상자, 기타 운지법, 코드 시트, H 표기법, 솔페즈, 자동 스크롤 속도를 변경합니다. 변경 사항은 서랍 뒤에 블러 없이 즉시 미리보기로 표시되며, 기본값으로 재설정하면 복원됩니다."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "새 찬양 제출은 현재 페이지 위에 대화 상자로 편집기를 열므로 검색이나 세트 내 위치를 잃지 않습니다. 찬양 수정은 기존 찬양에 대해 같은 편집기를 엽니다. 둘 다 \"코드\", \"Opensong\", \"Elvanto\" 형식을 지원합니다."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "튜너는 마이크와 오디오를 지원하는 브라우저가 필요합니다."
@@ -884,6 +1299,14 @@ msgstr "튜너는 마이크와 오디오를 지원하는 브라우저가 필요�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "편곡"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "코드 운지법은 가사의 코드 옆에 열리며 대체 운지법과 오디오 재생을 제공합니다. 찬양 상단에 모든 코드 운지법을 표시할 수도 있습니다. 나란히 보기 모드에서는 해당 시트와 코드 컨트롤이 두 열에 걸쳐 표시됩니다."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "악보를 탭하여 재생하거나 일시정지합니다. 위의 컨트롤로 처음으로 돌아가기, 이전 마디 시작으로 이동, 재생 및 일시정지를 사용합니다. 악보를 길게 누르거나(또는 마우스 오른쪽 버튼으로 클릭) 두 번 탭하면 처음부터 다시 시작합니다."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "다운로드"
 msgid "Select Key"
 msgstr "조 선택"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "찬양 행"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "찬양 편집"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "절"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "세트"
@@ -920,6 +1350,15 @@ msgstr "코드 포함?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "찬양 데이터베이스"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "성경 구절을 열 때 사용할 성경 역본입니다."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "찬양 목록 표시"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "앨범 포함"
 msgid "Song"
 msgstr "찬양"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "자동 스크롤 속도"
@@ -950,6 +1389,10 @@ msgstr "자동 스크롤 속도"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "재생목록 만들기 및 찬양 추가"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "세트를 열고 찬양집 인쇄를 선택하여 실시간 미리보기로 찬양집을 만듭니다. 용지 크기, 글꼴 및 코드 크기, 단, 찬양집 언어, 나란히 보기 번역을 선택한 다음 코드, 앞표지, 카포와 조, 번역 원곡 제목, 출처와 번호, 번역 원곡 색인, 조 색인, 앨범, 성경 구절, 작사·작곡가, 찬양 ID 포함 여부를 결정합니다. 인쇄하고 기본값으로 재설정할 수 있으며, 설정은 이 기기에 저장됩니다."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "프리코러스"
 msgid "App mode"
 msgstr "앱 모드"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "메인 찬양 옆에 두 번째 번역을 동일한 너비의 두 열로 표시합니다. 보조 열은 가사만 표시하며 코드와 코드 운지법은 없습니다."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "튜너 계속"
@@ -993,6 +1440,10 @@ msgstr "재생목록을 삭제하시겠습니까?"
 msgid "Database update failed, please check your internet connection"
 msgstr "데이터베이스 업데이트에 실패했습니다. 인터넷 연결을 확인하세요"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "입력하면서 검색"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Worship Leader 데이터 파일을 가져오거나 끌어다 놓으세요. 기존 재생목록과 즐겨찾기는 유지되며, 같은 ID의 재생목록은 가져온 사본이 더 최신인 경우 업데이트됩니다."
@@ -1003,6 +1454,10 @@ msgstr "Worship Leader 데이터 파일을 가져오거나 끌어다 놓으세�
 msgid "Updating the database..."
 msgstr "데이터베이스 업데이트 중..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "섹션은 절에 [V1], 후렴에 [C1], 브리지에 [B1], 프리코러스에 [P1]으로 시작합니다. 코드는 점(.)으로 시작하는 줄에 가사 줄(공백으로 시작) 위에 놓습니다. 밑줄(_)과 추가 공백은 무시됩니다. 줄을 //로 감싸면 두 번 반복, ///는 세 번 반복하며, 슬래시가 많을수록 더 반복됩니다."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "기타 언어"
@@ -1012,6 +1467,10 @@ msgstr "기타 언어"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "태그"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "모든 세트 또는 재생목록, 즐겨찾기, 설정을 Worship Leader 데이터 파일로 내보낸 다음 다른 기기에서 파일을 가져오거나 끌어다 놓으세요. 기존 항목은 유지되며, 가져온 사본이 더 최신이면 일치하는 세트가 업데이트됩니다."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "글꼴 크기 줄이기"
 msgid "Instrumental Recordings"
 msgstr "연주 녹음"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "가사의 코드 위에 마우스를 올리거나 탭하면 기타 다이어그램이 표시되고, 대체 운지법을 순환하며 코드를 재생합니다. 보기 옵션에서 찬양 상단에 모든 코드 운지법을 표시하세요. 여러 운지법이 있는 다이어그램은 탭할 때 순환합니다."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "한 음만 연주하세요"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "감지된 음, 주파수, 센트, 튜닝 게이지, 음 올리기 또는 내리기 힌트를 표시합니다. 크로매틱, 기타, 베이스, 우쿨렐레 또는 바이올린을 선택하고 선택한 악기의 예상 현을 확인하며 A4 기준 음높이를 조정합니다. 페이지가 숨겨지거나 \"튜너 일시정지\"를 누르면 마이크가 일시정지됩니다."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "세트 이름 변경"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "플레이어 찬양 페이지에는 찬양의 MP3 녹음이 나열됩니다. 하나를 해당 찬양의 즐겨찾는 녹음으로 지정하면 찬양이 시작될 때 기본으로 사용되며, 목록에서 다른 녹음도 계속 재생할 수 있습니다."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "코드 상자 표시"
 msgid "Refresh Song"
 msgstr "찬양 새로고침"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "프레젠테이션 옵션"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Worship Leader와 플레이어 사이에서 언제든지 전환합니다. 플레이어 모드는 좋음 또는 전문가 품질의 MP3 녹음이 있는 찬양만 나열하며, 검색은 언어, 태그, 앨범으로 필터링합니다."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "찬양 ID 포함"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "앱 색상 체계를 선택합니다. 인쇄는 항상 검정 글자/흰색 배경으로 유지됩니다."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "이 찬양은 이미 이 재생목록에 있습니다. 두 번 추가할 수 없습니다."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "세트 및 재생목록"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "글꼴 크기"
 msgid "External window"
 msgstr "외부 창"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "섹션은 [Verse 1], [Chorus], [Bridge], [Prechorus]로 시작하며, 다른 제목은 절로 처리됩니다. 코드는 음절 바로 앞의 대괄호 안에 인라인으로 넣습니다. 예: [G]Amazing grace. 밑줄(_)과 추가 공백은 무시됩니다. 줄을 //로 감싸면 두 번 반복, ///는 세 번 반복하며, 슬래시가 많을수록 더 반복됩니다."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "찬양 업로드"
@@ -1082,6 +1573,10 @@ msgstr "찬양 업로드"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "찬양 데이터베이스를 다운로드하거나 설치하는 중 오류가 발생했습니다. 기기 저장 공간이 부족하거나 인터넷 연결에 문제가 있을 수 있습니다. 확인 후 다시 시도하세요."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "행 작업 사용 또는 열기:"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "현재 책에 찬양이 없습니다. 목록에서 찬양을 이 영역�
 msgid "Chords in Solfège (do re mi)?"
 msgstr "솔페즈(도 레 미)로 코드 표시?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "복사, 인쇄 및 공유"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Worship Leader의 찬양"
 msgid "No limit"
 msgstr "제한 없음"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Worship Leader 모드 전용"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "찬양에 악보가 있으면 가사와 코드 및 {link} 사이에서 전환합니다. 조 및 카포 컨트롤은 두 보기를 실시간으로 업데이트하고, 찬양을 여는 동안 화면이 켜진 상태로 유지되며, 카포 설정은 세트의 찬양과 함께 저장할 수 있습니다."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "내보내기 및 가져오기"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "찬양집 이름이나 앨범 제목과 일치하는 텍스트는 찬양 위에 일치하는 찬양집과 앨범도 표시합니다. 찬양집을 클릭하면 해당 찬양집으로 필터링하고, 앨범을 클릭하면 해당 찬양을 표시합니다."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "독일/러시아 표기법의 코드 (B 대신 H)?"
 msgid "Display Chords?"
 msgstr "코드 표시?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "레이아웃"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "앱을 열면 데이터베이스가 7일마다 자동으로 업데이트됩니다. 다음 업데이트는 내일 예정입니다"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "오프라인 모드에서는 데이터베이스가 7일마다 자동으로 업데이트되며, 설정에서 다음 업데이트 예정 시기를 보여줍니다. \"찬양 업데이트\"로 수동으로 새로 고치세요. 데이터베이스 유형을 전환하면 진행 상황이 표시되고 실패 시 다시 시도 옵션이 제공됩니다."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "녹음 및 영상"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "영상"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "찬양 데이터베이스를 성공적으로 다운로드하고 설치했습니다"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "찬양에서 프레젠테이션"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "앨범 선택"
 msgid "Delete Set?"
 msgstr "세트를 삭제하시겠습니까?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "모바일 하단 막대"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "MP3 및 연주 녹음을 재생하고, 미니 플레이어에서 영상을 열고, 악보 PDF를 다운로드합니다. 각 오디오 플레이어에는 재생/일시정지, 탐색 막대, 시간이 있습니다. 끝 부분에는 공유 버튼과, 녹음을 다운로드할 수 있으면 다운로드 버튼(또는 다운로드 페이지로 가는 링크 버튼)이 있습니다. 다운로드가 없는 찬양에서는 숨겨집니다."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "앱 새로고침"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "클래식"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "마이크 권한 메시지"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "플레이어 모드가 시작되면 자동으로 실행됩니다."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "재생목록 및 즐겨찾기 가져오기"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "플레이어 모드"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "이메일 주소"
 msgid "Play"
 msgstr "재생"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "왼쪽 또는 오른쪽으로 쓸기"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "템포"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "이동 방법:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "찬양 목록"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "선택한 성경 역본"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "녹음 및 즐겨찾는 녹음"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "이미지 밝기"
 msgid "My Favourite"
 msgstr "내 즐겨찾기"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "포함"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "설정"
 msgid "No Lyrics"
 msgstr "가사 없음"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "영상은 YouTube로 나가지 않고 앱 내의 플로팅 미니 플레이어에서 열립니다. 활성 테마를 따르고 오디오 플레이어를 일시정지하며, 원래 YouTube 링크를 한 번 탭으로 열 수 있게 유지합니다."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "도"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "\"이 모니터\"는 이 기기에서 전체 화면 프레젠테이션을 사용하고, \"두 번째 모니터 또는 무선 화면\"은 캐스트 디스플레이가 있을 때, \"외부 창\"은 동기화 스크롤이 있는 별도의 스타일 창을 사용합니다. 단일 화면 프레젠테이션에는 큰 이전, 다음, 닫기 컨트롤이 있으며, 이중 화면에서는 발표자 컨트롤이 이 기기에 유지됩니다."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "이 찬양은 이미 이 세트에 있습니다. 두 번 추가할 수 �
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "마이크가 다른 앱에서 이미 사용 중입니다."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "앱 모드 전환"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "찬양 페이지 오른쪽 상세 정보 패널"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "초기화 데이터를 가져오는 중 오류가 발생했습니다. �
 msgid "No song selected"
 msgstr "선택된 찬양 없음"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "마이크를 듣고 음, 센트, 움직이는 튜닝 게이지를 표시합니다. 크로매틱, 기타, 베이스, 우쿨렐레 또는 바이올린을 선택하고 A4 기준 음높이를 조정하며, 원할 때 언제든 마이크를 일시정지할 수 있습니다."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "찬양 언어 선택"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "반음 단위로 조 변경"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "도움말 섹션"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "녹음"
@@ -1322,6 +1925,10 @@ msgstr "녹음"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "찬양 글꼴 크기"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "속도:"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "앱 다운로드"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "튜너 시작"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "찬양 보기 옵션 서랍"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "모두 보기: 고급 검색, 코드 및 악보"
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "크로매틱"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "재생 및 대기열"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "가사 표시? (휴대전화 검사가 이루어질 수 있는 국가의
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "{total}개 중 {first}–{last} 표시 중"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "찬양 상세 정보의 성경 구절은 선택한 성경 역본에서 열립니다. 설정에서 역본을 선택하고 기억하며, 역본은 언어별로 그룹화됩니다."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "출처"
@@ -1392,9 +2011,17 @@ msgstr "출처"
 msgid "Chords"
 msgstr "코드"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "세트 및 재생목록 공유"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "이 모니터"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "검색"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "찬양을 제출할 수 없습니다 - 인터넷에 연결되어 있습�
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "최근에 수정된 순"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "튜너는 마이크 권한 대기 중인지, 권한이 거부되었는지, 마이크를 찾을 수 없는지, 다른 앱이 마이크를 사용 중인지 명확하게 표시합니다."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "아래 예시는 각 입력 형식의 찬양 첫 섹션을 인터페이스 언어로 보여줍니다."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "별"
 msgid "Show more search options"
 msgstr "검색 옵션 더 보기"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "찬양 언어"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "다크 모드"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "자동 스크롤 및 화면 켜짐 유지"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "오프라인 및 온라인 데이터베이스"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "곡의 조 색인"
 msgid "Chord colour"
 msgstr "코드 색상"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "튜너 앱"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "성경 구절"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "라이브 세트 공유"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "제목 표시줄"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "모든 세트, 즐겨찾기 및 설정을 다른 기기에서 가져올 
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "닫기"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "검색 상자"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "찬양 페이지"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "플레이어 모드는 데이터베이스, 세트/재생목록, 설정을 Worship Leader 모드와 공유하지만 코드, 인쇄, 편집, 라이브 세트 공유 같은 인도 도구는 제거합니다."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Worship Leader 데이터 파일을 가져오거나 끌어다 놓으세�
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "공유"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "배경 이미지 위에서도 가사가 읽기 쉽도록 프레젠테이션 가사 뒤에 그림자를 추가합니다."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "수정 사항, 녹음 또는 기타 문의 사항은 앱 연락처 주소로 이메일을 보내세요: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "악기"
 msgid "Bible version"
 msgstr "성경 역본"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "세트는 첫 번째 찬양부터 프레젠테이션으로 시작할 수 있습니다. 세트를 프레젠테이션하는 동안 화살표 키로 이전 또는 다음 찬양으로 이동하며, 발표자 화면에 세트 이름과 위치가 표시됩니다."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "라"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "메뉴"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "번역 나란히 보기"
 

@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: tr-RU\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Листелер сайфасъндан листе олуштурун, херханги бир Ойнатъджъ илахи сайфасъндан вея чубугундан илахи еклейин ве тюм листейи чалън вея каръштърън. Листелер йениден адландърълабилир, силинебилир, йениден съраланабилир ве копя оларак пайлашълабилир."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Илахи Китабъ"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Гьорюнтю сеченеклерини капат"
@@ -24,6 +32,10 @@ msgstr "Тапънма ЬОндери тарафъндан ьонерилен б
 msgid "Tune up"
 msgstr "Тизлештир"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Автоматик кайдырма, илахийи сечтииниз хъзда екранда ашагъ кайдырър ве кендиниз кайдырърсанъз дурур. Дестекленен джихазларда бир илахи ачъккен екран да уянък калър."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Дося башаръйла индирилди"
@@ -31,6 +43,10 @@ msgstr "Дося башаръйла индирилди"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Каблосуз екранъ тара"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Солфеж"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Ноталар"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Балантъ копяланамадъ - лютфен копяламак ичин шимди Джтрл+Дж басън"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "бир илахи ачън ве басън"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Кутсал Китап реферанслар дахил ет"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Сьозлер, акорлар ве ноталар"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Укулеле"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Чевримичи: Тюм диллер гьостерир, ама даха яваш ве интернет балантъсъ олмадан чалъшмаз"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Бичим:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Илахи сайфасънда, аркасънда джанлъ ьонизлеме олан ве буланъклък япмаян бир ян чекмедже. Илахи ве акор язъ бойутларънъ, акор ренгини, акорларъ баситлештирмейи, акор кутуларънъ, ян яна чевирилери, акор пармак позиционларънъ, тюм акорлар сайфасънъ, H язмасънъ, солфежи ве автоматик кайдырма хъзънъ аярлайън вея хер шейи варсайъланлара съфърлайън."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Чевримдъшъ: Индирилен дил пакетлерийле интернет олмадан чалъшър ве даха хъзлъдър. Мюмкюн олан хер йерде варсайълан"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "листе сайфасъ"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Дил деиштирилемеди. Белки интернете балъ деилсиниз?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Чевримдъшъ: Интернетсиз кулланмак ичин дил пакетлерини индирин"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Веритабанъ гюнджелленди"
 
@@ -98,6 +126,18 @@ msgstr "Деиштир"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Фавори кайът"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Телефонда бир илахи сайфасънда сола вея саға кайдырарак арама сонучларъндаки вея листедеки сонраки вея ьонджеки илахийе гечин. Дикей кайдырмалар сайфайъ йине де кайдырър."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Илахилер арасънда кайдыр"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Акорларла ьондерлик етмек йерине илахи чалмак ичин икинджи бир уйгулама моду. Ялнъзджа ийи вея професйонел калитеде MP3 кайдъ олан илахилери листелер; куйрук, каръштърма, конумлама ве арабеллеге алма ьозелликли калъджъ бир ойнатъджъ чубугу еклер ве хер илахи ичин бир фавори кайът ишаретлеменизи сағлар."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Екраны гьостер"
 msgid "Translation of"
 msgstr "Чевири"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Арама филтрелери"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Импорт Тамамландъ"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Деиштирдиинизде херкес ичин гюнджелленен джанлъ бир листе пайлашън вея сабит калан бир копя пайлашън. Ойнатъджъ листелери копя оларак пайлашълър. Пайлашма, илахилерле айнъ пайлашма сайфасънъ кулланър."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Телиф Хаккъ"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Хер акорун чевресине бир куту чизин."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Акор кутуларъ"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Сунумун акорларъ гьостерип гьостермейеджегини сечин, метин ве акор ренклерини аярлайън, парлаклък ве буланъклък аярлъ бир арка план ресми, метин гьолгеси, юстте вея ортада метин, башлъклъ айръ бьолюм слайтларъ ве слайт башъна ен фазла сатър сайъсънъ еклейин ве деишикликлери джанлъ ьонизлейин. Варсайъланлара съфърла орижинал гьорюнюмю гери гетирир."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Заман Ишарети"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Акорларъ сьозлерин юстюндеки сатъра, деиштиклери келименин юзерине геледжек шекилде аралъклъ язън. Бош сатърлар бьолюмлери айърър; бир блогу накарат япмак ичин ики бошлукла гиринтилейин. Тире (-) ве алт чизгилер (_) хизалама ичин бошлук долдурур ве йок сайълър. Бир сатъръ // ичине алън, ики кез текрарланър; /// юч кез текрар едер, даха фазла егик чизги даха фазла текрарлар."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Сьозлер"
 msgid "Retry"
 msgstr "Текрар Дене"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Илахи гириш бичимлери"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "Йоутубе"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(Орижинал)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Илахи китабъ олуштуруджу"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "херханги бир илахи сатъръ"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Сол"
 msgid "Name"
 msgstr "Исим"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Ойнатъджъ модуну йениден ачтъгънъзда сон листейи ве чалма конумуну гери йюклер, девам етмейе хазър олур."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Акортлу"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Веритабанъ гюнджеллемелери"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "варсайъланлар ичин"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Тон"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме бугюн олмалъдър."
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Сунумун акорларъ гьостерип гьостермейеджегини сечин, сунум метин ве акор ренклерини аярлайън, парлаклък ве буланъклък аярлъ бир арка план ресми, метин гьолгеси, юстте вея ортада метин, башлъклъ айръ бьолюм слайтларъ ве слайт башъна ен фазла сатър сайъсънъ еклейин ве деишикликлери джанлъ ьонизлейин. Бир листе сайфасъ тюм листейи сунум оларак башлатабилир вея еш заманлъ кайдырмалъ хариджи бир сунуджу пенджереси ачабилир."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Акор дияграмларъ ве тюм акорлар сайфасъ"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Сунум сеченеклери ве листе сунуму"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Илахи Китабъ Сеч"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Херханги бир сатърдан илахи ачън, фавори япън, бир листейе еклейин вея пайлашън. Догрудан бир листейе еклемек ичин бир илахийе узун басън (вея сағ тъклайън). Ойнатъджъ модунда хер сатърда айръджа бир чал дюгмеси вардър. Сатърън сонундаки симгелер \"Садедже Фавори Илахилерим\", \"Чевири Деил\", \"Акорлар\", \"Сесли Кайътлар\" ве \"Ноталар\" анламъна гелир."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Ресим буланыклыгы"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Буну не шекилде пайлашмак истийорсунуз?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "бичим дюгмелери"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Язъ бойутуну бюйют"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Ара"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Телефонларън аранабиледжеги йерлерде сьозлери бир гювенлик екранънън аркасъна гизлейин."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Микрофон изни бекленийор..."
 msgid "Zoom in"
 msgstr "Якынлаштър"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Алманджа ве Русча акор язмасънда B йерине H кулланън вея харфлер йерине do re mi акор адларънъ кулланън."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Сонуч йок"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Листелер: {added} екленди, {updated} гюнджелленди, {skipped} атландъ"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Илахи китабъ ве албюм ешлешмелери"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Илахи айрънтъларъ, чевирилер ве Кутсал Китап"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Микрофонлу акорт алети"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Листелере илахи екле"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Илахи гириш бичими"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Си"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "вея"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Яздър"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Тек екранлъ бир сунум башлатън вея сьозлери икинджи бир монитьоре вея каблосуз екрана гьондерин. F11 сунуму ачар/капатър, Esc чъкар, ок тушларъ къталар вея листе илахилери арасънда гезинир ве янсътма сърасънда сунуджу контроллери бу джихазда калър. Сеченеклер ичин {link} бьолюмюне бакън."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Метин ренги"
 msgid "Could not load image"
 msgstr "Көрсил жүкленмеди"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Ярдъм"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Листейе Екле"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Ноталар"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Листейе Екле"
 msgid "Reset to defaults"
 msgstr "Варсайъланларга сфърла"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Сунумда хер сеферинде бир къта вея бьолюм гьостерин; окларла слайтлар арасънда гечин."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Ойнатъджъ арамасъ"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Садже тапънмайы динле ве сьозлери гьор"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Кутсал Китап балантъларъ ве Инҹил чевирилери"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Уйгулама Дили"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Сил"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Уйгулама ичи YouTube мини ойнатъджъ"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "https://worshipleaderapp.com 'дан басълдъ"
 msgid "All Languages"
 msgstr "Тюм Диллер"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Тек екран ве чифт екран"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Тюм Диллер"
 msgid "Cancel"
 msgstr "Иптал"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Бир листе ач"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Арама, арама кутусуйла башлар. Дюз метин, жокер карактерлер, бир илахи нумарасъ вея там бир илахи кимлиги язън."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Ре"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Ен Попюлер илахилер"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "ЬОнджеки"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Бир илахийи фавори оларак ишаретлейин ве она 1 иле 5 арасънда йълдъз верин. Фаворилер чевримдъшъ веритабанънда филтреленебилир ве Ойнатъджъ моду белирли бир кайдъ да фавори япманъза изин верир."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Тюм {count} чевирийи гьостер"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Метни темизле"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "ян панел"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Сьозлери гьостер"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Ендекс"
 msgid "Simplify chords"
 msgstr "Акорларъ баслейтъштыр"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Илахийи сечтииниз хъзда екранда ашагъ кайдырър ве кендиниз кайдырдъгънъзда дурур. Тон ве капо контроллеринин янъндаки \"Автоматик кайдырма\" дюгмесийле башлатън вея дурдурун."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "... менюсю алтънда"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Икинджи бир чевирийи ана илахинин янънда ики ешит генишликли сютунда гьостерин. Икинджил сютун ялнъзджа сьозлердир; акорлар ве акор пармак позиционларъ йоктур. Ачълър листеден башка бир чевири сечин вея илахилери деиштирин."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "Йениден тарама:"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H язмасъ"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Сьозлер ве Акорлар"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "изин месажъ"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "Ойнатъджъ модунда"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Бас"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Сърала"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Сағ панел башлъгъ, алтернатиф башлъкларъ, орижинал ве илгили чевирилери, кайнак илахи китабънъ ве нумарасънъ, язарларъ, мюзик ве кутсал китап нотларънъ, йълъ, дили, етикетлери, албюмлери, деерлендирмелери ве кайътларъ гьостерир. Кутсал Китап реферансларъ {link} ичинде ачълър; бир кайнага, язара, етикете вея албюме докунмак арама листесини филтрелер."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Хер илахи листеси сатърънда тон, заман ишарети ве темпойу гьостерин."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Тема"
 msgid "Song Languages"
 msgstr "Илахи Диллери"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Жокер карактерлер"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Илахи китабънда ханги дил кулланайъм"
 msgid "Playlists"
 msgstr "Листелер"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Масаюстю башлъгъ"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Узаклаштър"
@@ -490,9 +732,17 @@ msgstr "Узаклаштър"
 msgid "View Options"
 msgstr "Гьорюнтю Сеченеклери"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Гитар акор дияграмънъ сьозлердеки хер акорун янънда, алтернатиф пармак позиционларъ ве сесли чалма иле гьостерин."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Листелер: {added} екленди, {updated} гюнджелленди, {skipped} атландъ"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Листелери йьонет"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Верилер дъша актараламадъ"
 msgid "Enable More Languages"
 msgstr "Даһа Фазла Дил Еткинләшдир"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Илахи нумараларъ ве кимликлери"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Реферанс перде"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Башлъгън бир късмънъ, бир сьоз ифадесини, бир язаръ вея башка илахи мета верилерини язън. Ешлештирме бюйюк/кючюк харф, аксан ве нокталама ишаретлерини йок саяр; бошлук келимелери бир ифаде оларак бир арада тутар; ьорн. 'hes' \"He's\" ве 'amazing grace' ифадесини булур. Дил филтреси олмадан йюкленен тюм илахи диллеринде арар."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Яздърма"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Ерли уйгулама мевджут"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "арама филтрелери"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Сола кайдыр"
 msgid "Add Song to Playlist"
 msgstr "Илахийи Листейе Екле"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Листе сунуму"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Сунумдан чък"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Чевримдъшъ, хичбир интернет балантъсъ олмадан чалъшър ве даха хъзлъдър. Чевримичи хер заман илахилерин ен сон сюрюмюне сахиптир ве даха аз деполама геректирир. Уйгулама мюмкюн олан хер йерде варсайълан оларак чевримдъшънъ кулланър. Индирилен пакетлери деиштирмек ичин {link} бьолюмюне бакън."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Илахи адъ"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Озел ренк"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Баша дьон"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Микрофон башлатъламадъ. Лютфен текрар �
 msgid "Add to playlist"
 msgstr "Листейе Екле"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Мевджут бир листейе гечерли илахийи еклейин вея айнъ анда йени бир листе олуштурмак ичин йени бир ад язън. Айнъ илахи айнъ листейе ики кез екленемез."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Бөлюм башлыкларыны гөстер"
@@ -592,9 +874,21 @@ msgstr "Бөлюм башлыкларыны гөстер"
 msgid "Mi"
 msgstr "Ми"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Листе сатъръ"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Арка план"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Сунум"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Бир илахийи арама сатъръндан, бир листеден, бир илахи сайфасъндан вея ойнатъджъ чубугундан башлатън. Калъджъ чубук алтта дурур ве албюм капагъ, башлък, фавори, листейе екле, пайлаш, каръштър, ьонджеки, чал/дураклат, сонраки, илерлеме арамасъ ве арабеллеге алмайъ ичерир. Бир шей чалана кадар гизли калър."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Илахийи Дюзелт"
 msgid "Update Song Languages"
 msgstr "Илахи Диллерини Гюнджелле"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Илахийи \"Копяла\" дюгмесийле \"Акорлар\" вея \"Opensong\" оларак копялайън, уйгулама черчевеси олмадан темиз сиях-беяз бир илахи яздърън вея WhatsApp, е-поста, Facebook, VK, SMS, балантъ копялама вея джихаз пайлашъм сайфасъйла бир балантъ пайлашън. Илахилерден олушан бир листейи тамамен яздърмак ичин {link} бьолюмюне бакън."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Ана гезинме"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Ойнатъджъ моду ве листелер"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Арама метнинде ики жокер карактер чалъшър. '*' бош дахил херханги бир карактер дизисини, '.' исе там оларак бир карактери темсил едер. Silent Night'ъ булмак ичин 'sil*nt' вея 'silen.' денейин. Нокталама ишаретлеринин чогу йок сайълър; '*' ве '.' жокер карактер оларак корунур."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "листейи ач"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Сонраки"
 msgid "Create"
 msgstr "Олуштур"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "ве"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Сьозлер ве Мюзик"
@@ -642,6 +956,10 @@ msgstr "Сьозлер ве Мюзик"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ашаъдаки илахийи дюзелтин вея кенди яздъънъзъ еклейин. Даха сонра 'Илахи Йюкле' дюмесине басън. МП3лер варса, лютфен <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>'е гьондерин."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Илахи сайфасъ секмелери ве {key_label} {and_label} {capo_label} контроллери"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Ана саифа"
@@ -649,6 +967,10 @@ msgstr "Ана саифа"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Уйгулама Билгиси"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Фаворилер ве деерлендирмелер"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Дураклат"
 msgid "Back"
 msgstr "Гери"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Бу сюрюмде йени"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Бу листейи силмек истедиинден емин мисин?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Чевримичи: Тюм диллер, хер заман ен сон илахилер ве даха аз деполама кулланър, анджак интернет геректирир ве даха яваштър"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Илахи гьондер вея дюзелт"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Дюз бир сайъ херханги бир илахи китабъндаки илахи нумарасънъ арар, ьорн. '123'. 'i1471' гиби бир кимлик о илахийи догрудан ачар. Илахи Нумарасъна гьоре съралама, нумаралъ илахилери илахи китабъна гьоре груплар."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Парча"
 msgid "Rename Playlist"
 msgstr "Листе Исмини Деиштир"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link} ичинде арама кутусу ялнъзджа диле, етикетлере ве албюме гьоре филтрелер. Ялнъзджа ийи вея професйонел калитеде MP3 кайдъ олан илахилер листеленир ве етикет сайъларъ ялнъзджа бу илахилери саяр. Дил ве етикет сечиджилери аранабилир."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Сютюн Сайъсъ"
@@ -711,6 +1053,14 @@ msgstr "Сютюн Сайъсъ"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Илетишим"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Мобил алт чубук"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "ноталар"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Чевирмен"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Чалънанъ гери йюкле"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Илахи Китабънъ Яздър"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Песлештир"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Попюлерлиге, башлъга, деерлендирмейе, екленме тарихине, гюнджелленме тарихине, илахи нумарасъна вея йъла гьоре съралайън. Диле, етикетлере, илахи китапларъна, тона, кайътлара, акорлара, ноталара, орижиналлере вея чевримдъшъ фаворилере гьоре даралтън; Ойнатъджъ моду албюмю еклер. Етикет онай кутуларъ юч дурумлудур: еклемек ичин ишаретлейин, харич тутмак ичин чарпъ койун, икиси ичин бош бъракън; илахи сайъларъ гьостерилир. Дил ве етикет сечиджилери аранабилир. Арама кутусунун янъндаки ок дюгмеси херханги бир гелишмиш филтре сечилдигинде ренкленир."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "ичинде"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Веритабанъ"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Екраны гизле"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Акор дияграмларъ ве акор сайфасъ"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} сент"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Акорларъ темел бичимлерине индиргейин, ьорн. E7/G, E олур."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Йени Листе"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "ЬОнджеки ьолчю"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Акор язъ бойутуну кючюлт"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "бир илахи ач"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Тон, заман ишарети ве темпо илахи листе�
 msgid "Tuner"
 msgstr "Акорт алети"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Чевримдъшъ кулланъм ичин ханги илахи диллеринин индириледжегини сечин. Тюм диллери кулланмак ичин {link} сеченегини \"Чевримичи\" вея бу джихаздаки дил пакетлерини кулланмак ичин \"Чевримдъшъ\" оларак деиштирин."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Фаворилер: {fav_added} екленди, {fav_skipped} атландъ"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Илахи сайфасъ"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Аярлар ве верилер"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Сьозлери гьостер?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Акор адларъ"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Албюм ара"
 msgid "App"
 msgstr "Уйгулама"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Акорлар (tab)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Сунуджу моду ичин бир екран сечин"
@@ -852,6 +1255,10 @@ msgstr "Сунуджу моду ичин бир екран сечин"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Тюм листелеринизи, фаворилеринизи ве аярларънъзъ башка бир джихазда импорт едилебилен бир Worship Leader вери досясъ оларак индирин."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Бир листейи ачарак илахилерини ве топламънъ гьорюн, йениден съраламак ичин сатърларъ сюрюклейин ве силмек ичин бир листеде вея листе илахисинде сола кайдырън. Бир листейи листеден йениден адландърън вея силин; Ойнатъджъ модунда тюм листейи чалън вея каръштърън."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Чевирилери дахил ет?"
 msgid "Welcome to Worship Leader"
 msgstr "Тапънма ЬОндери ситемизе Хош гелдиниз!"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Илахинин юзериндеки Гьорюнтю Сеченеклери чекмеджесини ачарак сьоз гьорюнюмюню, ян яна моду, илахи ве акор язъ бойутларънъ, акорларъ ачък/капалъ япмайъ, акор ренгини, акорларъ баситлештирмейи, акор кутуларънъ, гитар пармак позиционларънъ, акор сайфасънъ, H язмасънъ, солфежи ве автоматик кайдырма хъзънъ деиштирин. Деишикликлер чекмедженин аркасънда буланъклък олмадан хемен ьонизленир ве Варсайъланлара съфърла бунларъ гери гетирир."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Йени Илахи Гьондер, едитьорю булундугунуз сайфанън юзеринде бир диялог оларак ачар; бьойледже араманъзъ вея бир листедеки йеринизи кайбетмезсиниз. Илахийи Дюзелт, мевджут бир илахи ичин айнъ едитьорю ачар. Икиси де \"Акорлар\", \"Opensong\" ве \"Elvanto\" бичимлерини кабул едер."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Акорт алети ичин микрофон ве сес дестекли бир тарайъджъ герекир."
@@ -884,6 +1299,14 @@ msgstr "Акорт алети ичин микрофон ве сес дестек
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Дюзенлейен"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Акор пармак позиционларъ сьозлерде акорун янънда, алтернатиф пармак позиционларъ ве сесли чалмайла ачълър. Илахинин юстюнде тюм акор пармак позиционларънъ да гьостеребилирсиниз; ян яна модунда бу сайфа ве акор контроллери ики сютуна яйълър."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Ноталара докунарак чалън вея дураклатън. Баштан башламак, ьонджеки ьолчюнюн башъна атламак вея чалъп дураклатмак ичин юсттеки контроллери кулланън. Баштан йениден башламак ичин ноталара узун басън (вея сағ тъклайън) вея ики кез докунун."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Индир"
 msgid "Select Key"
 msgstr "Тон сечин"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Илахи сатърларъ"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Илахи дюзенлеме"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Къы та"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Листе"
@@ -920,6 +1350,15 @@ msgstr "Акорлар дахил ет?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Илахи Веритабанъ"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Бир кутсал китап реферансъ ачтъгънъзда кулланълан Инҹил чевириси."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Илахи листеси гьорюнюмю"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Албюмлер дахил ет"
 msgid "Song"
 msgstr "Илахи"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Автоматик кайдырма һызлығы"
@@ -950,6 +1389,10 @@ msgstr "Автоматик кайдырма һызлығы"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Листе олуштур ве Илахийи екле"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Бир листе ачъп Илахи Китабънъ Яздър'ъ сечерек джанлъ ьонизлемели бир илахи китабъ олуштурун. Кагът бойутуну, язъ ве акор бойутларънъ, сютунларъ, илахи китабъ дилини ве ян яна чевирилери сечин; ардъндан акорларъ, ьон сайфайъ, капо ве тону, чевири кайнак башлъгънъ, кайнакларъ ве нумараларъ, чевири кайнак дизинини, тон дизинини, албюмлери, кутсал китап реферансларънъ, язарларъ ве илахи кимликлерини дахил един вея харич бъракън. Яздърън, варсайъланлара съфърлайън; аярлар бу джихазда хатърланър."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Накарат өнжеси"
 msgid "App mode"
 msgstr "Уйгулама моду"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Икинджи бир чевирийи ана илахинин янънда ики ешит генишликли сютунда гьостерин. Икинджил сютун ялнъзджа сьозлердир; акорлар ве акор пармак позиционларъ йоктур."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Акорт алетини девам еттир"
@@ -993,6 +1440,10 @@ msgstr "Листе силинсин ми?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Веритабанъ гюнджелленмеси башаръсъз олду. Лютфен интернет балантънъзъ контрол един"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Яздъкча ара"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Бир Worship Leader вери досясънъ импорт един вея сюрюклейип бъракън. Мевджут листелер ве фаворилер корунур; айнъ ИД'йе сахип листелер, импорт едилен копя даха йенийсе гюнджелленир."
@@ -1003,6 +1454,10 @@ msgstr "Бир Worship Leader вери досясънъ импорт един в
 msgid "Updating the database..."
 msgstr "Мәгълүмат базасы яңартыла..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Къталар ичин [V1], накарат ичин [C1], кьопрю ичин [B1] ве накарат ьонджеси ичин [P1] иле бьолюмлери башлатън. Акорларъ, бошлукла башлаян сьоз сатърънън юзеринде . иле башлаян бир сатъра язън. Алт чизгилер (_) ве фазладан бошлуклар йок сайълър. Бир сатъръ // ичине алън, ики кез текрарланър; /// юч кез текрар едер, даха фазла егик чизги даха фазла текрарлар."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Диер диллер"
@@ -1012,6 +1467,10 @@ msgstr "Диер диллер"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Етикетлер"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Тюм листелери, фаворилери ве аярларъ бир Тапънма ЬОндери вери досясъ оларак дъша актарън, ардъндан досяйъ башка бир джихазда иче актарън вея сюрюклейип бъракън. Мевджут ьогелер корунур ве ешлешен листелер, иче актарълан копя даха йени олдугунда гюнджелленир."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Язъ бойутуну кючюлт"
 msgid "Instrumental Recordings"
 msgstr "Енстрюмантал Кайътлар"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Сьозлерде бир акорун юзерине гелин вея докунун; гитар дияграмънъ гьостерин, алтернатиф пармак позиционларъ арасънда гечин ве акору чалън. Тюм акор пармак позиционларънъ Гьорюнтю Сеченеклери'нден илахинин юстюнде гьостерин; бирден фазла пармак позициону олан дияграмлар докунулдугунда сърайла деишир."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Тек бир нота чалън"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Алгъланан нотайъ, фрекансъ, сентлери, бир акорт гьостергеси ве акорду йюкселтме вея дюшюрме ипуджуну гьостерир. Кроматик, гитар, бас, укулеле вея кеман сечин, сечилен енстрюман ичин бекленен теллери гьорюн ве A4 реферанс пердесини аярлайън. Сайфа гизлендигинде вея \"Акорт алетини дураклат\" дюгмесине бастъгънъзда микрофон дураклар."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Листе Исмини Деиштир"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Ойнатъджъ илахи сайфасъ, илахинин MP3 кайътларънъ листелер. Бирини о илахи ичин фавори кайът оларак ишаретлейин; илахи башладъгънда варсайълан олур ве листедеки башка херханги бир кайдъ йине де чалабилирсиниз."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Акор кутуларыны гьостер"
 msgid "Refresh Song"
 msgstr "Илахийи Гюнджелле"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Сунум сеченеклери"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Истедииниз заман Тапънма ЬОндери иле Ойнатъджъ арасънда гечиш япън. Ойнатъджъ моду ялнъзджа ийи вея професйонел калитеде MP3 кайдъ олан илахилери листелер ве арамасъ диле, етикетлере ве албюме гьоре филтрелер."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Илахи ИДлер дахил ет"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Уйгулама ренк шемасънъ сечин. Яздърма хер заман сиях беяз калър."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Бу илахи затен листеде мевджуттур. Икинджи бир дефа екленемез."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Листелер"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Язъ бойуту"
 msgid "External window"
 msgstr "Хариҹи пенҹере"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Бьолюмлери [Verse 1], [Chorus], [Bridge] вея [Prechorus] иле башлатън; дигер башлъклар къта оларак ишленир. Акорлар хедженин хемен ьонджесинде кьошели парантез ичинде сатър ичи оларак гидер, ьорн. [G]Amazing grace. Алт чизгилер (_) ве фазладан бошлуклар йок сайълър. Бир сатъръ // ичине алън, ики кез текрарланър; /// юч кез текрар едер, даха фазла егик чизги даха фазла текрарлар."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Илахи Йюкле"
@@ -1082,6 +1573,10 @@ msgstr "Илахи Йюкле"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Илахи веритабанънъ индирме вея курма сърасънда бир хата олушту. Интернет балантънъз да бир съкънтъ олушту вея джихазънъзън йетерли деполама йери мевджут деил. Лютфен контрол един ве текрар денейин."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "Чал ве Каръштър ичин сатър ейлемлерини кулланън вея ачън"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Китапта хенюз илахи йок. Лютфен листеде
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Акорларъ Солфеж'де гьостер (до ре ми)?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Копяла, яздър ве пайлаш"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Тапънма ЬОндеринден бир илахи"
 msgid "No limit"
 msgstr "Сыныр йок"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Ялнъзджа Тапънма ЬОндери моду"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Бир илахинин нотасъ олдугунда сьозлер ве акорлар иле {link} арасънда гечиш япън. Тон ве капо контроллери хер ики гьорюнюмю джанлъ гюнджеллер, бир илахи ачъккен екран уянък калър ве капо аяръ бир листеде илахийле бирликте кайдедилебилир."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Дъша актар ве иче актар"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Бир илахи китабъ адъна вея албюм башлъгъна уян метин, илахилерин юзеринде ешлешен илахи китапларънъ ве албюмлери де гьостерир. Бир илахи китабъна тъклаярак она филтре уйгулайън вея бир албюме тъклаярак илахилерини гьостерин."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Акорларъ Алманджа/Русча язмада (B ерине 
 msgid "Display Chords?"
 msgstr "Акорларъ гьостер?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Йерлешим"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Веритабанъ, уйгуламайъ ачтъгънъзда хер 7 гюнде отоматик гюнджелленедир. Кейинки гюнджеллеме йарън оладжак."
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Чевримдъшъ модда веритабанъ хер 7 гюнде бир автоматик оларак гюнджелленир ве Аярлар бир сонраки гюнджеллеменин не заман оладжагънъ гьостерир. Ел иле йенилемек ичин \"Илахилери Гюнджелле\"йи кулланън; веритабанъ тюрлерини деиштирмек илерлемейи ве башаръсъз олурса бир йениден денеме сеченегини гьостерир."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Кайътлар ве видеолар"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Видеолар"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Илахи веритабанларънъз башаръйла индирилди ве курулду."
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Илахиден сунум башлат"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Албюм Сеч"
 msgid "Delete Set?"
 msgstr "Листе силинсин ми?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "мобил алт чубук"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "MP3 ве енстрюмантал кайътларъ чалън, видеоларъ мини ойнатъджъда ачън ве нота PDF'лерини индирин. Хер сес ойнатъджъсънда чал/дураклат, арама чубугу ве сюрелер вардър. Сонунда бир пайлаш дюгмеси ве кайът индирилебилир олдугунда бир индир дюгмеси (вея индирме сайфасъна бир балантъ дюгмеси) булунур; индирмеси олмаян илахилер бунларъ гизлер."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Уйгуламайъ Йениден Башлат"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Ески"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Микрофон изни месажларъ"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Ойнатъджъ моду башладъгънда автоматик."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Листелери ве Фаворилери Импорт Ет"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "ВК"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Веспер"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Ойнатъджъ моду"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Е-поста Адресиниз"
 msgid "Play"
 msgstr "Чал"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "сола вея саға кайдыр"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "СМС месажъ иле"
@@ -1218,6 +1781,10 @@ msgstr "СМС месажъ иле"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Темпо"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Насъл гидилир:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Илахи листеси"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "сечилен Инҹил чевириси"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Опенсонг"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Кайътлар ве фавори кайът"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Ресим парлаклыгы"
 msgid "My Favourite"
 msgstr "Фавори Илахим"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Дахил ет"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Аярлар"
 msgid "No Lyrics"
 msgstr "Илахинин Сьозлери йок"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Видеолар сизи YouTube'а гьондермек йерине уйгулама ичинде йюзен бир мини ойнатъджъда ачълър. Еткин темайъ излер, сес ойнатъджъсънъ дураклатър ве орижинал YouTube балантъсънъ бир докунуш узагънъзда тутар."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "До"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Бу джихазда там екран бир сунум ичин \"Бу екран\"ъ, яйън екранъ мевджут олдугунда \"Икинджил монитьор вея каблосуз екран\"ъ вея еш заманлъ кайдырмалъ айръ бичимлендирилмиш бир пенджере ичин \"Хариҗи пенҗере\"йи сечин. Тек екранлъ сунумда бюйюк ьонджеки, сонраки ве капат контроллери вардър; чифт екран, сунуджу контроллерини бу джихазда тутар."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Бу илахи затен листеде мевджуттур. Икин
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Микрофон башка бир уйгулама тарафъндан кулланълъйор."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Уйгулама модуну деиштир"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Илахи сайфасъ сағ айрънтъ панели"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Башлангъч верилерини алма хатасъ. Лютф�
 msgid "No song selected"
 msgstr "Илахи сечилмеди"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Микрофону динлер ве нотайъ, сентлери ве харекетли бир акорт гьостергесини гьостерир. Кроматик, гитар, бас, укулеле вея кеман сечин, A4 реферанс пердесини аярлайън ве микрофону истедииниз заман дураклатън."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Илахи Диллерини Сечиниз"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Яръм тон кайдърън"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Ярдъм бьолюмлери"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Кайътлар"
@@ -1322,6 +1925,10 @@ msgstr "Кайътлар"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Илахи язъ бойуту"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "хъз:"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Уйгуламайъ Индир"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Акорт алетини башлат"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Илахи Гьорюнтю Сеченеклери чекмеджеси"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Һер шейи гьостер: гелишмиш арама, акорл�
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Кроматик"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Чалма ве куйрук"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Сьозлери Гьостер? (Джеплери аранабилир 
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Топлам {total} сонучтан {first} - {last} арасъ гьостерилийор"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "Илахи айрънтъларъндаки кутсал китап реферансларъ сечтииниз Инҹил чевирисинде ачълър. Сюрюмю Аярлар алтънда сечин ве хатърлайън; сюрюмлер диле гьоре групланмъштър."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Кайнак"
@@ -1392,9 +2011,17 @@ msgstr "Кайнак"
 msgid "Chords"
 msgstr "Акорлар"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Листелери пайлаш"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Бу екран"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Арама"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Илахи йюкленемеди - Интернет балантънъ�
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Йени Гюнджелленмиш илахилер"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Акорт алети; микрофон изнинин бекленип беклемедигини, изнин реддедилдигини, микрофон булунамадъгънъ вея башка бир уйгуламанън микрофону кулландъгънъ ачъкча белиртир."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Ашагъдаки ьорнек, хер гириш бичими ичин бир илахинин илк бьолюмлерини арайюз дилинизде гьостерир."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Йылдыздар"
 msgid "Show more search options"
 msgstr "Даха фазла арама сеченеклери гьостер"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Илахи диллери"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Кою мод"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Автоматик кайдырма ве екран уянък калма килиди"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Чевримдъшъ ве чевримичи веритабанларъ"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Илахи Тонларъ Дизини"
 msgid "Chord colour"
 msgstr "Акор ренги"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Акорт алети уйгуламасъ"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Кутсал Китап реферансъ"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Джанлъ Листейи Пайлаш"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "башлък чубугу"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Тюм листелеринизи, фаворилеринизи ве а�
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Капат"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "арама кутусу"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "илахи сайфасъ"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Ойнатъджъ моду веритабанънъ, листелери ве аярларъ Тапънма ЬОндери модуйла пайлашър, анджак акорлар, яздърма, дюзенлеме ве джанлъ листе пайлашъмъ гиби йьонлендирме арачларънъ чъкарър."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Бир Worship Leader вери досясънъ импорт един в
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Пайлаш"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Сунум сьозлеринин аркасъна гьолге еклейин, бьойледже арка план ресминин юзеринде окунаклъ калър."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Дюзелтмелер, кайътлар вея башка херханги бир кону хаккънда уйгулама илетишим адресине е-поста гьондерин: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Енстрюман"
 msgid "Bible version"
 msgstr "Инҹил чевириси"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Бир листе, илк илахисинден сунум оларак башлатълабилир. Бир листе сунулуркен ок тушларъ ьонджеки вея сонраки илахийе гечер ве сунуджу листе адънъ ве конумуну гьостерир."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Ла"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Меню"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Ян яна чевирилер"
 

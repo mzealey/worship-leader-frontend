@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: tr\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Listeler sayfasından çalma listeleri oluşturun, herhangi bir Oynatıcı ilahi sayfasından veya çubuğundan ilahi ekleyin ve tüm listeyi oynatın veya karıştırın. Çalma listeleri yeniden adlandırılabilir, silinebilir, yeniden sıralanabilir ve kopya olarak paylaşılabilir."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "İlahi"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Görüntü seçeneklerini kapat"
@@ -24,6 +32,10 @@ msgstr "Tapınma Önderi tarafından önerilen bir liste"
 msgid "Tune up"
 msgstr "Tizleştir"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Otomatik kaydırma, ilahiyi seçtiğiniz hızda ekranda aşağı doğru kaydırır ve kendiniz kaydırdığınızda durur. Desteklenen cihazlarda bir ilahi açıkken ekran da uyanık kalır."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Dosya başarıyla indirildi"
@@ -31,6 +43,10 @@ msgstr "Dosya başarıyla indirildi"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Kablosuz ekranları yeniden tara"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Solfej"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Notalar"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Bağlantı kopyalanamadı - kopyalamak için şimdi Ctrl+C tuşlarına basın"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "bir ilahi açın ve basın"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Kutsal Kitap referanslarını dahil et"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Sözler, akorlar ve notalar"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Çevrimiçi: Tüm diller gösterir, ama daha yavaş ve internet bağlantısı olmadan çalışmaz"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Biçim:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "İlahi sayfasında, arkasında bulanıklık olmadan canlı önizleme gösteren bir yan çekmece. İlahi ve akor yazı boyutlarını, akor rengini, akorları basitleştirmeyi, akor kutularını, yan yana çevirileri, akor parmak pozisyonlarını, tüm akorlar sayfasını, H notasyonunu, solfeji ve otomatik kaydırma hızını ayarlayın ya da her şeyi varsayılanlara sıfırlayın."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Çevrimdışı: İnternet olmadan çalışır ve indirilen dil paketleriyle daha hızlıdır. Mümkün olan her yerde varsayılan"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "liste sayfası"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Dil değiştirilemedi. Belki internete bağlı değilsiniz?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Çevrimdışı: Çevrimdışı kullanım için dil paketlerini indirin"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Veritabanı güncellendi"
 
@@ -98,6 +126,18 @@ msgstr "Yeniden Adlandır"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Favori kayıt"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Telefonda bir ilahi sayfasında sola veya sağa kaydırarak arama sonuçlarındaki veya listedeki sonraki ya da önceki ilahiye geçin. Dikey kaydırmalar sayfayı kaydırmaya devam eder."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "İlahiler arasında kaydırma"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Akorlarla önderlik etmek yerine ilahi çalmak için ikinci bir uygulama modu. Yalnızca iyi veya profesyonel kaliteli MP3 kayıtları olan ilahileri listeler, kuyruk, karıştırma, ilerleme ve arabelleğe alma özellikli kalıcı bir oynatıcı çubuğu ekler ve her ilahi için bir favori kaydı işaretlemenizi sağlar."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Ekranı göster"
 msgid "Translation of"
 msgstr "Çeviri"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Arama filtreleri"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "İçe Aktarma Tamamlandı"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Değiştirdiğinizde herkes için güncellenen canlı bir listeyi paylaşın ya da sabit kalan bir kopyayı paylaşın. Oynatıcı çalma listeleri kopya olarak paylaşılır. Paylaşma, ilahilerle aynı paylaşım sayfasını kullanır."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Telif Hakkı"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Her akorun etrafına bir kutu çizin."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Akor kutuları"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Sunumun akorları gösterip göstermeyeceğini seçin, metin ve akor renklerini ayarlayın, parlaklık ve bulanıklıkla bir arka plan resmi ekleyin, metin gölgesi, üst veya orta metin, başlıklı ayrı bölüm slaytları ve slayt başına en fazla satır belirleyin ve değişiklikleri canlı önizleyin. Varsayılanlara sıfırla, özgün görünümü geri yükler."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Ölçü İşareti"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Akorları sözlerin üzerindeki satıra, değiştiği kelimenin üzerine denk gelecek şekilde yerleştirin. Boş satırlar bölümleri ayırır; bir bloğu iki boşluk girintileyerek nakarat yapın. Tireler (-) ve alt çizgiler (_) hizalama için boşluk doldurur ve yok sayılır. Bir satırı // içine alarak iki kez tekrarlayın; /// üç kez tekrarlar, daha fazla eğik çizgi daha çok tekrarlar."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Sözler"
 msgid "Retry"
 msgstr "Tekrar Dene"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "İlahi giriş biçimleri"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "Youtube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(Orijinal)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "İlahi kitabı oluşturucu"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "herhangi bir ilahi satırı"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Sol"
 msgid "Name"
 msgstr "İsim"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Oynatıcı modunu yeniden açtığınızda son çalma listesini ve oynatma konumunu geri yükler, devam etmeye hazırdır."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Akortlu"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Veritabanı güncellemeleri"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "içindeki varsayılanlar"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Ton"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Veritabanı, uygulamayı açtığınızda her 7 günde bir otomatik olarak güncellenir. Sonraki güncelleme bugün yapılacak"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Sunumun akorları gösterip göstermeyeceğini seçin, sunum metin ve akor renklerini ayarlayın, parlaklık ve bulanıklıkla bir arka plan resmi ekleyin, metin gölgesi, üst veya orta metin, başlıklı ayrı bölüm slaytları ve slayt başına en fazla satır belirleyin ve değişiklikleri canlı önizleyin. Bir liste sayfası tüm listeyi sunum olarak başlatabilir veya senkronize kaydırmalı harici bir sunucu penceresi açabilir."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Akor diyagramları ve tüm akorlar sayfası"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Sunum seçenekleri ve liste sunumu"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "İlahi Kitabı Seç"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Herhangi bir satırdan bir ilahi açın, favorileyin, bir listeye ekleyin ya da paylaşın. Uzun basın (veya sağ tıklayın) bir ilahiyi doğrudan bir listeye ekler. Oynatıcı modunda her satırda ayrıca bir oynat düğmesi vardır. Satır sonundaki simgeler \"Sadece Favoriler\", \"Çeviri Değil\", \"Akorlar\", \"İlahi Kayıtları\" ve \"Notalar\" anlamına gelir."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Resim bulanıklığı"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Bunu ne şekilde paylaşmak istiyorsunuz?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "biçim düğmeleri"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Yazı boyutunu büyüt"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Ara"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Telefonların aranabileceği yerlerde sözleri güvenlik ekranının arkasına gizleyin."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Mikrofon izni bekleniyor..."
 msgid "Zoom in"
 msgstr "Yakınlaştır"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Alman ve Rus akor notasyonu için B yerine H kullanın ya da harfler yerine do re mi akor adlarını kullanın."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Sonuç yok"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Listeler: {added} eklendi, {updated} güncellendi, {skipped} atlandı"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "İlahi kitabı ve albüm eşleşmeleri"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "İlahi ayrıntıları, çeviriler ve Kutsal Kitap"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Mikrofonlu akort aleti"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "İlahileri listelere ekleme"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "İlahi giriş biçimi"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Si"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "veya"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Yazdır"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Tek ekranlı bir sunum başlatın veya sözleri ikinci bir monitöre ya da kablosuz ekrana gönderin. F11 sunumu açıp kapatır, Esc çıkar, ok tuşları kıtalar veya liste ilahileri arasında geçer ve yansıtırken sunucu denetimleri bu cihazda kalır. Seçenekler için {link} bölümüne bakın."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Metin rengi"
 msgid "Could not load image"
 msgstr "Görsel yüklenemedi"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Yardım"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Listeye Ekle"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Notalar"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Listeye Ekle"
 msgid "Reset to defaults"
 msgstr "Varsayılanlara sıfırla"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Sunumda her seferinde bir kıta veya bölüm gösterin; slaytlar arasında geçmek için okları kullanın."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Oynatıcı araması"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Sadece tapınmayı dinle ve şarkı sözlerini gör"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Kutsal Kitap bağlantıları ve Kutsal Kitap sürümleri"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Uygulama Dili"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Sil"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Uygulama içi YouTube mini oynatıcısı"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "https://worshipleaderapp.com'dan basıldı"
 msgid "All Languages"
 msgstr "Tüm Diller"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Tek ekran ve çift ekran"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Tüm Diller"
 msgid "Cancel"
 msgstr "İptal"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Bir liste aç"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Arama, arama kutusuyla başlar. Düz metin, joker karakter, ilahi numarası veya tam ilahi kimliği yazın."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Re"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "En Popüler ilahiler"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Önceki"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Bir ilahiyi favori olarak işaretleyin ve 1 ila 5 yıldız verin. Favoriler çevrimdışı veritabanında filtrelenebilir ve Oynatıcı modu belirli bir kaydı da favorileyebilmenizi sağlar."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Tüm {count} çeviriyi göster"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Metni temizle"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "kenar çubuğu"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Sözleri göster"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Dizin"
 msgid "Simplify chords"
 msgstr "Akorları basitleştir"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "İlahiyi seçtiğiniz hızda ekranda aşağı doğru kaydırır ve kendiniz kaydırdığınızda durur. Ton ve kapo denetimlerinin yanındaki \"Otomatik kaydırma\" düğmesiyle başlatıp durdurun."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "... menüsünün altında"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Ana ilahinin yanında ikinci bir çeviriyi eşit genişlikte iki sütun halinde gösterin. İkincil sütun yalnızca sözleri içerir; akorlar ve akor parmak pozisyonları yoktur. Açılır listeden başka bir çeviri seçin veya ilahileri değiştirin."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "altında yeniden tara"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H notasyonu"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Sözler ve Akorlar"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "izin mesajı"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "Oynatıcı modunda"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Bas"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Sırala"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Sağ panel başlığı, alternatif başlıkları, özgün ve ilgili çevirileri, kaynak ilahi kitabı ve numarayı, yazarları, müzik ve Kutsal Kitap notlarını, yılı, dili, etiketleri, albümleri, puanları ve kayıtları gösterir. Kutsal Kitap referansları {link} içinde açılır; bir kaynağa, yazara, etikete veya albüme dokunmak arama listesini filtreler."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Her ilahi listesi satırında tonu, ölçü işaretini ve tempoyu göster."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Tema"
 msgid "Song Languages"
 msgstr "İlahi Dilleri"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Joker karakterler"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "İlahi kitabındaki metinler için kullanılacak dil"
 msgid "Playlists"
 msgstr "Listeler"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Masaüstü başlığı"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Uzaklaştır"
@@ -490,9 +732,17 @@ msgstr "Uzaklaştır"
 msgid "View Options"
 msgstr "Görüntü Seçenekleri"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Sözlerdeki her akorun yanında gitar akor diyagramını alternatif parmak pozisyonları ve sesle oynatma ile gösterin."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Listeler: {added} eklendi, {updated} güncellendi, {skipped} atlandı"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Listeleri ve çalma listelerini yönetin"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Veriler dışa aktarılamadı"
 msgid "Enable More Languages"
 msgstr "Daha Fazla Dil Etkinleştir"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "İlahi numaraları ve kimlikleri"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referans perde"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Bir başlığın, söz öbeğinin, yazarın veya diğer ilahi üst verilerinin bir parçasını yazın. Eşleştirme büyük/küçük harf, aksan ve noktalama işaretlerini yok sayar ve boşluk kelimeleri öbek olarak bir arada tutar; örn. 'hes' \"He's\" ifadesini ve 'amazing grace' öbeğini bulur. Dil filtresi olmadan yüklenmiş tüm ilahi dillerinde arar."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Yazdırma"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Yerel Uygulama Mevcut"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "arama filtreleri"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Sola kaydır"
 msgid "Add Song to Playlist"
 msgstr "İlahiyi Listeye Ekle"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Listeyi sun"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Sunumdan çık"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Çevrimdışı, internet bağlantısı olmadan çalışır ve daha hızlıdır. Çevrimiçi her zaman ilahilerin en son sürümüne sahiptir ve daha az depolama gerektirir. Uygulama mümkün olan her yerde varsayılan olarak çevrimdışını kullanır. İndirilen paketleri değiştirmek için {link} bölümüne bakın."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "İlahi adı"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Özel renk"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Başa dön"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Mikrofon başlatılamadı. Lütfen tekrar deneyin."
 msgid "Add to playlist"
 msgstr "Listeye ekle"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Geçerli ilahiyi mevcut bir listeye ekleyin veya aynı anda yeni bir liste oluşturmak için yeni bir ad yazın. Aynı ilahi aynı listeye iki kez eklenemez."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Bölüm başlıklarını göster"
@@ -592,9 +874,21 @@ msgstr "Bölüm başlıklarını göster"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Liste veya çalma listesi satırı"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Arka plan"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Sunum yapma"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Arama satırından, çalma listesinden, ilahi sayfasından veya oynatıcı çubuğundan bir ilahi başlatın. Kalıcı çubuk en altta durur ve albüm kapağı, başlık, favori, çalma listesine ekleme, paylaşma, karıştırma, önceki, oynat/duraklat, sonraki, ilerleme kaydırma ve arabelleğe alma içerir. Bir şey çalana kadar gizli kalır."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "İlahiyi Düzelt"
 msgid "Update Song Languages"
 msgstr "İlahi Dillerini Güncelle"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "İlahiyi \"Akorlar\" veya \"Opensong\" olarak \"Kopyala\" düğmesiyle kopyalayın, uygulama arayüzü olmadan temiz siyah beyaz bir ilahi yazdırın ya da WhatsApp, e-posta, Facebook, VK, SMS, bağlantıyı kopyala veya cihaz paylaşım sayfasıyla bağlantı paylaşın. Bir ilahi listesinin tamamını yazdırmak için {link} bölümüne bakın."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Ana gezinme"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Oynatıcı modu ve çalma listeleri"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Arama metninde iki joker karakter çalışır. '*' hiç karakter içermeyen de dahil olmak üzere herhangi bir karakter dizisini, '.' tam olarak bir karakteri temsil eder. Silent Night'ı bulmak için 'sil*nt' veya 'silen.' deneyin. Noktalama işaretlerinin çoğu yok sayılır, '*' ve '.' ise joker karakter olarak korunur."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "listeyi aç"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Sonraki"
 msgid "Create"
 msgstr "Oluştur"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "ve"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Sözler ve Müzik"
@@ -642,6 +956,10 @@ msgstr "Sözler ve Müzik"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Aşağıdaki ilahiyi düzeltin veya kendi yazdığınızı ekleyin. Daha sonra 'İlahi Yükle' düğmesine basın. MP3'leriniz varsa, lütfen <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> adresine gönderin."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "İlahi sayfası sekmeleri ve {key_label} {and_label} {capo_label} denetimleri"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Ana sayfa"
@@ -649,6 +967,10 @@ msgstr "Ana sayfa"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Uygulama bilgileri"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Favoriler ve puanlar"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Duraklat"
 msgid "Back"
 msgstr "Geri"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Bu sürümde yeni"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Bu listeyi silmek istediğinizden emin misiniz?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Çevrimiçi: Tüm diller, her zaman en son ilahiler ve daha az depolama kullanır, ancak internet gerektirir ve daha yavaştır"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "İlahi gönderin veya düzeltin"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Düz bir sayı herhangi bir ilahi kitabındaki ilahi numarasını arar, örn. '123'. 'i1471' gibi bir kimlik o ilahiyi doğrudan açar. İlahi Numarasına göre sıralama, numaralı ilahileri ilahi kitabına göre gruplar."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Parça"
 msgid "Rename Playlist"
 msgstr "Liste İsmini Değiştir"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link} bölümünde arama kutusu yalnızca dil, etiket ve albüme göre filtreler. Yalnızca iyi veya profesyonel kaliteli MP3 kayıtları olan ilahiler listelenir ve etiket sayıları yalnızca bu ilahileri sayar. Dil ve etiket seçicileri aranabilir."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Sütun Sayısı"
@@ -711,6 +1053,14 @@ msgstr "Sütun Sayısı"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "İletişim"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Mobil alt çubuk"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "notalar"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Çevirmen"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Çalanı geri yükle"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "İlahi Kitabını Yazdır"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Pesleştir"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Popülerliğe, başlığa, puana, eklenme tarihine, güncellenme tarihine, ilahi numarasına veya yıla göre sıralayın. Dil, etiketler, ilahi kitapları, ton, kayıtlar, akorlar, notalar, orijinaller veya çevrimdışı favorilerle daraltın; Oynatıcı modu albümü de ekler. Etiket onay kutuları üç durumludur: dahil etmek için işaretli, hariç tutmak için çarpı, her ikisi için boş; ilahi sayıları gösterilir. Dil ve etiket seçicileri aranabilir. Arama kutusunun yanındaki ok düğmesi herhangi bir gelişmiş filtre seçildiğinde renklenir."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "içinde"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Veritabanı"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Ekranı gizle"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Akor diyagramları ve akor sayfası"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} sent"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Akorları temel biçimlerine indirgeyin, örn. E7/G, E olur."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Yeni Liste"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Önceki ölçü"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akor yazı boyutunu küçült"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "bir ilahi aç"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "İlahi listesinde ton, ölçü işareti ve tempoyu göster"
 msgid "Tuner"
 msgstr "Akort aleti"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Çevrimdışı kullanım için hangi ilahi dillerinin indirileceğini seçin. Tüm dilleri kullanmak için {link} düğmesini \"Çevrimiçi\"ye veya bu cihazdaki dil paketlerini kullanmak için \"Çevrimdışı\"ya getirin."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favori İlahiler: {fav_added} eklendi, {fav_skipped} atlandı"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "İlahi sayfası"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Ayarlar ve veriler"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Sözler gösterilsin mi?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Akor adları"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Albüm ara"
 msgid "App"
 msgstr "Uygulama"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Akorlar (tab)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Sunum cihazını seçin"
@@ -852,6 +1255,10 @@ msgstr "Sunum cihazını seçin"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Tüm listelerinizi, favorilerinizi ve ayarlarınızı başka bir cihazda içe aktarılabilen bir Worship Leader veri dosyası olarak indirin."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Bir listeyi açarak ilahilerini ve toplamını görün, yeniden sıralamak için satırları sürükleyin ve bir listeyi veya liste ilahisini silmek için sola kaydırın. Listeden bir listeyi yeniden adlandırın veya silin ve Oynatıcı modunda tüm çalma listesini oynatın veya karıştırın."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Çevirileri dahil et?"
 msgid "Welcome to Worship Leader"
 msgstr "Tapınma Önderi'ne hoş geldiniz!"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "İlahinin üzerindeki Görüntü Seçenekleri çekmecesini açarak söz görünürlüğünü, yan yana modunu, ilahi ve akor yazı boyutlarını, akorları açıp kapatmayı, akor rengini, akorları basitleştirmeyi, akor kutularını, gitar parmak pozisyonlarını, akor sayfasını, H notasyonunu, solfeji ve otomatik kaydırma hızını değiştirin. Değişiklikler çekmecenin arkasında bulanıklık olmadan hemen önizlenir ve Varsayılanlara sıfırla bunları geri yükler."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Yeni İlahi Gönder, düzenleyiciyi bulunduğunuz sayfanın üzerinde bir iletişim kutusu olarak açar; böylece aramanızı veya bir listedeki yerinizi kaybetmezsiniz. İlahiyi Düzelt, mevcut bir ilahi için aynı düzenleyiciyi açar. Her ikisi de \"Akorlar\", \"Opensong\" ve \"Elvanto\" biçimlerini kabul eder."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Akort aleti için mikrofon ve ses destekli bir tarayıcı gerekir."
@@ -884,6 +1299,14 @@ msgstr "Akort aleti için mikrofon ve ses destekli bir tarayıcı gerekir."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Düzenleyen"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Akor parmak pozisyonları sözlerdeki akorun yanında alternatif parmak pozisyonları ve sesle oynatma ile açılır. Ayrıca tüm akor parmak pozisyonlarını ilahinin üstünde gösterebilirsiniz; yan yana modunda bu sayfa ve akor denetimleri iki sütuna da yayılır."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Oynatmak veya duraklatmak için notalara dokunun. Başa dönmek, önceki ölçünün başına atlamak veya oynatıp duraklatmak için üzerindeki denetimleri kullanın. Baştan yeniden başlamak için notalara uzun basın (veya sağ tıklayın) ya da çift dokunun."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "İndir"
 msgid "Select Key"
 msgstr "Ton seçin"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "İlahi satırları"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "İlahi düzenleme"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Kıta"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Liste"
@@ -920,6 +1350,15 @@ msgstr "Akorlar dahil edilsin mi?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "İlahi Veritabanı"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Bir Kutsal Kitap referansını açtığınızda kullanılan Kutsal Kitap sürümü."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "İlahi listesi görünümü"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Albümleri dahil et"
 msgid "Song"
 msgstr "İlahi"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Otomatik kaydırma hızı"
@@ -950,6 +1389,10 @@ msgstr "Otomatik kaydırma hızı"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Liste oluştur ve İlahiyi ekle"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Bir liste açın ve canlı önizlemeli bir ilahi kitabı oluşturmak için İlahi Kitabını Yazdır'ı seçin. Kağıt boyutunu, yazı ve akor boyutlarını, sütunları, ilahi kitabı dilini ve yan yana çevirileri seçin, ardından akorları, kapak sayfasını, kapo ve tonu, çeviri kaynağı başlığını, kaynakları ve numaraları, çeviri kaynağı dizinini, ton dizinini, albümleri, Kutsal Kitap referanslarını, yazarları ve ilahi kimliklerini dahil edin veya çıkarın. Yazdırın, varsayılanlara sıfırlayın; ayarlar bu cihazda hatırlanır."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Nakarat öncesi"
 msgid "App mode"
 msgstr "Uygulama modu"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Ana ilahinin yanında ikinci bir çeviriyi eşit genişlikte iki sütun halinde gösterin. İkincil sütun yalnızca sözleri içerir; akorlar ve akor parmak pozisyonları yoktur."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Akort işlemine devam et"
@@ -993,6 +1440,10 @@ msgstr "Liste silinsin mi?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Veritabanı güncellemesi başarısız oldu. Lütfen internet bağlantınızı kontrol edin."
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Yazdıkça ara"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Bir Worship Leader veri dosyasını içe aktarın veya sürükleyip bırakın. Mevcut listeler ve favoriler korunur; aynı ID'ye sahip listeler, içe aktarılan kopya daha yeniyse güncellenir."
@@ -1003,6 +1454,10 @@ msgstr "Bir Worship Leader veri dosyasını içe aktarın veya sürükleyip bır
 msgid "Updating the database..."
 msgstr "Veritabanı güncelleniyor..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Bölümleri kıta için [V1], nakarat için [C1], köprü için [B1] ve ön nakarat için [P1] ile başlatın. Akorları, söz satırının üzerinde nokta (.) ile başlayan bir satıra, söz satırı ise boşlukla başlayacak şekilde yerleştirin. Alt çizgiler (_) ve fazladan boşluklar yok sayılır. Bir satırı // içine alarak iki kez tekrarlayın; /// üç kez tekrarlar, daha fazla eğik çizgi daha çok tekrarlar."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Diğer diller"
@@ -1012,6 +1467,10 @@ msgstr "Diğer diller"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Etiketler"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Tüm listeleri veya çalma listelerini, favorileri ve ayarları bir Worship Leader veri dosyası olarak dışa aktarın, ardından başka bir cihazda dosyayı içe aktarın ya da sürükleyip bırakın. Mevcut öğeler korunur ve içe aktarılan kopya daha yeniyse eşleşen listeler güncellenir."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Yazı boyutunu küçült"
 msgid "Instrumental Recordings"
 msgstr "Enstrümantal Kayıtlar"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Sözlerdeki bir akorun üzerine gelin veya dokunun; gitar diyagramını gösterin, alternatif parmak pozisyonları arasında geçiş yapın ve akoru çalın. Görüntü Seçenekleri'nden ilahinin üstünde tüm akor parmak pozisyonlarını gösterin; birden fazla parmak pozisyonu olan diyagramlar dokunulduğunda geçiş yapar."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Tek bir nota çalın"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Algılanan notayı, frekansı, sentleri, bir akort göstergesini ve tizleştir/pesleştir ipucunu gösterir. Kromatik, gitar, bas, ukulele veya keman seçin, seçilen enstrümanın beklenen tellerini görün ve A4 referans perdesini ayarlayın. Sayfa gizlendiğinde veya \"Akort aletini duraklat\" düğmesine bastığınızda mikrofon duraklar."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Liste İsmini Değiştir"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Oynatıcı ilahi sayfası, ilahinin MP3 kayıtlarını listeler. Birini o ilahi için favori kayıt olarak işaretleyin; ilahi başladığında varsayılan olur ve listeden yine başka bir kaydı oynatabilirsiniz."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Akor kutularını göster"
 msgid "Refresh Song"
 msgstr "İlahiyi Yenile"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Sunum seçenekleri"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Tapınma Önderi ile Oynatıcı arasında istediğiniz zaman geçiş yapın. Oynatıcı modu yalnızca iyi veya profesyonel kaliteli MP3 kayıtları olan ilahileri listeler ve araması dil, etiket ve albüme göre filtreler."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "İlahi ID'lerini dahil et"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Uygulama renk şemasını seçin. Yazdırma her zaman siyah beyaz kalır."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Bu ilahi zaten listede mevcuttur. İkinci bir defa eklenemez."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Listeler ve çalma listeleri"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Yazı boyutu"
 msgid "External window"
 msgstr "Harici pencere"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Bölümleri [Verse 1], [Chorus], [Bridge] veya [Prechorus] ile başlatın; diğer başlıklar kıta olarak işlenir. Akorlar hecenin hemen öncesinde köşeli parantez içinde satır içi olarak yazılır, örn. [G]Amazing grace. Alt çizgiler (_) ve fazladan boşluklar yok sayılır. Bir satırı // içine alarak iki kez tekrarlayın; /// üç kez tekrarlar, daha fazla eğik çizgi daha çok tekrarlar."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "İlahi Yükle"
@@ -1082,6 +1573,10 @@ msgstr "İlahi Yükle"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "İlahi veritabanlarını indirme veya kurma sırasında bir hata oluştu. Cihazınızın depolama alanı dolmuş veya internet bağlantınızda bir sorun olabilir. Lütfen kontrol edin ve tekrar deneyin."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "şunun için satır eylemlerini kullanın veya açın"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Kitapta henüz ilahi yok. Eklemek için lütfen listeden buraya bir ilah
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akorlar solfej (do re mi) olarak gösterilsin mi?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Kopyala, yazdır ve paylaş"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Tapınma Önderinden bir ilahi"
 msgid "No limit"
 msgstr "Sınır yok"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Yalnızca Tapınma Önderi modu"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Bir ilahinin notası olduğunda sözler ve akorlar ile {link} arasında geçiş yapın. Ton ve kapo denetimleri her iki görünümü canlı günceller, bir ilahi açıkken ekran uyanık kalır ve kapo ayarı listedeki ilahiyle birlikte kaydedilebilir."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Dışa ve içe aktarma"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Bir ilahi kitabı adı veya albüm başlığıyla eşleşen metin, ilahilerin üzerinde eşleşen ilahi kitaplarını ve albümleri de gösterir. Filtrelemek için bir ilahi kitabına veya ilahilerini göstermek için bir albüme tıklayın."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Akorlar Almanca/Rusça notasyonla (B yerine H) gösterilsin mi?"
 msgid "Display Chords?"
 msgstr "Akorlar gösterilsin mi?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Düzen"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Veritabanı, uygulamayı açtığınızda her 7 günde bir otomatik olarak güncellenir. Sonraki güncelleme yarın yapılacak"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Çevrimdışı modda veritabanı her 7 günde bir otomatik güncellenir ve Ayarlar bir sonraki güncellemenin ne zaman olduğunu gösterir. Manuel olarak yenilemek için \"İlahileri Güncelle\"yi kullanın; veritabanı türleri arasında geçiş yapmak ilerlemeyi gösterir ve başarısız olursa yeniden deneme seçeneği sunar."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Kayıtlar ve videolar"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Videolar"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "İlahi veritabanlarınız başarıyla indirildi ve kuruldu"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Bir ilahiden sun"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Albüm Seç"
 msgid "Delete Set?"
 msgstr "Liste silinsin mi?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "mobil alt çubuk"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "MP3 ve enstrümantal kayıtları oynatın, videoları mini oynatıcıda açın ve nota PDF'lerini indirin. Her ses oynatıcısında oynat/duraklat, bir ilerleme çubuğu ve süreler vardır. Sonunda bir paylaş düğmesi ve kayıt indirilebiliyorsa bir indir düğmesi (veya indirme sayfasına bağlantı düğmesi) bulunur; indirmesi olmayan ilahiler bunları gizler."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Uygulamayı Yeniden Yükle"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Eski"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Mikrofon izin mesajları"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Oynatıcı modu başladığında otomatik."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Listeleri ve Favori İlahileri İçe Aktar"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Oynatıcı modu"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "E-posta Adresiniz"
 msgid "Play"
 msgstr "Çal"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "sola veya sağa kaydır"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Oraya nasıl gidilir:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "İlahi listesi"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "seçilen Kutsal Kitap sürümü"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Kayıtlar ve favori kayıt"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Resim parlaklığı"
 msgid "My Favourite"
 msgstr "Favori İlahim"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Dahil et"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Ayarlar"
 msgid "No Lyrics"
 msgstr "İlahinin Sözleri yok"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Videolar sizi YouTube'a göndermek yerine uygulamanın içinde yüzen bir mini oynatıcıda açılır. Aktif temayı izler, ses oynatıcısını duraklatır ve özgün YouTube bağlantısını bir dokunuş uzakta tutar."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "Do"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Bu cihazda tam ekran sunum için \"Bu monitör\"ü, yansıtma ekranı varsa \"İkinci monitör veya kablosuz ekran\"ı ya da senkronize kaydırmalı ayrı biçimlendirilmiş bir pencere için \"Harici pencere\"yi seçin. Tek ekranlı sunumda büyük önceki, sonraki ve kapatma denetimleri vardır; çift ekran, sunucu denetimlerini bu cihazda tutar."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Bu ilahi zaten listede mevcuttur. İkinci bir defa eklenemez."
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Mikrofon başka bir uygulama tarafından kullanılıyor."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Uygulama modunu değiştir"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "İlahi sayfası sağ ayrıntı paneli"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Başlatma verileri alınırken bir hata oluştu. Lütfen internet bağla
 msgid "No song selected"
 msgstr "İlahi seçilmedi"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Mikrofonu dinler ve notayı, sentleri ve hareketli bir akort göstergesini gösterir. Kromatik, gitar, bas, ukulele veya keman seçin, A4 referans perdesini ayarlayın ve istediğiniz zaman mikrofonu duraklatın."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "İlahi Dillerini Seçin"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Yarım ton kaydırın"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Yardım bölümleri"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Kayıtlar"
@@ -1322,6 +1925,10 @@ msgstr "Kayıtlar"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "İlahi yazı boyutu"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "içindeki hız"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Uygulamayı İndir"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Akort aletini başlat"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "İlahi Görüntü Seçenekleri çekmecesi"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Her şeyi göster: gelişmiş arama, akorlar ve notalar"
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatik"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Oynatma ve kuyruk"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Sözler gösterilsin mi? (Telefonlarının aranabileceği ülkelerdeki k
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "{total} sonuçtan {first} ile {last} arasındakiler gösteriliyor"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "İlahi ayrıntılarındaki Kutsal Kitap referansları seçtiğiniz Kutsal Kitap sürümünde açılır. Sürümü Ayarlar altında seçin ve hatırlayın; sürümler dile göre gruplanır."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Kaynak"
@@ -1392,9 +2011,17 @@ msgstr "Kaynak"
 msgid "Chords"
 msgstr "Akorlar"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Listeleri ve çalma listelerini paylaş"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Bu ekran"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Arama"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "İlahiniz gönderilemedi - internete bağlı mısınız?"
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Yeni Güncellenmiş ilahiler"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Akort aleti, mikrofon izni beklediğini, iznin reddedildiğini, mikrofon bulunamadığını veya başka bir uygulamanın mikrofonu kullandığını açıkça belirtir."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Aşağıdaki örnek, her giriş biçimi için bir ilahinin ilk bölümlerini arayüz dilinizde gösterir."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Yıldız"
 msgid "Show more search options"
 msgstr "Daha fazla arama seçeneği göster"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "İlahi dilleri"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Koyu mod"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Otomatik kaydırma ve ekran uyanıklık kilidi"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Çevrimdışı ve çevrimiçi veritabanları"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "İlahi Tonları Dizini"
 msgid "Chord colour"
 msgstr "Akor rengi"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Akort aleti uygulaması"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Kutsal Kitap Referansı"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Canlı Listeyi Paylaş"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "başlık çubuğu"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Tüm listelerinizi, favorilerinizi ve ayarlarınızı başka bir cihazda
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Kapat"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "arama kutusu"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "ilahi sayfası"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Oynatıcı modu veritabanını, listeleri/çalma listelerini ve ayarları Tapınma Önderi moduyla paylaşır, ancak akorlar, yazdırma, düzenleme ve canlı liste paylaşımı gibi önderlik araçlarını çıkarır."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Bir Worship Leader veri dosyasını içe aktarın veya sürükleyip bır
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Paylaş"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Sunum sözlerinin arkasına, arka plan resmi üzerinde okunaklı kalmaları için gölge ekleyin."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Düzeltmeler, kayıtlar veya başka konularda uygulama iletişim adresine e-posta gönderin: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Enstrüman"
 msgid "Bible version"
 msgstr "Kutsal Kitap sürümü"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Bir liste, ilk ilahisinden itibaren sunum olarak başlatılabilir. Bir liste sunulurken ok tuşları önceki veya sonraki ilahiye geçer ve sunucu liste adını ve konumunu gösterir."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Menü"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Yan yana çeviriler"
 

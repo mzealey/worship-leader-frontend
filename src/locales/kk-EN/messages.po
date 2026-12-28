@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kk-EN\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Jınaqtar betinde jınaqtar quryńyz, ánderdi kez-kelgen Player án betinen nemese panelinen qosyńyz jáne barlyq tizimdi oınatyńyz nemese aralastyrýǵa jiberińiz. Jınaqtardyń atyn ózgertuge, óshiruge, retin ózgertuge jáne kóshirme retinde bólisuge bolady."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Gımnal"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Kóru parametrlerin jabý"
@@ -24,6 +32,10 @@ msgstr "Madaqtaý jetekshisi qosymshalarynyń jınaǵy"
 msgid "Tune up"
 msgstr "Dybysyn joǵarylatý"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Avtomattı jıljıtw ándi ekranda ózińiz tańdaǵan jıldamdyqpen tómendetip jıljıtady jáne ózińiz syrǵytsańyz toqtaydy. Qoldaıtyn qurylǵylarda án ashyq kezinde ekran da oıanýsyz qalady."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Faıl sátti júkteldi"
@@ -31,6 +43,10 @@ msgstr "Faıl sátti júkteldi"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Symsyz ekrandardy qaıta skanerleý"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Solfedjıo"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Notalar"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Silteme kóshirilmedi - kóshirý úshin qazir Ctrl+C basyńyz"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "ándi ashyp, basyńyz"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Kıeli kitap siltemelerin qosý"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Sózder, akkordtar jáne notalar"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Onlaın: barlyq tilder, Ǵalamtorǵa qosylý qajet jáne baıaý jumys isteıdi"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Format"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Án betindegi búıir tartmasy, artýnda tiri aldyn ala kórinisi bar jáne buldyratýsyz. Án jáne akkord áriptiń ólshemderin, akkord túsin, akkordtardy jeńildetýdi, akkord jaqtaýlaryn, qatar qatar aýdarmalardy, akkordtardyń barmaqpen basylýyn, barlyq akkordtar paraǵyn, H jazýyn, solfedjıony jáne avtomattı jıljıtw jıldamdyǵyn retteńiz nemese barlyǵyn ádepki mánlerge qaıtaryńyz."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Oflaın: Internet-siz jumys isteıdi jáne júktelgen til paketterimen jıldam. Múmkin bolǵan jerlerde ádepki."
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "jınaq beti"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmkin."
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Oflaın: oflaın qoldaný úshin til paketterin júkteńiz"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Derekqor jańartyldy"
 
@@ -98,6 +126,18 @@ msgstr "Atyn ózgertý"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Tańdaýly jazba"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Telefonda án betinde ońǵa nemese solǵa syrǵytyp, izdeý nátijelerindegi nemese jınaqtaǵy kelesi nemese aldyńǵy anǵa ótińiz. Tik syrǵytý betti áli de aınaldyrady."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Ánder arasynda syrǵytý"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Akkordtarmen jetekshilik etýden góri ánderdi oınatýǵa arnalǵan ekinshi qosymsha rejimi. Ol tek jaqsy nemese kásipty MP3 jazbalary bar ánderdi tizińdeıdi, kezege, aralastyrýǵa, oryn awystyrýǵa jáne bógeýge arnalǵan turaqty oınatqysh panelin qosady jáne ár án úshin súıikti jazbany belgileýge múmkindik beredi."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Ekrandy kórsetý"
 msgid "Translation of"
 msgstr "Ánniń aýdarmasy"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Izdeý súzgileri"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Import aıaqtaldy"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Ózgertkende barlyǵyna jańartylatyn tiri jınaqty bólisińiz nemese ózgermesten qalatyn kóshirmesin bólisińiz. Player jınaqtary kóshirme retinde bólisiledi. Bólisý ánder úshin qoldanylatyn sol bólisý terezesin qoldanady."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Avtorlyq quqyq"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Ár akkordtyń aınalasyna jaqtaý salyńyz."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Akkord jaqtaýlary"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Kórsetilimde akkordtardy kórsetý me, kórsetilim mátini men akkord tústerin ornatý, jarqylyq pen buldyratýsy bar fon swretin qosý, mátin kóleńkesi, joǵary nemese ortadaǵy mátin, taqyryptary bar bólek slaydtar jáne slaıttaǵy eń kóp joldar tuwraly tańdańyz jáne ózgertisterdi tikeleı aldyn ala kórińiz. Ádepki mánlerge qaıtarý basty kórinisti qalpyna keltiredi."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Taktilik ólshemi"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Akkordtardy sózderdiń ústindegi jolǵa qoıyńyz, olar ózgergen sózdiń ústine keńistikpen ornalasady. Bos joldar bólimderdi bóledi; taqyrymtıń qaıyrma bolýy úshin blokty eki bos orynmen shegindirińiz. Tıre (-) jáne asty sızyq (_) keńistikti tuzetýge toltýrady jáne eseptilmeydi. Joldy // ishinde qamtyńyz — ol eki ret qaıtalanady; /// úsh ret qaıtalaıdy, al qosymsha qııq tilder kóbirek qaıtalaıdy."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Sózder"
 msgid "Retry"
 msgstr "Qaıta synap kórińiz"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Án kirgizý formatttary"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "YouTube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(Túpnusqa)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Án jınaǵyn jasaushy"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "kez-kelgen án joly"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "sol"
 msgid "Name"
 msgstr "Ataýy"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Player rejimin qaıta ashqanda sońǵy jınaq pen oınatý orny qalpyna keltiriledi, jalǵastyrýǵa daıyn."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Durys kúide"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Derekqor jańartymdary"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "ádepki mánler"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Tonaldyq"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańartylady. Kelesi jańartym búgin bolady."
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Kórsetilimde akkordtardy kórsetý me, kórsetilim mátini men akkord tústerin ornatý, jarqylyq pen buldyratýsy bar fon swretin qosý, mátin kóleńkesi, joǵary nemese ortadaǵy mátin, taqyryptary bar bólek slaydtar jáne slaıttaǵy eń kóp joldar tuwraly tańdańyz jáne ózgertisterdi tikeleı aldyn ala kórińiz. Jınaq beti búkil jınaqty kórsetilim retinde bastaı alady nemese sáıkes emes aınǵyshty terezenin aınalymdy syrǵytýymen ashady."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Akkord sxemalary jáne barlyq akkordtar paraǵy"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Kórsetilim parametrleri jáne jınaqty kórsetý"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Án jınaqtaryn tańdaý"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Ándi kez-kelgen joldan ashyńyz, tańdaýlylarǵa qosyńyz, jınaqqa qosyńyz nemese bólisińiz. Ándi uzaq basyp (nemese oń túımesin basyp) jınaqqa tikeleı qosyńyz. Player rejiminde ár jolda oınatý túımesi de bar. Joldyń sońyndaǵy belgiler \"Tek tańdaýlylar\", \"Aýdarma emes\", \"Akkordtar\", \"Án jazbalary\" jáne \"Notalar\" degen mánin bildiredi."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Swretti buldyrratý"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Bólisý úshin tásilin tańdańyz"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "format túımeleri"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Árip ólshemin úlkeıtu"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Izdeý"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Telefondar tekserilýi múmkin jerlerde sózderdi qorǵanys ekranynyń artýna jasyryńyz."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Mikrofon ruqsaty kútilude..."
 msgid "Zoom in"
 msgstr "Jaqyndatý"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Nemis jáne orys akkord belgileýi úshin B ornyna H qoldanyńyz nemese árippin ornyna do re mi akkord attaryn qoldanyńyz."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Eshteńe tabylmady"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip jiberildi"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Án jınaqtary men albom sáıkesikteri"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Án málimetteri, aýdarmalar jáne kıeli jazba"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Mikrofon kúıge keltirgishi"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Ánderdi jınaqtarǵa qosý"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Án kirgizý formaty"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "sı"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "nemese"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Basyp shyǵarý"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Bir ekrandy kórsetilimdi bastaı alady nemese sózderdi ekinshi monitorǵa nemese symsyz ekranǵa jibere alady. F11 kórsetilimdi auystyrýǵa, Esc shygýǵa arnalǵan, kórsetkish tebelikter shýmaqtar nemese jınaq ánderi arasynda júredi, al brasyp jatqanda kórsetýshi basqarýları osy qurylǵyda qalady. Parametrler úshin {link} qarańyz."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Mátin túsi"
 msgid "Could not load image"
 msgstr "Swret jüktelw mümkin bolmadı"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Kómek"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Jınaqqa qosý"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Notalar"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Jınaqqa qosý"
 msgid "Reset to defaults"
 msgstr "Ádepki mánlerge qaıtarý"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Kórsetilimde bir ýaqytta bir shýmaqty nemese bólimdi kórsetińiz, slaıdtar arasynda aýysý úshin kórsetkish tebelikterdi qoldanyńyz."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Player izdeýi"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Madaqtaýdy tyńdap, sózderin kórińiz"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Kıeli jazba siltemeleri jáne Injil nusqalary"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Qosymshanyń tili"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Óshirý"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Qosymsha ishindegi YouTube mini oınatqyshy"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "https://worshipleaderapp.com saytynan basyp shyǵarý"
 msgid "All Languages"
 msgstr "Barlyq tilder"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Bir ekran jáne eki ekran"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Barlyq tilder"
 msgid "Cancel"
 msgstr "Bas tartý"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Jınaqty aşyńyz"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Izdeý izdeý órisinen bastalady. Jai mátin, aınǵysh belgilerdi, án nómirin nemese dál án ID-sin kirgizińiz."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "re"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Eń tanymal"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Ótken (aldaǵy)"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Ándi tańdaýly dép belgilep, oǵan 1-den 5 juldyzǵa deıin qoıyńyz. Tańdaýlylardy oflaın derekqorda súzuge bolady, al Player rejimi belgili bir jazbany da tańdaýly etuge múmkindik beredi."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Barlyq {count} aýdarmany kórsetý"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Mátindi tazalaý"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "búıir paneli"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Sózderdi kórsetý"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Indeks"
 msgid "Simplify chords"
 msgstr "Akkordtardy jeńildetý"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Ándi ózińiz tańdaǵan jıldamdyqpen ekrandy tómendetip jıljıtady jáne ózińiz syrǵytsańyz toqtaydy. Ony tonaldyq pen kapo basqarýlarynyń janindaǵy «Avtomattı jıljıtw» túımesimen bastańyz nemese toqtatyńyz."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "... menyusynyń astynda"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Negizgi ánniń janyna ekinshi aýdarmany eki teń eni baǵanda kórsetińiz. Ekinshi baǵan tek sózderden turady, akkordtarsyz jáne akkordtardyń barmaqpen basylýynsyz. Basqa aýdarmany ashylý tiziminen tańdańyz nemese ánderdi auystyryńyz."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "qaıta skanerleý"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H belgileýi"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Sózder men akkordtar"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "ruqsat xabary"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "Player rejiminde"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Bas"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Suryptaý"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Oń panelde ataýy, basqa ataulary, túpnusqa jáne qatysty aýdarmalar, derekkózdi án jınaǵy men nómiri, avtorlar, mýzyka jáne kıeli jazba eskertpeleri, jyly, tili, tegter, albomdar, baǵalar jáne jazbalar kórsetiledi. Kıeli jazba siltemeleri {link} ishinde ashylady; derekke, avtorǵa, tegge nemese albomǵa basqanda izdeý tizimi súziledi."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Ár án tizimi jolynda tonaldyqty, taktilik ólshemdi jáne tempti kórsetińiz."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Taqyryp"
 msgid "Song Languages"
 msgstr "Ánderdiń tilderi"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Aınǵysh belgiler"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Án jınaǵyndaǵy mátin úshin qoldanylatyn til"
 msgid "Playlists"
 msgstr "Jınaqtar"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Ústel kompıýter taqshasy"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Alystatý"
@@ -490,9 +732,17 @@ msgstr "Alystatý"
 msgid "View Options"
 msgstr "Kóru parametrleri"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Sózderdegi ár akkordtyń janyna gitara akkordynyń sxemasyn kórsetińiz, basqa barmaqpen basylý nusqalary men dynystyq oınatýymen birge."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip jiberildi"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Jınaqtardy basqarý"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Derekterdi eksporttaý múmkin bolmady"
 msgid "Enable More Languages"
 msgstr "Kóbіrek tilderdi qosý"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Án nómileri jáne ID-leri"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Etalondyq dybys biiktigi"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Ataýdyń bóligin, sóz frazasyn, avtordy nemese basqa án málimetterin jazý. Sáıkesik úlken-kişi áripterdi, diakritikalyq belgilerdi jáne tınıs belgilerin eskerpeıdi, al bos oryn sózderdi fraza retinde birlestiredi; mysaly 'hes' \"He's\" sózderin, al 'amazing grace' frazany tabady. Til súzgisi bolmasa, júktelgen barlyq án tilderinen izdeıdi."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Basyp shyǵarý"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Jergilikli qosymsha qoljetimdi"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "izdeý súzgileri"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Solǵa syrǵytý"
 msgid "Add Song to Playlist"
 msgstr "Ándi jınaqqa qosý"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Jınaq kórsetilimi"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Kórsetilimnen shyǵý"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Oflaın rejimi internet baılanysynsyz jumys isteıdi jáne júktelgen til paketterimen jıldam. Onlaın rejiminde ánderdiń eń sońǵy nusqasy árqashan bar jáne az oryn qajet. Qosymsha múmkin bolǵan jerlerde ádepki bolyp oflaın rejimdi tańdaıdy. Júktelgen paketterdi ózgertý úshin {link} qarańyz."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Ánniń ataýy"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Jeke tús"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Basyna qaıtarý"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Mikrofondy iske qosý múmkin bolmady. Qaıtalap kórińiz."
 msgid "Add to playlist"
 msgstr "Jınaqqa qosý"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Aǵymdaǵy ándi bar jınaqqa qosyńyz nemese sol kezde jasaw úshin jańa at jazý. Bir ándi bir jınaqqa eki ret qosý múmkin emes."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Bólim taqyryptaryn kórsetý"
@@ -592,9 +874,21 @@ msgstr "Bólim taqyryptaryn kórsetý"
 msgid "Mi"
 msgstr "mı"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Jınaq joly"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Fon"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Kórsetip jatyr"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Ándi izdeý jolynan, jınaqtan, án betinen nemese oınatqysh panelinen bastańyz. Turaqty panel tómende ornalasady jáne onda albom mýzykasy, ataýy, tańdaýly, jınaqqa qosý, bólisý, aralastyrý, aldyńǵy, oınatý/kidirtý, kelesi, ikilgen jerge ótý jáne bógeý bar. Onysha birdeńe oınap jatpasa, ol jasyrylyp turady."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Ánniń qateligin túzeý"
 msgid "Update Song Languages"
 msgstr "Ánderdiń tilin jańartý"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Ándi \"Akkordtar\" nemese \"Opensong\" retinde \"Copy\" túımesi arqyly kóshirińiz, qosymshanyń qabyǵynsyz taza aq-tústi án basyp shyǵaryńyz nemese WhatsApp, elektrondyq poşta, Facebook, VK, SMS, siltemeni kóshirý arqyly nemese qurylǵynyń bólisý terezesi arqyly silteme bólisińiz. Búkil án jınaǵyn basyp shyǵarý úshin {link} qarańyz."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Negizgi navigatsııa"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Player rejimi jáne jınaqtar"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Izdeý mátininde eki aınǵysh belgi jumys isteıdi. '*' kez-kelgen belgiler tizbegisin, onyń ishinde bos tizbekti de, al '.' dál bir belgini bildiredi. Silent Night ándi tabý úshin 'sil*nt' nemese 'silen.' synap kórińiz. Kópshilik tınıs belgileri eskerilmeydi, al '*' men '.' aınǵysh belgiler retinde saqtalady."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "jınaqty aşyńyz"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Kelesi"
 msgid "Create"
 msgstr "Qurý"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "jáne"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Sózi men áni"
@@ -642,6 +956,10 @@ msgstr "Sózi men áni"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ótinish, tómendegi ándi túzetińiz nemese ózińiz jazǵan ándi qosyp, «Júkteý» tetigin basyńyz. Eger sizde MP3 faıldar bolsa, olardy <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> poshtasyna jiberińiz."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Án betiniń taqshalary jáne {key_label} {and_label} {capo_label} basqarýlary"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Basty bet"
@@ -649,6 +967,10 @@ msgstr "Basty bet"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Qosymsha turaly málimet"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Tańdaýlylar jáne baǵalar"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Kidirtý"
 msgid "Back"
 msgstr "Artqa (keri)"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Osy nusqadaǵy jańalyqtar"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Siz osy jınaqty óshirip tastaǵyńyz keledi me?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Onlaın: Barlyq tilder, árqashan eń sońǵy ánder jáne az oryn qajet, biraq internet qajet jáne baıyraq."
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Ándi jiberý nemese túzetý"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Jai nómiri kez-kelgen án jınaǵyndaǵy án nómirin izdeıdi, mysaly '123'. 'i1471' sııaqty ID sol ándi tikeleı ashady. Án nómiri boıynsha suryptaý nómirli ánderdi án jınaqtary boıynsha toptastyrady."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Trek"
 msgid "Rename Playlist"
 msgstr "Jınaqtyń atyn ózgertý"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link} ishinde izdeý órisi tek til, tegter jáne albom boıynsha súziledi. Tek jaqsy nemese kásipty MP3 jazbalary bar ánder tizimge kiredi jáne teg sanary tek sol ánderdi sanaıdy. Til jáne teg tańdaǵyshtary izdeuge bolady."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Baǵandar"
@@ -711,6 +1053,14 @@ msgstr "Baǵandar"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Baılanys"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Mobil tómengi panel"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "notalar"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Aýdarmashy"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Oınap jatqandy qalpyna keltirý"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Án jınaǵyn basyp shyǵarý"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Dybysyn tómendetý"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Tanymaldyq, ataý, baǵa, qosýlǵan kúni, jańartylǵan kúni, án nómiri nemese jyly boıynsha suryptańyz. Til, tegter, án jınaqtary, tonaldyq, jazbalar, akkordtar, notalar, túpnusqalar nemese oflaın tańdaýlylary boıynsha aıryńyz; Player rejimine albom qosylady. Teg qaltashalary úsh kúıli bolady: qosý úshin belgileńiz, shyǵaryp tastaw úshin krest qoıyńyz, ekinsisin de qosý úshin bos qaldyryńyz, án sanarymen birge kórsetiledi. Til jáne teg tańdaǵyshtary izdeuge bolady. Izdeý órisiniń janindaǵy kórsetkish túımesi kez-kelgen keńeıtilgen súzgi tańdalǵanda túsinedi."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "ishinde"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Derekqor"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Ekrandy jasyru"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Akkord sxemalary jáne akkord paraǵy"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} sent"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Akkordtardy negizgi pishimine jeńildetińiz, mysaly E7/G E bolyp ózgeredi."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Jańa jınaq"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Aldyńǵy takt"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Akkord áriptiń ólshemin kishireıtu"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "ándi aşyńyz"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Ánder tiziminde tonaldyq, taktilik ólshem jáne tempti kórsetý"
 msgid "Tuner"
 msgstr "Kúıge keltirgish"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Oflaın rejimde qoldaný úshin qandai án tilderin júktep alýdy tańdańyz. Barlyq tilder úshin {link} parametrin \"Onlaın\"ǵa, al osy qurylǵydaǵy til paketterin qoldaný úshin \"Oflaın\"ǵa auystyryńyz."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Tańdaýlylar: {fav_added} qosyldy, {fav_skipped} ótkizilip jiberildi"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Án beti"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Baptaýlar jáne derekter"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Sózderdi kórsetý me?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Akkord attary"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Albomdardy izdeý"
 msgid "App"
 msgstr "Qosymsha"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Akkordtar (tab)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Kórsetilim quralyn tańdańyz"
@@ -852,6 +1255,10 @@ msgstr "Kórsetilim quralyn tańdańyz"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Barlyq jınaqtaryńyzdy, tańdaýlylaryńyzdy jáne baptaýlaryńyzdy basqa qurylǵyda importtaýǵa bolatyn Worship Leader derek faıly retinde júktep alyńyz."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Jınaqty ashyp, onyń ánderi men jalpy sanyn kórińiz, retin ózgertý úshin joldardy sürleńiz, al jınaqty nemese jınaq ándin óshirý úshin solǵa syrǵytyńyz. Jınaqtyń atyn ózgertý nemese óshirý tizim arqyly isteiledi, al Player rejiminde búkil jınaqty oınatyńyz nemese aralastyrýǵa jiberińiz."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Án aýdarmalaryn qosý kerek pe?"
 msgid "Welcome to Worship Leader"
 msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz!"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Sózder kóriniwin, qatar qatar rejimin, án jáne akkord áriptiń ólshemin, akkordtar qosý/óshirýin, akkord túsin, akkordtardy jeńildetýdi, akkord jaqtaýlaryn, gitara barmaqpen basylýyn, akkord paraǵyn, H belgileýin, solfedjıony jáne avtomattı jıljıtw jıldamdyǵyn ózgertý úshin án ústinde Kóru parametrleri tartmasyn ashyńyz. Ózgertister tartmanyń artýnda buldyratýssyz tikeleı aldyn ala kórsetiledi, al Ádepki mánlerge qaıtarý olardy qalpyna keltiredi."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "«Jańa ándi jiberý» redaktordy aǵymdaǵy bettiń ústinde dıalog penen ashady, sondyqtan izdeýińizdi nemese jınaqtaǵy ornyńyzdy joǵaltpaısyz. «Ánniń qateligin túzeý» bar án úshin sol redaktordy ashady. Ekewi de \"Akkordtar\", \"Opensong\" jáne \"Elvanto\" formatttaryn qabyldaıdy."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Kúıge keltirgishke mikrofon men dybysty qoldaıtyn braýzer qajet."
@@ -884,6 +1299,14 @@ msgstr "Kúıge keltirgishke mikrofon men dybysty qoldaıtyn braýzer qajet."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranjırlegen"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Akkordtardyń barmaqpen basylýy sózderdegi akkordtyń janında basqa barmaqpen basylý nusqalary men dynystyq oınatýymen ashylady. Sonday-aq barlyq akkordtardyń barmaqpen basylýyn ánniń joǵary bóliginde kórsetuge bolady; qatar qatar rejiminde sol paraq pen akkord basqarýlary eki baǵandy da qamtyıdy."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Notalarǵa basyp oınatýǵa nemese kidirtýge bolady. Onyń ústindegi basqarýlar arqyly basyna qaıtýǵa, aldyńǵy takttiń basyna ótuge nemese oınatýǵa/kidirtýge bolady. Notalarǵa uzaq basyńyz (nemese oń túımesin basyńyz) nemese oǵan eki ret basyńyz — ol basynan qaıta bastaıdy."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Júkteý"
 msgid "Select Key"
 msgstr "Tonaldyqty tańdaý"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Án joldary"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Ánderdi óńdeý"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Shýmaq"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Jınaq"
@@ -920,6 +1350,15 @@ msgstr "Akkordtardy qosý"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Án derekqory"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Kıeli jazba siltemesin ashqanda qoldanylatyn Injil nusqasy."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Ánder tizimin kórsetý"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Albomdardy qosý"
 msgid "Song"
 msgstr "Án"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Avtomattı jıljıtw jıldamdağı"
@@ -950,6 +1389,10 @@ msgstr "Avtomattı jıljıtw jıldamdağı"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Jınaq quryp, ándi qosý"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Jınaqty ashyp, «Án jınaǵyn basyp shyǵarý» túımesin tańdańyz — tiri aldyn ala kórinispen án jınaǵy qurylady. Qaǵaz ólshemin, árip pen akkord ólshemin, baǵandardy, án jınaǵynyń tilin jáne qatar qatar aýdarmalardy tańdańyz, sosyn akkordtardy, basty betti, kapo men tonaldyqty, aýdarma derekkóziniń ataýyn, derekkózder men nómilerdi, aýdarma derekkózi indeksin, tonaldyq indeksin, albomdardı, kıeli jazba siltemelerin, avtorlardy jáne án ID-lerin qosyńyz nemese almashtyryńyz. Basyp shyǵaryńyz, ádepki mánlerge qaıtaryńyz, al baptaýlar osy qurylǵyda saqtalady."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Qaıyrma aldy"
 msgid "App mode"
 msgstr "Qosymsha rejimi"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Negizgi ánniń janyna ekinshi aýdarmany eki teń endi baǵanda kórsetińiz. Ekinshi baǵan tek sózderden turady, akkordtarsyz jáne akkordtardyń barmaqpen basylýynsyz."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Kúıge keltirgishti jalǵastyrý"
@@ -993,6 +1440,10 @@ msgstr "Jınaqty óshirip tastaý ma?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Derekqordy jańartý múmkin emes, ǵalamtorǵa qosylýyn tekserińiz."
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Jazǵan saıyn izdeý"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Worship Leader derek faılyn importtańyz nemese sürlep tastańyz. Bar jınaqtar men tańdaýlylar saqtalady; ID-leri birdeı jınaqtar importtalǵan kóshirme jańaraq bolsa jańartylady."
@@ -1003,6 +1454,10 @@ msgstr "Worship Leader derek faılyn importtańyz nemese sürlep tastańyz. Bar 
 msgid "Updating the database..."
 msgstr "Derekqor jańartyluda..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Bólimderdi [V1] shýmaq, [C1] qaıyrma, [B1] kópir jáne [P1] qaıyrma aldy úshin qoldanyńyz. Akkordtardy sóz jolynyń ústinde noqatpen (.) bastalatyn jolǵa qoıyńyz, al sóz joly bos orynmen bastalady. Asty sızyqtar (_) jáne artyqsha bos oryndar eskerilmeydi. Joldy // ishinde qamtyńyz — ol eki ret qaıtalanady; /// úsh ret qaıtalaıdy, al qosymsha qııq tilder kóbirek qaıtalaıdy."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Basqa tilder"
@@ -1012,6 +1467,10 @@ msgstr "Basqa tilder"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Tegter"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Barlyq jınaqtardy nemese playlistterdi, tańdaýlylardy jáne baptaýlardy Worship Leader derek faıly retinde eksporttańyz, sosyn faıldy basqa qurylǵyǵa importtańyz nemese sürlep tastańyz. Bar elementter saqtalady, al sáıkes jınaqtar importtalǵan kóshirme jańaraq bolsa jańartylady."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Árip ólshemin kishireıtu"
 msgid "Instrumental Recordings"
 msgstr "Instrýmentaldy jazbalar"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Sózderdegi akkordqa tıgizip nemese basyp, onyń gitara sxemasyn kórsetińiz, basqa barmaqpen basylý nusqalary arasyn ainaldyryńyz jáne akkordty oınatyńyz. Barlyq akkordtardyń barmaqpen basylýyn ánniń joǵary bóliginde Kóru parametrlerinen kórsetińiz; birden kóp barmaqpen basylýy bar sxemalar basqanda kezekpen ainalady."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Bir nota oınatyńyz"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Anyqtalǵan notany, jıylyǵy, sentterdi, kúıge keltirý ólshegin jáne joǵarylatyp/tómendetip kúıge keltirý degen boljamdy kórsetedi. Hromattıq, gitara, bas, ukulele nemese skripkany tańdańyz, tańdaǵan aspabyńyz úshin kútilgen ishekterdi kórińiz jáne A4 etalondyq dybys biiktigin retteńiz. Bet jasyrylǵanda nemese «Kúıge keltirgishti kidirtý» túımesin basqanda mikrofon toqtaydy."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Jınaqtyń atyn ózgertý"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Player án beti ánderdiń MP3 jazbalaryn tizedi. Birewin sol án úshin tańdaýly jazba retinde belgileńiz; ol án bastalǵanda ádepki bolady, al tizimnen kez-kelgen basqa jazbany da oınatýyńyzǵa bolady."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Akkord jaqtaýlaryn kórsetý"
 msgid "Refresh Song"
 msgstr "Ándi jańartý"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Kórsetilim parametrleri"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Worship Leader men Player arasynda kez-kelgen ýaqytta auysa bolady. Player rejimi tek jaqsy nemese kásipty MP3 jazbalary bar ánderdi tizedi, al onyń izdeýi til, tegter jáne albom boıynsha súziledi."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Án ID-lerin qosý"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Qosymshanyń tústik sxemasyn tańdańyz. Basyp shyǵarǵanda árqashan aq fonda qara bolyp qalady."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Bul án osy jınaqta bar. Ándi ekinshi ret qosý múmkin emes."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Jınaqtar"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Shrıft ólshemi"
 msgid "External window"
 msgstr "Syrtqy tereze"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Bólimderdi [Verse 1], [Chorus], [Bridge] nemese [Prechorus] úshin bastanyz; basqa taqyryptar shýmaqtar retinde eseptiledi. Akkordtar buynnan aldyn tikeleı sharshy ishinde jazyldy, mysaly [G]Amazing grace. Asty sızyqtar (_) jáne artyqsha bos oryndar eskerilmeydi. Joldy // ishinde qamtyńyz — ol eki ret qaıtalanady; /// úsh ret qaıtalaıdy, al qosymsha qııq tilder kóbirek qaıtalaıdy."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Ándi júktep salý"
@@ -1082,6 +1573,10 @@ msgstr "Ándi júktep salý"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Ánder derekqoryn júkteý nemese ornatý kezinde qatelik boldy. Qurylǵyńyzda bos oryn jetpeýi nemese internet baılanysynda másele boluy múmkin. Tekserip, qaıta áreket jasap kórińiz."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "jol áreketterin qoldanyńyz nemese ashý"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Án-jınaqta eshqandaı án joq. Án qosý úshin, tizimnen ándi osy a�
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Kóshirý, basyp shyǵarý jáne bólisý"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Madaqtaý jetekshisi qosymshasynyń áni"
 msgid "No limit"
 msgstr "Shektewsiz"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Tek Worship Leader rejiminde"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Án partiturasy bar bolǵanda sózder men akkordtar arasynda jáne {link} arasynda auystyryńyz. Tonaldyq pen kapo basqarýlary eki kórinisti de tikeleı jańartady, án ashyq kezinde ekran oıanýsyz qalady, al kapo parametrin jınaqtaǵy ánmen birge saqtaýǵa bolady."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Eksport jáne import"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Án jınaǵynyń ataýyna nemese albom ataýyna sáıkes kelétin mátin ánderdiń ústinde sáıkes án jınaqtary men albomdardı da kórsetedi. Súzgilew úshin án jınaǵyna basyńyz nemese albomnyń ánderin kórý úshin albomǵa basyńyz."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Akkordtar némis/orys jazýynda (B ornyna H)?"
 msgid "Display Chords?"
 msgstr "Akkordtardy kórsetý me?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Ornalasýy"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Derekqor qosymshany ashqanyńyzda ár 7 kúnde avtomatty túrde jańartylady. Kelesi jańartym erten bolady."
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Oflaın rejiminde derekqor ár 7 kúnde avtomatty túrde jańartylady, al Baptaýlar kelesi jańartym qashan bolatynyn kórsetedi. Derekqordy qolda jańartý úshin «Ánderdi jańartý» túımesin qoldanyńyz; derekqor túrlerin auystyrǵanda progress kórsetiledi jáne sátsiz bolsa qaıta synap kórý optsııasy beriledi."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Jazbalar jáne bıdeler"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Beıne jazba"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Ánderdiń derekqory sátti júkteldi jáne ornatyldy"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Ánnen kórsetilim bastaý"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Albomdy tańdaý"
 msgid "Delete Set?"
 msgstr "Jınaqty óshirip tastaý ma?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "mobil tómengi panel"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "MP3 jáne instrýmentaldy jazbalardy oınatyńyz, bıdelerdi mini oınatqyshta ashyńyz jáne notalar PDF-terin júktep alyńyz. Ár dybystyq oınatqyshta oınatý/kidirtý, ikilgen oryn jolaǵy jáne ýaqyt kórsetkishteri bar. Sońynda bólisý túımesi bar jáne jazba júktep alýǵa qoljetimdi bolsa, júktep alý túımesi (nemese júktep alý betine silteme túımesi) bar; júktep alýy joq ánder olardy jasyrady."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Qosymshany qaıta júkteý"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Mura"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Mikrofon ruqsat xabarlary"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Player rejimi bastalǵanda avtomatty."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Jınaqtar men tańdaýlylardy importtaý"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Player rejimi"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Sizdiń elektrondyq poştańyz"
 msgid "Play"
 msgstr "Oınatý"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "solǵa nemese ońǵa syrǵytyńyz"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempi"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Ony qalaı tabýǵa bolady:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Ánderdiń tizimi"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "tańdaǵan Injil nusqasy"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Jazbalar jáne tańdaýly jazba"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Swret jarqtyǵy"
 msgid "My Favourite"
 msgstr "Meniń tańdaýlym"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Qosý"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Baptaýlar"
 msgid "No Lyrics"
 msgstr "Sózderi joq"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Bıdeler qosymsha ishindegi qalqyp turatyn mini oınatqyshta ashylady, YouTube-qa shyǵaryp jibermeıdi. Ol belsendi taqyripti qoldanady, dybystyq oınatqyshty kidiredi jáne tupnusqaly YouTube siltemesin bir basym aralyqta saqtaıdy."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "do"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Osy qurylǵyda búkil ekrandy kórsetilim úshin «Osy monitor» túımesin, kasting ekrany bolǵanda «Ekinshi monitor nemese symsyz ekran» túımesin, nemese aınalymdy syrǵytýymen bólek stildegi tereze úshin «Syrtqy tereze» túımesin tańdańyz. Bir ekrandy kórsetilimde úlken aldyńǵy, kelesi jáne jabý basqarýlary bar; eki ekranda kórsetýshi basqarýlary osy qurylǵyda qalady."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Bul án osy jınaqta bar. Ándi ekinshi ret qosý múmkin emes."
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Mikrofondy basqa qosymsha paıdalanyp tur."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Qosymsha rejimin auystyryńyz"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Án betiniń oń jaq málimet paneli"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Inıtsıalızatsııa derekterin alýda qatelik boldy. Ótinish, Ǵalamt
 msgid "No song selected"
 msgstr "Án tańdalmaǵan"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Mikrofondy tyńdaıdy jáne notany, sentterdi jáne qozǵalatyn kúıge keltirý ólshegin kórsetedi. Hromattıq, gitara, bas, ukulele nemese skripkany tańdańyz, A4 etalondyq dybys biiktigin retteńiz jáne mikrofondy kez-kelgen ýaqytta kidire alasyz."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Ánderdiń tilderin tańdaý"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Jarty tonǵa ózgertý"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Kómek bólimderi"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Jazbalar"
@@ -1322,6 +1925,10 @@ msgstr "Jazbalar"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Áriptiń ólshemi"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "jıldamdyq"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Qosymshany júkteý"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Kúıge keltirgishti bastaý"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Ánniń Kóru parametrleri tartmasy"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Barlyǵyn kórsetý: keńeıtilgen izdeý, akkordtar jáne notalar"
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Hromatikalyq"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Oınatý jáne kezek"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Sózderdi kórsetý me? (telefondardy tekserip qaraýy múmkin elderdegi
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Nátıjeler: {first}–{last}, barlyǵy {total}"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "Án málimetterindegi kıeli jazba siltemeleri siz tańdaǵan Injil nusqasynda ashylady. Nusqany Baptaýlar bóliminen tańdańyz jáne estep qalyńyz, nusqalar tili boıynsha toptastyrylǵan."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Derekkóz"
@@ -1392,9 +2011,17 @@ msgstr "Derekkóz"
 msgid "Chords"
 msgstr "Akkordtar"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Jınaqtardy bólisý"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Osy monıtor"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Izdeý"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Ándi júkteý múmkin emes. Jelige qosylýyńyzdy tekserińiz."
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Eń sońǵy jańartylǵandar"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Kúıge keltirgish mikrofon ruqsaty kútilip jatqanyn, ruqsattyń berilmegenin, mikrofonnyń tabylmaǵanyn nemese basqa qosymshanyń mikrofondy qoldanyp jatqanyn anyq kórsetedi."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Tómendegi mysal ár kirgizý formaty úshin ánderdiń alǵashqy bólimderin sizdiń interfeıs tilińizde kórsetedi."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Juldyzdar"
 msgid "Show more search options"
 msgstr "Kóbirek izdeý optsııalaryn kórsetý"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Án tilderi"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Qarańǵy rejim"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Avtomattı jıljıtw jáne ekrannyń oıanýsyz qalýy"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Oflaın jáne onlaın derekqorlar"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Ánderdiń tonaldyqtarynyń indeksi"
 msgid "Chord colour"
 msgstr "Akkordtardyń túsi"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Kúıge keltirgish qosymshasy"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Kıeli kitapqa silteme"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Tikeleı jınaqty bólisý"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "ataý jolaǵy"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Barlyq jınaqtaryńyzdy, tańdaýlylaryńyzdy jáne baptaýlaryńyzdy ba
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Jabý"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "izdeý órisi"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "án beti"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Player rejimi derekqordy, jınaqtar/playlistterdi jáne baptaýlardy Worship Leader rejimimen bólisedi, biraq akkordtar, basyp shyǵarý, óńdeý jáne tiri jınaqty bólisý sııaqty jetekshilik quraldaryn alyp tastaıdy."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Worship Leader derek faılyn importtańyz nemese sürlep tastańyz. Bar 
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Bólisý"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Kórsetilimdegi sózderdiń artýna kóleńke qosyńyz, olar fon swretiniń ústinde oqylymdy bolýy úshin."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Túzetýler, jazbalar nemese basqa da nárseler tuwraly qosymshanyń baılanys mekenjaıyna elektrondyq xat jiberińiz: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Aspap"
 msgid "Bible version"
 msgstr "Kieli kitap nusqasy"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Jınaq ózi onyń birinshi áninen bastap kórsetilim retinde iske qosylady. Jınaqty kórsetip jatqanda kórsetkish tebelikter aldyńǵy nemese kelesi anǵa ótedi, al kórsetýshi jınaqtyń ataýy men ornyn kórsetedi."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "lıa"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Mázir"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Qatar ornalasqan aýdarmalar"
 

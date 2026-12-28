@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: cs\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Vytvářejte seznamy skladeb na stránce Seznamy skladeb, přidávejte písně z libovolné stránky písně nebo lišty v režimu Přehrávač a přehrávejte či přehrávejte celý seznam náhodně. Seznamy skladeb lze přejmenovat, smazat, změnit jejich pořadí a sdílet jako kopie."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Kancionál"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Zavřít možnosti zobrazení"
@@ -24,6 +32,10 @@ msgstr "Sestava z aplikace Worship Leader"
 msgid "Tune up"
 msgstr "Zvýšit tón"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Automatické rolování posouvá píseň po obrazovce rychlostí, kterou zvolíte, a zastaví se, když sami posunete. Na podporovaných zařízeních také obrazovka zůstane zapnutá, dokud je píseň otevřená."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Soubor byl úspěšně stažen."
@@ -31,6 +43,10 @@ msgstr "Soubor byl úspěšně stažen."
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Znovu vyhledat bezdrátové obrazovky"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Solmizace"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Notový zápis"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Odkaz se nepodařilo zkopírovat – stiskněte nyní Ctrl+C pro jeho zkopírování"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "otevřete píseň a stiskněte"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Zahrnout odkazy na biblické texty"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Texty, akordy a notový zápis"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Online: Všechny jazyky, ale vyžaduje internetové připojení a je pomalejší"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Formát:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Boční panel na stránce písně s živým náhledem za ním a bez rozmazání. Upravte velikosti písma textu a akordů, barvu akordů, zjednodušení akordů, rámečky akordů, překlady vedle sebe, prstoklady akordů, tabulku všech akordů, označení H, solmizaci a rychlost automatického rolování, nebo vše obnovte na výchozí hodnoty."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Offline: Funguje bez internetu a se staženými jazykovými balíčky je rychlejší. Výchozí hodnota všude, kde je to možné"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "stránce sestavy"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Nepodařilo se změnit jazyk – možná nejste připojeni k internetu?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Offline: Stáhněte si jazykové balíčky pro offline použití"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Databáze aktualizována"
 
@@ -98,6 +126,18 @@ msgstr "Přejmenovat"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Oblíbená nahrávka"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Přejetím doleva nebo doprava na stránce písně na telefonu přejdete na další nebo předchozí píseň ve výsledcích hledání nebo v sestavě. Svislé přejetí stále posouvá stránku."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Přejetí mezi písněmi"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Druhý režim aplikace pro hraní písní místo vedení s akordy. Zobrazuje pouze písně s kvalitními nebo profesionálními MP3 nahrávkami, přidává stálou lištu přehrávače s frontou, náhodným přehráváním, posouváním a ukládáním do mezipaměti a umožňuje označit oblíbenou nahrávku pro každou píseň."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Obnovit obrazovku"
 msgid "Translation of"
 msgstr "Překlad písně"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Filtry hledání"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Import dokončen"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Sdílejte živou sestavu, která se všem aktualizuje, když ji změníte, nebo sdílejte kopii, která zůstane neměnná. Seznamy skladeb v Přehrávači se sdílejí jako kopie. Sdílení používá stejnou nabídku sdílení jako u písní."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Autorská práva"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Nakreslit rámeček kolem každého akordu."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Rámečky akordů"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Zvolte, zda prezentace zobrazuje akordy, nastavte text a barvy akordů, přidejte obrázek pozadí s jasem a rozmazáním, stín textu, text nahoru nebo doprostřed, samostatné snímky částí s nadpisy a maximální počet řádků na snímek a sledujte změny živě. Obnovení výchozích hodnot vrátí původní vzhled."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Taktové označení"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Umístěte akordy na řádek nad text, rozmístěné nad slovem, kde se mění. Prázdné řádky oddělují části; odsazením bloku o dvě mezery z něj uděláte refrén. Pomlčky (-) a podtržítka (_) vyplňují místo pro zarovnání a ignorují se. Obalte řádek // pro dvojité opakování; /// ho zopakuje třikrát a více lomítek opakuje vícekrát."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Slova"
 msgid "Retry"
 msgstr "Zkusit znovu"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Formáty vstupu písní"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "YouTube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(původní tónina)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Tvůrce zpěvníku"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "libovolný řádek písně"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Název"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Při opětovném otevření režimu Přehrávač obnoví poslední seznam skladeb a pozici přehrávání, připraven pokračovat."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "V ladu"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Aktualizace databáze"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "výchozí hodnoty v"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Tónina"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 7 dní. Další aktualizace má být dnes"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Zvolte, zda prezentace zobrazuje akordy, nastavte text a barvy akordů, přidejte obrázek pozadí s jasem a rozmazáním, stín textu, text nahoru nebo doprostřed, samostatné snímky částí s nadpisy a maximální počet řádků na snímek a sledujte změny živě. Stránka sestavy může spustit celou sestavu jako prezentaci nebo otevřít vnější okno prezentujícího se synchronizovaným rolováním."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Akordové diagramy a tabulka všech akordů"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Možnosti prezentace a prezentování sestavy"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Vyberte zpěvníky"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Otevřete píseň z libovolného řádku, přidejte ji do oblíbených, přidejte ji do sestavy nebo seznamu skladeb, nebo ji sdílejte. Dlouhým stisknutím písně (nebo kliknutím pravým tlačítkem) ji přidáte přímo do sestavy. V režimu Přehrávač má každý řádek také tlačítko přehrávání. Symboly na konci řádku zobrazují \"Pouze oblíbené\", \"Není překlad\", \"Akordy\", \"Nahrávky písně\" a \"Notový zápis\"."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Rozmazání obrázku"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Jak chcete toto sdílet?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "tlačítka formátů"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Zvětšit velikost písma"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Hledat"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Skrýt texty za bezpečnostní obrazovkou pro místa, kde mohou být telefony kontrolovány."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Čekání na povolení mikrofonu..."
 msgid "Zoom in"
 msgstr "Přiblížit"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Použijte H místo B pro německé a ruské označení akordů, nebo použijte názvy akordů do re mi místo písmen."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Nebyly nalezeny žádné výsledky"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Sestavy: {added} přidáno, {updated} aktualizováno, {skipped} přeskočeno"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Shody zpěvníků a alb"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Podrobnosti písně, překlady a Písmo"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Ladička s mikrofonem"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Přidávání písní do sestav nebo seznamů skladeb"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Formát vstupu písně"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Si"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "nebo"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Tisknout"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Spusťte prezentaci na jedné obrazovce nebo odešlete texty na druhý monitor či bezdrátovou obrazovku. F11 přepíná prezentaci, Esc ji ukončí, šipky se pohybují mezi slokami nebo písněmi sestavy a ovládání prezentujícího zůstává na tomto zařízení při přenosu. Možnosti najdete v {link}."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Barva textu"
 msgid "Could not load image"
 msgstr "Obrázek se nepodařilo načíst"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Nápověda"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Přidat do sestavy"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Notový zápis"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Přidat do sestavy"
 msgid "Reset to defaults"
 msgstr "Obnovit výchozí nastavení"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "V prezentaci zobrazovat vždy jednu sloku nebo část a pomocí šipek přecházet mezi snímky."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Hledání v Přehrávači"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Jen si poslechněte chvály a podívejte se na text"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Odkazy na Písmo a verze Bible"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Jazyk aplikace"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Smazat"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Vestavěný mini přehrávač YouTube"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "Vytištěno z https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Všechny jazyky"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Jedna obrazovka a dvě obrazovky"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Všechny jazyky"
 msgid "Cancel"
 msgstr "Zrušit"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Otevřít sestavu"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Hledání začíná v poli hledání. Zadejte běžný text, zástupné znaky, číslo písně nebo přesné ID písně."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Re"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Nejpopulárnější"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Předchozí"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Označte píseň jako oblíbenou a dejte jí 1 až 5 hvězdiček. Oblíbené lze filtrovat v offline databázi a režim Přehrávač také umožňuje označit konkrétní nahrávku jako oblíbenou."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Zobrazit všechny překlady ({count})"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Vymazat text"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "boční panel"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Zobrazit texty"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Rejstřík"
 msgid "Simplify chords"
 msgstr "Zjednodušit akordy"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Posouvá píseň po obrazovce rychlostí, kterou zvolíte, a zastaví se, když sami posunete. Spusťte nebo zastavte jej tlačítkem \"Automatické rolování\" vedle ovládání tóniny a kapodastru."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "v nabídce ..."
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Zobrazit druhý překlad vedle hlavní písně ve dvou stejně širokých sloupcích. Druhý sloupec obsahuje pouze text bez akordů a prstokladů. Vyberte jiný překlad z rozevíracího seznamu nebo přepněte písně."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "znovu vyhledejte v"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "Označení H"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Texty a akordy"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "zprávu o oprávnění"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "v režimu Přehrávač"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Baskytara"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Seřadit"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Pravý panel zobrazuje název, alternativní názvy, původní a související překlady, zdrojový zpěvník a číslo, autory, hudbu a poznámky k Písmu, rok, jazyk, štítky, alba, hodnocení a nahrávky. Odkazy na Písmo se otevřou v {link}; klepnutím na zdroj, autora, štítek nebo album vyfiltrujete seznam písní."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Zobrazit tóninu, takt a tempo v každém řádku seznamu písní."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Téma"
 msgid "Song Languages"
 msgstr "Jazyky písní"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Zástupné znaky"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Jazyk textu ve zpěvníku"
 msgid "Playlists"
 msgstr "Seznamy skladeb"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Záhlaví na počítači"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Oddálit"
@@ -490,9 +732,17 @@ msgstr "Oddálit"
 msgid "View Options"
 msgstr "Možnosti zobrazení"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Zobrazit kytarový diagram akordu vedle každého akordu v textu, s alternativními prstoklady a přehráváním zvuku."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Seznamy skladeb: {added} přidáno, {updated} aktualizováno, {skipped} přeskočeno"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Správa sestav a seznamů skladeb"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Data se nepodařilo exportovat"
 msgid "Enable More Languages"
 msgstr "Povolit další jazyky"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Čísla a ID písní"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Referenční tón"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Zadejte část názvu, úryvek textu, autora nebo jiná metadata písně. Shody ignorují velikost písmen, diakritiku a interpunkci a mezera drží slova pohromadě jako frázi; např. 'hes' najde \"He's\" a 'amazing grace' najde frázi. Bez jazykového filtru prohledá všechny načtené jazyky písní."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Tisk"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "K dispozici je nativní aplikace"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "filtry hledání"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Posunout doleva"
 msgid "Add Song to Playlist"
 msgstr "Přidat píseň do seznamu skladeb"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Prezentace sestavy"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Ukončit prezentaci"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Offline funguje bez připojení k internetu a je rychlejší. Online má vždy nejnovější verzi písní a vyžaduje méně úložiště. Aplikace standardně používá offline, kde je to možné. Změnu stažených balíčků najdete v {link}."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Název písně"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Vlastní barva"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Zpět na začátek"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Mikrofon se nepodařilo spustit. Zkuste to prosím znovu."
 msgid "Add to playlist"
 msgstr "Přidat do seznamu skladeb"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Přidejte aktuální píseň do existující sestavy nebo seznamu skladeb, nebo napište nový název a vytvořte jej zároveň. Stejnou píseň nelze do stejné sestavy přidat dvakrát."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Zobrazit nadpisy částí"
@@ -592,9 +874,21 @@ msgstr "Zobrazit nadpisy částí"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Řádek sestavy nebo seznamu skladeb"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Pozadí"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Prezentování"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Spusťte píseň z řádku hledání, seznamu skladeb, stránky písně nebo lišty přehrávače. Stálá lišta je dole a obsahuje obal alba, název, oblíbené, přidat do seznamu skladeb, sdílet, náhodné přehrávání, předchozí, přehrát/pozastavit, další, posouvání průběhu a ukládání do mezipaměti. Zůstává skrytá, dokud se něco nepřehrává."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Opravit píseň"
 msgid "Update Song Languages"
 msgstr "Aktualizovat jazyky písní"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Zkopírujte píseň jako \"Akordy\" nebo \"Opensong\" tlačítkem \"Kopírovat\", vytiskněte čistou černo-bílou píseň bez rozhraní aplikace nebo sdílejte odkaz přes WhatsApp, e-mail, Facebook, VK, SMS, kopírování odkazu nebo nabídku sdílení zařízení. Pro tisk celé sestavy písní viz {link}."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Hlavní navigace"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Režim Přehrávač a seznamy skladeb"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "V textu hledání fungují dva zástupné znaky. '*' zastupuje libovolnou posloupnost znaků, včetně žádné, a '.' zastupuje přesně jeden znak. Zkuste 'sil*nt' nebo 'silen.' pro nalezení Silent Night. Většina interpunkce se ignoruje, zatímco '*' a '.' zůstávají zástupnými znaky."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "otevřete sestavu"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Další"
 msgid "Create"
 msgstr "Vytvořit"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "a"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Slova a hudba"
@@ -642,6 +956,10 @@ msgstr "Slova a hudba"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Prosím, opravte píseň níže, nebo přidejte píseň, kterou jste sami napsali, a poté klikněte na tlačítko „Odeslat píseň“. Pokud máte MP3, pošlete je prosím e-mailem na <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Karty stránky písně a ovládání {key_label} {and_label} {capo_label}"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Domů"
@@ -649,6 +967,10 @@ msgstr "Domů"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informace o aplikaci"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Oblíbené a hodnocení"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Pozastavit"
 msgid "Back"
 msgstr "Zpět"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Novinky v této verzi"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Opravdu chcete smazat tento seznam skladeb?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Online: Všechny jazyky, vždy nejnovější písně a nižší nároky na úložiště, ale vyžaduje internet a je pomalejší"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Odeslání nebo oprava písně"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Samotné číslo hledá číslo písně v libovolném zpěvníku, např. '123'. ID jako 'i1471' otevře tuto píseň přímo. Řazení podle čísla písně seskupuje očíslované písně podle zpěvníku."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Skladba"
 msgid "Rename Playlist"
 msgstr "Přejmenovat seznam skladeb"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "V {link} pole hledání filtruje pouze podle jazyka, štítků a alba. Zobrazují se pouze písně s kvalitními nebo profesionálními MP3 nahrávkami a počty štítků počítají pouze tyto písně. Výběry jazyka a štítků jsou prohledávatelné."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Sloupce"
@@ -711,6 +1053,14 @@ msgstr "Sloupce"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Kontaktovat"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Mobilní spodní lišta"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "notový zápis"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Překladatel"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Obnovit, co se přehrávalo"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Tisknout zpěvník"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Snížit tón"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Řaďte podle popularity, názvu, hodnocení, data přidání, data aktualizace, čísla písně nebo roku. Zúžte podle jazyka, štítků, zpěvníků, tóniny, nahrávek, akordů, notového zápisu, originálů nebo offline oblíbených; režim Přehrávač přidává album. Zaškrtávací pole štítků mají tři stavy: zaškrtnutí zahrne, křížek vyloučí, prázdné povolí obojí, s uvedenými počty písní. Výběry jazyka a štítků jsou prohledávatelné. Tlačítko se šipkou vedle pole hledání se obarví, když je vybrán nějaký pokročilý filtr."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "v"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Databáze"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Ztmavit obrazovku"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Akordové diagramy a tabulka akordů"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "Odchylka v centech: {cents_text}"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Zjednodušit akordy na jejich základní tvar, např. E7/G se stane E."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Nový seznam skladeb"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Předchozí takt"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Zmenšit velikost písma akordů"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "otevřete píseň"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Zobrazovat tóninu, taktové označení a tempo v seznamu písní"
 msgid "Tuner"
 msgstr "Ladička"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Vyberte, které jazyky písní stáhnout pro offline použití. Přepněte {link} na \"Online\" pro použití všech jazyků nebo \"Offline\" pro použití jazykových balíčků na tomto zařízení."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Oblíbené: {fav_added} přidáno, {fav_skipped} přeskočeno"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Stránka písně"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Nastavení a data"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Zobrazit texty?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Názvy akordů"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Hledat alba"
 msgid "App"
 msgstr "Aplikace"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Akordy (karta)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Vyberte zařízení pro prezentaci"
@@ -852,6 +1255,10 @@ msgstr "Vyberte zařízení pro prezentaci"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Stáhněte všechny své seznamy skladeb, oblíbené a nastavení jako datový soubor Worship Leader, který lze importovat na jiném zařízení."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Otevřete sestavu a uvidíte její písně a celkový počet, přetáhněte řádky pro změnu pořadí a přejeďte doleva po sestavě nebo písni sestavy pro její smazání. Přejmenujte nebo smažte sestavu ze seznamu a v režimu Přehrávač přehrajte celý seznam skladeb nebo jej přehrajte náhodně."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Přidat překlady písní?"
 msgid "Welcome to Worship Leader"
 msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader)"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Otevřete panel Možnosti zobrazení nad písní a změňte viditelnost textu, režim vedle sebe, velikosti písma textu a akordů, zapnutí/vypnutí akordů, barvu akordů, zjednodušení akordů, rámečky akordů, kytarové prstoklady, tabulku akordů, označení H, solmizaci a rychlost automatického rolování. Změny se zobrazují okamžitě bez rozmazání za panelem a Obnovit výchozí nastavení je vrátí."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Odeslat novou píseň otevře editor jako dialog nad stránkou, na které se právě nacházíte, takže nepřijdete o hledání ani pozici v sestavě. Opravit píseň otevře stejný editor pro existující píseň. Oba podporují formáty \"Akordy\", \"Opensong\" a \"Elvanto\"."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Ladička vyžaduje prohlížeč s podporou mikrofonu a zvuku."
@@ -884,6 +1299,14 @@ msgstr "Ladička vyžaduje prohlížeč s podporou mikrofonu a zvuku."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Aranžoval"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Prstoklady akordů se otevřou vedle akordu v textu s alternativními prstoklady a přehráváním zvuku. Můžete také zobrazit všechny prstoklady akordů nahoře v písni; v režimu vedle sebe tato tabulka a ovládání akordů pokrývají oba sloupce."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Klepnutím na notový zápis spustíte nebo pozastavíte přehrávání. Pomocí ovládání nad ním se vrátíte na začátek, přeskočíte na začátek předchozího taktu nebo spustíte a pozastavíte přehrávání. Dlouhým stisknutím notového zápisu (nebo kliknutím pravým tlačítkem) či dvojitým klepnutím spustíte znovu od začátku."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Stáhnout"
 msgid "Select Key"
 msgstr "Výběr tóniny"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Řádky písní"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Úprava písní"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Sloka"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Sestava"
@@ -920,6 +1350,15 @@ msgstr "Zahrnout akordy?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Databáze písní"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Verze Bible použitá při otevření odkazu na Písmo."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Zobrazení seznamu písní"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Zahrnout alba"
 msgid "Song"
 msgstr "Píseň"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Rychlost automatického rolování"
@@ -950,6 +1389,10 @@ msgstr "Rychlost automatického rolování"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Vytvořit seznam skladeb a přidat píseň"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Otevřete sestavu a zvolte Tisknout zpěvník pro vytvoření zpěvníku s živým náhledem. Zvolte velikost papíru, velikosti písma a akordů, sloupce, jazyk zpěvníku a překlady vedle sebe, poté zahrňte nebo vynechejte akordy, titulní stranu, kapodastr a tóninu, název zdrojového překladu, zdroje a čísla, rejstřík zdrojového překladu, rejstřík tónin, alba, odkazy na Písmo, autory a ID písní. Tiskněte, obnovte výchozí nastavení a nastavení se zapamatují na tomto zařízení."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Předrefrén"
 msgid "App mode"
 msgstr "Režim aplikace"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Zobrazit druhý překlad vedle hlavní písně ve dvou stejně širokých sloupcích. Druhý sloupec obsahuje pouze text bez akordů a prstokladů."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Obnovit ladičku"
@@ -993,6 +1440,10 @@ msgstr "Smazat seznam skladeb?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Aktualizace databáze se nezdařila, zkontrolujte prosím internetové připojení"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Hledání při psaní"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Importujte datový soubor Worship Leader nebo ho přetáhněte. Stávající seznamy skladeb a oblíbené zůstanou zachovány; seznamy skladeb se stejným ID se aktualizují, pokud je importovaná kopie novější."
@@ -1003,6 +1454,10 @@ msgstr "Importujte datový soubor Worship Leader nebo ho přetáhněte. Stávaj�
 msgid "Updating the database..."
 msgstr "Aktualizace databáze..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Začínejte části pomocí [V1] pro sloku, [C1] pro refrén, [B1] pro bridge a [P1] pro předrefrén. Umístěte akordy na řádek začínající . nad řádkem textu, který začíná mezerou. Podtržítka (_) a nadbytečné mezery se ignorují. Obalte řádek // pro dvojité opakování; /// ho zopakuje třikrát a více lomítek opakuje vícekrát."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Další jazyky"
@@ -1012,6 +1467,10 @@ msgstr "Další jazyky"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Štítky"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Exportujte všechny sestavy nebo seznamy skladeb, oblíbené a nastavení jako datový soubor Worship Leader, poté soubor importujte nebo přetáhněte na jiné zařízení. Existující položky se zachovají a odpovídající sestavy se aktualizují, když je importovaná kopie novější."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Zmenšit velikost písma"
 msgid "Instrumental Recordings"
 msgstr "Instrumentální nahrávky"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Přejeďte kurzorem nebo klepněte na akord v textu pro zobrazení jeho kytarového diagramu, procházení alternativních prstokladů a přehrání akordu. Zobrazit všechny prstoklady akordů nahoře v písni najdete v Možnostech zobrazení; diagramy s více prstoklady se při klepnutí střídají."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Zahrajte jednu notu"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Zobrazuje rozpoznaný tón, frekvenci, centy, měřák ladění a nápovědu k zvýšení nebo snížení tónu. Zvolte chromatickou, kytarovou, basovou, ukulele nebo houslovou ladičku, zobrazte očekávané struny pro zvolený nástroj a upravte referenční tón A4. Mikrofon se pozastaví, když je stránka skrytá nebo stisknete \"Pozastavit ladičku\"."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Přejmenovat sestavu"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Stránka písně v Přehrávači uvádí MP3 nahrávky písně. Označte jednu jako oblíbenou nahrávku této písně; stane se výchozí při spuštění písně a stále můžete přehrát jakoukoli jinou nahrávku ze seznamu."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Zobrazit rámečky akordů"
 msgid "Refresh Song"
 msgstr "Obnovit píseň"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Možnosti prezentace"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Kdykoli přepínejte mezi režimy Worship Leader a Přehrávač. Režim Přehrávač uvádí pouze písně s kvalitními nebo profesionálními MP3 nahrávkami a jeho hledání filtruje podle jazyka, štítků a alba."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Zahrnout ID písní"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Zvolte barevné schéma aplikace. Tisk zůstává vždy černý na bílém."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Tato píseň už je v tomto seznamu skladeb. Nelze ji přidat podruhé."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Sestavy a seznamy skladeb"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Velikost písma"
 msgid "External window"
 msgstr "Externí okno"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Začínejte části pomocí [Verse 1], [Chorus], [Bridge] nebo [Prechorus]; ostatní nadpisy se považují za sloky. Akordy jdou vložené v hranatých závorkách těsně před slabiku, např. [G]Amazing grace. Podtržítka (_) a nadbytečné mezery se ignorují. Obalte řádek // pro dvojité opakování; /// ho zopakuje třikrát a více lomítek opakuje vícekrát."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Odeslat píseň"
@@ -1082,6 +1573,10 @@ msgstr "Odeslat píseň"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Při stahování nebo instalaci databází písní došlo k chybě. Buď se ve vašem zařízení nedostává místa, nebo máte problém s připojením k internetu. Zkontrolujte to prosím a zkuste to znovu."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "použijte akce řádku nebo otevřete pro"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "V knize momentálně nejsou žádné písně. Chcete-li přidat píseň,
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akordy v solmizačních slabikách (do re mi)?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Kopírování, tisk a sdílení"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Píseň z aplikace Worship Leader"
 msgid "No limit"
 msgstr "Bez limitu"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Pouze v režimu Worship Leader"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Přepínejte mezi texty s akordy a {link}, když má píseň notový zápis. Ovládání tóniny a kapodastru aktualizuje oba pohledy živě, obrazovka zůstává zapnutá, dokud je píseň otevřená, a nastavení kapodastru lze uložit s písní v sestavě."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Export a import"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Text, který odpovídá názvu zpěvníku nebo názvu alba, zobrazí nad písněmi také odpovídající zpěvníky a alba. Klepnutím na zpěvník filtrujete podle něj, klepnutím na album zobrazíte jeho písně."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Akordy v německém/ruském zápisu (H místo B)?"
 msgid "Display Chords?"
 msgstr "Zobrazit akordy?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Rozvržení"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Databáze se při otevření aplikace automaticky aktualizuje každých 7 dní. Další aktualizace má být zítra"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "V offline režimu se databáze aktualizuje automaticky každých 7 dní a Nastavení zobrazuje, kdy je naplánována další aktualizace. Použijte \"Aktualizovat písně\" pro ruční obnovení; přepínání typů databáze zobrazuje průběh a možnost opakování, pokud selže."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Nahrávky a videa"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Videa"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Vaše databáze písní byly úspěšně staženy a nainstalovány."
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Prezentovat z písně"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Vybrat album"
 msgid "Delete Set?"
 msgstr "Smazat sestavu?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "mobilní spodní lišta"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "Přehrávejte MP3 a instrumentální nahrávky, otevírejte videa v mini přehrávači a stahujte PDF notových zápisů. Každý přehrávač zvuku má přehrát/pozastavit, posuvník a časy. Na konci má tlačítko sdílení a, pokud je nahrávka dostupná ke stažení, tlačítko stahování (nebo tlačítko odkazu na stránku stahování); písně bez stahování je skrývají."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Znovu načíst aplikaci"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Původní"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Zprávy o oprávnění k mikrofonu"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Automaticky při spuštění režimu Přehrávač."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Importovat seznamy skladeb a oblíbené"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Režim Přehrávač"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Vaše e-mailová adresa"
 msgid "Play"
 msgstr "Přehrát"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "přejeďte doleva nebo doprava"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Jak se tam dostat:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Seznam písní"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "zvolené verzi Bible"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Nahrávky a oblíbená nahrávka"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Jas obrázku"
 msgid "My Favourite"
 msgstr "Moje oblíbené"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Zahrnout"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Nastavení"
 msgid "No Lyrics"
 msgstr "Žádný text"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Videa se otevřou v plovoucím mini přehrávači uvnitř aplikace, místo aby vás odeslala na YouTube. Řídí se aktivním tématem, pozastaví přehrávač zvuku a původní odkaz na YouTube je vzdálený jedno klepnutí."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "Do"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Zvolte \"Tento monitor\" pro prezentaci na celou obrazovku na tomto zařízení, \"Druhý monitor nebo bezdrátová obrazovka\", když je dostupné zrcadlené zobrazení, nebo \"Vnější okno\" pro samostatné stylované okno se synchronizovaným rolováním. Prezentace na jedné obrazovce má velká tlačítka předchozí, další a zavřít; na dvou obrazovkách zůstává ovládání prezentujícího na tomto zařízení."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Tato píseň je už v této sestavě. Nelze ji přidat podruhé."
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Mikrofon již používá jiná aplikace."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Přepnutí režimu aplikace"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Pravý panel podrobností na stránce písně"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Chyba při načítání inicializačních dat. Zapněte prosím připoje
 msgid "No song selected"
 msgstr "Není vybrána žádná píseň"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Poslouchá mikrofon a zobrazuje tón, centy a pohyblivý měřák ladění. Zvolte chromatickou, kytarovou, basovou, ukulele nebo houslovou ladičku, upravte referenční tón A4 a kdykoli pozastavte mikrofon."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Vyberte jazyky písní"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Transponovat o půltóny"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Sekce nápovědy"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Nahrávky"
@@ -1322,6 +1925,10 @@ msgstr "Nahrávky"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Velikost písma písní"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "rychlost v"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Stáhnout aplikaci"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Spustit ladičku"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Panel Možnosti zobrazení písně"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Zobrazit vše: pokročilé hledání, akordy a notový zápis"
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Chromatická"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Přehrávání a fronta"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Zobrazit texty? (bezpečnostní opatření pro lidi ze zemí, kde mohou 
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Zobrazení výsledků {first} až {last} z {total}"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "Odkazy na Písmo v podrobnostech písně se otevřou ve zvolené verzi Bible. Verzi vyberte a zapamatujte si ji v Nastavení, verze jsou seskupeny podle jazyka."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Zdroj"
@@ -1392,9 +2011,17 @@ msgstr "Zdroj"
 msgid "Chords"
 msgstr "Akordy"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Sdílení sestav a seznamů skladeb"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Tento monitor"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Hledání"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Nepodařilo se odeslat vaši píseň – jste připojeni k internetu?"
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Nedávno upravené"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Ladička jasně uvádí, zda čeká na oprávnění k mikrofonu, oprávnění bylo zamítnuto, mikrofon nebyl nalezen nebo mikrofon právě používá jiná aplikace."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Níže uvedený příklad ukazuje první části písně ve vašem jazyce rozhraní pro každý vstupní formát."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Hvězdy"
 msgid "Show more search options"
 msgstr "Zobrazit více možností vyhledávání"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Jazyky písní"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Tmavý režim"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Automatické rolování a probuzení obrazovky"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Offline a online databáze"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Rejstřík tónin písní"
 msgid "Chord colour"
 msgstr "Barva akordů"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Aplikace ladičky"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Odkaz na biblický text"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Sdílet živou sestavu"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "záhlaví"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Stáhněte všechny své sestavy, oblíbené a nastavení jako datový s
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Zavřít"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "pole hledání"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "stránka písně"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Režim Přehrávač sdílí databázi, sestavy/seznamy skladeb a nastavení s režimem Worship Leader, ale vynechává nástroje pro vedení, jako jsou akordy, tisk, úpravy a sdílení živých sestav."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Importujte datový soubor Worship Leader nebo ho přetáhněte. Stávaj�
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Sdílet"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Přidat stín za texty prezentace, aby zůstaly čitelné na obrázku pozadí."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Napište e-mail na kontaktní adresu aplikace ohledně oprav, nahrávek nebo čehokoli jiného: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Nástroj"
 msgid "Bible version"
 msgstr "Verze Bible"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Sestavu lze spustit jako prezentaci od její první písně. Během prezentování sestavy šipky přejdou na předchozí nebo další píseň a prezentující zobrazuje název sestavy a pozici."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Nabídka"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Překlady vedle sebe"
 

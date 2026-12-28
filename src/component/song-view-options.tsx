@@ -84,7 +84,7 @@ export function SongViewOptionsContent() {
                     <ViewOptionSwitch
                         setting="sidebyside"
                         label={t`Side-by-side translations`}
-                        help="Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+                        help={t`Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings.`}
                     />
 
                     <div className="view-options-field" data-help-target="setting-song-font-size">
@@ -151,7 +151,7 @@ export function SongViewOptionsContent() {
                             <ViewOptionSwitch
                                 setting="show-fingering"
                                 label={t`Show chord fingering for guitar?`}
-                                help="Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+                                help={t`Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback.`}
                             />
                             <ViewOptionSwitch setting="show-chord-sheet" label={t`Show all chord fingerings at the top?`} />
                             <ViewOptionSwitch setting="use-h-notation" label={t`Chords in German/Russian notation (H instead of B)?`} />

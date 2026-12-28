@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kmr\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Ji rûpela Lîsteyên Lêdanê lîsteyên lêdanê biafirîne, ji her rûpela lavijan a Lêder an bara wê lavij lê zêde bike, û tevahiya lîsteyê bilîze an tevlihev bilîze. Lîsteyên lêdanê dikarin bên ji nû ve binavkirin, jêbirin, ji nû ve rêzkirin û wekî kopiyan bên parvekirin."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Hîmnar"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Vebijarkên dîmendê bigire"
@@ -24,6 +32,10 @@ msgstr "Komek ji Rêvebera Perestinê"
 msgid "Tune up"
 msgstr "Deng bilind bike"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Scrolling bixweber lavijê bi leza ku tu hilbijêrî ber bi jêr ve di ekranê de dimeşîne û heke tu bi xwe bigerî radiweste. Li amûrên piştgirîkirî ekran jî dema lavij vekirî be hişyar dimîne."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Dosye bi serkeftî hate daxistin"
@@ -31,6 +43,10 @@ msgstr "Dosye bi serkeftî hate daxistin"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Ji nû ve li ekranên bêtêl bigere"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Solfêj"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Pela Mûzîkê"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Girêdan nayê kopî kirin - niha Ctrl+C bitepisîne ji bo ku were kopîkirin"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "lavijekê veke û bitepisîne"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Referansên Kitêba Pîroz Zêde Bike"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Peyv, kord û pela mûzîkê"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Serhêl: Hemû ziman, lê peywendiya înternetê hewce dike û hêdîtir e"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Şikil:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Deriyekî kêlekê li rûpela lavijan bi pêşdîtineke zindî li paş û bê mij. Mezinahiya tîpên lavij û kordan, rengê kordan, hêsankirina kordan, çarçoveyên kordan, wergerên li kêleka hev, cihên tiliyên kordan, pela hemû kordan, notasyona H, solfêj û leza scrolling bixweber biguherîne, an jî her tişt vegere standardan."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Bêserhêl: Bêyî înternetê dixebite û bi pakêtên zimanan ên daxistî zûtir e. Li her ciyê ku gengaz be standard e"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "rûpela komê"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Ziman nayê guhertin - belkî tu bi înternetê ve girêdayî nînî?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Bêserhêl: Pakêtên zimanan ji bo bikaranîna bêserhêl daxe"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Agahîdank hate nûjenkirin"
 
@@ -98,6 +126,18 @@ msgstr "Ji nû ve binav bike"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Rîkorda bijare"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Li ser telefonê di rûpela lavijan de ber bi çep an rastê bikişîne da ku di encamên lêgerînê an komê de here lavija pêşve an paşve. Kişandina ber bi jor û jêr hîn jî rûpelê digerîne."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Di navbera lavijan de bikişîne"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Modeyeke duyem a appê ji bo lêdana lavijan li şûna rêveberiya bi kordan. Ew tenê lavijên ku rîkordên MP3 yên bi kalîteya baş an profesyonel hene nîşan dide, barekî lêder ê mayîndegir bi dor, tevlihevkirin, lêgerîn û tamponkirinê zêde dike, û dihêle tu ji bo her lavijê rîkordekê wekî bijare nîşan bikî."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Ekran nîşan bide"
 msgid "Translation of"
 msgstr "Wergera"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Parzûnên lêgerînê"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Import qediya"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Komeke zindî parve bike ku dema tu wê biguherînî ji bo her kesî nûjen dibe, an jî kopiyekê parve bike ku sabît dimîne. Lîsteyên lêdanê yên Lêder wekî kopî têne parvekirin. Parvekirin heman pelên parvekirinê yên lavijan bikar tîne."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Mafê Afirînerî"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Li dora her kordê çarçoveyekê bikişîne."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Çarçoveyên kordan"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Hilbijêre ka pêşkêşkirin kordan nîşan bide, rengên nivîs û kordan saz bike, wêneya paşbingehê bi ronahî û mijê zêde bike, siya nivîsê, nivîsa jor an navber, slaydên beşan ên cuda bi sernavan û herî zêde rêz li her slaydê, û guhartinan zindî pêşdîtin bike. Vegerandina standardan dîmena resen vedigerîne."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Pîvana Demê"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Kordan li ser rêza li jorê peyvan deyne, li ser peyva ku tê de diguhere bi valahiyan bi cih bike. Rêzên vala beşan ji hev diqetînin; blokekê bi du valahiyan veşêre da ku bibe nîqar. Xêzik (-) û xêza binî (_) cih ji bo yekserîkirinê tije dikin û têne paşguhkirin. Rêzê di // de bipêçe da ku du caran were dubarekirin; /// sê caran dubare dike, û xêzikên zêdetir bêtir dubare dikin."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Peyv"
 msgid "Retry"
 msgstr "Ji nû ve hewl bike"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Şikilên ketina lavijan"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "YouTube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "Resen"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Çêkera pirtûka lavijan"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "her rêza lavijan"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Nav"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Dema tu Modeya Lêder ji nû ve vekî, ew lîsteya lêdanê ya dawî û cîhê lêdanê vedigerîne, amade ye ku bidome."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Deng rast e"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Nûjenkirinên agahîdankê"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "standardên di"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Ton"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina paşê dê îro be."
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Hilbijêre ka pêşkêşkirin kordan nîşan bide, rengên nivîs û kordan ên pêşkêşkirinê saz bike, wêneya paşbingehê bi ronahî û mijê zêde bike, siya nivîsê, nivîsa jor an navber, slaydên beşan ên cuda bi sernavan û herî zêde rêz li her slaydê, û guhartinan zindî pêşdîtin bike. Rûpela komê dikare tevahiya komê wekî pêşkêşkirinê dest pê bike, an jî pencereyeke pêşkêşker a derve bi gerîna hevdem veke."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Diyagramên kordan û pela hemû kordan"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Vebijarkên pêşkêşkirinê û pêşkêşkirina komê"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Pirtûkên Lavijan Bibijêre"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Ji her rêzê lavijekê veke, wê wekî bijare nîşan bike, li kom an lîsteyeke lêdanê zêde bike, an wê parve bike. Lavijekê dirêj bitepisîne (an bişkoka rastê bitepisîne) da ku rasterast li komê zêde bikî. Di Modeya Lêder de her rêz fikareke lêdanê jî heye. Sembolên li dawiya rêzê \"Yên bijare bi tenê\", \"Ne werger e\", \"Kordan\", \"Rîkordên lavijan\" û \"Pela Mûzîkê\" nîşan didin."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Mijiya wêneyê"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Tu çawa dixwazî ev parve bikî?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "bişkokên şikilê"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Mezinahiya tîpan zêde bike"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Bigere"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Ji bo ciyên ku dibe telefon bên lêgerandin, peyvan li paş ekraneke ewlehiyê veşêre."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Li benda destûra mîkrofonê..."
 msgid "Zoom in"
 msgstr "Mezin bike"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Ji bo notasyona kordan a Almanî û Rûsî li şûna B, H bikar bîne, an jî li şûna tîpan navên kordan ên do re mi bikar bîne."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Ti encam nehatin dîtin"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Koman: {added} hate zêdekirin, {updated} hate nûjenkirin, {skipped} hate derbaskirin"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Lihevhatinên pirtûka lavijan û albûmê"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Hûrgiliyên lavijan, werger û nivîsa pîroz"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Tûnera mîkrofonê"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Lavijan li koman an lîsteyên lêdanê zêde bike"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Şikilê ketina lavijan"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Si"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "an"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Çapkirin"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Pêşkêşkirineke ekranekê dest pê bike an peyvan bişîne ekraneke duyem an ekraneke bêtêl. F11 pêşkêşkirinê dike/vedike, Esc derdikeve, tîrên klavyeyê di navbera bendan an lavijên komê dimeşin, û dema castingê kontrolên pêşkêşker li ser vê amûrê dimînin. Ji bo vebijarkan {link} bibîne."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Rengê nivîsê"
 msgid "Could not load image"
 msgstr "Wêne nehat bar kirin"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Alîkarî"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Li Komê Zêde Bike"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Pela mûzîkê"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Li Komê Zêde Bike"
 msgid "Reset to defaults"
 msgstr "Vegerandina standardan"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Di pêşkêşkirinê de her carê yek beş an bendek nîşan bide, bi tîrên ji bo çûyîna di navbera slaydan de."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Lêgerîna Lêder"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Tenê perestinê guhdarî bike û peyvên wê bibîne"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Girêdanên nivîsa pîroz û versiyonên Incîlê"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Zimanê App"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Jêbibe"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Lêdera biçûk a YouTube di nav appê de"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "ji https://worshipleaderapp.com hatiye çap kirin"
 msgid "All Languages"
 msgstr "Hemû zimanan"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Ekranek û du ekran"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Hemû zimanan"
 msgid "Cancel"
 msgstr "Betal bike"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Komekê veke"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Lêgerîn bi qutiya lêgerînê dest pê dike. Nivîsa sade, karakterên joker, hejmara lavijekê an ID-ya tam a lavijekê binivîse."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Re"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Yên Herî bi Nav û Deng"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Paşve"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Lavijekê wekî bijare nîşan bike û ji 1 heta 5 stêran bide wê. Bijare dikarin di agahîdanka bêserhêl de bên parzûnkirin, û Modeya Lêder jî dihêle tu rîkordekê taybet wekî bijare nîşan bikî."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Hemû {count} wergeran nîşan bide"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Nivîsê paqij bike"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "rexstûn"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Peyvan nîşan bide"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Nimînok"
 msgid "Simplify chords"
 msgstr "Kordan hêsan bike"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Lavijê bi leza ku tu hilbijêrî ber bi jêr ve di ekranê de dimeşîne û dema tu bi xwe bigerî radiweste. Bi bişkoka \"Scrolling bixweber\" li kêleka kontrolên ton û kapoyê dest pê bike an rawestîne."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "di binê menûya ... de"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Wergereke duyem li kêleka lavija sereke di du stûnên hevber de nîşan bide. Stûna duyem tenê peyv e, bê kord an cihên tiliyên kordan. Ji navnîşa daketî wergereke din hilbijêre an lavijan biguherîne."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "di bin ... de ji nû ve bigere"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "Notasyona H"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Peyv û Kord"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "peyama destûrê"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "di Modeya Lêder de"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Bas"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Rêzkirin"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Panela rastê sernav, sernavên alternatîf, resen û wergerên têkildar, pirtûka lavijan a çavkaniyê û hejmar, nivîskar, notên mûzîkê û nivîsa pîroz, sal, ziman, nîşan, albûm, nirxandin û rîkordan nîşan dide. Referansên nivîsa pîroz di {link} de vedibin; li çavkaniyek, nivîskarek, nîşanek an albûmekê bitepisîne da ku lîsteya lêgerînê were parzûnkirin."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Di her rêza lîsteya lavijan de ton, îmzeya demê û tempo nîşan bide."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Tema"
 msgid "Song Languages"
 msgstr "Zimanên Lavijan"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Karakterên joker"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Zimanê ku ji bo nivîsê di pirtûka lavijan de were bikaranîn"
 msgid "Playlists"
 msgstr "Lîsteyên Lêdanê"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Serpêla sermaseyê"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Biçûk bike"
@@ -490,9 +732,17 @@ msgstr "Biçûk bike"
 msgid "View Options"
 msgstr "Vebijarkên Dîmendê"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Di peyvên lavijê de li kêleka her kordê diyagrama korda gîtarê nîşan bide, bi cihên tiliyan ên alternatîf û lêdana dengî re."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Lîsteyên Lêdanê: {added} hate zêdekirin, {updated} hate nûjenkirin, {skipped} hate derbaskirin"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Koman û lîsteyên lêdanê birêve bibe"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Dane nayên eksportkirin"
 msgid "Enable More Languages"
 msgstr "Zêdetir zimanan çalak bike"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Hejmar û ID'yên lavijan"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Dengê referansê"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Beşek ji sernavê, hevokeke peyvan, nivîskarek an metedaneyên din ên lavijê binivîse. Hevberdan li guhertina tîpan, devok û xalbendiyê paşguh dike, û valahiyek peyvan wekî hevokekê bi hev re digire; mînak 'hes' \"He's\"an dibîne û 'amazing grace' hevokê dibîne. Bê parzûna ziman ew li her zimanê lavijan ê barkirî digere."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Çapkirin"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Appa Xwecihî Berdest e"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "parzûnên lêgerînê"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Çep ve bigere"
 msgid "Add Song to Playlist"
 msgstr "Lavijekê li Lîsteya Lêdanê Zêde Bike"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Pêşkêşkirina komê"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Ji pêşkêşkirinê derkeve"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Bêserhêl bêyî tu girêdana înternetê dixebite û zûtir e. Serhêl her gav versiyona herî nû a lavijan heye û kêmtir depolamê hewce dike. App li her ciyê ku gengaz be standard wekî bêserhêl e. Ji bo guhertina pakêtên daxistî {link} bibîne."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Sernavê Lavijê"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Rengê taybet"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Vegere destpêkê"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Mîkrofon nayê destpêkirin. Ji kerema xwe dîsa hewl bike."
 msgid "Add to playlist"
 msgstr "Li Lîsteya Lêdanê Zêde Bike"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Lavija heyî li komeke an lîsteyeke lêdanê ya heyî zêde bike, an navekî nû binivîse da ku di heman demê de yekê çêbikî. Heman lavij nikare du caran li heman komê were zêdekirin."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Sernavên beşan nîşan bide"
@@ -592,9 +874,21 @@ msgstr "Sernavên beşan nîşan bide"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Rêza komê an lîsteya lêdanê"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Paşbingeh"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Pêşkêşkirin"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Lavijekê ji rêza lêgerînê, lîsteyeke lêdanê, rûpela lavijan an bara lêder dest pê bike. Bara mayîndegir li jêrê ye û wêneya albûmê, sernav, bijare, zêdekirin li lîsteya lêdanê, parvekirin, tevlihevkirin, paşve, lêdan/rawestandin, pêşve, lêgerîna pêşketinê û tamponkirinê dihundirîne. Ew veşartî dimîne heta tiştek were lêdan."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Lavijê Rast Bike"
 msgid "Update Song Languages"
 msgstr "Zimanên Lavijan Nûjen Bike"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Lavijê bi bişkoka xwe ya \"Kopya bike\" wekî \"Kordan\" an \"Opensong\" kopî bike, lavijeke paqij a reş li ser spî bêyî çarçoveya appê çap bike, an girêdanekê bi WhatsApp, email, Facebook, VK, SMS, kopîkirina girêdanê an pelê parvekirinê yê amûrê parve bike. Ji bo çapkirina tevahiya komekê lavijan {link} bibîne."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Navîgasyona sereke"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Modeya Lêder û lîsteyên lêdanê"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Du karakterên joker di nivîsa lêgerînê de dixebitin. '*' li şûna her rêza karakteran, tevî ya vala, radiweste, û '.' li şûna tam yek karakterê radiweste. Ji bo dîtina Silent Night 'sil*nt' an 'silen.' biceribîne. Piraniya xalbendiyê tê paşguhkirin dema '*' û '.' wekî joker têne hiştin."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "komê veke"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Pêşve"
 msgid "Create"
 msgstr "Biafirîne"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "û"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Peyv û Mûzîk"
@@ -642,6 +956,10 @@ msgstr "Peyv û Mûzîk"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Ji kerema xwe lavija li jêr rast bike, an jî ya ku te bi xwe nivîsandiye lê zêde bike û piştre bişkoka 'Bar Bike' bitepisîne. Heke MP3 li ba te hebin, ji kerema xwe wan bi emailê bişîne <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Hilbijêranên rûpela lavijan û kontrolên {key_label} {and_label} {capo_label}"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Destpêk"
@@ -649,6 +967,10 @@ msgstr "Destpêk"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Agahiya App"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Bijare û nirxandin"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Rawestîne"
 msgid "Back"
 msgstr "Paşve"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Nû di vê versiyonê de"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Tu bi rastî dixwazî vê lîsteya lêdanê jêbibî?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Serhêl: Hemû ziman, her gav lavijên herî nû û kêmtir depolamê bikar tîne, lê înternetê hewce dike û hêdîtir e"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Lavijekê bişîne an rast bike"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Hejmareke sade li hejmara lavijê di her pirtûka lavijan de digere, mînak '123'. ID'yeke wekî 'i1471' rasterast wê lavijê vedike. Rêzkirin li gorî Hejmara Lavijê lavijên hejmarkirî li gorî pirtûka lavijan kom dike."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Parçeya Muzîkê"
 msgid "Rename Playlist"
 msgstr "Lîsteya Lêdanê Ji Nû Ve Binav Bike"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "Di {link} de qutiya lêgerînê tenê li gorî ziman, nîşan û albûmê parzûn dike. Tenê lavijên ku rîkordên MP3 yên bi kalîteya baş an profesyonel hene têne rêzkirin, û hejmara nîşanan tenê wan lavijan dihejmêre. Hilbijêrên ziman û nîşanan lêgerbar in."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Stûn"
@@ -711,6 +1053,14 @@ msgstr "Stûn"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Têkilî"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Bara jêrê ya mobîl"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "pela mûzîkê"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Wergêr"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Vegerîne tiştê ku dihat lêdan"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Pirtûka Lavijan Çap Bike"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Deng nizim bike"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Li gorî navûdeng, sernav, nirxandin, roja zêdekirinê, roja nûjenkirinê, hejmara lavijê an salê rêz bike. Li gorî ziman, nîşan, pirtûkên lavijan, ton, rîkord, kord, pela mûzîkê, resen an bijareyên bêserhêl teng bike; Modeya Lêder albûmê jî zêde dike. Qutiya nîşanan sê-halî ye: nîşan bike da ku tevde bike, xaç bike da ku derxîne, vala ji bo her duyan, bi hejmara lavijan re. Hilbijêrên ziman û nîşanan lêgerbar in. Bişkoka tîrê li kêleka qutiya lêgerînê dema ku her parzûneke pêşkeftî were hilbijartin renk digire."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "di"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Agahîdank"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Ekran vala bike"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Diyagramên kordan û pela kordan"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} sent"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Kordan heta şikilê xwe yê bingehîn kêm bike, mînak E7/G dibe E."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Lîsteya Lêdanê ya Nû"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Bara paşve"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Qebareya tîpên akordan kêm bike"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "lavijekê veke"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Ton, îmzeya demê û tempo di lîsteya lavijan de xuya bike"
 msgid "Tuner"
 msgstr "Tûner"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Hilbijêre ka kîjan zimanên lavijan ji bo karanîna bêserhêl bên daxistin. {link} biguherîne bo \"Serhêl\" da ku hemû zimanan bikar bînî an \"Bêserhêl\" da ku pakêtên zimanan ên li ser vê amûrê bikar bînî."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Bijare: {fav_added} hate zêdekirin, {fav_skipped} hate derbaskirin"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Rûpela lavijan"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Eyarkirin û dane"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Peyvan nîşan bide?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Navên kordan"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Li albûman bigere"
 msgid "App"
 msgstr "App"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Kordan (tab)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Amûreke pêşkêşkirinê hilbijêre"
@@ -852,6 +1255,10 @@ msgstr "Amûreke pêşkêşkirinê hilbijêre"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Hemî lîsteyên xwe yên lêdanê, bijareyên xwe û eyarkirinên xwe wekî dosyeyeke daneyan a Worship Leader daxe ku dikare li amûrekî din were importkirin."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Komekê veke da ku lavijên wê û hejmara giştî bibînî, rêzan bikişîne da ku ji nû ve rêz bikî, û li komê an lavija komê ber bi çepê bikişîne da ku jêbibî. Ji lîsteyê komekê ji nû ve binav bike an jêbibe, û di Modeya Lêder de tevahiya lîsteya lêdanê bilîze an tevlihev bilîze."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Wergerên lavijan lê zêde bikî?"
 msgid "Welcome to Worship Leader"
 msgstr "Bi xêr hatî Worship Leader"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Deriya Vebijarkên Dîmendê li ser lavijê veke da ku xuyabûna peyvan, modeya li kêleka hev, mezinahiya tîpên lavij û kordan, kord vekirî/girtî, rengê kordan, hêsankirina kordan, çarçoveyên kordan, cihên tiliyên gîtarê, pela kordan, notasyona H, solfêj û leza scrolling bixweber biguherînî. Guhartin tavilê têne pêşdîtin bê mij li paş deriyê, û Vegerandina standardan wan vedigerîne."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Lavijekê Nû Bişîne edîtorê wekî diyalogekê li ser rûpela ku tu lê yî vedike, da ku lêgerîn an cîhê xwe di komê de winda nekî. Lavijê Rast Bike heman edîtorê ji bo lavijeke heyî vedike. Her du jî şikilên \"Kordan\", \"Opensong\" û \"Elvanto\" qebûl dikin."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Tûner gerokekê hewce dike ku mîkrofon û deng piştgirî bike."
@@ -884,6 +1299,14 @@ msgstr "Tûner gerokekê hewce dike ku mîkrofon û deng piştgirî bike."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Rêzkirin ji aliyê"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Cihên tiliyên kordan li kêleka kordê di peyvan de bi cihên tiliyan ên alternatîf û lêdana dengî re vedibin. Tu dikarî her cihê tiliyên kordan li jorê lavijê jî nîşan bidî; di modeya li kêleka hev de ew pel û kontrolên kordan her du stûnan digirin."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Ji bo lêdan an rawestandinê li pela mûzîkê bitepisîne. Kontrolên li jorê wê bikar bîne da ku vegere destpêkê, here destpêka bara paşve, an bilîze û rawestîne. Pela mûzîkê dirêj bitepisîne (an bişkoka rastê bitepisîne), an du caran bitepisîne, da ku ji destpêkê dîsa dest pê bike."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Daxe"
 msgid "Select Key"
 msgstr "Tonê Hilbijêre"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Rêzên lavijan"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Serastkirina lavijan"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Bend"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Kom"
@@ -920,6 +1350,15 @@ msgstr "Kordan lê zêde bikî?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Agahîdanka Lavijê"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Versiyona Incîlê ya ku dema tu referanseke nivîsa pîroz vekî tê bikaranîn."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Dîmena lîsteya lavijan"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Albûman Zêde Bike"
 msgid "Song"
 msgstr "Lavij"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Leza scrolling bixweber"
@@ -950,6 +1389,10 @@ msgstr "Leza scrolling bixweber"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Lîsteyeke lêdanê biafirîne û lavijê lê zêde bike"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Komekê veke û Pirtûka Lavijan Çap Bike hilbijêre da ku bi pêşdîtineke zindî pirtûkeke lavijan ava bikî. Qebareya kaxezê, mezinahiya tîpan û kordan, stûnan, zimanê pirtûka lavijan û wergerên li kêleka hev hilbijêre, piştre kordan, rûpela pêşiyê, kapo û ton, sernavê çavkaniya wergerê, çavkanî û hejmar, nimînoka çavkaniya wergerê, nimînoka tonan, albûman, referansên nivîsa pîroz, nivîskaran û ID'yên lavijan zêde bike an jê bibe. Çap bike, vegerîne standardan, û eyarkirin li ser vê amûrê tên bibîranîn."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Berî nîqarê"
 msgid "App mode"
 msgstr "Modeya App"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Wergereke duyem li kêleka lavija sereke di du stûnên hevber de nîşan bide. Stûna duyem tenê peyv e, bê kord an cihên tiliyên kordan."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Tûnerê bidomîne"
@@ -993,6 +1440,10 @@ msgstr "Lîsteya Lêdanê Jêbibe?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Nûjenkirina agahîdankê bi ser neket, ji kerema xwe peywendiya xwe ya înternetê kontrol bike"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Her ku tu dinivîsî bigere"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Dosyeyeke daneyan a Worship Leader import bike an jî bikişîne û berde. Lîsteyên lêdanê û bijareyên heyî têne parastin; lîsteyên lêdanê yên ku ID-ya wan heman e, eger kopiya importkirî nûtir be, têne nûjenkirin."
@@ -1003,6 +1454,10 @@ msgstr "Dosyeyeke daneyan a Worship Leader import bike an jî bikişîne û berd
 msgid "Updating the database..."
 msgstr "Danegeh nûjen tê kirin..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Beşan bi [V1] ji bo bend, [C1] ji bo nîqar, [B1] ji bo pire û [P1] ji bo berî nîqarê dest pê bike. Kordan li ser rêzeke ku bi . dest pê dike li jorê rêza peyvan deyne, ku bi valahiyekê dest pê dike. Xêzên binî (_) û valahiyên zêde têne paşguhkirin. Rêzê di // de bipêçe da ku du caran were dubarekirin; /// sê caran dubare dike, û xêzikên zêdetir bêtir dubare dikin."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Zimanên din"
@@ -1012,6 +1467,10 @@ msgstr "Zimanên din"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Nîşanan"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Hemû koman an lîsteyên lêdanê, bijareyan û eyarkirinan wekî dosyeyeke daneyan a Worship Leader eksport bike, piştre dosyeyê li amûreke din import bike an bikişîne û berde. Tiştên heyî têne parastin û komên hevber dema kopiya importkirî nûtir be têne nûjenkirin."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Mezinahiya tîpan kêm bike"
 msgid "Instrumental Recordings"
 msgstr "Rîkordên bê peyv"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Di peyvan de li kordekê bisekine an bitepisîne da ku diyagrama wê ya gîtarê nîşan bidî, di nav cihên tiliyan ên alternatîf de bigere û kordê bilîze. Hemû cihên tiliyên kordan li jorê lavijê ji Vebijarkên Dîmendê nîşan bide; diyagramên bi çend cihên tiliyan dema were tepisandin digerin."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Tenê notekê bilîze"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Nota hatî dîtin, frekans, sent, pîvaneke akortkirinê û nîşanek bilindkirin an nizimkirina deng nîşan dide. Kromatîk, gîtar, bas, ukulele an keman hilbijêre, têlên hêvîkirî yên amûra hilbijartî bibîne, û denge referansê yê A4 biguherîne. Mîkrofon dema rûpel were veşartin an tu \"Tûnerê rawestîne\" bitepisînî raweste."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Komê ji nû ve binav bike"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Rûpela lavijan a Lêder rîkordên MP3 yên lavijê rêz dike. Yekê wekî rîkorda bijare ya wê lavijê nîşan bike; ew dema lavij dest pê dike dibe standard, û tu hîn jî dikarî rîkordên din ên ji lîsteyê bilîzî."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Çarçoveyên kordan nîşan bide"
 msgid "Refresh Song"
 msgstr "Lavijê Nûjen Bike"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Vebijarkên pêşkêşkirinê"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Her dem di navbera Rêvebera Perestinê û Lêder de biguhere. Modeya Lêder tenê lavijên ku rîkordên MP3 yên bi kalîteya baş an profesyonel hene rêz dike, û lêgerîna wê li gorî ziman, nîşan û albûmê parzûn dike."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "ID'yên lavijan zêde bike"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Plana rengan a appê hilbijêre. Çapkirin her gav reş li ser spî dimîne."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Ev lavij jixwe di vê lîsteya lêdanê de ye. Careke din nayê lêzêdekirin."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Kom û lîsteyên lêdanê"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Qebareya tîpan"
 msgid "External window"
 msgstr "Pencereya derve"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Beşan bi [Verse 1], [Chorus], [Bridge] an [Prechorus] dest pê bike; sernavên din wekî bend têne hesibandin. Kordan rasterast di nav qada çargoşeyan de li ber heceyê têne danîn, mînak [G]Amazing grace. Xêzên binî (_) û valahiyên zêde têne paşguhkirin. Rêzê di // de bipêçe da ku du caran were dubarekirin; /// sê caran dubare dike, û xêzikên zêdetir bêtir dubare dikin."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Lavijekê Bar Bike"
@@ -1082,6 +1573,10 @@ msgstr "Lavijekê Bar Bike"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Di daxistin an sazkirina agahîdankên lavijan de xeletî çêbû. An cihê amûrê te qediya ye an jî pirsgirêkek bi peywendiya înternetê re heye. Ji kerema xwe kontrol bike û dîsa hewl bide."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "aksiyonên rêzê bikar bîne an veke ji bo"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Niha di pirtûkê de tu lavij tune. Ji kerema xwe lavijekê ji lîsteyê
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Kordan bi awayê Solfêjê (do re mi)?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Kopî bike, çap bike û parve bike"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Lavijek ji Rêvebera Perestinê"
 msgid "No limit"
 msgstr "Bê sînor"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Tenê modeya Rêvebera Perestinê"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Dema lavij xwedî skorekê be, di navbera peyv û kordan û {link} de biguhere. Kontrolên ton û kapoyê her du dîmenan zindî nûjen dikin, ekran dema lavij vekirî be hişyar dimîne, û eyarkirina kapoyê dikare bi lavijê re di komê de were tomarkirin."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Eksport û import"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Nivîsa ku bi navekî pirtûka lavijan an sernavê albûmekê re hev dibe, pirtûkên lavijan û albûmên hevber jî li jorê lavijan nîşan dide. Li pirtûkeke lavijan bitepisîne da ku li wê were parzûnkirin an li albûmekê da ku lavijên wê nîşan bidî."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Kordan bi notasyona Almanî/Rûsî (H li şûna B)?"
 msgid "Display Chords?"
 msgstr "Kordan xuya bike?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Rêzbûn"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Agahîdank dema ku tu appê vekî her 7 rojan bixweber nûjen dibe. Nûjenkirina paşê dê sibê be."
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Di modeya bêserhêl de agahîdank her 7 rojan bixweber nûjen dibe, û Eyarkirin nîşan dide ka nûjenkirina paşê kengî ye. \"Lavijan Nûjen Bike\" bikar bîne da ku wê bi destan nûjen bikî; guhertina cureyên agahîdankê pêşketin û vebijarka ji nû ve hewlbûnê nîşan dide heke bi ser neket."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Rîkord û vîdyo"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Vîdyo"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Agahîdankên te yên lavijan bi serkeftî hatin daxistin û sazkirin"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Ji lavijekê pêşkêş bike"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Albûmê Hilbijêre"
 msgid "Delete Set?"
 msgstr "Komê Jêbibe?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "bara jêrê ya mobîl"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "Rîkordên MP3 û bê peyv bilîze, vîdyoyan di lêdera biçûk de veke, û PDF'yên pela mûzîkê daxe. Her lêdereke dengî lêdan/rawestandin, barekî lêgerînê û demên xwe heye. Li dawiyê bişkoka parvekirinê heye û, dema rîkord ji bo daxistinê berdest be, bişkoka daxistinê (an bişkoka girêdanê ya rûpela daxistinê) heye; lavijên bê daxistin wan veşêrin."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Appê Ji Nû Ve Bar Bike"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Kevn"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Peyamên destûra mîkrofonê"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Xweber dema Modeya Lêder dest pê dike."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Lîsteyên Lêdanê û Bijareyan Import Bike"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Modeya Lêder"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Emaila te"
 msgid "Play"
 msgstr "Bilîze"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "ber bi çep an rastê bikişîne"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Çawa bigihîjê:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Lîsteya Lavijan"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "versiyona Incîlê ya hilbijartî"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Rîkord û rîkorda bijare"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Ronahiya wêneyê"
 msgid "My Favourite"
 msgstr "Bijareya min"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Lê zêde bike"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Eyarkirin"
 msgid "No Lyrics"
 msgstr "Peyv tune"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Vîdyo li şûna ku te bişîne YouTube, di lêdereke biçûk a diherike ya di nav appê de vedibin. Ew tema ya çalak bişopîne, lêdera dengî rawestîne û girêdana resen a YouTube bi yek tepisandinê berdest dihêle."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "Do"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "\"Ev ekran\" hilbijêre ji bo pêşkêşkirineke tije-ekran li ser vê amûrê, \"Ekranekê din an ekranekê bêtêl\" dema dîmeneke castê berdest be, an \"Pencereya derve\" ji bo pencereyeke cuda ya bi şikil bi gerîna hevdem. Pêşkêşkirina ekranekê kontrolên mezin ên paşve, pêşve û girtinê heye; du ekran kontrolên pêşkêşker li ser vê amûrê dihêle."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Ev lavij jixwe di vê komê de ye. Careke din nayê lêzêdekirin."
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Mîkrofon jixwe ji aliyê appeke din ve tê bikaranîn."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Modeya appê biguhere"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Panela hûrgiliyan a rastê ya rûpela lavijan"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Di wergirtina daneyên destpêkê de xeletiyek çêbû. Ji kerema xwe pe
 msgid "No song selected"
 msgstr "Tu lavij nehatiye hilbijartin"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Li mîkrofonê guhdarî dike û nota, sent û pîvaneke akortkirinê ya hereketiyê nîşan dide. Kromatîk, gîtar, bas, ukulele an keman hilbijêre, denge referansê yê A4 biguherîne, û mîkrofonê her dem tu bixwazî rawestîne."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Zimanên Lavijan Hilbijêre"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Guheztina tonê bi Semîtonan"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Beşên alîkariyê"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Rîkord"
@@ -1322,6 +1925,10 @@ msgstr "Rîkord"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Qebareya tîpên lavijan"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "leza di"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "App daxe"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Tûnerê dest pê bike"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Deriya Vebijarkên Dîmendê ya lavijan"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Hemû tiştan nîşan bide: lêgerîna pêşkeftî, kordan û pela mûz�
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatîk"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Lêdan û dor"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Peyvan nîşan bide? (tedbîra ewlehiyê ji bo kesên li welatên ku dib
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Encamên {first} heta {last} ji {total} tên nîşandan"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "Referansên nivîsa pîroz di hûrgiliyên lavijan de di versiyona Incîlê ya ku te hilbijartiye de vedibin. Versiyon di bin Eyarkirin de hilbijêre û bîr bîne, bi versiyonan li gorî zimanê wan komkirî."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Çavkanî"
@@ -1392,9 +2011,17 @@ msgstr "Çavkanî"
 msgid "Chords"
 msgstr "Kordan"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Koman û lîsteyên lêdanê parve bike"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Ev ekran"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Lêgerîn"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Lavija te nayê şandin - tu bi înternetê ve girêdayî yî?"
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Yên Vê Dawiyê Hatine Nûjenkirin"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Tûner bi zelalî dibêje ka li benda destûra mîkrofonê ye, destûr hate red kirin, mîkrofon nehat dîtin, an appeke din mîkrofonê bikar tîne."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Mînaka li jêr ji bo her şikilê ketinê beşên destpêkê yên lavijekê bi zimanê navrûya te nîşan dide."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Stêr"
 msgid "Show more search options"
 msgstr "Vebijarkên lêgerînê yên bêtir diyar bike"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Zimanên lavijan"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Modeya tarî"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Scrolling bixweber û hişyarkirina ekranê"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Agahîdankên bêserhêl û serhêl"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Nimînoka Tonên Lavijan"
 msgid "Chord colour"
 msgstr "Renga kordan"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Appa tûnerê"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Referensa Kitêba Pîroz"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Koma Zindî Parve Bike"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "bara sernavê"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Hemî komên xwe, bijareyên xwe û eyarkirinên xwe wekî dosyeyeke dan
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Bigire"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "qutiya lêgerînê"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "rûpela lavijan"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Modeya Lêder agahîdank, kom/lîsteyên lêdanê û eyarkirinan bi modeya Rêvebera Perestinê re parve dike, lê amûrên rêveberiyê wekî kord, çapkirin, serastkirin û parvekirina koma zindî jê dide."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Dosyeyeke daneyan a Worship Leader import bike an jî bikişîne û berd
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Parve Bike"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Ji bo ku peyvên pêşkêşkirinê li ser wêneya paşbingehê were xwendin, siyek li paş wan zêde bike."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Ji bo serastkirin, rîkord an tiştekî din bi emailê ji navnîşana têkiliyê ya appê re binivîse: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Amûra muzîkê"
 msgid "Bible version"
 msgstr "Versiyona Incîlê"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Komek dikare ji lavija wê ya yekem wekî pêşkêşkirinê dest pê bike. Dema komek tê pêşkêşkirin, tîrên klavyeyê ber bi lavija paşve an pêşve dimeşin, û pêşkêşker nav û cîhê komê nîşan dide."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Menû"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Wergerên li kêleka hev"
 

@@ -265,7 +265,7 @@ export const PageSettings = () => {
                         <div className="settings-field" data-help-target="settings-theme">
                             <span className="settings-field-label">
                                 {t`Theme`}
-                                <InfoTip text="Choose the app colour scheme. Printing always stays black on white." />
+                                <InfoTip text={t`Choose the app colour scheme. Printing always stays black on white.`} />
                             </span>
                             <ToggleButtonGroup
                                 exclusive
@@ -291,15 +291,15 @@ export const PageSettings = () => {
                                 </ToggleButton>
                                 <ToggleButton value="paper">
                                     <span className="theme-swatch theme-swatch-paper" aria-hidden="true" />
-                                    Hymnal
+                                    {t`Hymnal`}
                                 </ToggleButton>
                                 <ToggleButton value="legacy">
                                     <span className="theme-swatch theme-swatch-legacy" aria-hidden="true" />
-                                    Legacy
+                                    {t`Legacy`}
                                 </ToggleButton>
                                 <ToggleButton value="dusk">
                                     <span className="theme-swatch theme-swatch-dusk" aria-hidden="true" />
-                                    Vesper
+                                    {t`Vesper`}
                                 </ToggleButton>
                             </ToggleButtonGroup>
                         </div>
@@ -320,7 +320,7 @@ export const PageSettings = () => {
                                 </div>
 
                                 <div className="settings-row" data-help-target="settings-bible-version">
-                                    <BibleVersionPicker showLabel help="The Bible version used when you open a scripture reference." />
+                                    <BibleVersionPicker showLabel help={t`The Bible version used when you open a scripture reference.`} />
                                 </div>
 
                                 <Button

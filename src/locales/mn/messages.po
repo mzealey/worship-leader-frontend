@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: mn\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Тоглуулах жагсаалтын хуудаснаас тоглуулах жагсаалт үүсгэж, Тоглуулагчийн дууны хуудас эсвэл доод самбараас дуу нэмээд бүх жагсаалтыг тоглуулах эсвэл холимог тоглуулна. Тоглуулах жагсаалтын нэрийг өөрчилж, устгаж, эрэмбэлж, хуулбар болгон хуваалцаж болно."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Дуулал"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Харагдах сонголтыг хаах"
@@ -24,6 +32,10 @@ msgstr "Worship Leader-ийн багц"
 msgid "Tune up"
 msgstr "Дээшлүүлэх"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Автомат зөөлт нь дууг таны сонгосон хурдаар дэлгээгээр доош гүйлгэж, та өөрөө гүйлгэхэд зогсоно. Дэмжигддэг төхөөрөмжүүд дээр дуу нээлттэй үед дэлгэц унтрахгүй."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Файл амжилттай татагдлаа"
@@ -31,6 +43,10 @@ msgstr "Файл амжилттай татагдлаа"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Утасгүй дэлгэцийг дахин хайх"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Сольфеджио"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Хөгжмийн нот"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Холбоос хуулагдсангүй - одоо хуулахын тулд Ctrl+C дарна уу."
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "дуу нээгээд дарна уу"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Библийн лавлагаа оруулах"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Үг, аккорд, хөгжмийн нот"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Укулеле"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Онлайн: Бүх хэл, гэхдээ интернэт холболт шаардана, удаан"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Хэлбэр:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Дууны хуудас дээрх хажуугийн шургуулга бөгөөд ард нь бүдгэрүүлэлгүй шууд харагдах урьдчилсан харагдацтай. Дуу болон аккордын үсгийн хэмжээ, аккордын өнгө, аккордыг хялбарчлах, аккордын хүрээ, хажуу хажуугаар орчуулга, аккордын хурууны байрлал, бүх аккордын хуудас, H тэмдэглэгээ, сольфеджио болон автомат зөөлтийн хурдыг тохируулах, эсвэл бүгдийг өгөгдмөл утгад буцаана."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Офлайн: Интернэтгүйгээр ажиллаж, татагдсан хэлний багцуудтай бол илүү хурдан. Боломжтой бол өгөгдмөл"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "багцын хуудас"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Хэлийг солих боломжгүй - интернэтэд холбогдоогүй байж магадгүй?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Офлайн: Офлайнаар ашиглахын тулд хэлний багц татах"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Өгөгдлийн сан шинэчлэгдсэн."
 
@@ -98,6 +126,18 @@ msgstr "Нэр өөрчлөх"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Дуртай бичлэг"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Утсан дээр дууны хуудас дээр зүүн эсвэл баруун тийш шудрахад хайлтын үр дүн эсвэл багц дахь дараагийн эсвэл өмнөх дуу руу шилжинэ. Босоо шудралт хуудсыг гүйлгэсээр байна."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Дууны хооронд шудрах"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Аккордаар удирдахаас илүү дуу тоглуулахад зориулсан хоёр дахь аппын горим. Зөвхөн сайн эсвэл мэргэжлийн чанарын MP3 бичлэгтэй дууг жагсааж, дараалал, холимог тоглуулалт, шилжилт болон буферлэлт бүхий байнгын тоглуулагчийн самбар нэмдэг бөгөөд дуу бүрт дуртай бичлэгээ тэмдэглэх боломжтой."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Дэлгэц харуулах"
 msgid "Translation of"
 msgstr "Орчуулга"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Хайлтын шүүлтүүр"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Импорт дууссан"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Өөрчлөхөд бүгдэд нь шинэчлэгдэх лайв багц, эсвэл тогтмол үлдэх хуулбарыг хуваалцана. Тоглуулагчийн тоглуулах жагсаалт нь хуулбар болгон хуваалцагдана. Хуваалцах нь дуутай ижил хуваалцах цонхыг ашиглана."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Зохиогчийн эрх"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Аккорд бүрийг хүрээлэн хайрцаг зурна."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Аккордын хүрээ"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Үзүүлэхэд аккорд харуулах эсэх, үзүүлэх текстийн болон аккордын өнгө, гэрэлтүүлэг, бүдгэрэлттэй арын зураг, текстийн сүүдэр, дээд эсвэл дунд байрлал, гарчигтай тусдаа хэсгийн слайд болон слайд дахь дээд мөрийг тохируулж, өөрчлөлтийг шууд харна. Өгөгдмөл утгад буцаах нь анхны харагдах байдлыг сэргээнэ."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Тактын хэмжээ"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Аккордыг үгсийн дээрх мөрөнд, өөрчлөгдөх үгэн дээр тааруулан бичнэ. Хоосон мөр хэсгүүдийг тусгаарлана; блокийг хоёр зайгаар доголдуулбал дахилт болно. Зарагч (-) болон доогуур зураас (_) нь байрлуулах зайг дүүргэхэд хэрэглэгдэх бөгөөд үл тоомсорлоно. Мөрийг // дотор хийвэл хоёр удаа давтана; /// гурван удаа давтана, илүү олон налуу зураас илүү олон давтана."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Үг"
 msgid "Retry"
 msgstr "Дахин оролдох"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Дуу оруулах хэлбэрүүд"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "Youtube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(Эх хувь)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Дууны ном үүсгэгч"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "дурын дууны мөр"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Соль"
 msgid "Name"
 msgstr "Нэр"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Тоглуулагч горимыг дахин нээхэд сүүлийн тоглуулах жагсаалт болон тоглуулах байрлалыг сэргээж, үргэлжлүүлэхэд бэлэн болгоно."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Тохирсон"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Өгөгдлийн сангийн шинэчлэлт"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "өгөгдмөл нь"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Тональ"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн шинэчлэл өнөөдөр хийгдэнэ"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Үзүүлэхэд аккорд харуулах эсэх, үзүүлэх текстийн болон аккордын өнгө, гэрэлтүүлэг, бүдгэрэлттэй арын зураг, текстийн сүүдэр, дээд эсвэл дунд байрлал, гарчигтай тусдаа хэсгийн слайд болон слайд дахь дээд мөрийг тохируулж, өөрчлөлтийг шууд харна. Багцын хуудаснаас бүх багцыг үзүүлбэр болгон эхлүүлэх, эсвэл синхрончлогдсон гүйлгэлттэй гадаад хөтлөгчийн цонх нээх боломжтой."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Аккордын диаграмм ба бүх аккордын хуудас"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Үзүүлэх сонголт ба багц үзүүлэх"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Дууны ном сонгох"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Дурын мөрөөс дуу нээж, дуртай болгож, багц эсвэл тоглуулах жагсаалтад нэмэх, эсвэл хуваалцана. Дууг удаан дарах (эсвэл баруун товших) замаар шууд багцад нэмнэ. Тоглуулагч горимд мөр бүр тоглуулах товчтой байна. Мөрийн төгсгөлийн тэмдэгтүүд нь \"Зөвхөн дуртай\", \"Орчуулга биш\", \"Аккорд\", \"Дууны бичлэг\" болон \"Хөгжмийн нот\"-ыг илэрхийлнэ."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Зургийн бүдгэрэл"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Яаж хуваалцмаар байна?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "хэлбэрийн товчнууд"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Фонтын хэмжээг нэмэгдүүлэх"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Хайх"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Утас шалгагдаж болзошгүй газруудад үгсийг аюулгүй байдлын дэлгэцийн ард нуух."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Микрофоны зөвшөөрлийг хүлээж байна..."
 msgid "Zoom in"
 msgstr "Томруулах"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Герман болон орос аккордын тэмдэглэгээнд B-ийн оронд H ашиглах, эсвэл үсгийн оронд до ре ми аккордын нэр ашиглах."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Олдсонгүй"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Багцууд: {added} нэмэгдсэн, {updated} шинэчлэгдсэн, {skipped} алгасагдсан"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Дууны ном болон цомгийн тохирол"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Дууны дэлгэрэнгүй, орчуулга болон Библийн лавлагаа"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Микрофон хөглүүр"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Дууг багц эсвэл тоглуулах жагсаалтад нэмэх"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Дуу оруулах хэлбэр"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Си"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "эсвэл"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Хэвлэх"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Нэг дэлгэцийн үзүүлбэр эхлүүлэх, эсвэл үгсийг хоёр дахь монитор эсвэл утасгүй дэлгэцэд илгээнэ. F11 нь үзүүлбэрийг асааж/унтраана, Esc гарах бөгөөд сумын товчнууд шүлэг эсвэл багцын дуунуудын хооронд шилжинэ. Хөрвүүлж байх үед хөтлөгчийн удирдлага энэ төхөөрөмж дээр үлдэнэ. Сонголтуудыг {link}-с үзнэ үү."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Текстийн өнгө"
 msgid "Could not load image"
 msgstr "Зургийг ачаалж чадсангүй"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Тусламж"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Багцад нэмэх"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Хөгжмийн нот"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Багцад нэмэх"
 msgid "Reset to defaults"
 msgstr "Өгөгдмөл утгад буцаах"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Үзүүлэхэд нэг удаад нэг шүлэг эсвэл хэсгийг харуулж, слайдуудын хооронд шилжих сумтай байна."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Тоглуулагчийн хайлт"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Зөвхөн магтаалыг сонсож, үгийг хараарай"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Библийн лавлагааны холбоос ба Библийн хувилбарууд"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Аппын хэл"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Устгах"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Апп доторх YouTube жижиг тоглуулагч"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "https://worshipleaderapp.com-аас хэвлэв"
 msgid "All Languages"
 msgstr "Бүх хэл"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Нэг дэлгэц ба хоёр дэлгэц"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Бүх хэл"
 msgid "Cancel"
 msgstr "Цуцлах"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Багц нээх"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Хайлт нь хайлтын хайрцгаас эхэлнэ. Энгийн текст, орлуулагч тэмдэг, дууны дугаар эсвэл дууны яг ID бичнэ үү."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Ре"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Хамгийн алдарт"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Өмнөх"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Дууг дуртай болгон тэмдэглэж, 1-ээс 5 од хүртэл үнэлэг өгнө. Дуртай дууг офлайн өгөгдлийн санд шүүж болох бөгөөд Тоглуулагч горимд тодорхой бичлэгийг мөн дуртай болгож болно."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Бүх {count} орчуулгыг харуулах"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Тэкст цэвэрлэх"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "хажуугийн цэс"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Үгийг харуулах"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Жагсаалт"
 msgid "Simplify chords"
 msgstr "Аккордыг хялбарчлах"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Дууг таны сонгосон хурдаар дэлгээгээр доош гүйлгэж, та өөрөө гүйлгэхэд зогсоно. Тональ болон капогийн удирдлагын хажуудах \"Автомат зөөлт\" товчоор эхлүүлэх эсвэл зогсооно."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "... цэсний доор"
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Үндсэн дууны хажууд хоёр дахь орчуулгыг ижил өргөнтэй хоёр баганад харуулна. Хоёр дахь баганад зөвхөн үг байх бөгөөд аккорд, аккордын хурууны байрлалгүй. Унадаг цэснээс өөр орчуулга сонгох эсвэл дуу солино."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "дахин хайх"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "H тэмдэглэгээ"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Үг ба аккорд"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "зөвшөөрлийн мессеж"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "Тоглуулагч горимд"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Бас"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Эрэмбэлэх"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Баруун талын самбарт нэр, өөр нэрс, эх болон холбогдох орчуулга, эх дууны ном болон дугаар, зохиогчид, хөгжим болон Библийн лавлагааны тэмдэглэл, он, хэл, тэмдэглэгээ, цомгууд, үнэлгээ болон бичлэгүүд харагдана. Библийн лавлагаанууд {link}-д нээгдэж, эх үүсвэр, зохиогч, тэмдэглэгээ эсвэл цомог дээр дарвал хайлтын жагсаалтыг шүүнэ."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Дууны жагсаалтын мөр бүрт тональ, тактын хэмжээ болон темп харуулна."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Загвар"
 msgid "Song Languages"
 msgstr "Дууны хэл"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Орлуулагч тэмдэг"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Дууны номын текстэд ашиглах хэл"
 msgid "Playlists"
 msgstr "Тоглуулах жагсаалтууд"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Компьютерийн толгой хэсэг"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Жижигрүүлэх"
@@ -490,9 +732,17 @@ msgstr "Жижигрүүлэх"
 msgid "View Options"
 msgstr "Харагдах сонголт"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Үгсийн аккорд бүрийн хажууд гитарын аккордын диаграммыг өөр хурууны байрлал, дууны тоглуулалтын хамт харуулна."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Тоглуулах жагсаалтууд: {added} нэмэгдсэн, {updated} шинэчлэгдсэн, {skipped} алгасагдсан"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Багц болон тоглуулах жагсаалтыг удирдах"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Өгөгдлийг экспортлох боломжгүй"
 msgid "Enable More Languages"
 msgstr "Илүү олон хэл идэвхжүүлэх"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Дууны дугаар болон ID"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Жишиг хөг"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Дууны нэр, үгсийн хэллэг, зохиогч эсвэл бусад дууны мэдээллийн хэсгийг бичнэ. Тохирол нь жижиг/том үсэг, онцгой тэмдэг болон цэг таслалыг үл тоомсорлох бөгөөд зай нь үгсийг хэллэг болгон холбоно; жишээ нь 'hes' нь \"He's\"-ийг, 'amazing grace' нь тухайн хэллэгийг олно. Хэлний шүүлтүүргүй бол татаж авсан бүх дууны хэлнээс хайна."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Хэвлэх"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Натив апп боломжтой"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "хайлтын шүүлтүүр"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Зүүн тийш гүйлгэх"
 msgid "Add Song to Playlist"
 msgstr "Дууг тоглуулах жагсаалтад нэмэх"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Багц үзүүлэх"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Үзүүлбэрээс гарах"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Офлайн нь интернэт холболтгүйгээр ажиллаж, илүү хурдан. Онлайн нь үргэлж дууны хамгийн сүүлийн хувилбартай бөгөөд бага зай эзэлнэ. Апп боломжтой бол офлайн горимыг өгөгдмөлөөр ашиглана. Татагдсан багцуудыг өөрчлөхийн тулд {link}-с үзнэ үү."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Дууны нэр"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Тусгай өнгө"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Эхлэл рүү буцах"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Микрофоныг эхлүүлж чадсангүй. Дахин ор�
 msgid "Add to playlist"
 msgstr "Тоглуулах жагсаалтад нэмэх"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Одоогийн дууг байгаа багц эсвэл тоглуулах жагсаалтад нэмэх, эсвэл шинэ нэр бичээд нэгэн зэрэг үүсгэнэ. Нэг дууг ижил багцад хоёр удаа нэмэх боломжгүй."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Хэсгийн гарчгийг харуулах"
@@ -592,9 +874,21 @@ msgstr "Хэсгийн гарчгийг харуулах"
 msgid "Mi"
 msgstr "Ми"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Багц эсвэл тоглуулах жагсаалтын мөр"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Арын дэвсгэр"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Үзүүлж байна"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Хайлтын мөр, тоглуулах жагсаалт, дууны хуудас эсвэл тоглуулагчийн самбараас дуу эхлүүлнэ. Байнгын самбар доод талд байрлах бөгөөд цомгийн зураг, дууны нэр, дуртай, тоглуулах жагсаалтад нэмэх, хуваалцах, холимог тоглуулах, өмнөх, тоглуулах/түр зогсоох, дараагийн, явцын шилжилт болон буферлэлтийг агуулна. Ямар нэгэн зүйл тоглож эхлэх хүртэл нуугдана."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Дуу засах"
 msgid "Update Song Languages"
 msgstr "Дууны хэл шинэчлэх"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Дууг \"Аккорд\" эсвэл \"Opensong\" хэлбэрээр \"Хуулах\" товчоор хуулж, аппын нэмэлт хэсгүйгээр цагаан дэвсгэр дээр хар бичгээр цэвэрхэн хэвлэх, эсвэл WhatsApp, цахим хаяг, Facebook, VK, SMS, холбоос хуулах эсвэл төхөөрөмжийн хуваалцах цонхоор холбоос хуваалцана. Бүх багц дууг хэвлэхийн тулд {link}-с үзнэ үү."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Үндсэн цэс"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Тоглуулагч горим ба тоглуулах жагсаалт"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Хайлтын текстэд хоёр орлуулагч тэмдэг ажиллана. '*' нь ямар ч урттай тэмдэгтийн дараалал (байхгүй ч болно)-ыг, '.' нь яг нэг тэмдэгтийг илэрхийлнэ. Silent Night-ийг олохын тулд 'sil*nt' эсвэл 'silen.'-ийг туршина. Ихэнх цэг таслал үл тоомсорлогдох бөгөөд '*' болон '.' нь орлуулагч тэмдэг хэвээр үлдэнэ."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "багцыг нээх"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Дараагийнх"
 msgid "Create"
 msgstr "Үүсгэх"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "болон"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Үг, ая"
@@ -642,6 +956,10 @@ msgstr "Үг, ая"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Доорх дууг засаж, эсвэл өөрөө бичсэн дууг нэмээд \"Байршуулах\" товчийг дарна уу. Хэрэв танд MP3 байгаа бол <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> руу илгээнэ үү."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Дууны хуудасны табууд ба {key_label} {and_label} {capo_label} удирдлага"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Нүүр хуудас"
@@ -649,6 +967,10 @@ msgstr "Нүүр хуудас"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Аппын мэдээлэл"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Дуртай дуу ба үнэлгээ"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Түр зогсоох"
 msgid "Back"
 msgstr "Буцах"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Энэ хувилбарт шинэ"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Энэ тоглуулах жагсаалтыг устгахдаа итгэлтэй байна уу?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Онлайн: Бүх хэл, үргэлж дууны хамгийн сүүлийн хувилбартай, бага зай эзэлдэг боловч интернэт шаардаж, удаан"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Дуу оруулах эсвэл засах"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Энгийн дугаар нь дурын дууны ном дахь дууны дугаараар хайна, жишээ нь '123'. 'i1471' гэх мэт ID нь тухайн дууг шууд нээнэ. Дууны дугаараар эрэмбэлбэл дугаартай дуунууд дууны номоор бүлэглэгдэнэ."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Трек"
 msgid "Rename Playlist"
 msgstr "Тоглуулах жагсаалтын нэрийг өөрчлөх"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "{link}-д хайлтын хайрцаг нь зөвхөн хэл, тэмдэглэгээ болон цомгоор шүүнэ. Зөвхөн сайн эсвэл мэргэжлийн чанарын MP3 бичлэгтэй дууг жагсаах бөгөөд тэмдэглэгээний тоо зөвхөн тэдгээр дууг тооцно. Хэл болон тэмдэглэгээ сонгогч нь хайлттай."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Багана"
@@ -711,6 +1053,14 @@ msgstr "Багана"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Холбогдох"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Гар утасны доод самбар"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "хөгжмийн нот"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Орчуулагч"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Тоглож байсныг сэргээх"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Дууны ном хэвлэх"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Доошлуулах"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Алдартай байдал, нэр, үнэлгээ, нэмэгдсэн огноо, шинэчлэгдсэн огноо, дууны дугаар эсвэл оноор эрэмбэлнэ. Хэл, тэмдэглэгээ, дууны ном, тональ, бичлэг, аккорд, хөгжмийн нот, эх хувь эсвэл офлайн дуртай дуунуудаар нарийсгана; Тоглуулагч горимд цомог нэмэгдэнэ. Тэмдэглэгээний чагт нь гурван төлөвтэй: чагтлах нь оруулах, зайлах нь хасах, хоосон нь аль аль нь, дууны тоотой хамт харагдана. Хэл болон тэмдэглэгээ сонгогч нь хайлттай. Хайлтын хайрцгийн хажуудах сумт товч нь нарийн шүүлтүүр сонгогдсон үед өнгөтэй болно."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "дотор"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Өгөгдлийн сан"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Дэлгэц нуух"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Аккордын диаграмм ба аккордын хуудас"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} цент"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Аккордыг үндсэн хэлбэрт нь хялбарчилна, жишээ нь E7/G нь E болно."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Шинэ тоглуулах жагсаалт"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Өмнөх такт"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Аккордын фонтын хэмжээг багасгах"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "дуу нээх"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Дууны жагсаалтад тональ, тактын хэмжээ,
 msgid "Tuner"
 msgstr "Хөглүүр"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Офлайн ашиглахын тулд татах дууны хэлнүүдийг сонгоно. Бүх хэлийг ашиглахын тулд {link}-г \"Онлайн\", эсвэл энэ төхөөрөмж дээрх хэлний багцуудыг ашиглахын тулд \"Офлайн\" болгон сэлгэнэ."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Дуртай: {fav_added} нэмэгдсэн, {fav_skipped} алгасагдсан"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Дууны хуудас"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Тохиргоо ба өгөгдөл"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Үгийг харуулах уу?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Аккордын нэр"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Цомгуудыг хайх"
 msgid "App"
 msgstr "Апп"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Аккорд (таб)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Үзүүлэх төхөөрөмж сонгох"
@@ -852,6 +1255,10 @@ msgstr "Үзүүлэх төхөөрөмж сонгох"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Бүх тоглуулах жагсаалт, дуртай дуу болон тохиргоогоо өөр төхөөрөмж дээр импортлох боломжтой Worship Leader өгөгдлийн файл болгон татаж аваарай."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Багц нээж дуунууд болон нийт тоог хараад, мөрүүдийг чирж эрэмбэлж, багц эсвэл багцын дуу дээр зүүн тийш шудрахад устгана. Жагсаалтаас багцын нэрийг өөрчлөх эсвэл устгах бөгөөд Тоглуулагч горимд бүх тоглуулах жагсаалтыг тоглуулах эсвэл холимог тоглуулна."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Дууны орчуулгууд нэмэх үү?"
 msgid "Welcome to Worship Leader"
 msgstr "Worship Leader-т тавтай морил"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Дууны дээр Харагдах сонголтын шургуулгыг нээж үгийн харагдац, хажуу хажуугийн горим, дуу болон аккордын үсгийн хэмжээ, аккорд асаах/унтраах, аккордын өнгө, аккордыг хялбарчлах, аккордын хүрээ, гитарын хурууны байрлал, аккордын хуудас, H тэмдэглэгээ, сольфеджио болон автомат зөөлтийн хурдыг өөрчилнө. Өөрчлөлт нь шургуулгын ард бүдгэрүүлэлгүй шууд харагдах бөгөөд Өгөгдмөл утгад буцаах нь тэдгээрийг сэргээнэ."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Шинэ дуугаа оруулах нь засварлагчийг таны байгаа хуудас дээр диалог болгон нээх тул хайлт эсвэл багц дахь байрлалаа алдахгүй. Дуу засах нь байгаа дууг ижил засварлагчаар нээнэ. Хоёулаа \"Аккорд\", \"Opensong\" болон \"Elvanto\" хэлбэрийг хүлээн авна."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Хөглүүрт микрофон болон дууны дэмжлэгтэй хөтөч шаардлагатай."
@@ -884,6 +1299,14 @@ msgstr "Хөглүүрт микрофон болон дууны дэмжлэгт
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Аяыг зохицуулсан"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Аккордын хурууны байрлал үгсийн аккордын хажууд өөр хурууны байрлал болон дууны тоглуулалтын хамт нээгдэнэ. Мөн дууны дээд хэсэгт бүх аккордын хурууны байрлалыг харуулж болно; хажуу хажуугийн горимд тэр хуудас болон аккордын удирдлага хоёр баганыг хамарна."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Хөгжмийн нотийг товшиход тоглуулах эсвэл түр зогсооно. Үүний дээрх удирдлагаар эхлэл рүү буцах, өмнөх тактын эхэнд очих, эсвэл тоглуулах, түр зогсооно. Хөгжмийн нотийг удаан дарах (эсвэл баруун товших), эсвэл хоёр удаа товшиход эхнээс дахин эхэлнэ."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Татах"
 msgid "Select Key"
 msgstr "Тональ сонгох"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Дууны мөрүүд"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Дуу засварлах"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Шүлэг"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Багц"
@@ -920,6 +1350,15 @@ msgstr "Аккорд оруулах уу?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Дууны өгөгдлийн сан"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Библийн лавлагаа нээхэд ашиглах Библийн хувилбар."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Дууны жагсаалтын харагдах байдал"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Цомгууд оруулах"
 msgid "Song"
 msgstr "Дуу"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Автомат зөөлтийн хурд"
@@ -950,6 +1389,10 @@ msgstr "Автомат зөөлтийн хурд"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Тоглуулах жагсаалт үүсгэж, дуу нэмэх"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Багц нээгээд Дууны ном хэвлэхийг сонгон шууд харагдах урьдчилсан харагдацтай дууны ном үүсгэнэ. Цаасны хэмжээ, үсэг болон аккордын хэмжээ, багана, дууны номын хэл болон хажуу хажуугаар орчуулга сонгоод, аккорд, нүүр хуудас, капо болон тональ, орчуулгын эх дууны нэр, эх үүсвэр болон дугаар, орчуулгын эх дууны жагсаалт, тональ жагсаалт, цомог, Библийн лавлагаа, зохиогчид болон дууны ID-г оруулах эсвэл орхино. Хэвлээд өгөгдмөл утгад буцаана, тохиргоо нь энэ төхөөрөмж дээр хадгалагдана."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Дахилтын өмнөх"
 msgid "App mode"
 msgstr "Аппын горим"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Үндсэн дууны хажууд хоёр дахь орчуулгыг ижил өргөнтэй хоёр баганад харуулна. Хоёр дахь баганад зөвхөн үг байх бөгөөд аккорд, аккордын хурууны байрлалгүй."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Хөглүүрийг үргэлжлүүлэх"
@@ -993,6 +1440,10 @@ msgstr "Тоглуулах жагсаалтыг устгах уу?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Өгөгдлийн сан шинэчлэгдсэнгүй, интернет холболтоо шалгана уу."
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Бичих явцад хайх"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Worship Leader өгөгдлийн файлыг импортлоно уу эсвэл чирж тавина уу. Одоо байгаа тоглуулах жагсаалт болон дуртай дуу хадгалагдана; ижил ID-тай тоглуулах жагсаалт импортолсон хуулбар шинэ байвал шинэчлэгдэнэ."
@@ -1003,6 +1454,10 @@ msgstr "Worship Leader өгөгдлийн файлыг импортлоно уу
 msgid "Updating the database..."
 msgstr "Мэдээллийн сан шинэчлэгдэж байна..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Хэсгүүдийг шүлэгт [V1], дахилтад [C1], гүүрэнд [B1], дахилтын өмнөх хэсэгт [P1] гэж эхлүүлнэ. Аккордыг үгсийн мөрийн дээр . -ээр эхэлсэн мөрөнд байрлуулна, үгийн мөр нь зайгаар эхэлнэ. Доогуур зураас (_) болон илүүдэл зайг үл тоомсорлоно. Мөрийг // дотор хийвэл хоёр удаа давтана; /// гурван удаа давтана, илүү олон налуу зураас илүү олон давтана."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Бусад хэл"
@@ -1012,6 +1467,10 @@ msgstr "Бусад хэл"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Тэмдэглэгээ"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Бүх багц эсвэл тоглуулах жагсаалт, дуртай дуу болон тохиргоог Worship Leader өгөгдлийн файл болгон экспортлоод, өөр төхөөрөмж дээр импортлох эсвэл чирж тавина. Байгаа зүйлс хадгалагдаж, импортолсон хуулбар шинэ байвал тохирох багцууд шинэчлэгдэнэ."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Фонтын хэмжээг багасгах"
 msgid "Instrumental Recordings"
 msgstr "Хөгжмийн бичлэг"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Үгсийн аккорд дээр хулганаа аваачих эсвэл товшиход гитарын диаграмм харагдаж, өөр хурууны байрлалуудыг эргүүлж, аккордыг тоглуулна. Харагдах сонголтоос дууны дээд хэсэгт бүх аккордын хурууны байрлалыг харуулна; олон хурууны байрлалтай диаграммууд товших бүрт эргэлдэнэ."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Нэг нот тоглоно уу"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Илрүүлсэн нот, давтамж, цент, хөглүүрийн залгуур болон дээшлүүлэх эсвэл доошлуулах зөвлөмжийг харуулна. Хроматик, гитар, бас, укулеле эсвэл хийл сонгож, сонгосон хөгжмийн зэмсгийн хүлээгдэж буй чавхдасыг харж, A4 жишиг хөгийг тохируулна. Хуудас нуугдах эсвэл \"Хөглүүрийг түр зогсоох\" дарахад микрофон түр зогсоно."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Багцын нэр өөрчлөх"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Тоглуулагчийн дууны хуудас нь дууны MP3 бичлэгүүдийг жагсаана. Нэгийг нь тухайн дууны дуртай бичлэг болгон тэмдэглэнэ; дуу эхлэхэд энэ нь өгөгдмөл болох бөгөөд жагсаалтаас өөр бичлэгийг мөн тоглуулж болно."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Аккордын хүрээг харуулах"
 msgid "Refresh Song"
 msgstr "Дууг сэргээх"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Үзүүлэх сонголтууд"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Worship Leader болон Тоглуулагчийн хооронд хүссэн үедээ сэлгэнэ. Тоглуулагч горимд зөвхөн сайн эсвэл мэргэжлийн чанарын MP3 бичлэгтэй дууг жагсаах бөгөөд хайлт нь хэл, тэмдэглэгээ болон цомгоор шүүнэ."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Дууны ID оруулах"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Аппын өнгөний загварыг сонгоно. Хэвлэх нь үргэлж цагаан дэвсгэр дээр хар бичгээр хэвлэгдэнэ."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Энэ дуу энэ тоглуулах жагсаалтад аль хэдийн байна. Дахин нэмэх боломжгүй."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Багц ба тоглуулах жагсаалт"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Үсгийн хэмжээ"
 msgid "External window"
 msgstr "Гадаад цонх"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Хэсгүүдийг [Verse 1], [Chorus], [Bridge] эсвэл [Prechorus]-ээр эхлүүлнэ; бусад гарчгийг шүлэг гэж үзнэ. Аккордыг үеийн өмнө дөрвөлжин хаалтанд шууд бичнэ, жишээ нь [G]Amazing grace. Доогуур зураас (_) болон илүүдэл зайг үл тоомсорлоно. Мөрийг // дотор хийвэл хоёр удаа давтана; /// гурван удаа давтана, илүү олон налуу зураас илүү олон давтана."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Дуу байршуулах"
@@ -1082,6 +1573,10 @@ msgstr "Дуу байршуулах"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Дууны санг татаж эсвэл суулгахад алдаа гарлаа. Төхөөрөмжийнхөө багтаамж хүрэлцэхгүй эсвэл интернэт холболтонд асуудал гарсан байж магадгүй. Шалгаад дахин оролдоно уу."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "мөрийн үйлдлийг ашиглах эсвэл нээх"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Номд одоогоор дуу байхгүй байна. Нэмэхи
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Аккордыг сольфеджиогоор (до ре ми) харуулах уу?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Хуулах, хэвлэх ба хуваалцах"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Worship Leader-ийн дуу"
 msgid "No limit"
 msgstr "Хязгааргүй"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Зөвхөн Worship Leader горимд"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Дуунд нот байгаа үед үг, аккорд болон {link}-ийн хооронд сэлгэнэ. Тональ болон капогийн удирдлага хоёр харагдацыг шууд шинэчилж, дуу нээлттэй үед дэлгэц унтрахгүй, капогийн тохиргоог багц дахь дуутай хамт хадгалж болно."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Экспорт ба импорт"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Дууны номын нэр эсвэл цомгийн нэртэй тохирох текст нь дуунуудын дээр тохирох дууны ном болон цомгуудыг харуулна. Дууны ном дээр дарвал шүүнэ, цомог дээр дарвал түүний дуунуудыг харуулна."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Аккордыг герман/орос тэмдэглэгээгээр (B
 msgid "Display Chords?"
 msgstr "Аккордыг харуулах уу?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Байгуулалт"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Та аппыг нээх үед өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгддэг. Дараагийн шинэчлэл маргааш болно"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Офлайн горимд өгөгдлийн сан 7 хоног тутам автоматаар шинэчлэгдэх бөгөөд Тохиргоо нь дараагийн шинэчлэл хэзээ болохыг харуулна. Гараар сэргээхийн тулд \"Дуунуудыг шинэчлэх\" ашиглана; өгөгдлийн сангийн төрлийг солиход явц харагдаж, бүтэлгүйтвэл дахин оролдох сонголт гарна."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Бичлэг ба видео"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Видео"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Дууны санг амжилттай татаж суулгалаа"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Дуунаас үзүүлэх"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Цомог сонгох"
 msgid "Delete Set?"
 msgstr "Багцыг устгах уу?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "гар утасны доод самбар"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "MP3 болон хөгжмийн бичлэгийг тоглуулж, видеог жижиг тоглуулагчаар нээж, хөгжмийн нотын PDF-ийг татна. Аудио тоглуулагч бүр тоглуулах/түр зогсоох, шилжих мөр болон цагтай. Төгсгөлд нь хуваалцах товчтой бөгөөд бичлэгийг татах боломжтой бол татах товч (эсвэл татах хуудас руу холбоос товч) байна; татах боломжгүй дуунууд тэдгээрийг нууна."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Аппыг дахин ачаалах"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Уламжлалт"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Микрофоны зөвшөөрлийн мессежүүд"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Тоглуулагч горим эхлэхэд автоматаар."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Тоглуулах жагсаалт болон дуртай дуунуу
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Үдшийн"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Тоглуулагч горим"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Таны цахим хаяг"
 msgid "Play"
 msgstr "Тоглуулах"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "зүүн эсвэл баруун тийш шудрах"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "Мессеж"
@@ -1218,6 +1781,10 @@ msgstr "Мессеж"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Темп"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Хэрхэн хүрэх вэ:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Дууны жагсаалт"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "сонгосон Библийн хувилбар"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Бичлэг ба дуртай бичлэг"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Зургийн гэрэлтүүлэг"
 msgid "My Favourite"
 msgstr "Миний дуртай дуу"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Оруулах"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Тохиргоо"
 msgid "No Lyrics"
 msgstr "Үг байхгүй"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Видео нь таныг YouTube руу гаргахын оронд апп доторх хөвөгч жижиг тоглуулагчид нээгдэнэ. Энэ нь идэвхтэй загварыг дагаж, аудио тоглуулагчийг түр зогсоож, анхны YouTube холбоосыг нэг товшилтоор хүртээмжтэй байлгана."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "До"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Энэ төхөөрөмж дээр бүтэн дэлгэцийн үзүүлбэрт \"Энэ монитор\", хөрвүүлэх дэлгэц боломжтой бол \"Хоёрдахь монитор эсвэл утасгүй дэлгэц\", эсвэл синхрончлогдсон гүйлгэлттэй тусдаа загварлаг цонхонд \"Гадаад цонх\" сонгоно. Нэг дэлгэцийн үзүүлбэр нь том өмнөх, дараагийн болон хаах удирдлагатай; хоёр дэлгэц нь хөтлөгчийн удирдлагыг энэ төхөөрөмж дээр үлдээнэ."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Энэ дуу энэ багцад аль хэдийн байна. Дах
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Микрофоныг өөр апп аль хэдийн ашиглаж байна."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Аппын горим солих"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Дууны хуудасны баруун талын дэлгэрэнгүй самбар"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Эхлүүлэх өгөгдлийг татахад алдаа гарла
 msgid "No song selected"
 msgstr "Дуу сонгоогүй байна"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Микрофоныг сонсож, нот, цент болон хөдөлж буй хөглүүрийн залгуурыг харуулна. Хроматик, гитар, бас, укулеле эсвэл хийл сонгож, A4 жишиг хөгийг тохируулан, хүссэн үедээ микрофоныг түр зогсооно."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Дууны хэл сонгох"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Хагас тоноор транспозлох"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Тусламжийн хэсгүүд"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Бичлэгүүд"
@@ -1322,6 +1925,10 @@ msgstr "Бичлэгүүд"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Дууны үсгийн хэмжээ"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "хурд"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Апп татах"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Хөглүүрийг эхлүүлэх"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Дууны харагдах сонголтын шургуулга"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Бүгдийг харуулах: нарийн хайлт, аккорд, 
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматик"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Тоглуулалт ба дараалал"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Үгийг харуулах уу? (утас нь шалгагдаж бо
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Нийт {total} үр дүнгээс {first}-ээс {last} хүртэл харуулж байна"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "Дууны дэлгэрэнгүй дэх Библийн лавлагаанууд таны сонгосон Библийн хувилбарт нээгдэнэ. Хувилбарыг Тохиргооноос сонгон хадгалах бөгөөд хувилбарууд нь хэлээр бүлэглэгдсэн байна."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Эх үүсвэр"
@@ -1392,9 +2011,17 @@ msgstr "Эх үүсвэр"
 msgid "Chords"
 msgstr "Аккорд"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Багц ба тоглуулах жагсаалт хуваалцах"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Энэ монитор"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Хайлт"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Дууг оруулж чадсангүй - интернэтэд холб
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Сүүлд шинэчлэгдсэн"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Хөглүүр нь микрофоны зөвшөөрлийг хүлээж байгаа эсэх, зөвшөөрөл татгалзагдсан, микрофон олдоогүй, эсвэл өөр апп микрофоныг ашиглаж байгаа эсэхийг тодорхой харуулна."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Доорх жишээ нь оруулах хэлбэр бүрийн хувьд таны интерфейсийн хэлээр дууны эхний хэсгүүдийг харуулна."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Одод"
 msgid "Show more search options"
 msgstr "Хайлтын нэмэлт сонголтыг харуулах"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Дууны хэлнүүд"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Харанхуй горим"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Автомат зөөлт ба дэлгэцийг асаалттай байлгах"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Офлайн ба онлайн өгөгдлийн сангууд"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Дууны тональ жагсаалт"
 msgid "Chord colour"
 msgstr "Аккордын өнгө"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Хөглүүр апп"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Библийн лавлагаа"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Лайв багц хуваалцах"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "гарчгийн мөр"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Бүх багц, дуртай дуу болон тохиргоогоо �
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Хаах"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "хайлтын хайрцаг"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "дууны хуудас"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Тоглуулагч горим нь өгөгдлийн сан, багц/тоглуулах жагсаалт болон тохиргоог Worship Leader горимтой хуваалцдаг боловч аккорд, хэвлэх, засварлах болон лайв багц хуваалцах зэрэг удирдах хэрэгслүүдийг хасна."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Worship Leader өгөгдлийн файлыг импортлоно уу
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Хуваалцах"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Үзүүлэх үгсийн ард сүүдэр нэмж, арын зураг дээр тод уншигдахуйц байлгана."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Засвар, бичлэг эсвэл бусад асуудлаар аппын холбоо барих хаяг руу имэйл илгээнэ үү: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Хөгжмийн зэмсэг"
 msgid "Bible version"
 msgstr "Библийн хувилбар"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Багцыг эхний дуунаас нь эхлэн үзүүлбэр болгон эхлүүлж болно. Багц үзүүлж байх үед сумын товчнууд өмнөх эсвэл дараагийн дуу руу шилжиж, хөтлөгч нь багцын нэр болон байрлалыг харуулна."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Ля"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Цэс"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Хажуу хажуугаар орчуулга"
 

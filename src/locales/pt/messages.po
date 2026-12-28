@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pt\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Crie listas de reprodução na página Listas de reprodução, adicione músicas a partir de qualquer página de música do Reprodutor ou da barra e reproduza ou embaralhe a lista inteira. As listas de reprodução podem ser renomeadas, deletadas, reordenadas e compartilhadas como cópias."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Hinário"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Fechar opções de exibição"
@@ -24,6 +32,10 @@ msgstr "Uma lista de Worship Leader"
 msgid "Tune up"
 msgstr "Subir o tom"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "A rolagem automática faz a música descer pela tela na velocidade que você escolher e para se você rolar manualmente. Em dispositivos compatíveis, a tela também permanece ligada enquanto uma música está aberta."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Arquivo baixado com sucesso"
@@ -31,6 +43,10 @@ msgstr "Arquivo baixado com sucesso"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Procurar novamente telas sem fio"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Solfejo"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Partitura"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "O link não pôde ser copiado - pressione Ctrl+C agora para copiá-lo"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "abra uma música e pressione"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Incluir referências bíblicas"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Letra, acordes e partitura"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "Online: Todos os idiomas. Requer conexão com internet e é mais lento"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Formato:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Um painel lateral na página da música com pré-visualização ao vivo atrás dele e sem desfoque. Ajuste os tamanhos de fonte da música e dos acordes, a cor dos acordes, simplificar acordes, caixas de acordes, traduções lado a lado, montagens de acordes, a folha de todos os acordes, notação H, solfejo e velocidade da rolagem automática, ou redefina tudo para os padrões."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Offline: Funciona sem internet e é mais rápido com pacotes de idioma baixados. O padrão sempre que possível"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "página da lista"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Não foi possível mudar o idioma - talvez você não esteja conectado à internet."
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Offline: baixe pacotes de idiomas para uso offline"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Base de dados atualizada"
 
@@ -98,6 +126,18 @@ msgstr "Renomear"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Gravação favorita"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Deslize para a esquerda ou direita em uma página de música no celular para passar para a próxima ou anterior música dos resultados da busca ou da lista. Deslizes verticais continuam rolando a página."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Deslizar entre músicas"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Um segundo modo do aplicativo para reproduzir músicas em vez de conduzir com acordes. Ele só lista músicas com gravações MP3 de boa qualidade ou qualidade profissional, adiciona uma barra de reprodutor persistente com fila, aleatório, avanço e buffer, e permite marcar uma gravação favorita para cada música."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Mostrar tela"
 msgid "Translation of"
 msgstr "Tradução de"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Filtros de busca"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Importação concluída"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Compartilhe uma lista ao vivo que é atualizada para todos quando você a altera, ou compartilhe uma cópia que permanece fixa. Listas de reprodução do Reprodutor são compartilhadas como cópias. O compartilhamento usa o mesmo menu de compartilhamento das músicas."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Direitos autorais"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Desenhar uma caixa ao redor de cada acorde."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Caixas de acordes"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Escolha se a apresentação mostra acordes, defina o texto e as cores dos acordes, adicione uma imagem de fundo com brilho e desfoque, sombra do texto, texto no topo ou no meio, diapositivos separados por seção com títulos e máximo de linhas por diapositivo, e pré-visualize as alterações ao vivo. Redefinir para os padrões restaura a aparência original."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Fórmula de compasso"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Coloque os acordes na linha acima da letra, espaçados sobre a palavra onde mudam. Linhas em branco separam seções; recue um bloco em dois espaços para transformá-lo em refrão. Traços (-) e sublinhados (_) preenchem espaço para alinhamento e são ignorados. Envolva uma linha em // para repeti-la duas vezes; /// repete três vezes, e mais barras repetem mais."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Letra"
 msgid "Retry"
 msgstr "Tentar novamente"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Formatos de entrada de músicas"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "Youtube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(Original)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Criador de livros de músicas"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "qualquer linha de música"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "Sol"
 msgid "Name"
 msgstr "Nome"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Ao reabrir o modo Reprodutor, ele restaura a última lista de reprodução e a posição de reprodução, pronto para continuar."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Afinado"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Atualizações da base de dados"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "padrões em"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Tom"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "A base de dados é atualizada automaticamente a cada 7 dias quando você abre o aplicativo. A próxima atualização será hoje"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Escolha se a apresentação mostra acordes, defina o texto e as cores dos acordes na apresentação, adicione uma imagem de fundo com brilho e desfoque, sombra do texto, texto no topo ou no meio, diapositivos separados por seção com títulos e máximo de linhas por diapositivo, e pré-visualize as alterações ao vivo. Uma página de lista pode iniciar a lista inteira como apresentação ou abrir uma janela externa do apresentador com rolagem sincronizada."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Diagramas de acordes e a folha de todos os acordes"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Opções de apresentação e apresentação da lista"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Escolher os livros de músicas"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Abra uma música em qualquer linha, favorite-a, adicione-a a uma lista ou lista de reprodução, ou compartilhe-a. Pressione e segure uma música (ou clique com o botão direito) para adicioná-la diretamente a uma lista. No modo Reprodutor cada linha também tem um botão de reprodução. Os símbolos no final de uma linha mostram \"Somente as favoritas\", \"Não é uma tradução\", \"Acordes\", \"Gravações da música\" e \"Partitura\"."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Desfoque da imagem"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Como você quer compartilhar isto?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "botões de formato"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Aumentar tamanho da fonte"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Buscar"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Esconder a letra atrás de uma tela de segurança para locais onde celulares podem ser verificados."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Aguardando permissão para usar o microfone..."
 msgid "Zoom in"
 msgstr "Ampliar"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Usar H em vez de B para notação de acordes alemã e russa, ou usar nomes de acordes dó ré mi em vez de letras."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Nenhum resultado encontrado"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Listas: {added} adicionadas, {updated} atualizadas, {skipped} ignoradas"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Correspondências de livros de músicas e álbuns"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Detalhes da música, traduções e referências bíblicas"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Afinador por microfone"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Adicionar músicas a listas ou listas de reprodução"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Formato de entrada de música"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Si"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "ou"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Imprimir"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Inicie uma apresentação em tela única ou envie a letra para um segundo monitor ou tela sem fio. F11 alterna a apresentação, Esc sai, as teclas de seta avançam pelos versos ou músicas da lista, e os controles do apresentador ficam neste dispositivo ao transmitir. Veja {link} para as opções."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Cor do texto"
 msgid "Could not load image"
 msgstr "Não foi possível carregar a imagem"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Ajuda"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Adicionar à lista"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Partitura"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Adicionar à lista"
 msgid "Reset to defaults"
 msgstr "Redefinir para os padrões"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Mostrar um verso ou seção de cada vez na apresentação, com setas para navegar entre os diapositivos."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Busca do Reprodutor"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Apenas ouça adoração e veja a letra"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Links de referências bíblicas e versões da Bíblia"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Idioma do aplicativo"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Deletar"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Mini reprodutor do YouTube no aplicativo"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "Impresso em https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Todos os idiomas"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Tela única e tela dupla"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Todos os idiomas"
 msgid "Cancel"
 msgstr "Cancelar"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Abrir uma lista"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "A busca começa na caixa de busca. Digite texto simples, curingas, um número de música ou um id exato de música."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Ré"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Mais populares"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Anterior"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Marque uma música como favorita e dê a ela de 1 a 5 estrelas. As favoritas podem ser filtradas na base de dados offline, e o modo Reprodutor também permite favoritar uma gravação específica."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Mostrar todas as {count} traduções"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Limpar texto"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "menu lateral"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Exibir letra"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Índice"
 msgid "Simplify chords"
 msgstr "Simplificar acordes"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Faz a música descer pela tela na velocidade que você escolher e para quando você rola manualmente. Inicie ou pare com o botão \"Rolagem automática\" ao lado dos controles de tom e capotraste."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "no menu ..."
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Mostrar uma segunda tradução ao lado da música principal em duas colunas de igual largura. A coluna secundária contém apenas a letra, sem acordes nem montagens de acordes. Escolha outra tradução na lista suspensa ou troque de música."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "procurar novamente em"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "Notação H"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Letra e Acordes"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "mensagem de permissão"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "no modo Reprodutor"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Baixo"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Ordenar"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "O painel direito mostra o título, títulos alternativos, traduções originais e relacionadas, livro de músicas de origem e número, autores, notas de música e referências bíblicas, ano, idioma, etiquetas, álbuns, avaliações e gravações. As referências bíblicas abrem em {link}; tocar em uma fonte, autor, etiqueta ou álbum filtra a lista de busca."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Mostrar o tom, a fórmula de compasso e o andamento em cada linha da lista de músicas."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Tema"
 msgid "Song Languages"
 msgstr "Idiomas das músicas"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Curingas"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Idioma a usar para o texto no livro de músicas"
 msgid "Playlists"
 msgstr "Listas de reprodução"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Cabeçalho do computador"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Reduzir"
@@ -490,9 +732,17 @@ msgstr "Reduzir"
 msgid "View Options"
 msgstr "Opções de exibição"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Mostrar o diagrama do acorde de violão ao lado de cada acorde na letra, com montagens alternativas e reprodução de áudio."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Listas de reprodução: {added} adicionadas, {updated} atualizadas, {skipped} ignoradas"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Gerenciar listas e listas de reprodução"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Não foi possível exportar os dados"
 msgid "Enable More Languages"
 msgstr "Ativar mais idiomas"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Números e IDs de músicas"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Tom de referência"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Digite parte de um título, uma frase da letra, um autor ou outros metadados da música. A correspondência ignora maiúsculas/minúsculas, acentos e pontuação, e um espaço mantém as palavras juntas como uma frase; por exemplo 'hes' encontra \"He's\" e 'amazing grace' encontra a frase. Sem filtro de idioma, busca em todos os idiomas de música carregados."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Impressão"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Aplicativo nativo disponível"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "filtros de busca"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Rolar para a esquerda"
 msgid "Add Song to Playlist"
 msgstr "Adicionar música à lista de reprodução"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Apresentar lista"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Sair da apresentação"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Offline funciona sem conexão com a internet e é mais rápido. Online sempre tem a versão mais recente das músicas e precisa de menos armazenamento. O aplicativo usa offline sempre que possível como padrão. Veja {link} para alterar os pacotes baixados."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Título da Música"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Cor personalizada"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Voltar ao início"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Não foi possível iniciar o microfone. Tente novamente."
 msgid "Add to playlist"
 msgstr "Adicionar à lista de reprodução"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Adicione a música atual a uma lista ou lista de reprodução existente, ou digite um novo nome para criar uma ao mesmo tempo. A mesma música não pode ser adicionada duas vezes à mesma lista."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Mostrar títulos das secções"
@@ -592,9 +874,21 @@ msgstr "Mostrar títulos das secções"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Linha da lista ou lista de reprodução"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Fundo"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Apresentando"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Inicie uma música a partir de uma linha de busca, de uma lista de reprodução, de uma página de música ou da barra do reprodutor. A barra persistente fica na parte inferior e inclui capa do álbum, título, favoritar, adicionar à lista de reprodução, compartilhar, aleatório, anterior, reproduzir/pausar, próxima, avanço na barra de progresso e buffer. Ela fica oculta até algo estar tocando."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Corrigir música"
 msgid "Update Song Languages"
 msgstr "Atualizar idiomas das músicas"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Copie a música como \"Acordes\" ou \"Opensong\" com seu botão \"Copiar\", imprima uma música limpa em preto no branco sem a interface do aplicativo, ou compartilhe um link por WhatsApp, email, Facebook, VK, SMS, copiar link ou o menu de compartilhamento do dispositivo. Para imprimir uma lista inteira de músicas, veja {link}."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Navegação principal"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Modo Reprodutor e listas de reprodução"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Dois curingas funcionam no texto de busca. '*' representa qualquer sequência de caracteres, inclusive nenhum, e '.' representa exatamente um caractere. Tente 'sil*nt' ou 'silen.' para encontrar Silent Night. A maioria da pontuação é ignorada, enquanto '*' e '.' são mantidos como curingas."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "abrir a lista"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Próxima"
 msgid "Create"
 msgstr "Criar"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "e"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Letra e música"
@@ -642,6 +956,10 @@ msgstr "Letra e música"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Por favor, corrija a música abaixo, ou adicione uma que você mesmo escreveu e clique no botão \"Enviar\". Se você possui MP3s, por favor, envie-os para <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Abas da página da música e os controles {key_label} {and_label} {capo_label}"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Início"
@@ -649,6 +967,10 @@ msgstr "Início"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Informações do aplicativo"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Favoritas e avaliações"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Pausar"
 msgid "Back"
 msgstr "Voltar"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Novidades nesta versão"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Você realmente quer deletar esta lista de reprodução?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Online: Todos os idiomas, sempre as músicas mais recentes e usa menos armazenamento, mas precisa de internet e é mais lento"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Enviar ou corrigir uma música"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Um número simples busca o número da música em qualquer livro de músicas, por exemplo '123'. Um id como 'i1471' abre essa música diretamente. Ordenar por Número da música agrupa as músicas numeradas por livro de músicas."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Faixa"
 msgid "Rename Playlist"
 msgstr "Renomear lista de reprodução"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "Em {link}, a caixa de busca só filtra por idioma, etiquetas e álbum. Só são listadas músicas com gravações MP3 de boa qualidade ou qualidade profissional, e as contagens das etiquetas contam apenas essas músicas. Os seletores de idioma e etiquetas são pesquisáveis."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Colunas"
@@ -711,6 +1053,14 @@ msgstr "Colunas"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Contato"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Barra inferior do celular"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "partitura"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Tradutor"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Restaurar o que estava tocando"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Imprimir livro de músicas"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Descer o tom"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Ordene por popularidade, título, avaliação, data de adição, data de atualização, número da música ou ano. Filtre por idioma, etiquetas, livros de músicas, tom, gravações, acordes, partitura, originais ou favoritas offline; o modo Reprodutor adiciona álbum. As caixas de seleção das etiquetas têm três estados: marcar para incluir, X para excluir, em branco para qualquer um, com contagens de músicas exibidas. Os seletores de idioma e etiquetas são pesquisáveis. O botão de seta ao lado da caixa de busca fica colorido quando algum filtro avançado está selecionado."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "em"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Base de dados"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Ocultar tela"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Diagramas de acordes e folha de acordes"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} cents"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Reduzir acordes à sua forma básica, por exemplo E7/G se torna E."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Nova lista de reprodução"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Compasso anterior"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Diminuir tamanho da fonte dos acordes"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "abrir uma música"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Mostrar tom, fórmula de compasso e andamento na lista de músicas"
 msgid "Tuner"
 msgstr "Afinador"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Escolha quais idiomas de músicas baixar para uso offline. Mude {link} para \"Online\" para usar todos os idiomas ou \"Offline\" para usar os pacotes de idioma neste dispositivo."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favoritas: {fav_added} adicionadas, {fav_skipped} ignoradas"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Página da música"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Configurações e dados"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Exibir letra?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Nomes dos acordes"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Buscar álbuns"
 msgid "App"
 msgstr "Aplicativo"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Acordes (tab)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Escolha o dispositivo de apresentação"
@@ -852,6 +1255,10 @@ msgstr "Escolha o dispositivo de apresentação"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Baixe todas as suas listas de reprodução, favoritas e configurações como um arquivo de dados do Worship Leader que pode ser importado em outro dispositivo."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Abra uma lista para ver suas músicas e o total, arraste as linhas para reordená-las e deslize para a esquerda em uma lista ou música da lista para deletá-la. Renomeie ou delete uma lista da lista, e no modo Reprodutor reproduza ou embaralhe a lista de reprodução inteira."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Adicionar traduções das músicas?"
 msgid "Welcome to Worship Leader"
 msgstr "Bem-vindo ao Worship Leader"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Abra o painel Opções de exibição sobre a música para alterar a visibilidade da letra, o modo lado a lado, os tamanhos de fonte da música e dos acordes, acordes ativados/desativados, cor dos acordes, simplificar acordes, caixas de acordes, montagens de violão, folha de acordes, notação H, solfejo e velocidade da rolagem automática. As alterações são pré-visualizadas imediatamente sem desfoque atrás do painel, e Redefinir para os padrões as restaura."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Enviar nova música abre o editor como uma caixa de diálogo sobre a página atual, para você não perder a busca nem sua posição em uma lista. Corrigir música abre o mesmo editor para uma música existente. Ambos aceitam os formatos \"Acordes\", \"Opensong\" e \"Elvanto\"."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "O afinador precisa de um navegador com suporte a microfone e áudio."
@@ -884,6 +1299,14 @@ msgstr "O afinador precisa de um navegador com suporte a microfone e áudio."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Arranjado por"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "As montagens dos acordes abrem ao lado do acorde na letra, com montagens alternativas e reprodução de áudio. Você também pode mostrar todas as montagens dos acordes no topo da música; no modo lado a lado, essa folha e os controles de acordes ocupam as duas colunas."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Toque na partitura para reproduzir ou pausar. Use os controles acima dela para voltar ao início, ir para o começo do compasso anterior ou reproduzir e pausar. Pressione e segure a partitura (ou clique com o botão direito nela) ou toque duas vezes para começar novamente do início."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Baixar"
 msgid "Select Key"
 msgstr "Selecionar tom"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Linhas de músicas"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Edição de músicas"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Verso"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Lista"
@@ -920,6 +1350,15 @@ msgstr "Incluir acordes?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Base de dados das músicas"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "A versão da Bíblia usada quando você abre uma referência bíblica."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Exibição da lista de músicas"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Incluir álbuns"
 msgid "Song"
 msgstr "Música"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Velocidade da rolagem automática"
@@ -950,6 +1389,10 @@ msgstr "Velocidade da rolagem automática"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Criar lista de reprodução e adicionar música"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Abra uma lista e escolha Imprimir livro de músicas para construir um livro de músicas com pré-visualização ao vivo. Escolha o tamanho do papel, os tamanhos de fonte e de acordes, colunas, idioma do livro de músicas e traduções lado a lado, depois inclua ou omita acordes, a página de capa, capotraste e tom, título da fonte da tradução, fontes e números, índice das músicas de origem da tradução, índice de tons, álbuns, referências bíblicas, autores e IDs das músicas. Imprima, redefina para os padrões, e as configurações são lembradas neste dispositivo."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Pré-refrão"
 msgid "App mode"
 msgstr "Modo do aplicativo"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Mostrar uma segunda tradução ao lado da música principal em duas colunas de igual largura. A coluna secundária contém apenas a letra, sem acordes nem montagens de acordes."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Retomar afinador"
@@ -993,6 +1440,10 @@ msgstr "Deletar lista de reprodução?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Falha na atualização, por favor verifique sua conexão com a internet"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Buscar enquanto digita"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Importe ou arraste e solte um arquivo de dados do Worship Leader. As listas de reprodução e favoritas existentes são mantidas; listas de reprodução com o mesmo ID são atualizadas se a cópia importada for mais recente."
@@ -1003,6 +1454,10 @@ msgstr "Importe ou arraste e solte um arquivo de dados do Worship Leader. As lis
 msgid "Updating the database..."
 msgstr "Atualizando o banco de dados..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Comece seções com [V1] para verso, [C1] para refrão, [B1] para ponte e [P1] para pré-refrão. Coloque os acordes em uma linha começando com . acima da linha da letra, que começa com um espaço. Sublinhados (_) e espaços extras são ignorados. Envolva uma linha em // para repeti-la duas vezes; /// repete três vezes, e mais barras repetem mais."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Outros idiomas"
@@ -1012,6 +1467,10 @@ msgstr "Outros idiomas"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Etiquetas"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Exporte todas as listas ou listas de reprodução, favoritas e configurações como um arquivo de dados do Worship Leader, depois importe ou arraste e solte o arquivo em outro dispositivo. Os itens existentes são mantidos e as listas correspondentes são atualizadas quando a cópia importada é mais nova."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Diminuir tamanho da fonte"
 msgid "Instrumental Recordings"
 msgstr "Gravações instrumentais"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Passe o mouse ou toque em um acorde na letra para mostrar seu diagrama de violão, alternar entre montagens alternativas e tocar o acorde. Mostre todas as montagens dos acordes no topo da música em Opções de exibição; diagramas com várias montagens alternam quando tocados."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Toque uma única nota"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Mostra a nota detectada, a frequência, os cents, um medidor de afinação e uma dica para subir ou descer o tom. Escolha cromático, guitarra, baixo, ukulele ou violino, veja as cordas esperadas para o instrumento escolhido, e ajuste o tom de referência A4. O microfone é pausado quando a página fica oculta ou você pressiona \"Pausar afinador\"."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Renomear lista"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "A página da música do Reprodutor lista as gravações MP3 da música. Marque uma como a gravação favorita para essa música; ela se torna o padrão quando a música começa, e você ainda pode reproduzir qualquer outra gravação da lista."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Mostrar caixas de acordes"
 msgid "Refresh Song"
 msgstr "Atualizar música"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Opções de apresentação"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Alterne entre Worship Leader e Reprodutor a qualquer momento. O modo Reprodutor só lista músicas com gravações MP3 de boa qualidade ou qualidade profissional, e sua busca filtra por idioma, etiquetas e álbum."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Incluir IDs das músicas"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Escolha o esquema de cores do aplicativo. A impressão sempre permanece preto no branco."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Esta música já está nesta lista de reprodução. Não pode ser adicionada novamente."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Listas e listas de reprodução"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Tamanho da fonte"
 msgid "External window"
 msgstr "Janela externa"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Comece seções com [Verse 1], [Chorus], [Bridge] ou [Prechorus]; outros títulos são tratados como versos. Os acordes ficam inline entre colchetes logo antes da sílaba, por exemplo [G]Amazing grace. Sublinhados (_) e espaços extras são ignorados. Envolva uma linha em // para repeti-la duas vezes; /// repete três vezes, e mais barras repetem mais."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Enviar música"
@@ -1082,6 +1573,10 @@ msgstr "Enviar música"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Houve um erro ao baixar ou instalar as bases de dados das músicas. Pode ser que seu dispositivo esteja sem memória ou sua internet esteja com algum problema. Por favor, tente novamente."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "use as ações da linha ou abra para"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Nenhuma música no livro no momento. Por favor, arraste uma música da l
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Acordes em solfejo (dó ré mi)?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Copiar, imprimir e compartilhar"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Uma música do Worship Leader"
 msgid "No limit"
 msgstr "Sem limite"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Somente no modo Worship Leader"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Alterne entre letra e acordes e a {link} quando uma música tem partitura. Os controles de tom e capotraste atualizam ambas as visualizações ao vivo, a tela permanece ligada enquanto uma música está aberta, e a configuração de capotraste pode ser salva com a música em uma lista."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Exportar e importar"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "O texto que corresponde a um nome de livro de músicas ou título de álbum também mostra livros de músicas e álbuns correspondentes acima das músicas. Clique em um livro de músicas para filtrar por ele ou em um álbum para mostrar suas músicas."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Acordes em notação alemã/russa (H em vez de B)?"
 msgid "Display Chords?"
 msgstr "Exibir acordes?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Layout"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "A base de dados é atualizada automaticamente a cada 7 dias quando você abre o aplicativo. A próxima atualização será amanhã"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "No modo offline, a base de dados é atualizada automaticamente a cada 7 dias, e Configurações mostra quando a próxima atualização é devida. Use \"Atualizar músicas\" para atualizá-la manualmente; alternar os tipos de base de dados mostra o progresso e uma opção de tentar novamente se falhar."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Gravações e vídeos"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Vídeos"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Bases de dados de músicas baixadas e instaladas com sucesso"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Apresentar a partir de uma música"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Escolher álbum"
 msgid "Delete Set?"
 msgstr "Deletar lista?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "barra inferior do celular"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "Reproduza gravações MP3 e instrumentais, abra vídeos no mini reprodutor e baixe partituras em PDF. Cada reprodutor de áudio tem reproduzir/pausar, uma barra de avanço e tempos. No final ele tem um botão de compartilhar e, quando a gravação está disponível para download, um botão de baixar (ou um botão de link para a página de download); músicas sem downloads os ocultam."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Recarregar aplicativo"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Clássico"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Mensagens de permissão do microfone"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Automático quando o modo Reprodutor inicia."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Importar listas de reprodução e favoritas"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Modo Reprodutor"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Seu email"
 msgid "Play"
 msgstr "Reproduzir"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "deslize para a esquerda ou direita"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Andamento"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Como acessar:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Lista de músicas"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "versão da Bíblia escolhida"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Gravações e gravação favorita"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Brilho da imagem"
 msgid "My Favourite"
 msgstr "Minha favorita"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Incluir"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Configurações"
 msgid "No Lyrics"
 msgstr "Sem letra"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Os vídeos abrem em um mini reprodutor flutuante dentro do aplicativo em vez de levar você ao YouTube. Ele segue o tema ativo, pausa o reprodutor de áudio e mantém o link original do YouTube a um toque de distância."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "Dó"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Escolha \"Este monitor\" para uma apresentação em tela cheia neste dispositivo, \"Segundo monitor ou tela sem fio\" quando uma tela de transmissão estiver disponível, ou \"Janela externa\" para uma janela separada com estilo e rolagem sincronizada. A apresentação em tela única tem grandes controles de anterior, próxima e fechar; a tela dupla mantém os controles do apresentador neste dispositivo."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Esta música já está em sua lista. Não pode ser adicionada novamente.
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "O microfone já está sendo usado por outro aplicativo."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Alternar modo do aplicativo"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Painel direito de detalhes da página da música"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Erro ao buscar os dados de inicialização. Por favor, conecte-se à int
 msgid "No song selected"
 msgstr "Nenhuma música selecionada"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Escuta o microfone e mostra a nota, os cents e um medidor de afinação em movimento. Escolha cromático, guitarra, baixo, ukulele ou violino, ajuste o tom de referência A4 e pause o microfone quando quiser."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Escolha os idiomas das músicas"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Transpor por semitons"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Seções de ajuda"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Gravações"
@@ -1322,6 +1925,10 @@ msgstr "Gravações"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Tamanho da fonte das músicas"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "velocidade em"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Baixar aplicativo"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Iniciar afinador"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Painel Opções de exibição da música"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Mostrar tudo: pesquisa avançada, acordes e partitura"
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Cromático"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Reprodução e fila"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Exibir letra? (medida de segurança para pessoas em países em que seus 
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Exibindo resultados {first} a {last} de {total}"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "As referências bíblicas nos detalhes da música abrem na versão da Bíblia escolhida. Escolha e lembre a versão em Configurações, com as versões agrupadas por idioma."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Fonte"
@@ -1392,9 +2011,17 @@ msgstr "Fonte"
 msgid "Chords"
 msgstr "Acordes"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Compartilhar listas e listas de reprodução"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Este monitor"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Busca"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Não foi possível enviar sua música - você está conectado na interne
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Atualizadas recentemente"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "O afinador informa claramente se está aguardando permissão para o microfone, se a permissão foi negada, se nenhum microfone foi encontrado ou se outro aplicativo está usando o microfone."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "O exemplo abaixo mostra as primeiras seções de uma música no idioma da sua interface para cada formato de entrada."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Estrelas"
 msgid "Show more search options"
 msgstr "Mostrar mais opções de busca"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Idiomas das músicas"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Modo escuro"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Rolagem automática e manter a tela ligada"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Bases de dados offline e online"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Índice de tons das músicas"
 msgid "Chord colour"
 msgstr "Cor dos acordes"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "Aplicativo afinador"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Referência bíblica"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Compartilhar lista ao vivo"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "barra de título"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Baixe todas as suas listas, favoritas e configurações como um arquivo 
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Fechar"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "caixa de busca"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "página da música"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "O modo Reprodutor compartilha a base de dados, listas/listas de reprodução e configurações com o modo Worship Leader, mas remove ferramentas de condução como acordes, impressão, edição e compartilhamento de lista ao vivo."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Importe ou arraste e solte um arquivo de dados do Worship Leader. As lis
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Compartilhar"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Adicionar uma sombra atrás da letra da apresentação para mantê-la legível sobre uma imagem de fundo."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Envie um email para o endereço de contato do aplicativo sobre correções, gravações ou qualquer outra coisa: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Instrumento"
 msgid "Bible version"
 msgstr "Versão da Bíblia"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Uma lista pode ser iniciada como apresentação a partir de sua primeira música. Durante a apresentação de uma lista, as teclas de seta passam para a música anterior ou próxima, e o apresentador mostra o nome da lista e a posição."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "Lá"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Menu"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Traduções lado a lado"
 

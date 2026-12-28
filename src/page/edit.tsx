@@ -28,7 +28,7 @@ export const EditTypeChooser = ({ format, onChange, elvanto }: EditTypeChooserPr
             <ToggleButtonGroup fullWidth value={format} exclusive onChange={(_e, value) => value && onChange(value)}>
                 <ToggleButton value="chords">{t`Chords`}</ToggleButton>
                 <ToggleButton value="opensong">{t`Opensong`}</ToggleButton>
-                {elvanto ? <ToggleButton value="elvanto">Elvanto</ToggleButton> : null}
+                {elvanto ? <ToggleButton value="elvanto">{t`Elvanto`}</ToggleButton> : null}
             </ToggleButtonGroup>
         </FormControl>
     );

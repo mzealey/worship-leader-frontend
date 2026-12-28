@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "إنشاء قوائم تشغيل من صفحة قوائم التشغيل، وإضافة ترانيم من أي صفحة ترنيمة أو شريط في المشغل، وتشغيل القائمة كاملة أو خلطها عشوائياً. يمكن إعادة تسمية قوائم التشغيل وحذفها وإعادة ترتيبها ومشاركتها كنسخ."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "التراتيل"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "إغلاق خيارات العرض"
@@ -24,6 +32,10 @@ msgstr "مجموعة من تطبيق قائد التسبيح"
 msgid "Tune up"
 msgstr "ارفع النغمة"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "يشغّل التمرير التلقائي الترنيمة نزولاً على الشاشة بالسرعة التي تختارها ويتوقف إذا مررت بنفسك. على الأجهزة المدعومة تبقى الشاشة أيضاً مستيقظة أثناء فتح ترنيمة."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "تم تنزيل الملف بنجاح"
@@ -31,6 +43,10 @@ msgstr "تم تنزيل الملف بنجاح"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "إعادة البحث عن شاشات لاسلكية"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "صولفيج"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "النوتات الموسيقية"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "تعذر نسخ الرابط - اضغط Ctrl+C الآن لنسخه"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "افتح ترنيمة واضغط"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "تضمين مراجع الكتاب المقدس"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "الكلمات والكوردات والنوتات الموسيقية"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "أوكوليلا"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "عبر الإنترنت: جميع اللغات، لكنه يتطلب اتصالاً بالإنترنت وهو أبطأ"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "التنسيق:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "درج جانبي في صفحة الترنيمة مع معاينة مباشرة خلفه وبدون ضبابية. اضبط أحجام خط الكلمات والكوردات، ولون الكوردات، وتبسيط الكوردات، ومربعات الكوردات، والترجمات جنباً إلى جنب، وأوضاع أصابع الكوردات، وصفحة جميع الكوردات، وتدوين H، والصولفيج، وسرعة التمرير التلقائي، أو أعد كل شيء إلى الإعدادات الافتراضية."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "دون اتصال: يعمل بدون إنترنت وأسرع مع حزم اللغات المنزلة. الافتراضي حيثما أمكن"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "صفحة المجموعة"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بالإنترنت؟"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "دون اتصال: تنزيل حزم اللغات للاستخدام دون اتصال"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "تم تحديث قاعدة البيانات"
 
@@ -98,6 +126,18 @@ msgstr "إعادة تسمية"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "تسجيل مفضل"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "اسحب لليسار أو لليمين على صفحة ترنيمة في الهاتف للانتقال إلى الترنيمة التالية أو السابقة في نتائج البحث أو المجموعة. تبقى السحبات العمودية تمرر الصفحة."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "التنقل بالسحب بين الترانيم"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "وضع تطبيق ثانٍ لتشغيل الترانيم بدلاً من القيادة بالكوردات. يعرض فقط الترانيم التي تحتوي على تسجيلات MP3 بجودة جيدة أو احترافية، ويضيف شريط مشغل دائم مع قائمة الانتظار والخلط العشوائي والانتقال والتخزين المؤقت، ويتيح لك تعيين تسجيل مفضل لكل ترنيمة."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "إظهار الشاشة"
 msgid "Translation of"
 msgstr "ترجمة لـ"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "عوامل تصفية البحث"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "اكتمل الاستيراد"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "شارك مجموعة مباشرة تتحدث للجميع عند تغييرها، أو شارك نسخة تبقى ثابتة. تُشارك قوائم تشغيل المشغل كنسخ. تستخدم المشاركة نفس ورقة المشاركة الخاصة بالترانيم."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "حقوق النشر"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "رسم إطار حول كل كورد."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "مربعات الكوردات"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "اختر ما إذا كان العرض يعرض الكوردات، وحدد نص المجموعة وألوان الكوردات، وأضف صورة خلفية مع السطوع والضبابية، وظل النص، والنص في الأعلى أو الوسط، وشرائح أقسام منفصلة مع عناوين وأقصى عدد أسطر لكل شريحة، وعاين التغييرات مباشرة. تعيد إعادة التعيين إلى الإعدادات الافتراضية المظهر الأصلي."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "الميزان الزمني"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ضع الكوردات على السطر فوق الكلمات، موزعة فوق الكلمة التي تتغير عندها. تفصل الأسطر الفارغة بين الأقسام؛ أزح كتلة بمسافتين لتصبح لازمة. تُستخدم الشرطات (-) والشرطات السفلية (_) لملء المساحة للمحاذاة ويتم تجاهلها. غلّف سطراً بـ // لتكراره مرتين؛ /// يكرره ثلاث مرات، والمزيد من الشرطات المائلة يكرر أكثر."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "كلمات"
 msgid "Retry"
 msgstr "إعادة محاولة"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "صيغ إدخال الترانيم"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "يوتيوب"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(الأصلي)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "منشئ كتاب الترانيم"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "أي صف ترنيمة"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "صول"
 msgid "Name"
 msgstr "اسم"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "عند إعادة فتح وضع المشغل يستعيد آخر قائمة تشغيل وموضع التشغيل، جاهزاً للمتابعة."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "النغمة مضبوطة"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "تحديثات قاعدة البيانات"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "الإعدادات الافتراضية في"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "المقام"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أيام عند فتح التطبيق. التحديث التالي مستحق اليوم"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "اختر ما إذا كان العرض يعرض الكوردات، وحدد ألوان نص العرض والكوردات، وأضف صورة خلفية مع السطوع والضبابية، وظل النص، والنص في الأعلى أو الوسط، وشرائح أقسام منفصلة مع عناوين وأقصى عدد أسطر لكل شريحة، وعاين التغييرات مباشرة. يمكن لصفحة المجموعة بدء المجموعة كاملة كعرض، أو فتح نافذة مقدم خارجية مع تمرير متزامن."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "مخططات الكوردات وصفحة جميع الكوردات"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "خيارات العرض وعرض المجموعة"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "اختر كتب الترانيم"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "افتح ترنيمة من أي صف، وأضفها إلى المفضلة، أو أضفها إلى مجموعة أو قائمة تشغيل، أو شاركها. اضغط مطولاً على ترنيمة (أو انقر بزر الفأرة الأيمن) لإضافتها مباشرة إلى مجموعة. في وضع المشغل يحتوي كل صف أيضاً على زر تشغيل. الرموز في نهاية الصف تعرض \"المفضلات فقط\"، و\"ليست مترجمة\"، و\"كوردات\"، و\"تسجيلات الترانيم\"، و\"النوتات الموسيقية\"."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "ضبابية الصورة"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "كيف تريد أن تشاركها؟"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "أزرار التنسيق"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "زيادة حجم الخط"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "بحث"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "إخفاء الكلمات خلف شاشة أمان للأماكن التي قد تُفتّش فيها الهواتف."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "في انتظار إذن الميكروفون..."
 msgid "Zoom in"
 msgstr "تكبير"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "استخدم H بدلاً من B لتدوين الكوردات الألماني والروسي، أو استخدم أسماء الكوردات دو ري مي بدلاً من الحروف."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "لا توجد نتائج"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "المجموعات: {added} مضافة، {updated} محدثة، {skipped} متجاوزة"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "تطابقات كتب الترانيم والألبومات"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "تفاصيل الترنيمة والترجمات والكتاب المقدس"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "موالف الميكروفون"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "إضافة ترانيم إلى المجموعات أو قوائم التشغيل"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "صيغة إدخال الترانيم"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "سي"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "أو"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "طباعة"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "ابدأ عرضاً على شاشة واحدة أو أرسل الكلمات إلى شاشة ثانية أو شاشة لاسلكية. يبدّل F11 العرض، ويخرج Esc، وتنقل مفاتيح الأسهم بين المقاطع أو ترانيم المجموعة، وتبقى عناصر تحكم المقدم على هذا الجهاز عند البث. راجع {link} للخيارات."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "لون النص"
 msgid "Could not load image"
 msgstr "تعذّر تحميل الصورة"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "مساعدة"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "أضف إلى المجموعة"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "النوتات الموسيقية"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "أضف إلى المجموعة"
 msgid "Reset to defaults"
 msgstr "إعادة التعيين إلى الإعدادات الافتراضية"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "إظهار مقطع أو قسم واحد في كل مرة في العرض، مع أسهم للتنقل بين الشرائح."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "بحث المشغل"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "استمع فقط للترانيم وشاهد الكلمات"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "روابط الكتاب المقدس ونسخه"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "لغة التطبيق"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "حذف"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "مشغل YouTube المصغر داخل التطبيق"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "مطبوع من https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "كل اللغات"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "شاشة واحدة وشاشتان"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "كل اللغات"
 msgid "Cancel"
 msgstr "إلغاء"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "افتح مجموعة"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "يبدأ البحث بمربع البحث. اكتب نصاً عادياً أو رموز بدل أو رقم ترنيمة أو معرّف ترنيمة دقيقاً."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "ري"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "الأكثر شيوعاً"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "السابق"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "ضع علامة على الترنيمة كمفضلة وامنحها من 1 إلى 5 نجوم. يمكن تصفية المفضلات في قاعدة البيانات دون اتصال، كما يتيح وضع المشغل أيضاً تفضيل تسجيل معين."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "عرض جميع الترجمات ({count})"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "مسح النص"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "الشريط الجانبي"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "إظهار الكلمات"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "الفهرس"
 msgid "Simplify chords"
 msgstr "تبسيط الكوردات"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "يمرر الترنيمة نزولاً على الشاشة بالسرعة التي تختارها ويتوقف عند التمرير بنفسك. ابدأه أو أوقفه بزر \"التمرير التلقائي\" بجانب عناصر تحكم المقام والكابو."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "تحت قائمة ..."
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "إظهار ترجمة ثانية بجانب الترنيمة الرئيسية في عمودين متساويين العرض. العمود الثانوي للكلمات فقط، بدون كوردات أو أوضاع أصابع الكوردات. اختر ترجمة أخرى من القائمة المنسدلة أو بدّل الترانيم."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "إعادة البحث ضمن"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "تدوين H"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "الكلمات والكوردات"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "رسالة الإذن"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "في وضع المشغل"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "غيتار الباص"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "فرز"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "تعرض اللوحة اليمنى العنوان والعناوين البديلة والترجمات الأصلية والمرتبطة وكتاب الترانيم المصدر ورقمه والمؤلفين وملاحظات الموسيقى والكتاب المقدس والسنة واللغة والوسوم والألبومات والتقييمات والتسجيلات. تفتح مراجع الكتاب المقدس في {link}؛ ويؤدي النقر على مصدر أو مؤلف أو وسم أو ألبوم إلى تصفية قائمة البحث."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "إظهار المقام والميزان الزمني والإيقاع في كل صف من قائمة الترانيم."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "المظهر"
 msgid "Song Languages"
 msgstr "لغات الترانيم"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "رموز البدل"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "اللغة المستخدمة لنص كتاب الترانيم"
 msgid "Playlists"
 msgstr "قوائم التشغيل"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "رأس سطح المكتب"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "تصغير"
@@ -490,9 +732,17 @@ msgstr "تصغير"
 msgid "View Options"
 msgstr "خيارات العرض"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "إظهار مخطط كوردات الجيتار بجانب كل كورد في الكلمات، مع أوضاع إصبع بديلة وتشغيل صوتي."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "قوائم التشغيل: {added} مضافة، {updated} محدثة، {skipped} متجاوزة"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "إدارة المجموعات وقوائم التشغيل"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "تعذر تصدير البيانات"
 msgid "Enable More Languages"
 msgstr "تفعيل المزيد من اللغات"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "أرقام الترانيم ومعرّفاتها"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "درجة الصوت المرجعية"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "اكتب جزءاً من العنوان أو عبارة من الكلمات أو مؤلفاً أو بيانات وصفية أخرى للترنيمة. تتجاهل المطابقة حالة الأحرف والحركات وعلامات الترقيم، وتبقي المسافة الكلمات معاً كعبارة؛ مثلاً 'hes' يجد \"He's\" و 'amazing grace' يجد العبارة. بدون عامل تصفية اللغة يبحث في كل لغات الترانيم المحملة."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "الطباعة"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "التطبيق الأصلي متاح"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "عوامل تصفية البحث"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "التمرير لليسار"
 msgid "Add Song to Playlist"
 msgstr "إضافة ترنيمة إلى قائمة التشغيل"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "عرض المجموعة"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "الخروج من العرض"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "يعمل دون اتصال بدون أي اتصال بالإنترنت ويكون أسرع. يعرض المتصل دائماً أحدث إصدار من الترانيم ويحتاج مساحة تخزين أقل. يفضّل التطبيق وضع عدم الاتصال حيثما أمكن. راجع {link} لتغيير الحزم المنزلة."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "عنوان الترنيمة"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "لون مخصص"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "العودة إلى البداية"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "تعذر تشغيل الميكروفون. يرجى المحاولة مر
 msgid "Add to playlist"
 msgstr "إضافة إلى قائمة التشغيل"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "أضف الترنيمة الحالية إلى مجموعة أو قائمة تشغيل موجودة، أو اكتب اسماً جديداً لإنشاء واحدة في الوقت نفسه. لا يمكن إضافة الترنيمة نفسها مرتين إلى المجموعة نفسها."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "إظهار عناوين المقاطع"
@@ -592,9 +874,21 @@ msgstr "إظهار عناوين المقاطع"
 msgid "Mi"
 msgstr "مي"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "صف مجموعة أو قائمة تشغيل"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "الخلفية"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "العرض التقديمي"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "ابدأ ترنيمة من صف بحث أو قائمة تشغيل أو صفحة ترنيمة أو شريط المشغل. يجلس الشريط الدائم في الأسفل ويتضمن غلاف الألبوم والعنوان والمفضلة والإضافة إلى قائمة تشغيل والمشاركة والخلط العشوائي والسابق واللعب/الإيقاف والتالي والانتقال في التقدم والتخزين المؤقت. يبقى مخفياً حتى يتم تشغيل شيء."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "صحح الترنيمة"
 msgid "Update Song Languages"
 msgstr "تحديث لغات الترانيم"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "انسخ الترنيمة بتنسيق \"كوردات\" أو \"Opensong\" باستخدام زر \"نسخ\"، أو اطبع ترنيمة نظيفة بالأسود على الأبيض دون واجهة التطبيق، أو شارك رابطاً عبر WhatsApp أو البريد الإلكتروني أو Facebook أو VK أو SMS أو نسخ الرابط أو ورقة مشاركة الجهاز. لطباعة مجموعة ترانيم كاملة راجع {link}."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "التنقل الرئيسي"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "وضع المشغل وقوائم التشغيل"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "يعمل رمزا بدل في نص البحث. يمثل '*' أي سلسلة من الأحرف، بما فيها عدم وجودها، ويمثل '.' حرفاً واحداً بالضبط. جرّب 'sil*nt' أو 'silen.' للعثور على Silent Night. يتم تجاهل معظم علامات الترقيم مع الاحتفاظ بـ '*' و'.' كرموز بدل."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "افتح المجموعة"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "التالي"
 msgid "Create"
 msgstr "إنشاء"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "و"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "الكلمات والموسيقى"
@@ -642,6 +956,10 @@ msgstr "الكلمات والموسيقى"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "يرجى تصحيح الترنيمة أدناه، أو إضافة واحدة كتبتها بنفسك ثم انقر على زر 'رفع'. إذا كانت لديك ملفات MP3، يرجى إرسالها بالبريد الإلكتروني إلى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "علامات تبويب صفحة الترنيمة وعناصر تحكم {key_label} {and_label} {capo_label}"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "الرئيسية"
@@ -649,6 +967,10 @@ msgstr "الرئيسية"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "معلومات التطبيق"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "المفضلات والتقييمات"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "إيقاف مؤقت"
 msgid "Back"
 msgstr "رجوع"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "الجديد في هذا الإصدار"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "هل تريد حقاً حذف قائمة التشغيل هذه؟"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "متصل: جميع اللغات، أحدث الترانيم دائماً ويستخدم مساحة تخزين أقل، لكنه يحتاج إنترنت وأبطأ"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "أرسل ترنيمة أو صححها"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "يبحث الرقم العادي عن رقم الترنيمة في أي كتاب ترانيم، مثلاً '123'. معرّف مثل 'i1471' يفتح تلك الترنيمة مباشرة. ترتيب حسب رقم الترنيمة يجمع الترانيم المرقمة حسب كتاب الترانيم."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "المسار"
 msgid "Rename Playlist"
 msgstr "إعادة تسمية قائمة التشغيل"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "في {link} يصفى مربع البحث اللغة والوسوم والألبوم فقط. تُعرض فقط الترانيم التي تحتوي على تسجيلات MP3 بجودة جيدة أو احترافية، وتعرض أعداد الوسوم تلك الترانيم فقط. قوائم اختيار اللغة والوسوم قابلة للبحث."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "الأعمدة"
@@ -711,6 +1053,14 @@ msgstr "الأعمدة"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "اتصال بنا"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "الشريط السفلي على الهاتف"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "النوتات الموسيقية"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "مترجم"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "استعادة ما كان قيد التشغيل"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "طباعة كتاب الترانيم"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "اخفض النغمة"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "رتب حسب الشعبية أو العنوان أو التقييم أو تاريخ الإضافة أو تاريخ التحديث أو رقم الترنيمة أو السنة. ضيّق النطاق حسب اللغة أو الوسوم أو كتب الترانيم أو المقام أو التسجيلات أو الكوردات أو النوتات الموسيقية أو الأصلية أو المفضلات دون اتصال؛ يضيف وضع المشغل الألبوم. خانات وسوم الاختيار ثلاثية: علّم للتضمين، واشطب للاستبعاد، واترك فارغاً لأي منهما، مع عرض أعداد الترانيم. قوائم اختيار اللغة والوسوم قابلة للبحث. يتحول زر السهم بجانب مربع البحث إلى ملون عند اختيار أي عامل تصفية متقدم."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "في"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "قاعدة البيانات"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "تفريغ الشاشة"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "مخططات الكوردات وصفحة الكوردات"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} سنت"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "بسّط الكوردات إلى شكلها الأساسي، مثلاً E7/G يصبح E."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "قائمة تشغيل جديدة"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "المازورة السابقة"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "تصغير حجم خط الكوردات"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "افتح ترنيمة"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "إظهار المقام والميزان الزمني والإيقاع �
 msgid "Tuner"
 msgstr "الموالف"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "اختر لغات الترانيم التي تريد تنزيلها للاستخدام دون اتصال. بدّل {link} إلى \"متصل\" لاستخدام جميع اللغات أو \"دون اتصال\" لاستخدام حزم اللغات على هذا الجهاز."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "المفضلات: {fav_added} مضافة، {fav_skipped} متجاوزة"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "صفحة الترنيمة"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "الإعدادات والبيانات"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "إظهار الكلمات؟"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "أسماء الكوردات"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "البحث عن الألبومات"
 msgid "App"
 msgstr "التطبيق"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "كوردات (تاب)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "اختر جهاز العرض"
@@ -852,6 +1255,10 @@ msgstr "اختر جهاز العرض"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "تنزيل جميع قوائم التشغيل والمفضلات والإعدادات كملف بيانات Worship Leader يمكن استيراده على جهاز آخر."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "افتح مجموعة لعرض ترانيمها وإجماليها، واسحب الصفوف لإعادة ترتيبها، واسحب يساراً على مجموعة أو ترنيمة مجموعة لحذفها. أعد تسمية مجموعة أو احذفها من القائمة، وفي وضع المشغل شغّل قائمة التشغيل كاملة أو خلطها عشوائياً."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "إضافة ترجمات الترانيم؟"
 msgid "Welcome to Worship Leader"
 msgstr "مرحباً بك في Worship Leader"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "افتح درج خيارات العرض فوق الترنيمة لتغيير ظهور الكلمات ووضع جنباً إلى جنب وأحجام خط الترنيمة والكوردات وتشغيل/إيقاف الكوردات ولون الكوردات وتبسيط الكوردات ومربعات الكوردات وأوضاع أصابع الجيتار وصفحة الكوردات وتدوين H والصولفيج وسرعة التمرير التلقائي. تُعاين التغييرات فوراً بدون ضبابية خلف الدرج، وتعيد إعادة التعيين إلى الإعدادات الافتراضية استعادتها."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "يفتح إرسال ترنيمة جديدة المحرر كنافذة حوارية فوق الصفحة التي أنت فيها، حتى لا تفقد بحثك أو موضعك في المجموعة. يفتح صحح الترنيمة المحرر نفسه لترنيمة موجودة. يقبل كلاهما تنسيقات \"كوردات\" و\"Opensong\" و\"Elvanto\"."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "يحتاج الموالف إلى متصفح يدعم الميكروفون والصوت."
@@ -884,6 +1299,14 @@ msgstr "يحتاج الموالف إلى متصفح يدعم الميكروفو�
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "توزيع"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "تفتح أوضاع أصابع الكوردات بجانب الكورد في الكلمات مع أوضاع إصبع بديلة وتشغيل صوتي. يمكنك أيضاً إظهار كل أوضاع أصابع الكوردات في أعلى الترنيمة؛ في وضع جنباً إلى جنب تمتد تلك الصفحة وعناصر تحكم الكوردات على العمودين."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "انقر على النوتات الموسيقية للتشغيل أو الإيقاف المؤقت. استخدم عناصر التحكم فوقها للعودة إلى البداية، أو الانتقال إلى بداية المازورة السابقة، أو التشغيل والإيقاف المؤقت. اضغط مطولاً على النوتات الموسيقية (أو انقر بزر الفأرة الأيمن عليها)، أو انقر عليها مرتين، للبدء من البداية مجدداً."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "تنزيل"
 msgid "Select Key"
 msgstr "اختر المقام"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "صفوف الترانيم"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "تحرير الترنيمة"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "المقطع"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "مجموعة"
@@ -920,6 +1350,15 @@ msgstr "تضمين الكوردات؟"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "قاعدة بيانات الترانيم"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "نسخة الكتاب المقدس المستخدمة عند فتح مرجع كتابي."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "عرض قائمة الترانيم"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "تضمين الألبومات"
 msgid "Song"
 msgstr "ترنيمة"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "سرعة التمرير التلقائي"
@@ -950,6 +1389,10 @@ msgstr "سرعة التمرير التلقائي"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "إنشاء قائمة تشغيل وإضافة الترنيمة إليها"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "افتح مجموعة واختر طباعة كتاب الترانيم لإنشاء كتاب ترانيم مع معاينة مباشرة. اختر حجم الورق وأحجام الخط والكوردات والأعمدة ولغة كتاب الترانيم والترجمات جنباً إلى جنب، ثم ضمّن أو استبعد الكوردات والصفحة الأمامية والكابو والمقام وعنوان ترنيمة المصدر والمصادر والأرقام وفهرس ترنيمة المصدر وفهرس المقامات والألبومات ومراجع الكتاب المقدس والمؤلفين ومعرّفات الترانيم. اطبع، وأعد التعيين إلى الإعدادات الافتراضية، ويتم تذكر الإعدادات على هذا الجهاز."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "ما قبل اللازمة"
 msgid "App mode"
 msgstr "وضع التطبيق"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "إظهار ترجمة ثانية بجانب الترنيمة الرئيسية في عمودين متساويين العرض. العمود الثانوي للكلمات فقط، بدون كوردات أو أوضاع أصابع الكوردات."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "استئناف الموالف"
@@ -993,6 +1440,10 @@ msgstr "حذف قائمة التشغيل؟"
 msgid "Database update failed, please check your internet connection"
 msgstr "فشل تحديث قاعدة البيانات، يرجى التحقق من اتصالك بالإنترنت"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "البحث أثناء الكتابة"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "استيراد ملف بيانات Worship Leader أو سحبه وإفلاته. يتم الاحتفاظ بقوائم التشغيل والمفضلات الحالية؛ يتم تحديث قوائم التشغيل التي تحمل المعرّف نفسه إذا كانت النسخة المستوردة أحدث."
@@ -1003,6 +1454,10 @@ msgstr "استيراد ملف بيانات Worship Leader أو سحبه وإفل
 msgid "Updating the database..."
 msgstr "جارٍ تحديث قاعدة البيانات..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ابدأ الأقسام بـ [V1] للمقطع و[C1] للازمة و[B1] للجسر و[P1] لما قبل اللازمة. ضع الكوردات على سطر يبدأ بـ . فوق سطر الكلمات الذي يبدأ بمسافة. يتم تجاهل الشرطات السفلية (_) والمسافات الإضافية. غلّف سطراً بـ // لتكراره مرتين؛ /// يكرره ثلاث مرات، والمزيد من الشرطات المائلة يكرر أكثر."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "لغات أخرى"
@@ -1012,6 +1467,10 @@ msgstr "لغات أخرى"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "الوسوم"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "صدّر جميع المجموعات أو قوائم التشغيل والمفضلات والإعدادات كملف بيانات Worship Leader، ثم استورد الملف أو اسحبه وأفلته على جهاز آخر. تُحتفظ بالعناصر الموجودة وتُحدّث المجموعات المطابقة عندما تكون النسخة المستوردة أحدث."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "تقليل حجم الخط"
 msgid "Instrumental Recordings"
 msgstr "تسجيلات آلية"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "مرر المؤشر فوق كورد في الكلمات أو انقر عليه لإظهار مخطط الجيتار الخاص به، وتنقل بين أوضاع الإصبع البديلة وشغّل الكورد. أظهر كل أوضاع أصابع الكوردات في أعلى الترنيمة من خيارات العرض؛ المخططات ذات أوضاع الإصبع المتعددة تتنقل عند النقر عليها."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "اعزف نغمة واحدة"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "يعرض النغمة المكتشفة والتردد والسنتات ومقياس الضبط وتلميحاً للرفع أو الخفض. اختر كروماتي أو جيتار أو باص أو أوكوليلا أو كمان، وشاهد الأوتار المتوقعة للآلة المختارة، واضبط نغمة مرجع A4. يتوقف الميكروفون عن العمل عند إخفاء الصفحة أو عند الضغط على \"إيقاف الموالف مؤقتاً\"."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "إعادة تسمية المجموعة"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "تعرض صفحة ترنيمة المشغل تسجيلات MP3 للترنيمة. علّم تسجيلاً كالتسجيل المفضل لتلك الترنيمة؛ يصبح الافتراضي عند بدء الترنيمة، ويمكنك مع ذلك تشغيل أي تسجيل آخر من القائمة."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "إظهار مربعات الكوردات"
 msgid "Refresh Song"
 msgstr "تحديث الترنيمة"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "خيارات العرض"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "بدّل بين Worship Leader والمشغل في أي وقت. يعرض وضع المشغل فقط الترانيم التي تحتوي على تسجيلات MP3 بجودة جيدة أو احترافية، ويصفى بحثه حسب اللغة والوسوم والألبوم."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "تضمين معرّفات الترانيم"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "اختر نظام ألوان التطبيق. تبقى الطباعة دائماً بالأسود على الأبيض."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "هذه الترنيمة موجودة مسبقاً في قائمة التشغيل هذه. لا يمكن الإضافة مرة ثانية."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "المجموعات وقوائم التشغيل"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "حجم الخط"
 msgid "External window"
 msgstr "نافذة خارجية"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ابدأ الأقسام بـ [Verse 1] أو [Chorus] أو [Bridge] أو [Prechorus]؛ تُعامل العناوين الأخرى كمقاطع. توضع الكوردات داخل الكلمات بين قوسين مربعين مباشرة قبل المقطع، مثل [G]Amazing grace. يتم تجاهل الشرطات السفلية (_) والمسافات الإضافية. غلّف سطراً بـ // لتكراره مرتين؛ /// يكرره ثلاث مرات، والمزيد من الشرطات المائلة يكرر أكثر."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "ارفع الترنيمة"
@@ -1082,6 +1573,10 @@ msgstr "ارفع الترنيمة"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "حدث خطأ أثناء تنزيل أو تثبيت قواعد بيانات الترانيم. إما أن جهازك قد نفدت مساحته أو أنك تواجه مشكلة في اتصالك بالإنترنت. يرجى التحقق والمحاولة مرة أخرى."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "استخدم إجراءات الصف أو افتح لـ"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "لا توجد ترانيم حالياً في الكتاب. يرجى سح
 msgid "Chords in Solfège (do re mi)?"
 msgstr "كوردات صولفيج (دو ري مي)؟"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "نسخ وطباعة ومشاركة"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "ترنيمة من تطبيق قائد التسبيح"
 msgid "No limit"
 msgstr "بلا حد"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "وضع Worship Leader فقط"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "بدّل بين الكلمات والكوردات و{link} عندما تحتوي الترنيمة على نوتة. تحدّث عناصر تحكم المقام والكابو العرضين مباشرة، وتبقى الشاشة مستيقظة أثناء فتح ترنيمة، ويمكن حفظ إعداد الكابو مع الترنيمة في مجموعة."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "تصدير واستيراد"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "يظهر النص الذي يطابق اسم كتاب ترانيم أو عنوان ألبوم أيضاً كتب الترانيم والألبومات المطابقة فوق الترانيم. انقر على كتاب ترانيم للتصفية عليه أو على ألبوم لعرض ترانيمه."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "كوردات بالتدوين الألماني/الروسي (H بدلا�
 msgid "Display Chords?"
 msgstr "إظهار الكوردات؟"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "التخطيط"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "تُحدَّث قاعدة البيانات تلقائياً كل 7 أيام عند فتح التطبيق. التحديث التالي مستحق غداً"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "في وضع عدم الاتصال تُحدّث قاعدة البيانات تلقائياً كل 7 أيام، وتعرض الإعدادات موعد التحديث التالي. استخدم \"تحديث الترانيم\" لتحديثها يدوياً؛ يظهر تبديل أنواع قاعدة البيانات التقدم وخيار إعادة المحاولة إذا فشل."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "التسجيلات والفيديوهات"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "فيديوهات"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "تم تنزيل قواعد بيانات الترانيم وتثبيتها بنجاح"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "العرض من ترنيمة"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "اختر الألبوم"
 msgid "Delete Set?"
 msgstr "حذف المجموعة؟"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "الشريط السفلي على الهاتف"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "شغّل تسجيلات MP3 والتسجيلات الآلية، وافتح الفيديوهات في المشغل المصغر، ونزّل ملفات PDF للنوتات الموسيقية. لكل مشغل صوتي تشغيل/إيقاف مؤقت وشريط انتقال وأوقات. في النهاية يحتوي على زر مشاركة، وعندما يكون التسجيل متاحاً للتنزيل يحتوي على زر تنزيل (أو زر رابط لصفحة التنزيل)؛ الترانيم التي لا تحتوي على تنزيلات تخفيها."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "إعادة تحميل التطبيق"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "القديم"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "رسائل إذن الميكروفون"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "تلقائي عند بدء وضع المشغل."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "استيراد قوائم التشغيل والمفضلات"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "صلاة المساء"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "وضع المشغل"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "بريدك الإلكتروني"
 msgid "Play"
 msgstr "تشغيل"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "اسحب لليسار أو لليمين"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "رسائل قصيرة"
@@ -1218,6 +1781,10 @@ msgstr "رسائل قصيرة"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "الإيقاع"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "طريقة الوصول:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "قائمة الترانيم"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "نسخة الكتاب المقدس المختارة"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "التسجيلات والتسجيل المفضل"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "سطوع الصورة"
 msgid "My Favourite"
 msgstr "المفضلة لدي"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "تضمين"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "الإعدادات"
 msgid "No Lyrics"
 msgstr "لا كلمات"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "تفتح الفيديوهات في مشغل مصغر عائم داخل التطبيق بدلاً من إخراجك إلى YouTube. يتبع المظهر النشط، ويوقف مشغل الصوت، ويبقي رابط YouTube الأصلي على بعد نقرة واحدة."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "دو"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "اختر \"هذه الشاشة\" لعرض ملء الشاشة على هذا الجهاز، أو \"الشاشة الثانية أو شاشة لاسلكية\" عند توفر شاشة بث، أو \"نافذة خارجية\" لنافذة منفصلة منسقة مع تمرير متزامن. يحتوي العرض على شاشة واحدة على عناصر تحكم كبيرة للسابق والتالي والإغلاق؛ تحتفظ الشاشتان بعناصر تحكم المقدم على هذا الجهاز."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "هذه الترنيمة موجودة مسبقاً في هذه المجم
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "الميكروفون قيد الاستخدام من قبل تطبيق آخر."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "تبديل وضع التطبيق"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "لوحة التفاصيل اليمنى لصفحة الترنيمة"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "خطأ في جلب بيانات التهيئة. يرجى تشغيل ات
 msgid "No song selected"
 msgstr "لم يتم اختيار ترنيمة"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "يستمع إلى الميكروفون ويعرض النغمة والسنتات ومقياس ضبط متحرك. اختر كروماتي أو جيتار أو باص أو أوكوليلا أو كمان، واضبط نغمة مرجع A4، وأوقف الميكروفون مؤقتاً متى شئت."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "اختر لغات الترانيم"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "نقل النغمة بأنصاف الدرجات"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "أقسام المساعدة"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "التسجيلات"
@@ -1322,6 +1925,10 @@ msgstr "التسجيلات"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "حجم خط الترنيمة"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "السرعة في"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "تنزيل التطبيق"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "تشغيل الموالف"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "درج خيارات عرض الترنيمة"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "اعرض كل شيء: بحث متقدم، الكوردات والنوت�
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتيكي"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "التشغيل وقائمة الانتظار"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "إظهار الكلمات؟ (إجراء أمني للأشخاص في ا�
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "عرض النتائج {first} إلى {last} من {total}"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "تفتح مراجع الكتاب المقدس في تفاصيل الترنيمة في نسخة الكتاب المقدس المختارة. اختر النسخة وتذكرها في الإعدادات، مع تجميع النسخ حسب اللغة."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "مصدر"
@@ -1392,9 +2011,17 @@ msgstr "مصدر"
 msgid "Chords"
 msgstr "كوردات"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "مشاركة المجموعات وقوائم التشغيل"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "هذه الشاشة"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "البحث"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "تعذر إرسال ترنيمتك - هل أنت متصل بالإنتر
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "المحدثة حديثاً"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "يوضح الموالف بوضوح ما إذا كان ينتظر إذن الميكروفون، أو تم رفض الإذن، أو لم يُعثر على ميكروفون، أو أن تطبيقاً آخر يستخدم الميكروفون."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "يعرض المثال أدناه الأقسام الأولى من ترنيمة بلغة واجهتك لكل صيغة إدخال."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "نجوم"
 msgid "Show more search options"
 msgstr "إظهار المزيد من خيارات البحث"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "لغات الترانيم"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "الوضع الداكن"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "التمرير التلقائي وقفل إيقاظ الشاشة"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "قواعد البيانات دون اتصال ومتصل"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "فهرس مقامات الترانيم"
 msgid "Chord colour"
 msgstr "لون الكوردات"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "تطبيق الموالف"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "المرجع الكتابي"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "مشاركة المجموعة المباشرة"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "شريط العنوان"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "تنزيل جميع المجموعات والمفضلات والإعدا
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "إغلاق"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "مربع البحث"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "صفحة الترنيمة"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "يتشارك وضع المشغل قاعدة البيانات والمجموعات/قوائم التشغيل والإعدادات مع وضع Worship Leader، لكنه يزيل أدوات القيادة مثل الكوردات والطباعة والتحرير ومشاركة المجموعات المباشرة."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "استيراد ملف بيانات Worship Leader أو سحبه وإفل
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "مشاركة"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "إضافة ظل خلف كلمات العرض لإبقائها مقروءة فوق صورة الخلفية."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "راسل عنوان اتصال التطبيق عبر البريد الإلكتروني بشأن التصحيحات أو التسجيلات أو أي شيء آخر: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "الآلة الموسيقية"
 msgid "Bible version"
 msgstr "نسخة الكتاب المقدس"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "يمكن بدء مجموعة كعرض من ترنيمتها الأولى. أثناء عرض مجموعة، تنقل مفاتيح الأسهم إلى الترنيمة السابقة أو التالية، ويعرض المقدم اسم المجموعة وموضعها."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "لا"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "القائمة"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "ترجمات جنباً إلى جنب"
 

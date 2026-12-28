@@ -111,7 +111,7 @@ export function PresentationOptions() {
                     max={10}
                     step={1}
                     suffix="px"
-                    help="Add a shadow behind presentation lyrics to keep them readable over a background image."
+                    help={t`Add a shadow behind presentation lyrics to keep them readable over a background image.`}
                     target="setting-presentation-text-shadow"
                     className="settings-field presentation-slider-field"
                     headerClassName="presentation-slider-header"
@@ -129,7 +129,7 @@ export function PresentationOptions() {
                 <SettingSwitch
                     setting="show-verses-separately"
                     label={t`Show verses on separate slides`}
-                    help="Show one verse or section at a time in presentation, with arrows to move between slides."
+                    help={t`Show one verse or section at a time in presentation, with arrows to move between slides.`}
                 />
                 {showVersesSeparately ? (
                     <>

@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: mg\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "Mamorona lisitra hira avy amin'ny pejy Lisitra hira, ampio hira avy amin'ny pejin'ny hira rehetra na ny bara ao amin'ny Mpilalao, ary alefaso na afangaro amin'ny kisendrasendra ny lisitra manontolo. Azo ovana anarana, fafana, alahatra indray ary zaraina ho kopia ny lisitra hira."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "Hymnal"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Akatona ny safidin'ny jerena"
@@ -24,6 +32,10 @@ msgstr "Andiany avy ao amin'ny Mpitarika Fiderana"
 msgid "Tune up"
 msgstr "Asandrato"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "Ny fihodinana ho azy dia mitondra ny hira hidina eo amin'ny efijery amin'ny hafainganam-pandeha safidinao ary mijanona raha ianao no mikisoka. Amin'ny fitaovana manohana azy, mijanona tsy manidina ny efijery rehefa misokatra ny hira."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "Voampidina soa aman-tsara ny rakitra"
@@ -31,6 +43,10 @@ msgstr "Voampidina soa aman-tsara ny rakitra"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "Tadiavo indray ny efijery tsy misy tariby"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "Solfège"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "Partitura"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "Tsy afaka nadika ny rohy - tsindrio Ctrl+C izao hanandriana azy"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "sokafy ny hira ary tsindrio"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "Ampidiro ao ny andininy ao amin'ny Baiboly"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "Tononkira, akora ary partitura"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "An-tserasera: Ny fiteny rehetra, saingy mila fifandraisana amin'ny internet ary miadana kokoa"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "Endrika:"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "Vatasarihana eo anilany ao amin'ny pejin'ny hira miaraka amin'ny fitsirihana mivantana ao aoriany ary tsy misy fanjavona. Amboary ny haben'ny soratry ny hira sy ny akora, ny lokon'ny akora, ny fanatsorana ny akora, ny boatin'ny akora, ny fandikana mifanindran-dàlana, ny fomba filalaovana akora, ny takelaka akora rehetra, ny fanoratana H, ny solfège ary ny hafainganan'ny fihodinana ho azy, na avereno amin'ny mahazatra ny zava-drehetra."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "Tsy amin'ny internet: Miasa tsy misy internet ary haingana kokoa miaraka amin'ny paka fiteny voampidina. Mahazatra raha azo atao"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "pejin'ny andiany"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "Tsy afaka nosoloina ny fiteny - angamba tsy tafiditra amin'ny internet ianao?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "Tsy an-tserasera: Ampidino ny fonosana fiteny mba hampiasaina tsy an-tserasera"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "Nohavaozina ny angona"
 
@@ -98,6 +126,18 @@ msgstr "Ovay anarana"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "Fandraketana ankafizina"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "Tsindrio amin'ny rantsan-tànana miankavia na miankavanana ny pejin'ny hira amin'ny telefaona mba hifindra amin'ny hira manaraka na teo aloha ao amin'ny valin'ny fikarohana na ny andiany. Ny fisintonana mitsangana dia mbola mikisoka ny pejy."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "Fisintonana eo anelanelan'ny hira"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "Fomba faharoa amin'ny app hitendrena hira fa tsy hitarihana amin'ny akora. Tsy mitanisa afa-tsy hira manana fandraketana MP3 tsara kvalite na matihanina izy, ary manampy bara mpilalao maharitra misy filaharana, fifangaroana kisendrasendra, fikarohana toerana sy fiandrasana, ary mamela anao hanamarika fandraketana ankafizina ho an'ny hira tsirairay."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "Aseho ny efijery"
 msgid "Translation of"
 msgstr "Fandikana ny"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "Sivan'ny fikarohana"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Vita ny fampidirana"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "Zarao ny andiany mivantana izay havaozina ho an'ny rehetra rehefa manova azy ianao, na zarao kopia tsy miova. Ny lisitra hira ao amin'ny Mpilalao dia zaraina ho kopia. Ny fizarana dia mampiasa ilay takelaka fizarana mitovy amin'ny hira."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "Zon'ny mpamorona"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "Manaova boaty manodidina ny akora tsirairay."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "Boatin'ny akora"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "Safidio raha mampiseho akora ny fampisehoana, amboary ny lokon'ny lahatsoratra sy ny akora, ampio sary ambadika miaraka amin'ny fanazavana sy fanjavona, aloka lahatsoratra, lahatsoratra ambony na afovoany, takelaka misaraka ho an'ny fizarana miaraka amin'ny lohateny sy ny isa ambony indrindra amin'ny andalana isaky ny takelaka, ary tsiriho mivantana ny fiovana. Ny Avereno amin'ny mahazatra dia mamerina ny endriny voalohany."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "Famaritana metatra"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Ataovy eo amin'ny andalana eo ambonin'ny tononkira ny akora, miparitaka eo ambonin'ny teny izay iovany. Ny andalana banga no mampisaraka ny fizarana; anoherana elanelana roa ny vondrona iray mba ho fihirana izy. Ny tsipika (-) sy ny tsipika ambany (_) dia mameno toerana ho fampifanaraka ary tsy raharahiana. Fonony amin'ny // ny andalana iray hahavaly azy indroa; ny /// dia mamerina azy intelo, ary ny bebe kokoa ny slahes dia mamerina bebe kokoa."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "Teny"
 msgid "Retry"
 msgstr "Andramo indray"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "Endriky ny fampidirana hira"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "YouTube"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(Tany am-boalohany)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "Mpamorona boky fihirana"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "andalana hira rehetra"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "So"
 msgid "Name"
 msgstr "Anarana"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "Rehefa manokatra indray ny fomba Mpilalao dia mamerina ny lisitra hira farany sy ny toerana nitendrena, vonona hanohizana."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "Mifanaraka amin'ny feo"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "Fanavaozana ny angona"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "mahazatra ao amin'ny"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "Tonony"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "Havaozina ho azy isaky ny 7 andro ny angona rehefa manokatra ny app ianao. Anio no fanavaozana manaraka."
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "Safidio raha mampiseho akora ny fampisehoana, amboary ny lokon'ny lahatsoratra sy ny akora amin'ny fampisehoana, ampio sary ambadika miaraka amin'ny fanazavana sy fanjavona, aloka lahatsoratra, lahatsoratra ambony na afovoany, takelaka misaraka ho an'ny fizarana miaraka amin'ny lohateny sy ny isa ambony indrindra amin'ny andalana isaky ny takelaka, ary tsiriho mivantana ny fiovana. Ny pejin'ny andiany dia afaka manomboka ny andiany manontolo ho fampisehoana, na manokatra varavarankely mpiseho ivelany miaraka amin'ny fikisoka mifandrindra."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "Kisarisary akora sy ny takelaka akora rehetra"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "Safidin'ny fampisehoana sy ny fampisehoana andiany"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "Safidio ny boky fihirana"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "Sokafy hira avy amin'ny andalana rehetra, ataovy ankafizina, ampio amin'ny andiany na lisitra hira, na zarao. Tsindrio lava ny hira (na tsindrio havanana) mba hanampiana azy mivantana amin'ny andiany. Ao amin'ny fomba Mpilalao dia misy bokotra fandefasana amin'ny andalana tsirairay koa. Ny marika eo amin'ny faran'ny andalana dia mampiseho \"Ny ankafizina ihany\", \"Tsy fandikana\", \"Akora\", \"Fandraketana hira\" ary \"Partitura\"."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "Fanjavona ny sary"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "Ahoana no tianao hizarana an'ity?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "bokotra endrika"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "Ampio ny haben'ny soratra"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "Hikaroka"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "Afeno ao ambadiky ny efijery fiarovana ny tononkira ho an'ny toerana izay mety ho dinihina ny telefaona."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "Miandry ny fahazoan-dalana hampiasa mikrô..."
 msgid "Zoom in"
 msgstr "Ampio ny zoom"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "Ampiasao ny H fa tsy B ho an'ny fanoratana akora alemana sy rosiana, na ampiasao ny anaran'akora do re mi fa tsy litera."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "Tsy misy valiny hita"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Andiany: {added} nampiana, {updated} nohavaozina, {skipped} nodinganina"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "Fifanandrifian'ny boky fihirana sy rakitsary"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "Antsipirian'ny hira, fandikana ary andininy ao amin'ny Baiboly"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "Mpandrefy feo amin'ny mikrô"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "Ampio hira amin'ny andiany na lisitra hira"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "Endriky ny fampidirana hira"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "Ti"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "na"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "Pirinty"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "Atombohy ny fampisehoana amin'ny efijery iray na alefaso any amin'ny efijery faharoa na efijery tsy misy tariby ny tononkira. Ny F11 dia manokatra na mikolo ny fampisehoana, ny Esc dia mivoaka, ny zana-tsipìka dia mandeha amin'ny andininy na hira ao amin'ny andiany, ary ny fanaraha-maso ny mpiseho dia mijanona amin'ity fitaovana ity rehefa manao cast. Jereo ny {link} ho an'ny safidy."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "Lokon'ny lahatsoratra"
 msgid "Could not load image"
 msgstr "Tsy afaka nampiditra ny sary"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "Fanampiana"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "Ampiana amin'ny andiany"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "Partitura"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "Ampiana amin'ny andiany"
 msgid "Reset to defaults"
 msgstr "Avereno amin'ny mahazatra"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "Asehoy andininy na fizarana iray isaky ny mandeha ao amin'ny fampisehoana, ary misy zana-tsipìka hivezivezy amin'ny takelaka."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "Fikarohana ao amin'ny Mpilalao"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "Mihainoa fiderana fotsiny ary jereo ny tononkira"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "Rohin'ny andininy ao amin'ny Baiboly sy dikan-tenin'ny Baiboly"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "Fitenin'ny app"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "Fafao"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "Mpilalao kely YouTube ao anatin'ny app"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "Natao pirinty avy amin'ny https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "Ny fiteny rehetra"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "Efijery iray sy efijery roa"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "Ny fiteny rehetra"
 msgid "Cancel"
 msgstr "Hanafoana"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "Sokafy ny andiany"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "Manomboka amin'ny boaty fikarohana ny fikarohana. Soraty ny lahatsoratra tsotra, ny wildcards, ny laharan'ny hira na ny ID-n'ny hira marina."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "Re"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "Malaza indrindra"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "Teo aloha"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "Mariho ho ankafizina ny hira ary omeo kintana 1 hatramin'ny 5 izy. Azo sivanina ao amin'ny angona tsy amin'ny internet ny ankafizina, ary ny fomba Mpilalao dia mamela anao hanamarika fandraketana manokana ho ankafizina koa."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "Aseho ny fandikana {count} rehetra"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "Fafao ny soratra"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "sisiny"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "Asehoy ny tononkira"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "Lisitra"
 msgid "Simplify chords"
 msgstr "Hanatsotra ny akora"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "Mitondra ny hira hidina eo amin'ny efijery amin'ny hafainganam-pandeha safidinao izy ary mijanona rehefa ianao no mikisoka. Atombohy na ajanony amin'ny bokotra \"Fihodinana ho azy\" eo anilan'ny fanaraha-maso tonony sy Capo izy."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "eo ambanin'ny menu ..."
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "Asehoy fandikana faharoa eo anilan'ny hira fototra amin'ny tsanganana roa mitovy sakany. Ny tsanganana faharoa dia tononkira fotsiny, tsy misy akora na fomba filalaovana akora. Safidio fandikana hafa avy amin'ny lisitra midina na ovay ny hira."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "tadiavo indray ao ambanin'ny"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "Fanoratana H"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Tononkira sy akora"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "hafatra fahazoan-dalana"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "ao amin'ny fomba Mpilalao"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "Bass"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "Mandahatra"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "Ny tontonana havanana dia mampiseho ny lohateny, lohateny hafa, ny fandikana voalohany sy mifandraika, ny boky fihirana loharano sy ny laharana, ny mpanoratra, ny tsokapototra mozika sy ny andininy ao amin'ny Baiboly, ny taona, ny fiteny, ny marika, ny rakitsary, ny naoty ary ny fandraketana. Ny rohin'ny andininy ao amin'ny Baiboly dia misokatra ao amin'ny {link}; ny tsindriana loharano, mpanoratra, marika na rakitsary dia manivana ny lisitr'ity fikarohana ity."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "Asehoy ny tonony, ny famaritana metatra ary ny tempo ao amin'ny andalam-pira tsirairay."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "Endrika"
 msgid "Song Languages"
 msgstr "Fitenin'ny hira"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "Wildcards"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "Fiteny ampiasaina amin'ny soratra ao amin'ny boky fihirana"
 msgid "Playlists"
 msgstr "Lisitra hira"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "Lohapejin'ny ordinatera"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "Ahena ny zoom"
@@ -490,9 +732,17 @@ msgstr "Ahena ny zoom"
 msgid "View Options"
 msgstr "Safidin'ny jerena"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "Asehoy ny kisarisary akora amin'ny gitara eo anilan'ny akora tsirairay ao amin'ny tononkira, miaraka amin'ny fomba filalaovana hafa sy fandefa feo."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Lisitra hira: {added} nampiana, {updated} nohavaozina, {skipped} nodinganina"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "Tantano ny andiany sy ny lisitra hira"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "Tsy afaka namoaka angona"
 msgid "Enable More Languages"
 msgstr "Ampio ny fiteny hafa"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "Laharana sy ID-n'ny hira"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "Feo fanondro"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "Soraty ny ampahany amin'ny lohateny, andian-teny amin'ny tononkira, mpanoratra na metadata hafa amin'ny hira. Ny fifanandrifiana dia tsy mijery ny lehibe na keliny, ny accent ary ny mari-panapaka, ary ny elanelana dia mitazona ny teny ho andian-teny iray; ohatra ny 'hes' dia mahita \"He's\" ary ny 'amazing grace' dia mahita ilay andian-teny. Raha tsy misy sivan'ny fiteny dia mikaroka amin'ny fitenin'ny hira rehetra voapetraka izy."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "Fanontana"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Misy app native"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "sivan'ny fikarohana"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "Mikisoa miankavia"
 msgid "Add Song to Playlist"
 msgstr "Ampiana amin'ny lisitra hira ny hira"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "Fampisehoana andiany"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "Mivoaha amin'ny fampisehoana"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "Ny tsy amin'ny internet dia miasa tsy misy fifandraisana internet ary haingana kokoa. Ny amin'ny internet dia manana ny dikan'ny hira farany indrindra amin'izay ary mila toerana kely kokoa. Ny app dia tsy amin'ny internet raha azo atao. Jereo ny {link} hanovana ny paka voampidina."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "Lohatenin'ny hira"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Loko manokana"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "Miverina amin'ny fiandohana"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "Tsy afaka nanomboka ny mikrô. Andramo indray azafady."
 msgid "Add to playlist"
 msgstr "Ampiana amin'ny lisitra hira"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "Ampio amin'ny andiany na lisitra hira efa misy ny hira ankehitriny, na soraty anarana vaovao hamoronana iray miaraka. Tsy azo ampiana indroa amin'ny andiany iray ihany ny hira iray."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "Asehoy ny lohatenin'ny fizarana"
@@ -592,9 +874,21 @@ msgstr "Asehoy ny lohatenin'ny fizarana"
 msgid "Mi"
 msgstr "Mi"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "Andalam-pandiany na lisitra hira"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "Fiavana"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "Fampisehoana"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "Atombohy ny hira avy amin'ny andalam-pikarohana, lisitra hira, pejin'ny hira na bara mpilalao. Ny bara maharitra dia mipetraka eo ambany ary misy sary rakitsary, lohateny, ankafizina, fampidirana amin'ny lisitra hira, fizarana, fifangaroana kisendrasendra, teo aloha, alefa/ajanony, manaraka, fikarohana ny fandrosoana ary fiandrasana. Mijanona miafina izy mandra-pisy milalao."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "Hanitsy ny hira"
 msgid "Update Song Languages"
 msgstr "Havaozina ny fitenin'ny hira"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "Adikao ho \"Akora\" na \"OpenSong\" ny hira amin'ny bokotra \"Adikao\", pirintio amin'ny mainty sy fotsy madio tsy misy ny singan'ny app ny hira, na zarao rohy amin'ny WhatsApp, mailaka, Facebook, VK, SMS, fandinihana rohy na takelaka fizarana ao amin'ny fitaovana. Raha hanonta andiany hira manontolo dia jereo ny {link}."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "Fifindrana lehibe"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "Fomba Mpilalao sy lisitra hira"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "Misy wildcards roa miasa ao amin'ny lahatsoratry ny fikarohana. Ny '*' dia mijoro amin'ny andian-tsoratra rehetra, anisan'izany ny tsy misy, ary ny '.' dia mijoro amin'ny litera iray marina. Andramo ny 'sil*nt' na 'silen.' hitadiavana ny Silent Night. Ny ankamaroan'ny mari-panapaka dia tsy raharahiana fa ny '*' sy ny '.' dia tehirizina ho wildcards."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "sokafy ny andiany"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "Manaraka"
 msgid "Create"
 msgstr "Mamorona"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "sy"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "Teny sy mozika"
@@ -642,6 +956,10 @@ msgstr "Teny sy mozika"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "Azafady ahitsio etsy ambany ny hira, na ampidiro ny hira nosoratanao ary tsindrio ny bokotra 'Alefa'. Raha manana MP3 ianao dia alefaso amin'ny mailaka <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "Ny takelaka ao amin'ny pejin'ny hira sy ny fanaraha-maso {key_label} {and_label} {capo_label}"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "Fandraisana"
@@ -649,6 +967,10 @@ msgstr "Fandraisana"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "Fampahalalana momba ny app"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "Ankafizina sy naoty"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "Ajanony"
 msgid "Back"
 msgstr "Miverina"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "Vaovao amin'ity dikan-teny ity"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "Tena te-hamafa ity lisitra hira ity ve ianao?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "Amin'ny internet: Fiteny rehetra, ny hira farany indrindra amin'izay ary mampiasa toerana kely kokoa, saingy mila internet ary miadana kokoa"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "Alefaso na ahitsio ny hira"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "Ny isa tsotra dia mikaroka ny laharan'ny hira amin'ny boky fihirana rehetra, ohatra '123'. Ny ID toy ny 'i1471' dia manokatra mivantana io hira io. Ny fandaharana amin'ny Laharan'ny hira dia mampivondrona ny hira misy laharana araka ny boky fihirana."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "Lalam-peo"
 msgid "Rename Playlist"
 msgstr "Ovay anarana ny lisitra hira"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "Ao amin'ny {link}, ny boaty fikarohana dia manivana amin'ny fiteny, marika ary rakitsary ihany. Tsy mitanisa afa-tsy hira manana fandraketana MP3 tsara kvalite na matihanina, ary ny isan'ny marika dia manisa ireo hira ireo ihany. Azo karohina ny mpifidy fiteny sy marika."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "Tsanganana"
@@ -711,6 +1053,14 @@ msgstr "Tsanganana"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "Fifandraisana"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "Bara ambany amin'ny finday"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "partitura"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "Mpandika"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "Avereno izay nisy nilalao"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "Pirinty ny boky fihirana"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "Ampidino"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "Alahatra araka ny lazaina, lohateny, naoty, daty nampiana, daty nohavaozina, laharan'ny hira na taona. Ahena amin'ny fiteny, marika, boky fihirana, tonony, fandraketana, akora, partitura, voalohany na ankafizina tsy amin'ny internet; ny fomba Mpilalao dia manampy rakitsary. Ny boaty fanamarinana marika dia misy toetra telo: tsindrio hanampiana, hazo hamoahana, banga ho an'ny anie na tsia, ary aseho ny isan'ny hira. Azo karohina ny mpifidy fiteny sy marika. Ny bokotra zana-tsipìka eo anilan'ny boaty fikarohana dia lasa miloko rehefa misy sivan'ny mandroso voafidy."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "ao"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "Angona"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "Efijery tsy misy soratra"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "Kisarisary akora sy takelaka akora"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} cents"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "Ahena amin'ny endriny fototra ny akora, ohatra ny E7/G lasa E."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "Lisitra hira vaovao"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "Refy teo aloha"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "Ahena ny haben'ny soratr'akora"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "sokafy ny hira"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "Aseho ny tonony, ny famaritana metatra ary ny tempo ao amin'ny lisitry n
 msgid "Tuner"
 msgstr "Mpandrefy feo"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "Safidio ireo fitenin'ny hira ampidirina ho an'ny fampiasana tsy amin'ny internet. Ovay ho \"Online\" ny {link} hampiasana ny fiteny rehetra na \"Offline\" hampiasana ny paka fiteny eto amin'ity fitaovana ity."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ankafizina: {fav_added} nampiana, {fav_skipped} nodinganina"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "Pejin'ny hira"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "Fandrindrana sy angona"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "Aseho ve ny tononkira?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "Anaran'akora"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "Hikaroka rakitsary"
 msgid "App"
 msgstr "App"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "Akora (tab)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "Safidio ny fitaovana hanaovana ny fampisehoana"
@@ -852,6 +1255,10 @@ msgstr "Safidio ny fitaovana hanaovana ny fampisehoana"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "Ampidino ny lisitra hiranao rehetra, ny ankafizinao ary ny fandrindranao ho rakitra angona Worship Leader izay azo ampidirina amin'ny fitaovana hafa."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "Sokafy ny andiany hahitana ny hirany sy ny fitambaran'izy ireo, tarito ny andalana halahatra indray izy ireo, ary tsindrio miankavia ny andiany na hira ao amin'ny andiany hamafana azy. Ovay anarana na fafao ny andiany avy amin'ny lisitra, ary ao amin'ny fomba Mpilalao dia alefaso na afangaro amin'ny kisendrasendra ny lisitra hira manontolo."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "Ampidiro ao ny fandikana ny hira?"
 msgid "Welcome to Worship Leader"
 msgstr "Tongasoa eto amin'ny Mpitarika Fiderana"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "Sokafy ny vatasarihana Safidin'ny jerena eo ambonin'ny hira hanovana ny fisehon'ny tononkira, ny fomba mifanindran-dàlana, ny haben'ny soratry ny hira sy ny akora, ny akora mandeha na mitafa, ny lokon'ny akora, ny fanatsorana ny akora, ny boatin'ny akora, ny fomba filalaovana gitara, ny takelaka akora, ny fanoratana H, ny solfège ary ny hafainganan'ny fihodinana ho azy. Ny fiovana dia tsirihina avy hatrany tsy misy fanjavona ao ambadiky ny vatasarihana, ary ny Avereno amin'ny mahazatra dia mamerina azy ireo."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "Ny Alefaso ny hira vaovao dia manokatra ny mpamoaka ho fifampiresahana eo ambonin'ny pejy misy anao, ka tsy ho very ny fikarohana na ny toeranao ao amin'ny andiany. Ny Hanitsy ny hira dia manokatra io mpamoaka io ho an'ny hira efa misy. Samy manaiky ny endrika \"Akora\", \"OpenSong\" ary \"Elvanto\" izy ireo."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "Mila navigateur manohana mikrô sy feo ny mpandrefy feo."
@@ -884,6 +1299,14 @@ msgstr "Mila navigateur manohana mikrô sy feo ny mpandrefy feo."
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "Nandrafitra"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "Ny fomba filalaovana akora dia misokatra eo anilan'ny akora ao amin'ny tononkira miaraka amin'ny fomba hafa sy fandefa feo. Azonao atao koa ny mampiseho ny fomba filalaovana akora rehetra eo ambonin'ny hira; amin'ny fomba mifanindran-dàlana dia miampita ny tsanganana roa ilay takelaka sy ny fanaraha-maso akora."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "Tsindrio ny partitura hilalao na hampiato. Ampiasao ny fanaraha-maso eo amboniny mba hiverina any am-boalohany, hitsambika amin'ny fiandohan'ny refy teo aloha, na hilalao sy hampiato. Tsindrio lava ny partitura (na tsindrio havanana), na tsindrio indroa izy, mba hanomboka indray amin'ny fiandohana."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "Ampidino"
 msgid "Select Key"
 msgstr "Safidio ny tonony"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "Andalan'ny hira"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "Fanitsiana hira"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "Andininy"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Andiany"
@@ -920,6 +1350,15 @@ msgstr "Ampidiro ao ny akora?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "Angona hira"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "Ny dikan-tenin'ny Baiboly ampiasaina rehefa manokatra andininy ao amin'ny Baiboly ianao."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "Fisehon'ny lisitry ny hira"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "Ampidiro ao ny rakitsary"
 msgid "Song"
 msgstr "Hira"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "Hafainganan'ny fihodinana ho azy"
@@ -950,6 +1389,10 @@ msgstr "Hafainganan'ny fihodinana ho azy"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "Mamorona sy manampy hira amin'ny lisitra hira"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "Sokafy ny andiany ary safidio ny Pirinty ny boky fihirana hamoronana boky fihirana miaraka amin'ny fitsirihana mivantana. Safidio ny haben'ny taratasy, ny haben'ny soratra sy ny akora, ny tsanganana, ny fitenin'ny boky fihirana ary ny fandikana mifanindran-dàlana, avy eo ampidiro na esory ny akora, ny pejy voalohany, Capo sy tonony, ny lohatenin'ny loharano nadika, ny loharano sy laharana, ny lisitry ny loharano nadika, ny lisitry ny tonony, ny rakitsary, ny andininy ao amin'ny Baiboly, ny mpanoratra ary ny ID-n'ny hira. Pirintio, avereno amin'ny mahazatra, ary tadidiana eto amin'ity fitaovana ity ny fandrindrana."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "Alohan'ny fihirana"
 msgid "App mode"
 msgstr "Fomba app"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "Asehoy fandikana faharoa eo anilan'ny hira fototra amin'ny tsanganana roa mitovy sakany. Ny tsanganana faharoa dia tononkira fotsiny, tsy misy akora na fomba filalaovana akora."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "Tohizo ny mpandrefy feo"
@@ -993,6 +1440,10 @@ msgstr "Hamafana ny lisitra hira?"
 msgid "Database update failed, please check your internet connection"
 msgstr "Tsy nahomby ny fanavaozana ny angona, azafady jereo ny fifandraisana amin'ny internet"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "Fikarohana miaraka amin'ny fanoratana"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "Ampidiro na tarito ary ario ny rakitra angona Worship Leader. Tehirizina ny lisitra hira sy ny ankafizina efa misy; havaozina ny lisitra hira mitovy ID raha vaovao kokoa ny kopia nampidirina."
@@ -1003,6 +1454,10 @@ msgstr "Ampidiro na tarito ary ario ny rakitra angona Worship Leader. Tehirizina
 msgid "Updating the database..."
 msgstr "Manavao ny angona..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Manomboha fizarana amin'ny [V1] ho andininy, [C1] ho fihirana, [B1] ho tetezana ary [P1] ho alohan'ny fihirana. Ataovy eo amin'ny andalana manomboka amin'ny . eo ambonin'ny andalan-tononkira, izay manomboka amin'ny elanelana, ny akora. Ny tsipika ambany (_) sy ny elanelana fanampiny dia tsy raharahiana. Fonony amin'ny // ny andalana iray hahavaly azy indroa; ny /// dia mamerina azy intelo, ary ny bebe kokoa ny slahes dia mamerina bebe kokoa."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "Fiteny hafa"
@@ -1012,6 +1467,10 @@ msgstr "Fiteny hafa"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "Marika"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "Avadika ho rakitra angona Worship Leader ny andiany na lisitra hira rehetra, ny ankafizina ary ny fandrindrana, avy eo ampidiro na tarito ary ario amin'ny fitaovana hafa ilay rakitra. Tehirizina ny zavatra efa misy ary havaozina ny andiany mifanentana raha vaovao kokoa ny kopia nampidirina."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "Ahena ny haben'ny soratra"
 msgid "Instrumental Recordings"
 msgstr "Fandraketana instrumentaly"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "Ampandanio na tsindrio akora ao amin'ny tononkira mba haseho ny kisarisary gitara azy, hivezivezy amin'ny fomba filalaovana hafa ary handefa ny akora. Asehoy ny fomba filalaovana akora rehetra eo ambonin'ny hira avy amin'ny Safidin'ny jerena; ny kisarisary misy fomba filalaovana maro dia mifandimby rehefa tsindriana."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "Alefa feo iray"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "Mampiseho ny naoty hita, ny faharetan'ny feo, ny cents, ny refim-pifanarahana feo ary ny torolalana hampiakatra na hampidina feo. Safidio kromatika, gitara, bass, ukulele na violon, jereo ny tady andrasana ho an'ny zavamaneno voafidy, ary amboary ny feo fanondro A4. Mijanona ny mikrô rehefa afenina ny pejy na tsindrianao \"Ajanony ny mpandrefy feo\"."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "Ovay anarana ny andiany"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "Ny pejin'ny hira ao amin'ny Mpilalao dia mitanisa ny fandraketana MP3 an'ilay hira. Mariho ho fandraketana ankafizina ho an'io hira io ny iray; izy io no lasa mahazatra rehefa manomboka ny hira, ary mbola azonao atao ny mitendry fandraketana hafa avy amin'ny lisitra."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "Asehoy ny boaty akora"
 msgid "Refresh Song"
 msgstr "Havaozina ny hira"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "Safidin'ny fampisehoana"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "Miova eo anelanelan'ny Mpitarika Fiderana sy ny Mpilalao amin'ny fotoana rehetra. Ny fomba Mpilalao dia tsy mitanisa afa-tsy hira manana fandraketana MP3 tsara kvalite na matihanina, ary ny fikarohana ao aminy dia manivana amin'ny fiteny, marika ary rakitsary."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "Ampidiro ao ny ID-n'ny hira"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "Safidio ny loko endriky ny app. Ny fanontana dia mijanona mainty amin'ny fotsy hatrany."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "Efa ao anatin'ity lisitra hira ity ity hira ity. Tsy azo ampiana faharoa."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "Andiany sy lisitra hira"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "Haben'ny soratra"
 msgid "External window"
 msgstr "Varavarankely ivelany"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Manomboha fizarana amin'ny [Verse 1], [Chorus], [Bridge] na [Prechorus]; ny lohateny hafa dia raharahaina ho andininy. Ny akora dia apetraka mivantana ao anatin'ny fononteny efajoro eo indrindra alohan'ny vaninteny, ohatra [G]Amazing grace. Ny tsipika ambany (_) sy ny elanelana fanampiny dia tsy raharahiana. Fonony amin'ny // ny andalana iray hahavaly azy indroa; ny /// dia mamerina azy intelo, ary ny bebe kokoa ny slahes dia mamerina bebe kokoa."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "Alefaso ny hira"
@@ -1082,6 +1573,10 @@ msgstr "Alefaso ny hira"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "Nisy fahadisoana tamin'ny fampidinana na fametrahana ny angona hira. Mety tsy ampy toerana ny fitaovanao na misy olana amin'ny internet. Azafady jereo ary andramo indray."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "ampiasao ny hetsiky ny andalana na sokafy ho an'ny"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "Tsy misy hira ao amin'ny boky amin'izao. Azafady tarito avy amin'ny lisi
 msgid "Chords in Solfège (do re mi)?"
 msgstr "Akora amin'ny Solfège (do re mi)?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "Adikao, pirintio ary zarao"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "Hira avy ao amin'ny Mpitarika Fiderana"
 msgid "No limit"
 msgstr "Tsy misy fetra"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "Ao amin'ny fomba Mpitarika Fiderana ihany"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "Miova eo anelanelan'ny tononkira sy akora ary ny {link} rehefa misy partitura ny hira. Ny fanaraha-maso tonony sy Capo dia manavao ny fomba fijery roa mivantana, ny efijery dia mijanona tsy manidina rehefa misokatra ny hira, ary ny fandrifitra Capo dia azo tehirizina miaraka amin'ny hira ao amin'ny andiany."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "Famoahana sy fampidirana"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "Ny lahatsoratra mifanandrify amin'ny anaran'ny boky fihirana na lohatenin'ny rakitsary dia mampiseho boky fihirana sy rakitsary mifanentana eo ambonin'ny hira koa. Tsindrio boky fihirana iray hamanivana amin'izany na rakitsary iray haseho ny hirany."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "Akora amin'ny fanoratana alemana/rosiana (H fa tsy B)?"
 msgid "Display Chords?"
 msgstr "Aseho ve ny akora?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "Fandrafitra"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "Havaozina ho azy isaky ny 7 andro ny angona rehefa manokatra ny app ianao. Rahampitso no fanavaozana manaraka."
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "Ao amin'ny fomba tsy amin'ny internet dia havaozina ho azy isaky ny 7 andro ny angona, ary ny Fandrindrana dia mampiseho rahoviana ny fanavaozana manaraka. Ampiasao ny \"Havaozina ny hira\" hamelomana azy amin'ny tanana; ny fanovana karazana angona dia mampiseho ny fandrosoana sy safidy hamerina indray raha tsy mahomby."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "Fandraketana sy horonantsary"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "Horonantsary"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "Voampidina sy napetraka soa aman-tsara ny angona hiranao"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "Asehoy avy amin'ny hira"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "Safidio ny rakitsary"
 msgid "Delete Set?"
 msgstr "Hamafana ny andiany?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "bara ambany amin'ny finday"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "Alefaso ny fandraketana MP3 sy instrumentaly, sokafy ao amin'ny mpilalao kely ny horonantsary, ary ampidino ny PDF-ny partitura. Ny mpilalao feo tsirairay dia misy alefa/ajanony, bara fikarohana toerana ary fotoana. Amin'ny farany dia misy bokotra fizarana ary, rehefa azo ampidina ny fandraketana, bokotra fampidinana (na bokotra rohy mankany amin'ny pejy fampidinana); ny hira tsy misy fampidinana dia manafina azy ireo."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "Avereno ny app"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "Legacy"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "Hafatra fahazoan-dalana hampiasa mikrô"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "Ho azy rehefa manomboka ny fomba Mpilalao."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "Ampidiro ny lisitra hira sy ny ankafizina"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "Vesper"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "Fomba Mpilalao"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "Adiresy mailakao"
 msgid "Play"
 msgstr "Alefa"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "tsindrio miankavia na miankavanana"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "SMS"
@@ -1218,6 +1781,10 @@ msgstr "SMS"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "Tempo"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "Ahoana ny fomba ahafahana tonga any:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "Lisitry ny hira"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "dikan-tenin'ny Baiboly voafidy"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "Fandraketana sy fandraketana ankafizina"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "Fanazavana ny sary"
 msgid "My Favourite"
 msgstr "Ankafiziko"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "Ampidiro ao"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "Fandrindrana"
 msgid "No Lyrics"
 msgstr "Tsy misy tononkira"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "Ny horonantsary dia misokatra ao amin'ny mpilalao kely mitsingevana ao anatin'ny app fa tsy mitondra anao any amin'ny YouTube. Manaraka ny endrika mavitrika izy, mampiato ny mpilalao feo ary mitazona ny rohin'i YouTube voalohany amin'ny tsindriana iray."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "Do"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "Safidio ny \"Ity efijery ity\" ho fampisehoana feno eo amin'ity fitaovana ity, ny \"Efijery faharoa na efijery tsy misy tariby\" rehefa misy efijery cast, na ny \"Varavarankely ivelany\" ho varavarankely misy endrika manokana miaraka amin'ny fikisoka mifandrindra. Ny fampisehoana amin'ny efijery iray dia misy fanaraha-maso lehibe teo aloha, manaraka ary akatona; ny efijery roa dia mitazona ny fanaraha-mason'ny mpiseho amin'ity fitaovana ity."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "Efa ao anatin'ity andiany ity ity hira ity. Tsy azo ampiana faharoa."
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "Efa ampiasain'ny app hafa ny mikrô."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "Ovay ny fomba app"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "Tontonana antsipiriany havanana ao amin'ny pejin'ny hira"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "Fahadisoana tamin'ny fakana ny angona fanombohana. Azafady ampio ny fifa
 msgid "No song selected"
 msgstr "Tsy misy hira voafidy"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "Mihaino ny mikrô ary mampiseho ny naoty, ny cents ary ny refim-pifanarahana feo mihetsika. Safidio kromatika, gitara, bass, ukulele na violon, amboary ny feo fanondro A4, ary ajanony ny mikrô amin'ny fotoana rehetra tianao."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "Safidio ny fiteny ampiasain'ny hira"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "Ovay amin'ny semitone"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "Fizarana fanampiana"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "Fandraketana"
@@ -1322,6 +1925,10 @@ msgstr "Fandraketana"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "Haben'ny soratry ny hira"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "hafainganam-pandeha ao amin'ny"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "Ampidino ny app"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "Atombohy ny mpandrefy feo"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "Vatasarihana Safidin'ny jerena amin'ny hira"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "Asehoy ny zava-drehetra: fikarohana mandroso, akora ary partitura"
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatika"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "Fandefasana sy filaharana"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "Aseho ve ny tononkira? (fiarovana ho an'ny olona any amin'ny firenena iz
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "Mampiseho valiny {first} hatramin'ny {last} amin'ny {total}"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "Ny rohin'ny andininy ao amin'ny Baiboly ao amin'ny antsipirian'ny hira dia misokatra amin'ny dikan-tenin'ny Baiboly nofidinao. Safidio ary tadidio ny dikan-teny ao amin'ny Fandrindrana, miaraka amin'ny dikan-teny voarindra araka ny fiteny."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "Loharano"
@@ -1392,9 +2011,17 @@ msgstr "Loharano"
 msgid "Chords"
 msgstr "Akora"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "Zarao ny andiany sy lisitra hira"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "Ity efijery ity"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "Fikarohana"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "Tsy afaka nalefa ny hiranao - mifandraisa amin'ny internet ve ianao?"
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "Vao nohavaozina farany"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "Ny mpandrefy feo dia milaza mazava raha miandry fahazoan-dalana hampiasa mikrô izy, nolavina ny fahazoan-dalana, tsy misy mikrô hita, na misy app hafa mampiasa ny mikrô."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "Ny ohatra etsy ambany dia mampiseho ny fizarana voalohan'ny hira amin'ny fitenin'ny interface anao ho an'ny endriky ny fampidirana tsirairay."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "Kintana"
 msgid "Show more search options"
 msgstr "Aseho ny safidy fikarohana bebe kokoa"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "Fitenin'ny hira"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "Fomba maizina"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "Fihodinana ho azy sy fiarovana ny efijery tsy hikipy"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "Angona tsy amin'ny internet sy amin'ny internet"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "Lisitry ny tonon'ny hira"
 msgid "Chord colour"
 msgstr "Lokon'ny akora"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "App mpandrefy feo"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "Andininy ao amin'ny Baiboly"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "Zarao ny andiany mivantana"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "bara lohateny"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "Ampidino ny andianao rehetra, ny ankafizinao ary ny fandrindranao ho rak
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "Akatona"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "boaty fikarohana"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "pejin'ny hira"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "Ny fomba Mpilalao dia mizara ny angona, ny andiany/lisitra hira ary ny fandrindrana amin'ny fomba Mpitarika Fiderana, saingy manala ny fitaovana hitarihana toy ny akora, fanontana, fanitsiana ary fizarana andiany mivantana."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "Ampidiro na tarito ary ario ny rakitra angona Worship Leader. Tehirizina
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "Zarao"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "Ampio aloka ao ambadiky ny tononkira amin'ny fampisehoana mba ho vakivaky tsara eo ambonin'ny sary ambadika."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "Alefaso mailaka any amin'ny adiresin'ny fifandraisana amin'ny app momba ny fanitsiana, fandraketana na zavatra hafa: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "Zavamaneno"
 msgid "Bible version"
 msgstr "Dikan-tenin'ny Baiboly"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "Ny andiany iray dia azo atomboka ho fampisehoana avy amin'ny hirany voalohany. Rehefa mampiseho andiany ianao, ny zana-tsipìka dia mifindra amin'ny hira teo aloha na manaraka, ary ny mpiseho dia mampiseho ny anaran'ny andiany sy ny toerana."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "La"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "Menu"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "Fandikana mifanindran-dàlana"
 

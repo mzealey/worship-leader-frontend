@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { Tab, Tabs, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, Fragment, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AppDialog } from '../component/app-dialog';
 import { presentation_preview_song } from '../component/presentation-preview-songs';
 import { BibleVersionPicker } from '../component/scripture-references';
@@ -30,22 +30,22 @@ interface AboutSection {
 
 const path = (...steps: string[]) => steps.join(' > ');
 
-const FORMAT_NOTES = {
-    chords: {
-        title: 'Chords (tab)',
-        text: 'Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more.',
-    },
-    opensong: {
-        title: 'OpenSong',
-        text: 'Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more.',
-    },
-    elvanto: {
-        title: 'Elvanto',
-        text: 'Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more.',
-    },
-} as const;
+function join_inline_link(message: string, element: ReactNode): ReactNode {
+    const parts = message.split('{link}');
+    if (parts.length === 1) return message;
+    return (
+        <>
+            {parts.map((part, index) => (
+                <Fragment key={index}>
+                    {index > 0 ? element : null}
+                    {part}
+                </Fragment>
+            ))}
+        </>
+    );
+}
 
-type FormatKey = keyof typeof FORMAT_NOTES;
+type FormatKey = 'chords' | 'opensong' | 'elvanto';
 
 const AboutScrollContext = createContext<(id: string) => void>(() => {});
 
@@ -61,14 +61,27 @@ function AboutLink({ target, children }: { target: string; children: ReactNode }
 function SongFormatGuide({ songxml }: { songxml: string }) {
     const [format, set_format] = useState<FormatKey>('chords');
     const example = format === 'elvanto' ? convert_to_elvanto(songxml) : convert_to_pre(songxml, format === 'opensong');
-    const note = FORMAT_NOTES[format];
-    const format_label = format === 'chords' ? `${t`Chords`} (TAB)` : format === 'opensong' ? t`Opensong` : 'Elvanto';
+    const format_notes = {
+        chords: {
+            title: t`Chords (tab)`,
+            text: t`Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more.`,
+        },
+        opensong: {
+            title: t`OpenSong`,
+            text: t`Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more.`,
+        },
+        elvanto: {
+            title: t`Elvanto`,
+            text: t`Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more.`,
+        },
+    };
+    const note = format_notes[format];
 
     return (
         <div className="about-format-guide">
             <div className="about-format-guide-header">
                 <Typography component="h3" variant="subtitle2" className="about-feature-title">
-                    {format_label}
+                    {note.title}
                 </Typography>
                 <ToggleButtonGroup
                     exclusive
@@ -77,12 +90,12 @@ function SongFormatGuide({ songxml }: { songxml: string }) {
                     onChange={(_e, value: FormatKey | null) => {
                         if (value) set_format(value);
                     }}
-                    aria-label="Song input format"
+                    aria-label={t`Song input format`}
                     className="about-format-tabs"
                 >
                     <ToggleButton value="chords">{t`Chords`}</ToggleButton>
                     <ToggleButton value="opensong">{t`Opensong`}</ToggleButton>
-                    <ToggleButton value="elvanto">Elvanto</ToggleButton>
+                    <ToggleButton value="elvanto">{t`Elvanto`}</ToggleButton>
                 </ToggleButtonGroup>
             </div>
             <Typography component="p" variant="body2" className="about-feature-description">
@@ -97,6 +110,10 @@ function SongFormatGuide({ songxml }: { songxml: string }) {
 
 function get_about_content(appLang: string | undefined) {
     const preview = presentation_preview_song(appLang);
+    const link = '{link}';
+    const key_label = t`Key`;
+    const capo_label = t`Capo`;
+    const and_label = t`and`;
     const song_page = (selector = '.songinfo-page'): HelpTarget => ({ to: `/song/${preview.id}`, selector });
     const settings = (selector = '[data-help-target="settings-app"]'): HelpTarget => ({ to: '/settings', selector });
     const search: HelpTarget = { to: '/', selector: '[data-help-target="search-area"]' };
@@ -106,65 +123,57 @@ function get_about_content(appLang: string | undefined) {
 
     const new_features: AboutFeature[] = [
         {
-            title: 'Tuner app',
-            description:
-                'Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want.',
-            access: `${path('Desktop header', t`Tuner`)} or ${path('Mobile bottom bar', t`Tuner`)}`,
+            title: t`Tuner app`,
+            description: t`Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want.`,
+            access: `${path(t`Desktop header`, t`Tuner`)} ${t`or`} ${path(t`Mobile bottom bar`, t`Tuner`)}`,
             target: tuner,
             sectionId: 'tuner',
         },
         {
-            title: 'Player mode and playlists',
-            description:
-                'A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song.',
+            title: t`Player mode and playlists`,
+            description: t`A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song.`,
             access: path(t`Settings`, t`App`, t`App mode`, t`Player`),
             target: settings('[data-help-target="settings-app-mode"]'),
             sectionId: 'player-mode',
         },
         {
-            title: 'Presentation options and set presenting',
-            description:
-                'Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling.',
-            access: `${path(t`Song page`, '...', t`Presentation Options`)} or ${path(t`Settings`, t`Presentation`)}`,
+            title: t`Presentation options and set presenting`,
+            description: t`Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling.`,
+            access: `${path(t`Song page`, '...', t`Presentation Options`)} ${t`or`} ${path(t`Settings`, t`Presentation`)}`,
             target: settings('[data-help-target="settings-presentation"]'),
             sectionId: 'presenting',
         },
         {
-            title: 'Song View Options drawer',
-            description:
-                'A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults.',
+            title: t`Song View Options drawer`,
+            description: t`A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults.`,
             access: path(t`Song page`, t`View Options`),
             target: song_page('[data-help-target="song-view-options"]'),
             sectionId: 'song-page',
         },
         {
-            title: 'Chord diagrams and the all-chord sheet',
-            description:
-                'Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns.',
-            access: `${t`View options`} > ${t`Show chord fingering for guitar?`} and ${t`Show all chord fingerings at the top?`}`,
+            title: t`Chord diagrams and the all-chord sheet`,
+            description: t`Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns.`,
+            access: `${t`View options`} > ${t`Show chord fingering for guitar?`} ${t`and`} ${t`Show all chord fingerings at the top?`}`,
             target: song_page('[data-help-target="song-view-options"]'),
             sectionId: 'song-page',
         },
         {
-            title: 'In-app YouTube mini player',
-            description:
-                'Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away.',
-            access: path(t`Song page`, 'sidebar', t`Videos`, t`Youtube`),
+            title: t`In-app YouTube mini player`,
+            description: t`Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away.`,
+            access: path(t`Song page`, t`sidebar`, t`Videos`, t`Youtube`),
             target: song_page('[data-help-target="song-recordings"]'),
             sectionId: 'song-page',
         },
         {
-            title: 'Auto-scroll and screen wake lock',
-            description:
-                'Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open.',
-            access: `${path(t`Song page`, t`Auto-scroll`)}; speed in ${path(t`View Options`, t`Auto-scroll speed`)}`,
+            title: t`Auto-scroll and screen wake lock`,
+            description: t`Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open.`,
+            access: `${path(t`Song page`, t`Auto-scroll`)}; ${t`speed in`} ${path(t`View Options`, t`Auto-scroll speed`)}`,
             target: song_page('[data-help-target="song-auto-scroll"]'),
             sectionId: 'song-page',
         },
         {
-            title: 'Scripture links and Bible versions',
-            description:
-                'Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language.',
+            title: t`Scripture links and Bible versions`,
+            description: t`Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language.`,
             access: path(t`Settings`, t`App`, t`Bible version`),
             target: settings('[data-help-target="settings-bible-version"]'),
             sectionId: 'song-page',
@@ -174,52 +183,44 @@ function get_about_content(appLang: string | undefined) {
     const sections: AboutSection[] = [
         {
             id: 'searching',
-            title: 'Searching',
-            intro: 'Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id.',
+            title: t`Searching`,
+            intro: t`Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id.`,
             features: [
                 {
-                    title: 'Search as you type',
-                    description:
-                        "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language.",
-                    access: `${t`Song list`} > search box`,
+                    title: t`Search as you type`,
+                    description: t`Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds "He's" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language.`,
+                    access: path(t`Song list`, t`search box`),
                     target: search,
                 },
                 {
-                    title: 'Wildcards',
-                    description:
-                        "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards.",
-                    access: `${t`Song list`} > search box`,
+                    title: t`Wildcards`,
+                    description: t`Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards.`,
+                    access: path(t`Song list`, t`search box`),
                     target: search,
                 },
                 {
-                    title: 'Song numbers and ids',
-                    description:
-                        "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook.",
-                    access: `${t`Song list`} > search box`,
+                    title: t`Song numbers and ids`,
+                    description: t`A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook.`,
+                    access: path(t`Song list`, t`search box`),
                     target: search,
                 },
                 {
-                    title: 'Songbook and album matches',
-                    description:
-                        'Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs.',
-                    access: `${t`Song list`} > search box`,
+                    title: t`Songbook and album matches`,
+                    description: t`Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs.`,
+                    access: path(t`Song list`, t`search box`),
                     target: search,
                 },
                 {
-                    title: 'Search filters',
-                    description:
-                        'Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected.',
+                    title: t`Search filters`,
+                    description: t`Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected.`,
                     access: path(t`Song list`, t`Show more search options`),
                     target: search_options,
                 },
                 {
-                    title: 'Player search',
-                    description: (
-                        <>
-                            In <AboutLink target="about-section-player-mode">Player mode</AboutLink> the search box only filters by language, tags and album.
-                            Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag
-                            pickers are searchable.
-                        </>
+                    title: t`Player search`,
+                    description: join_inline_link(
+                        t`In ${link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable.`,
+                        <AboutLink target="about-section-player-mode">{t`Player mode`}</AboutLink>,
                     ),
                     access: path(t`Player`, t`Search`, t`Show more search options`),
                     target: search_options,
@@ -228,180 +229,157 @@ function get_about_content(appLang: string | undefined) {
         },
         {
             id: 'song-list',
-            title: 'Song list',
+            title: t`Song list`,
             features: [
                 {
-                    title: 'Song rows',
-                    description:
-                        'Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show "Favourites Only", "Not a translation", "Chords", "Song Recordings" and "Sheet Music".',
-                    access: `${t`Song list`} > any song row`,
+                    title: t`Song rows`,
+                    description: t`Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show "Favourites Only", "Not a translation", "Chords", "Song Recordings" and "Sheet Music".`,
+                    access: path(t`Song list`, t`any song row`),
                     target: search,
                 },
             ],
         },
         {
             id: 'song-page',
-            title: 'Song page',
+            title: t`Song page`,
             features: [
                 {
-                    title: 'Lyrics, chords and sheet music',
-                    description: (
-                        <>
-                            Switch between lyrics and chords and the <AboutLink target="about-feature-sheet-music">sheet music</AboutLink> when a song has a
-                            score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be
-                            saved with the song in a set.
-                        </>
+                    title: t`Lyrics, chords and sheet music`,
+                    description: join_inline_link(
+                        t`Switch between lyrics and chords and the ${link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set.`,
+                        <AboutLink target="about-feature-sheet-music">{t`sheet music`}</AboutLink>,
                     ),
-                    access: `Song page tabs and the ${t`Key`} and ${t`Capo`} controls`,
+                    access: t`Song page tabs and the ${key_label} ${and_label} ${capo_label} controls`,
                     target: song_page('.song-display'),
                 },
                 {
-                    title: 'Sheet music',
+                    title: t`Sheet music`,
                     id: 'sheet-music',
-                    description:
-                        'Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning.',
-                    access: `Song page > ${t`Sheet Music`}`,
+                    description: t`Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning.`,
+                    access: path(t`Song page`, t`Sheet Music`),
                     target: song_page('.sheet-music'),
                 },
                 {
-                    title: 'Swipe between songs',
-                    description:
-                        'Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page.',
-                    access: `${t`Song page`} > swipe left or right`,
+                    title: t`Swipe between songs`,
+                    description: t`Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page.`,
+                    access: path(t`Song page`, t`swipe left or right`),
                     target: song_page('.songinfo-page'),
                 },
                 {
-                    title: 'Display lyrics',
-                    description: 'Hide lyrics behind a security screen for places where phones may be checked.',
-                    access: path(t`Song page`, t`View Options`, 'Display Lyrics?'),
+                    title: t`Display lyrics`,
+                    description: t`Hide lyrics behind a security screen for places where phones may be checked.`,
+                    access: path(t`Song page`, t`View Options`, t`Display Lyrics?`),
                     target: settings('[data-help-target="setting-display-lyrics"]'),
-                    control: <SettingSwitch setting="display-lyrics" label="Display Lyrics?" />,
+                    control: <SettingSwitch setting="display-lyrics" label={t`Display Lyrics?`} />,
                 },
                 {
-                    title: 'Auto-scroll',
+                    title: t`Auto-scroll`,
                     id: 'auto-scroll',
-                    description:
-                        'Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the "Auto-scroll" button beside the key and capo controls.',
+                    description: t`Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the "Auto-scroll" button beside the key and capo controls.`,
                     access: `${path(t`Song page`, t`Auto-scroll`)} > ${path(t`View Options`, t`Auto-scroll speed`)}`,
                     target: song_page('[data-help-target="song-auto-scroll"]'),
                     control: <AutoScrollSpeedControl target="about-auto-scroll-speed" />,
                 },
                 {
-                    title: 'Side-by-side translations',
-                    description:
-                        'Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs.',
-                    access: path(t`Song page`, t`View Options`, 'Side-by-side translations'),
+                    title: t`Side-by-side translations`,
+                    description: t`Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs.`,
+                    access: path(t`Song page`, t`View Options`, t`Side-by-side translations`),
                     target: settings('[data-help-target="setting-sidebyside"]'),
-                    control: <SettingSwitch setting="sidebyside" label="Side-by-side translations" />,
+                    control: <SettingSwitch setting="sidebyside" label={t`Side-by-side translations`} />,
                 },
                 {
-                    title: 'Chord diagrams and chord sheet',
-                    description:
-                        'Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped.',
-                    access: `${path(t`Song page`, t`View Options`)} > ${t`Show chord fingering for guitar?`} and ${t`Show all chord fingerings at the top?`}`,
+                    title: t`Chord diagrams and chord sheet`,
+                    description: t`Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped.`,
+                    access: `${path(t`Song page`, t`View Options`)} > ${t`Show chord fingering for guitar?`} ${t`and`} ${t`Show all chord fingerings at the top?`}`,
                     target: settings('[data-help-target="setting-show-fingering"]'),
                 },
                 {
-                    title: 'Simplify chords',
-                    description: 'Reduce chords to their basic shape, e.g. E7/G becomes E.',
+                    title: t`Simplify chords`,
+                    description: t`Reduce chords to their basic shape, e.g. E7/G becomes E.`,
                     access: path(t`Song page`, t`View Options`, t`Simplify chords`),
                     target: settings('[data-help-target="setting-simplify-chords"]'),
-                    control: <SettingSwitch setting="simplify-chords" label="Simplify chords" />,
+                    control: <SettingSwitch setting="simplify-chords" label={t`Simplify chords`} />,
                 },
                 {
-                    title: 'Chord boxes',
-                    description: 'Draw a box around each chord.',
+                    title: t`Chord boxes`,
+                    description: t`Draw a box around each chord.`,
                     access: path(t`Song page`, t`View Options`, t`Show chord boxes`),
                     target: settings('[data-help-target="setting-show-chord-boxes"]'),
-                    control: <SettingSwitch setting="show-chord-boxes" label="Show chord boxes" />,
+                    control: <SettingSwitch setting="show-chord-boxes" label={t`Show chord boxes`} />,
                 },
                 {
-                    title: 'Chord names',
-                    description: 'Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters.',
-                    access: `${path(t`Song page`, t`View Options`)} > ${t`Chords in German/Russian notation (H instead of B)?`} or ${t`Chords in Solfège (do re mi)?`}`,
+                    title: t`Chord names`,
+                    description: t`Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters.`,
+                    access: `${path(t`Song page`, t`View Options`)} > ${t`Chords in German/Russian notation (H instead of B)?`} ${t`or`} ${t`Chords in Solfège (do re mi)?`}`,
                     target: settings('[data-help-target="setting-use-h-notation"]'),
                     control: (
                         <>
-                            <SettingSwitch setting="use-h-notation" label="H notation" />
-                            <SettingSwitch setting="use-solfege" label="Solfège" />
+                            <SettingSwitch setting="use-h-notation" label={t`H notation`} />
+                            <SettingSwitch setting="use-solfege" label={t`Solfège`} />
                         </>
                     ),
                 },
                 {
-                    title: 'View options',
-                    description:
-                        'Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them.',
-                    access: `${path(t`Song page`, 'title bar', t`View Options`)}; defaults in ${path(t`Settings`, t`View options`)}`,
+                    title: t`View options`,
+                    description: t`Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them.`,
+                    access: `${path(t`Song page`, t`title bar`, t`View Options`)}; ${t`defaults in`} ${path(t`Settings`, t`View options`)}`,
                     target: song_page('[data-help-target="song-view-options"]'),
                 },
                 {
-                    title: 'Song details, translations and scripture',
-                    description: (
-                        <>
-                            The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and
-                            scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the{' '}
-                            <AboutLink target="about-feature-bible-version">chosen Bible version</AboutLink>; tapping a source, author, tag or album filters the
-                            search list.
-                        </>
+                    title: t`Song details, translations and scripture`,
+                    description: join_inline_link(
+                        t`The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the ${link}; tapping a source, author, tag or album filters the search list.`,
+                        <AboutLink target="about-feature-bible-version">{t`chosen Bible version`}</AboutLink>,
                     ),
-                    access: `Song page right-hand details panel; ${t`Bible version`} in ${path(t`Settings`, t`App`)}`,
+                    access: `${t`Song page right-hand details panel`}; ${t`Bible version`} ${t`in`} ${path(t`Settings`, t`App`)}`,
                     target: song_page('[data-help-target="song-details"]'),
                 },
                 {
-                    title: 'Recordings and videos',
-                    description:
-                        'Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them.',
-                    access: `${t`Song page`} sidebar > ${t`Song Recordings`}, ${t`Instrumental Recordings`}, ${t`Videos`} and ${t`Sheet Music`}`,
+                    title: t`Recordings and videos`,
+                    description: t`Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them.`,
+                    access: `${path(t`Song page`, t`sidebar`)} > ${t`Song Recordings`}, ${t`Instrumental Recordings`}, ${t`Videos`} ${t`and`} ${t`Sheet Music`}`,
                     target: song_page('[data-help-target="song-recordings"]'),
                 },
                 {
-                    title: 'Favourites and ratings',
-                    description:
-                        'Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording.',
-                    access: `${path(t`Song page`, 'title bar', t`My Favourite`)}; search filters > ${t`Favourites Only`}`,
+                    title: t`Favourites and ratings`,
+                    description: t`Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording.`,
+                    access: `${path(t`Song page`, t`title bar`, t`My Favourite`)}; ${t`search filters`} > ${t`Favourites Only`}`,
                     target: song_page('[data-help-target="song-favourite"]'),
                 },
                 {
-                    title: 'Copy, print and share',
-                    description: (
-                        <>
-                            Copy the song as &quot;Chords&quot; or &quot;Opensong&quot; with its &quot;Copy&quot; button, print a clean black-on-white song
-                            without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole
-                            set of songs, see <AboutLink target="about-feature-songbook-creator">Songbook creator</AboutLink>.
-                        </>
+                    title: t`Copy, print and share`,
+                    description: join_inline_link(
+                        t`Copy the song as "Chords" or "Opensong" with its "Copy" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see ${link}.`,
+                        <AboutLink target="about-feature-songbook-creator">{t`Songbook creator`}</AboutLink>,
                     ),
-                    access: `${path(t`Song page`, 'title bar', t`Share`)}; ... > ${t`Print`} or ${t`Copy Song`}`,
+                    access: `${path(t`Song page`, t`title bar`, t`Share`)}; ... > ${t`Print`} ${t`or`} ${t`Copy Song`}`,
                     target: song_page('[data-help-target="song-share"]'),
                 },
                 {
-                    title: 'Present from a song',
-                    description: (
-                        <>
-                            Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the
-                            arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See{' '}
-                            <AboutLink target="about-section-presenting">Presenting</AboutLink> for options.
-                        </>
+                    title: t`Present from a song`,
+                    description: join_inline_link(
+                        t`Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See ${link} for options.`,
+                        <AboutLink target="about-section-presenting">{t`Presenting`}</AboutLink>,
                     ),
-                    access: `${t`Song page`} > ${t`Present`}, or F11; ${t`Presentation Options`} under the ... menu`,
+                    access: `${path(t`Song page`, t`Present`)}, ${t`or`} F11; ${t`Presentation Options`} ${t`under the ... menu`}`,
                     target: song_page('[data-help-target="song-present"]'),
                 },
             ],
         },
         {
             id: 'song-editing',
-            title: 'Song editing',
+            title: t`Song editing`,
             features: [
                 {
-                    title: 'Submit or correct a song',
-                    description:
-                        'Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept "Chords", "Opensong" and "Elvanto" formats.',
-                    access: `Desktop header > ${t`Submit New Song`}; mobile bottom bar > ${t`Submit New Song`}; or song page ... > ${t`Submit New Song`} or ${t`Correct Song`}`,
+                    title: t`Submit or correct a song`,
+                    description: t`Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept "Chords", "Opensong" and "Elvanto" formats.`,
+                    access: `${path(t`Desktop header`, t`Submit New Song`)}; ${path(t`mobile bottom bar`, t`Submit New Song`)}; ${t`or`} ${path(t`song page`, '...', t`Submit New Song`)} ${t`or`} ${t`Correct Song`}`,
                     target: { to: '/', action: 'new-song', selector: '.edit-content' },
                 },
                 {
-                    title: 'Song input formats',
-                    description: 'The example below shows the first sections of a song in your interface language for each input format.',
-                    access: `${t`Submit New Song`} or ${t`Correct Song`} > format buttons`,
+                    title: t`Song input formats`,
+                    description: t`The example below shows the first sections of a song in your interface language for each input format.`,
+                    access: `${t`Submit New Song`} ${t`or`} ${t`Correct Song`} > ${t`format buttons`}`,
                     target: { to: '/', action: 'new-song', selector: '.edit-type-chooser' },
                 },
             ],
@@ -409,148 +387,134 @@ function get_about_content(appLang: string | undefined) {
         },
         {
             id: 'sets',
-            title: 'Sets and playlists',
+            title: t`Sets and playlists`,
             features: [
                 {
-                    title: 'Add songs to sets or playlists',
-                    description:
-                        'Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set.',
-                    access: `${path(t`Song page`, t`Add to Set`)} (or ${t`Add to playlist`} in Player mode)`,
+                    title: t`Add songs to sets or playlists`,
+                    description: t`Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set.`,
+                    access: `${path(t`Song page`, t`Add to Set`)} (${t`or`} ${t`Add to playlist`} ${t`in Player mode`})`,
                     target: song_page('[data-help-target="song-add-to-set"]'),
                 },
                 {
-                    title: 'Manage sets and playlists',
-                    description:
-                        'Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist.',
-                    access: `${path('Desktop header', t`Set List`)} or ${path('Mobile bottom bar', t`Set List`)} (${t`Playlists`} in Player mode)`,
+                    title: t`Manage sets and playlists`,
+                    description: t`Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist.`,
+                    access: `${path(t`Desktop header`, t`Set List`)} ${t`or`} ${path(t`Mobile bottom bar`, t`Set List`)} (${t`Playlists`} ${t`in Player mode`})`,
                     target: set_list,
                 },
                 {
-                    title: 'Share sets and playlists',
-                    description:
-                        'Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs.',
-                    access: `Set or playlist row > ${t`Share`}, or open the set > ${t`Share`}`,
+                    title: t`Share sets and playlists`,
+                    description: t`Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs.`,
+                    access: `${t`Set or playlist row`} > ${t`Share`}, ${t`or`} ${t`open the set`} > ${t`Share`}`,
                     target: { to: '/set-list', selector: '[data-help-target="set-list"]' },
                 },
                 {
-                    title: 'Export and import',
-                    description:
-                        'Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer.',
-                    access: `${t`Set List`} / ${t`Playlists`} > ${t`Import/Export`}, or ${path(t`Settings`, t`App`, t`Import/Export`)}`,
+                    title: t`Export and import`,
+                    description: t`Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer.`,
+                    access: `${t`Set List`} / ${t`Playlists`} > ${t`Import/Export`}, ${t`or`} ${path(t`Settings`, t`App`, t`Import/Export`)}`,
                     target: settings('[data-help-target="settings-import-export"]'),
                 },
             ],
         },
         {
             id: 'presenting',
-            title: 'Presenting',
+            title: t`Presenting`,
             features: [
                 {
-                    title: 'Presentation options',
-                    description:
-                        'Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look.',
-                    access: `${path(t`Song page`, '...', t`Presentation Options`)} or ${path(t`Settings`, t`Presentation`)}`,
+                    title: t`Presentation options`,
+                    description: t`Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look.`,
+                    access: `${path(t`Song page`, '...', t`Presentation Options`)} ${t`or`} ${path(t`Settings`, t`Presentation`)}`,
                     target: settings('[data-help-target="settings-presentation"]'),
                 },
                 {
-                    title: 'Single screen and dual screen',
-                    description:
-                        'Choose "This monitor" for a full-screen presentation on this device, "Second monitor or wireless screen" when a cast display is available, or "External window" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device.',
-                    access: `${t`Song page`} or set page > ${t`Present`}; rescan under ${path(t`Settings`, t`Presentation`)}`,
+                    title: t`Single screen and dual screen`,
+                    description: t`Choose "This monitor" for a full-screen presentation on this device, "Second monitor or wireless screen" when a cast display is available, or "External window" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device.`,
+                    access: `${t`Song page`} ${t`or`} ${t`set page`} > ${t`Present`}; ${t`rescan under`} ${path(t`Settings`, t`Presentation`)}`,
                     target: settings('[data-help-target="settings-presentation"]'),
                 },
                 {
-                    title: 'Set presentation',
-                    description:
-                        'A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position.',
-                    access: `Open a set > ${t`Present`}`,
+                    title: t`Set presentation`,
+                    description: t`A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position.`,
+                    access: `${t`Open a set`} > ${t`Present`}`,
                     target: set_list,
                 },
             ],
         },
         {
             id: 'player-mode',
-            title: 'Player mode',
-            intro: 'Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing.',
+            title: t`Player mode`,
+            intro: t`Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing.`,
             features: [
                 {
-                    title: 'Switch app mode',
-                    description:
-                        'Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album.',
+                    title: t`Switch app mode`,
+                    description: t`Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album.`,
                     access: path(t`Settings`, t`App`, t`App mode`, t`Player`),
                     target: settings('[data-help-target="settings-app-mode"]'),
                 },
                 {
-                    title: 'Playback and queue',
-                    description:
-                        'Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing.',
-                    access: `${path(t`Player`, t`Search`)} or ${path(t`Playlists`, t`Play`)}, or open a song and press ${t`Play`}`,
+                    title: t`Playback and queue`,
+                    description: t`Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing.`,
+                    access: `${path(t`Player`, t`Search`)} ${t`or`} ${path(t`Playlists`, t`Play`)}, ${t`or`} ${t`open a song and press`} ${t`Play`}`,
                     target: search,
                 },
                 {
-                    title: 'Recordings and favourite recording',
-                    description:
-                        'The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list.',
-                    access: path(t`Player`, 'open a song', t`Recordings`),
+                    title: t`Recordings and favourite recording`,
+                    description: t`The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list.`,
+                    access: path(t`Player`, t`open a song`, t`Recordings`),
                     target: search,
                 },
                 {
-                    title: 'Playlists',
-                    description:
-                        'Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies.',
-                    access: `${path(t`Player`, t`Playlists`, t`New Playlist`)}; use row actions or open for ${t`Play`} and ${t`Shuffle`}`,
+                    title: t`Playlists`,
+                    description: t`Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies.`,
+                    access: `${path(t`Player`, t`Playlists`, t`New Playlist`)}; ${t`use row actions or open for`} ${t`Play`} ${t`and`} ${t`Shuffle`}`,
                     target: set_list,
                 },
                 {
-                    title: 'Restore what was playing',
-                    description: 'When you reopen Player mode it restores the last playlist and playback position, ready to carry on.',
-                    access: 'Automatic when Player mode starts.',
+                    title: t`Restore what was playing`,
+                    description: t`When you reopen Player mode it restores the last playlist and playback position, ready to carry on.`,
+                    access: t`Automatic when Player mode starts.`,
                     target: settings('[data-help-target="settings-app-mode"]'),
                 },
             ],
         },
         {
             id: 'tuner',
-            title: 'Tuner',
+            title: t`Tuner`,
             features: [
                 {
-                    title: 'Microphone tuner',
-                    description:
-                        'Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press "Pause tuner".',
-                    access: `${path('Desktop header', t`Tuner`)} or ${path('Mobile bottom bar', t`Tuner`)}; Worship Leader mode only`,
+                    title: t`Microphone tuner`,
+                    description: t`Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press "Pause tuner".`,
+                    access: `${path(t`Desktop header`, t`Tuner`)} ${t`or`} ${path(t`Mobile bottom bar`, t`Tuner`)}; ${t`Worship Leader mode only`}`,
                     target: tuner,
                 },
                 {
-                    title: 'Microphone permission messages',
-                    description:
-                        'The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone.',
-                    access: `${t`Tuner`} > permission message or ${t`Start tuner`}`,
+                    title: t`Microphone permission messages`,
+                    description: t`The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone.`,
+                    access: `${t`Tuner`} > ${t`permission message`} ${t`or`} ${t`Start tuner`}`,
                     target: { to: '/tuner', selector: '.tuner-stage' },
                 },
             ],
         },
         {
             id: 'printing',
-            title: 'Printing',
+            title: t`Printing`,
             features: [
                 {
-                    title: 'Songbook creator',
+                    title: t`Songbook creator`,
                     id: 'songbook-creator',
-                    description:
-                        'Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device.',
-                    access: `Open a set > ${t`Print Songbook`}`,
+                    description: t`Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device.`,
+                    access: `${t`Open a set`} > ${t`Print Songbook`}`,
                     target: set_list,
                 },
             ],
         },
         {
             id: 'settings',
-            title: 'Settings and data',
+            title: t`Settings and data`,
             features: [
                 {
-                    title: 'Bible version',
+                    title: t`Bible version`,
                     id: 'bible-version',
-                    description: 'The Bible version used when you open a scripture reference.',
+                    description: t`The Bible version used when you open a scripture reference.`,
                     access: path(t`Settings`, t`App`, t`Bible version`),
                     target: settings('[data-help-target="settings-bible-version"]'),
                     control: (
@@ -560,58 +524,48 @@ function get_about_content(appLang: string | undefined) {
                     ),
                 },
                 {
-                    title: 'Song list display',
-                    description: 'Show the key, time signature and tempo in each song list row.',
+                    title: t`Song list display`,
+                    description: t`Show the key, time signature and tempo in each song list row.`,
                     access: path(t`Settings`, t`App`, t`Show key, time signature and tempo in song list`),
                     target: settings('[data-help-target="setting-show-key-in-list"]'),
                     control: <SettingSwitch setting="show-key-in-list" label={t`Show key, time signature and tempo in song list`} />,
                 },
                 {
-                    title: 'Song languages',
+                    title: t`Song languages`,
                     id: 'song-languages',
-                    description: (
-                        <>
-                            Choose which song languages to download for offline use. Switch the{' '}
-                            <AboutLink target="about-feature-offline-online-databases">Song Database</AboutLink> to &quot;Online&quot; to use all languages or
-                            &quot;Offline&quot; to use the language packs on this device.
-                        </>
+                    description: join_inline_link(
+                        t`Choose which song languages to download for offline use. Switch the ${link} to "Online" to use all languages or "Offline" to use the language packs on this device.`,
+                        <AboutLink target="about-feature-offline-online-databases">{t`Song Database`}</AboutLink>,
                     ),
-                    access: `${path(t`Settings`, t`App`, t`Choose Song Languages`)} and ${path(t`Settings`, t`Database`, t`Song Database`)}`,
+                    access: `${path(t`Settings`, t`App`, t`Choose Song Languages`)} ${t`and`} ${path(t`Settings`, t`Database`, t`Song Database`)}`,
                     target: settings('[data-help-target="settings-song-languages"]'),
                     control: <SongLanguagesControl className="about-feature-button" />,
                 },
                 {
-                    title: 'Offline and online databases',
+                    title: t`Offline and online databases`,
                     id: 'offline-online-databases',
-                    description: (
-                        <>
-                            Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage.
-                            The app defaults to offline wherever possible. See <AboutLink target="about-feature-song-languages">Song languages</AboutLink> to
-                            change the downloaded packs.
-                        </>
+                    description: join_inline_link(
+                        t`Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See ${link} to change the downloaded packs.`,
+                        <AboutLink target="about-feature-song-languages">{t`Song languages`}</AboutLink>,
                     ),
                     access: path(t`Settings`, t`Database`, t`Song Database`),
                     target: settings('[data-help-target="settings-database"]'),
                 },
                 {
-                    title: 'Database updates',
-                    description:
-                        'In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use "Update Songs" to refresh it manually; switching database types shows progress and a retry option if it fails.',
+                    title: t`Database updates`,
+                    description: t`In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use "Update Songs" to refresh it manually; switching database types shows progress and a retry option if it fails.`,
                     access: path(t`Settings`, t`Database`, t`Update Songs`),
                     target: settings('[data-help-target="settings-database"]'),
                 },
                 {
-                    title: 'Contact',
-                    description: (
-                        <>
-                            Email the app contact address about corrections, recordings or anything else:{' '}
-                            <a className="about-inline-link" href="mailto:contact@worshipleaderapp.com">
-                                contact@worshipleaderapp.com
-                            </a>
-                            .
-                        </>
+                    title: t`Contact`,
+                    description: join_inline_link(
+                        t`Email the app contact address about corrections, recordings or anything else: ${link}.`,
+                        <a className="about-inline-link" href="mailto:contact@worshipleaderapp.com">
+                            contact@worshipleaderapp.com
+                        </a>,
                     ),
-                    access: path(t`Settings`, 'title bar', t`Contact`),
+                    access: path(t`Settings`, t`title bar`, t`Contact`),
                     target: settings('[data-help-target="settings-contact"]'),
                 },
             ],
@@ -654,7 +608,7 @@ function FeatureItem({ feature, onSectionLink, onClose }: FeatureItemProps) {
                         navigate_to_help_target(target);
                     }}
                 >
-                    <span className="about-feature-access-label">How to get there:</span>
+                    <span className="about-feature-access-label">{t`How to get there:`}</span>
                     <span className="about-feature-access-text">{feature.access}</span>
                     <span className="about-feature-access-arrow" aria-hidden="true">
                         →
@@ -710,10 +664,10 @@ export function AboutDialog({ onClose }: { onClose?: () => void }) {
     };
 
     const active_section_data = sections.find((section) => section.id === active_section);
-    const tabs = [{ id: 'new', title: 'New in this version' }, ...sections.map((section) => ({ id: section.id, title: section.title }))];
+    const tabs = [{ id: 'new', title: t`New in this version` }, ...sections.map((section) => ({ id: section.id, title: section.title }))];
 
     return (
-        <AppDialog open onClose={onClose} dir="ltr" title="Help" maxWidth="lg" fullWidth className="about-dialog" contentClassName="about-dialog-content">
+        <AppDialog open onClose={onClose} dir="ltr" title={t`Help`} maxWidth="lg" fullWidth className="about-dialog" contentClassName="about-dialog-content">
             <AboutScrollContext.Provider value={scroll_to_element}>
                 <div className="about-page">
                     <Tabs
@@ -723,7 +677,7 @@ export function AboutDialog({ onClose }: { onClose?: () => void }) {
                         scrollButtons="auto"
                         allowScrollButtonsMobile
                         className="about-tabs"
-                        aria-label="Help sections"
+                        aria-label={t`Help sections`}
                     >
                         {tabs.map((tab) => (
                             <Tab key={tab.id} value={tab.id} label={tab.title} id={`about-tab-${tab.id}`} aria-controls={`about-panel-${tab.id}`} />
@@ -735,7 +689,7 @@ export function AboutDialog({ onClose }: { onClose?: () => void }) {
                             <section id="about-section-new" className="about-section" aria-labelledby="about-new-heading">
                                 <div className="about-section-heading">
                                     <Typography component="h2" variant="h6" id="about-new-heading" className="about-section-title">
-                                        New in this version
+                                        {t`New in this version`}
                                     </Typography>
                                 </div>
                                 <ul className="about-feature-list about-new-list">

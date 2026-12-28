@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar-EN\n"
 
+#: src/page/about.tsx
+msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
+msgstr "ạ̉nsẖỷ qwạỷm tsẖgẖyl mn ṣfḥẗ qwạỷm ạltsẖgẖyl, wạ̉ḍf trạnym mn ạ̉y ṣfḥẗ trnymẗ ạ̉w sẖryṭ msẖgẖl, wsẖgẖl ạlqạỷmẗ klhạ ạ̉w ạkẖlṭhạ. ymkn ạ̹ʿạdẗ tsmyẗ qwạỷm ạltsẖgẖyl wḥđfhạ wạ̹ʿạdẗ trtybhạ wmsẖạrkthạ knskẖ."
+
+#: src/page/settings.tsx
+msgid "Hymnal"
+msgstr "trạtyl"
+
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "ạlgẖlạq kẖyạrạt ạlʿrḍ"
@@ -24,6 +32,10 @@ msgstr "mjmwʿẗ mn tṭbyq qạỷd ạltsbyḥ"
 msgid "Tune up"
 msgstr "ạrfʿ ạlngẖmẗ"
 
+#: src/page/about.tsx
+msgid "Auto-scroll runs the song down the screen at a speed you choose and stops if you scroll yourself. On supported devices the screen also stays awake while a song is open."
+msgstr "ạltmryr ạltlqạỷy ynzl ạltrnymẗ ạ̹ly̱ ạlsẖạsẖẗ bsrʿẗ tkẖtạrhạ wytwqf ạ̹đạ mrrt bnfsk. fy ạlạ̉jhzẗ ạlmdʿwmẗ tbqỷ ạlsẖạsẖẗ mstyqẓẗ ạ̉yḍạaⁿ ạ̉tẖnạʾ ftḥ ạltrnymẗ."
+
 #: src/file-download-utils.ts
 msgid "File successfully downloaded"
 msgstr "tm tnzyl ạlmlf bnjạḥ"
@@ -31,6 +43,10 @@ msgstr "tm tnzyl ạlmlf bnjạḥ"
 #: src/component/presentation-options.tsx
 msgid "Rescan for wireless screens"
 msgstr "ạ̹ʿạdẗ ạlbḥtẖ ʿn sẖạsẖạt lạslkyẗ"
+
+#: src/page/about.tsx
+msgid "Solfège"
+msgstr "ṣwlfyj"
 
 #: src/component/search-filters.tsx
 #: src/component/songinfo-other.tsx
@@ -43,21 +59,37 @@ msgstr "ạlnwtạt ạlmwsyqyẗ"
 msgid "Link could not be copied - press Ctrl+C now to copy it"
 msgstr "tʿdẖr nskẖ ạlrạbṭ - ạḍgẖṭ Ctrl+C ạlạn lnskẖh"
 
+#: src/page/about.tsx
+msgid "open a song and press"
+msgstr "ạftḥ trnymẗ wạḍgẖṭ"
+
 #: src/page/page-print-songbook.tsx
 msgid "Include Scripture References"
 msgstr "tḍmyn mrạjʿ ạlktạb ạlmqds"
+
+#: src/page/about.tsx
+msgid "Lyrics, chords and sheet music"
+msgstr "ạlklmạt wạlkwrdạt wạlnwtẗ ạlmwsyqyẗ"
 
 #: src/page/tuner.tsx
 msgid "Ukulele"
 msgstr "ạ̉wkwlylạ"
 
-#: src/page/settings.tsx
-msgid "Online: All languages, but requires internet connection and is slower"
-msgstr "ʿbr ạlạ̹ntrnt: jmyʿ ạllgẖạt, lknh ytṭlb ạtṣạlạaⁿ bạlạ̹ntrnt whw ạ̉bṭạ̉"
-
 #: src/page/edit.tsx
 msgid "Format: "
 msgstr "ạltnsyq"
+
+#: src/page/about.tsx
+msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
+msgstr "drj jạnby fy ṣfḥẗ ạltrnymẗ mʿ mʿạynẗ ḥyẗ kẖlfh bdwn tmwyh. ạḍbṭ ạ̉ḥjạm kẖṭ ạltrnymẗ wạlkwrdạt, wlwn ạlkwrdạt, wtbsyṭ ạlkwrdạt, wmrbʿạt ạlkwrdạt, wạltrjmạt jnbạaⁿ ạ̹lỷ jnb, wạ̉wḍạʿ ạ̉ṣạbʿ ạlkwrdạt, wṣfḥẗ kl ạlkwrdạt, wtdwyn H, wạlṣwlfyj, wsrʿẗ ạltmryr ạltlqạỷy, ạ̉w ạ̉ʿd kl sẖyʾ ạ̹lỷ ạlạ̹ʿdạdạt ạlạftrạḍyẗ."
+
+#: src/page/settings.tsx
+msgid "Offline: Works without internet and is quicker with downloaded language packs. The default wherever possible"
+msgstr "dwn ạtṣạl: yʿml bdwn ạ̹ntrnt wạ̉srʿ mʿ ḥzm ạllgẖạt ạlmḥmlẗ. ạlạftrạḍy ḥytẖmạ ạ̉mkn"
+
+#: src/page/about.tsx
+msgid "set page"
+msgstr "ṣfḥẗ ạlmjmwʿẗ"
 
 #: src/page/sharer.tsx
 msgid "WhatsApp"
@@ -80,10 +112,6 @@ msgid "Could not change the language - perhaps you are not connected to the inte
 msgstr "tʿdẖr tgẖyyr ạllgẖẗ - rbmạ ạ̉nt gẖyr mtṣl bạlạ̹ntrnt?"
 
 #: src/page/settings.tsx
-msgid "Offline: Download language packs for offline usage"
-msgstr "dwn ạtṣạl: tnzyl ḥzm ạllgẖạt llạstkẖdạm dwn ạtṣạl"
-
-#: src/page/settings.tsx
 msgid "Database updated"
 msgstr "tm tḥdytẖ qạʿdẗ ạlbyạnạt"
 
@@ -98,6 +126,18 @@ msgstr "ạ̹ʿạdẗ tsmyẗ"
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
 msgstr "tsjyl mfḍl"
+
+#: src/page/about.tsx
+msgid "Swipe left or right on a song page on a phone to move to the next or previous song in the search results or set. Vertical swipes still scroll the page."
+msgstr "ạsḥb llysạr ạ̉w llymyn fy ṣfḥẗ ạltrnymẗ ạ̹ly̱ ạlhạtf llạntqạl ạ̹lỷ ạltrnymẗ ạltạlyẗ ạ̉w ạlsạbqẗ fy ntạỷj ạlbḥtẖ ạ̉w ạlmjmwʿẗ. ạlsḥb ạlʿmwdy ymrr ạlṣfḥẗ kmạ hw."
+
+#: src/page/about.tsx
+msgid "Swipe between songs"
+msgstr "ạsḥb byn ạltrạnym"
+
+#: src/page/about.tsx
+msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
+msgstr "wḍʿ tẖạnn lltṭbyq ltsẖgẖyl ạltrạnym bdlạaⁿ mn ạlqyạdẗ bạlkwrdạt. yʿrḍ fqṭ ạltrạnym ạlty lhạ tsjylạt MP3 bjwdẗ jydẗ ạ̉w ạḥtrạfyẗ, wyḍyf sẖryṭ msẖgẖl tẖạbtạaⁿ mʿ qạỷmẗ ạlạntẓạr wạlkẖlṭ wạlạntqạl wạltkẖzyn ạlmwʾqt, wytyḥ lk tạ̹lym tsjyl mfḍl lkl trnymẗ."
 
 #: src/file-download-utils.ts
 msgid "To enable offline song playback, please enable the \"Allow access to file URLs\" option in the chrome extension settings"
@@ -122,17 +162,41 @@ msgstr "ạ̹ẓhạr ạlsẖạsẖẗ"
 msgid "Translation of"
 msgstr "trjmẗ l"
 
+#: src/page/about.tsx
+msgid "Search filters"
+msgstr "ʿwạml tṣfyẗ ạlbḥtẖ"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "ạktml ạlạstyrạd"
+
+#: src/page/about.tsx
+msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
+msgstr "sẖạrk mjmwʿẗ mbạsẖrẗ ttḥdtẖ lljmyʿ ʿnd tgẖyyrhạ, ạ̉w sẖạrk nskẖẗ tbqỷ tẖạbtẗ. qwạỷm tsẖgẖyl ạlmsẖgẖl tsẖạrk knskẖ. ạlmsẖạrkẗ tstkẖdm nfs wrqẗ ạlmsẖạrkẗ lltrạnym."
 
 #: src/i18n/messages.ts
 msgid "Copyright"
 msgstr "ḥqwq ạlnsẖr"
 
+#: src/page/about.tsx
+msgid "Draw a box around each chord."
+msgstr "ạrsm mrbʿạaⁿ ḥwl kl kwrd."
+
+#: src/page/about.tsx
+msgid "Chord boxes"
+msgstr "mrbʿạt ạlkwrdạt"
+
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. Reset to defaults restores the original look."
+msgstr "ạkẖtr mạ ạ̹đạ kạn ạlʿrḍ yẓhr ạlkwrdạt, wạḍbṭ ạ̉lwạn ạlnṣ wạlkwrdạt, wạ̉ḍf ṣwrẗ kẖlfyẗ mʿ ạlsṭwʿ wạltmwyh, wẓl ạlnṣ, wạlnṣ fy ạlạ̉ʿlỷ ạ̉w ạlwsṭ, wsẖrạỷḥ mnfṣlẗ llmqạṭʿ mʿ ạlʿnạwyn wạlḥd ạlạ̉qṣỷ llạ̉sṭr fy kl sẖryḥẗ, wʿạyn ạltgẖyyrạt mbạsẖrẗ. ạ̹ʿạdẗ ạltʿyyn ạ̹lỷ ạlạ̹ʿdạdạt ạlạftrạḍyẗ tstʿyd ạlmẓhr ạlạ̉ṣly."
+
 #: src/i18n/messages.ts
 msgid "Time Signature"
 msgstr "ạlmyzạn ạlzmny"
+
+#: src/page/about.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make it a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ḍʿ ạlkwrdạt fy ạlsṭr fwq ạlklmạt, mwzʿẗ fwq ạlklmẗ ạlty ttgẖyr ʿndhạ. ạlạ̉sṭr ạlfạrgẖẗ tfṣl ạlmqạṭʿ; ạ̉zḥ ktlẗ bmsạftyn ljʿlhạ lạzmẗ. ạlsẖrṭạt (-) wạlsẖrṭạt ạlsflyẗ (_) tmlạ̉ ạlfrạgẖ llmḥạđạẗ wytm tjạhlhạ. ḍʿ // ḥwl ạlsṭr ltkrạrh mrtyn; /// ykrrh tẖlạtẖ mrạt, wạlmzyd mn ạlsẖrṭạt ạlmạỷlẗ ykrr ạ̉ktẖr."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -158,6 +222,10 @@ msgstr "klmạt"
 msgid "Retry"
 msgstr "ạ̹ʿạdẗ mḥạwlẗ"
 
+#: src/page/about.tsx
+msgid "Song input formats"
+msgstr "ṣygẖ ạ̹dkẖạl ạltrạnym"
+
 #: src/component/songinfo-sidebar.tsx
 #: src/component/youtube-player.tsx
 #: src/page/about.tsx
@@ -167,6 +235,14 @@ msgstr "ywtywb"
 #: src/component/songinfo-chords.tsx
 msgid "(Original)"
 msgstr "(ạlạ̉ṣly)"
+
+#: src/page/about.tsx
+msgid "Songbook creator"
+msgstr "mnsẖỷ ktạb ạltrạnym"
+
+#: src/page/about.tsx
+msgid "any song row"
+msgstr "ạ̉y ṣf trnymẗ"
 
 #: src/component/copy-button.tsx
 #: src/component/error-boundary.tsx
@@ -195,9 +271,21 @@ msgstr "ṣwl"
 msgid "Name"
 msgstr "ạsm"
 
+#: src/page/about.tsx
+msgid "When you reopen Player mode it restores the last playlist and playback position, ready to carry on."
+msgstr "ʿnd ạ̹ʿạdẗ ftḥ wḍʿ ạlmsẖgẖl ystʿyd ạkẖr qạỷmẗ tsẖgẖyl wmwḍʿ ạltsẖgẖyl, jạhzạaⁿ llmtạbʿẗ."
+
 #: src/page/tuner.tsx
 msgid "In tune"
 msgstr "ạlngẖmẗ mḍbwṭẗ"
+
+#: src/page/about.tsx
+msgid "Database updates"
+msgstr "tḥdytẖạt qạʿdẗ ạlbyạnạt"
+
+#: src/page/about.tsx
+msgid "defaults in"
+msgstr "ạlạ̹ʿdạdạt ạlạftrạḍyẗ fy"
 
 #: src/component/song-list.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -210,10 +298,26 @@ msgstr "ạlmqạm"
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due today"
 msgstr "tḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạỷyạm ʿnd fth ạltṭbyq. ạltḥdytẖ ạltạly mstḥq ạlywm"
 
+#: src/page/about.tsx
+msgid "Choose whether presentation shows chords, set presentation text and chord colours, add a background image with brightness and blur, text shadow, top or middle text, separate section slides with headings and max lines per slide, and preview changes live. A set page can start the whole set as a presentation, or open an external presenter window with synchronised scrolling."
+msgstr "ạkẖtr mạ ạ̹đạ kạn ạlʿrḍ yẓhr ạlkwrdạt, wạḍbṭ ạ̉lwạn nṣ ạlʿrḍ wạlkwrdạt, wạ̉ḍf ṣwrẗ kẖlfyẗ mʿ ạlsṭwʿ wạltmwyh, wẓl ạlnṣ, wạlnṣ fy ạlạ̉ʿlỷ ạ̉w ạlwsṭ, wsẖrạỷḥ mnfṣlẗ llmqạṭʿ mʿ ạlʿnạwyn wạlḥd ạlạ̉qṣỷ llạ̉sṭr fy kl sẖryḥẗ, wʿạyn ạltgẖyyrạt mbạsẖrẗ. ṣfḥẗ ạlmjmwʿẗ ymknhạ bdʾ ạlmjmwʿẗ klhạ kʿrḍ, ạ̉w ftḥ nạfđẗ mqdm kẖạrjyẗ mʿ tmryr mtzạmn."
+
+#: src/page/about.tsx
+msgid "Chord diagrams and the all-chord sheet"
+msgstr "rswm ạlkwrdạt wṣfḥẗ kl ạlkwrdạt"
+
+#: src/page/about.tsx
+msgid "Presentation options and set presenting"
+msgstr "kẖyạrạt ạlʿrḍ wtqdym ạlmjmwʿẗ"
+
 #: src/component/search-filters.tsx
 #: src/page/source-select.tsx
 msgid "Choose Song Books"
 msgstr "ạkẖtr ktb ạltrạnym"
+
+#: src/page/about.tsx
+msgid "Open a song from any row, favourite it, add it to a set or playlist, or share it. Long-press a song (or right-click) to add it straight to a set. In Player mode each row also has a play button. The symbols at the end of a row show \"Favourites Only\", \"Not a translation\", \"Chords\", \"Song Recordings\" and \"Sheet Music\"."
+msgstr "ạftḥ trnymẗ mn ạ̉y ṣf, wạ̉ḍfhạ ạ̹lỷ ạlmfḍlẗ, ạ̉w ạ̉ḍfhạ ạ̹lỷ mjmwʿẗ ạ̉w qạỷmẗ tsẖgẖyl, ạ̉w sẖạrkhạ. ạḍgẖṭ mṭwlạaⁿ ạ̹ly̱ trnymẗ (ạ̉w ạnqr bạlzr ạlạ̉ymn) lạ̹ḍạfthạ mbạsẖrẗ ạ̹lỷ mjmwʿẗ. fy wḍʿ ạlmsẖgẖl lkl ṣf ạ̉yḍạaⁿ zr tsẖgẖyl. ạlrmwz fy nhạyẗ ạlṣf tʿrḍ \"ạlmfḍlẗ fqṭ\" w\"lyst trjmẗ\" w\"ạlkwrdạt\" w\"tsjylạt ạltrnymẗ\" w\"ạlnwtẗ ạlmwsyqyẗ\"."
 
 #: src/component/presentation-options.tsx
 msgid "Image blur"
@@ -227,6 +331,10 @@ msgstr "ḍbạbyẗ ạlṣwrẗ"
 #: src/page/songinfo.tsx
 msgid "How do you want to share this?"
 msgstr "kyf tryd ạ̉n tsẖạrkhạ?"
+
+#: src/page/about.tsx
+msgid "format buttons"
+msgstr "ạ̉zrạr ạlṣygẖẗ"
 
 #: src/page/settings.tsx
 msgid "Don't allow screen to turn off while using program"
@@ -244,6 +352,10 @@ msgstr "zyạdẗ ḥjm ạlkẖṭ"
 #: src/page/tag_select.tsx
 msgid "Search"
 msgstr "bḥtẖ"
+
+#: src/page/about.tsx
+msgid "Hide lyrics behind a security screen for places where phones may be checked."
+msgstr "ạ̉kẖf ạlklmạt kẖlf sẖạsẖẗ ạ̉mạn llạ̉mạkn ạlty qd ytm fyhạ tftysẖ ạlhwạtf."
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -266,6 +378,10 @@ msgstr "fy ạntẓạr ạ̹dẖn ạlmykrwfwn..."
 msgid "Zoom in"
 msgstr "tkbyr"
 
+#: src/page/about.tsx
+msgid "Use H instead of B for German and Russian chord notation, or use do re mi chord names instead of letters."
+msgstr "ạstkẖdm H bdlạaⁿ mn B ltdwyn ạlkwrdạt ạlạ̉lmạny wạlrwsy, ạ̉w ạstkẖdm ạ̉smạʾ ạlkwrdạt dw ry my bdlạaⁿ mn ạlḥrwf."
+
 #: src/component/scripture-references.tsx
 #: src/component/song-list.tsx
 #: src/page/language_select.tsx
@@ -277,6 +393,26 @@ msgstr "lạ ywjd ntạỷj"
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
 msgstr "ạlmjmwʿạt: {added} mḍạfẗ, {updated} mḥdṯẗ, {skipped} mtjạwzẗ"
 
+#: src/page/about.tsx
+msgid "Songbook and album matches"
+msgstr "tṭạbqạt ktb ạltrạnym wạlạ̉lbwmạt"
+
+#: src/page/about.tsx
+msgid "Song details, translations and scripture"
+msgstr "tfạṣyl ạltrnymẗ wạltrjmạt wạlktạb ạlmqds"
+
+#: src/page/about.tsx
+msgid "Microphone tuner"
+msgstr "mwạlf ạlmykrwfwn"
+
+#: src/page/about.tsx
+msgid "Add songs to sets or playlists"
+msgstr "ạ̉ḍf trạnym ạ̹lỷ ạlmjmwʿạt ạ̉w qwạỷm ạltsẖgẖyl"
+
+#: src/page/about.tsx
+msgid "Song input format"
+msgstr "ṣygẖẗ ạ̹dkẖạl ạltrnymẗ"
+
 #: src/component/error-boundary.tsx
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
@@ -287,10 +423,18 @@ msgid "Ti"
 msgstr "sy"
 
 #: src/page/about.tsx
+msgid "or"
+msgstr "ạ̉w"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/songinfo.tsx
 msgid "Print"
 msgstr "ṭbʿ"
+
+#: src/page/about.tsx
+msgid "Start a single-screen presentation or send lyrics to a second monitor or wireless screen. F11 toggles presentation, Esc exits, the arrow keys move through verses or set songs, and presenter controls stay on this device when casting. See {link} for options."
+msgstr "ạbdạ̉ ʿrḍạaⁿ ạ̹ly̱ sẖạsẖẗ wạḥdẗ ạ̉w ạ̉rsl ạlklmạt ạ̹lỷ sẖạsẖẗ tẖạnyẗ ạ̉w sẖạsẖẗ lạslkyẗ. F11 ybdl ạlʿrḍ, wEsc ykẖrj, wạ̉shm lwḥẗ ạlmfạtyḥ ttnql byn ạlmqạṭʿ ạ̉w trạnym ạlmjmwʿẗ, wʿnạṣr tḥkm ạlmqdm tbqỷ ạ̹ly̱ hđạ ạljhạz ʿnd ạlbtẖ. rạjʿ {link} llkẖyạrạt."
 
 #: src/component/presentation-options.tsx
 msgid "Text colour"
@@ -300,10 +444,20 @@ msgstr "lwn ạlnṣ"
 msgid "Could not load image"
 msgstr "تعذر تحميل الصورة"
 
+#: src/component/container.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Help"
+msgstr "msạʿdẗ"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "Add to Set"
 msgstr "ạ̉ḍf ạ̹ly̱ ạlmjmwʿẗ"
+
+#: src/page/about.tsx
+msgid "Sheet music"
+msgstr "ạlnwtẗ ạlmwsyqyẗ"
 
 #: src/component/presentation-options.tsx
 #: src/component/song-view-options.tsx
@@ -311,9 +465,21 @@ msgstr "ạ̉ḍf ạ̹ly̱ ạlmjmwʿẗ"
 msgid "Reset to defaults"
 msgstr "iʿạdt ạltʿyyn ạ̹ly̱ ạlạʿdạdạt ạlạftrạḍyẗ"
 
+#: src/component/presentation-options.tsx
+msgid "Show one verse or section at a time in presentation, with arrows to move between slides."
+msgstr "ạʿrḍ mqṭʿạaⁿ wạḥdạaⁿ ạ̉w qsmạaⁿ wạḥdạaⁿ fy kl mrẗ fy ạlʿrḍ, mʿ ạ̉shm llạntqạl byn ạlsẖrạỷḥ."
+
+#: src/page/about.tsx
+msgid "Player search"
+msgstr "bḥtẖ ạlmsẖgẖl"
+
 #: src/component/app-mode-chooser.tsx
 msgid "Just listen to worship and see the lyrics"
 msgstr "ạstmʿ fqṭ lltrạnym wạẓhr ạlklmạt"
+
+#: src/page/about.tsx
+msgid "Scripture links and Bible versions"
+msgstr "rwạbṭ ạlktạb ạlmqds wnskẖ ạlktạb"
 
 #: src/page/firsttime-welcome.tsx
 #: src/page/settings.tsx
@@ -325,6 +491,10 @@ msgstr "lgẖẗ ạltṭbyq"
 #: src/page/set-view.tsx
 msgid "Delete"
 msgstr "ḥdẖf"
+
+#: src/page/about.tsx
+msgid "In-app YouTube mini player"
+msgstr "msẖgẖl YouTube ạlmṣgẖr dạkẖl ạltṭbyq"
 
 #. placeholder {0}: related_songs.length
 #: src/page/player-songinfo.tsx
@@ -344,6 +514,10 @@ msgstr "mṭbwʿ mn https://worshipleaderapp.com"
 msgid "All Languages"
 msgstr "kl ạllgẖạt"
 
+#: src/page/about.tsx
+msgid "Single screen and dual screen"
+msgstr "sẖạsẖẗ wạḥdẗ wsẖạsẖtạn"
+
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -358,9 +532,21 @@ msgstr "kl ạllgẖạt"
 msgid "Cancel"
 msgstr "ạlgẖạʾ"
 
+#: src/page/about.tsx
+msgid "Open a set"
+msgstr "ạftḥ mjmwʿẗ"
+
+#: src/page/about.tsx
+msgid "Searching starts with the search box. Type plain text, wildcards, a song number or an exact song id."
+msgstr "ybdạ̉ ạlbḥtẖ bmrbʿ ạlbḥtẖ. ạktb nṣạaⁿ ʿạdyạaⁿ ạ̉w rmwzạaⁿ bdylẗ ạ̉w rqm trnymẗ ạ̉w mʿrf trnymẗ dqyqạaⁿ."
+
 #: src/i18n/messages.ts
 msgid "Re"
 msgstr "ry"
+
+#: src/page/about.tsx
+msgid "OpenSong"
+msgstr "OpenSong"
 
 #: src/component/search-filters.tsx
 msgid "Most Popular"
@@ -373,6 +559,10 @@ msgstr "ạlạ̉ktẖr sẖywʿạaⁿ"
 #: src/component/songinfo-other.tsx
 msgid "Previous"
 msgstr "ạlsạbq"
+
+#: src/page/about.tsx
+msgid "Mark a song as a favourite and give it 1 to 5 stars. Favourites can be filtered in the offline database, and Player mode also lets you favourite a specific recording."
+msgstr "ʿlm ạltrnymẗ kmfḍlẗ wạ̉ʿṭhạ mn 1 ạ̹lỷ 5 njwm. ymkn tṣfyẗ ạlmfḍlạt fy qạʿdẗ ạlbyạnạt dwn ạtṣạl, wwḍʿ ạlmsẖgẖl ytyḥ ạ̉yḍạaⁿ tạ̹lym tsjyl mʿyn kmfḍl."
 
 #: src/page/sharer.tsx
 msgid "Facebook"
@@ -395,6 +585,14 @@ msgstr "ʿrḍ jmyʿ ạltrjmạt ({count})"
 #: src/component/search-filters.tsx
 msgid "Clear text"
 msgstr "msḥ ạlnṣ"
+
+#: src/page/about.tsx
+msgid "sidebar"
+msgstr "ạlsẖryṭ ạljạnby"
+
+#: src/page/about.tsx
+msgid "Display lyrics"
+msgstr "ʿrḍ ạlklmạt"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
@@ -431,11 +629,39 @@ msgstr "ạlfhrs"
 msgid "Simplify chords"
 msgstr "tbsyṭ ạlkwrdạt"
 
+#: src/page/about.tsx
+msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
+msgstr "ynzl ạltrnymẗ ạ̹ly̱ ạlsẖạsẖẗ bsrʿẗ tkẖtạrhạ wytwqf ʿndmạ tmrr bnfsk. ạbdạ̉h ạ̉w ạ̉wqfh bzr \"ạltmryr ạltlqạỷy\" bjạnb ʿnạṣr tḥkm ạlmqạm wạlkạbw."
+
+#: src/page/about.tsx
+msgid "under the ... menu"
+msgstr "tḥt qạỷmẗ ..."
+
+#: src/page/about.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
+msgstr "ạʿrḍ trjmẗ tẖạnyẗ bjạnb ạltrnymẗ ạlrỷysyẗ fy ʿmwdyn mtsạwyy ạlʿrḍ. ạlʿmwd ạltẖạnwy klmạt fqṭ, bdwn kwrdạt ạ̉w ạ̉wḍạʿ ạ̉ṣạbʿ. ạkẖtr trjmẗ ạ̉kẖrỷ mn ạlqạỷmẗ ạlmnsdlẗ ạ̉w bdl ạltrạnym."
+
+#: src/page/about.tsx
+msgid "rescan under"
+msgstr "ạ̹ʿạdẗ ạlfḥṣ tḥt"
+
+#: src/page/about.tsx
+msgid "H notation"
+msgstr "tdwyn H"
+
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
 #: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "ạlklmạt wạlkwrdạt"
+
+#: src/page/about.tsx
+msgid "permission message"
+msgstr "rsạlẗ ạlạ̹đn"
+
+#: src/page/about.tsx
+msgid "in Player mode"
+msgstr "fy wḍʿ ạlmsẖgẖl"
 
 #: src/component/songinfo-other.tsx
 #: src/page/about.tsx
@@ -450,6 +676,14 @@ msgstr "gẖytạr ạlbạṣ"
 #: src/page/set-view.tsx
 msgid "Sort"
 msgstr "frz"
+
+#: src/page/about.tsx
+msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
+msgstr "ạllwḥẗ ạlymnỷ tʿrḍ ạlʿnwạn wạlʿnạwyn ạlbdylẗ wạltrjmẗ ạlạ̉ṣlyẗ wạltrjmạt đạt ạlṣlẗ wktạb ạltrạnym ạlmṣdr wrqmh wạlmwʾlfyn wmlạḥẓạt ạlmwsyqỷ wạlktạb ạlmqds wạlsnẗ wạllgẖẗ wạlwswm wạlạ̉lbwmạt wạltqyymạt wạltsjylạt. mrạjʿ ạlktạb ạlmqds tftḥ fy {link}; ạlnqr ạ̹ly̱ mṣdr ạ̉w mwʾlf ạ̉w wsm ạ̉w ạ̉lbwm yṣfy qạỷmẗ ạlbḥtẖ."
+
+#: src/page/about.tsx
+msgid "Show the key, time signature and tempo in each song list row."
+msgstr "ạʿrḍ ạlmqạm wạlmyzạn ạlzmny wạlạ̹yqạʿ fy kl ṣf mn qạỷmẗ ạltrạnym."
 
 #: src/component/container.tsx
 #: src/page/about.tsx
@@ -466,6 +700,10 @@ msgstr "ạlmẓhr"
 msgid "Song Languages"
 msgstr "lgẖạt ạltrạnym"
 
+#: src/page/about.tsx
+msgid "Wildcards"
+msgstr "ạlrmwz ạlbdylẗ"
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Show all chord fingerings at the top?"
@@ -481,6 +719,10 @@ msgstr "ạllgẖẗ ạlmstkẖdmẗ lnṣ ktạb ạltrạnym"
 msgid "Playlists"
 msgstr "qwạỷm ạltsẖgẖyl"
 
+#: src/page/about.tsx
+msgid "Desktop header"
+msgstr "rạ̉s sṭḥ ạlmktb"
+
 #: src/component/presenter-view.tsx
 msgid "Zoom out"
 msgstr "tṣgẖyr"
@@ -490,9 +732,17 @@ msgstr "tṣgẖyr"
 msgid "View Options"
 msgstr "kẖyạrạt ạlʿrḍ"
 
+#: src/component/song-view-options.tsx
+msgid "Show the guitar chord diagram beside each chord in the lyrics, with alternate fingerings and audio playback."
+msgstr "ạʿrḍ rsm kwrdạt ạlgẖytạr bjạnb kl kwrd fy ạlklmạt, mʿ ạ̉wḍạʿ ạ̉ṣạbʿ bdylẗ wtsẖgẖyl ṣwty."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "qwạỷm ạltsẖgẖyl: {added} mḍạfẗ, {updated} mḥdtẖẗ, {skipped} mtjạwzẗ"
+
+#: src/page/about.tsx
+msgid "Manage sets and playlists"
+msgstr "ạ̹dạrẗ ạlmjmwʿạt wqwạỷm ạltsẖgẖyl"
 
 #: src/page/page-print-songbook.tsx
 msgid "Paper Size"
@@ -524,13 +774,29 @@ msgstr "tʿdẖr tṣdyr ạlbyạnạt"
 msgid "Enable More Languages"
 msgstr "tạfʿyl almzyḏ mn allgẖạt"
 
+#: src/page/about.tsx
+msgid "Song numbers and ids"
+msgstr "ạ̉rqạm ạltrạnym wmʿrfạthạ"
+
 #: src/page/tuner.tsx
 msgid "Reference pitch"
 msgstr "drjẗ ạlṣwt ạlmrjʿyẗ"
 
+#: src/page/about.tsx
+msgid "Type part of a title, a lyric phrase, an author or other song metadata. Matching ignores case, accents and punctuation, and a space keeps words together as a phrase; eg 'hes' finds \"He's\" and 'amazing grace' finds the phrase. Without a language filter it searches every loaded song language."
+msgstr "ạktb jzʾạaⁿ mn ʿnwạn ạ̉w ʿbạrẗ mn ạlklmạt ạ̉w mwʾlfạaⁿ ạ̉w byạnạt trnymẗ ạ̉kẖrỷ. ạlmṭạbqẗ ttjạhl ḥạlẗ ạlạ̉ḥrf wạlʿlạmạt wạltsẖkyl, wạlmsạfẗ tbqy ạlklmạt mʿạaⁿ kʿbạrẗ; mtẖlạaⁿ 'hes' yjd \"He's\" w'amazing grace' yjd ạlʿbạrẗ. bdwn ʿạml tṣfyẗ llgẖẗ ybḥtẖ fy kl lgẖẗ trạnym mḥmlẗ."
+
+#: src/page/about.tsx
+msgid "Printing"
+msgstr "ạlṭbạʿẗ"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "ạltṭbyq ạlạ̉ṣly mtạḥ"
+
+#: src/page/about.tsx
+msgid "search filters"
+msgstr "ʿwạml tṣfyẗ ạlbḥtẖ"
 
 #: src/component/presenter-view.tsx
 msgid "Scroll left"
@@ -540,9 +806,17 @@ msgstr "ạltmryr llỷsạr"
 msgid "Add Song to Playlist"
 msgstr "ạ̹ḍạfẗ trnymẗ ạ̹ly̱ qạỷmẗ ạltsẖgẖyl"
 
+#: src/page/about.tsx
+msgid "Set presentation"
+msgstr "ʿrḍ ạlmjmwʿẗ"
+
 #: src/component/presenter-view.tsx
 msgid "Exit presentation"
 msgstr "ạlkẖrwj mn ạlʿrḍ"
+
+#: src/page/about.tsx
+msgid "Offline works without any internet connection and is quicker. Online always has the latest version of songs and needs less storage. The app defaults to offline wherever possible. See {link} to change the downloaded packs."
+msgstr "ạlʿml dwn ạtṣạl yʿml bdwn ạ̉y ạtṣạl bạlạ̹ntrnt whw ạ̉srʿ. Online dạỷmạaⁿ ạ̉ḥdtẖ nskẖẗ mn ạltrạnym wyḥtạj msạḥẗ ạ̉ql. ạltṭbyq yfḍl ạlʿml dwn ạtṣạl ḥytẖmạ ạ̉mkn. rạjʿ {link} ltgẖyyr ạlḥzm ạlmḥmlẗ."
 
 #: src/component/search-filters.tsx
 msgid "Most Viewed By Me"
@@ -555,6 +829,10 @@ msgstr "ʿnwạn ạltrnymẗ"
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "lwn mkẖṣṣ"
+
+#: src/component/score.tsx
+msgid "Back to beginning"
+msgstr "ạlʿwdẗ ạ̹lỷ ạlbdạyẗ"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -584,6 +862,10 @@ msgstr "tʿdẖr tsẖgẖyl ạlmykrwfwn. yrjạ ạlmḥạwlẗ mrẗ ạ̉k�
 msgid "Add to playlist"
 msgstr "ạ̹ḍạfẗ ạ̹ly̱ qạỷmẗ ạltsẖgẖyl"
 
+#: src/page/about.tsx
+msgid "Add the current song to an existing set or playlist, or type a new name to create one at the same time. The same song cannot be added twice to the same set."
+msgstr "ạ̉ḍf ạltrnymẗ ạlḥạlyẗ ạ̹lỷ mjmwʿẗ ạ̉w qạỷmẗ tsẖgẖyl mwjwdẗ, ạ̉w ạktb ạsmạaⁿ jdydạaⁿ lạ̹nsẖạʾ wạḥdẗ fy ạlwqt nfsh. lạ ymkn ạ̹ḍạfẗ ạltrnymẗ nfshạ mrtyn ạ̹lỷ ạlmjmwʿẗ nfshạ."
+
 #: src/component/presentation-options.tsx
 msgid "Show section headings"
 msgstr "ạ̹ẓhạr ʿnạwyn ạlmqṭʿạt"
@@ -592,9 +874,21 @@ msgstr "ạ̹ẓhạr ʿnạwyn ạlmqṭʿạt"
 msgid "Mi"
 msgstr "my"
 
+#: src/page/about.tsx
+msgid "Set or playlist row"
+msgstr "ṣf mjmwʿẗ ạ̉w qạỷmẗ tsẖgẖyl"
+
 #: src/component/presentation-options.tsx
 msgid "Background"
 msgstr "الخلفية"
+
+#: src/page/about.tsx
+msgid "Presenting"
+msgstr "ạltqdym"
+
+#: src/page/about.tsx
+msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
+msgstr "ạbdạ̉ trnymẗ mn ṣf bḥtẖ ạ̉w qạỷmẗ tsẖgẖyl ạ̉w ṣfḥẗ trnymẗ ạ̉w sẖryṭ ạlmsẖgẖl. ạlsẖryṭ ạltẖạbt yqʿ fy ạlạ̉sfl wytḍmn gẖlạf ạlạ̉lbwm wạlʿnwạn wạlmfḍlẗ wạlạ̹ḍạfẗ ạ̹lỷ qạỷmẗ ạltsẖgẖyl wạlmsẖạrkẗ wạlkẖlṭ wạlsạbq wạltsẖgẖyl/ạlạ̹yqạf wạltạly wạltnql fy ạltqdm wạltkẖzyn ạlmwʾqt. ybqỷ mkẖfyạaⁿ ḥtỷ ytm tsẖgẖyl sẖyʾ mạ."
 
 #: src/component/copy-button.tsx
 msgid "Copy"
@@ -618,9 +912,25 @@ msgstr "ṣḥḥ ạltrnymẗ"
 msgid "Update Song Languages"
 msgstr "tḥdytẖ lgẖạt ạltrạnym"
 
+#: src/page/about.tsx
+msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
+msgstr "ạnskẖ ạltrnymẗ k\"kwrdạt\" ạ̉w \"Opensong\" bzr \"ạlnskẖ\", wạṭbʿ trnymẗ nẓyfẗ bạlạ̉swd ạ̹ly̱ ạlạ̉byḍ bdwn wạjhẗ ạltṭbyq, ạ̉w sẖạrk rạbṭạaⁿ ʿbr wạtsạb ạ̉w ạlbryd ạ̉w fysbwk ạ̉w VK ạ̉w SMS ạ̉w nskẖ ạlrạbṭ ạ̉w wrqẗ msẖạrkẗ ạljhạz. lṭbạʿẗ mjmwʿẗ trạnym kạmlẗ rạjʿ {link}."
+
 #: src/component/container.tsx
 msgid "Main navigation"
 msgstr "ạltnql ạlrỷysy"
+
+#: src/page/about.tsx
+msgid "Player mode and playlists"
+msgstr "wḍʿ ạlmsẖgẖl wqwạỷm ạltsẖgẖyl"
+
+#: src/page/about.tsx
+msgid "Two wildcards work in the search text. '*' stands for any run of characters, including none, and '.' stands for exactly one character. Try 'sil*nt' or 'silen.' to find Silent Night. Most punctuation is ignored while '*' and '.' are kept as wildcards."
+msgstr "rmzạn bdylạn yʿmlạn fy nṣ ạlbḥtẖ. '*' ymtẖl ạ̉y slslẗ ạ̉ḥrf bmạ fyhạ lạ sẖyʾ, w'.' ymtẖl ḥrfạaⁿ wạḥdạaⁿ bạlḍbṭ. jrb 'sil*nt' ạ̉w 'silen.' llʿtẖwr ạ̹ly̱ Silent Night. mʿẓm ʿlạmạt ạltrqym ttjạhl bynmạ '*' w'.' ybqyạn krmwz bdylẗ."
+
+#: src/page/about.tsx
+msgid "open the set"
+msgstr "ạftḥ ạlmjmwʿẗ"
 
 #: src/component/chordpopup.tsx
 #: src/component/player-bar.tsx
@@ -634,6 +944,10 @@ msgstr "ạltạly"
 msgid "Create"
 msgstr "ạ̹nsẖạʾ"
 
+#: src/page/about.tsx
+msgid "and"
+msgstr "w"
+
 #: src/i18n/messages.ts
 msgid "Words and Music"
 msgstr "ạlklmạt wạlmwsyqạ"
@@ -642,6 +956,10 @@ msgstr "ạlklmạt wạlmwsyqạ"
 msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 msgstr "yrjạ tṣḥyḥ ạltrnymẗ ạ̉dnạh, ạ̉w ạ̹ḍạfẗ wạḥdẗ ktbthạ bnfsk tẖm ạnqr ʿly̱ zr 'rfʿ'. ạ̹dẖạ kạnt ldyk mlfạt MP3, yrjạ ạ̹rsạlhạ bạlbryd ạlạ̹lktrwny ạ̹ly̱ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
 
+#: src/page/about.tsx
+msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
+msgstr "ʿlạmạt tbwyb ṣfḥẗ ạltrnymẗ wʿnạṣr tḥkm {key_label} {and_label} {capo_label}"
+
 #: src/component/container.tsx
 msgid "Home"
 msgstr "ạlrỷysyẗ"
@@ -649,6 +967,10 @@ msgstr "ạlrỷysyẗ"
 #: src/page/settings.tsx
 msgid "App information"
 msgstr "mʿlwmạt ạltṭbyq"
+
+#: src/page/about.tsx
+msgid "Favourites and ratings"
+msgstr "ạlmfḍlạt wạltqyymạt"
 
 #: src/page/add-to-set.tsx
 msgid "Add Song to Set"
@@ -676,9 +998,25 @@ msgstr "ạyqạf mwʾt"
 msgid "Back"
 msgstr "rjwʿ"
 
+#: src/page/about.tsx
+msgid "New in this version"
+msgstr "jdyd fy hđh ạlnskẖẗ"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this playlist?"
 msgstr "hl tryd ḥqạaⁿ ḥdẖf qạỷmẗ ạltsẖgẖyl hdẖh?"
+
+#: src/page/settings.tsx
+msgid "Online: All languages, always the latest songs and uses less storage, but needs internet and is slower"
+msgstr "ʿbr ạlạ̹ntrnt: kl ạllgẖạt, dạỷmạaⁿ ạ̉ḥdtẖ ạltrạnym wystkẖdm msạḥẗ ạ̉ql, lknh yḥtạj ạ̹ntrnt wạ̉bṭạ̉"
+
+#: src/page/about.tsx
+msgid "Submit or correct a song"
+msgstr "ạ̉ḍf ạ̉w ṣḥḥ trnymẗ"
+
+#: src/page/about.tsx
+msgid "A plain number searches the song number in any songbook, eg '123'. An id such as 'i1471' opens that song directly. Ordering by Song Number groups numbered songs by songbook."
+msgstr "ạlrqm ạlʿạdy ybḥtẖ ʿn rqm ạltrnymẗ fy ạ̉y ktạb trạnym, mtẖlạaⁿ '123'. mʿrf mtẖl 'i1471' yftḥ tlk ạltrnymẗ mbạsẖrẗ. ạltrtyb ḥsb rqm ạltrnymẗ yjmʿ ạltrạnym ạlmrqmẗ ḥsb ktạb ạltrạnym."
 
 #: src/page/set-list.tsx
 msgid "You don't have any sets yet, choose a song and click 'Add Song to Set' to make one"
@@ -703,6 +1041,10 @@ msgstr "ạlmsạr"
 msgid "Rename Playlist"
 msgstr "ạ̹ʿạdẗ tsmyẗ qạỷmẗ ạltsẖgẖyl"
 
+#: src/page/about.tsx
+msgid "In {link} the search box only filters by language, tags and album. Only songs with good or professional quality MP3 recordings are listed, and tag counts count those songs only. Language and tag pickers are searchable."
+msgstr "fy {link} mrbʿ ạlbḥtẖ yṣfy fqṭ ḥsb ạllgẖẗ wạlwswm wạlạ̉lbwm. tʿrḍ fqṭ ạltrạnym ạlty lhạ tsjylạt MP3 bjwdẗ jydẗ ạ̉w ạḥtrạfyẗ, wʿdạdạt ạlwswm tḥsb tlk ạltrạnym fqṭ. mntqyạt ạllgẖẗ wạlwswm qạblẗ llbḥtẖ."
+
 #: src/page/page-print-songbook.tsx
 msgid "Columns"
 msgstr "ạlạ̉ʿmdẗ"
@@ -711,6 +1053,14 @@ msgstr "ạlạ̉ʿmdẗ"
 #: src/page/settings.tsx
 msgid "Contact"
 msgstr "ạtṣạl"
+
+#: src/page/about.tsx
+msgid "Mobile bottom bar"
+msgstr "ạlsẖryṭ ạlsfly llhạtf"
+
+#: src/page/about.tsx
+msgid "sheet music"
+msgstr "ạlnwtẗ ạlmwsyqyẗ"
 
 #: src/page/settings.tsx
 msgid "Default on device mode"
@@ -732,6 +1082,10 @@ msgid "Translator"
 msgstr "mtrjm"
 
 #: src/page/about.tsx
+msgid "Restore what was playing"
+msgstr "ạstʿạdẗ mạ kạn ysẖgẖl"
+
+#: src/page/about.tsx
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Print Songbook"
@@ -740,6 +1094,14 @@ msgstr "ṭbạʿẗ ktạb ạltrạnym"
 #: src/page/tuner.tsx
 msgid "Tune down"
 msgstr "ạkẖfḍ ạlngẖmẗ"
+
+#: src/page/about.tsx
+msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
+msgstr "rtb ḥsb ạlsẖʿbyẗ ạ̉w ạlʿnwạn ạ̉w ạltqyym ạ̉w tạrykẖ ạlạ̹ḍạfẗ ạ̉w tạrykẖ ạltḥdytẖ ạ̉w rqm ạltrnymẗ ạ̉w ạlsnẗ. ḍyq ḥsb ạllgẖẗ ạ̉w ạlwswm ạ̉w ktb ạltrạnym ạ̉w ạlmqạm ạ̉w ạltsjylạt ạ̉w ạlkwrdạt ạ̉w ạlnwtẗ ạlmwsyqyẗ ạ̉w ạlạ̉ṣlyẗ ạ̉w ạlmfḍlạt dwn ạtṣạl; wḍʿ ạlmsẖgẖl yḍyf ạlạ̉lbwm. mrbʿạt ạkẖtyạr ạlwswm tẖlạtẖyẗ: ʿlạmẗ lltḍmyn, wsẖṭb llạstbʿạd, wfạrgẖ lạ̉y mnhmạ, mʿ ʿrḍ ʿdd ạltrạnym. mntqyạt ạllgẖẗ wạlwswm qạblẗ llbḥtẖ. zr ạlshm bjạnb mrbʿ ạlbḥtẖ ytlwn ʿnd ạkẖtyạr ạ̉y ʿạml tṣfyẗ mtqdm."
+
+#: src/page/about.tsx
+msgid "in"
+msgstr "fy"
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -754,6 +1116,10 @@ msgstr "qạʿdẗ ạlbyạnạt"
 #: src/component/presenter-view.tsx
 msgid "Blank screen"
 msgstr "tfrygẖ ạlsẖạsẖẗ"
+
+#: src/page/about.tsx
+msgid "Chord diagrams and chord sheet"
+msgstr "rswm ạlkwrdạt wṣfḥẗ ạlkwrdạt"
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -773,15 +1139,27 @@ msgid "{cents_text} cents"
 msgstr "{cents_text} snt"
 
 #: src/page/about.tsx
+msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
+msgstr "bsṭ ạlkwrdạt ạ̹lỷ sẖklhạ ạlạ̉sạsy, mtẖlạaⁿ E7/G yṣbḥ E."
+
+#: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/set-list.tsx
 msgid "New Playlist"
 msgstr "qạỷmẗ tsẖgẖyl jdydẗ"
 
+#: src/component/score.tsx
+msgid "Previous bar"
+msgstr "ạlmạzwrẗ ạlsạbqẗ"
+
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
 msgid "Decrease chord font size"
 msgstr "tṣgẖyr ḥjm kẖṭ ạlkordạt"
+
+#: src/page/about.tsx
+msgid "open a song"
+msgstr "ạftḥ trnymẗ"
 
 #: src/component/info-tip.tsx
 msgid "More information"
@@ -806,13 +1184,34 @@ msgstr "ạ̹ẓhạr ạlmqạm wạlmyzạn ạlzmny wạlạ̹yqạʿ fy qạ
 msgid "Tuner"
 msgstr "ạlmwạlf"
 
+#: src/page/about.tsx
+msgid "Choose which song languages to download for offline use. Switch the {link} to \"Online\" to use all languages or \"Offline\" to use the language packs on this device."
+msgstr "ạkẖtr lgẖạt ạltrạnym ạlty tryd tnzylhạ llạstkẖdạm dwn ạtṣạl. bdl {link} ạ̹lỷ \"Online\" lạstkẖdạm kl ạllgẖạt ạ̉w \"Offline\" lạstkẖdạm ḥzm ạllgẖạt ạ̹ly̱ hđạ ạljhạz."
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "ạlmfḍlạt: {fav_added} mḍạfẗ, {fav_skipped} mtjạwzẗ"
 
 #: src/page/about.tsx
+#: src/page/edit.tsx
+msgid "Elvanto"
+msgstr "Elvanto"
+
+#: src/page/about.tsx
 msgid "Song page"
 msgstr "ṣfḥẗ ạltrnymẗ"
+
+#: src/page/about.tsx
+msgid "Settings and data"
+msgstr "ạlạ̹ʿdạdạt wạlbyạnạt"
+
+#: src/page/about.tsx
+msgid "Display Lyrics?"
+msgstr "ʿrḍ ạlklmạt?"
+
+#: src/page/about.tsx
+msgid "Chord names"
+msgstr "ạ̉smạʾ ạlkwrdạt"
 
 #: src/component/presentation-options.tsx
 msgid "Max lines per slide"
@@ -845,6 +1244,10 @@ msgstr "ạlbḥtẖ ʿn ạlạ̉lbwmạt"
 msgid "App"
 msgstr "ạltṭbyq"
 
+#: src/page/about.tsx
+msgid "Chords (tab)"
+msgstr "ạlkwrdạt (tb)"
+
 #: src/component/songinfo-other.tsx
 msgid "Choose presentation device"
 msgstr "ạkẖtr jhạz ạlʿrḍ"
@@ -852,6 +1255,10 @@ msgstr "ạkẖtr jhạz ạlʿrḍ"
 #: src/page/dialog-set-import-export.tsx
 msgid "Download all your playlists, favourites and settings as a Worship Leader data file which can be imported on another device."
 msgstr "tnzyl jmyʿ qwạỷm ạltsẖgẖyl wạlmfḍlạt wạlḍbṭ kmlf byạnạt Worship Leader ymkn ạstyrạdh ʿly̱ jhạz ạkẖr."
+
+#: src/page/about.tsx
+msgid "Open a set to see its songs and total, drag rows to reorder them, and swipe left on a set or set song to delete it. Rename or delete a set from the list, and in Player mode play or shuffle the whole playlist."
+msgstr "ạftḥ mjmwʿẗ lrwʾyẗ trạnymhạ wmjmwʿhạ, wạsḥb ạlṣfwf lạ̹ʿạdẗ trtybhạ, wạsḥb llysạr ạ̹ly̱ mjmwʿẗ ạ̉w trnymẗ mjmwʿẗ lḥđfhạ. ạ̉ʿd tsmyẗ mjmwʿẗ ạ̉w ạḥđfhạ mn ạlqạỷmẗ, wfy wḍʿ ạlmsẖgẖl sẖgẖl qạỷmẗ ạltsẖgẖyl klhạ ạ̉w ạkẖlṭhạ."
 
 #: src/component/spinner.tsx
 msgid "Initializing..."
@@ -877,6 +1284,14 @@ msgstr "ạ̹ḍạfẗ trjmạt ạltrạnym?"
 msgid "Welcome to Worship Leader"
 msgstr "mrḥbạaⁿ bk fy Worship Leader"
 
+#: src/page/about.tsx
+msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
+msgstr "ạftḥ drj kẖyạrạt ạlʿrḍ fwq ạltrnymẗ ltgẖyyr ẓhwr ạlklmạt, wwḍʿ jnbạaⁿ ạ̹lỷ jnb, wạ̉ḥjạm kẖṭ ạltrnymẗ wạlkwrdạt, wạlkwrdạt tsẖgẖyl/ạ̹yqạf, wlwn ạlkwrdạt, wtbsyṭ ạlkwrdạt, wmrbʿạt ạlkwrdạt, wạ̉wḍạʿ ạ̉ṣạbʿ ạlgẖytạr, wṣfḥẗ ạlkwrdạt, wtdwyn H, wạlṣwlfyj, wsrʿẗ ạltmryr ạltlqạỷy. ạltgẖyyrạt tʿạyn fwrạaⁿ bdwn tmwyh kẖlf ạldrj, wạ̹ʿạdẗ ạltʿyyn ạ̹lỷ ạlạ̹ʿdạdạt ạlạftrạḍyẗ tstʿydhạ."
+
+#: src/page/about.tsx
+msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
+msgstr "ạ̹ḍạfẗ trnymẗ jdydẗ yftḥ ạlmḥrr knạfđẗ ḥwạr fwq ạlṣfḥẗ ạlty ạ̉nt fyhạ, ḥtỷ lạ tfqd bḥtẖk ạ̉w mwḍʿk fy ạlmjmwʿẗ. tṣḥyḥ trnymẗ yftḥ ạlmḥrr nfsh ltrnymẗ mwjwdẗ. klyhmạ yqblạn ṣygẖ \"kwrdạt\" w\"Opensong\" w\"Elvanto\"."
+
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
 msgstr "yḥtạj ạlmwạlf ạ̹ly̱ mtṣfḥ ydʿm ạlmykrwfwn wạlṣwt."
@@ -884,6 +1299,14 @@ msgstr "yḥtạj ạlmwạlf ạ̹ly̱ mtṣfḥ ydʿm ạlmykrwfwn wạlṣwt.
 #: src/i18n/messages.ts
 msgid "Arranged By"
 msgstr "twzyʿ"
+
+#: src/page/about.tsx
+msgid "Chord fingerings open beside the chord in the lyrics with alternate fingerings and audio playback. You can also show every chord fingering at the top of the song; in side-by-side mode that sheet and the chord controls span both columns."
+msgstr "ạ̉wḍạʿ ạ̉ṣạbʿ ạlkwrdạt tftḥ bjạnb ạlkwrd fy ạlklmạt mʿ ạ̉wḍạʿ ạ̉ṣạbʿ bdylẗ wtsẖgẖyl ṣwty. ymknk ạ̉yḍạaⁿ ạ̹ẓhạr kl ạ̉wḍạʿ ạ̉ṣạbʿ ạlkwrdạt fy ạ̉ʿlỷ ạltrnymẗ; fy wḍʿ jnbạaⁿ ạ̹lỷ jnb tlk ạlṣfḥẗ wʿnạṣr tḥkm ạlkwrdạt tmtd ʿbr ạlʿmwdyn."
+
+#: src/page/about.tsx
+msgid "Tap the sheet music to play or pause. Use the controls above it to go back to the beginning, jump to the start of the previous bar, or play and pause. Long-press the sheet music (or right-click it), or double-tap it, to start again from the beginning."
+msgstr "ạnqr ạ̹ly̱ ạlnwtẗ ạlmwsyqyẗ lltsẖgẖyl ạ̉w ạlạ̹yqạf. ạstkẖdm ʿnạṣr ạltḥkm fwqhạ llʿwdẗ ạ̹lỷ ạlbdạyẗ, ạ̉w ạlạntqạl ạ̹lỷ bdạyẗ ạlmạzwrẗ ạlsạbqẗ, ạ̉w ạltsẖgẖyl wạlạ̹yqạf. ạḍgẖṭ mṭwlạaⁿ ạ̹ly̱ ạlnwtẗ ạlmwsyqyẗ (ạ̉w ạnqr ạ̹lyhạ bạlzr ạlạ̉ymn), ạ̉w ạnqr ạ̹lyhạ mrtyn, llbdʾ mn ạlbdạyẗ mn jdyd."
 
 #: src/component/songinfo-chords.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -902,12 +1325,19 @@ msgstr "tnzyl"
 msgid "Select Key"
 msgstr "ạkẖtr ạlmqạm"
 
+#: src/page/about.tsx
+msgid "Song rows"
+msgstr "ṣfwf ạltrạnym"
+
+#: src/page/about.tsx
+msgid "Song editing"
+msgstr "tḥryr ạltrạnym"
+
 #: src/i18n/messages.ts
 msgid "Verse"
 msgstr "ạlmqṭʿ"
 
 #: src/component/songinfo-other.tsx
-#: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "mjmwʿẗ"
@@ -920,6 +1350,15 @@ msgstr "tḍmyn ạlkwrdạt?"
 #: src/page/settings.tsx
 msgid "Song Database"
 msgstr "qạʿdẗ byạnạt ạltrạnym"
+
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "The Bible version used when you open a scripture reference."
+msgstr "nskẖẗ ạlktạb ạlmqds ạlmstkẖdmẗ ʿnd ftḥ mrjʿ mn ạlktạb ạlmqds."
+
+#: src/page/about.tsx
+msgid "Song list display"
+msgstr "ʿrḍ qạỷmẗ ạltrạnym"
 
 #: src/component/presentation-options.tsx
 msgid "Show verses on separate slides"
@@ -942,7 +1381,7 @@ msgstr "tḍmyn ạlạ̉lbwmạt"
 msgid "Song"
 msgstr "trnymẗ"
 
-#: src/component/song-view-options.tsx
+#: src/component/setting-controls.tsx
 #: src/page/about.tsx
 msgid "Auto-scroll speed"
 msgstr "سرعة التمرير التلقائي"
@@ -950,6 +1389,10 @@ msgstr "سرعة التمرير التلقائي"
 #: src/page/add-to-set.tsx
 msgid "Create and add song to playlist"
 msgstr "ạ̹nsẖạʾ qạỷmẗ tsẖgẖyl wạ̹ḍạfẗ ạltrnymẗ ạ̹lyhạ"
+
+#: src/page/about.tsx
+msgid "Open a set and choose Print Songbook to build a songbook with a live preview. Choose paper size, font and chord sizes, columns, songbook language and side-by-side translations, then include or omit chords, the front page, capo and key, translation source title, sources and numbers, translation source index, key index, albums, scripture references, authors and song ids. Print, reset to defaults, and the settings are remembered on this device."
+msgstr "ạftḥ mjmwʿẗ wạkẖtr ṭbạʿẗ ktạb ạltrạnym lbnạʾ ktạb trạnym mʿ mʿạynẗ ḥyẗ. ạkẖtr ḥjm ạlwrq wạ̉ḥjạm ạlkẖṭ wạlkwrdạt wạlạ̉ʿmdẗ wlgẖẗ ktạb ạltrạnym wạltrjmạt jnbạaⁿ ạ̹lỷ jnb, tẖm ḍmn ạ̉w ạḥđf ạlkwrdạt wạlṣfḥẗ ạlạ̉mạmyẗ wạlkạbw wạlmqạm wʿnwạn mṣdr ạltrjmẗ wạlmṣạdr wạlạ̉rqạm wfhrs mṣạdr ạltrjmẗ wfhrs ạlmqạmạt wạlạ̉lbwmạt wmrạjʿ ạlktạb ạlmqds wạlmwʾlfyn wmʿrfạt ạltrạnym. ạṭbʿ wạ̉ʿd ạltʿyyn ạ̹lỷ ạlạ̹ʿdạdạt ạlạftrạḍyẗ, wạlạ̹ʿdạdạt tḥfẓ ạ̹ly̱ hđạ ạljhạz."
 
 #: src/page/sharer.tsx
 msgid "Email"
@@ -979,6 +1422,10 @@ msgstr "mạ qbl ạllạzmẗ"
 msgid "App mode"
 msgstr "wḍʿ ạltṭbyq"
 
+#: src/component/song-view-options.tsx
+msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings."
+msgstr "ạʿrḍ trjmẗ tẖạnyẗ bjạnb ạltrnymẗ ạlrỷysyẗ fy ʿmwdyn mtsạwyy ạlʿrḍ. ạlʿmwd ạltẖạnwy klmạt fqṭ, bdwn kwrdạt ạ̉w ạ̉wḍạʿ ạ̉ṣạbʿ."
+
 #: src/page/tuner.tsx
 msgid "Resume tuner"
 msgstr "ạstỷnạf ạlmwạlf"
@@ -993,6 +1440,10 @@ msgstr "ḥdẖf qạỷmẗ ạltsẖgẖyl?"
 msgid "Database update failed, please check your internet connection"
 msgstr "fsẖl tḥdytẖ qạʿdẗ ạlbyạnạt, yrjạ ạltḥqq mn ạtṣạlk bạlạ̹ntrnt"
 
+#: src/page/about.tsx
+msgid "Search as you type"
+msgstr "ạbḥtẖ ạ̉tẖnạʾ ạlktạbẗ"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Import or drag and drop a Worship Leader data file. Existing playlists and favourites are kept; playlists with the same ID are updated if the imported copy is newer."
 msgstr "ạstyrạd mlf byạnạt Worship Leader ạ̉w sḥbh wạ̹flạth. ytm ạlạḥtfạẓ bqwạỷm ạltsẖgẖyl wạlmfḍlạt ạlḥạlyẗ; ytm tḥdytẖ qwạỷm ạltsẖgẖyl ạlty tḥml ạlmʿrf nfsh ạ̹dẖạ kạnt ạlnskẖẗ ạlmstwrdẗ ạ̉ḥdtẖ."
@@ -1003,6 +1454,10 @@ msgstr "ạstyrạd mlf byạnạt Worship Leader ạ̉w sḥbh wạ̹flạth. y
 msgid "Updating the database..."
 msgstr "Updating the database..."
 
+#: src/page/about.tsx
+msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ạbdạ̉ ạlmqạṭʿ b [V1] llmqṭʿ w[C1] llạzmẗ w[B1] lljsr w[P1] lmạ qbl ạllạzmẗ. ḍʿ ạlkwrdạt fy sṭr ybdạ̉ b . fwq sṭr ạlklmạt ạlđy ybdạ̉ bmsạfẗ. ạlsẖrṭạt ạlsflyẗ (_) wạlmsạfạt ạlạ̹ḍạfyẗ ttjạhl. ḍʿ // ḥwl ạlsṭr ltkrạrh mrtyn; /// ykrrh tẖlạtẖ mrạt, wạlmzyd mn ạlsẖrṭạt ạlmạỷlẗ ykrr ạ̉ktẖr."
+
 #: src/page/db-langs.tsx
 msgid "Other languages"
 msgstr "lgẖạt ạ̉kẖrạ"
@@ -1012,6 +1467,10 @@ msgstr "lgẖạt ạ̉kẖrạ"
 #: src/page/tag_select.tsx
 msgid "Tags"
 msgstr "ạlwswm"
+
+#: src/page/about.tsx
+msgid "Export all sets or playlists, favourites and settings as a Worship Leader data file, then import or drag and drop the file on another device. Existing items are kept and matching sets are updated when the imported copy is newer."
+msgstr "ṣdr kl ạlmjmwʿạt ạ̉w qwạỷm ạltsẖgẖyl wạlmfḍlạt wạlạ̹ʿdạdạt kmlf byạnạt Worship Leader, tẖm ạstwrd ạlmlf ạ̉w ạsḥbh wạ̉flth ạ̹ly̱ jhạz ạkẖr. ạlʿnạṣr ạlmwjwdẗ tbqỷ wạlmjmwʿạt ạlmṭạbqẗ tḥdtẖ ʿndmạ tkwn ạlnskẖẗ ạlmstwrdẗ ạ̉ḥdtẖ."
 
 #: src/component/presentation-options.tsx
 msgid "Position"
@@ -1027,14 +1486,26 @@ msgstr "tqlyl ḥjm ạlkẖṭ"
 msgid "Instrumental Recordings"
 msgstr "tsjylạt ạlyẗ"
 
+#: src/page/about.tsx
+msgid "Hover or tap a chord in the lyrics to show its guitar diagram, cycle through alternative fingerings and play the chord. Show all chord fingerings at the top of the song from View Options; diagrams with multiple fingerings cycle when tapped."
+msgstr "mrr ạ̉w ạnqr ạ̹ly̱ kwrd fy ạlklmạt lạ̹ẓhạr rsm ạlgẖytạr ạlkẖạṣ bh, wạltnql byn ạ̉wḍạʿ ạlạ̉ṣạbʿ ạlbdylẗ wtsẖgẖyl ạlkwrd. ạʿrḍ kl ạ̉wḍạʿ ạ̉ṣạbʿ ạlkwrdạt fy ạ̉ʿlỷ ạltrnymẗ mn kẖyạrạt ạlʿrḍ; ạlrswm ạlty lhạ ạ̉wḍạʿ ạ̉ṣạbʿ mtʿddẗ ttnql ʿnd ạlnqr ạ̹lyhạ."
+
 #: src/page/tuner.tsx
 msgid "Play a single note"
 msgstr "ạʿzf ngẖmẗ wạḥdẗ"
+
+#: src/page/about.tsx
+msgid "Shows the detected note, frequency, cents, a tuning gauge and a tune up or tune down hint. Choose chromatic, guitar, bass, ukulele or violin, see the expected strings for the chosen instrument, and adjust the A4 reference pitch. The microphone pauses when the page is hidden or you press \"Pause tuner\"."
+msgstr "yʿrḍ ạlngẖmẗ ạlmktsẖfẗ wạltrdd wạlsntạt wmqyạs ạlḍbṭ wtlmyḥ ạlrfʿ ạ̉w ạlkẖfḍ llngẖmẗ. ạkẖtr krwmạtyk ạ̉w gẖytạr ạ̉w bạṣ ạ̉w ạ̉wkwlylạ ạ̉w kmạn, wsẖạhd ạlạ̉wtạr ạlmtwqʿẗ llạlẗ ạlmkẖtạrẗ, wạḍbṭ drjẗ ạlṣwt ạlmrjʿyẗ A4. ytwqf ạlmykrwfwn ʿnd ạ̹kẖfạʾ ạlṣfḥẗ ạ̉w ạlḍgẖṭ ạ̹ly̱ \"ạ̹yqạf ạlmwạlf mwʾqtạaⁿ\"."
 
 #: src/page/dialog-set-rename.tsx
 #: src/page/set-list.tsx
 msgid "Rename Set"
 msgstr "ạ̹ʿạdẗ tsmyẗ ạlmjmwʿẗ"
+
+#: src/page/about.tsx
+msgid "The Player song page lists the song MP3 recordings. Mark one as the favourite recording for that song; it becomes the default when the song starts, and you can still play any other recording from the list."
+msgstr "ṣfḥẗ ạltrnymẗ fy ạlmsẖgẖl tsrd tsjylạt MP3 lltrnymẗ. ʿlm wạḥdạaⁿ kạltsjyl ạlmfḍl ltlk ạltrnymẗ; yṣbḥ ạlạftrạḍy ʿnd bdʾ ạltrnymẗ, wymknk ạ̉yḍạaⁿ tsẖgẖyl ạ̉y tsjyl ạkẖr mn ạlqạỷmẗ."
 
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
@@ -1045,13 +1516,29 @@ msgstr "ạ̹ẓhạr mrbʿạt ạlkwrdạt"
 msgid "Refresh Song"
 msgstr "tḥdytẖ ạltrnymẗ"
 
+#: src/page/about.tsx
+msgid "Presentation options"
+msgstr "kẖyạrạt ạlʿrḍ"
+
+#: src/page/about.tsx
+msgid "Switch between Worship Leader and Player at any time. Player mode only lists songs with good or professional quality MP3 recordings, and its search filters by language, tags and album."
+msgstr "bdl byn Worship Leader wạlmsẖgẖl fy ạ̉y wqt. wḍʿ ạlmsẖgẖl ysrd fqṭ ạltrạnym ạlty lhạ tsjylạt MP3 bjwdẗ jydẗ ạ̉w ạḥtrạfyẗ, wbḥtẖh yṣfy ḥsb ạllgẖẗ wạlwswm wạlạ̉lbwm."
+
 #: src/page/page-print-songbook.tsx
 msgid "Include song IDs"
 msgstr "tḍmyn mʿrfạt ạltrạnym"
 
+#: src/page/settings.tsx
+msgid "Choose the app colour scheme. Printing always stays black on white."
+msgstr "ạkẖtr nẓạm ạ̉lwạn ạltṭbyq. ạlṭbạʿẗ tbqỷ dạỷmạaⁿ ạ̉swd ạ̹ly̱ ạ̉byḍ."
+
 #: src/page/add-to-set.tsx
 msgid "This song is already in this playlist. Can't add a second time."
 msgstr "hdẖh ạltrnymẗ mwjwdẗ msbqạaⁿ fy qạỷmẗ ạltsẖgẖyl hdẖh. lạ ymkn ạlạ̹ḍạfẗ mrẗ tẖạnyẗ."
+
+#: src/page/about.tsx
+msgid "Sets and playlists"
+msgstr "ạlmjmwʿạt wqwạỷm ạltsẖgẖyl"
 
 #: src/file-download-utils.ts
 msgid "There was an error downloading this file"
@@ -1075,6 +1562,10 @@ msgstr "ḥjm ạlkẖṭ"
 msgid "External window"
 msgstr "nạfḏẗ kẖạrjyẗ"
 
+#: src/page/about.tsx
+msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ạbdạ̉ ạlmqạṭʿ b [Verse 1] ạ̉w [Chorus] ạ̉w [Bridge] ạ̉w [Prechorus]; ạlʿnạwyn ạlạ̉kẖrỷ tʿạml kmqạṭʿ. ạlkwrdạt twḍʿ ḍmn ạ̉qwạs mrbʿẗ qbl ạlmqṭʿ ạlṣwty mbạsẖrẗ, mtẖlạaⁿ [G]Amazing grace. ạlsẖrṭạt ạlsflyẗ (_) wạlmsạfạt ạlạ̹ḍạfyẗ ttjạhl. ḍʿ // ḥwl ạlsṭr ltkrạrh mrtyn; /// ykrrh tẖlạtẖ mrạt, wạlmzyd mn ạlsẖrṭạt ạlmạỷlẗ ykrr ạ̉ktẖr."
+
 #: src/page/edit.tsx
 msgid "Upload Song"
 msgstr "ạrfʿ ạltrnymẗ"
@@ -1082,6 +1573,10 @@ msgstr "ạrfʿ ạltrnymẗ"
 #: src/page/db-langs.tsx
 msgid "There was an error downloading or installing the song databases. Either your device has run out of space or you have a problem with your internet connection. Please check and try again."
 msgstr "ḥdtẖ kẖṭạ̉ ạ̉tẖnạʾ tnzyl ạ̉w ttẖbyt qwạʿd byạnạt ạltrạnym. ạ̹mạ ạ̉n jhạzk qd nfdt msạḥth ạ̉w ạ̉nk twạjh msẖklẗ fy ạtṣạlk bạlạ̹ntrnt. yrjạ ạltḥqq wạlmḥạwlẗ mrẗ ạ̉kẖrạ."
+
+#: src/page/about.tsx
+msgid "use row actions or open for"
+msgstr "ạstkẖdm ạ̹jrạʾạt ạlṣf ạ̉w ạftḥ l"
 
 #: src/page/tuner.tsx
 msgid "No microphone was found on this device."
@@ -1108,6 +1603,10 @@ msgstr "lạ twjd trạnym ḥạlyạaⁿ fy ạlktạb. yrjạ sḥb trnymẗ 
 msgid "Chords in Solfège (do re mi)?"
 msgstr "kwrdạt ṣwlfyj (dw ry my)?"
 
+#: src/page/about.tsx
+msgid "Copy, print and share"
+msgstr "ạlnskẖ wạlṭbạʿẗ wạlmsẖạrkẗ"
+
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
 #: src/page/songinfo.tsx
@@ -1118,6 +1617,22 @@ msgstr "trnymẗ mn tṭbyq qạỷd ạltsbyḥ"
 msgid "No limit"
 msgstr "blạ ḥd"
 
+#: src/page/about.tsx
+msgid "Worship Leader mode only"
+msgstr "wḍʿ qạỷd ạltsbyḥ fqṭ"
+
+#: src/page/about.tsx
+msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
+msgstr "bdl byn ạlklmạt wạlkwrdạt w{link} ʿndmạ tkwn lltrnymẗ nwtẗ. ʿnạṣr tḥkm ạlmqạm wạlkạbw tḥdtẖ ạlʿrḍyn mbạsẖrẗ, wtbqỷ ạlsẖạsẖẗ mstyqẓẗ ạ̉tẖnạʾ ftḥ ạltrnymẗ, wymkn ḥfẓ ạ̹ʿdạd ạlkạbw mʿ ạltrnymẗ fy ạlmjmwʿẗ."
+
+#: src/page/about.tsx
+msgid "Export and import"
+msgstr "ạltṣdyr wạlạstyrạd"
+
+#: src/page/about.tsx
+msgid "Text that matches a songbook name or album title also shows matching songbooks and albums above the songs. Click a songbook to filter to it or an album to show its songs."
+msgstr "ạlnṣ ạlđy yṭạbq ạsm ktạb trạnym ạ̉w ʿnwạn ạ̉lbwm yʿrḍ ạ̉yḍạaⁿ ktb ạltrạnym wạlạ̉lbwmạt ạlmṭạbqẗ fwq ạltrạnym. ạnqr ạ̹ly̱ ktạb trạnym ltṣfyẗ ạlbḥtẖ ạ̹lyh ạ̉w ạ̹ly̱ ạ̉lbwm lʿrḍ trạnymh."
+
 #: src/component/song-view-options.tsx
 #: src/page/about.tsx
 msgid "Chords in German/Russian notation (H instead of B)?"
@@ -1127,9 +1642,21 @@ msgstr "kwrdạt bạltđwyn ạlạ̹lmạny/ạlrwsy (H bdlạً mn B)؟"
 msgid "Display Chords?"
 msgstr "ạ̹ẓhạr ạlkwrdạt?"
 
+#: src/page/page-print-songbook.tsx
+msgid "Layout"
+msgstr "ạltkẖṭyṭ"
+
 #: src/page/settings.tsx
 msgid "The database automatically updates every 7 days when you open the app. The next update will be due tomorrow"
 msgstr "tḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạỷyạm ʿnd fth ạltṭbyq. ạltḥdytẖ ạltạly mstḥq gẖdạaⁿ"
+
+#: src/page/about.tsx
+msgid "In offline mode the database updates automatically every 7 days, and Settings shows when the next update is due. Use \"Update Songs\" to refresh it manually; switching database types shows progress and a retry option if it fails."
+msgstr "fy wḍʿ ạlʿml dwn ạtṣạl ttḥdtẖ qạʿdẗ ạlbyạnạt tlqạỷyạaⁿ kl 7 ạ̉yạm, wạlạ̹ʿdạdạt tʿrḍ mwʿd ạltḥdytẖ ạltạly. ạstkẖdm \"tḥdytẖ ạltrạnym\" ltḥdytẖhạ ydwyạaⁿ; tbdyl ạ̉nwạʿ qwạʿd ạlbyạnạt yʿrḍ ạltqdm wkẖyạr ạ̹ʿạdẗ ạlmḥạwlẗ ạ̹đạ fsẖl."
+
+#: src/page/about.tsx
+msgid "Recordings and videos"
+msgstr "ạltsjylạt wạlfydywhạt"
 
 #: src/component/songinfo-other.tsx
 #: src/component/songinfo-sidebar.tsx
@@ -1141,6 +1668,10 @@ msgstr "fydywhạt"
 #: src/page/db-langs.tsx
 msgid "Successfully downloaded and installed your song databases"
 msgstr "tm tnzyl qwạʿd byạnạt ạltrạnym wttẖbythạ bnjạḥ"
+
+#: src/page/about.tsx
+msgid "Present from a song"
+msgstr "ạʿrḍ mn trnymẗ"
 
 #: src/page/songinfo.tsx
 msgid "Hide Sidebar"
@@ -1180,9 +1711,29 @@ msgstr "ạkẖtr ạlạ̉lbwm"
 msgid "Delete Set?"
 msgstr "ḥdẖf ạlmjmwʿẗ?"
 
+#: src/page/about.tsx
+msgid "mobile bottom bar"
+msgstr "ạlsẖryṭ ạlsfly llhạtf"
+
+#: src/page/about.tsx
+msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
+msgstr "sẖgẖl tsjylạt MP3 wạltsjylạt ạlạlyẗ, wạftḥ ạlfydywhạt fy ạlmsẖgẖl ạlmṣgẖr, wnzl mlfạt PDF llnwtẗ ạlmwsyqyẗ. lkl msẖgẖl ṣwty tsẖgẖyl/ạ̹yqạf wsẖryṭ ạntqạl wạ̉wqạt. fy ạlnhạyẗ zr msẖạrkẗ, wʿndmạ ykwn ạltsjyl mtạḥạaⁿ lltnzyl zr tnzyl (ạ̉w zr rạbṭ lṣfḥẗ ạltnzyl); ạltrạnym ạlty bdwn tnzylạt tkẖfyhạ."
+
 #: src/component/error-boundary.tsx
 msgid "Reload App"
 msgstr "ạ̹ʿạdẗ tḥmyl ạltṭbyq"
+
+#: src/page/settings.tsx
+msgid "Legacy"
+msgstr "ạ̹rtẖ"
+
+#: src/page/about.tsx
+msgid "Microphone permission messages"
+msgstr "rsạỷl ạ̹đn ạlmykrwfwn"
+
+#: src/page/about.tsx
+msgid "Automatic when Player mode starts."
+msgstr "tlqạỷy ʿnd bdʾ wḍʿ ạlmsẖgẖl."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Playlists and Favourites"
@@ -1191,6 +1742,14 @@ msgstr "ạstyrạd qwạỷm ạltsẖgẖyl wạlmfḍlạt"
 #: src/page/sharer.tsx
 msgid "VK"
 msgstr "VK"
+
+#: src/page/settings.tsx
+msgid "Vesper"
+msgstr "gẖrwb"
+
+#: src/page/about.tsx
+msgid "Player mode"
+msgstr "wḍʿ ạlmsẖgẖl"
 
 #: src/component/presentation-options.tsx
 msgid "Remove"
@@ -1210,6 +1769,10 @@ msgstr "brydk ạlạlktrwny"
 msgid "Play"
 msgstr "tsẖgẖyl"
 
+#: src/page/about.tsx
+msgid "swipe left or right"
+msgstr "ạsḥb llysạr ạ̉w llymyn"
+
 #: src/page/sharer.tsx
 msgid "SMS"
 msgstr "rsạỷl qṣyrẗ"
@@ -1218,6 +1781,10 @@ msgstr "rsạỷl qṣyrẗ"
 #: src/i18n/messages.ts
 msgid "Tempo"
 msgstr "ạlạ̹yqạʿ"
+
+#: src/page/about.tsx
+msgid "How to get there:"
+msgstr "kyf tṣl ạ̹lỷ hnạk:"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Could not import data - check that the file is a valid export"
@@ -1229,9 +1796,17 @@ msgid "Song list"
 msgstr "qạỷmẗ ạltrạnym"
 
 #: src/page/about.tsx
+msgid "chosen Bible version"
+msgstr "nskẖẗ ạlktạb ạlmqds ạlmkẖtạrẗ"
+
+#: src/page/about.tsx
 #: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
+
+#: src/page/about.tsx
+msgid "Recordings and favourite recording"
+msgstr "ạltsjylạt wạltsjyl ạlmfḍl"
 
 #: src/component/presenter-view.tsx
 #: src/page/about.tsx
@@ -1259,6 +1834,10 @@ msgstr "sṭwʿ ạlṣwrẗ"
 msgid "My Favourite"
 msgstr "ạlmfḍlẗ ldy"
 
+#: src/page/page-print-songbook.tsx
+msgid "Include"
+msgstr "tḍmyn"
+
 #: src/component/container.tsx
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1269,9 +1848,17 @@ msgstr "ạlḍbṭ"
 msgid "No Lyrics"
 msgstr "lạ klmạt"
 
+#: src/page/about.tsx
+msgid "Videos open in a floating mini player inside the app instead of sending you out to YouTube. It follows the active theme, pauses the audio player and keeps the original YouTube link one tap away."
+msgstr "ạlfydywhạt tftḥ fy msẖgẖl mṣgẖr ʿạỷm dạkẖl ạltṭbyq bdlạaⁿ mn ạ̹rsạlk kẖạrjạaⁿ ạ̹lỷ YouTube. ytbʿ ạlmẓhr ạlnsẖṭ, wywqf msẖgẖl ạlṣwt, wybqy rạbṭ YouTube ạlạ̉ṣly ạ̹ly̱ bʿd nqrẗ wạḥdẗ."
+
 #: src/i18n/messages.ts
 msgid "Do"
 msgstr "dw"
+
+#: src/page/about.tsx
+msgid "Choose \"This monitor\" for a full-screen presentation on this device, \"Second monitor or wireless screen\" when a cast display is available, or \"External window\" for a separate styled window with synchronised scrolling. Single-screen presentation has large previous, next and close controls; dual screen keeps presenter controls on this device."
+msgstr "ạkẖtr \"hđh ạlsẖạsẖẗ\" lʿrḍ mlʾ ạlsẖạsẖẗ ạ̹ly̱ hđạ ạljhạz, ạ̉w \"ạlsẖạsẖẗ ạltẖạnyẗ ạ̉w sẖạsẖẗ lạslkyẗ\" ʿndmạ ytwfr ʿrḍ btẖ, ạ̉w \"nạfđẗ kẖạrjyẗ\" lnạfđẗ mnfṣlẗ mnsqẗ mʿ tmryr mtzạmn. ạlʿrḍ ạ̹ly̱ sẖạsẖẗ wạḥdẗ lh ʿnạṣr tḥkm kbyrẗ llsạbq wạltạly wạlạ̹gẖlạq; ạlsẖạsẖtạn tbqyạn ʿnạṣr tḥkm ạlmqdm ạ̹ly̱ hđạ ạljhạz."
 
 #: src/page/add-to-set.tsx
 msgid "This song is already in this set. Can't add a second time."
@@ -1280,6 +1867,14 @@ msgstr "hdẖh ạltrnymẗ mwjwdẗ msbqạaⁿ fy hdẖh ạlmjmwʿẗ. lạ y
 #: src/page/tuner.tsx
 msgid "The microphone is already in use by another app."
 msgstr "ạlmykrwfwn qyd ạlạstkẖdạm mn qbl tṭbyq ạkẖr."
+
+#: src/page/about.tsx
+msgid "Switch app mode"
+msgstr "tbdyl wḍʿ ạltṭbyq"
+
+#: src/page/about.tsx
+msgid "Song page right-hand details panel"
+msgstr "lwḥẗ tfạṣyl ṣfḥẗ ạltrnymẗ ạlymnỷ"
 
 #: src/page/dbload-failed.tsx
 msgid "Connection Error"
@@ -1297,11 +1892,15 @@ msgstr "kẖṭạ̉ fy jlb byạnạt ạlthyỷẗ. yrjạ tsẖgẖyl ạtṣ
 msgid "No song selected"
 msgstr "lm ytm ạkẖtyạr trnymẗ"
 
+#: src/page/about.tsx
+msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
+msgstr "ystmʿ ạ̹lỷ ạlmykrwfwn wyʿrḍ ạlngẖmẗ wạlsntạt wmqyạs ḍbṭ mtḥrk. ạkẖtr krwmạtyk ạ̉w gẖytạr ạ̉w bạṣ ạ̉w ạ̉wkwlylạ ạ̉w kmạn, wạḍbṭ drjẗ ạlṣwt ạlmrjʿyẗ A4, wạ̉wqf ạlmykrwfwn mwʾqtạaⁿ mtỷ sẖỷt."
+
 #: src/component/search-filters.tsx
+#: src/component/song-languages-control.tsx
 #: src/page/about.tsx
 #: src/page/db-langs.tsx
 #: src/page/language_select.tsx
-#: src/page/settings.tsx
 msgid "Choose Song Languages"
 msgstr "ạkẖtr lgẖạt ạltrạnym"
 
@@ -1315,6 +1914,10 @@ msgid "Transpose by Semitones"
 msgstr "nql ạlngẖmẗ bạ̉nṣạf ạldrjạt"
 
 #: src/page/about.tsx
+msgid "Help sections"
+msgstr "ạ̉qsạm ạlmsạʿdẗ"
+
+#: src/page/about.tsx
 #: src/page/player-songinfo.tsx
 msgid "Recordings"
 msgstr "ạltsjylạt"
@@ -1322,6 +1925,10 @@ msgstr "ạltsjylạt"
 #: src/component/song-view-options.tsx
 msgid "Song font size"
 msgstr "ḥjm kẖṭ ạltrnymẗ"
+
+#: src/page/about.tsx
+msgid "speed in"
+msgstr "ạlsrʿẗ fy"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -1331,6 +1938,10 @@ msgstr "tnzyl ạltṭbyq"
 #: src/page/tuner.tsx
 msgid "Start tuner"
 msgstr "tsẖgẖyl ạlmwạlf"
+
+#: src/page/about.tsx
+msgid "Song View Options drawer"
+msgstr "drj kẖyạrạt ʿrḍ ạltrnymẗ"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Sets and Favourites"
@@ -1351,6 +1962,10 @@ msgstr "ạẓhr kl sẖyʾ: bḥtẖ mtqdm، ạlkwrdạt wạlnwtạt ạlmwsy
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "krwmạtyky"
+
+#: src/page/about.tsx
+msgid "Playback and queue"
+msgstr "ạltsẖgẖyl wqạỷmẗ ạlạntẓạr"
 
 #: src/component/app-mode-chooser.tsx
 #: src/page/about.tsx
@@ -1382,6 +1997,10 @@ msgstr "ạ̹ẓhạr ạlklmạt? (ạ̹jrạʾ ạ̉mny llạ̉sẖkẖạṣ 
 msgid "Displaying results {first} to {last} of {total}"
 msgstr "ʿrḍ ạlntạỷj {first} ạ̹ly̱ {last} mn {total}"
 
+#: src/page/about.tsx
+msgid "Scripture references in song details open in your chosen Bible version. Pick and remember the version under Settings, with versions grouped by language."
+msgstr "mrạjʿ ạlktạb ạlmqds fy tfạṣyl ạltrnymẗ tftḥ fy nskẖẗ ạlktạb ạlmqds ạlty ạkẖtrthạ. ạkẖtr ạlnskẖẗ wạḥfẓhạ tḥt ạlạ̹ʿdạdạt, mʿ tjmyʿ ạlnskẖ ḥsb ạllgẖẗ."
+
 #: src/component/songinfo-sidebar.tsx
 msgid "Source"
 msgstr "mṣdr"
@@ -1392,9 +2011,17 @@ msgstr "mṣdr"
 msgid "Chords"
 msgstr "kwrdạt"
 
+#: src/page/about.tsx
+msgid "Share sets and playlists"
+msgstr "msẖạrkẗ ạlmjmwʿạt wqwạỷm ạltsẖgẖyl"
+
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
 msgstr "hdẖh ạlsẖạsẖẗ"
+
+#: src/page/about.tsx
+msgid "Searching"
+msgstr "ạlbḥtẖ"
 
 #: src/page/about.tsx
 #: src/page/settings.tsx
@@ -1412,6 +2039,14 @@ msgstr "tʿdẖr ạ̹rsạl trnymtk - hl ạ̉nt mtṣl bạlạ̹ntrnt?"
 #: src/component/search-filters.tsx
 msgid "Most Recently Updated"
 msgstr "ạlmḥdṯẗ ḥdytẖạaⁿ"
+
+#: src/page/about.tsx
+msgid "The tuner states clearly whether it is waiting for microphone permission, permission was denied, no microphone was found, or another app is using the microphone."
+msgstr "ạlmwạlf ywḍḥ bwḍwḥ mạ ạ̹đạ kạn yntẓr ạ̹đn ạlmykrwfwn, ạ̉w tm rfḍ ạlạ̹đn, ạ̉w lm ytm ạlʿtẖwr ạ̹ly̱ mykrwfwn, ạ̉w tṭbyq ạkẖr ystkẖdm ạlmykrwfwn."
+
+#: src/page/about.tsx
+msgid "The example below shows the first sections of a song in your interface language for each input format."
+msgstr "ạlmtẖạl ạ̉dnạh yʿrḍ ạlmqạṭʿ ạlạ̉wlỷ ltrnymẗ blgẖẗ wạjhtk lkl ṣygẖẗ ạ̹dkẖạl."
 
 #: src/page/dialog-set-import-export.tsx
 #: src/page/firsttime-welcome.tsx
@@ -1467,9 +2102,21 @@ msgstr "njwm"
 msgid "Show more search options"
 msgstr "ạ̹ẓhạr ạlmzyd mn kẖyạrạt ạlbḥtẖ"
 
+#: src/page/about.tsx
+msgid "Song languages"
+msgstr "lgẖạt ạltrạnym"
+
 #: src/page/settings.tsx
 msgid "Dark mode"
 msgstr "ạlwḍʿ ạldạkn"
+
+#: src/page/about.tsx
+msgid "Auto-scroll and screen wake lock"
+msgstr "ạltmryr ạltlqạỷy wạ̹bqạʾ ạlsẖạsẖẗ mstyqẓẗ"
+
+#: src/page/about.tsx
+msgid "Offline and online databases"
+msgstr "qwạʿd ạlbyạnạt dwn ạtṣạl wʿbr ạlạ̹ntrnt"
 
 #: src/songbook-viewer.ts
 msgid "Index of Song Keys"
@@ -1479,6 +2126,10 @@ msgstr "fhrs mqạmạt ạltrạnym"
 msgid "Chord colour"
 msgstr "lwn ạlkwrdạt"
 
+#: src/page/about.tsx
+msgid "Tuner app"
+msgstr "tṭbyq ạlmwạlf"
+
 #: src/i18n/messages.ts
 #: src/songbook-viewer.ts
 msgid "Scripture Reference"
@@ -1487,6 +2138,10 @@ msgstr "ạlmrjʿ ạlktạby"
 #: src/page/dialog-set-share.tsx
 msgid "Share Live Set"
 msgstr "msẖạrkẗ ạlmjmwʿẗ ạlmbạsẖrẗ"
+
+#: src/page/about.tsx
+msgid "title bar"
+msgstr "sẖryṭ ạlʿnwạn"
 
 #: src/page/tuner.tsx
 msgid "Increase reference pitch"
@@ -1503,6 +2158,18 @@ msgstr "tnzyl jmyʿ ạlmjmwʿạt wạlmfḍlạt wạlḍbṭ kmlf byạnạt 
 #: src/page/dialog-set-import-export.tsx
 msgid "Close"
 msgstr "ạlgẖlạq"
+
+#: src/page/about.tsx
+msgid "search box"
+msgstr "mrbʿ ạlbḥtẖ"
+
+#: src/page/about.tsx
+msgid "song page"
+msgstr "ṣfḥẗ ạltrnymẗ"
+
+#: src/page/about.tsx
+msgid "Player mode shares the database, sets/playlists and settings with Worship Leader mode, but strips out leading tools such as chords, printing, editing and live set sharing."
+msgstr "wḍʿ ạlmsẖgẖl ysẖạrk qạʿdẗ ạlbyạnạt wạlmjmwʿạt/qwạỷm ạltsẖgẖyl wạlạ̹ʿdạdạt mʿ wḍʿ Worship Leader, lknh yzyl ạ̉dwạt ạlqyạdẗ mtẖl ạlkwrdạt wạlṭbạʿẗ wạltḥryr wmsẖạrkẗ ạlmjmwʿẗ ạlmbạsẖrẗ."
 
 #: src/component/songinfo-sidebar.tsx
 msgid "Rating"
@@ -1521,6 +2188,14 @@ msgstr "ạstyrạd mlf byạnạt Worship Leader ạ̉w sḥbh wạ̹flạth. y
 #: src/page/songinfo.tsx
 msgid "Share"
 msgstr "msẖạrkẗ"
+
+#: src/component/presentation-options.tsx
+msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
+msgstr "ạ̉ḍf ẓlạaⁿ kẖlf klmạt ạlʿrḍ ltbqỷ wạḍḥẗ fwq ṣwrẗ ạlkẖlfyẗ."
+
+#: src/page/about.tsx
+msgid "Email the app contact address about corrections, recordings or anything else: {link}."
+msgstr "rạsl ʿnwạn ạtṣạl ạltṭbyq ḥwl ạltṣḥyḥạt ạ̉w ạltsjylạt ạ̉w ạ̉y sẖyʾ ạkẖr: {link}."
 
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
@@ -1555,6 +2230,10 @@ msgstr "ạlạlẗ ạlmwsyqyẗ"
 msgid "Bible version"
 msgstr "nskẖẗ ạlktạb ạlmqds"
 
+#: src/page/about.tsx
+msgid "A set can be started as a presentation from its first song. While presenting a set, the arrow keys move to the previous or next song, and the presenter shows the set name and position."
+msgstr "ymkn bdʾ ạlmjmwʿẗ kʿrḍ mn trnymthạ ạlạ̉wlỷ. ạ̉tẖnạʾ tqdym mjmwʿẗ, ạ̉shm lwḥẗ ạlmfạtyḥ tntql ạ̹lỷ ạltrnymẗ ạlsạbqẗ ạ̉w ạltạlyẗ, wạlmqdm yʿrḍ ạsm ạlmjmwʿẗ wmwḍʿhạ."
+
 #: src/i18n/messages.ts
 msgid "La"
 msgstr "lạ"
@@ -1564,6 +2243,7 @@ msgid "Menu"
 msgstr "ạlqạỷmẗ"
 
 #: src/component/song-view-options.tsx
+#: src/page/about.tsx
 msgid "Side-by-side translations"
 msgstr "trjmạt jnbạaⁿ ạ̹ly̱ jnb"
 
