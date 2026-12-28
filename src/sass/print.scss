@@ -80,6 +80,11 @@
         line-height: 1.3;
     }
 
+    .presenter-view,
+    .presentation-mover-btn {
+        display: none !important;
+    }
+
     .song-display {
         .song-and-details {
             display: block;
@@ -121,7 +126,12 @@
         font-size: calc(0.8em * var(--chord-font-scale, 1));
     }
 
+    .songxml-wrapper.vertical-lr-wrapper {
+        display: flow-root;
+    }
+
     .songxml.vertical-lr {
-        overflow-x: visible;
+        overflow: visible;
+        padding-bottom: 0;
     }
 }

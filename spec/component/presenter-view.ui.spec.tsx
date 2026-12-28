@@ -270,8 +270,24 @@ describe('PresenterView', () => {
         const { unmount } = render(<PresenterView song={song} />);
         await screen.findByTestId('icon-scroll-left');
         expect((screen.getByTestId('icon-add').closest('button') as HTMLButtonElement).disabled).toBe(true);
+        const container = document.querySelector('.iframe-container') as HTMLDivElement;
+        const iframe = document.querySelector('iframe') as HTMLIFrameElement;
+        Object.defineProperty(container, 'clientWidth', { configurable: true, value: 600 });
+        Object.defineProperty(container, 'clientHeight', { configurable: true, value: 300 });
+        Object.defineProperty(container, 'offsetHeight', { configurable: true, value: 315 });
+        Object.defineProperty(iframe, 'contentWindow', { configurable: true, value: { postMessage: vi.fn() } });
+        act(() => {
+            resizeCallback?.();
+        });
+        presentation.send_msg.mockClear();
+        container.scrollLeft = 100;
         fireEvent.click(screen.getByTestId('icon-scroll-left').closest('button')!);
+        const left_scroll = presentation.send_msg.mock.calls.at(-1)?.[0] as { scrollX: number; scrollY: number };
         fireEvent.click(screen.getByTestId('icon-scroll-right').closest('button')!);
+        const right_scroll = presentation.send_msg.mock.calls.at(-1)?.[0] as { scrollX: number; scrollY: number };
+        expect(right_scroll.scrollX).toBeGreaterThan(left_scroll.scrollX);
+        expect(left_scroll.scrollY).toBe(0);
+        expect(right_scroll.scrollY).toBe(0);
 
         unmount();
         presentationFontSize = 60;

@@ -61,6 +61,7 @@ describe('presentor screen', () => {
         Object.defineProperty(window, 'parent', { configurable: true, value: { postMessage } });
         Object.defineProperty(document.documentElement, 'offsetHeight', { configurable: true, value: 500 });
         Object.defineProperty(document.documentElement, 'offsetWidth', { configurable: true, value: 800 });
+        Object.defineProperty(document.documentElement, 'scrollWidth', { configurable: true, value: 1400 });
         const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
         await loadPresentor();
@@ -106,7 +107,7 @@ describe('presentor screen', () => {
         expect(document.documentElement.classList.contains('presentation-show-chords')).toBe(false);
 
         vi.advanceTimersByTime(100);
-        expect(postMessage).toHaveBeenCalledWith(JSON.stringify({ width: 10000, height: 500 }), '*');
+        expect(postMessage).toHaveBeenCalledWith(JSON.stringify({ width: 1400, height: 500 }), '*');
     });
 
     it('marks chord sections for presentation line spacing and updates vertical position', async () => {

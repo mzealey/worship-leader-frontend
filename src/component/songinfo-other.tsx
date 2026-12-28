@@ -396,6 +396,8 @@ export const SongsDisplay = ({
     const [prefer_score, setPreferScore] = useState<number>(0);
     const [section_index, setSectionIndex] = useState<number>(0);
     const [auto_scroll_active, setAutoScrollActive] = useState<boolean>(false);
+    const display_ref = useRef<HTMLDivElement>(null);
+    const is_vertical = !!(song && is_vertical_lang(song.lang));
 
     const max_lines = Number.isFinite(presentation_max_lines) ? presentation_max_lines : 0;
     const use_slides = !!(in_presentation && song && show_verses_separately);
@@ -433,14 +435,26 @@ export const SongsDisplay = ({
         let cancelled = false;
         const speed = Number.isFinite(auto_scroll_speed) && auto_scroll_speed > 0 ? auto_scroll_speed : 10;
         const root = document.documentElement;
+        const horizontal_scroller = is_vertical
+            ? (display_ref.current?.querySelector<HTMLElement>('.presentation-area .songxml.vertical-lr-scroll') ?? null)
+            : null;
+        const horizontal = !!horizontal_scroller;
+        const scroll_target: HTMLElement = horizontal_scroller ?? root;
+        const get_scroll = () => (horizontal ? scroll_target.scrollLeft : root.scrollTop);
+        const set_scroll = (position: number) => {
+            if (horizontal) scroll_target.scrollLeft = position;
+            else root.scrollTop = position;
+        };
+        const get_max_scroll = () =>
+            horizontal ? Math.max(0, scroll_target.scrollWidth - scroll_target.clientWidth) : Math.max(0, root.scrollHeight - window.innerHeight);
         const stop_for_manual_scroll = () => setAutoScrollActive(false);
 
         const step = (timestamp: number) => {
             if (cancelled) return;
-            const max_scroll = Math.max(0, root.scrollHeight - window.innerHeight);
+            const max_scroll = get_max_scroll();
             if (last_time === undefined) {
                 last_time = timestamp;
-                start_scroll = root.scrollTop;
+                start_scroll = get_scroll();
                 expected_scroll = start_scroll;
                 if (start_scroll >= max_scroll - 0.5) {
                     setAutoScrollActive(false);
@@ -450,11 +464,11 @@ export const SongsDisplay = ({
                 elapsed_time += Math.min(0.1, Math.max(0, (timestamp - last_time) / 1000));
                 last_time = timestamp;
                 // Compute the absolute position instead of adding per-frame
-                // deltas: browsers quantise scrollTop and accumulating rounded
-                // increments makes slower speeds crawl and faster ones jump.
+                // deltas: browsers quantise scroll positions and accumulating
+                // rounded increments makes slower speeds crawl and faster ones jump.
                 const next_scroll = Math.min(max_scroll, start_scroll + speed * elapsed_time);
                 expected_scroll = next_scroll;
-                root.scrollTop = next_scroll;
+                set_scroll(next_scroll);
                 if (next_scroll >= max_scroll - 0.5) {
                     setAutoScrollActive(false);
                     return;
@@ -465,20 +479,22 @@ export const SongsDisplay = ({
         // Any scroll that moves away from the programmatic position means the
         // user (wheel, touch, keyboard or scrollbar) has taken over.
         const handle_scroll = () => {
-            if (Math.abs(root.scrollTop - expected_scroll) > 2) stop_for_manual_scroll();
+            if (Math.abs(get_scroll() - expected_scroll) > 2) stop_for_manual_scroll();
         };
-        window.addEventListener('scroll', handle_scroll, { passive: true });
+        if (horizontal) scroll_target.addEventListener('scroll', handle_scroll, { passive: true });
+        else window.addEventListener('scroll', handle_scroll, { passive: true });
         window.addEventListener('wheel', stop_for_manual_scroll, { passive: true });
         window.addEventListener('touchmove', stop_for_manual_scroll, { passive: true });
         if (typeof window.requestAnimationFrame === 'function') frame = window.requestAnimationFrame(step);
         return () => {
             cancelled = true;
-            window.removeEventListener('scroll', handle_scroll);
+            if (horizontal) scroll_target.removeEventListener('scroll', handle_scroll);
+            else window.removeEventListener('scroll', handle_scroll);
             window.removeEventListener('wheel', stop_for_manual_scroll);
             window.removeEventListener('touchmove', stop_for_manual_scroll);
             if (frame && typeof window.cancelAnimationFrame === 'function') window.cancelAnimationFrame(frame);
         };
-    }, [auto_scroll_active, auto_scroll_speed, in_presentation]);
+    }, [auto_scroll_active, auto_scroll_speed, in_presentation, is_vertical]);
 
     // Some helper functions...
     const abc_file = () => (song ? song.files || [] : []).find((file: Song['files'][number]) => file.type == 'abccache');
@@ -545,7 +561,6 @@ export const SongsDisplay = ({
     const tab_change = (_event: React.SyntheticEvent, value: number) => setPreferScore(value);
 
     const show_score = is_show_score();
-    const is_vertical = song && is_vertical_lang(song.lang);
     const is_rtl_song = song && is_rtl(song.songxml);
     const abc_file_obj = abc_file(); // TODO: In future can change this to a chooser somehow if there are multiple musics
 
@@ -629,7 +644,13 @@ export const SongsDisplay = ({
     );
 
     return (
-        <div className="song-display" ref={(e) => update_item_refs('song', e as HTMLElement | null)}>
+        <div
+            className="song-display"
+            ref={(e) => {
+                display_ref.current = e;
+                update_item_refs('song', e as HTMLElement | null);
+            }}
+        >
             {song_loading ? (
                 <div className="song-display-loading">
                     <CircularProgress />

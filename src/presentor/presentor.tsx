@@ -279,8 +279,12 @@ class IFrameWindow {
         setInterval(() => {
             const height = document.documentElement.offsetHeight;
 
-            // Nasty hack when in an iframe unfortunately :(
-            const width = is_vertical ? 10000 : document.documentElement.offsetWidth;
+            // In vertical writing mode the document grows sideways as content
+            // overflows, so report its real scroll width instead of a fake
+            // oversized iframe width.
+            const width = is_vertical
+                ? Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, document.documentElement.offsetWidth)
+                : document.documentElement.offsetWidth;
             if (height != last_height || width != last_width) {
                 window.parent.postMessage(JSON.stringify({ width, height }), '*');
                 last_width = width;

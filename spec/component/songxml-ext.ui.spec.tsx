@@ -303,6 +303,7 @@ describe('SongXMLDisplay extended', () => {
         const outer = container.querySelector('[dir]')!;
         expect(outer).toHaveAttribute('dir', 'rtl');
         expect(outer).toHaveAttribute('lang', 'mn-TR');
+        expect(outer).toHaveClass('songxml-wrapper', 'vertical-lr-wrapper');
         const songxml = container.querySelector('.songxml')!;
         expect(songxml).toHaveClass('presentation', 'presentationVertLang', 'vertical-lr', 'vertical-lr-scroll', 'setting-show-fingering', 'showchords');
         expect(songxml).not.toHaveAttribute('style');

@@ -300,7 +300,7 @@ async function loadOther() {
                     data-no-chord-sheet={no_chord_sheet ? '1' : '0'}
                     data-presentation={in_presentation ? '1' : '0'}
                 >
-                    <div className="songxml">
+                    <div className={isVertical ? 'songxml vertical-lr vertical-lr-scroll' : 'songxml'}>
                         {sections.map((match, index) => (
                             <div key={index} className={match[1].toLowerCase()}>
                                 {match[2]}
@@ -773,6 +773,12 @@ describe('songinfo-other extended', () => {
             expect(document.querySelector('.presentation-area')).not.toHaveClass('presentation-position-middle');
         });
 
+        it('marks vertical songs for vertical single screen presentation layout', () => {
+            isVertical = true;
+            renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            expect(document.querySelector('.presentation-area')).toHaveClass('presentation-vertical');
+        });
+
         it('applies presentation colours in single screen presentation only', () => {
             presentationBackgroundColor = '#102030';
             presentationTextColor = '#f0f0f0';
@@ -904,6 +910,48 @@ describe('songinfo-other extended', () => {
             unmount();
             expect(cancel).toHaveBeenCalled();
             delete (document.documentElement as unknown as { scrollHeight?: number }).scrollHeight;
+        });
+
+        it('auto-scrolls vertical songs horizontally and cancels on manual scroll', () => {
+            isVertical = true;
+            const frame_callbacks: FrameRequestCallback[] = [];
+            vi.stubGlobal(
+                'requestAnimationFrame',
+                vi.fn((cb: FrameRequestCallback) => {
+                    frame_callbacks.push(cb);
+                    return frame_callbacks.length;
+                }),
+            );
+            vi.stubGlobal('cancelAnimationFrame', vi.fn());
+            document.documentElement.scrollTop = 0;
+            const { unmount } = renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+            const scroller = document.querySelector('.presentation-area .songxml.vertical-lr-scroll') as HTMLElement;
+            expect(scroller).not.toBeNull();
+            Object.defineProperty(scroller, 'scrollWidth', { configurable: true, value: 1000 });
+            Object.defineProperty(scroller, 'clientWidth', { configurable: true, value: 200 });
+            scroller.scrollLeft = 0;
+
+            const auto_scroll = screen.getByRole('button', { name: 'Auto-scroll' });
+            fireEvent.click(auto_scroll);
+            expect(auto_scroll).toHaveAttribute('aria-pressed', 'true');
+
+            act(() => {
+                frame_callbacks.shift()?.(0);
+                frame_callbacks.shift()?.(100);
+            });
+            expect(scroller.scrollLeft).toBeCloseTo(1, 0);
+            expect(document.documentElement.scrollTop).toBe(0);
+            act(() => {
+                frame_callbacks.shift()?.(200);
+            });
+            expect(scroller.scrollLeft).toBeCloseTo(2, 0);
+
+            scroller.scrollLeft = 50;
+            act(() => {
+                scroller.dispatchEvent(new Event('scroll'));
+            });
+            expect(auto_scroll).toHaveAttribute('aria-pressed', 'false');
+            unmount();
         });
 
         it('cancels auto-scroll when the user scrolls manually', () => {

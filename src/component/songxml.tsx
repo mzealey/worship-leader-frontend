@@ -69,6 +69,7 @@ const SongXMLContent = memo(function SongXMLContent({
 }: SongXMLContentProps) {
     return (
         <div
+            className={clsx('songxml-wrapper', is_vertical_lang(songLang) && 'vertical-lr-wrapper')}
             lang={songLang}
             dir={isRtlSong ? 'rtl' : 'ltr'}
             style={{ '--chord-font-scale': (Number.isFinite(chordFontSize) ? chordFontSize : 100) / 100 } as CSSProperties}

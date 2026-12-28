@@ -99,12 +99,25 @@ html.presentation body {
         justify-content: center;
     }
 
+    // Vertical script needs a definite height to flow into vertical columns
+    // and must scroll sideways rather than off the bottom of the screen.
+    &.vertical #songinfo {
+        height: var(--presentation-viewport-height, 100vh);
+        min-height: 0;
+    }
+
+    &.vertical #songinfo .songxml.vertical-lr {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
     // Leave an even 5vw safe border around the lyrics on every presentation
     // edge, especially the sides where long lines otherwise reach the screen.
     &.presentation-position-top #songinfo .songxml,
     &.presentation-position-middle #songinfo .songxml {
         box-sizing: border-box;
-        padding: 5vw;
+        padding: calc(var(--presentation-viewport-width, 100vw) * 0.05);
     }
 
     .show-score {
@@ -148,12 +161,12 @@ html.presentation body {
         // / shouldn't work as mouse cannot interact with the display.
         cursor: none;
 
-        // Only way to fake the over-width that we do with margin above on normal presentation mode
+        // Leave overscroll space to the right when scrolling vertical script.
         .songxml.vertical-lr {
             &:after {
                 content: '';
                 display: block;
-                //width: $overscroll-size;
+                width: 500px;
             }
         }
 
@@ -263,7 +276,7 @@ html.presentation-active {
     .presentation-song-content {
         flex-shrink: 0;
         box-sizing: border-box;
-        padding: 5vw;
+        padding: calc(var(--presentation-viewport-width, 100vw) * 0.05);
     }
 
     // Add scrollable space after the content without moving it off centre.
@@ -277,6 +290,45 @@ html.presentation-active {
             top: 100%;
             height: 500px;
             pointer-events: none;
+        }
+    }
+
+    &.presentation-vertical {
+        .presentation-screen-wrapper,
+        .presentation-screen {
+            flex: 1 1 auto;
+            height: var(--presentation-viewport-height, 100vh);
+            min-height: 0;
+        }
+
+        .presentation-song-content {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 0;
+            max-width: none;
+
+            > div {
+                flex: 1 1 auto;
+                width: 100%;
+                min-height: 0;
+            }
+
+            .songxml.vertical-lr {
+                box-sizing: border-box;
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                padding: 0;
+                overflow: visible;
+
+                &::after {
+                    content: '';
+                    display: block;
+                    width: 500px;
+                }
+            }
         }
     }
 

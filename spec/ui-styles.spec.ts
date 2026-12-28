@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { compileString } from 'sass-embedded';
 import { describe, expect, it } from 'vitest';
 
 function compile_scss(path: string): string {
     const source = readFileSync(path, 'utf-8');
-    return compileString(source, { loadPaths: ['src/sass'] }).css;
+    return compileString(source, { loadPaths: ['src/sass'], url: pathToFileURL(resolve(path)) }).css;
 }
 
 describe('shared UI styles', () => {
@@ -72,13 +74,15 @@ describe('shared UI styles', () => {
         expect(presentation_css).toMatch(/\.presentation:not\(\.vertical\) #songinfo\s*\{[^}]*padding-bottom:\s*500px/);
         expect(presentation_css).toMatch(/\.presentation\.presentation-iframe \.presentation-background\s*\{[^}]*display:\s*none/);
         expect(presentation_css).toMatch(
-            /\.presentation\.presentation-position-top #songinfo \.songxml,\s*\.presentation\.presentation-position-middle #songinfo \.songxml\s*\{[^}]*padding:\s*5vw/,
+            /\.presentation\.presentation-position-top #songinfo \.songxml,\s*\.presentation\.presentation-position-middle #songinfo \.songxml\s*\{[^}]*padding:\s*calc\(var\(--presentation-viewport-width, 100vw\) \* 0\.05\)/,
         );
         expect(presentation_css).toMatch(
             /\.presentation\.presentation-position-top #songinfo \.songxml,\s*\.presentation\.presentation-position-middle #songinfo \.songxml\s*\{[^}]*box-sizing:\s*border-box/,
         );
         expect(presentation_css).toMatch(/\.presentation-area\.presentation-screen\s*\{[^}]*margin:\s*0/);
-        expect(presentation_css).toMatch(/\.presentation-area\.presentation-screen \.presentation-song-content\s*\{[^}]*padding:\s*5vw/);
+        expect(presentation_css).toMatch(
+            /\.presentation-area\.presentation-screen \.presentation-song-content\s*\{[^}]*padding:\s*calc\(var\(--presentation-viewport-width, 100vw\) \* 0\.05\)/,
+        );
         expect(presentation_css).toMatch(
             /\.presentation-area\.presentation-screen\.presentation-position-top \.songxml,\s*\.presentation-area\.presentation-screen\.presentation-position-middle \.songxml\s*\{[^}]*padding-bottom:\s*0/,
         );
@@ -91,6 +95,22 @@ describe('shared UI styles', () => {
         const dual_present_css = compile_scss('src/sass/dual-present.scss');
         expect(dual_present_css).toMatch(/\.presentation-preview-window > \.presentation-background\s*\{[^}]*position:\s*absolute/);
         expect(dual_present_css).toMatch(/\.presenter-view \.iframe-container\s*\{[^}]*background-color:\s*transparent/);
+        expect(presentation_css).toMatch(/\.presentation\.vertical #songinfo\s*\{[^}]*height:\s*var\(--presentation-viewport-height, 100vh\)/);
+        expect(presentation_css).toMatch(/\.presentation\.vertical #songinfo \.songxml\.vertical-lr\s*\{[^}]*height:\s*100%/);
+        expect(presentation_css).toMatch(/\.presentation\.vertical #songinfo \.songxml\.vertical-lr\s*\{[^}]*overflow:\s*visible/);
+        expect(presentation_css).toMatch(/\.presentation-area\.presentation-screen\.presentation-vertical \.presentation-song-content\s*\{[^}]*height:\s*100%/);
+        expect(presentation_css).toMatch(
+            /\.presentation-area\.presentation-screen\.presentation-vertical \.presentation-song-content \.songxml\.vertical-lr\s*\{[^}]*overflow:\s*visible/,
+        );
+        expect(presentation_css).toMatch(
+            /\.presentation-area\.presentation-screen\.presentation-vertical \.presentation-song-content \.songxml\.vertical-lr::after\s*\{[^}]*width:\s*500px/,
+        );
+        expect(presentation_css).toMatch(/\.songxml\.vertical-lr:after\s*\{[^}]*width:\s*500px/);
+        const print_css = compile_scss('src/sass/print.scss');
+        expect(print_css).toMatch(/\.presenter-view,\s*\.presentation-mover-btn\s*\{[^}]*display:\s*none !important/);
+        expect(print_css).toMatch(/\.songxml-wrapper\.vertical-lr-wrapper\s*\{[^}]*display:\s*flow-root/);
+        expect(print_css).toMatch(/\.songxml\.vertical-lr\s*\{[^}]*overflow:\s*visible/);
+        expect(print_css).toMatch(/\.songxml\.vertical-lr\s*\{[^}]*padding-bottom:\s*0/);
         const score_css = compile_scss('src/sass/components/_score.scss');
         expect(score_css).toMatch(/font-size:\s*calc\(20pt \* var\(--presentation-font-scale, 1\)\)/);
         expect(score_css).toMatch(/font-size:\s*calc\(30pt \* var\(--presentation-font-scale, 1\)\)/);
