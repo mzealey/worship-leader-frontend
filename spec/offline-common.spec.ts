@@ -424,6 +424,43 @@ describe('OfflineDBCommon', () => {
             expect(lastUpdate.de).toBeDefined();
         });
 
+        it('skips malformed dbmeta responses without recording them as updated', async () => {
+            const mod = await loadModules();
+            const db = createDB(mod);
+            vi.spyOn(console, 'log').mockImplementation(() => {});
+            loadSongLanguages.mockReturnValue({
+                en: { size: 10, count: 4 },
+                tr: { size: 10, count: 3 },
+                fr: { size: 10, count: 2 },
+                dbmeta: { size: 10, count: 1 },
+            });
+            const dbmetaImpl = vi.fn(async () => {});
+            db._populate_dbmetaImpl = dbmetaImpl;
+            db._populate_langImpl = vi.fn(async () => {});
+            vi.stubGlobal(
+                'fetch',
+                vi.fn(async (url: string) => {
+                    if (url.endsWith('db.dbmeta.json')) {
+                        return {
+                            ok: true,
+                            status: 200,
+                            headers: { get: () => null },
+                            body: null,
+                            json: () => Promise.resolve({ error: 'bad proxy response' }),
+                        };
+                    }
+                    return { ok: true, status: 200, headers: { get: () => null }, body: null, json: () => Promise.resolve({ data: [] }) };
+                }),
+            );
+
+            await db.add_languages(['dbmeta', 'en', 'tr', 'fr'], true);
+
+            expect(dbmetaImpl).not.toHaveBeenCalled();
+            const lastUpdate = persistentStorage.getObj('fake-update') as any;
+            expect(lastUpdate.dbmeta).toBeUndefined();
+            expect(lastUpdate.en).toBeDefined();
+        });
+
         it('skips HTTP-error language pack responses without populating them', async () => {
             const mod = await loadModules();
             const db = createDB(mod);

@@ -251,6 +251,20 @@ describe('offline-sqlite-wasm worker', () => {
             expect(sqlite.bind_collection).toHaveBeenNthCalledWith(3, stmt, [3, 'c']);
         });
 
+        it('binds explicit null for undefined values so previous row bindings do not leak', async () => {
+            const worker = await loadWorker();
+            await worker.startup();
+
+            sqliteStatementScripts['INSERT INTO songs VALUES (?, ?)'] = [{ rows: [] }];
+
+            await worker.bulk_exec('INSERT INTO songs VALUES (?, ?)', [
+                [1, 'first'],
+                [2, undefined],
+            ]);
+
+            expect(sqlite.bind_collection).toHaveBeenNthCalledWith(2, statementsCreated[0], [2, null]);
+        });
+
         it('ignores rows returned while executing a bulk statement', async () => {
             const worker = await loadWorker();
             await worker.startup();

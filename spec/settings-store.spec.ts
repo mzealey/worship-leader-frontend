@@ -264,15 +264,23 @@ describe('settings-store', function () {
     });
 
     describe('migration from persistentStorage', function () {
-        it('migrates old persistent storage values', async function () {
-            // Setup old-style persistent storage values
+        it('migrates legacy settings that were live before the React app', async function () {
             persistentStorage.set('setting-display-chords', 'false');
-            persistentStorage.set('setting-display-lyrics', 'true');
+            persistentStorage.set('setting-display-lyrics', 'false');
+            persistentStorage.set('setting-show-fingering', 'false');
+            persistentStorage.set('setting-show-key-in-list', 'true');
+            persistentStorage.set('setting-sidebyside', 'true');
+            persistentStorage.set('setting-use-solfege', 'true');
+            persistentStorage.set('setting-poweron', 'true');
+            persistentStorage.set('observe-copyright', 'true');
+            persistentStorage.set('setting-chord-color', '#112233');
+            persistentStorage.set('setting-lang', 'de');
             persistentStorage.set('setting-song-zoom', 'large');
+            // These settings were never live in the legacy app and must not be ported.
             persistentStorage.set('setting-chord-font-size', '150');
+            persistentStorage.set('setting-auto-scroll-speed', '30');
 
             vi.resetModules();
-            // Need fresh module to use migrated values
             vi.doMock('../src/splash-util.es5', () => ({
                 is_bot: () => false,
             }));
@@ -283,14 +291,25 @@ describe('settings-store', function () {
             const freshMod = await import('../src/settings-store');
 
             expect(freshMod.getSetting('display-chords')).toBe(false);
-            expect(freshMod.getSetting('display-lyrics')).toBe(true);
+            expect(freshMod.getSetting('display-lyrics')).toBe(false);
+            expect(freshMod.getSetting('show-fingering')).toBe(false);
+            expect(freshMod.getSetting('show-key-in-list')).toBe(true);
+            expect(freshMod.getSetting('sidebyside')).toBe(true);
+            expect(freshMod.getSetting('use-solfege')).toBe(true);
+            expect(freshMod.getSetting('poweron')).toBe(true);
+            expect(freshMod.getSetting('observe-copyright')).toBe(true);
+            expect(freshMod.getSetting('chord-color')).toBe('#112233');
+            expect(freshMod.getSetting('lang')).toBe('de');
             expect(freshMod.getSetting('song-zoom')).toBe(180);
-            expect(freshMod.getSetting('chord-font-size')).toBe(150);
+            expect(freshMod.getSetting('chord-font-size')).toBe(100);
+            expect(freshMod.getSetting('auto-scroll-speed')).toBe(10);
         });
 
-        it('drops obsolete JQM transitions and removed toolbar text settings during migration', async function () {
+        it('drops obsolete legacy settings during migration', async function () {
             persistentStorage.set('setting-transitions', 'true');
             persistentStorage.set('setting-hide-toolbar-btn', 'true');
+            persistentStorage.set('setting-show-help', 'true');
+            persistentStorage.set('setting-show-help-changed', 'true');
             persistentStorage.set('setting-song-zoom', 'large');
 
             vi.resetModules();
@@ -306,9 +325,11 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('song-zoom')).toBe(180);
             expect(persistentStorage.get('setting-transitions')).toBeUndefined();
             expect(persistentStorage.get('setting-hide-toolbar-btn')).toBeUndefined();
+            expect(persistentStorage.get('setting-show-help')).toBeUndefined();
+            expect(persistentStorage.get('setting-show-help-changed')).toBeUndefined();
         });
 
-        it('migrates legacy persisted song-zoom values', async function () {
+        it('normalizes persisted settings values', async function () {
             persistentStorage.set(
                 'settings-storage',
                 JSON.stringify({
@@ -332,51 +353,6 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('display-lyrics')).toBe(false);
         });
 
-        it('resets the old yellow presentation chord default when migrating from version 4', async function () {
-            persistentStorage.set(
-                'settings-storage',
-                JSON.stringify({
-                    state: { settings: { 'presentation-chord-color': '#FFFF00', 'presentation-position': 'top' } },
-                    version: 4,
-                }),
-            );
-
-            vi.resetModules();
-            vi.doMock('../src/splash-util.es5', () => ({
-                is_bot: () => false,
-            }));
-            vi.doMock('../src/util', () => ({
-                is_cordova: () => false,
-            }));
-
-            const freshMod = await import('../src/settings-store');
-
-            expect(freshMod.getSetting('presentation-chord-color')).toBe('#C0C0C0');
-            expect(freshMod.getSetting('presentation-position')).toBe('top');
-        });
-
-        it('migrates removed bottom presentation position to middle', async function () {
-            persistentStorage.set(
-                'settings-storage',
-                JSON.stringify({
-                    state: { settings: { 'presentation-position': 'bottom' } },
-                    version: 5,
-                }),
-            );
-
-            vi.resetModules();
-            vi.doMock('../src/splash-util.es5', () => ({
-                is_bot: () => false,
-            }));
-            vi.doMock('../src/util', () => ({
-                is_cordova: () => false,
-            }));
-
-            const freshMod = await import('../src/settings-store');
-
-            expect(freshMod.getSetting('presentation-position')).toBe('middle');
-        });
-
         it('normalizes song-zoom values', function () {
             expect(settingsStoreMod.normalize_song_zoom('vsmall')).toBe(100);
             expect(settingsStoreMod.normalize_song_zoom('xxlarge')).toBe(300);
@@ -396,12 +372,12 @@ describe('settings-store', function () {
             expect(settingsStoreMod.language_uses_h_notation(123 as any)).toBe(false);
         });
 
-        it('normalizes app mode and player shuffle when migrating persisted settings', async function () {
+        it('normalizes invalid persisted settings and drops unknown keys', async function () {
             persistentStorage.set(
                 'settings-storage',
                 JSON.stringify({
-                    state: { settings: { 'app-mode': 'invalid', 'player-shuffle': 'yes', theme: 'dark' } },
-                    version: 6,
+                    state: { settings: { 'app-mode': 'invalid', 'player-shuffle': 'yes', theme: 'dark', 'hide-toolbar-btn': true } },
+                    version: 0,
                 }),
             );
 
@@ -413,32 +389,15 @@ describe('settings-store', function () {
             expect(freshMod.getSetting('app-mode')).toBe('worship');
             expect(freshMod.getSetting('player-shuffle')).toBe(false);
             expect(freshMod.getSetting('theme')).toBe('dark');
-        });
-
-        it('drops the removed hide-toolbar-btn setting from persisted state', async function () {
-            persistentStorage.set(
-                'settings-storage',
-                JSON.stringify({
-                    state: { settings: { 'hide-toolbar-btn': true, theme: 'dark' } },
-                    version: 7,
-                }),
-            );
-
-            vi.resetModules();
-            vi.doMock('../src/splash-util.es5', () => ({ is_bot: () => false }));
-            vi.doMock('../src/util', () => ({ is_cordova: () => false }));
-
-            const freshMod = await import('../src/settings-store');
-            expect(freshMod.getSetting('theme')).toBe('dark');
             expect(freshMod.useSettingsStore.getState().settings).not.toHaveProperty('hide-toolbar-btn');
         });
 
-        it('keeps player mode and shuffle when already valid', async function () {
+        it('keeps valid settings stored by the React app', async function () {
             persistentStorage.set(
                 'settings-storage',
                 JSON.stringify({
-                    state: { settings: { 'app-mode': 'player', 'player-shuffle': true } },
-                    version: 6,
+                    state: { settings: { 'app-mode': 'player', 'player-shuffle': true, lang: 'az-RU' } },
+                    version: 0,
                 }),
             );
 
@@ -449,6 +408,7 @@ describe('settings-store', function () {
             const freshMod = await import('../src/settings-store');
             expect(freshMod.getSetting('app-mode')).toBe('player');
             expect(freshMod.getSetting('player-shuffle')).toBe(true);
+            expect(freshMod.getSetting('lang')).toBe('az-RU');
         });
 
         it('normalizes chord font size values', function () {

@@ -49,8 +49,10 @@ async function compress_image_file(file: File): Promise<string | null> {
     }
 }
 
+const SUPPORTED_IMAGE_TYPE_RE = /^image\/(?:png|jpe?g|webp|gif)$/i;
+
 export async function read_background_image_file(file: File): Promise<string> {
-    if (!file.type.startsWith('image/')) throw new Error('Unsupported image file');
+    if (!SUPPORTED_IMAGE_TYPE_RE.test(file.type)) throw new Error('Unsupported image file');
     const compressed = await compress_image_file(file);
     if (compressed) return compressed;
     const data_url = await read_file_as_data_url(file);

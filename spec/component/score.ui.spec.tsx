@@ -253,6 +253,35 @@ describe('SheetMusicDisplay', () => {
         vi.useRealTimers();
     });
 
+    it('cancels the touch long-press when the finger moves or the touch is cancelled', async () => {
+        vi.useFakeTimers();
+        const { container, unmount } = render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
+        try {
+            await act(async () => {
+                await Promise.resolve();
+            });
+            abcInstance.toggle_playing.mockClear();
+            const sheetBox = container.querySelector('.sheet-music')!;
+
+            fireEvent.touchStart(sheetBox, { touches: [{ clientX: 0, clientY: 0 }] });
+            fireEvent.touchMove(sheetBox, { touches: [{ clientX: 30, clientY: 0 }] });
+            act(() => {
+                vi.advanceTimersByTime(1000);
+            });
+            expect(abcInstance.toggle_playing).not.toHaveBeenCalled();
+
+            fireEvent.touchStart(sheetBox, { touches: [{ clientX: 0, clientY: 0 }] });
+            fireEvent.touchCancel(sheetBox, { touches: [] });
+            act(() => {
+                vi.advanceTimersByTime(1000);
+            });
+            expect(abcInstance.toggle_playing).not.toHaveBeenCalled();
+        } finally {
+            unmount();
+            vi.useRealTimers();
+        }
+    });
+
     it('shows beginning, previous bar and play controls at the top', async () => {
         render(<SheetMusicDisplay song={baseSong} abc_file={abcFile} />);
         await waitFor(() => expect(abcRenderMock).toHaveBeenCalled());

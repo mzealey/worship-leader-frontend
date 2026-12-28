@@ -17,6 +17,12 @@ describe('read_background_image_file', () => {
         await expect(read_background_image_file(file)).rejects.toThrow('Unsupported image file');
     });
 
+    it('rejects image formats that the settings validator cannot store', async () => {
+        vi.stubGlobal('createImageBitmap', undefined);
+        const file = new File(['<svg/>'], 'bg.svg', { type: 'image/svg+xml' });
+        await expect(read_background_image_file(file)).rejects.toThrow('Unsupported image file');
+    });
+
     it('reads an image as a data URL when canvas compression is unavailable', async () => {
         vi.stubGlobal('createImageBitmap', undefined);
         const file = new File(['hello'], 'bg.png', { type: 'image/png' });

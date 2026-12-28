@@ -518,6 +518,7 @@ describe('PageSongInfo extended', () => {
         );
         expect(setLastButtonHandler).toHaveBeenCalledWith(expect.objectContaining({ to: '/song/1' }));
         expect(matchMediaWatcherMock).toHaveBeenCalledWith('print', expect.any(Function));
+        expect(matchMediaWatcherMock).toHaveBeenCalledWith('(max-width: 899.95px)', expect.any(Function));
         expect(matchMediaWatcherMock).toHaveBeenCalledWith('(max-width: 599.95px)', expect.any(Function));
     });
 
@@ -625,7 +626,7 @@ describe('PageSongInfo extended', () => {
     it('responds to sidebar watcher, shows back button and redirects when filtering', async () => {
         renderPage();
         await waitForSongLoaded();
-        const sidebarWatcher = mediaWatchers.find((w) => w.query === '(max-width: 599.95px)')!;
+        const sidebarWatcher = mediaWatchers.find((w) => w.query === '(max-width: 899.95px)')!;
 
         act(() => {
             sidebarWatcher.cb({ matches: true });
@@ -642,8 +643,7 @@ describe('PageSongInfo extended', () => {
     it('renders the mobile scroller and updates registered refs', async () => {
         renderPage();
         await waitForSongLoaded();
-        const watchers = mediaWatchers.filter((w) => w.query === '(max-width: 599.95px)');
-        const scrollerWatcher = watchers[1];
+        const scrollerWatcher = mediaWatchers.find((w) => w.query === '(max-width: 599.95px)')!;
 
         fireEvent.click(screen.getByTestId('sidebar-update-ref'));
         expect(lastSongsDisplayUpdateRefs).toBeDefined();

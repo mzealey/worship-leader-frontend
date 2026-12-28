@@ -194,10 +194,14 @@ export abstract class OfflineDBCommon<PreparedQuery> extends CommonDB<PreparedQu
 
                 const ret = (await response.json()) as unknown;
                 if (typeof ret !== 'object' || ret === null || Array.isArray(ret)) throw new Error(`Invalid ${lang} language pack response`);
-                if (lang !== 'dbmeta' && !Array.isArray((ret as LangPackResponse).data)) {
+                const lang_pack = ret as LangPackResponse;
+                if (lang === 'dbmeta') {
+                    if (!Array.isArray(lang_pack.song_source_info) || !Array.isArray(lang_pack.albums)) {
+                        throw new Error('Invalid dbmeta language pack data');
+                    }
+                } else if (!Array.isArray(lang_pack.data)) {
                     throw new Error(`Invalid ${lang} language pack data`);
                 }
-                const lang_pack = ret as LangPackResponse;
 
                 console.log(`Adding lang ${lang} to database`, lang_pack.data ? `${lang_pack.data.length} entries` : '');
 

@@ -100,7 +100,12 @@ export class SQLiteWorker {
         for await (const stmt of this.sqlite3.statements(this.db, sql) as AsyncIterable<SQLiteStatement>) {
             for (const bind of binds) {
                 await this.sqlite3.reset(stmt);
-                this.sqlite3.bind_collection(stmt, bind);
+                // wa-sqlite's bind_collection skips undefined values and reset()
+                // does not clear bindings, so normalise to null explicitly.
+                this.sqlite3.bind_collection(
+                    stmt,
+                    bind.map((value) => (value === undefined ? null : value)),
+                );
 
                 while ((await this.sqlite3.step(stmt)) === SQLite.SQLITE_ROW) {
                     // Ignore results

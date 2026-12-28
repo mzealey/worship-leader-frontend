@@ -39,6 +39,22 @@ let _can_do_worker = 'Worker' in window;
 type AbcErrorMsg = unknown;
 type AbcErrorReason = unknown;
 
+interface AudioLatencyContext {
+    baseLatency?: number;
+    outputLatency?: number;
+    state?: string;
+    resume?: () => Promise<void>;
+}
+
+interface Audio5Config {
+    gain: number;
+    speed: number;
+    errmsg: (msg: AbcErrorMsg) => void;
+    instr_load: (instr: string, done: (data: Uint8Array) => void, fail: (reason?: AbcErrorReason) => void) => void;
+    onnote: (note_id: number, is_start: boolean) => void;
+    ac?: AudioLatencyContext;
+}
+
 // play-1.js provides the Audio5 global used for sheet music playback. Loading it
 // lazily keeps it off the critical path for pages that don't show sheet music.
 let play_script_promise: Promise<void> | null = null;
@@ -67,6 +83,8 @@ export class ABC {
     private _playback_cursor = 0;
     private _pending_start_index: number | null = null;
     private _active_notes: Record<string, number> = {};
+    private _visual_timeouts = new Set<number>();
+    private _visual_generation = 0;
     private abc_set_note: (note_id: string, is_start: boolean) => void;
     private on_instrument_loading: (loading: boolean) => void;
     private _last_play_pos = 0;
@@ -74,6 +92,7 @@ export class ABC {
     private _audio_setup_done = false;
     private _pending_play = false;
     private _audio_setup_promise: Promise<boolean> | null = null;
+    private _audio_config: Audio5Config | undefined;
     private _abc_play:
         | {
               play: (startIndex: number, endIndex: number, notes: Float32Array[]) => void;
@@ -94,65 +113,125 @@ export class ABC {
             return false;
         }
         this._audio_setup_done = true;
-        this._abc_play = !window.Audio5({}).get_outputs()
-            ? false
-            : window.Audio5({
-                  gain: 0.7,
-                  speed: 1,
-                  errmsg: (msg: AbcErrorMsg) => {
-                      console.log('audio play issue', msg);
-                  },
-                  instr_load: (instr: string, done: (data: Uint8Array) => void, fail: (reason?: AbcErrorReason) => void) => {
-                      // window.fetch is not supported on ie or ios < 10.3. Cordova for android at least doesn't support
-                      // fetch() for file: urls
-                      // TODO: Port to fetch_json
-                      const loadPromise: Promise<ArrayBuffer> =
-                          !window.fetch || window.location.protocol == 'file:'
-                              ? new Promise((res, rej) => {
-                                    const req = new window.XMLHttpRequest();
-                                    req.onload = () => {
-                                        if (req.status < 200 || req.status >= 300) return rej();
-                                        /* To support ie9 etc we should use the below
-                                        let data = req.responseText;
-                                        let buf = new window.ArrayBuffer(data.length);
-                                        let arr = new window.Uint8Array(buf);
-                                        for( let i = 0; i < data.length; i++ )
-                                            arr[i] = data.charCodeAt(i) & 0xff;
-                                        res(arr);
-                                            */
-                                        res(req.response);
-                                    };
-                                    req.open('GET', `sf2/${instr}.sf2`);
-                                    //req.overrideMimeType('text/plain; charset=x-user-defined');   // ie9
-                                    req.responseType = 'arraybuffer';
-                                    req.send();
-                                })
-                              : window.fetch(`sf2/${instr}.sf2`).then((data) => data.arrayBuffer());
+        if (!window.Audio5({}).get_outputs()) {
+            this._abc_play = false;
+            return false;
+        }
+        const config: Audio5Config = {
+            gain: 0.7,
+            speed: 1,
+            errmsg: (msg: AbcErrorMsg) => {
+                console.log('audio play issue', msg);
+            },
+            instr_load: (instr: string, done: (data: Uint8Array) => void, fail: (reason?: AbcErrorReason) => void) => {
+                // window.fetch is not supported on ie or ios < 10.3. Cordova for android at least doesn't support
+                // fetch() for file: urls
+                // TODO: Port to fetch_json
+                const loadPromise: Promise<ArrayBuffer> =
+                    !window.fetch || window.location.protocol == 'file:'
+                        ? new Promise((res, rej) => {
+                              const req = new window.XMLHttpRequest();
+                              req.onload = () => {
+                                  if (req.status < 200 || req.status >= 300) return rej();
+                                  /* To support ie9 etc we should use the below
+                                  let data = req.responseText;
+                                  let buf = new window.ArrayBuffer(data.length);
+                                  let arr = new window.Uint8Array(buf);
+                                  for( let i = 0; i < data.length; i++ )
+                                      arr[i] = data.charCodeAt(i) & 0xff;
+                                  res(arr);
+                                      */
+                                  res(req.response);
+                              };
+                              req.open('GET', `sf2/${instr}.sf2`);
+                              //req.overrideMimeType('text/plain; charset=x-user-defined');   // ie9
+                              req.responseType = 'arraybuffer';
+                              req.send();
+                          })
+                        : window.fetch(`sf2/${instr}.sf2`).then((data) => data.arrayBuffer());
 
-                      this.on_instrument_loading(true);
-                      loadPromise.then((data) => done(new window.Uint8Array(data)), fail).finally(() => this.on_instrument_loading(false));
-                  },
-                  onnote: (note_id: number, is_start: boolean) => {
-                      if (!this._playing) return;
+                this.on_instrument_loading(true);
+                loadPromise.then((data) => done(new window.Uint8Array(data)), fail).finally(() => this.on_instrument_loading(false));
+            },
+            onnote: (note_id: number, is_start: boolean) => {
+                if (!this._playing) return;
 
-                      this._last_play_pos = note_id;
-                      if (is_start) {
-                          const notes = this._current_audio;
-                          for (let i = this._playback_cursor; i < notes.length; i++) {
-                              if (notes[i][0] === note_id) {
-                                  this._playback_cursor = i;
-                                  break;
-                              }
-                          }
-                      }
-                      this.abc_set_note(String(note_id), is_start);
-
-                      const noteKey = String(note_id);
-                      if (is_start) this._active_notes[noteKey] = 1;
-                      else delete this._active_notes[noteKey];
-                  },
-              });
+                this._last_play_pos = note_id;
+                if (is_start) {
+                    const notes = this._current_audio;
+                    for (let i = this._playback_cursor; i < notes.length; i++) {
+                        if (notes[i][0] === note_id) {
+                            this._playback_cursor = i;
+                            break;
+                        }
+                    }
+                }
+                this._queue_note_visual(String(note_id), is_start);
+            },
+        };
+        this._audio_config = config;
+        this._abc_play = window.Audio5(config);
         return !!this._abc_play;
+    }
+
+    private _output_latency_ms(): number {
+        const ac = this._audio_config?.ac;
+        if (!ac) return 0;
+        const base = typeof ac.baseLatency === 'number' && Number.isFinite(ac.baseLatency) ? ac.baseLatency : 0;
+        const output = typeof ac.outputLatency === 'number' && Number.isFinite(ac.outputLatency) ? ac.outputLatency : 0;
+        return Math.min(1, Math.max(0, base + output)) * 1000;
+    }
+
+    private _resume_audio_context(): void {
+        const ac = this._audio_config?.ac;
+        if (ac?.state === 'suspended' && typeof ac.resume === 'function') {
+            void ac.resume().catch(() => {});
+        }
+    }
+
+    private _apply_note_visual(note_id: string, is_start: boolean): void {
+        if (is_start) this._active_notes[note_id] = 1;
+        else delete this._active_notes[note_id];
+        this.abc_set_note(note_id, is_start);
+    }
+
+    private _queue_note_visual(note_id: string, is_start: boolean): void {
+        const delay_ms = this._output_latency_ms();
+        if (delay_ms <= 0) {
+            this._apply_note_visual(note_id, is_start);
+            return;
+        }
+        const generation = this._visual_generation;
+        const timeout = window.setTimeout(() => {
+            this._visual_timeouts.delete(timeout);
+            if (generation !== this._visual_generation) return;
+            this._apply_note_visual(note_id, is_start);
+        }, delay_ms);
+        this._visual_timeouts.add(timeout);
+    }
+
+    private _cancel_pending_visuals(): void {
+        this._visual_generation++;
+        for (const timeout of this._visual_timeouts) window.clearTimeout(timeout);
+        this._visual_timeouts.clear();
+    }
+
+    private _clear_active_notes(): void {
+        this._cancel_pending_visuals();
+        for (const note_id in this._active_notes) this.abc_set_note(note_id, false);
+        this._active_notes = {};
+    }
+
+    private _highlight_position(index: number): void {
+        this._clear_active_notes();
+        for (let i = index; i < this._current_audio.length; i++) {
+            const note = this._current_audio[i];
+            const kind = note[2] as number | undefined;
+            // Skip MIDI control events (-1) at the start of a bar.
+            if (kind !== undefined && kind < 0) continue;
+            this._apply_note_visual(String(note[0]), true);
+            return;
+        }
     }
 
     private _ensure_audio(): Promise<boolean> {
@@ -185,8 +264,8 @@ export class ABC {
         if (play) {
             play_fake_audio();
 
-            // Cancel active any notes from the pause
-            for (const note_id in this._active_notes) this.abc_set_note(note_id, false);
+            // Cancel any notes highlighted from the pause
+            this._clear_active_notes();
 
             // in _current_audio [0] is index, [1] is
             // start time (in seconds) so we can actually seek to a certain
@@ -220,14 +299,20 @@ export class ABC {
             }
 
             this._playback_cursor = start_pos;
+            this._resume_audio_context();
             this._abc_play.play(start_pos, 100000, notes);
-        } else this._abc_play.stop();
+            this._resume_audio_context();
+        } else {
+            this._abc_play.stop();
+            this._cancel_pending_visuals();
+        }
     }
 
     reset_play_position() {
         this._last_play_pos = 0;
         this._playback_cursor = 0;
         this._pending_start_index = null;
+        this._highlight_position(0);
     }
 
     skip_to_previous_bar() {
@@ -251,12 +336,14 @@ export class ABC {
 
         if (this._playing && this._abc_play) {
             this._abc_play.stop();
-            for (const note_id in this._active_notes) this.abc_set_note(note_id, false);
-            this._active_notes = {};
+            this._clear_active_notes();
             this._pending_start_index = null;
+            this._resume_audio_context();
             this._abc_play.play(index, 100000, notes);
+            this._resume_audio_context();
         } else {
             this._pending_start_index = index;
+            this._highlight_position(index);
         }
     }
 
@@ -277,7 +364,10 @@ export class ABC {
     }
 
     set_audio(audio: Float32Array[] = [], bar_starts: number[] = []) {
-        this.reset_play_position();
+        this._clear_active_notes();
+        this._last_play_pos = 0;
+        this._playback_cursor = 0;
+        this._pending_start_index = null;
         this._current_audio = audio;
         this._bar_starts = bar_starts;
         this._build_bar_positions();

@@ -346,7 +346,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
 
     useEffect(() => {
         // Set up a media query watcher that kills sidebar DOM whenever window gets smaller than the breakpoint that it gets hidden
-        sidebar_watcher_ref.current = match_media_watcher('(max-width: 599.95px)', (e) => setAllowSidebar(!e.matches));
+        sidebar_watcher_ref.current = match_media_watcher('(max-width: 899.95px)', (e) => setAllowSidebar(!e.matches));
         scroller_watcher_ref.current = match_media_watcher('(max-width: 599.95px)', (e) => setShowScroller(e.matches));
 
         // Escape is not passed in chrome at least when exiting full screen mode so we need to catch it here

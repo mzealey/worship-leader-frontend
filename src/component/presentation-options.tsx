@@ -164,7 +164,7 @@ export function PresentationOptions() {
                 <input
                     ref={file_input_ref}
                     type="file"
-                    accept="image/*"
+                    accept="image/png,image/jpeg,image/webp,image/gif"
                     className="presentation-background-image-input"
                     aria-label={t`Background image`}
                     onChange={handle_background_image_change}

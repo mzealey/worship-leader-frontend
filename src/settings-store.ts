@@ -147,6 +147,12 @@ interface SettingsStore {
     resetSettings: (keys: readonly (keyof Settings)[]) => void;
 }
 
+// Settings that were live in the legacy persistent-storage app. New React-only
+// settings do not need persistentStorage migrations.
+const LEGACY_BOOLEAN_SETTINGS = ['display-chords', 'display-lyrics', 'show-fingering', 'show-key-in-list', 'sidebyside', 'use-solfege', 'poweron'] as const;
+
+const LEGACY_OBSOLETE_KEYS = ['setting-transitions', 'setting-hide-toolbar-btn', 'setting-show-help', 'setting-show-help-changed'];
+
 // Migration function to migrate from old persistentStorage to new Zustand store
 function migrateFromPersistentStorage(): Settings {
     const migratedSettings: Settings = { ...default_settings };
@@ -157,45 +163,28 @@ function migrateFromPersistentStorage(): Settings {
         return undefined;
     };
 
-    const setMigratedValue = <K extends keyof Settings>(key: K, value: Settings[K]) => {
-        migratedSettings[key] = value;
-    };
-
-    // Migrate each setting from persistentStorage
-    // Remove settings that are obsolete in the React app. Page transitions
-    // were controlled by JQM and have no React equivalent; hide-toolbar-btn
-    // was removed from the settings UI.
     if (typeof persistentStorage.remove === 'function') {
-        persistentStorage.remove('setting-transitions');
-        persistentStorage.remove('setting-hide-toolbar-btn');
+        for (const key of LEGACY_OBSOLETE_KEYS) persistentStorage.remove(key);
     }
 
-    for (const setting of Object.keys(default_settings) as Array<keyof Settings>) {
-        const storageKey = setting === 'observe-copyright' ? setting : `setting-${setting}`;
-        const storedValue = persistentStorage.get(storageKey);
-
-        if (storedValue !== undefined) {
-            const defaultValue = default_settings[setting];
-
-            // Coerce based on the type of the default value
-            if (setting === 'use-h-notation') {
-                const coerced = coerceBoolean(storedValue);
-                if (coerced !== undefined) setMigratedValue(setting, coerced);
-            } else if (typeof defaultValue === 'boolean') {
-                const coerced = coerceBoolean(storedValue);
-                if (coerced !== undefined) setMigratedValue(setting, coerced as Settings[typeof setting]);
-            } else if (setting === 'song-zoom') {
-                setMigratedValue(setting, normalize_song_zoom(storedValue));
-            } else if (setting === 'chord-font-size') {
-                setMigratedValue(setting, normalize_chord_font_size(storedValue));
-            } else {
-                // For string types, trust the stored value (Zustand will validate on load)
-                setMigratedValue(setting, storedValue as Settings[typeof setting]);
-            }
-        }
+    for (const key of LEGACY_BOOLEAN_SETTINGS) {
+        const coerced = coerceBoolean(persistentStorage.get(`setting-${key}`));
+        if (coerced !== undefined) migratedSettings[key] = coerced;
     }
 
-    return normalize_zustand_settings(migratedSettings, SETTINGS_STORE_VERSION);
+    const observe_copyright = coerceBoolean(persistentStorage.get('observe-copyright'));
+    if (observe_copyright !== undefined) migratedSettings['observe-copyright'] = observe_copyright;
+
+    const chord_color = persistentStorage.get('setting-chord-color');
+    if (chord_color !== undefined) migratedSettings['chord-color'] = chord_color;
+
+    const lang = persistentStorage.get('setting-lang');
+    if (lang !== undefined) migratedSettings.lang = lang;
+
+    const song_zoom = persistentStorage.get('setting-song-zoom');
+    if (song_zoom !== undefined) migratedSettings['song-zoom'] = normalize_song_zoom(song_zoom);
+
+    return normalize_zustand_settings(migratedSettings);
 }
 
 // Custom storage adapter to work with persistentStorage
@@ -212,7 +201,8 @@ const zustandStorage = {
 };
 
 const zustandKey = 'settings-storage';
-export const SETTINGS_STORE_VERSION = 12;
+// First live settings schema; earlier versions were pre-production only.
+export const SETTINGS_STORE_VERSION = 1;
 
 export interface SettingsDump {
     state: {
@@ -314,7 +304,7 @@ function normalize_setting_value<K extends keyof Settings>(key: K, value: unknow
     }
 }
 
-function normalize_zustand_settings(persistedSettings: Partial<Settings>, persistedVersion: number): Settings {
+function normalize_zustand_settings(persistedSettings: Partial<Settings>): Settings {
     const migratedSettings: Settings = { ...default_settings };
     const known_keys = new Set<keyof Settings>([...(Object.keys(default_settings) as Array<keyof Settings>), 'show-key-in-list', 'lang']);
     for (const key of known_keys) {
@@ -323,12 +313,6 @@ function normalize_zustand_settings(persistedSettings: Partial<Settings>, persis
         if (normalized !== undefined) {
             (migratedSettings as unknown as Record<string, unknown>)[key] = normalized;
         }
-    }
-
-    // Version 4 briefly defaulted presentation chords to yellow
-    // before the intended light grey default was chosen.
-    if (persistedVersion <= 4 && persistedSettings['presentation-chord-color'] === '#FFFF00') {
-        migratedSettings['presentation-chord-color'] = default_settings['presentation-chord-color'];
     }
 
     return migratedSettings;
@@ -372,12 +356,12 @@ export const useSettingsStore = create<SettingsStore>()(
             storage: createJSONStorage(() => zustandStorage),
             partialize: (state) => ({ settings: state.settings }),
             version: SETTINGS_STORE_VERSION,
-            migrate: (persistedState: unknown, persistedVersion: number) => {
+            migrate: (persistedState: unknown) => {
                 const state = persistedState as { settings?: Partial<Settings> } | null | undefined;
                 const persistedSettings = state?.settings;
                 if (!persistedSettings) return { settings: default_settings };
 
-                return { settings: normalize_zustand_settings(persistedSettings, persistedVersion) };
+                return { settings: normalize_zustand_settings(persistedSettings) };
             },
         },
     ),
@@ -431,17 +415,15 @@ export function parse_settings_dump(raw: unknown): Settings {
     if (!is_object(raw)) throw new Error('Invalid settings in data file');
 
     let raw_settings: unknown = raw;
-    let version = SETTINGS_STORE_VERSION;
 
     if ('state' in raw) {
         const state = raw.state;
         if (!is_object(state) || !is_object(state.settings)) throw new Error('Invalid settings in data file');
         raw_settings = state.settings;
-        if (typeof raw.version === 'number' && Number.isFinite(raw.version)) version = raw.version;
     }
 
     if (!is_object(raw_settings)) throw new Error('Invalid settings in data file');
-    return normalize_zustand_settings(raw_settings as Partial<Settings>, version);
+    return normalize_zustand_settings(raw_settings as Partial<Settings>);
 }
 
 export function apply_settings_dump(settings: Settings): void {

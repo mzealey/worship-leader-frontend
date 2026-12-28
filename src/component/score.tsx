@@ -92,8 +92,12 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         abcRef.current?.skip_to_previous_bar();
     };
 
-    const onTouchStart = () => {
+    const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+    const onTouchStart = (e: React.TouchEvent) => {
         longpressTimerRanRef.current = false;
+        const touch = e.touches?.[0];
+        touchStartRef.current = e.touches?.length === 1 && touch ? { x: touch.clientX, y: touch.clientY } : null;
         if (!longpressTimerRef.current) {
             longpressTimerRef.current = window.setTimeout(() => {
                 longpressTimerRanRef.current = true;
@@ -102,12 +106,25 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
         }
     };
 
+    const onTouchMove = (e: React.TouchEvent) => {
+        const start = touchStartRef.current;
+        const touch = e.touches?.[0];
+        if (!start || e.touches?.length !== 1 || !touch) return;
+        if (Math.abs(touch.clientX - start.x) > 10 || Math.abs(touch.clientY - start.y) > 10) clearLongpressTimer();
+    };
+
     const onTouchEnd = (e: React.TouchEvent) => {
+        touchStartRef.current = null;
         clearLongpressTimer();
         if (longpressTimerRanRef.current) {
             e.preventDefault();
             e.stopPropagation();
         }
+    };
+
+    const onTouchCancel = () => {
+        touchStartRef.current = null;
+        clearLongpressTimer();
     };
 
     const onContextMenu = (e: React.MouseEvent) => {
@@ -291,7 +308,9 @@ export const SheetMusicDisplay = ({ song, abc_file, transpose, is_printing, in_p
                 onClick={onClick}
                 onContextMenu={onContextMenu}
                 onTouchStart={onTouchStart}
+                onTouchMove={onTouchMove}
                 onTouchEnd={onTouchEnd}
+                onTouchCancel={onTouchCancel}
             />
 
             {needsSongxml ? <SongXMLDisplay song={song} no_chords={true} /> : null}

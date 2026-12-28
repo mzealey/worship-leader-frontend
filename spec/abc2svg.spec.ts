@@ -156,6 +156,74 @@ describe('abc2svg playback wrapper', () => {
         abc.toggle_playing(true);
     });
 
+    it('delays visual note highlighting by the audio output latency', () => {
+        vi.useFakeTimers();
+        const audio = mockAudio5();
+        const setNote = vi.fn();
+        const abc = new mod.ABC(setNote, vi.fn());
+        const notes = [
+            [1, 0, 0, 60, 0.5, 1, 0],
+            [2, 1, 0, 62, 0.5, 1, 0],
+        ] as any;
+        abc.set_audio(notes);
+        abc.toggle_playing(true);
+
+        const options = audio.options();
+        options.ac = { baseLatency: 0.05, outputLatency: 0.1 };
+        options.onnote(2, true);
+        expect(setNote).not.toHaveBeenCalled();
+
+        vi.advanceTimersByTime(149);
+        expect(setNote).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(1);
+        expect(setNote).toHaveBeenCalledWith('2', true);
+
+        options.onnote(2, false);
+        vi.advanceTimersByTime(149);
+        expect(setNote).toHaveBeenCalledTimes(1);
+        vi.advanceTimersByTime(1);
+        expect(setNote).toHaveBeenLastCalledWith('2', false);
+    });
+
+    it('updates the highlighted note immediately when seeking while paused', () => {
+        const audio = mockAudio5();
+        const setNote = vi.fn();
+        const abc = new mod.ABC(setNote, vi.fn());
+        const notes = [
+            [10, 0],
+            [11, 0.5],
+            [12, 1],
+            [13, 1.5],
+            [20, 2],
+        ] as any;
+        abc.set_audio(notes, [12, 20]);
+        abc.toggle_playing(true);
+        audio.options().onnote(20, true);
+        abc.toggle_playing(false);
+        setNote.mockClear();
+
+        abc.skip_to_previous_bar();
+        expect(setNote).toHaveBeenCalledWith('12', true);
+
+        setNote.mockClear();
+        abc.reset_play_position();
+        expect(setNote).toHaveBeenCalledWith('10', true);
+    });
+
+    it('skips MIDI control events when highlighting a seek position', () => {
+        const audio = mockAudio5();
+        const setNote = vi.fn();
+        const abc = new mod.ABC(setNote, vi.fn());
+        const notes = [
+            [5, 0, -1, 7, 100, 1, 0],
+            [10, 0, 0, 60, 0.5, 1, 0],
+        ] as any;
+        abc.set_audio(notes, []);
+        abc.reset_play_position();
+        expect(setNote).toHaveBeenCalledWith('10', true);
+        expect(audio.play).not.toHaveBeenCalled();
+    });
+
     it('skips back to the previous bar start', () => {
         const audio = mockAudio5();
         const abc = new mod.ABC();
