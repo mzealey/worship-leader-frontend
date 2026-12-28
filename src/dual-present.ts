@@ -1,13 +1,13 @@
-import { DEBUG } from './globals';
-
-// For debugging
-const DEBUG_SINGLE_SCREEN = DEBUG && 0; // run presentation in popup window
-
 // TODO: Add Comlink to make this a lot simpler?
 import { create } from 'zustand';
 import { eventSocket } from './event-socket';
 import { Subject } from './observable';
 import { is_chrome_extension, is_cordova } from './util';
+
+// In local development keep the cast picker available even when no cast device
+// is detected, so the external debug window can still be chosen. Real cast
+// devices continue to use the standard Presentation API.
+export const DEBUG_PRESENTATION = import.meta.env.DEV && import.meta.env.MODE !== 'test';
 
 const send_available_event = eventSocket.add_queue('cast-available', 5, 7 * 24 * 60 * 60);
 const send_active_event = eventSocket.add_queue('cast-active', 10, 7 * 24 * 60 * 60);
@@ -162,8 +162,12 @@ export abstract class PresentationCommon {
     close() {
         let had_connection = false;
         if (this._connection) {
-            this._close();
             had_connection = true;
+            try {
+                this._close();
+            } catch {
+                // The connection may already have been closed by the receiver.
+            }
         }
         if (this.external_window) {
             const popup = this.external_window;
@@ -201,6 +205,8 @@ export abstract class PresentationCommon {
 
 class PresentationW3C extends PresentationCommon {
     request: PresentationRequest;
+    private attached_connections = new WeakSet<object>();
+    private state_poll: number | undefined;
 
     constructor(request: PresentationRequest) {
         super();
@@ -221,26 +227,108 @@ class PresentationW3C extends PresentationCommon {
         );
 
         this.request.addEventListener('connectionavailable', (event) => {
-            this._connection = event.connection as PresentationSession;
-            this._connection!.addEventListener('connect', () => this.handle_connect());
-            this._connection!.addEventListener('close', () => this.handle_close());
-            this._connection!.addEventListener('terminate', () => this.handle_close());
-            this._connection!.addEventListener('message', ((evt: MessageEvent) => this.handle_message(evt.data as string)) as EventListener);
+            this.attach_connection(event.connection as PresentationSession);
         });
     }
 
+    private attach_connection(connection: PresentationSession) {
+        if (!connection) return;
+        this._connection = connection;
+
+        if (!this.attached_connections.has(connection)) {
+            this.attached_connections.add(connection);
+            const is_current = () => this._connection === connection;
+            connection.addEventListener('connect', () => {
+                if (is_current()) this.handle_connect();
+            });
+            connection.addEventListener('close', () => {
+                if (is_current()) this.handle_close();
+            });
+            connection.addEventListener('terminate', () => {
+                if (is_current()) this.handle_close();
+            });
+            connection.addEventListener('message', ((evt: MessageEvent) => {
+                if (is_current()) this.handle_message(evt.data as string);
+            }) as EventListener);
+        }
+
+        if (connection.state === 'connected') {
+            if (!this.cast_active) this.handle_connect();
+        } else if (connection.state === 'closed' || connection.state === 'terminated') {
+            this.handle_close();
+            return;
+        }
+
+        this.ensure_state_poll();
+    }
+
+    private ensure_state_poll() {
+        if (this.state_poll !== undefined) return;
+        this.state_poll = window.setInterval(() => this.check_connection_state(), 500);
+    }
+
+    private check_connection_state() {
+        const connection = this._connection as PresentationSession | null;
+        if (!connection || !('state' in connection)) return;
+
+        if (connection.state === 'connected') {
+            if (!this.cast_active) this.handle_connect();
+        } else if (connection.state === 'closed' || connection.state === 'terminated' || connection.state === 'disconnected') {
+            if (this._connection === connection) this.handle_close();
+        }
+    }
+
+    override handle_close() {
+        if (this.state_poll !== undefined) {
+            window.clearInterval(this.state_poll);
+            this.state_poll = undefined;
+        }
+        super.handle_close();
+    }
+
     _close() {
-        (this._connection as PresentationSession).terminate();
+        const connection = this._connection as PresentationSession;
+        try {
+            connection.terminate();
+        } catch {
+            try {
+                connection.close();
+            } catch {
+                // Already closed
+            }
+        }
     }
 
     _send_msg(str: string) {
-        (this._connection as PresentationSession).send(str);
+        const connection = this._connection as PresentationSession;
+        try {
+            connection.send(str);
+        } catch {
+            if (this._connection === connection) this.handle_close();
+        }
     }
 
     enter_cast_mode() {
         this.request.start().then(
-            (connection: Connection) => console.log('connected to', connection),
-            () => {}, // ignore errs
+            (connection: Connection) => {
+                if (connection && typeof connection === 'object' && 'addEventListener' in connection) {
+                    this.attach_connection(connection as PresentationSession);
+                } else {
+                    console.log('connected to', connection);
+                }
+            },
+            () => {
+                // User cancelled the picker or the connection was rejected. Clear
+                // any pending connection so the next cast request starts cleanly.
+                if (this._connection) {
+                    try {
+                        this._close();
+                    } catch {
+                        // Ignore a failed cleanup of the pending connection.
+                    }
+                }
+                this.handle_close();
+            },
         );
     }
 }
@@ -260,15 +348,32 @@ class PresentationCordova extends PresentationCommon {
         (this._connection as PresentationSession).postMessage(str);
     }
 
-    enter_cast_mode() {
-        const c = (this._connection = (
-            navigator as unknown as { presentation: { requestSession: (url: string) => PresentationSession } }
-        ).presentation.requestSession('presentor.html') as PresentationSession);
-        c.onmessage = (msg: string) => this.handle_message(msg);
-        c.onstatechange = () => {
-            if (c.state == 'connected') this.handle_connect();
-            else if (c.state == 'disconnected') this.handle_close();
+    private attach_session(c: PresentationSession) {
+        this._connection = c;
+        c.onmessage = (msg: string) => {
+            if (this._connection === c) this.handle_message(msg);
         };
+        c.onstatechange = () => {
+            if (this._connection !== c) return;
+            if (c.state == 'connected') this.handle_connect();
+            else if (c.state == 'disconnected' || c.state == 'closed' || c.state == 'terminated') this.handle_close();
+        };
+        if (c.state == 'connected') this.handle_connect();
+        else if (c.state == 'disconnected' || c.state == 'closed' || c.state == 'terminated') this.handle_close();
+    }
+
+    enter_cast_mode() {
+        const result = (
+            navigator as unknown as { presentation: { requestSession: (url: string) => PresentationSession | Promise<PresentationSession> } }
+        ).presentation.requestSession('presentor.html');
+        if (result && typeof (result as Promise<PresentationSession>).then === 'function') {
+            (result as Promise<PresentationSession>).then(
+                (session) => this.attach_session(session),
+                () => this.handle_close(),
+            );
+        } else {
+            this.attach_session(result as PresentationSession);
+        }
     }
 }
 
@@ -318,7 +423,7 @@ export function get_presentation(): Promise<PresentationCommon> {
 }
 
 async function init_casting(): Promise<PresentationCommon> {
-    if (!DEBUG_SINGLE_SCREEN && window.PresentationRequest) {
+    if (window.PresentationRequest) {
         let request;
         try {
             // Chrome extension seems to need full path. The extension captures

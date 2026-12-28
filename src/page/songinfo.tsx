@@ -587,7 +587,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
                 {show_scroller ? <MobileScroller update_refs={(fn) => (update_item_refs_ref.current = fn ?? undefined)} /> : null}
 
                 {add_to_set && song ? <DialogAddToSet transpose={transposePayload} song_id={song.id} onClose={() => setAddToSet(false)} /> : null}
-                {show_present ? <DialogPresent enter_single_presentor_mode={enter_single_presentor_mode} /> : null}
+                {show_present ? <DialogPresent enter_single_presentor_mode={enter_single_presentor_mode} onClose={() => setShowPresent(false)} /> : null}
                 {show_presentation_options ? (
                     <AppDialog
                         id="presentation-options-dialog"

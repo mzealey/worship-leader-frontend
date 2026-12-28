@@ -330,10 +330,13 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
                 </button>
             </div>
         ),
-        DialogPresent: ({ enter_single_presentor_mode }: any) => (
+        DialogPresent: ({ enter_single_presentor_mode, onClose }: any) => (
             <div data-testid="present-dialog">
                 <button data-testid="dialog-enter-present" onClick={enter_single_presentor_mode}>
                     enter from dialog
+                </button>
+                <button data-testid="dialog-close" onClick={onClose}>
+                    close dialog
                 </button>
             </div>
         ),
@@ -744,6 +747,10 @@ describe('PageSongInfo extended', () => {
         expect(statusbarMock).toHaveBeenCalledWith('show');
         expect(screen.getByTestId('songs-display')).toHaveAttribute('data-in-presentation', '0');
 
+        fireEvent.click(screen.getByTestId('present-dialog-btn'));
+        expect(screen.getByTestId('present-dialog')).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('dialog-close'));
+        expect(screen.queryByTestId('present-dialog')).toBeNull();
         fireEvent.click(screen.getByTestId('present-dialog-btn'));
         expect(screen.getByTestId('present-dialog')).toBeInTheDocument();
         fireEvent.click(screen.getByTestId('dialog-enter-present'));

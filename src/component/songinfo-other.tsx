@@ -28,7 +28,7 @@ import { SongXMLDisplay } from '../component/songxml';
 import { Theme } from '../component/theme';
 import { DB, on_db_change } from '../db';
 import type { PresentationCommon } from '../dual-present';
-import { get_presentation, useCast } from '../dual-present';
+import { DEBUG_PRESENTATION, get_presentation, useCast } from '../dual-present';
 import { lang_name } from '../i18n';
 import { song_slide_title } from '../i18n/messages';
 import { presentation_css_vars } from '../presentation-style';
@@ -47,9 +47,9 @@ import { ChordSheet } from './chord-sheet';
 import * as Icon from './icons';
 import { Link } from './router-link';
 
-export const DialogPresent = ({ enter_single_presentor_mode }: { enter_single_presentor_mode: () => void }) => {
+export const DialogPresent = ({ enter_single_presentor_mode, onClose }: { enter_single_presentor_mode: () => void; onClose?: () => void }) => {
     const [presentation, setPresentation] = useState<PresentationCommon | undefined>(undefined);
-    const { closed, handleClose } = useDialog();
+    const { closed, handleClose } = useDialog(onClose);
 
     useEffect(() => {
         get_presentation().then((presentation) => setPresentation(presentation));
@@ -153,7 +153,7 @@ export const SongPresentBtn = ({
 
     const toggle_cast = useCallback(() => {
         if (presentation && presentation.is_casting()) presentation.exit_cast_mode();
-        else if (cast_available) show_dialog();
+        else if (cast_available || DEBUG_PRESENTATION) show_dialog();
         else enter_single_presentor_mode();
     }, [presentation, cast_available, show_dialog, enter_single_presentor_mode]);
 
@@ -168,8 +168,8 @@ export const SongPresentBtn = ({
             onClick={toggle_cast}
             icon={cast_active ? Icon.ExitPresent : Icon.Present}
             variant={cast_active ? 'contained' : 'text'}
-            color={cast_active ? 'secondary' : undefined}
-            iconColor={cast_available && !cast_active ? 'primary' : 'inherit'}
+            color={cast_active ? 'primary' : undefined}
+            iconColor={cast_active ? 'inherit' : cast_available ? 'primary' : 'inherit'}
             data-help-target={data_help_target}
         >
             {t`Present`}
@@ -384,6 +384,7 @@ export const SongsDisplay = ({
     const [presentation_show_part_title] = useSetting('presentation-show-part-title');
     const [presentation_text_color] = useSetting('presentation-text-color');
     const [presentation_text_shadow] = useSetting('presentation-text-shadow');
+    const [presentation_font_size] = useSetting('presentation-font-size');
     const [display_chords] = useSetting('display-chords');
     const [show_chord_sheet] = useSetting('show-chord-sheet');
     const [chord_color] = useSetting('chord-color');
@@ -569,6 +570,7 @@ export const SongsDisplay = ({
               background_image_brightness: presentation_background_image_brightness,
               background_image_blur: presentation_background_image_blur,
               text_shadow: presentation_text_shadow,
+              font_size: presentation_font_size,
           }) as CSSProperties)
         : undefined;
 
@@ -686,6 +688,7 @@ export const SongsDisplay = ({
                                 className={clsx(
                                     'presentation-area',
                                     in_presentation && 'presentation-screen',
+                                    in_presentation && is_vertical && 'presentation-vertical',
                                     in_presentation && `presentation-position-${presentation_position}`,
                                 )}
                                 style={presentation_area_style}

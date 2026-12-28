@@ -31,6 +31,8 @@ let presentationBackgroundType: 'color' | 'image' = 'color';
 let presentationBackgroundImageBrightness = 0;
 let presentationBackgroundImageBlur = 0;
 let presentationTextColor = '#FFFFFF';
+let presentationFontSize = 100;
+let debugPresentation = false;
 let displayChords = false;
 let autoScrollSpeed = 10;
 let showChordSheet = false;
@@ -98,6 +100,8 @@ async function loadOther() {
     presentationBackgroundImageBrightness = 0;
     presentationBackgroundImageBlur = 0;
     presentationTextColor = '#FFFFFF';
+    presentationFontSize = 100;
+    debugPresentation = false;
     displayChords = false;
     autoScrollSpeed = 10;
     showChordSheet = false;
@@ -140,6 +144,7 @@ async function loadOther() {
             if (key === 'presentation-background-image-brightness') return [presentationBackgroundImageBrightness, vi.fn()];
             if (key === 'presentation-background-image-blur') return [presentationBackgroundImageBlur, vi.fn()];
             if (key === 'presentation-text-color') return [presentationTextColor, vi.fn()];
+            if (key === 'presentation-font-size') return [presentationFontSize, vi.fn()];
             if (key === 'display-chords') return [displayChords, vi.fn()];
             if (key === 'show-chord-sheet') return [showChordSheet, vi.fn()];
             if (key === 'chord-color') return [chordColor, vi.fn()];
@@ -235,8 +240,15 @@ async function loadOther() {
                 </button>
             </div>
         ),
-        ImageButton: ({ children, onClick, icon: IconComponent, ...rest }: any) => (
-            <button data-testid="image-button" onClick={onClick} {...rest}>
+        ImageButton: ({ children, onClick, icon: IconComponent, iconColor, className, variant, color, ...rest }: any) => (
+            <button
+                data-testid="image-button"
+                onClick={onClick}
+                className={[className, iconColor && `icon-color-${iconColor}`].filter(Boolean).join(' ')}
+                data-variant={variant}
+                data-color={color}
+                {...rest}
+            >
                 {IconComponent ? <IconComponent /> : null}
                 {children}
             </button>
@@ -315,6 +327,9 @@ async function loadOther() {
     vi.doMock('../../src/dual-present', () => ({
         get_presentation: () => getPresentationImpl(),
         useCast: (selector: (state: any) => any) => selector(castState),
+        get DEBUG_PRESENTATION() {
+            return debugPresentation;
+        },
     }));
     vi.doMock('../../src/component/router-link', () => ({
         Link: ({ to, children, ...props }: any) => (
@@ -399,6 +414,37 @@ describe('songinfo-other extended', () => {
             expect(enter).not.toHaveBeenCalled();
         });
 
+        it('highlights the present icon when a second screen is available', () => {
+            castState = { supported: true, available: true, active: false };
+            renderWithProviders(<SongPresentBtn show_dialog={vi.fn()} enter_single_presentor_mode={vi.fn()} />);
+            expect(screen.getByTestId('image-button')).toHaveClass('icon-color-primary');
+        });
+
+        it('uses primary styling instead of the yellow secondary colour while casting', async () => {
+            castState = { supported: true, available: true, active: true };
+            getPresentationImpl = async () => ({
+                is_casting: () => true,
+                exit_cast_mode: exitCastModeMock,
+                enter_cast_mode: enterCastModeMock,
+                send_msg: vi.fn(),
+                subject: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
+            });
+            renderWithProviders(<SongPresentBtn show_dialog={vi.fn()} enter_single_presentor_mode={vi.fn()} />);
+            await waitFor(() => expect(screen.getByTestId('icon-exit-present')).toBeInTheDocument());
+            const button = screen.getByTestId('image-button');
+            expect(button).toHaveAttribute('data-variant', 'contained');
+            expect(button).toHaveAttribute('data-color', 'primary');
+        });
+
+        it('opens the device chooser in local dev even without a cast screen', () => {
+            debugPresentation = true;
+            castState = { supported: true, available: false, active: false };
+            const showDialog = vi.fn();
+            renderWithProviders(<SongPresentBtn show_dialog={showDialog} enter_single_presentor_mode={vi.fn()} />);
+            fireEvent.click(screen.getByTestId('image-button'));
+            expect(showDialog).toHaveBeenCalledTimes(1);
+        });
+
         it('enters single presentation when the presentation promise is still pending', () => {
             getPresentationImpl = () => new Promise(() => {});
             const enter = vi.fn();
@@ -448,6 +494,13 @@ describe('songinfo-other extended', () => {
             const external = await screen.findByText('External window');
             fireEvent.click(external);
             expect(enterExternalWindowModeMock).toHaveBeenCalledTimes(1);
+        });
+
+        it('notifies the parent when closed so it can be reopened', () => {
+            const onClose = vi.fn();
+            renderWithProviders(<DialogPresent enter_single_presentor_mode={vi.fn()} onClose={onClose} />);
+            fireEvent.click(screen.getByText('Cancel'));
+            expect(onClose).toHaveBeenCalledTimes(1);
         });
     });
 
@@ -731,6 +784,17 @@ describe('songinfo-other extended', () => {
 
             renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
             expect((document.querySelector('.presentation-area') as HTMLElement).style.getPropertyValue('--presentation-background-color')).toBe('');
+        });
+
+        it('applies the presentation font size in single screen presentation only', () => {
+            presentationFontSize = 150;
+            const presentation = renderWithProviders(<SongsDisplay song={mockSong} in_presentation update_item_refs={vi.fn()} />);
+            const area = presentation.container.querySelector('.presentation-area') as HTMLElement;
+            expect(area.style.getPropertyValue('--presentation-font-scale')).toBe('1.5');
+            presentation.unmount();
+
+            renderWithProviders(<SongsDisplay song={mockSong} update_item_refs={vi.fn()} />);
+            expect((document.querySelector('.presentation-area') as HTMLElement).style.getPropertyValue('--presentation-font-scale')).toBe('');
         });
 
         it('applies a background image in single screen presentation only when image type is selected', () => {

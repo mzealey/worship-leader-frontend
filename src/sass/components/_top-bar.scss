@@ -119,6 +119,22 @@
                     font-size: 20px;
                 }
 
+                &.icon-color-primary .icon {
+                    color: var(--mui-palette-primary-main);
+                }
+
+                &.icon-color-secondary .icon {
+                    color: var(--mui-palette-secondary-main);
+                }
+
+                &.icon-color-error .icon {
+                    color: var(--mui-palette-error-main);
+                }
+
+                &.icon-color-inherit .icon {
+                    color: currentColor;
+                }
+
                 &:hover {
                     background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.08);
                     color: var(--mui-palette-text-primary);

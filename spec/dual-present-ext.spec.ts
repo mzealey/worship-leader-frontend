@@ -316,6 +316,93 @@ describe('dual-present extended', () => {
             expect(presentation.is_casting()).toBe(false);
         });
 
+        it('clears a pending connection when the cast request is rejected and allows retrying', async () => {
+            const { request, requestListeners } = setupRequest();
+            const mod = await loadModule();
+            const presentation = await mod.get_presentation();
+            await flushMicrotasks();
+
+            const pending = new FakeSession();
+            pending.state = 'connecting';
+            request.start.mockImplementationOnce(() => {
+                requestListeners.connectionavailable({ connection: pending });
+                return Promise.reject(new Error('cancelled'));
+            });
+
+            presentation.enter_cast_mode();
+            await flushMicrotasks();
+            expect(presentation.is_casting()).toBe(false);
+            expect(presentation.cast_active).toBe(false);
+            expect(mod.useCast.getState().active).toBe(false);
+
+            request.start.mockResolvedValueOnce(pending);
+            presentation.enter_cast_mode();
+            await flushMicrotasks();
+            expect(presentation.is_casting()).toBe(true);
+            presentation.close();
+            expect(presentation.is_casting()).toBe(false);
+        });
+
+        it('detects a closed connection through state polling when no close event fires', async () => {
+            vi.useFakeTimers();
+            const { requestListeners } = setupRequest();
+            const mod = await loadModule();
+            const presentation = await mod.get_presentation();
+            await flushMicrotasks();
+
+            const session = new FakeSession();
+            requestListeners.connectionavailable({ connection: session });
+            expect(presentation.cast_active).toBe(true);
+
+            session.state = 'closed';
+            vi.advanceTimersByTime(500);
+            expect(presentation.is_casting()).toBe(false);
+            expect(presentation.cast_active).toBe(false);
+            expect(mod.useCast.getState().active).toBe(false);
+        });
+
+        it('ignores close events from an old connection after a new connection starts', async () => {
+            const { requestListeners } = setupRequest();
+            const mod = await loadModule();
+            const presentation = await mod.get_presentation();
+            await flushMicrotasks();
+
+            const first = new FakeSession();
+            const second = new FakeSession();
+            requestListeners.connectionavailable({ connection: first });
+            requestListeners.connectionavailable({ connection: second });
+            expect(presentation.cast_active).toBe(true);
+
+            first.dispatchEvent(new Event('close'));
+            expect(presentation.is_casting()).toBe(true);
+            expect(presentation.cast_active).toBe(true);
+
+            second.dispatchEvent(new Event('close'));
+            expect(presentation.is_casting()).toBe(false);
+            expect(presentation.cast_active).toBe(false);
+        });
+
+        it('recovers when terminating an already closed connection throws', async () => {
+            const { requestListeners } = setupRequest();
+            const mod = await loadModule();
+            const presentation = await mod.get_presentation();
+            await flushMicrotasks();
+
+            const session = new FakeSession();
+            session.terminate.mockImplementation(() => {
+                throw new Error('closed');
+            });
+            requestListeners.connectionavailable({ connection: session });
+            expect(presentation.is_casting()).toBe(true);
+
+            presentation.close();
+            expect(session.terminate).toHaveBeenCalled();
+            expect(session.close).toHaveBeenCalled();
+            expect(presentation.is_casting()).toBe(false);
+            expect(presentation.cast_active).toBe(false);
+            expect(mod.useCast.getState().active).toBe(false);
+        });
+
         it('assumes availability when getAvailability rejects', async () => {
             setupRequest(Promise.reject(new Error('not supported')));
             const mod = await loadModule();

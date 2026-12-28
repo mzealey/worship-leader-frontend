@@ -150,6 +150,7 @@ function setupStandardMocks() {
             subject: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })) },
         }),
         useCast: vi.fn((selector) => selector({ supported: false, available: false, active: false })),
+        DEBUG_PRESENTATION: false,
     }));
     vi.doMock('../../src/component/router-link', () => ({
         Link: ({ to, children, ...props }: any) => (
