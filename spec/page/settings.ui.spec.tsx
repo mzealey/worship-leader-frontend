@@ -717,6 +717,11 @@ describe('PageSettings', () => {
         expect(screen.getByText('Update Songs')).toBeInTheDocument();
     });
 
+    it('renders the Display lyrics help target in Worship mode settings', () => {
+        renderWithRouter(<PageSettings />);
+        expect(document.querySelector('[data-help-target="setting-display-lyrics"]')).toBeInTheDocument();
+    });
+
     it('shows the same Display Lyrics row in Player mode as in View options', () => {
         settingsMock.settingValues['app-mode'] = 'player';
         const { unmount } = renderWithRouter(<PageSettings />);

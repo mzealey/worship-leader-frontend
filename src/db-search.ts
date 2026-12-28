@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { getAppMode } from './app-mode';
 import { normalize_songkey } from './chord-notation-util';
-import type { CommonDB, DBBaseFilters, DBFilters } from './db/common';
+import { sanitize_order_by, type CommonDB, type DBBaseFilters, type DBFilters } from './db/common';
 import { eventSocket } from './event-socket';
 import { Subject } from './observable';
 import { persistentStorage } from './persistent-storage.es5';
@@ -154,13 +154,35 @@ export function get_filters(): DBFilters {
         if (state.filters.album_id) filters.album_id = state.filters.album_id;
     }
 
-    // Handle passing key=val into the search function
-    filters.search = filters.search.replace(/\b([^= ]+)=([^ ]+)/g, (_match, key: string, value: string) => {
-        // TODO: Should we do type checking here?
+    const SEARCH_FILTER_KEYS: Record<string, string> = {
+        songkey: 'songkey',
+        key: 'songkey',
+        lang: 'lang',
+        album_id: 'album_id',
+        source_id: 'source_id',
+        has_mp3: 'has_mp3',
+        has_quality_mp3s: 'has_quality_mp3s',
+        has_chord: 'has_chord',
+        has_sheet: 'has_sheet',
+        is_original: 'is_original',
+        favourite: 'favourite',
+    };
+    const BOOLEAN_FILTER_KEYS = new Set(['has_mp3', 'has_quality_mp3s', 'has_chord', 'has_sheet', 'is_original', 'favourite']);
+
+    // Handle passing key=val into the search function. Only known filter keys
+    // are accepted so arbitrary input cannot become a SQL column/filter or
+    // override the sort order.
+    filters.search = filters.search.replace(/\b([^= ]+)=([^ ]+)/g, (match, raw_key: string, value: string) => {
+        const key = SEARCH_FILTER_KEYS[raw_key.toLowerCase()];
+        if (!key) return match;
+        if (BOOLEAN_FILTER_KEYS.has(key) && value !== '0' && value !== '1') return match;
+        if (key === 'lang' && !/^[A-Za-z0-9_-]+(?:,[A-Za-z0-9_-]+)*$/.test(value)) return match;
+        if ((key === 'album_id' || key === 'source_id') && !/^\d+(?:,\d+)*$/.test(value)) return match;
         (filters as any)[key] = value;
         return '';
     });
     filters.search = filters.search.replace(/^\s+|\s+$/g, '');
+    filters.order_by = sanitize_order_by(filters.order_by);
     if (filters.songkey) filters.songkey = normalize_songkey(filters.songkey);
 
     if (!is_player) {
@@ -375,7 +397,10 @@ export class DBSearch {
                 if (meta && !this.filters.has_quality_mp3s) song_list.unshift(...meta);
 
                 // This only happens if we scrolled far too far - drop these results
-                if (requested_items.start > 0 && !songs.data.length) return songs;
+                if (requested_items.start > 0 && !songs.data.length) {
+                    if (this._is_active()) this.state.next({ state: 'resolved', infinite_scroll });
+                    return songs;
+                }
 
                 if (this._is_active()) {
                     // If update_total is false the _run_search fn may still choose
@@ -436,7 +461,12 @@ export class DBSearch {
 
                 // Main query took rather a long time - debounce the pager update to avoid blocking any future searches
                 if (!this.db._instant_total_query && time_taken! > 100) {
-                    this._pager_timeout = setTimeout(make_pager_query, 1500);
+                    this._pager_timeout = setTimeout(() => {
+                        void make_pager_query().catch((err) => {
+                            if (this._is_active()) this.state.next({ state: 'resolved', infinite_scroll });
+                            console.error('Delayed pager query failed', err);
+                        });
+                    }, 1500);
                     return songs;
                 }
 
@@ -444,7 +474,15 @@ export class DBSearch {
             });
         }
 
-        promise.finally(() => {
+        promise = promise.then(
+            (result) => result,
+            (err) => {
+                if (this._is_active()) this.state.next({ state: 'resolved', infinite_scroll });
+                throw err;
+            },
+        );
+
+        const send_feedback = () => {
             const feedback: any = { ...this.filters };
             if (requested_items.start > 0) feedback.p = requested_items.start;
 
@@ -452,7 +490,6 @@ export class DBSearch {
             if (time_taken !== undefined) feedback.t = time_taken;
             if (pager_time_taken !== undefined) feedback.pt = pager_time_taken;
 
-            // Note: finally() doesn't receive the result, so we can't check ret here
             // strip defaults out to reduce bandwidth requirements for
             // tracking. Note we can only do first level as extend does not
             // deep-copy.
@@ -460,7 +497,8 @@ export class DBSearch {
             if (!Object.keys(feedback.advanced_tags).length) delete feedback.advanced_tags;
             if (feedback.order_by == 'default') delete feedback.order_by;
             send_search_event(feedback);
-        });
+        };
+        promise.then(send_feedback, send_feedback);
         return promise;
     }
 

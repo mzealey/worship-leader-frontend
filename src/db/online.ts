@@ -164,12 +164,17 @@ export class OnlineDB extends CommonDB<BaseQuery> {
             const cur_obj = persistentStorage.getObj<{ albums?: Album[] }>('albumdb');
             const lastTs = persistentStorage.getObj<number>('albumdb-ts', 0);
             if (!cur_obj || lastTs + 7 * 24 * 60 * 60 * 1000 < Date.now()) {
-                this._albums_promise = fetch_json(`${DB_PATH}.dbmeta.json`, { cache: 'no-store' });
-
-                this._albums_promise.then((albumdb) => {
-                    persistentStorage.setObj('albumdb', albumdb);
-                    persistentStorage.setObj('albumdb-ts', Date.now());
-                });
+                const promise = fetch_json<{ albums?: Album[] }>(`${DB_PATH}.dbmeta.json`, { cache: 'no-store' });
+                this._albums_promise = promise;
+                promise.then(
+                    (albumdb) => {
+                        persistentStorage.setObj('albumdb', albumdb);
+                        persistentStorage.setObj('albumdb-ts', Date.now());
+                    },
+                    () => {
+                        if (this._albums_promise === promise) this._albums_promise = undefined;
+                    },
+                );
             } else {
                 this._albums_promise = Promise.resolve(cur_obj);
             }
@@ -185,12 +190,17 @@ export class OnlineDB extends CommonDB<BaseQuery> {
             const cur_obj = persistentStorage.getObj<{ song_source_info: SongSource[] }>('sourcedb');
             const lastTs = persistentStorage.getObj<number>('sourcedb-ts', 0);
             if (!cur_obj || lastTs + 7 * 24 * 60 * 60 * 1000 < Date.now()) {
-                this._sources_promise = fetch_json(`${DB_PATH}.sources.json`, { cache: 'no-store' });
-
-                this._sources_promise.then((sourcedb) => {
-                    persistentStorage.setObj('sourcedb', sourcedb);
-                    persistentStorage.setObj('sourcedb-ts', Date.now());
-                });
+                const promise = fetch_json<{ song_source_info: SongSource[] }>(`${DB_PATH}.sources.json`, { cache: 'no-store' });
+                this._sources_promise = promise;
+                promise.then(
+                    (sourcedb) => {
+                        persistentStorage.setObj('sourcedb', sourcedb);
+                        persistentStorage.setObj('sourcedb-ts', Date.now());
+                    },
+                    () => {
+                        if (this._sources_promise === promise) this._sources_promise = undefined;
+                    },
+                );
             } else {
                 this._sources_promise = Promise.resolve(cur_obj);
             }
@@ -198,6 +208,6 @@ export class OnlineDB extends CommonDB<BaseQuery> {
 
         const sourcedb = await this._sources_promise;
         if (!sourcedb) return [];
-        return sourcedb.song_source_info.filter((source) => source.abbreviation);
+        return (sourcedb.song_source_info ?? []).filter((source) => source.abbreviation);
     }
 }

@@ -637,6 +637,10 @@ msgstr "Posouvá píseň po obrazovce rychlostí, kterou zvolíte, a zastaví se
 msgid "under the ... menu"
 msgstr "v nabídce ..."
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "Kopírovat odkaz"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "Zobrazit druhý překlad vedle hlavní písně ve dvou stejně širokých sloupcích. Druhý sloupec obsahuje pouze text bez akordů a prstokladů. Vyberte jiný překlad z rozevíracího seznamu nebo přepněte písně."
@@ -1710,10 +1714,6 @@ msgstr "Vybrat album"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Smazat sestavu?"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "mobilní spodní lišta"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

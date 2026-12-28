@@ -95,7 +95,7 @@ describe('db search', () => {
             order_by: 'title',
             lang: 'en',
             search: 'grace',
-            key: 'C',
+            songkey: 'C',
             has_chord: '1',
             advanced_tags: { 1: 1, 2: 0 },
             source_id: '5,6',
@@ -103,6 +103,37 @@ describe('db search', () => {
 
         mod.useSearchStore.setState({ filters: { order_by: 'default', lang: 'all', search: '' }, tags: {}, sources: {} });
         expect(mod.get_filters()).toEqual({ order_by: 'default', search: '', advanced_tags: {} });
+    });
+
+    it('ignores unknown key=value terms and unsafe sort/filter values', () => {
+        mod.useSearchStore.setState({
+            filters: {
+                order_by: 'default',
+                lang: 'all',
+                search: 'foo=bar order_by=title;DROP/**/TABLE/**/songs;-- has_chord=2 grace',
+            },
+            tags: {},
+            sources: {},
+        });
+        const filters = mod.get_filters();
+        expect(filters.order_by).toBe('default');
+        expect(filters).not.toHaveProperty('foo');
+        expect(filters).not.toHaveProperty('has_chord');
+        expect(filters.search).toContain('foo=bar');
+        expect(filters.search).toContain('grace');
+
+        mod.useSearchStore.setState({ filters: { order_by: 'title;DROP TABLE songs', lang: 'all', search: 'grace' } });
+        expect(mod.get_filters().order_by).toBe('default');
+    });
+
+    it('does not allow key=value terms to change non-whitelisted fields', () => {
+        mod.useSearchStore.setState({
+            filters: { order_by: 'default', lang: 'all', search: 'source_id=5,6 lang=en has_sheet=1' },
+            tags: {},
+            sources: { 9: 1 },
+        });
+        const filters = mod.get_filters();
+        expect(filters).toMatchObject({ source_id: '9', lang: 'en', has_sheet: '1', search: '' });
     });
 
     it('normalises H notation and lower-case songkey filters', () => {
@@ -308,7 +339,7 @@ describe('db search', () => {
             order_by: 'default',
             advanced_tags: {},
             has_quality_mp3s: 1,
-            key: 'C',
+            songkey: 'C',
         });
     });
 

@@ -63,12 +63,12 @@ export class OfflineWebSQLDB extends OfflineSQLiteDB {
     // Some older versions of chrome had fts support but it was rubbish; needs
     // the custom cordova sqlite plugin
     //
-    // For the moment we disable FTS because FTS5 is broken per
-    // https://sqlite.org/forum/info/dde862dbb3339564 - we shouldn't have been
-    // using DELETE so the FTS table is corrupted. TODO: Fix FTS5
-    // implementation so that it handles all the 'Error: database disk image is
-    // malformed' issues more nicely per https://www.sqlite.org/fts5.html
-    // delete functionality
+    // FTS stays disabled until it is revalidated. Re-enabling is tracked in
+    // https://github.com/mzealey/worship-leader-frontend/issues/7 and requires
+    // import/search speed measurements plus tests covering FTS maintenance,
+    // deletes and the old 'database disk image is malformed' corruption seen
+    // with FTS5 (see https://sqlite.org/forum/info/dde862dbb3339564 and
+    // https://www.sqlite.org/fts5.html).
     _should_try_fts(): boolean {
         return false;
     } //this._is_cordova_sqlite() }

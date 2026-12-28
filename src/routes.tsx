@@ -63,7 +63,10 @@ function OldSetList() {
             create_set_from_url(details)
                 .then((set_id: number) => setRedirect(`/set-view/${set_id}`))
                 .catch((err) => {
-                    if (err?.message !== 'Debounced') console.error('Failed to create set from URL', err);
+                    if (err?.message !== 'Debounced') {
+                        console.error('Failed to create set from URL', err);
+                        setRedirect('/');
+                    }
                 });
         }
     }, [searchParams]);

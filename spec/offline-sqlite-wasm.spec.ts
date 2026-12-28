@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SQLiteWorker } from '../src/db/offline-sqlite-wasm.worker';
 import type { FavouriteDB } from '../src/favourite-db';
+import type { DBLangCode } from '../src/lang-types';
 
 interface Deferred<T> {
     promise: Promise<T>;
@@ -136,6 +137,17 @@ describe('offline-sqlite-wasm', () => {
 
             await expect(mod.try_load_sqlite_wasm()).rejects.toThrow('no workers');
             expect(mod.supports_browser_sqlite).toBe(false);
+        });
+
+        it('rejects and clears the cached promise when worker startup rejects', async () => {
+            const mod = await loadWasmModule();
+            startupBehavior = 'reject';
+
+            await expect(mod.try_load_sqlite_wasm()).rejects.toThrow('startup failed');
+            expect(mod.supports_browser_sqlite).toBe(false);
+
+            await expect(mod.try_load_sqlite_wasm()).rejects.toThrow('startup failed');
+            expect(workerInstances).toHaveLength(2);
         });
     });
 
@@ -297,6 +309,63 @@ describe('offline-sqlite-wasm', () => {
             expect(remote.add_songs).toHaveBeenLastCalledWith(songs, true, 'fts5', { 12: 1 });
         });
 
+        it('waits for async song imports before committing and rolls back on failure', async () => {
+            const events: string[] = [];
+            const gate = deferred<void>();
+            const { db, remote } = await createDB();
+            remote.exec.mockImplementation(async (sql: string) => {
+                events.push(sql);
+                return [];
+            });
+            remote.add_songs.mockImplementation(async () => {
+                events.push('add-start');
+                await gate.promise;
+                events.push('add-end');
+            });
+
+            const importing = db._populate_lang({ data: [{ id: 1 } as any] }, 'en' as DBLangCode, false);
+            await vi.waitFor(() => expect(events).toContain('add-start'));
+            expect(events).not.toContain('COMMIT');
+            gate.resolve();
+            await importing;
+            expect(events).toEqual(['SELECT id FROM songs WHERE lang = ?', 'BEGIN', 'add-start', 'add-end', 'COMMIT']);
+
+            events.length = 0;
+            remote.add_songs.mockRejectedValueOnce(new Error('insert failed'));
+            vi.spyOn(console, 'error').mockImplementation(() => {});
+            await expect(db._populate_lang({ data: [{ id: 2 } as any] }, 'en' as DBLangCode, false)).rejects.toThrow('insert failed');
+            expect(events).toContain('ROLLBACK');
+            expect(events).not.toContain('COMMIT');
+        });
+
+        it('serializes single_query calls behind an active read-write transaction', async () => {
+            const events: string[] = [];
+            const gate = deferred<void>();
+            const started = deferred<void>();
+            const { db, remote } = await createDB();
+            remote.exec.mockImplementation(async (sql: string) => {
+                events.push(sql);
+                return [];
+            });
+
+            const txn = db.rw_trans(async () => {
+                events.push('cb-start');
+                started.resolve();
+                await gate.promise;
+                events.push('cb-end');
+            });
+            await started.promise;
+
+            const query = db.single_query('SELECT 1');
+            await Promise.resolve();
+            await Promise.resolve();
+            expect(events).not.toContain('SELECT 1');
+
+            gate.resolve();
+            await Promise.all([txn, query]);
+            expect(events.indexOf('SELECT 1')).toBeGreaterThan(events.indexOf('COMMIT'));
+        });
+
         it('imports dbmeta through a transaction using bulk_exec', async () => {
             const { db, remote } = await createDB();
 
@@ -310,20 +379,25 @@ describe('offline-sqlite-wasm', () => {
             expect(remote.bulk_exec.mock.calls[0][0]).toContain('song_source_info');
             expect(remote.bulk_exec.mock.calls[0][1]).toEqual([
                 [1, 'en', 'Source', 'SRC', 'src', 'Source'],
-                [2, undefined, undefined, undefined, undefined, undefined],
+                [2, '', '', null, null, ''],
             ]);
             expect(remote.bulk_exec.mock.calls[1][0]).toContain('albums');
             expect(remote.bulk_exec.mock.calls[1][1]).toEqual([
                 [3, 'en', 'alb', JSON.stringify({ id: 3, lang: 'en', searchdata: 'alb', title: 'Album' })],
-                [4, undefined, undefined, JSON.stringify({ id: 4 })],
+                [4, '', '', JSON.stringify({ id: 4 })],
             ]);
         });
 
-        it('handles empty dbmeta arrays', async () => {
+        it('handles empty or missing dbmeta arrays', async () => {
             const { db, remote } = await createDB();
 
             await db._populate_dbmeta({ song_source_info: [], albums: [] });
+            expect(remote.bulk_exec).toHaveBeenCalledTimes(2);
+            expect(remote.bulk_exec.mock.calls[0][1]).toEqual([]);
+            expect(remote.bulk_exec.mock.calls[1][1]).toEqual([]);
 
+            remote.bulk_exec.mockClear();
+            await db._populate_dbmeta({});
             expect(remote.bulk_exec).toHaveBeenCalledTimes(2);
             expect(remote.bulk_exec.mock.calls[0][1]).toEqual([]);
             expect(remote.bulk_exec.mock.calls[1][1]).toEqual([]);

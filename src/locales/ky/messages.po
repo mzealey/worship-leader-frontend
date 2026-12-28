@@ -637,6 +637,10 @@ msgstr "Ырды сиз тандаган ылдамдыкта экран бою�
 msgid "under the ... menu"
 msgstr "«...» менюсүнүн астында"
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "Шилтемени көчүрүү"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "Негизги ырдын жанында экинчи котормону эки бирдей кеңдиктеги баганада көрсөтүңүз. Кошумча баганада аккорддорсуз жана аккорд басуусуз жөн гана сөздөр болот. Түшмө тизмеден башка котормону тандаңыз же ырларды алмаштырыңыз."
@@ -1710,10 +1714,6 @@ msgstr "Альбомду тандаңыз"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Жыйнакты өчүрүү?"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "мобилдик төмөнкү тилке"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

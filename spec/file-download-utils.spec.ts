@@ -234,6 +234,7 @@ describe('file download utilities', () => {
 
     it('downloads via chrome extension with completion and cancellation callbacks', async () => {
         chromeExtension = true;
+        chrome.downloads.download.mockImplementation((_opts: any, cb: (id: number) => void) => cb(7));
         let listener: ((delta: any) => void) | undefined;
         chrome.downloads.onChanged.addListener.mockImplementation((fn: (delta: any) => void) => {
             listener = fn;
@@ -252,9 +253,11 @@ describe('file download utilities', () => {
         expect(states).toEqual([{ loading: 1, active: 0 }]);
         expect(listener).toBeDefined();
 
+        listener!({ id: 99, state: { current: 'complete' } });
         listener!({});
-        listener!({ state: { current: 'in_progress' } });
-        listener!({ state: { current: 'complete' }, id: 7 });
+        listener!({ id: 7, state: { current: 'in_progress' } });
+        expect(notify).not.toHaveBeenCalledWith({ message: 'File successfully downloaded' });
+        listener!({ id: 7, state: { current: 'complete' } });
         await vi.waitFor(() => expect(notify).toHaveBeenCalledWith({ message: 'File successfully downloaded' }));
         expect(states).toContainEqual({ loading: 0, active: 1 });
         expect(srcs).toContain('file://downloaded.mp3');
@@ -270,9 +273,35 @@ describe('file download utilities', () => {
             () => {},
         );
         const listener2 = listener!;
-        listener2({ state: { current: 'interrupted' } });
+        listener2({ id: 7, state: { current: 'interrupted' } });
         await vi.waitFor(() => expect(notify.mock.calls.length).toBeGreaterThan(notifyCount));
         expect(states2).toContainEqual({ loading: 0, active: 0 });
+    });
+
+    it('falls back to window.open and reports an error when a Chrome download fails', async () => {
+        chromeExtension = true;
+        chrome.downloads.download.mockImplementation((_opts: any, cb: (id: number) => void) => cb(5));
+        let listener: ((delta: any) => void) | undefined;
+        chrome.downloads.onChanged.addListener.mockImplementation((fn: (delta: any) => void) => {
+            listener = fn;
+        });
+        const windowOpen = vi.spyOn(window, 'open').mockReturnValue({} as any);
+
+        const states: any[] = [];
+        mod.download_file(
+            1,
+            { id: 12, path: 'https://example.com/fail.mp3' },
+            'Song',
+            (s) => states.push(s),
+            () => {},
+        );
+        listener!({ id: 5, state: { current: 'interrupted' } });
+
+        await vi.waitFor(() => expect(windowOpen).toHaveBeenCalledWith('https://example.com/fail.mp3', '_blank'));
+        expect(notify).not.toHaveBeenCalledWith({ message: 'File successfully downloaded' });
+        expect(states).toContainEqual({ loading: 0, active: 0 });
+        expect(chrome.downloads.onChanged.removeListener).toHaveBeenCalledWith(listener);
+        windowOpen.mockRestore();
     });
 
     it('downloads via Cordova BackgroundTransfer and handles start failures', async () => {

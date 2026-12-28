@@ -620,6 +620,67 @@ describe('OfflineSQLiteDB', () => {
             expect(song!.songkey).toBe('D');
         });
 
+        it('removes stale tags, sources and album links when a language pack updates a song', async () => {
+            const db = new TestSQLiteDB();
+            await db._recreate_db();
+            const base = {
+                id: 777777,
+                lang: 'en',
+                title: 'Old title',
+                source_title: '',
+                songxml: '<verse>Old</verse>',
+                songkey: 'C',
+                capo: 0,
+                alternative_titles: [],
+                related_songs: [],
+                info: [],
+                files: [],
+                song_usage: 1,
+                rating: 0,
+                real_song_usage: 1,
+                song_ts: 1,
+                search_title: 'old',
+                search_text: 'old',
+                search_meta: '',
+                sort_title: 'old',
+                is_original: 1,
+                copyright_restricted: 0,
+                year: 2024,
+                tags: [1, 2],
+                sources: [{ id: 10 }, { id: 11 }],
+                albums: [{ album_id: 20, track: 1 }],
+            };
+            await db.add_song(base as any);
+
+            await db._populate_lang(
+                {
+                    data: [
+                        {
+                            ...base,
+                            title: 'New title',
+                            search_title: 'new',
+                            sort_title: 'new',
+                            tags: [2, 3],
+                            sources: [{ id: 11 }, { id: 12 }],
+                            albums: [{ album_id: 21, track: 2 }],
+                        },
+                    ] as any[],
+                },
+                'en' as DBLangCode,
+                false,
+            );
+
+            const tags = await db.single_query<{ tag_id: number }>('SELECT tag_id FROM song_tags WHERE song_id = ? ORDER BY tag_id', [777777]);
+            expect(tags.map((r) => r.tag_id)).toEqual([2, 3]);
+            const sources = await db.single_query<{ song_source_info_id: number }>(
+                'SELECT song_source_info_id FROM song_source WHERE song_id = ? ORDER BY song_source_info_id',
+                [777777],
+            );
+            expect(sources.map((r) => r.song_source_info_id)).toEqual([11, 12]);
+            const albums = await db.single_query<{ album_id: number; track: number }>('SELECT album_id, track FROM album_songs WHERE song_id = ?', [777777]);
+            expect(albums).toEqual([{ album_id: 21, track: 2 }]);
+        });
+
         it('get_song with fallback fetches song not in loaded language from server', async () => {
             const serverSong = {
                 id: 689,

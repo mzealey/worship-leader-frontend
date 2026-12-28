@@ -521,6 +521,92 @@ describe('EventSocket', () => {
         });
     });
 
+    describe('retry and persistence edge cases', () => {
+        it('resends queued items immediately after reconnecting', async () => {
+            const eventSocket = await createEventSocket();
+            const addToQueue = eventSocket.add_queue('reconnect-queue');
+
+            const first_ws = MockWebSocket.getLastInstance()!;
+            first_ws.simulateOpen();
+            addToQueue('queued-event');
+            expect(first_ws.sentMessages.some((m) => m.includes('queued-event'))).toBe(true);
+
+            first_ws.close();
+            vi.advanceTimersByTime(10001);
+            const second_ws = MockWebSocket.getLastInstance()!;
+            expect(second_ws).not.toBe(first_ws);
+            second_ws.simulateOpen();
+
+            const messages = second_ws.sentMessages.flatMap((m) => JSON.parse(m));
+            expect(messages.some((msg: unknown[]) => msg[2] === 'reconnect-queue')).toBe(true);
+        });
+
+        it('restores persisted queue items with fresh response ids', async () => {
+            persistentStorage.setObj('event-queues', {
+                'persist-queue': {
+                    name: 'persist-queue',
+                    items: [{ ts: Date.now(), item: 'restored', rid: 1, last_send: Date.now() }],
+                    max_age: -1,
+                    max_items: 100,
+                },
+            });
+            const eventSocket = await createEventSocket();
+            const addToQueue = eventSocket.add_queue('persist-queue', 100, -1);
+            expect(eventSocket.queues['persist-queue'].items[0].rid).toBeUndefined();
+            expect(eventSocket.queues['persist-queue'].items[0].last_send).toBeUndefined();
+
+            const ws = MockWebSocket.getLastInstance()!;
+            ws.simulateOpen();
+            addToQueue('new-item');
+            ws.simulateMessage([[1, 'ok']]);
+
+            const items = eventSocket.queues['persist-queue'].items;
+            expect(items).toHaveLength(1);
+            expect(items[0].item).toBe('new-item');
+        });
+
+        it('does not wipe persisted queues that have not been registered yet', async () => {
+            persistentStorage.setObj('event-queues', {
+                'future-queue': {
+                    name: 'future-queue',
+                    items: [{ ts: Date.now(), item: 'future-item' }],
+                    max_age: -1,
+                    max_items: 100,
+                },
+            });
+            const eventSocket = await createEventSocket();
+            const addToCurrent = eventSocket.add_queue('current-queue');
+            addToCurrent('current-item');
+
+            const saved = persistentStorage.getObj<Record<string, unknown>>('event-queues');
+            expect(saved!['future-queue']).toBeDefined();
+            expect(saved!['current-queue']).toBeDefined();
+
+            eventSocket.add_queue('future-queue');
+            expect(eventSocket.queues['future-queue'].items[0].item).toBe('future-item');
+        });
+
+        it('handles fallback send rejection without an unhandled promise rejection', async () => {
+            const { fetch_json } = await import('../src/util');
+            const fetchMock = fetch_json as unknown as ReturnType<typeof vi.fn>;
+            fetchMock.mockRejectedValueOnce(new Error('network down'));
+            const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+            const eventSocket = await createEventSocket();
+            const addToQueue = eventSocket.add_queue('fallback-error');
+            addToQueue('item');
+            eventSocket._use_fallback = true;
+            eventSocket._last_ws_send = 0;
+
+            vi.advanceTimersByTime(120001);
+            eventSocket._fallback_maybe_send_messages();
+            await Promise.resolve();
+            await Promise.resolve();
+
+            expect(fetchMock).toHaveBeenCalled();
+            expect(logSpy).toHaveBeenCalledWith('Fallback event send failed', expect.any(Error));
+        });
+    });
+
     describe('_ws_send edge cases', () => {
         it('does nothing when websocket is not available', async () => {
             const eventSocket = await createEventSocket();

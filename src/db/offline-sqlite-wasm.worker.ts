@@ -100,7 +100,12 @@ export class SQLiteWorker {
         for await (const stmt of this.sqlite3.statements(this.db, sql) as AsyncIterable<SQLiteStatement>) {
             for (const bind of binds) {
                 await this.sqlite3.reset(stmt);
-                this.sqlite3.bind_collection(stmt, bind);
+                // wa-sqlite's bind_collection skips undefined values and reset()
+                // does not clear bindings, so normalise to null explicitly.
+                this.sqlite3.bind_collection(
+                    stmt,
+                    bind.map((value) => (value === undefined ? null : value)),
+                );
 
                 while ((await this.sqlite3.step(stmt)) === SQLite.SQLITE_ROW) {
                     // Ignore results
@@ -149,28 +154,28 @@ export class SQLiteWorker {
 
             songBindValues.push([
                 id,
-                get_decompressed_key(is_compressed, song, 'lang'),
-                get_decompressed_key(is_compressed, song, 'title'),
+                get_decompressed_key(is_compressed, song, 'lang') ?? null,
+                get_decompressed_key(is_compressed, song, 'title') ?? null,
                 get_decompressed_key(is_compressed, song, 'source_title') ?? null,
-                songxml,
+                songxml ?? null,
                 get_decompressed_key(is_compressed, song, 'songkey') ?? null,
                 get_decompressed_key(is_compressed, song, 'capo') ?? null,
                 JSON.stringify(altTitles.filter((t) => t !== '')),
                 JSON.stringify(relatedSongs),
                 JSON.stringify(info),
                 JSON.stringify(files),
-                get_decompressed_key(is_compressed, song, 'song_usage'),
+                get_decompressed_key(is_compressed, song, 'song_usage') ?? null,
                 get_decompressed_key(is_compressed, song, 'rating') ?? null,
-                get_decompressed_key(is_compressed, song, 'real_song_usage'),
-                get_decompressed_key(is_compressed, song, 'song_ts'),
+                get_decompressed_key(is_compressed, song, 'real_song_usage') ?? null,
+                get_decompressed_key(is_compressed, song, 'song_ts') ?? null,
                 favourite,
                 get_decompressed_key(is_compressed, song, 'search_title', ''),
                 alternativeSearchTitles.length ? JSON.stringify(alternativeSearchTitles) : null,
                 get_decompressed_key(is_compressed, song, 'search_text', ''),
                 get_decompressed_key(is_compressed, song, 'search_meta', ''),
-                get_decompressed_key(is_compressed, song, 'sort_title'),
+                get_decompressed_key(is_compressed, song, 'sort_title') ?? null,
                 get_decompressed_key(is_compressed, song, 'is_original') ? 1 : 0,
-                get_decompressed_key(is_compressed, song, 'copyright_restricted'),
+                get_decompressed_key(is_compressed, song, 'copyright_restricted') ?? null,
                 has_mp3,
                 has_sheet,
                 songxml && /<chord>/.test(String(songxml)) ? 1 : 0,
@@ -195,6 +200,12 @@ export class SQLiteWorker {
             }
         }
 
+        // Clear any old relational rows for songs being updated/replaced so
+        // removed tags/sources/albums do not linger.
+        const songIds = songBindValues.map((row) => [row[0]]);
+        await this.bulk_exec(SQL.delete_song_albums, songIds);
+        await this.bulk_exec(SQL.delete_song_sources, songIds);
+        await this.bulk_exec(SQL.delete_song_tags, songIds);
         await this.bulk_exec(SQL.add_song_song, songBindValues);
         await this.bulk_exec(SQL.add_song_album, albumBindValues);
         await this.bulk_exec(SQL.add_song_source, sourceBindValues);

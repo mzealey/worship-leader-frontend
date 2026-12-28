@@ -8,6 +8,7 @@ const sendUiNotificationMock = vi.fn();
 let mockGetDbLangs: ReturnType<typeof vi.fn>;
 let refreshLanguagesMock: ReturnType<typeof vi.fn>;
 let populateDbMock: ReturnType<typeof vi.fn>;
+let saveChosenLangsMock: ReturnType<typeof vi.fn>;
 
 let DialogDbLangs: typeof import('../../src/page/db-langs').DialogDbLangs;
 let PageDbLangs: typeof import('../../src/page/db-langs').PageDbLangs;
@@ -27,6 +28,7 @@ describe('DialogDbLangs', () => {
         mockGetDbLangs = vi.fn().mockResolvedValue(defaultLangs);
         refreshLanguagesMock = vi.fn().mockResolvedValue(undefined);
         populateDbMock = vi.fn().mockResolvedValue(undefined);
+        saveChosenLangsMock = vi.fn();
 
         vi.doMock('../../src/i18n', createI18nMock);
         vi.doMock('../../src/app-mode', () => ({
@@ -46,7 +48,7 @@ describe('DialogDbLangs', () => {
             on_db_languages_update: { subscribe: vi.fn(() => ({ unsubscribe: vi.fn() })), next: vi.fn() },
         }));
         vi.doMock('../../src/db/common', () => ({
-            save_db_chosen_langs: vi.fn(),
+            save_db_chosen_langs: saveChosenLangsMock,
         }));
         vi.doMock('../../src/component/notify', () => ({
             send_ui_notification: sendUiNotificationMock,
@@ -154,9 +156,27 @@ describe('DialogDbLangs', () => {
 
         await waitFor(() => {
             expect(refreshLanguagesMock).toHaveBeenCalledTimes(2);
-            expect(populateDbMock).toHaveBeenCalled();
+            expect(populateDbMock).toHaveBeenCalledWith(false, expect.any(Function));
             expect(sendUiNotificationMock).toHaveBeenCalledWith({ message: 'Successfully downloaded and installed your song databases' });
         });
+    });
+
+    it('preserves hidden selected languages in Player mode when saving', async () => {
+        playerMode = true;
+        mockGetDbLangs.mockResolvedValue([
+            ...defaultLangs,
+            { code: 'de', position: 'bottom', selected: true, count: 20, quality_mp3_count: 0, unidecoded: 'german' },
+        ]);
+        renderWithRouter(<DialogDbLangs />);
+
+        await screen.findByText('en');
+        expect(screen.queryByText('de')).toBeNull();
+        await waitFor(() => expect(screen.getByText('Update Song Languages')).not.toBeDisabled());
+        fireEvent.click(screen.getByText('Update Song Languages'));
+
+        await waitFor(() => expect(saveChosenLangsMock).toHaveBeenCalled());
+        expect(saveChosenLangsMock.mock.calls[0][0].slice().sort()).toEqual(['de', 'en']);
+        expect(populateDbMock).toHaveBeenCalledWith(false, expect.any(Function));
     });
 
     describe('PageDbLangs', () => {

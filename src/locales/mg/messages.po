@@ -637,6 +637,10 @@ msgstr "Mitondra ny hira hidina eo amin'ny efijery amin'ny hafainganam-pandeha s
 msgid "under the ... menu"
 msgstr "eo ambanin'ny menu ..."
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "Adikao rohy"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "Asehoy fandikana faharoa eo anilan'ny hira fototra amin'ny tsanganana roa mitovy sakany. Ny tsanganana faharoa dia tononkira fotsiny, tsy misy akora na fomba filalaovana akora. Safidio fandikana hafa avy amin'ny lisitra midina na ovay ny hira."
@@ -1710,10 +1714,6 @@ msgstr "Safidio ny rakitsary"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Hamafana ny andiany?"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "bara ambany amin'ny finday"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

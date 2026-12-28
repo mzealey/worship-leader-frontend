@@ -98,16 +98,9 @@ describe('persistentStorage', function () {
         });
 
         it('returns default value when JSON parsing fails', function () {
-            // Manually set an invalid JSON value
             persistentStorage.set('broken-json', '{invalid');
-
-            // getObj should handle this gracefully - it will pass the string
-            // to JSON.parse which will throw, but wait - looking at the code:
-            // `return val ? (JSON.parse(val) as T) : default_val;`
-            // If val is truthy, JSON.parse is called. If it throws, it propagates.
-            // Hmm, actually the code doesn't handle JSON parse errors.
-            // Let me just test with valid data.
-            expect(persistentStorage.getObj('non-existent', 'default')).toBe('default');
+            expect(persistentStorage.getObj('broken-json', { ok: true })).toEqual({ ok: true });
+            expect(persistentStorage.getObj('broken-json')).toBeUndefined();
         });
     });
 

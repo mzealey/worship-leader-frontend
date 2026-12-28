@@ -3,6 +3,7 @@
 import * as Comlink from 'comlink';
 import * as wa_sqlite_package from '../../wa-sqlite/package.json';
 import { type FavouriteDB } from '../favourite-db';
+import type { Song } from '../song';
 import { type LangPackResponse } from './offline-common';
 import { OfflineSQLiteDB, type BindParams, type ExecFunction } from './offline-sqlite';
 import { SQL } from './offline-sqlite-sql';
@@ -17,22 +18,26 @@ export { supports_browser_sqlite };
 // hang, meaning you should likely race this response against a timeout which
 // will fallback to online db in case of a load error.
 type SQLiteRemoteWorker = Comlink.Remote<SQLiteWorker>;
-let db: Promise<SQLiteRemoteWorker>;
+let db: Promise<SQLiteRemoteWorker> | undefined;
 export const try_load_sqlite_wasm = async (): Promise<SQLiteRemoteWorker> => {
     if (!db) {
         const start = Date.now();
-        db = new Promise((resolve) => {
+        const pending = (async () => {
             // I've tried writing spec tests for this as it's a key part of the program, and with @vitest/web-worker it
             // loads but Commlink doesn't want to work and even if it does the startup process hangs.
             const worker = new Worker(new URL('./offline-sqlite-wasm.worker.ts', import.meta.url), { type: 'module' });
             const obj = Comlink.wrap<SQLiteWorker>(worker);
-            obj.startup().then(() => resolve(obj));
-        });
+            await obj.startup();
+            return obj;
+        })();
+        db = pending;
         try {
-            await db;
+            await pending;
             console.log('startup for wasm completed after', Date.now() - start, 'ms');
         } catch (e) {
+            if (db === pending) db = undefined;
             disable_browser_sqlite();
+            throw e;
         }
     }
 
@@ -75,13 +80,21 @@ export class OfflineWASMDB extends OfflineSQLiteDB {
 
     serialized_txns = Promise.resolve();
 
+    // All access to the worker connection goes through one queue. Reads must
+    // wait for an in-progress write transaction and writes must not run inside
+    // an unrelated import transaction (where they could be rolled back).
+    private _serialize<T>(task: () => Promise<T>): Promise<T> {
+        const result = this.serialized_txns.then(task, task);
+        this.serialized_txns = result.then(
+            () => undefined,
+            () => undefined,
+        );
+        return result;
+    }
+
     async trans(callback: (exec: ExecFunction) => Promise<void>, rw: boolean): Promise<void> {
         if (rw) {
-            // Serialized access to the database if in a mutation txn to ensure only the
-            // txn queries are run and complete before other stuff happens.
-            //
-            // Idea taken from https://advancedweb.hu/how-to-serialize-calls-to-an-async-function/
-            const res = this.serialized_txns.then(async () => {
+            return this._serialize(async () => {
                 //console.error('begin rw txn', callback);
                 try {
                     await this.db.exec('BEGIN');
@@ -109,26 +122,24 @@ export class OfflineWASMDB extends OfflineSQLiteDB {
                     throw err;
                 }
             });
-            // Ignore queue errors but pass them back to the caller
-            this.serialized_txns = res.catch(() => {});
-            return res;
         } else {
             return callback(this.db.exec);
         }
     }
 
     async single_query<T>(cmd: string, vars?: BindParams, _rw?: boolean): Promise<T[]> {
-        // should also support rw parameter
-        //console.log(cmd, vars);
-        try {
-            const result = await this.db.exec(cmd, vars);
-            //console.log(cmd, vars, 'returned', result);
-            return result as T[];
-        } catch (err) {
-            // A fresh database has no tables yet; this is expected during startup.
-            if (!/no such table/i.test(String(err))) console.error('sql failed:', err);
-            throw err;
-        }
+        return this._serialize(async () => {
+            //console.log(cmd, vars);
+            try {
+                const result = await this.db.exec(cmd, vars);
+                //console.log(cmd, vars, 'returned', result);
+                return result as T[];
+            } catch (err) {
+                // A fresh database has no tables yet; this is expected during startup.
+                if (!/no such table/i.test(String(err))) console.error('sql failed:', err);
+                throw err;
+            }
+        });
     }
     single_rw_query = this.single_query;
 
@@ -139,17 +150,38 @@ export class OfflineWASMDB extends OfflineSQLiteDB {
         await this.db.add_songs(songs, !!is_compressed, this.fts_table, this.FAVOURITE_DB.get_favourites());
     }
 
+    _cleanup_import_batch(): void {
+        // The worker's add_songs clears old relational rows itself in bulk.
+    }
+
+    async add_song(song: Song): Promise<void> {
+        // The worker upserts the song and replaces its relations in bulk, so
+        // avoid issuing separate delete statements that could race with it.
+        await this.rw_trans(async () => {
+            await this._add_songs(() => {}, [song as unknown as Record<string, unknown>]);
+        });
+    }
+
     // Higher performance than the standard sqlite one - make the worker process do it in bulk
     async _populate_dbmeta(to_import: LangPackResponse): Promise<void> {
+        const sources = to_import.song_source_info ?? [];
+        const albums = to_import.albums ?? [];
         await this.rw_trans(async () => {
             await this.db.bulk_exec(
                 SQL.add_dbmeta_sources,
-                to_import.song_source_info!.map((source) => [source.id, source.lang, source.name, source.abbreviation, source.searchdata, source.sort_title]),
+                sources.map((source) => [
+                    source.id,
+                    source.lang ?? '',
+                    source.name ?? '',
+                    source.abbreviation ?? null,
+                    source.searchdata ?? null,
+                    source.sort_title ?? '',
+                ]),
             );
 
             await this.db.bulk_exec(
                 SQL.add_dbmeta_albums,
-                to_import.albums!.map((album) => [album.id, album.lang, album.searchdata, JSON.stringify(album)]),
+                albums.map((album) => [album.id, album.lang ?? '', album.searchdata ?? '', JSON.stringify(album)]),
             );
         });
     }

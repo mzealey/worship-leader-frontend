@@ -637,6 +637,10 @@ msgstr "Маһныны сечдијиниз сүрəтлə екрандан аш
 msgid "under the ... menu"
 msgstr "... менјунун алтында"
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "Ссылканы көчүрүү"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "Бəрабəр енли ики сүтунда əсас маһнынын јанында икинҹи тəрҹүмəни ҝөстəр. Икинҹи сүтун јалныз сөзлəрдəн ибарəтдир, аккорд вə бармаг дүзүмлəри олмаз. Ачылан сијаһыдан башга тəрҹүмə сеч вə ја маһнылары дəјиш."
@@ -1710,10 +1714,6 @@ msgstr "Албом сеч"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Сијаһы силинсин?"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "мобил ашағы золаг"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

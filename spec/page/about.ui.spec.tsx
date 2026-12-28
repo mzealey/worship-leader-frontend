@@ -118,6 +118,8 @@ describe('AboutDialog', () => {
 
         const editing = await open_section('Song editing');
         expect(within(editing).getAllByText(/Opensong/i).length).toBeGreaterThan(0);
+        expect(editing.textContent).not.toContain('mobile bottom bar');
+        expect(editing.textContent).toContain('Desktop header');
 
         const settings = await open_section('Settings and data');
         expect(within(settings).queryByText('App language, mode and theme')).toBeNull();

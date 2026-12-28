@@ -20,6 +20,33 @@ export interface CreateSetOptions {
     song_ids?: string;
 }
 
+function parse_snapshot_songs(opts: CreateSetOptions): Array<{ song_id: number; song_key?: string; capo?: number }> {
+    const song_ids = split_comma(opts.song_ids);
+    if (!song_ids.length) return [];
+
+    const keys = split_comma(opts.keys);
+    const capos = split_comma(opts.capos);
+    const seen_ids = new Set<number>();
+
+    return song_ids.map((raw_song_id, i) => {
+        const song_id = Number(raw_song_id);
+        if (!Number.isInteger(song_id) || song_id <= 0) throw new Error('Invalid song id');
+        if (seen_ids.has(song_id)) throw new Error('Duplicate song in set');
+        seen_ids.add(song_id);
+
+        const song: { song_id: number; song_key?: string; capo?: number } = { song_id };
+        const key = keys[i];
+        if (key !== undefined && key !== '') song.song_key = key;
+
+        const capo_text = capos[i]?.trim();
+        if (capo_text) {
+            const capo = Number(capo_text);
+            if (Number.isFinite(capo)) song.capo = capo;
+        }
+        return song;
+    });
+}
+
 // Given a dictionary parsed from a url's search parameters, create a new set
 // and go to it.
 let last_set_add = 0;
@@ -29,19 +56,19 @@ export async function create_set_from_url(opts: CreateSetOptions): Promise<numbe
 
     last_set_add = Date.now();
 
-    let set_id: number;
-    if (opts.set_uuid)
-        // live set, ignore any other parameters as they are for backwards-compatibility
-        set_id = await SET_DB.create_live_set(opts.set_uuid);
-    else {
-        set_id = await SET_DB.create_set(opts.new_set ?? '');
-        // populate set
-        const keys = split_comma(opts.keys);
-        const capos = split_comma(opts.capos);
-        const song_details = split_comma(opts.song_ids).map((song_id, i) => ({ song_id: Number(song_id), song_key: keys[i], capo: Number(capos[i]) }));
-
-        await SET_DB.add_songs_to_set(set_id, song_details);
+    const has_snapshot = opts.new_set !== undefined || opts.song_ids !== undefined;
+    if (opts.set_uuid) {
+        try {
+            return await SET_DB.create_live_set(opts.set_uuid);
+        } catch (err) {
+            if (!has_snapshot) throw err;
+            // If the live set is unavailable (offline or unknown uuid), fall
+            // back to the snapshot parameters included in the share link.
+        }
     }
 
+    const song_details = parse_snapshot_songs(opts);
+    const set_id = await SET_DB.create_set(opts.new_set ?? '');
+    await SET_DB.add_songs_to_set(set_id, song_details);
     return set_id;
 }

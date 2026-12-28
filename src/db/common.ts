@@ -9,6 +9,19 @@ import { deferred_promise, type DeferredPromise } from '../util';
 
 export type SearchMetaFilters = DBFilters;
 
+// Safe sort expressions that may be persisted or passed through the search
+// box. Restricting this to known columns/directions prevents SQL injection in
+// the offline SQLite backend while keeping legacy/test sort expressions valid.
+const ORDER_BY_RE =
+    /^(?:default|(?:songs\.id|song_source\.number|album_songs\.track|usage_stat\.(?:last_view|total_views)|real_song_usage|sort_title|title|rating|song_ts|year|song_usage)(?:\s+(?:asc|desc))?)$/i;
+
+export function sanitize_order_by(value: unknown, fallback = 'default'): string {
+    if (typeof value !== 'string') return fallback;
+    const trimmed = value.trim().replace(/\s+/g, ' ');
+    if (!trimmed) return fallback;
+    return ORDER_BY_RE.test(trimmed) ? trimmed : fallback;
+}
+
 const TIMING_STAT_LENGTH = 50; // how many samples to take into account when figuring out response time
 
 // Languages that the user wants in their database. Stored and returned like [ en, fr, ... ]
@@ -119,7 +132,7 @@ export abstract class CommonDB<PreparedQuery> {
         this.db_populated.then(() => console.log('Database populated'));
 
         // Refresh the songs in the background if they were stale
-        this.db_populated.then(() => this.refresh_languages(true));
+        this.db_populated.then(() => this.refresh_languages(true)).catch((e) => console.log('Background language refresh failed', e));
 
         this.timing_stats = [];
         this.avg_time = persistentStorage.getObj<number>(this.avg_query_key(), 75);

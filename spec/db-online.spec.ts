@@ -317,6 +317,16 @@ describe('OnlineDB', function () {
             expect(fetch_json).toHaveBeenCalledTimes(1);
         });
 
+        it('clears a failed album request so later calls can retry', async function () {
+            getObjMock.mockReturnValue(null);
+            fetch_json.mockRejectedValueOnce(new Error('offline'));
+            await expect(db.get_albums()).rejects.toThrow('offline');
+
+            fetch_json.mockResolvedValueOnce({ albums: [{ id: 1, title: 'Recovered' }] });
+            await expect(db.get_albums()).resolves.toEqual([{ id: 1, title: 'Recovered' }]);
+            expect(fetch_json).toHaveBeenCalledTimes(2);
+        });
+
         it('reuses an in-flight album request', async function () {
             getObjMock.mockReturnValue(null);
             fetch_json.mockResolvedValue({ albums: [{ id: 1, title: 'One' }] });
@@ -330,6 +340,16 @@ describe('OnlineDB', function () {
     });
 
     describe('get_song_sources', function () {
+        it('clears a failed sources request and tolerates missing source info', async function () {
+            getObjMock.mockReturnValue(null);
+            fetch_json.mockRejectedValueOnce(new Error('offline'));
+            await expect(db.get_song_sources()).rejects.toThrow('offline');
+
+            fetch_json.mockResolvedValueOnce({});
+            await expect(db.get_song_sources()).resolves.toEqual([]);
+            expect(fetch_json).toHaveBeenCalledTimes(2);
+        });
+
         it('fetches and caches song sources', async function () {
             const mockSources = {
                 song_source_info: [

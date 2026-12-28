@@ -85,7 +85,10 @@ class EventSocket {
             this._is_connected_promise.reject();
         }
 
-        setInterval(() => this._fallback_maybe_send_messages(), 2000);
+        setInterval(() => {
+            if (this._ws) this._ws_send_messages();
+            else this._fallback_maybe_send_messages();
+        }, 2000);
     }
 
     type(): 'websocket' | 'fallback' {
@@ -114,6 +117,17 @@ class EventSocket {
         ws.onopen = () => {
             // Special first message to allow server to calculate the skew
             this._ws = ws;
+
+            // A new connection may be a reconnect after a send was lost just
+            // before the old socket dropped. Retry every queued item now
+            // rather than waiting for the 30 second in-flight timeout.
+            Object.values(this.queues).forEach((q) => {
+                q.items.forEach((item) => {
+                    delete item.last_send;
+                    delete item.rid;
+                });
+            });
+
             this._ws_send([this._get_time_skew_event()]);
             const pubsub = this._generate_pubsub_to_send();
             if (pubsub.length) this._ws_send(pubsub);
@@ -130,16 +144,18 @@ class EventSocket {
         ws.onerror = () => ws.close();
     }
 
-    _ws_send(msg: WireMessageBatch): void {
+    _ws_send(msg: WireMessageBatch): boolean {
         if (!this._ws)
             // TODO: Throw an err?
-            return;
+            return false;
 
         try {
             this._ws.send(JSON.stringify(msg));
+            return true;
         } catch (e) {
             // Socket may have disconnected or something - FF throws NS_ERROR_NOT_CONNECTED for example
             this._ws.onerror?.(new Event('error'));
+            return false;
         }
     }
 
@@ -209,7 +225,19 @@ class EventSocket {
         const events = this._generate_events_to_send();
         if (!events.length) return;
 
-        this._ws_send(events);
+        if (!this._ws_send(events)) {
+            // Send did not go out; clear the in-flight markers so the next
+            // connection/flush can try again immediately.
+            const rids = new Set(events.map((event) => event[0]));
+            Object.values(this.queues).forEach((q) => {
+                q.items.forEach((item) => {
+                    if (item.rid !== undefined && rids.has(item.rid)) {
+                        delete item.last_send;
+                        delete item.rid;
+                    }
+                });
+            });
+        }
     }
 
     _send_messages(): void {
@@ -237,7 +265,9 @@ class EventSocket {
         fetch_json<{ completed?: EventData[] }>(this._fallback_endpoint, {
             method: 'POST',
             body: JSON.stringify({ events }),
-        }).then((ret) => this._process_responses((ret.completed ?? []) as WireMessageBatch));
+        })
+            .then((ret) => this._process_responses((ret.completed ?? []) as WireMessageBatch))
+            .catch((err) => console.log('Fallback event send failed', err));
     }
 
     // Create a queue for the server
@@ -269,7 +299,19 @@ class EventSocket {
 
         // Load old values from storage if we want
         const old = persistentStorage.getObj<Record<string, QueueState<T>>>(this._storage_key);
-        if (old && old[name] && Array.isArray(old[name].items)) queue.items = old[name].items;
+        if (old && old[name] && Array.isArray(old[name].items)) {
+            queue.items = old[name].items.map((item) => {
+                // Restored items were not necessarily acknowledged in the
+                // previous session, so resend them and use fresh response ids.
+                const restored = { ...item };
+                delete restored.last_send;
+                delete restored.rid;
+                return restored;
+            });
+            for (const item of queue.items) {
+                if (item.rid && item.rid >= this._id_counter) this._id_counter = item.rid + 1;
+            }
+        }
 
         return (item: T, dup_key?: DupKey) => this._add_item(name, item, dup_key);
     }
@@ -328,11 +370,15 @@ class EventSocket {
     }
 
     _save_queues(): void {
-        // Don't save queues that should not be persisted
-        const to_save: Partial<QueueMap> = {};
+        // Preserve persisted queues that have not been registered yet (for
+        // example modules that are loaded lazily after this save) rather than
+        // erasing them.
+        const stored = persistentStorage.getObj<Record<string, QueueState>>(this._storage_key) ?? {};
+        const to_save: Partial<QueueMap> = { ...stored };
         for (const name in this.queues) {
             const queue = this.queues[name];
             if (queue.max_age !== 0 && queue.items.length > 0) to_save[name] = queue;
+            else delete to_save[name];
         }
         persistentStorage.setObj(this._storage_key, to_save);
     }

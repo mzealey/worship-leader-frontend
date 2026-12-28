@@ -404,6 +404,7 @@ export function songxml_to_divs(songxml: string | null | undefined, without_chor
     if (without_chords) result = result.replace(/<(chord|chordsonly)[^>]*>[^<]*<\/\1>/gi, '');
     else {
         result = add_chord_zwjs(result);
+        const safe_chord_color = typeof chord_color === 'string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(chord_color.trim()) ? chord_color.trim() : '';
 
         // Set a U+202D (LEFT-TO-RIGHT OVERRIDE) character within the chord to
         // force it to be the right way around, even though we set the chord
@@ -412,7 +413,7 @@ export function songxml_to_divs(songxml: string | null | undefined, without_chor
         result = result
             .replace(
                 /<chord((?:[^>"']|"[^"]*"|'[^']*')*)>/gi,
-                '<span class="chord"' + (chord_color ? ` style="color: ${chord_color}"` : '') + '$1><span class="chord-inner">&#x202D;',
+                '<span class="chord"' + (safe_chord_color ? ` style="color: ${safe_chord_color}"` : '') + '$1><span class="chord-inner">&#x202D;',
             )
             .replace(/<\/chord>/gi, '</span></span>');
     }
@@ -437,22 +438,23 @@ export interface SongSlide {
     part_count: number;
 }
 
-function split_section_into_lines(inner: string): string[] {
-    const lines: string[] = [];
-    const stack: Array<{ open: string; close: string; name: string }> = [];
-    let current = '';
+type StackEntry = { open: string; close: string; name: string };
+interface SplitLine {
+    content: string;
+    start_stack: StackEntry[];
+    end_stack: StackEntry[];
+}
 
-    const close_stack = () =>
-        stack
-            .slice()
-            .reverse()
-            .map((entry) => entry.close)
-            .join('');
-    const reopen_stack = () => stack.map((entry) => entry.open).join('');
+function split_section_into_lines(inner: string): SplitLine[] {
+    const lines: SplitLine[] = [];
+    const stack: StackEntry[] = [];
+    let current = '';
+    let start_stack = stack.slice();
 
     const push_line = () => {
-        lines.push((current + close_stack()).trim());
-        current = reopen_stack();
+        lines.push({ content: current.trim(), start_stack, end_stack: stack.slice() });
+        current = '';
+        start_stack = stack.slice();
     };
 
     const tokens = inner.match(/<[^>]*>|[^<]+/g) ?? [];
@@ -485,10 +487,10 @@ function split_section_into_lines(inner: string): string[] {
         }
         current += token;
     }
-    lines.push((current + close_stack()).trim());
+    push_line();
 
     // Trailing <br /> tags shouldn't create an extra blank slide line.
-    while (lines.length > 1 && !lines[lines.length - 1].replace(/<[^>]+>/g, '').trim()) lines.pop();
+    while (lines.length > 1 && !lines[lines.length - 1].content.replace(/<[^>]+>/g, '').trim()) lines.pop();
     return lines;
 }
 
@@ -523,12 +525,22 @@ export function get_song_slides(songxml: string | null | undefined, max_lines = 
         }
 
         const opening_tag = match[0].slice(0, match[0].indexOf('>') + 1);
-        const lines = split_section_into_lines(inner);
-        const part_count = Math.max(1, Math.ceil(lines.length / limit));
+        const parsed_lines = split_section_into_lines(inner);
+        const part_count = Math.max(1, Math.ceil(parsed_lines.length / limit));
         for (let part_index = 0; part_index < part_count; part_index++) {
-            const chunk = lines.slice(part_index * limit, (part_index + 1) * limit);
+            const chunk = parsed_lines.slice(part_index * limit, (part_index + 1) * limit);
+            const first = chunk[0];
+            const last = chunk[chunk.length - 1];
+            const prefix = first ? first.start_stack.map((entry) => entry.open).join('') : '';
+            const suffix = last
+                ? last.end_stack
+                      .slice()
+                      .reverse()
+                      .map((entry) => entry.close)
+                      .join('')
+                : '';
             slides.push({
-                songxml: `${opening_tag}${chunk.join('<br />')}</${section_type}>`,
+                songxml: `${opening_tag}${prefix}${chunk.map((line) => line.content).join('<br />')}${suffix}</${section_type}>`,
                 section_type,
                 section_number,
                 section_index: current_section_index,

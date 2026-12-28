@@ -109,6 +109,19 @@ describe('db/common utility functions', function () {
 
             expect(db._query_validity).toBe(0);
         });
+
+        it('logs background refresh failures instead of leaving an unhandled rejection', async function () {
+            const log_spy = vi.spyOn(console, 'log').mockImplementation(() => {});
+            const db = new TestCommonDB(null as any);
+            db.refresh_languages = vi.fn().mockRejectedValue(new Error('offline'));
+            try {
+                (db as any)._db_populated.resolve();
+                await new Promise((resolve) => setTimeout(resolve, 0));
+                expect(log_spy).toHaveBeenCalledWith('Background language refresh failed', expect.any(Error));
+            } finally {
+                log_spy.mockRestore();
+            }
+        });
     });
 
     describe('CommonDB prototype methods', function () {

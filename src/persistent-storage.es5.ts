@@ -21,7 +21,13 @@ export abstract class PerstentStorageCommon {
     getObj<T>(key: string, default_val?: undefined): T | undefined;
     getObj<T>(key: string, default_val?: T): T | undefined {
         const val = this.get(key);
-        return val ? (JSON.parse(val) as T) : default_val;
+        if (!val) return default_val;
+        try {
+            return JSON.parse(val) as T;
+        } catch {
+            // Corrupt/truncated localStorage should not crash app startup.
+            return default_val;
+        }
     }
 }
 

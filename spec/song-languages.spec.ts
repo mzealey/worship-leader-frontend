@@ -48,6 +48,26 @@ describe('song-languages', () => {
 
             expect(persistentStorage.getObj('song-languages')).toEqual(mockData);
         });
+
+        it('refreshes the cached language list after an hour', async () => {
+            let now = 1_000;
+            const now_spy = vi.spyOn(Date, 'now').mockImplementation(() => now);
+            fetchMock.mockResolvedValue({
+                json: () => Promise.resolve({ en: { count: 1 } }),
+                ok: true,
+            });
+            try {
+                await songLanguagesMod.refresh_song_languages();
+                await songLanguagesMod.refresh_song_languages();
+                expect(fetchMock).toHaveBeenCalledTimes(1);
+
+                now += 3600 * 1000 + 1;
+                await songLanguagesMod.refresh_song_languages();
+                expect(fetchMock).toHaveBeenCalledTimes(2);
+            } finally {
+                now_spy.mockRestore();
+            }
+        });
     });
 
     describe('load_song_languages', () => {

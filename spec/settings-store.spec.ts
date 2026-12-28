@@ -131,6 +131,56 @@ describe('settings-store', function () {
             expect(() => settingsStoreMod.parse_settings_dump({ state: { settings: 'bad' } })).toThrow('Invalid settings in data file');
             expect(() => settingsStoreMod.parse_settings_dump({ state: 'bad' })).toThrow('Invalid settings in data file');
         });
+
+        it('sanitises unsafe colours, background images and invalid setting types on import', function () {
+            const parsed = settingsStoreMod.parse_settings_dump({
+                'chord-color': 'red" onmouseover="alert(1)',
+                'presentation-chord-color': 'url(javascript:alert(1))',
+                'presentation-background-image': 'javascript:alert(1)',
+                lang: 123,
+                'song-zoom': 'constructor',
+                'app-mode': 'bogus',
+                theme: 'sepia',
+                'display-chords': 'false',
+                'auto-scroll-speed': 9999,
+                'presentation-position': 'bottom',
+                'presentation-background-type': 'video',
+                'bible-version': 123,
+                'show-key-in-list': 'yes',
+            });
+
+            expect(parsed['chord-color']).toBe('#000000');
+            expect(parsed['presentation-chord-color']).toBe('#C0C0C0');
+            expect(parsed['presentation-background-image']).toBe('');
+            expect(parsed.lang).toBeUndefined();
+            expect(parsed['song-zoom']).toBe(140);
+            expect(parsed['app-mode']).toBe('worship');
+            expect(parsed.theme).toBe('');
+            expect(parsed['display-chords']).toBe(true);
+            expect(parsed['auto-scroll-speed']).toBe(40);
+            expect(parsed['presentation-position']).toBe('middle');
+            expect(parsed['presentation-background-type']).toBe('color');
+            expect(parsed['bible-version']).toBe('ESV');
+            expect(parsed['show-key-in-list']).toBeUndefined();
+        });
+
+        it('keeps valid imported colours, images and optional settings', function () {
+            const parsed = settingsStoreMod.parse_settings_dump({
+                'chord-color': '#AbCdEf',
+                'presentation-text-color': '#fff',
+                'presentation-background-image': 'data:image/png;base64,abc123',
+                lang: 'de',
+                'show-key-in-list': true,
+                'use-h-notation': false,
+            });
+
+            expect(parsed['chord-color']).toBe('#AbCdEf');
+            expect(parsed['presentation-text-color']).toBe('#fff');
+            expect(parsed['presentation-background-image']).toBe('data:image/png;base64,abc123');
+            expect(parsed.lang).toBe('de');
+            expect(parsed['show-key-in-list']).toBe(true);
+            expect(parsed['use-h-notation']).toBe(false);
+        });
     });
 
     describe('useSetting hook', function () {
@@ -334,6 +384,16 @@ describe('settings-store', function () {
             expect(settingsStoreMod.normalize_song_zoom(10)).toBe(60);
             expect(settingsStoreMod.normalize_song_zoom(1000)).toBe(400);
             expect(settingsStoreMod.normalize_song_zoom('invalid')).toBe(140);
+            expect(settingsStoreMod.normalize_song_zoom('constructor')).toBe(140);
+        });
+
+        it('sanitises values passed directly to updateSetting and guards H notation', function () {
+            settingsStoreMod.updateSetting('chord-color', 'red" onclick="alert(1)' as any);
+            expect(settingsStoreMod.getSetting('chord-color')).toBe('#000000');
+
+            settingsStoreMod.updateSetting('lang', 123 as any);
+            expect(settingsStoreMod.getSetting('lang')).toBeUndefined();
+            expect(settingsStoreMod.language_uses_h_notation(123 as any)).toBe(false);
         });
 
         it('normalizes app mode and player shuffle when migrating persisted settings', async function () {

@@ -41,18 +41,23 @@ const track_progress = (callback_fn: (read: number, total: number) => void) => {
         const stream = new window.ReadableStream<Uint8Array>({
             start(controller) {
                 function push() {
-                    reader.read().then(({ done, value }) => {
-                        if (done) {
-                            controller.close();
-                            return;
-                        }
-                        if (value) {
-                            read += value.length;
-                            callback_fn(read, totalLength);
-                        }
-                        controller.enqueue(value);
-                        push();
-                    });
+                    reader.read().then(
+                        ({ done, value }) => {
+                            if (done) {
+                                controller.close();
+                                return;
+                            }
+                            if (value) {
+                                read += value.length;
+                                callback_fn(read, totalLength);
+                            }
+                            controller.enqueue(value);
+                            push();
+                        },
+                        (err) => {
+                            controller.error(err);
+                        },
+                    );
                 }
 
                 push();
@@ -178,18 +183,28 @@ export abstract class OfflineDBCommon<PreparedQuery> extends CommonDB<PreparedQu
         // TODO: Make this by rough number of songs expected to be backlogged in the queue (on mobile devices). This also slows down desktop devices
         let download_errors = 0;
         const download_lang = async (lang: DBLangCode, required?: boolean): Promise<void> => {
-            const ret: LangPackResponse = await fetch(`${DB_PATH}.${lang}.json`, { cache: 'no-store' })
-                .then(track_progress((read) => update_loaded_status(lang, STEP_DOWNLOAD, read)))
-                .then((response) => response.json() as Promise<LangPackResponse>);
-
-            console.log(`Adding lang ${lang} to database`, ret.data ? `${ret.data.length} entries` : '');
-
-            update_loaded_status(lang, STEP_DOWNLOAD_COMPLETE, 0);
-
             // TODO: If rejected with a permiment issue (eg out of space) then skip and downgrade to OnlineDb
             try {
+                const response = await fetch(`${DB_PATH}.${lang}.json`, { cache: 'no-store' }).then(
+                    track_progress((read) => update_loaded_status(lang, STEP_DOWNLOAD, read)),
+                );
+                if (response.ok === false || (response.ok === undefined && response.status >= 400)) {
+                    throw new Error(`Failed to fetch ${lang} language pack (${response.status})`);
+                }
+
+                const ret = (await response.json()) as unknown;
+                if (typeof ret !== 'object' || ret === null || Array.isArray(ret)) throw new Error(`Invalid ${lang} language pack response`);
+                if (lang !== 'dbmeta' && !Array.isArray((ret as LangPackResponse).data)) {
+                    throw new Error(`Invalid ${lang} language pack data`);
+                }
+                const lang_pack = ret as LangPackResponse;
+
+                console.log(`Adding lang ${lang} to database`, lang_pack.data ? `${lang_pack.data.length} entries` : '');
+
+                update_loaded_status(lang, STEP_DOWNLOAD_COMPLETE, 0);
+
                 const lang_start_ts = Date.now();
-                await this._populate(ret, lang, true, (count, total) => {
+                await this._populate(lang_pack, lang, true, (count, total) => {
                     if (count % 100 == 0) update_loaded_status(lang, STEP_IMPORT, count / total); // perc through
                 });
 

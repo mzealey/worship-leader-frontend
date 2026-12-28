@@ -40,9 +40,22 @@ describe('presentation slides', function () {
         expect(slides[0]).toMatchObject({ section_type: 'verse', section_number: 1, part_index: 0, part_count: 2 });
         expect(slides[0].songxml).toBe('<verse><chord>C</chord>One<br /><chord>G</chord>Two</verse>');
         expect(slides[1]).toMatchObject({ section_type: 'verse', section_number: 1, part_index: 1, part_count: 2 });
-        expect(slides[1].songxml).toContain('<repeat><chord>Am</chord>Three</repeat>');
-        expect(slides[1].songxml).toContain('<repeat><chord>F</chord>Four</repeat>');
-        expect(slides[1].songxml).toContain('<chord>F</chord>Four');
+        expect(slides[1].songxml).toBe('<verse><repeat><chord>Am</chord>Three<br /><chord>F</chord>Four</repeat></verse>');
+    });
+
+    it('does not duplicate repeat wrappers around every line in a slide', () => {
+        const with_repeat = '<verse><repeat count="2">One<br />Two<br />Three</repeat></verse>';
+        const slides = get_song_slides(with_repeat, 4);
+        expect(slides).toHaveLength(1);
+        expect(slides[0].songxml).toBe('<verse><repeat count="2">One<br />Two<br />Three</repeat></verse>');
+        expect((slides[0].songxml.match(/<repeat/g) ?? []).length).toBe(1);
+    });
+
+    it('reopens nested wrappers only when a repeat crosses a slide boundary', () => {
+        const slides = get_song_slides('<verse><repeat>One<br />Two<br />Three</repeat></verse>', 2);
+        expect(slides).toHaveLength(2);
+        expect(slides[0].songxml).toBe('<verse><repeat>One<br />Two</repeat></verse>');
+        expect(slides[1].songxml).toBe('<verse><repeat>Three</repeat></verse>');
     });
 
     it('returns no slides for empty or missing songxml', () => {
@@ -344,6 +357,15 @@ describe('songxml', function () {
         it('handles quoted > characters in chord attributes', function () {
             const result = songxml_to_divs('<verse><chord data-chord="->">-></chord>Hello</verse>');
             expect(result).toContain('<span class="chord" data-chord="->"><span class="chord-inner">&#x202D;-></span></span>');
+        });
+    });
+
+    describe('songxml_to_divs chord colour safety', function () {
+        it('does not inject unsafe chord colours into the style attribute', function () {
+            const result = songxml_to_divs('<verse><chord>Am</chord>Hello</verse>', false, 'red" onmouseover="alert(1)');
+            expect(result).not.toContain('onmouseover');
+            expect(result).not.toContain('style=');
+            expect(songxml_to_divs('<verse><chord>Am</chord>Hello</verse>', false, '#ff0000')).toContain('style="color: #ff0000"');
         });
     });
 

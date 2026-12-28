@@ -637,6 +637,10 @@ msgstr "선택한 속도로 찬양을 화면 아래로 이동시키며 직접 �
 msgid "under the ... menu"
 msgstr "... 메뉴 아래"
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "링크 복사"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "메인 찬양 옆에 두 번째 번역을 동일한 너비의 두 열로 표시합니다. 보조 열은 가사만 표시하며 코드와 코드 운지법은 없습니다. 드롭다운에서 다른 번역을 선택하거나 찬양을 전환하세요."
@@ -1710,10 +1714,6 @@ msgstr "앨범 선택"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "세트를 삭제하시겠습니까?"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "모바일 하단 막대"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

@@ -36,7 +36,7 @@ export function normalize_song_zoom(value: unknown): number {
     }
 
     if (typeof value === 'string') {
-        if (value in LEGACY_SONG_ZOOM_LEVELS) return LEGACY_SONG_ZOOM_LEVELS[value];
+        if (Object.prototype.hasOwnProperty.call(LEGACY_SONG_ZOOM_LEVELS, value)) return LEGACY_SONG_ZOOM_LEVELS[value];
         const parsed = Number(value);
         if (Number.isFinite(parsed)) return Math.min(SONG_ZOOM_MAX, Math.max(SONG_ZOOM_MIN, Math.round(parsed)));
     }
@@ -133,7 +133,7 @@ const default_settings: Settings = {
 const H_NOTATION_LANGUAGES = new Set(['az', 'bg', 'cs', 'de', 'hu', 'kk', 'ky', 'mn', 'ru', 'sk', 'uz']);
 
 export function language_uses_h_notation(lang?: string): boolean {
-    if (!lang) return false;
+    if (typeof lang !== 'string' || !lang) return false;
     return H_NOTATION_LANGUAGES.has(lang.toLowerCase().split(/[-_]/)[0]);
 }
 
@@ -195,7 +195,7 @@ function migrateFromPersistentStorage(): Settings {
         }
     }
 
-    return migratedSettings;
+    return normalize_zustand_settings(migratedSettings, SETTINGS_STORE_VERSION);
 }
 
 // Custom storage adapter to work with persistentStorage
@@ -225,23 +225,104 @@ function is_object(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+const HEX_COLOR_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
+const THEMES = new Set<Settings['theme']>(['', 'light', 'dark', 'paper', 'dusk', 'legacy']);
+
+function normalize_boolean(value: unknown, fallback: boolean): boolean {
+    return typeof value === 'boolean' ? value : fallback;
+}
+
+function normalize_number(value: unknown, fallback: number, min: number, max: number, integer = false): number {
+    let parsed: number;
+    if (typeof value === 'number') parsed = value;
+    else if (typeof value === 'string' && value.trim() !== '') parsed = Number(value);
+    else return fallback;
+    if (!Number.isFinite(parsed)) return fallback;
+    const clamped = Math.min(max, Math.max(min, parsed));
+    return integer ? Math.round(clamped) : clamped;
+}
+
+function normalize_color(value: unknown, fallback: string): string {
+    return typeof value === 'string' && HEX_COLOR_RE.test(value.trim()) ? value.trim() : fallback;
+}
+
+function normalize_background_image(value: unknown): string {
+    if (typeof value !== 'string') return '';
+    const trimmed = value.trim();
+    if (!trimmed) return '';
+    if (/^data:image\/(?:png|jpe?g|webp|gif);base64,[a-z0-9+/]+={0,2}$/i.test(trimmed)) return trimmed;
+    if (/^https?:\/\/[^\s"'<>\\]+$/i.test(trimmed)) return trimmed;
+    return '';
+}
+
+function normalize_setting_value<K extends keyof Settings>(key: K, value: unknown): Settings[K] | undefined {
+    const fallback = default_settings[key];
+    switch (key) {
+        case 'app-mode':
+            return normalize_app_mode(value) as Settings[K];
+        case 'auto-scroll-speed':
+            return normalize_number(value, default_settings['auto-scroll-speed'], 2, 40) as Settings[K];
+        case 'bible-version':
+            return (typeof value === 'string' && value.trim() && value.trim().length <= 32 ? value.trim() : default_settings['bible-version']) as Settings[K];
+        case 'player-shuffle':
+        case 'display-chords':
+        case 'display-lyrics':
+        case 'observe-copyright':
+        case 'show-chord-boxes':
+        case 'show-chord-sheet':
+        case 'show-chords-in-presentation':
+        case 'show-fingering':
+        case 'show-verses-separately':
+        case 'simplify-chords':
+        case 'use-solfege':
+        case 'poweron':
+        case 'presentation-show-part-title':
+        case 'sidebyside':
+            return normalize_boolean(value, fallback as boolean) as Settings[K];
+        case 'show-key-in-list':
+        case 'use-h-notation':
+            return (typeof value === 'boolean' ? value : undefined) as Settings[K];
+        case 'chord-color':
+        case 'presentation-background-color':
+        case 'presentation-chord-color':
+        case 'presentation-text-color':
+            return normalize_color(value, fallback as string) as Settings[K];
+        case 'chord-font-size':
+            return normalize_chord_font_size(value) as Settings[K];
+        case 'song-zoom':
+            return normalize_song_zoom(value) as Settings[K];
+        case 'lang':
+            return (typeof value === 'string' && /^[A-Za-z0-9_-]{1,20}$/.test(value) ? value : undefined) as Settings[K];
+        case 'presentation-background-image':
+            return normalize_background_image(value) as Settings[K];
+        case 'presentation-background-type':
+            return (value === 'image' ? 'image' : 'color') as Settings[K];
+        case 'presentation-background-image-brightness':
+            return normalize_number(value, default_settings['presentation-background-image-brightness'], -50, 50) as Settings[K];
+        case 'presentation-background-image-blur':
+            return normalize_number(value, default_settings['presentation-background-image-blur'], 0, 20) as Settings[K];
+        case 'presentation-max-lines':
+            return normalize_number(value, default_settings['presentation-max-lines'], 0, 100, true) as Settings[K];
+        case 'presentation-position':
+            return (value === 'top' ? 'top' : 'middle') as Settings[K];
+        case 'presentation-text-shadow':
+            return normalize_number(value, default_settings['presentation-text-shadow'], 0, 20) as Settings[K];
+        case 'theme':
+            return (typeof value === 'string' && THEMES.has(value as Settings['theme']) ? value : default_settings.theme) as Settings[K];
+        default:
+            return undefined;
+    }
+}
+
 function normalize_zustand_settings(persistedSettings: Partial<Settings>, persistedVersion: number): Settings {
-    const cleanedSettings = { ...persistedSettings } as Record<string, unknown>;
-    delete cleanedSettings['hide-toolbar-btn'];
-    delete cleanedSettings['auto-scroll-enabled'];
-
-    const migratedSettings: Settings = {
-        ...default_settings,
-        ...(cleanedSettings as Partial<Settings>),
-        'app-mode': normalize_app_mode(persistedSettings['app-mode']),
-        'player-shuffle': persistedSettings['player-shuffle'] === true,
-        'song-zoom': normalize_song_zoom(persistedSettings['song-zoom']),
-        'chord-font-size': normalize_chord_font_size(persistedSettings['chord-font-size']),
-    };
-
-    const persisted_position = persistedSettings['presentation-position'] as unknown;
-    if (persisted_position !== undefined && persisted_position !== 'top' && persisted_position !== 'middle') {
-        migratedSettings['presentation-position'] = default_settings['presentation-position'];
+    const migratedSettings: Settings = { ...default_settings };
+    const known_keys = new Set<keyof Settings>([...(Object.keys(default_settings) as Array<keyof Settings>), 'show-key-in-list', 'lang']);
+    for (const key of known_keys) {
+        if (!Object.prototype.hasOwnProperty.call(persistedSettings, key)) continue;
+        const normalized = normalize_setting_value(key, (persistedSettings as Record<string, unknown>)[key]);
+        if (normalized !== undefined) {
+            (migratedSettings as unknown as Record<string, unknown>)[key] = normalized;
+        }
     }
 
     // Version 4 briefly defaulted presentation chords to yellow
@@ -265,7 +346,9 @@ export const useSettingsStore = create<SettingsStore>()(
                 updateSetting: <K extends keyof Settings>(key: K, value: Settings[K]) => {
                     set((state) => {
                         const updated: Settings = { ...state.settings };
-                        updated[key] = value;
+                        const normalized = normalize_setting_value(key, value);
+                        if (normalized === undefined) delete updated[key];
+                        else updated[key] = normalized;
                         return { settings: updated };
                     });
 

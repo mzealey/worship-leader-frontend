@@ -637,6 +637,10 @@ msgstr "Bewegt den Song mit einer von Ihnen gewählten Geschwindigkeit über den
 msgid "under the ... menu"
 msgstr "unter dem Menü ..."
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "Link kopieren"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "Eine zweite Übersetzung neben dem Hauptsong in zwei gleich breiten Spalten anzeigen. Die zweite Spalte enthält nur den Text, ohne Akkorde oder Griffbilder. Wählen Sie eine andere Übersetzung aus dem Dropdown-Menü oder wechseln Sie den Song."
@@ -1710,10 +1714,6 @@ msgstr "Album auswählen"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Set löschen?"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "mobile untere Leiste"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

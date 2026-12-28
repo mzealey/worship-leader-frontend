@@ -279,8 +279,9 @@ describe('OfflineSQLiteDB extended', () => {
             const db = createDB();
             db.fts_table = 'fts5';
             await db.add_song(fullSong({ id: 20 }) as unknown as Song);
-            expect(db.execCalls[0][0]).toBe(`INSERT INTO fts5 (fts5, rowid) VALUES (?, ?)`);
-            expect(db.execCalls[0][1]).toEqual(['delete', 20]);
+            expect(db.execCalls[0][0]).toContain('INSERT INTO fts5 (fts5, rowid, search_title');
+            expect(db.execCalls[0][0]).toContain("SELECT 'delete', id");
+            expect(db.execCalls[0][1]).toEqual([20]);
 
             db.execCalls = [];
             db.fts_table = 'fts4';
@@ -388,7 +389,7 @@ describe('OfflineSQLiteDB extended', () => {
                 const flat = allStrings(db.execCalls);
                 expect(flat.some((x) => x.includes('DELETE FROM songs WHERE lang = ?'))).toBe(true);
                 if (fts === 'fts5') {
-                    expect(flat.some((x) => x.includes('INSERT INTO fts5 (fts5, rowid) SELECT'))).toBe(true);
+                    expect(flat.some((x) => x.includes('INSERT INTO fts5 (fts5, rowid') && x.includes('WHERE lang = ?'))).toBe(true);
                 } else if (fts === 'fts4') {
                     expect(flat.some((x) => x.includes('DELETE FROM fts4 WHERE rowid IN'))).toBe(true);
                 } else {
@@ -430,7 +431,8 @@ describe('OfflineSQLiteDB extended', () => {
 
                 const first = db.execCalls[0];
                 if (fts === 'fts5') {
-                    expect(first[0]).toContain('INSERT INTO fts5 (fts5, rowid) SELECT');
+                    expect(first[0]).toContain('INSERT INTO fts5 (fts5, rowid');
+                    expect(first[0]).toContain('WHERE id IN (?)');
                 } else {
                     expect(first[0]).toContain('DELETE FROM fts4 WHERE rowid IN');
                 }
@@ -451,8 +453,35 @@ describe('OfflineSQLiteDB extended', () => {
         it('works with an empty data list', async () => {
             const db = createDB();
             db.singleQueryImpl = async () => [];
-            await db._populate_lang({}, lang, false);
+            await db._populate_lang({ data: [] }, lang, false);
             expect(db.transCalls).toEqual([{ rw: true }]);
+        });
+
+        it('rejects missing or malformed data instead of deleting the language', async () => {
+            const db = createDB();
+            db.singleQueryImpl = async () => [{ id: 1 }];
+            await expect(db._populate_lang({}, lang, false)).rejects.toThrow('Invalid language pack data');
+            expect(db.transCalls).toEqual([]);
+            expect(db.execCalls).toEqual([]);
+        });
+
+        it('clears old relations and fts rows for every imported batch', async () => {
+            const db = createDB();
+            db.fts_table = 'fts5';
+            db.singleQueryImpl = async () => [{ id: 2 }];
+            db._import_batch_size = 2;
+            db._add_songs = vi.fn();
+            const data = [2, 4, 5].map((id) => ({ id }));
+
+            await db._populate_lang({ data: data as any[] }, lang, false);
+
+            const sqls = allStrings(db.execCalls);
+            expect(sqls.filter((sql) => sql.includes('DELETE FROM song_source WHERE song_id IN'))).toHaveLength(2);
+            expect(sqls.filter((sql) => sql.includes('DELETE FROM album_songs WHERE song_id IN'))).toHaveLength(2);
+            expect(sqls.filter((sql) => sql.includes('DELETE FROM song_tags WHERE song_id IN'))).toHaveLength(2);
+            expect(
+                sqls.filter((sql) => sql.includes('INSERT INTO fts5') && sql.includes("SELECT 'delete'") && sql.includes('FROM songs WHERE id IN')),
+            ).toHaveLength(2);
         });
     });
 
@@ -806,6 +835,19 @@ describe('OfflineSQLiteDB extended', () => {
             expect(hQuery.params).toEqual(['b']);
             const hbQuery = db._prepare_query({ search: '', order_by: 'default', advanced_tags: {}, songkey: 'Hb' });
             expect(hbQuery.params).toEqual(['bb']);
+        });
+
+        it('sanitises unsafe order_by expressions and ignores unknown filter keys', () => {
+            const db = createDB();
+            const q = db._prepare_query({
+                search: '',
+                order_by: 'title;DROP TABLE songs;--',
+                advanced_tags: {},
+                foo: 'bar',
+            } as any);
+            expect(q.order_by).toContain('song_usage DESC');
+            expect(q.order_by).not.toContain('DROP');
+            expect(q.where).not.toContain('foo');
         });
 
         it('rejects invalid parameter types', () => {

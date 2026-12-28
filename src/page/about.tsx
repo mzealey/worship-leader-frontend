@@ -373,7 +373,7 @@ function get_about_content(appLang: string | undefined) {
                 {
                     title: t`Submit or correct a song`,
                     description: t`Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept "Chords", "Opensong" and "Elvanto" formats.`,
-                    access: `${path(t`Desktop header`, t`Submit New Song`)}; ${path(t`mobile bottom bar`, t`Submit New Song`)}; ${t`or`} ${path(t`song page`, '...', t`Submit New Song`)} ${t`or`} ${t`Correct Song`}`,
+                    access: `${path(t`Desktop header`, t`Submit New Song`)}; ${t`or`} ${path(t`song page`, '...', t`Submit New Song`)} ${t`or`} ${t`Correct Song`}`,
                     target: { to: '/', action: 'new-song', selector: '.edit-content' },
                 },
                 {

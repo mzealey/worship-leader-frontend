@@ -91,10 +91,24 @@ const DbLanguageSelectorInner = ({
     const visibleLangs = useMemo(() => (all_langs ?? []).filter((entry) => (is_player ? entry.quality_mp3_count : entry.count) > 0), [all_langs, is_player]);
 
     useEffect(() => {
-        if (visibleLangs.length) {
-            setSelectedLangs(new Set(visibleLangs.filter((e) => e.selected).map((e) => e.code)));
-        }
-    }, [visibleLangs, setSelectedLangs]);
+        if (!visibleLangs.length) return;
+        setSelectedLangs((prev) => {
+            const visibleCodes = new Set(visibleLangs.map((entry) => entry.code));
+            const next = new Set<DBLangCode>();
+            // Preserve selections that are hidden in this mode (for example
+            // languages without quality MP3s in Player mode).
+            for (const code of prev) {
+                if (!visibleCodes.has(code)) next.add(code);
+            }
+            for (const entry of all_langs ?? []) {
+                if (entry.selected && !visibleCodes.has(entry.code)) next.add(entry.code);
+            }
+            for (const entry of visibleLangs) {
+                if (entry.selected) next.add(entry.code);
+            }
+            return next;
+        });
+    }, [visibleLangs, all_langs, setSelectedLangs]);
 
     const updateSelectedLangs = useCallback(
         (code: DBLangCode, val: boolean) => {
@@ -241,7 +255,10 @@ function DbUpdateButton({ onClose, selectedLangs }: { onClose?: () => void; sele
         try {
             const db = await DB_AVAILABLE;
             await db.refresh_languages(false, false, (progress_perc) => setProgressPerc(progress_perc));
-            await db.populate_db();
+            // Pass a progress callback so populate_db also removes languages
+            // that were deselected rather than skipping because songs already
+            // exist in the database.
+            await db.populate_db(false, () => {});
 
             if (onClose) onClose();
 

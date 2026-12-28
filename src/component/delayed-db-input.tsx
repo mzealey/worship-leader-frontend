@@ -81,9 +81,13 @@ interface DelayedDBInputProps extends Omit<InputProps, 'onChange'> {
 
 export const DelayedDBInput = ({ immediateOnChange, onChange, inputRef, input: _input, ...props }: DelayedDBInputProps) => {
     const timerRef = useRef<number | undefined>(undefined);
+    const pending_ref = useRef({ value: 0 });
 
     useEffect(() => {
         return () => {
+            // Invalidate any in-flight DB_AVAILABLE lookup when unmounting.
+            // eslint-disable-next-line react-hooks/exhaustive-deps
+            pending_ref.current.value++;
             if (timerRef.current) {
                 clearTimeout(timerRef.current);
             }
@@ -94,6 +98,7 @@ export const DelayedDBInput = ({ immediateOnChange, onChange, inputRef, input: _
         if (timerRef.current) {
             clearTimeout(timerRef.current);
         }
+        const pending = ++pending_ref.current.value;
 
         if (immediateOnChange && immediateOnChange(inputValue)) {
             return true;
@@ -103,17 +108,14 @@ export const DelayedDBInput = ({ immediateOnChange, onChange, inputRef, input: _
             // probably triggered from clicking the x button - search straight away
             onChange(inputValue);
         } else {
-            let search_timeout = 0;
-            DB_AVAILABLE.then((db) => {
-                search_timeout = db.ideal_debounce();
+            void DB_AVAILABLE.then(
+                (db) => db.ideal_debounce(),
+                () => 250,
+            ).then((debounce_ms) => {
+                if (pending !== pending_ref.current.value) return;
+                const search_timeout = Math.min(1000, Math.max(250, debounce_ms));
+                timerRef.current = window.setTimeout(() => onChange(inputValue), search_timeout);
             });
-            if (search_timeout < 250) {
-                search_timeout = 250;
-            } else if (search_timeout > 1000) {
-                search_timeout = 1000;
-            }
-
-            timerRef.current = window.setTimeout(() => onChange(inputValue), search_timeout);
         }
         return false;
     };

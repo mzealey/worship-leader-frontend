@@ -94,10 +94,13 @@ function createDB(mod: typeof import('../src/db/offline-common'), favourite: any
 
 class FakeReadableStream {
     source: any;
+    controller: any;
+    static last: FakeReadableStream | undefined;
     constructor(source: any) {
         this.source = source;
-        const controller = { enqueue: vi.fn(), close: vi.fn() };
-        source.start(controller);
+        this.controller = { enqueue: vi.fn(), close: vi.fn(), error: vi.fn() };
+        FakeReadableStream.last = this;
+        source.start(this.controller);
     }
 }
 
@@ -356,16 +359,113 @@ describe('OfflineDBCommon', () => {
             await expect(db.add_languages(['en', 'tr'], true)).rejects.toBe('Too many langpacks failed to download');
         });
 
-        it('rethrows network errors from fetching', async () => {
+        it('skips individual fetch failures under the failure tolerance', async () => {
             const mod = await loadModules();
             const db = createDB(mod);
             vi.spyOn(console, 'error').mockImplementation(() => {});
+            vi.spyOn(console, 'log').mockImplementation(() => {});
+            loadSongLanguages.mockReturnValue({
+                en: { size: 10, count: 3 },
+                tr: { size: 10, count: 2 },
+                fr: { size: 10, count: 1 },
+                de: { size: 10, count: 1 },
+            });
+            vi.stubGlobal(
+                'fetch',
+                vi.fn(async (url: string) => {
+                    if (url.endsWith('en.json')) throw new Error('network down');
+                    return { ok: true, status: 200, headers: { get: () => null }, body: null, json: () => Promise.resolve({ data: [] }) };
+                }),
+            );
+
+            await db.add_languages(['en', 'tr', 'fr', 'de'], true);
+            const lastUpdate = persistentStorage.getObj('fake-update', {}) as any;
+            expect(lastUpdate.en).toBeUndefined();
+            expect(lastUpdate.tr).toBeDefined();
+            expect(lastUpdate.fr).toBeDefined();
+            expect(lastUpdate.de).toBeDefined();
+        });
+
+        it('skips malformed language pack JSON without deleting existing data', async () => {
+            const mod = await loadModules();
+            const db = createDB(mod);
+            vi.spyOn(console, 'log').mockImplementation(() => {});
+            loadSongLanguages.mockReturnValue({
+                en: { size: 10, count: 4 },
+                tr: { size: 10, count: 3 },
+                fr: { size: 10, count: 2 },
+                de: { size: 10, count: 1 },
+            });
+            const impl = vi.fn(async (_data: unknown, _lang?: string) => {});
+            db._populate_langImpl = impl;
+            vi.stubGlobal(
+                'fetch',
+                vi.fn(async (url: string) => {
+                    if (url.endsWith('en.json')) {
+                        return {
+                            ok: true,
+                            status: 200,
+                            headers: { get: () => null },
+                            body: null,
+                            json: () => Promise.resolve({ error: 'bad proxy response' }),
+                        };
+                    }
+                    return { ok: true, status: 200, headers: { get: () => null }, body: null, json: () => Promise.resolve({ data: [] }) };
+                }),
+            );
+
+            await db.add_languages(['en', 'tr', 'fr', 'de'], true);
+
+            expect(impl.mock.calls.map((call) => call[1]).sort()).toEqual(['de', 'fr', 'tr']);
+            const lastUpdate = persistentStorage.getObj('fake-update', {}) as any;
+            expect(lastUpdate.en).toBeUndefined();
+            expect(lastUpdate.tr).toBeDefined();
+            expect(lastUpdate.fr).toBeDefined();
+            expect(lastUpdate.de).toBeDefined();
+        });
+
+        it('skips HTTP-error language pack responses without populating them', async () => {
+            const mod = await loadModules();
+            const db = createDB(mod);
+            vi.spyOn(console, 'log').mockImplementation(() => {});
+            loadSongLanguages.mockReturnValue({
+                en: { size: 10, count: 4 },
+                tr: { size: 10, count: 3 },
+                fr: { size: 10, count: 2 },
+                de: { size: 10, count: 1 },
+            });
+            const impl = vi.fn(async (_data: unknown, _lang?: string) => {});
+            db._populate_langImpl = impl;
+            vi.stubGlobal(
+                'fetch',
+                vi.fn(async (url: string) => {
+                    if (url.endsWith('tr.json')) {
+                        return { ok: false, status: 500, headers: { get: () => null }, body: null, json: () => Promise.resolve({ data: [] }) };
+                    }
+                    return { ok: true, status: 200, headers: { get: () => null }, body: null, json: () => Promise.resolve({ data: [] }) };
+                }),
+            );
+
+            await db.add_languages(['en', 'tr', 'fr', 'de'], true);
+
+            expect(impl.mock.calls.map((call) => call[1]).sort()).toEqual(['de', 'en', 'fr']);
+            const lastUpdate = persistentStorage.getObj('fake-update', {}) as any;
+            expect(lastUpdate.tr).toBeUndefined();
+            expect(lastUpdate.en).toBeDefined();
+            expect(lastUpdate.fr).toBeDefined();
+            expect(lastUpdate.de).toBeDefined();
+        });
+
+        it('fails when too many language pack fetches fail', async () => {
+            const mod = await loadModules();
+            const db = createDB(mod);
+            vi.spyOn(console, 'log').mockImplementation(() => {});
             vi.stubGlobal(
                 'fetch',
                 vi.fn(async () => Promise.reject(new Error('network down'))),
             );
 
-            await expect(db.add_languages(['en'], true)).rejects.toThrow('network down');
+            await expect(db.add_languages(['en'], true)).rejects.toBe('Too many langpacks failed to download');
         });
 
         it('downloads multiple languages in parallel for foreground imports', async () => {
@@ -543,6 +643,28 @@ describe('OfflineDBCommon', () => {
     });
 
     describe('progress tracking', () => {
+        it('forwards body reader errors to the wrapped stream', async () => {
+            const mod = await loadModules();
+            const db = createDB(mod);
+            db._populate_langImpl = vi.fn(async () => {});
+            vi.stubGlobal('Response', FakeResponse);
+            vi.stubGlobal('ReadableStream', FakeReadableStream);
+            vi.stubGlobal(
+                'fetch',
+                vi.fn(async () => ({
+                    status: 200,
+                    headers: { get: () => null },
+                    body: { getReader: () => ({ read: () => Promise.reject(new Error('connection reset')) }) },
+                    json: () => Promise.resolve({ data: [] }),
+                })),
+            );
+
+            await db.add_languages(['en'], true);
+            await Promise.resolve();
+            await Promise.resolve();
+            expect(FakeReadableStream.last!.controller.error).toHaveBeenCalledWith(expect.objectContaining({ message: 'connection reset' }));
+        });
+
         it('streams responses with content-length and reports bytes read', async () => {
             const mod = await loadModules();
             const db = createDB(mod);

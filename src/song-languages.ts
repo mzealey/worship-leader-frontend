@@ -28,7 +28,7 @@ export interface SongLanguage {
 export function refresh_song_languages(): Promise<Record<DBLangCode, SongLanguage>> {
     // Don't continually hit the server, but refetch when the app has been
     // restarted if requested via this method
-    if (_song_languages_last_load && _song_languages_last_load - Date.now() < 3600 * 1000 && _song_languages_last_promise) return _song_languages_last_promise;
+    if (_song_languages_last_load && Date.now() - _song_languages_last_load < 3600 * 1000 && _song_languages_last_promise) return _song_languages_last_promise;
 
     _song_languages_last_promise = undefined;
 

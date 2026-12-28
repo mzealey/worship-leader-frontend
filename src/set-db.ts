@@ -186,15 +186,30 @@ export class SetDB {
         on_set_db_update.next();
     }
 
-    async _watch_live_set(set_uuid: string, v = 0): Promise<SetEntry | void | null> {
+    async _watch_live_set(set_uuid: string, v = 0, timeout_ms?: number): Promise<SetEntry | void | null> {
         // As set uuids are unique and copied from the original shared set
         // there should only ever be one of these in the local set database.
         // Signal a duplicate add attempt by an empty resolved promise.
         if (this._watchers[set_uuid]) return;
 
         return new Promise((resolve) => {
+            let settled = false;
+            let timeout_id: ReturnType<typeof setTimeout> | undefined;
+            const channel = `sets/${set_uuid}`;
+            const clear_timeout = () => {
+                if (timeout_id !== undefined) {
+                    clearTimeout(timeout_id);
+                    timeout_id = undefined;
+                }
+            };
             const callback = (res: SetEntry | null) => {
-                resolve(res);
+                const first_response = !settled;
+                if (first_response) {
+                    settled = true;
+                    clear_timeout();
+                    resolve(res ?? null);
+                }
+
                 const set_id = this._watchers[set_uuid];
                 if (!res || !set_id) return;
 
@@ -210,7 +225,16 @@ export class SetDB {
 
                 this._save_sets();
             };
-            eventSocket.register_listener(`sets/${set_uuid}`, callback, { v });
+            if (timeout_ms !== undefined && timeout_ms > 0) {
+                timeout_id = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    timeout_id = undefined;
+                    eventSocket.unregister_listener(channel);
+                    resolve(null);
+                }, timeout_ms);
+            }
+            eventSocket.register_listener(channel, callback, { v });
         });
     }
 
@@ -246,12 +270,23 @@ export class SetDB {
         const existing = this._get_set_by_uuid(set_uuid);
         if (existing) return existing.id;
 
-        const res = await this._watch_live_set(set_uuid);
+        const res = await this._watch_live_set(set_uuid, 0, 5000);
 
-        // If no res then there was already a set with this uuid, find and return it
-        if (!res) return this._watchers[set_uuid];
+        // If res is undefined then there was already a watcher for this uuid,
+        // find and return its set id.
+        if (res === undefined) {
+            const watched_id = this._watchers[set_uuid];
+            if (watched_id) return watched_id;
+            throw new Error('Live set not found');
+        }
 
-        const set = this._create_set(res.name, set_uuid, res.v, res.songs);
+        if (!res || res.deleted || typeof res.name !== 'string' || !Array.isArray(res.songs)) {
+            eventSocket.unregister_listener(`sets/${set_uuid}`);
+            throw new Error('Live set not found');
+        }
+
+        const v = typeof res.v === 'number' && Number.isFinite(res.v) ? res.v : 0;
+        const set = this._create_set(res.name, set_uuid, v, res.songs);
         this._add_watcher(set_uuid, set.id);
 
         // In the future we may wish to make live sets read/write in
@@ -325,15 +360,16 @@ export class SetDB {
         const set = this._get_set(set_id);
         if (!set || set.ro) throw 'Set not writable';
 
-        let p: Promise<void> = Promise.resolve();
-        songs.forEach((song) => {
-            const details = this._find_song_in_set(set_id, song.song_id);
-            if (details) {
-                // already exists
-                p = Promise.reject();
-                return;
-            }
+        const existing_ids = new Set(set.songs.map((song) => song.song_id));
+        const seen_ids = new Set<number>();
+        for (const song of songs) {
+            if (existing_ids.has(song.song_id) || seen_ids.has(song.song_id)) throw undefined;
+            seen_ids.add(song.song_id);
+        }
 
+        if (!songs.length) return;
+
+        for (const song of songs) {
             // TODO: Validate the song before adding
             const normalized: SetSong = {
                 song_id: song.song_id,
@@ -341,10 +377,9 @@ export class SetDB {
                 capo: song.capo,
             };
             set.songs.push(normalized);
-        });
+        }
 
         this._set_changed(set);
-        return p;
     }
 
     update_song_in_set(set_id: number, song_id: number, song_key?: string | number, capo?: number) {
@@ -479,7 +514,9 @@ export class SetDB {
 
     mark_shared_live(set_id: number, shared_live: IntBool = 1): void {
         const set = this._get_set(set_id);
-        if (set) set.shared_live = shared_live;
+        if (!set || set.ro || set.shared_live === shared_live) return;
+        set.shared_live = shared_live;
+        this._set_changed(set);
     }
 
     get_set_title(set_id: number) {

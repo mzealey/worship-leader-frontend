@@ -211,6 +211,7 @@ describe('routes', () => {
             createSetFromUrl.mockRejectedValueOnce(new Error('server error'));
             renderRoute('/page-set-list?set_uuid=abc');
             await vi.waitFor(() => expect(errorSpy).toHaveBeenCalledWith('Failed to create set from URL', expect.any(Error)));
+            expect(await screen.findByTestId('page-list')).toBeInTheDocument();
         });
     });
 

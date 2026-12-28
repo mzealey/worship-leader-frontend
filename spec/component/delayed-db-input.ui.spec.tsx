@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createDbMock } from '../helpers/mocks/db';
@@ -151,5 +151,35 @@ describe('DelayedDBInput', () => {
 
         const { unmount } = renderWithProviders(<DelayedDBInput onChange={onChange} />);
         unmount();
+    });
+
+    it('uses the adaptive debounce time from the active database', async () => {
+        vi.resetModules();
+        vi.clearAllMocks();
+        vi.doMock('../../src/db', () => ({
+            DB_AVAILABLE: Promise.resolve({ ideal_debounce: () => 750 }),
+        }));
+        const mod = await import('../../src/component/delayed-db-input');
+        const onChange = vi.fn();
+        const scheduled: Array<{ callback: () => void; delay: number | undefined }> = [];
+        const timeoutSpy = vi.spyOn(window, 'setTimeout').mockImplementation(((callback: () => void, delay?: number) => {
+            scheduled.push({ callback, delay });
+            return 1;
+        }) as unknown as typeof window.setTimeout);
+        try {
+            renderWithProviders(<mod.DelayedDBInput onChange={onChange} />);
+            const input = document.querySelector('input')!;
+            fireEvent.input(input, { target: { value: 'grace' } });
+            await Promise.resolve();
+            await Promise.resolve();
+            await Promise.resolve();
+            const debounce = scheduled.find((entry) => entry.delay === 750);
+            expect(debounce).toBeDefined();
+            expect(onChange).not.toHaveBeenCalled();
+            debounce!.callback();
+            expect(onChange).toHaveBeenCalledWith('grace');
+        } finally {
+            timeoutSpy.mockRestore();
+        }
     });
 });

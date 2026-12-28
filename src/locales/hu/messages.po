@@ -637,6 +637,10 @@ msgstr "A dalt általad választott sebességgel görgeti lefelé a képernyőn,
 msgid "under the ... menu"
 msgstr "a ... menü alatt"
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "Link másolása"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "Második fordítás megjelenítése a fő dal mellett két egyenlő szélességű oszlopban. A másodlagos oszlop csak dalszöveget tartalmaz, akkordok és akkord ujjrendek nélkül. Válassz másik fordítást a legördülő listából, vagy válts dalt."
@@ -1710,10 +1714,6 @@ msgstr "Album kiválasztása"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Törlöd a Set-et?"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "mobil alsó sáv"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

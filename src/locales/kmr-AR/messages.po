@@ -637,6 +637,10 @@ msgstr "لاڤژێ ب لەزایا كو تۆ هْلبژِری دْه شاشەی�
 msgid "under the ... menu"
 msgstr "لِ ژێر مێنیوی ..."
 
+#: src/page/sharer.tsx
+msgid "Copy Link"
+msgstr "لینکێ کۆپیا بکە"
+
 #: src/page/about.tsx
 msgid "Show a second translation beside the main song in two equal-width columns. The secondary column is lyrics only, without chords or chord fingerings. Pick another translation from the dropdown or switch songs."
 msgstr "وەرگێڕانەکا دووەم لِ پالا لاڤژا سەرەکی دْه دوو ستوونێن هەم‌پانییدا نیشان بدە. ستوونا دووەم تەنێ پەیڤ هەیە، بێ کوردان یان تلیینێن کوردان. وەرگێڕانەکا دی ژْ لیستا داکەڤتیاری هلبژێرە یان لاڤژان بگوهێرە."
@@ -1710,10 +1714,6 @@ msgstr "آلبومێ هْلبْژِرَه"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "كومِه ژِبْبَه؟"
-
-#: src/page/about.tsx
-msgid "mobile bottom bar"
-msgstr "بارا ژێرێ یا مۆبایلێ"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."

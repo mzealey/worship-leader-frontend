@@ -240,17 +240,22 @@ export function download_file(song_id: number, file: DownloadableFile, song_titl
     if (!file.download_path) {
         if (is_chrome_extension()) {
             file_promise = new Promise<DownloadedFileDetails>((resolve, reject) => {
+                let download_id: number | undefined;
+                const cleanup = () => chrome.downloads.onChanged.removeListener(onchanged);
                 const onchanged = (data: ChromeDownloadDelta) => {
+                    if (data.id !== download_id) return;
                     if (!data.state) return;
 
                     // Catch any errors like user cancelling
                     if (['complete', 'in_progress'].indexOf(data.state.current ?? '') < 0) {
+                        cleanup();
                         reject('Download cancelled or something - state changed to' + data.state.current);
                         return;
                     }
 
                     if (data.state.current !== 'complete') return;
 
+                    cleanup();
                     const details: DownloadedFileDetails = {
                         download_id: data.id,
                     };
@@ -261,12 +266,15 @@ export function download_file(song_id: number, file: DownloadableFile, song_titl
                         },
                         (issue) => reject(issue),
                     );
-                    chrome.downloads.onChanged.removeListener(onchanged);
                 };
 
-                chrome.downloads.download({ url: file.path }, (/*download_id*/) => {
-                    if (chrome.runtime.lastError) reject(chrome.runtime.lastError);
-                    else chrome.downloads.onChanged.addListener(onchanged);
+                chrome.downloads.download({ url: file.path }, (id) => {
+                    if (chrome.runtime.lastError) {
+                        reject(chrome.runtime.lastError);
+                        return;
+                    }
+                    download_id = id;
+                    chrome.downloads.onChanged.addListener(onchanged);
                 });
             });
         } else if (is_cordova() && 'BackgroundTransfer' in window) {
@@ -310,7 +318,10 @@ export function download_file(song_id: number, file: DownloadableFile, song_titl
                     local_url = details.local_url;
                     return is_local_url_allowed();
                 },
-                () => download_set_class({ loading: 0, active: 0 }), // error
+                (err) => {
+                    download_set_class({ loading: 0, active: 0 });
+                    throw err;
+                },
             )
             .then(
                 (local_allowed) => {

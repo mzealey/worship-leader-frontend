@@ -41,11 +41,7 @@ describe('set', function () {
 
             expect(result).toBe(1);
             expect(mockSET_DB.create_set).toHaveBeenCalledWith('Test Set');
-            expect(mockSET_DB.add_songs_to_set).toHaveBeenCalledWith(1, [
-                { song_id: 1, song_key: undefined, capo: NaN },
-                { song_id: 2, song_key: undefined, capo: NaN },
-                { song_id: 3, song_key: undefined, capo: NaN },
-            ]);
+            expect(mockSET_DB.add_songs_to_set).toHaveBeenCalledWith(1, [{ song_id: 1 }, { song_id: 2 }, { song_id: 3 }]);
         });
 
         it('creates a normal set with keys and capos', async function () {
@@ -129,6 +125,55 @@ describe('set', function () {
             expect(second).toBe(2);
         });
 
+        it('keeps missing capos undefined rather than NaN or zero', async function () {
+            await setMod.create_set_from_url({
+                new_set: 'Mixed Capos',
+                song_ids: '1,2',
+                capos: '0,',
+            });
+
+            expect(mockSET_DB.add_songs_to_set).toHaveBeenCalledWith(1, [{ song_id: 1, capo: 0 }, { song_id: 2 }]);
+        });
+
+        it('rejects duplicate song ids before creating a set', async function () {
+            await expect(
+                setMod.create_set_from_url({
+                    new_set: 'Duplicates',
+                    song_ids: '1,1',
+                }),
+            ).rejects.toThrow('Duplicate song in set');
+
+            expect(mockSET_DB.create_set).not.toHaveBeenCalled();
+            expect(mockSET_DB.add_songs_to_set).not.toHaveBeenCalled();
+        });
+
+        it('falls back to the snapshot when a live set is unavailable', async function () {
+            mockSET_DB.create_live_set.mockRejectedValueOnce(new Error('Live set not found'));
+
+            const result = await setMod.create_set_from_url({
+                set_uuid: 'missing-uuid',
+                new_set: 'Fallback Set',
+                song_ids: '1,2',
+                keys: 'C,D',
+                capos: '0,2',
+            });
+
+            expect(result).toBe(1);
+            expect(mockSET_DB.create_live_set).toHaveBeenCalledWith('missing-uuid');
+            expect(mockSET_DB.create_set).toHaveBeenCalledWith('Fallback Set');
+            expect(mockSET_DB.add_songs_to_set).toHaveBeenCalledWith(1, [
+                { song_id: 1, song_key: 'C', capo: 0 },
+                { song_id: 2, song_key: 'D', capo: 2 },
+            ]);
+        });
+
+        it('rethrows live set failures when no snapshot is available', async function () {
+            mockSET_DB.create_live_set.mockRejectedValueOnce(new Error('Live set not found'));
+
+            await expect(setMod.create_set_from_url({ set_uuid: 'missing-uuid' })).rejects.toThrow('Live set not found');
+            expect(mockSET_DB.create_set).not.toHaveBeenCalled();
+        });
+
         it('handles URL-encoded commas in keys', async function () {
             await setMod.create_set_from_url({
                 new_set: 'URL Encoded',
@@ -138,8 +183,8 @@ describe('set', function () {
 
             // %2C decodes to , which then splits; %23 decodes to #
             expect(mockSET_DB.add_songs_to_set).toHaveBeenCalledWith(1, [
-                { song_id: 1, song_key: 'C#', capo: NaN },
-                { song_id: 2, song_key: 'D#', capo: NaN },
+                { song_id: 1, song_key: 'C#' },
+                { song_id: 2, song_key: 'D#' },
             ]);
         });
     });

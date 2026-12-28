@@ -1,4 +1,11 @@
 10.2.1 - 22/12/2026
+- Harden offline search filters and sort order against SQL injection and prune unknown key=value filters
+- Validate settings import/export, chord colours, background images and option types to prevent stored XSS and crashes from malformed data files
+- Validate downloaded language packs before importing so malformed or error responses cannot wipe a language, wait for async WASM imports to commit, clear stale song relations on updates, and fix FTS maintenance SQL (FTS remains disabled pending issue #7 validation)
+- Make language download failures respect the retry tolerance, forward stream errors, preserve hidden Player-mode language selections and remove deselected languages immediately
+- Add live-set subscription timeouts and snapshot fallback for offline/unknown share links, persist live-share flags, make duplicate song additions atomic, and normalise missing share-link capos
+- Fix set/database edge cases: background image size limits, corrupted persistent JSON, failed Chrome download fallback/listener cleanup, serialized WASM reads, online metadata retries, event queue reconnect/retry persistence, search error states and adaptive input debounce
+- Refresh Help/About paths and translate the share dialog Copy Link label, plus regression tests for all fixes
 - Fix Help guide RTL support with locale-derived dialog direction, mirrored access arrows and right-aligned text
 - Translate the Help guide and all new settings, sheet music, print songbook and mobile Help strings into all 28 UI languages
 - Rework the Help guide as a tabbed dialog with concise copy, clickable access paths that highlight the destination, inline setting controls and section links, dynamic song format examples, direct song language access, a contact email link and a sheet music help card, and rename About to Help with a question-mark icon

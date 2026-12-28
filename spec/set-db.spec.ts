@@ -295,7 +295,7 @@ describe('set-db module', function () {
                 expect(SET_DB._data.sets[1].songs).toEqual(songs);
             });
 
-            it('rejects if any song already exists', async function () {
+            it('rejects if any song already exists without partially mutating the set', async function () {
                 await SET_DB.add_song_to_set(1, 1, 'C', 0);
 
                 const songs = [
@@ -304,6 +304,21 @@ describe('set-db module', function () {
                 ];
 
                 await expect(SET_DB.add_songs_to_set(1, songs)).rejects.toBeUndefined();
+                expect(SET_DB._data.sets[1].songs.map((song) => song.song_id)).toEqual([1]);
+                expect(SET_DB._data.sets[1].v).toBe(1);
+            });
+
+            it('rejects duplicate ids within the same call atomically', async function () {
+                await expect(
+                    SET_DB.add_songs_to_set(1, [
+                        { song_id: 1, song_key: 'C', capo: 0 },
+                        { song_id: 1, song_key: 'D', capo: 1 },
+                        { song_id: 2, song_key: 'E', capo: 2 },
+                    ]),
+                ).rejects.toBeUndefined();
+
+                expect(SET_DB._data.sets[1].songs).toEqual([]);
+                expect(SET_DB._data.sets[1].v).toBe(0);
             });
         });
 
@@ -513,6 +528,29 @@ describe('set-db module', function () {
 
                 const result = await SET_DB.create_live_set('duplicate-uuid');
                 expect(result).toBe(1);
+            });
+
+            it('rejects minimal responses that do not contain the set data', async function () {
+                mockEventSocket.register_listener.mockImplementation((channel: any, callback: any) => {
+                    callback({ v: 1 });
+                });
+
+                await expect(SET_DB.create_live_set('minimal-uuid')).rejects.toThrow('Live set not found');
+                expect(mockEventSocket.unregister_listener).toHaveBeenCalledWith('sets/minimal-uuid');
+                expect(SET_DB._get_set_by_uuid('minimal-uuid')).toBeUndefined();
+            });
+
+            it('times out when the server never responds to a subscription', async function () {
+                vi.useFakeTimers();
+                mockEventSocket.register_listener.mockImplementation(() => {});
+                try {
+                    const expectation = expect(SET_DB.create_live_set('missing-uuid')).rejects.toThrow('Live set not found');
+                    await vi.advanceTimersByTimeAsync(5000);
+                    await expectation;
+                    expect(mockEventSocket.unregister_listener).toHaveBeenCalledWith('sets/missing-uuid');
+                } finally {
+                    vi.useRealTimers();
+                }
             });
         });
 
@@ -814,12 +852,21 @@ describe('set-db module', function () {
         });
 
         describe('mark_shared_live', function () {
-            it('marks set as shared live', async function () {
+            it('marks set as shared live, persists it and queues a sync event', async function () {
+                const sendSetEvent = mockEventSocket.add_queue.mock.results[0].value;
                 await SET_DB.create_set('Test Set');
+                await SET_DB.add_song_to_set(1, 1, 'C', 0);
+                sendSetEvent.mockClear();
 
                 SET_DB.mark_shared_live(1, 1);
 
                 expect(SET_DB._data.sets[1].shared_live).toBe(1);
+                expect(SET_DB._data.sets[1].v).toBe(2);
+                expect(sendSetEvent).toHaveBeenCalledWith(
+                    expect.objectContaining({ shared_live: 1, uuid: SET_DB._data.sets[1].uuid }),
+                    SET_DB._data.sets[1].uuid,
+                );
+                expect((persistentStorage.getObj('set_data') as any).sets[1].shared_live).toBe(1);
             });
 
             it('unmarks set as shared live', async function () {

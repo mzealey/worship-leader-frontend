@@ -48,4 +48,8 @@ export const SQL = {
     add_song_album: 'INSERT OR IGNORE INTO album_songs (song_id, album_id, track) VALUES (?,?,?)',
     add_song_source: 'INSERT OR REPLACE INTO song_source (song_id, song_source_info_id, number) VALUES (?,?,?)',
     add_song_tag: 'INSERT OR REPLACE INTO song_tags (song_id, tag_id) VALUES (?,?)',
+
+    delete_song_albums: 'DELETE FROM album_songs WHERE song_id = ?',
+    delete_song_sources: 'DELETE FROM song_source WHERE song_id = ?',
+    delete_song_tags: 'DELETE FROM song_tags WHERE song_id = ?',
 };

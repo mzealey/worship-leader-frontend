@@ -179,7 +179,7 @@ export const PageSharer = ({ url: propUrl, subject, title, file, onClose }: Page
                         <ListItemIcon>
                             <Icon.Copy />
                         </ListItemIcon>
-                        <ListItemText primary="Copy Link" />
+                        <ListItemText primary={t`Copy Link`} />
                     </ListItemButton>
                 </ListItem>
 

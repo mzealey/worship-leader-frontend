@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BACKGROUND_IMAGE_MAX_HEIGHT, BACKGROUND_IMAGE_MAX_WIDTH, read_background_image_file } from '../src/background-image';
+import {
+    BACKGROUND_IMAGE_MAX_HEIGHT,
+    BACKGROUND_IMAGE_MAX_STORED_LENGTH,
+    BACKGROUND_IMAGE_MAX_WIDTH,
+    read_background_image_file,
+} from '../src/background-image';
 
 describe('read_background_image_file', () => {
     afterEach(() => {
@@ -73,5 +78,33 @@ describe('read_background_image_file', () => {
         );
         const file = new File(['hello'], 'bg.png', { type: 'image/png' });
         await expect(read_background_image_file(file)).resolves.toBe('data:image/png;base64,aGVsbG8=');
+    });
+
+    it('does not return compressed data URLs larger than the stored size limit', async () => {
+        const huge = 'A'.repeat(BACKGROUND_IMAGE_MAX_STORED_LENGTH);
+        const canvas = {
+            width: 0,
+            height: 0,
+            getContext: vi.fn(() => ({ fillStyle: '', fillRect: vi.fn(), drawImage: vi.fn() })),
+            toDataURL: vi.fn((type: string) => `data:${type};base64,${huge}`),
+        };
+        const original_create_element = document.createElement.bind(document);
+        vi.spyOn(document, 'createElement').mockImplementation(((tag: string) => {
+            if (tag === 'canvas') return canvas as unknown as HTMLCanvasElement;
+            return original_create_element(tag as keyof HTMLElementTagNameMap);
+        }) as typeof document.createElement);
+        vi.stubGlobal(
+            'createImageBitmap',
+            vi.fn(async () => ({ width: 800, height: 600, close: vi.fn() })),
+        );
+
+        const file = new File(['hello'], 'bg.png', { type: 'image/png' });
+        await expect(read_background_image_file(file)).resolves.toBe('data:image/png;base64,aGVsbG8=');
+    });
+
+    it('rejects uncompressed images larger than the stored size limit', async () => {
+        vi.stubGlobal('createImageBitmap', undefined);
+        const file = new File(['x'.repeat(BACKGROUND_IMAGE_MAX_STORED_LENGTH)], 'big.png', { type: 'image/png' });
+        await expect(read_background_image_file(file)).rejects.toThrow('Image is too large');
     });
 });

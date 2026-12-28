@@ -5,7 +5,7 @@ import { persistentStorage } from '../persistent-storage.es5';
 import { is_quality_mp3 } from '../quality-mp3';
 import type { Album, Song, SongShortData, SongSource } from '../song';
 import type { _SearchMetaResult } from './common';
-import { type DBFilters, type SearchMetaFilters } from './common';
+import { sanitize_order_by, type DBFilters, type SearchMetaFilters } from './common';
 import { get_array_field, get_decompressed_key, get_number_field, maybe_recursive_decompress } from './compressed-key-map';
 import { OfflineDBCommon, type LangPackResponse } from './offline-common';
 import { SQL } from './offline-sqlite-sql';
@@ -90,7 +90,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         return (await this.list_loaded_langs()).length > 0;
     }
 
-    _add_songs(exec: ExecFunction, songs: Array<Record<string, unknown>>, is_compressed?: boolean): void {
+    _add_songs(exec: ExecFunction, songs: Array<Record<string, unknown>>, is_compressed?: boolean): void | Promise<void> {
         // Called within a transaction
         const compressed = !!is_compressed;
 
@@ -155,9 +155,10 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             ]);
 
             if (this.fts_table) {
-                exec(`INSERT INTO ${this.fts_table} (rowid, search_title, search_text, search_meta) values (?,?,?,?)`, [
+                exec(`INSERT INTO ${this.fts_table} (rowid, search_title, alternative_search_titles, search_text, search_meta) values (?,?,?,?,?)`, [
                     id,
                     get_decompressed_key(compressed, song, 'search_title', ''),
+                    alternativeSearchTitles.length ? JSON.stringify(alternativeSearchTitles) : null,
                     get_decompressed_key(compressed, song, 'search_text', ''),
                     get_decompressed_key(compressed, song, 'search_meta', ''),
                 ]);
@@ -181,13 +182,41 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         }
     }
 
+    // Remove FTS index entries and relational rows for songs that are about
+    // to be re-imported/replaced. Old song rows still exist in songs at this
+    // point, so FTS5 can read the old column values required by its delete
+    // command.
+    _cleanup_import_batch(exec: ExecFunction, ids: number[]): void {
+        if (!ids.length) return;
+        const placeholders = _generate_in_placeholders(ids.length);
+        if (this.fts_table) {
+            if (this.fts_table == 'fts5')
+                exec(
+                    `INSERT INTO ${this.fts_table} (${this.fts_table}, rowid, search_title, alternative_search_titles, search_text, search_meta)
+                     SELECT 'delete', id, search_title, alternative_search_titles, search_text, search_meta FROM songs WHERE id IN ${placeholders}`,
+                    ids,
+                );
+            else exec(`DELETE FROM ${this.fts_table} WHERE rowid IN ${placeholders}`, ids);
+        }
+        exec(
+            [`DELETE FROM song_source WHERE song_id IN ${placeholders}`, ids],
+            [`DELETE FROM album_songs WHERE song_id IN ${placeholders}`, ids],
+            [`DELETE FROM song_tags WHERE song_id IN ${placeholders}`, ids],
+        );
+    }
+
     // Given a single song that does not exist in the database, add it into the
     // database
     async add_song(song: Song): Promise<void> {
-        await this.rw_trans((exec) => {
+        await this.rw_trans(async (exec) => {
             // Kill off any remanent first. Only need to do this when replacing a song
             if (this.fts_table) {
-                if (this.fts_table == 'fts5') exec(`INSERT INTO ${this.fts_table} (${this.fts_table}, rowid) VALUES (?, ?)`, ['delete', song.id]);
+                if (this.fts_table == 'fts5')
+                    exec(
+                        `INSERT INTO ${this.fts_table} (${this.fts_table}, rowid, search_title, alternative_search_titles, search_text, search_meta)
+                         SELECT 'delete', id, search_title, alternative_search_titles, search_text, search_meta FROM songs WHERE id = ?`,
+                        [song.id],
+                    );
                 else exec(`DELETE FROM ${this.fts_table} WHERE rowid = ?`, [song.id]);
             }
 
@@ -198,7 +227,8 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                 ['DELETE FROM album_songs WHERE song_id = ?', [song.id]],
             );
 
-            this._add_songs(exec, [song as unknown as Record<string, unknown>]);
+            const add_result = this._add_songs(exec, [song as unknown as Record<string, unknown>]);
+            if (add_result) await add_result;
         });
     }
 
@@ -412,8 +442,9 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         is_compressed: boolean,
         rows_loaded_callback?: (count: number, total: number) => void,
     ): Promise<void> {
+        if (!Array.isArray(to_import.data)) throw new Error('Invalid language pack data');
         const current_ids = (await this.single_query<{ id: number }>('SELECT id FROM songs WHERE lang = ?', [lang_code])).map((row) => row.id as number);
-        const importData = [...((to_import.data as Song[]) ?? [])];
+        const importData = [...(to_import.data as Song[])];
         const import_ids = new Set<number>(
             importData
                 .map((song) => Number(get_decompressed_key(is_compressed, song as unknown as Record<string, unknown>, 'id')))
@@ -426,7 +457,11 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             await this.rw_trans((exec) => {
                 if (this.fts_table) {
                     if (this.fts_table == 'fts5')
-                        exec(`INSERT INTO ${this.fts_table} (${this.fts_table}, rowid) SELECT 'delete', id FROM songs WHERE lang = ?`, [lang_code]);
+                        exec(
+                            `INSERT INTO ${this.fts_table} (${this.fts_table}, rowid, search_title, alternative_search_titles, search_text, search_meta)
+                             SELECT 'delete', id, search_title, alternative_search_titles, search_text, search_meta FROM songs WHERE lang = ?`,
+                            [lang_code],
+                        );
                     else exec(`DELETE FROM ${this.fts_table} WHERE rowid IN ( SELECT id FROM songs WHERE lang = ? )`, [lang_code]);
                 }
                 exec(
@@ -448,7 +483,11 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             await this.rw_trans((exec) => {
                 if (this.fts_table) {
                     if (this.fts_table == 'fts5')
-                        exec(`INSERT INTO ${this.fts_table} (${this.fts_table}, rowid) SELECT 'delete', id FROM songs id in ${placeholders}`, ids_to_delete);
+                        exec(
+                            `INSERT INTO ${this.fts_table} (${this.fts_table}, rowid, search_title, alternative_search_titles, search_text, search_meta)
+                             SELECT 'delete', id, search_title, alternative_search_titles, search_text, search_meta FROM songs WHERE id IN ${placeholders}`,
+                            ids_to_delete,
+                        );
                     else exec(`DELETE FROM ${this.fts_table} WHERE rowid IN ${placeholders}`, ids_to_delete);
                 }
                 exec(
@@ -463,7 +502,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
         // Load in batched txns to allow other db access to go on without being
         // blocked so much. Update the spinner periodically as it's going on.
         const len = importData.length;
-        await this.rw_trans((exec) => {
+        await this.rw_trans(async (exec) => {
             while (importData.length) {
                 // In theory this should interrupt the frontend querying etc
                 // less than a single large txn especially when importing a
@@ -471,7 +510,13 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                 // slows down the load process
                 //await this.rw_trans(exec => this._add_songs(exec, to_import.data.splice(0, this._import_batch_size), is_compressed));
 
-                this._add_songs(exec, importData.splice(0, this._import_batch_size) as unknown as Array<Record<string, unknown>>, is_compressed);
+                const batch = importData.splice(0, this._import_batch_size) as unknown as Array<Record<string, unknown>>;
+                const batch_ids = batch
+                    .map((song) => Number(get_decompressed_key(is_compressed, song, 'id')))
+                    .filter((id): id is number => Number.isFinite(id));
+                this._cleanup_import_batch(exec, batch_ids);
+                const add_result = this._add_songs(exec, batch, is_compressed);
+                if (add_result) await add_result;
                 if (rows_loaded_callback) rows_loaded_callback(len - importData.length, len);
             }
         });
@@ -643,7 +688,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             from_params: [],
             where: '1=1',
             params: [],
-            order_by: _filters.order_by,
+            order_by: sanitize_order_by(_filters.order_by),
             order_params: [],
             fallback_fetch: [],
         };
@@ -781,10 +826,12 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             delete filters.source_id;
         }
 
+        const OFFLINE_FILTER_COLUMNS = new Set(['lang', 'songkey', 'has_mp3', 'has_quality_mp3s', 'has_chord', 'has_sheet', 'is_original', 'favourite']);
         for (const [key, obj] of Object.entries(filters)) {
             if (obj === undefined)
                 // as per tristate
                 continue;
+            if (!OFFLINE_FILTER_COLUMNS.has(key)) continue;
 
             let val = obj as string;
             if (key == 'songkey') {
