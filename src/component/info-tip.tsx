@@ -19,7 +19,6 @@ export function InfoTip({ text, label }: InfoTipProps) {
                 size="small"
                 className="info-tip-button"
                 aria-label={title}
-                title={title}
                 onClick={(e) => {
                     e.stopPropagation();
                     e.preventDefault();
