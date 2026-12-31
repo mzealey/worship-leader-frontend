@@ -1,0 +1,67 @@
+// component/app-feedback.tsx
+
+.app-feedback-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+.app-feedback-intro {
+    margin: 0;
+    color: var(--mui-palette-text-secondary);
+    line-height: 1.5;
+}
+
+.app-feedback-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 12px 14px;
+    border: 1px solid var(--mui-palette-border-main);
+    border-radius: 16px;
+    background-color: var(--mui-palette-background-grey);
+}
+
+.app-feedback-rating-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mui-palette-text-primary);
+    text-align: center;
+}
+
+.app-feedback-text-field {
+    .MuiFormHelperText-root {
+        margin-top: 4px;
+    }
+}
+
+.app-feedback-privacy {
+    display: block;
+    color: var(--mui-palette-text-secondary);
+    line-height: 1.45;
+}
+
+.app-feedback-error {
+    margin: 0;
+}
+
+.app-feedback-send {
+    min-height: 40px;
+    border-radius: 12px;
+}
+
+.MuiDialogActions-root:has(.app-feedback-send) {
+    flex-wrap: wrap;
+
+    @media (max-width: 420px) {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding-inline: 16px;
+
+        .MuiButton-root {
+            width: 100%;
+        }
+    }
+}

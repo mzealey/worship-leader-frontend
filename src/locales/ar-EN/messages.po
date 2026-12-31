@@ -115,7 +115,7 @@ msgstr "tʿdẖr tgẖyyr ạllgẖẗ - rbmạ ạ̉nt gẖyr mtṣl bạlạ̹
 msgid "Database updated"
 msgstr "tm tḥdytẖ qạʿdẗ ạlbyạnạt"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Star"
 msgstr "njmẗ"
 
@@ -169,6 +169,10 @@ msgstr "ʿwạml tṣfyẗ ạlbḥtẖ"
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "ạktml ạlạstyrạd"
+
+#: src/component/app-feedback.tsx
+msgid "Only if you'd like a reply"
+msgstr "fqṭ ạ̹dẖạ knt trgẖb fy ạlrd"
 
 #: src/page/about.tsx
 msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
@@ -340,6 +344,10 @@ msgstr "ạ̉zrạr ạlṣygẖẗ"
 msgid "Don't allow screen to turn off while using program"
 msgstr "lạ tsmḥ bạ̹ṭfạʾ ạlsẖạsẖẗ ạ̉tẖnạʾ ạstkẖdạm ạlbrnạmj"
 
+#: src/component/app-feedback.tsx
+msgid "Could not send feedback. Please check your internet connection and try again."
+msgstr "tʿdẖr ạ̹rsạl ạlmllạḥẓạt. yrjạ ạltḥqq mn ạtṣạlk bạlạ̹ntrnt wạlmḥạwlẗ mrẗ ạ̹kẖrỳ."
+
 #: src/component/presentation-options.tsx
 #: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
@@ -367,6 +375,10 @@ msgstr "ạlạntqạl"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "tbdyl ạltrạnym"
+
+#: src/component/app-feedback.tsx
+msgid "Don't ask me again"
+msgstr "lạ ts̹ạ̹lni mrẗ ạ̹kẖrỳ"
 
 #: src/component/player-bar.tsx
 msgid "No song playing"
@@ -494,6 +506,10 @@ msgstr "lgẖẗ ạltṭbyq"
 msgid "Delete"
 msgstr "ḥdẖf"
 
+#: src/component/app-feedback.tsx
+msgid "Your feedback"
+msgstr "mllạḥẓạtk"
+
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
 msgstr "msẖgẖl YouTube ạlmṣgẖr dạkẖl ạltṭbyq"
@@ -520,6 +536,7 @@ msgstr "kl ạllgẖạt"
 msgid "Single screen and dual screen"
 msgstr "sẖạsẖẗ wạḥdẗ wsẖạsẖtạn"
 
+#: src/component/app-feedback.tsx
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -914,6 +931,10 @@ msgstr "ṣḥḥ ạltrnymẗ"
 msgid "Update Song Languages"
 msgstr "tḥdytẖ lgẖạt ạltrạnym"
 
+#: src/component/app-feedback.tsx
+msgid "Contact email (optional)"
+msgstr "bryd ạltwạṣl ạlạ̹lktrwny (ạ̹kẖtyạry)"
+
 #: src/page/about.tsx
 msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
 msgstr "ạnskẖ ạltrnymẗ k\"kwrdạt\" ạ̉w \"Opensong\" bzr \"ạlnskẖ\", wạṭbʿ trnymẗ nẓyfẗ bạlạ̉swd ạ̹ly̱ ạlạ̉byḍ bdwn wạjhẗ ạltṭbyq, ạ̉w sẖạrk rạbṭạaⁿ ʿbr wạtsạb ạ̉w ạlbryd ạ̉w fysbwk ạ̉w VK ạ̉w SMS ạ̉w nskẖ ạlrạbṭ ạ̉w wrqẗ msẖạrkẗ ạljhạz. lṭbạʿẗ mjmwʿẗ trạnym kạmlẗ rạjʿ {link}."
@@ -1056,11 +1077,6 @@ msgid "Columns"
 msgstr "ạlạ̉ʿmdẗ"
 
 #: src/page/about.tsx
-#: src/page/settings.tsx
-msgid "Contact"
-msgstr "ạtṣạl"
-
-#: src/page/about.tsx
 msgid "Mobile bottom bar"
 msgstr "ạlsẖryṭ ạlsfly llhạtf"
 
@@ -1126,6 +1142,10 @@ msgstr "tfrygẖ ạlsẖạsẖẗ"
 #: src/page/about.tsx
 msgid "Chord diagrams and chord sheet"
 msgstr "rswm ạlkwrdạt wṣfḥẗ ạlkwrdạt"
+
+#: src/component/app-feedback.tsx
+msgid "You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better."
+msgstr "lqd knt tstkẖdm tṭbyq Worship Leader ạljdyd lbʿḍ ạlwqt. ysʿdnạ ạ̹n nʿrf mạ ạldẖy yʿml b̹sẖkl jsyd wmạ ạldẖy ymkn tḥsynh."
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -1223,6 +1243,12 @@ msgstr "ạ̉smạʾ ạlkwrdạt"
 msgid "Max lines per slide"
 msgstr "ạlḥd ạlảqṣy llảsṭr fy ạlshrīḥẗ"
 
+#: src/component/app-feedback.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Send Feedback"
+msgstr "ạ̹rsạl mllạḥẓạt"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -1235,6 +1261,10 @@ msgstr "kẖfḍ drjẗ ạlṣwt ạlmrjʿyẗ"
 #: src/page/set-view.tsx
 msgid "Playlist"
 msgstr "qạỷmẗ ạltsẖgẖyl"
+
+#: src/component/app-feedback.tsx
+msgid "We'd love to hear what's working and what could be better."
+msgstr "ysʿdnạ ạ̹n nʿrf mạ ạldẖy yʿml b̹sẖkl jsyd wmạ ạldẖy ymkn tḥsynh."
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -1347,6 +1377,10 @@ msgstr "ạlmqṭʿ"
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "mjmwʿẗ"
+
+#: src/component/app-feedback.tsx
+msgid "Thank you for your feedback!"
+msgstr "sẖkrạn ʿlỳ mllạḥẓạtk!"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -1638,6 +1672,10 @@ msgstr "blạ ḥd"
 #: src/page/about.tsx
 msgid "Worship Leader mode only"
 msgstr "wḍʿ qạỷd ạltsbyḥ fqṭ"
+
+#: src/component/app-feedback.tsx
+msgid "Help improve Worship Leader"
+msgstr "sạʿdnạ fy tḥsyn Worship Leader"
 
 #: src/page/about.tsx
 msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
@@ -2108,7 +2146,11 @@ msgstr "fạ"
 msgid "Album"
 msgstr "ạlạ̉lbwm"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/app-feedback.tsx
+msgid "Remind me later"
+msgstr "dẖk̹rny lạḥqạn"
+
+#: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "njwm"
 
@@ -2140,6 +2182,10 @@ msgstr "fhrs mqạmạt ạltrạnym"
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "lwn ạlkwrdạt"
+
+#: src/component/app-feedback.tsx
+msgid "We'll also include your app version, languages and device details to help us diagnose issues."
+msgstr "snḍyf ạ̹yḍạn ạ̹ṣdạr ạltṭbyq wạllgẖạt wtfạṣyl ạljhạz llmsạʿdẗ fy ts̹kẖys̹ ạlm̹sẖklạt."
 
 #: src/page/about.tsx
 msgid "Tuner app"
@@ -2187,6 +2233,7 @@ msgid "Player mode shares the database, sets/playlists and settings with Worship
 msgstr "wḍʿ ạlmsẖgẖl ysẖạrk qạʿdẗ ạlbyạnạt wạlmjmwʿạt/qwạỷm ạltsẖgẖyl wạlạ̹ʿdạdạt mʿ wḍʿ Worship Leader, lknh yzyl ạ̉dwạt ạlqyạdẗ mtẖl ạlkwrdạt wạlṭbạʿẗ wạltḥryr wmsẖạrkẗ ạlmjmwʿẗ ạlmbạsẖrẗ."
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Rating"
 msgstr "tqyym"
 
@@ -2208,13 +2255,13 @@ msgstr "msẖạrkẗ"
 msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
 msgstr "ạ̉ḍf ẓlạaⁿ kẖlf klmạt ạlʿrḍ ltbqỷ wạḍḥẗ fwq ṣwrẗ ạlkẖlfyẗ."
 
-#: src/page/about.tsx
-msgid "Email the app contact address about corrections, recordings or anything else: {link}."
-msgstr "rạsl ʿnwạn ạtṣạl ạltṭbyq ḥwl ạltṣḥyḥạt ạ̉w ạltsjylạt ạ̉w ạ̉y sẖyʾ ạkẖr: {link}."
-
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
 msgstr "tm rfḍ ạlwṣwl ạ̹ly̱ ạlmykrwfwn. ạsmḥ bạlwṣwl ạ̹ly̱ ạlmykrwfwn fy ạ̹ʿdạdạt ạlmtṣfḥ ạ̉w ạljhạz wḥạwl mrẗ ạ̉kẖrạ."
+
+#: src/page/about.tsx
+msgid "Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email."
+msgstr "ạstkẖdm \"ạ̹rsạl mllạḥẓạt\" fy sẖryṭ ʿnwạn ạlạ̹ʿdạdạt ltqyym ạltṭbyq wạ̹rsạl ạltʿlyqạt. ạ̹dẖạ knt trgẖb fy ạlrd, fạ̹ḍf brydk ạlạ̹lktrwny lltwạṣl."
 
 #: src/page/tuner.tsx
 msgid "Guitar"
@@ -2265,3 +2312,7 @@ msgstr "trjmạt jnbạaⁿ ạ̹ly̱ jnb"
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "tḍmyn ạlmwʾlfyn"
+
+#: src/component/app-feedback.tsx
+msgid "How would you rate Worship Leader?"
+msgstr "kỳf tqyy̹m Worship Leader?"

@@ -31,6 +31,16 @@ Turkish.
 
 Add any significant functionality improvements etc at the top of the CHANGELOG file as part of your work
 
+## New UI text and translations
+
+Write all new user-facing strings in English first (`t\`...\``) and keep new strings untranslated while the feature is
+being developed and reviewed. Do not fill in translations for new or changed strings until the user has reviewed the
+English UI and explicitly confirmed that translations should be done. During that English-only phase, individual
+checks such as `yarn lint:typescript`, `yarn lint:eslint:fix`, `yarn test:unit`, and `vite build` are fine, while
+`yarn i18n:check`, `yarn lint`, and `yarn build:*` may fail because of the untranslated catalogs. Once the user
+confirms the English wording, run `yarn i18n:extract` and translate every new or changed msgid into all registered
+locales (see the i18n skill) before considering the feature complete.
+
 ## UX/CSS change checklist
 
 Screen styling is only one part of this app. When changing UI, layout, themes or CSS, check the alternate modes and

@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Button, ButtonBase, IconButton, List, ListItem, ListItemButton, ListItemText, Link as MuiLink, Typography } from '@mui/material';
 import type { SvgIconProps } from '@mui/material/SvgIcon';
 import clsx from 'clsx';
-import type { ComponentType, ReactNode, SyntheticEvent } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { convert_chord_notation } from '../chord-notation-util';
 import { AudioPlayer } from '../component/audio-player';
@@ -28,6 +28,7 @@ import { get_youtube_id } from '../util';
 import * as Icon from './icons';
 import { ScriptureReferences } from './scripture-references';
 import { SongListLink, TextDirection } from './song-list';
+import { StarRating } from './star-rating';
 import { open_youtube_video } from './youtube-player';
 
 const rating_event = eventSocket.add_queue('rating', 500);
@@ -357,50 +358,24 @@ export const FavouriteButton = ({ song, compact, dataHelpTarget }: { song?: Song
 
 const RatingSection = ({ song }: { song: Song }) => {
     const [my_rating, setMyRating] = useState(0);
-    const [preview_rating, setPreviewRating] = useState<number | null>(null);
 
     useEffect(() => {
         setMyRating(FAVOURITE_DB.get_rating(song.id));
     }, [song]);
 
-    const rating_update = (_event: SyntheticEvent<Element, Event> | null, new_rating: number | null) => {
-        if (new_rating == null) return;
+    const rating_update = (new_rating: number) => {
         const song_id = song.id;
         FAVOURITE_DB.set_rating(song_id, new_rating);
         rating_event([song_id, new_rating], song_id);
         setMyRating(new_rating);
     };
 
-    const get_label_text = (value: number) => `${value} ${value === 1 ? t`Star` : t`Stars`}`;
-    const displayed_rating = preview_rating ?? my_rating;
-
     return (
         <div className="rating-section">
             <div className="rating-inner">
                 <span className="rating-label">{t`Rating`}</span>
                 <div className="rating-stars-wrap">
-                    <div className="rating-stars" role="radiogroup" aria-label={t`Rating`} onMouseLeave={() => setPreviewRating(null)}>
-                        {[1, 2, 3, 4, 5].map((value) => {
-                            const label = get_label_text(value);
-                            return (
-                                <button
-                                    key={value}
-                                    type="button"
-                                    role="radio"
-                                    aria-checked={my_rating === value}
-                                    aria-label={label}
-                                    title={label}
-                                    className={clsx('rating-star', value <= displayed_rating && 'filled')}
-                                    onMouseEnter={() => setPreviewRating(value)}
-                                    onFocus={() => setPreviewRating(value)}
-                                    onBlur={() => setPreviewRating(null)}
-                                    onClick={() => rating_update(null, value)}
-                                >
-                                    {value <= displayed_rating ? <Icon.SymbolStar /> : <Icon.SymbolStarBorder />}
-                                </button>
-                            );
-                        })}
-                    </div>
+                    <StarRating value={my_rating} onChange={rating_update} />
                     {song.rating > 0 ? <span className="rating-average">({song.rating / 10})</span> : null}
                 </div>
             </div>

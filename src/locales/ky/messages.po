@@ -115,7 +115,7 @@ msgstr "Тилди өзгөртүү мүмкүн эмес. Интернетке 
 msgid "Database updated"
 msgstr "База жаңыланды"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Star"
 msgstr "Жылдыз"
 
@@ -169,6 +169,10 @@ msgstr "Издөө чыпкалары"
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Импорттоо аяктады"
+
+#: src/component/app-feedback.tsx
+msgid "Only if you'd like a reply"
+msgstr "Жооп алгыңыз келсе гана"
 
 #: src/page/about.tsx
 msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
@@ -340,6 +344,10 @@ msgstr "формат баскычтары"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Тиркемени колдонуп жатканда экрандын өчүшүнө уруксат бербөө"
 
+#: src/component/app-feedback.tsx
+msgid "Could not send feedback. Please check your internet connection and try again."
+msgstr "Пикирди жөнөтүү мүмкүн болбоду. Интернет байланышыңызды текшерип, кайра аракет кылыңыз."
+
 #: src/component/presentation-options.tsx
 #: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
@@ -367,6 +375,10 @@ msgstr "Жылдыруу"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Ырларды алмаштыруу"
+
+#: src/component/app-feedback.tsx
+msgid "Don't ask me again"
+msgstr "Мындан ары сураба"
 
 #: src/component/player-bar.tsx
 msgid "No song playing"
@@ -494,6 +506,10 @@ msgstr "Тиркеменин тили"
 msgid "Delete"
 msgstr "Өчүрүү"
 
+#: src/component/app-feedback.tsx
+msgid "Your feedback"
+msgstr "Сиздин пикириңиз"
+
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
 msgstr "Колдонмодогу YouTube мини ойноткуч"
@@ -520,6 +536,7 @@ msgstr "Бардык тилдер"
 msgid "Single screen and dual screen"
 msgstr "Бир экран жана эки экран"
 
+#: src/component/app-feedback.tsx
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -914,6 +931,10 @@ msgstr "Ырды тууралоо"
 msgid "Update Song Languages"
 msgstr "Ыр тилдерин жаңыртуу"
 
+#: src/component/app-feedback.tsx
+msgid "Contact email (optional)"
+msgstr "Байланыш электрондук почтасы (милдеттүү эмес)"
+
 #: src/page/about.tsx
 msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
 msgstr "Ырды \"Аккорддор\" же \"Opensong\" катары анын \"Көчүрүү\" баскычы менен көчүрүңүз, колдонмо бөлүктөрүсүз таза кара-ак ырды басып чыгарыңыз же шилтемени WhatsApp, email, Facebook, VK, SMS аркылуу, шилтемени көчүрүү же түзмөктүн бөлүшүү терезеси менен бөлүшүңүз. Бүт жыйнак ырларын басып чыгаруу үчүн {link} караңыз."
@@ -1056,11 +1077,6 @@ msgid "Columns"
 msgstr "Мамычалар"
 
 #: src/page/about.tsx
-#: src/page/settings.tsx
-msgid "Contact"
-msgstr "Контакт"
-
-#: src/page/about.tsx
 msgid "Mobile bottom bar"
 msgstr "Мобилдик төмөнкү тилке"
 
@@ -1126,6 +1142,10 @@ msgstr "Экранды жашыруу"
 #: src/page/about.tsx
 msgid "Chord diagrams and chord sheet"
 msgstr "Аккорд диаграммалары жана аккорд баракчасы"
+
+#: src/component/app-feedback.tsx
+msgid "You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better."
+msgstr "Сиз жаңы Worship Leader колдонмосун бир аз убакыттан бери колдонуп келесиз. Эмне жакшы иштеп жатканын жана эмнени жакшыртууга болорун билгибиз келет."
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -1223,6 +1243,12 @@ msgstr "Аккорд аттары"
 msgid "Max lines per slide"
 msgstr "Слайдда максималдуу саптар"
 
+#: src/component/app-feedback.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Send Feedback"
+msgstr "Пикир жөнөтүү"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -1235,6 +1261,10 @@ msgstr "Эталондук үн бийиктигин төмөндөтүү"
 #: src/page/set-view.tsx
 msgid "Playlist"
 msgstr "Жыйнак"
+
+#: src/component/app-feedback.tsx
+msgid "We'd love to hear what's working and what could be better."
+msgstr "Эмне жакшы иштеп жатканын жана эмнени жакшыртууга болорун билгибиз келет."
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -1347,6 +1377,10 @@ msgstr "Күплет"
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Жыйнак"
+
+#: src/component/app-feedback.tsx
+msgid "Thank you for your feedback!"
+msgstr "Пикириңиз үчүн рахмат!"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -1638,6 +1672,10 @@ msgstr "Чек жок"
 #: src/page/about.tsx
 msgid "Worship Leader mode only"
 msgstr "Табынуу лидери режиминде гана"
+
+#: src/component/app-feedback.tsx
+msgid "Help improve Worship Leader"
+msgstr "Worship Leader'ды жакшыртууга жардам бериңиз"
 
 #: src/page/about.tsx
 msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
@@ -2108,7 +2146,11 @@ msgstr "Фа"
 msgid "Album"
 msgstr "Альбом"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/app-feedback.tsx
+msgid "Remind me later"
+msgstr "Кийинчерээк эскерт"
+
+#: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Жылдыздар"
 
@@ -2140,6 +2182,10 @@ msgstr "Ыр тоналдуулуктарынын индекси"
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Аккорддордун түсү"
+
+#: src/component/app-feedback.tsx
+msgid "We'll also include your app version, languages and device details to help us diagnose issues."
+msgstr "Көйгөйлөрдү аныктоого жардам берүү үчүн колдонмо версиясын, тилдерди жана түзмөк маалыматтарын кошобуз."
 
 #: src/page/about.tsx
 msgid "Tuner app"
@@ -2187,6 +2233,7 @@ msgid "Player mode shares the database, sets/playlists and settings with Worship
 msgstr "Ойноткуч режими Табынуу лидери режими менен базаны, жыйнактарды жана орнотууларды бөлүшөт, бирок аккорддор, басып чыгаруу, оңдоо жана жандуу жыйнакты бөлүшүү сыяктуу негизги куралдарды алып салат."
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Rating"
 msgstr "Баа"
 
@@ -2208,13 +2255,13 @@ msgstr "Бөлүшүү"
 msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
 msgstr "Фон сүрөтүнүн үстүндө окулуучу болушу үчүн көрсөтүүдөгү сөздөрдүн артына көлөкө кошуңуз."
 
-#: src/page/about.tsx
-msgid "Email the app contact address about corrections, recordings or anything else: {link}."
-msgstr "Тууралоолор, жазмалар же башка нерселер боюнча колдонмонун байланыш дарегине email жазыңыз: {link}."
-
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
 msgstr "Микрофонго кирүүгө уруксат берилген жок. Браузериңиздин же түзмөгүңүздүн орнотууларынан микрофонго уруксат берип, кайра аракет кылыңыз."
+
+#: src/page/about.tsx
+msgid "Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email."
+msgstr "Колдонмону баалоо жана комментарий жөнөтүү үчүн Орнотуулар аталыш тилкесиндеги \"Пикир жөнөтүү\" баскычын колдонуңуз. Жооп алгыңыз келсе, байланыш электрондук почтаңызды кошуңуз."
 
 #: src/page/tuner.tsx
 msgid "Guitar"
@@ -2265,3 +2312,7 @@ msgstr "Котормолорду катар көрсөтүү"
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Авторлорду кошуу"
+
+#: src/component/app-feedback.tsx
+msgid "How would you rate Worship Leader?"
+msgstr "Worship Leader'ды кантип баалайсыз?"

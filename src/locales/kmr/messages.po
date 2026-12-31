@@ -115,7 +115,7 @@ msgstr "Ziman nayê guhertin - belkî tu bi înternetê ve girêdayî nînî?"
 msgid "Database updated"
 msgstr "Agahîdank hate nûjenkirin"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Star"
 msgstr "Stêr"
 
@@ -169,6 +169,10 @@ msgstr "Parzûnên lêgerînê"
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Import qediya"
+
+#: src/component/app-feedback.tsx
+msgid "Only if you'd like a reply"
+msgstr "Tenê heke tu bersivekê bixwazî"
 
 #: src/page/about.tsx
 msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
@@ -340,6 +344,10 @@ msgstr "bişkokên şikilê"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Dema ku tu programê bikar tînî, nehêle ku ekran were vemirandin"
 
+#: src/component/app-feedback.tsx
+msgid "Could not send feedback. Please check your internet connection and try again."
+msgstr "Şîrove nehat şandin. Ji kerema xwe girêdana xwe ya înternetê kontrol bike û dîsa hewl bide."
+
 #: src/component/presentation-options.tsx
 #: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
@@ -367,6 +375,10 @@ msgstr "Bisepîne"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Lavijan Biguherîne"
+
+#: src/component/app-feedback.tsx
+msgid "Don't ask me again"
+msgstr "Êdî ji min nepirse"
 
 #: src/component/player-bar.tsx
 msgid "No song playing"
@@ -494,6 +506,10 @@ msgstr "Zimanê App"
 msgid "Delete"
 msgstr "Jêbibe"
 
+#: src/component/app-feedback.tsx
+msgid "Your feedback"
+msgstr "Şîroveya te"
+
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
 msgstr "Lêdera biçûk a YouTube di nav appê de"
@@ -520,6 +536,7 @@ msgstr "Hemû zimanan"
 msgid "Single screen and dual screen"
 msgstr "Ekranek û du ekran"
 
+#: src/component/app-feedback.tsx
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -914,6 +931,10 @@ msgstr "Lavijê Rast Bike"
 msgid "Update Song Languages"
 msgstr "Zimanên Lavijan Nûjen Bike"
 
+#: src/component/app-feedback.tsx
+msgid "Contact email (optional)"
+msgstr "E-maila têkiliyê (bijare)"
+
 #: src/page/about.tsx
 msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
 msgstr "Lavijê bi bişkoka xwe ya \"Kopya bike\" wekî \"Kordan\" an \"Opensong\" kopî bike, lavijeke paqij a reş li ser spî bêyî çarçoveya appê çap bike, an girêdanekê bi WhatsApp, email, Facebook, VK, SMS, kopîkirina girêdanê an pelê parvekirinê yê amûrê parve bike. Ji bo çapkirina tevahiya komekê lavijan {link} bibîne."
@@ -1056,11 +1077,6 @@ msgid "Columns"
 msgstr "Stûn"
 
 #: src/page/about.tsx
-#: src/page/settings.tsx
-msgid "Contact"
-msgstr "Têkilî"
-
-#: src/page/about.tsx
 msgid "Mobile bottom bar"
 msgstr "Bara jêrê ya mobîl"
 
@@ -1126,6 +1142,10 @@ msgstr "Ekran vala bike"
 #: src/page/about.tsx
 msgid "Chord diagrams and chord sheet"
 msgstr "Diyagramên kordan û pela kordan"
+
+#: src/component/app-feedback.tsx
+msgid "You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better."
+msgstr "Tu demek e Worship Leader-a nû bikar tînî. Em dixwazin bizanibin çi baş dixebite û çi dikare çêtir bibe."
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -1223,6 +1243,12 @@ msgstr "Navên kordan"
 msgid "Max lines per slide"
 msgstr "Max rêz li her slaydê"
 
+#: src/component/app-feedback.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Send Feedback"
+msgstr "Şîroveyê bişîne"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -1235,6 +1261,10 @@ msgstr "Dengê referansê kêm bike"
 #: src/page/set-view.tsx
 msgid "Playlist"
 msgstr "Lîsteya Lêdanê"
+
+#: src/component/app-feedback.tsx
+msgid "We'd love to hear what's working and what could be better."
+msgstr "Em dixwazin bizanibin çi baş dixebite û çi dikare çêtir bibe."
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -1347,6 +1377,10 @@ msgstr "Bend"
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Kom"
+
+#: src/component/app-feedback.tsx
+msgid "Thank you for your feedback!"
+msgstr "Spas ji bo şîroveya te!"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -1638,6 +1672,10 @@ msgstr "Bê sînor"
 #: src/page/about.tsx
 msgid "Worship Leader mode only"
 msgstr "Tenê modeya Rêvebera Perestinê"
+
+#: src/component/app-feedback.tsx
+msgid "Help improve Worship Leader"
+msgstr "Ji bo baştirkirina Worship Leader alîkarî bike"
 
 #: src/page/about.tsx
 msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
@@ -2108,7 +2146,11 @@ msgstr "Fa"
 msgid "Album"
 msgstr "Albûm"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/app-feedback.tsx
+msgid "Remind me later"
+msgstr "Paşê min bîne bîra min"
+
+#: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Stêr"
 
@@ -2140,6 +2182,10 @@ msgstr "Nimînoka Tonên Lavijan"
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Renga kordan"
+
+#: src/component/app-feedback.tsx
+msgid "We'll also include your app version, languages and device details to help us diagnose issues."
+msgstr "Em ê herwiha guhertoya sepanê, ziman û agahiyên amûrê jî zêde bikin da ku em bibin alîkar ji bo teşxîsa pirsgirêkan."
 
 #: src/page/about.tsx
 msgid "Tuner app"
@@ -2187,6 +2233,7 @@ msgid "Player mode shares the database, sets/playlists and settings with Worship
 msgstr "Modeya Lêder agahîdank, kom/lîsteyên lêdanê û eyarkirinan bi modeya Rêvebera Perestinê re parve dike, lê amûrên rêveberiyê wekî kord, çapkirin, serastkirin û parvekirina koma zindî jê dide."
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Rating"
 msgstr "Nirxandin"
 
@@ -2208,13 +2255,13 @@ msgstr "Parve Bike"
 msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
 msgstr "Ji bo ku peyvên pêşkêşkirinê li ser wêneya paşbingehê were xwendin, siyek li paş wan zêde bike."
 
-#: src/page/about.tsx
-msgid "Email the app contact address about corrections, recordings or anything else: {link}."
-msgstr "Ji bo serastkirin, rîkord an tiştekî din bi emailê ji navnîşana têkiliyê ya appê re binivîse: {link}."
-
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
 msgstr "Gihîştina mîkrofonê hate red kirin. Di eyarkirinên gerok an amûra xwe de destûra gihîştina mîkrofonê bide û dîsa hewl bike."
+
+#: src/page/about.tsx
+msgid "Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email."
+msgstr "Ji bo nirxandina sepanê û şandina şîroveyan di eyarkirinan de li serê jor \"Şîroveyê bişîne\" bikar bîne. Heke tu bersivekê bixwazî, e-maila xwe ya têkiliyê zêde bike."
 
 #: src/page/tuner.tsx
 msgid "Guitar"
@@ -2265,3 +2312,7 @@ msgstr "Wergerên li kêleka hev"
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Nivîskar Zêde Bike"
+
+#: src/component/app-feedback.tsx
+msgid "How would you rate Worship Leader?"
+msgstr "Tu Worship Leader çawa dinirxînî?"

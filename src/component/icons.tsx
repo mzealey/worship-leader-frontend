@@ -30,6 +30,7 @@ export { default as Mail, default as ShareEmail } from '@mui/icons-material/Emai
 export { default as ExitPresent, default as ExitSet } from '@mui/icons-material/ExitToApp';
 export { default as ExpandLess } from '@mui/icons-material/ExpandLess';
 export { default as ExpandMore } from '@mui/icons-material/ExpandMore';
+export { default as Feedback } from '@mui/icons-material/Feedback';
 export { default as Copy } from '@mui/icons-material/FileCopy';
 export { default as PresentFullScreen } from '@mui/icons-material/Fullscreen';
 export { default as Headphones } from '@mui/icons-material/Headphones';
@@ -53,6 +54,7 @@ export { default as RestartAlt } from '@mui/icons-material/RestartAlt';
 export { default as LiveSet } from '@mui/icons-material/RssFeed';
 export { default as PresentCast } from '@mui/icons-material/ScreenShare';
 export { default as List, default as Search } from '@mui/icons-material/Search';
+export { default as Send } from '@mui/icons-material/Send';
 export { default as Settings } from '@mui/icons-material/Settings';
 export { default as Share } from '@mui/icons-material/Share';
 export { default as Shuffle } from '@mui/icons-material/Shuffle';

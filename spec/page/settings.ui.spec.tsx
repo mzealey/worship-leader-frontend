@@ -14,6 +14,7 @@ let nextUpdateTs: number | null = null;
 let dbChangeSubscribers: (() => void)[] = [];
 let switchDbApiMock: ReturnType<typeof vi.fn>;
 let settingsMock: ReturnType<typeof createSettingsStoreMock>;
+let openFeedbackDialog: ReturnType<typeof vi.fn>;
 
 describe('PageSettings', () => {
     beforeEach(async () => {
@@ -25,8 +26,10 @@ describe('PageSettings', () => {
         dbChangeSubscribers = [];
         switchDbApiMock = vi.fn().mockResolvedValue({});
         settingsMock = createSettingsStoreMock();
+        openFeedbackDialog = vi.fn();
 
         vi.doMock('../../src/i18n', createI18nMock);
+        vi.doMock('../../src/app-feedback', () => ({ open_feedback_dialog: openFeedbackDialog }));
         vi.doMock('../../src/globals', () => createGlobalsMock());
         vi.doMock('../../src/settings-store', () => settingsMock);
         vi.doMock('../../src/event-socket', createEventSocketMock);
@@ -513,9 +516,11 @@ describe('PageSettings', () => {
         expect(screen.queryByRole('dialog')).toBeNull();
     });
 
-    it('renders contact button in topbar', () => {
+    it('opens the feedback dialog from the topbar instead of a contact email link', () => {
         renderWithRouter(<PageSettings />);
-        expect(screen.getByText('Contact')).toBeInTheDocument();
+        expect(screen.queryByText('Contact')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: 'Send Feedback' }));
+        expect(openFeedbackDialog).toHaveBeenCalledTimes(1);
     });
 
     it('renders version info section', () => {

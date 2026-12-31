@@ -7,7 +7,9 @@ setup_error_catcher();
 
 import { I18nProvider } from '@lingui/react';
 import { createRoot } from 'react-dom/client';
+import { setup_feedback_prompt } from './app-feedback';
 import { App } from './component/app';
+import { AppFeedbackDialogHost } from './component/app-feedback';
 import { ErrorBoundary } from './component/error-boundary';
 import { NotificationWidget } from './component/notification';
 import { ThemeApp } from './component/theme';
@@ -58,6 +60,7 @@ function main_setup() {
 
         // Set up some other services
         setup_feedback_sender,
+        setup_feedback_prompt,
 
         // Initialise casting/presentation early so cast availability is known
         // before the settings/song pages render.
@@ -114,6 +117,7 @@ function Root() {
                 </ErrorBoundary>
                 <YouTubeMiniPlayer />
                 <NotificationWidget />
+                <AppFeedbackDialogHost />
             </ThemeApp>
         </I18nProvider>
     );

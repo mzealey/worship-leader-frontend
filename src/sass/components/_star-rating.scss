@@ -1,0 +1,61 @@
+// component/star-rating.tsx
+
+.rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+
+    .rating-star {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: var(--mui-palette-text-secondary);
+        opacity: 0.45;
+        cursor: pointer;
+        transition:
+            color var(--app-transition-fast),
+            opacity var(--app-transition-fast),
+            transform var(--app-transition-fast);
+
+        svg {
+            font-size: 22px;
+        }
+
+        &.filled {
+            color: var(--mui-palette-secondary-main);
+            opacity: 1;
+        }
+
+        &:hover:not(:disabled) {
+            transform: scale(1.08);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--mui-palette-primary-main);
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+}
+
+.rating-stars.rating-stars-large {
+    gap: 2px;
+
+    .rating-star {
+        width: 42px;
+        height: 42px;
+
+        svg {
+            font-size: 32px;
+        }
+    }
+}

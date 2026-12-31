@@ -255,13 +255,17 @@ describe('AboutDialog', () => {
         expect(screen.queryByTestId('db-langs-dialog')).toBeNull();
     });
 
-    it('links directly to the contact email address', async () => {
+    it('opens the feedback dialog from the Settings title bar help card', async () => {
+        const navigate = vi.fn();
+        set_navigator(navigate);
         renderWithProviders(<AboutDialog onClose={vi.fn()} />);
         const dialog = await open_section('Settings and data');
-        const card = within(dialog).getByRole('heading', { name: 'Contact' }).closest('li')!;
-        const link = within(card).getByRole('link', { name: 'contact@worshipleaderapp.com' });
+        const card = within(dialog).getByRole('heading', { name: 'Send Feedback' }).closest('li')!;
+        expect(within(card).getByText(/Use Send Feedback in the Settings title bar to rate the app/)).toBeInTheDocument();
 
-        expect(link).toHaveAttribute('href', 'mailto:contact@worshipleaderapp.com');
+        fireEvent.click(card.querySelector('.about-feature-access')!);
+        expect(navigate).toHaveBeenCalledWith('/settings');
+        expect(useHelpFlashStore.getState().target).toMatchObject({ selector: '[data-help-target="settings-feedback"]' });
     });
 
     it('includes inline switches for single settings using the shared setting toggle component', async () => {

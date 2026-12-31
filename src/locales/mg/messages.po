@@ -115,7 +115,7 @@ msgstr "Tsy afaka nosoloina ny fiteny - angamba tsy tafiditra amin'ny internet i
 msgid "Database updated"
 msgstr "Nohavaozina ny angona"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Star"
 msgstr "Kintana"
 
@@ -169,6 +169,10 @@ msgstr "Sivan'ny fikarohana"
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Vita ny fampidirana"
+
+#: src/component/app-feedback.tsx
+msgid "Only if you'd like a reply"
+msgstr "Raha te hahazo valiny ianao ihany"
 
 #: src/page/about.tsx
 msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
@@ -340,6 +344,10 @@ msgstr "bokotra endrika"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Aza avela hikipy ny efijery rehefa mampiasa ny programa"
 
+#: src/component/app-feedback.tsx
+msgid "Could not send feedback. Please check your internet connection and try again."
+msgstr "Tsy afaka nandefa ny hevitra. Azafady jereo ny fifandraisana amin'ny internet ary andramo indray."
+
 #: src/component/presentation-options.tsx
 #: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
@@ -367,6 +375,10 @@ msgstr "Mitadiava"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Ovay ny hira"
+
+#: src/component/app-feedback.tsx
+msgid "Don't ask me again"
+msgstr "Aza manontany ahy intsony"
 
 #: src/component/player-bar.tsx
 msgid "No song playing"
@@ -494,6 +506,10 @@ msgstr "Fitenin'ny app"
 msgid "Delete"
 msgstr "Fafao"
 
+#: src/component/app-feedback.tsx
+msgid "Your feedback"
+msgstr "Ny hevitrao"
+
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
 msgstr "Mpilalao kely YouTube ao anatin'ny app"
@@ -520,6 +536,7 @@ msgstr "Ny fiteny rehetra"
 msgid "Single screen and dual screen"
 msgstr "Efijery iray sy efijery roa"
 
+#: src/component/app-feedback.tsx
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -914,6 +931,10 @@ msgstr "Hanitsy ny hira"
 msgid "Update Song Languages"
 msgstr "Havaozina ny fitenin'ny hira"
 
+#: src/component/app-feedback.tsx
+msgid "Contact email (optional)"
+msgstr "Mailaka ifandraisana (tsy voatery)"
+
 #: src/page/about.tsx
 msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
 msgstr "Adikao ho \"Akora\" na \"OpenSong\" ny hira amin'ny bokotra \"Adikao\", pirintio amin'ny mainty sy fotsy madio tsy misy ny singan'ny app ny hira, na zarao rohy amin'ny WhatsApp, mailaka, Facebook, VK, SMS, fandinihana rohy na takelaka fizarana ao amin'ny fitaovana. Raha hanonta andiany hira manontolo dia jereo ny {link}."
@@ -1056,11 +1077,6 @@ msgid "Columns"
 msgstr "Tsanganana"
 
 #: src/page/about.tsx
-#: src/page/settings.tsx
-msgid "Contact"
-msgstr "Fifandraisana"
-
-#: src/page/about.tsx
 msgid "Mobile bottom bar"
 msgstr "Bara ambany amin'ny finday"
 
@@ -1126,6 +1142,10 @@ msgstr "Efijery tsy misy soratra"
 #: src/page/about.tsx
 msgid "Chord diagrams and chord sheet"
 msgstr "Kisarisary akora sy takelaka akora"
+
+#: src/component/app-feedback.tsx
+msgid "You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better."
+msgstr "Efa nampiasa ny Worship Leader vaovao nandritra ny fotoana fohy ianao. Tianay ho fantatra izay mandeha tsara sy izay azo hatsaraina."
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -1223,6 +1243,12 @@ msgstr "Anaran'akora"
 msgid "Max lines per slide"
 msgstr "Isa ambony indrindra isaky ny takelaka"
 
+#: src/component/app-feedback.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Send Feedback"
+msgstr "Alefa ny hevitra"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -1235,6 +1261,10 @@ msgstr "Ahena ny feo fanondro"
 #: src/page/set-view.tsx
 msgid "Playlist"
 msgstr "Lisitra hira"
+
+#: src/component/app-feedback.tsx
+msgid "We'd love to hear what's working and what could be better."
+msgstr "Tianay ho fantatra izay mandeha tsara sy izay azo hatsaraina."
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -1347,6 +1377,10 @@ msgstr "Andininy"
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Andiany"
+
+#: src/component/app-feedback.tsx
+msgid "Thank you for your feedback!"
+msgstr "Misaotra tamin'ny hevitrao!"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -1638,6 +1672,10 @@ msgstr "Tsy misy fetra"
 #: src/page/about.tsx
 msgid "Worship Leader mode only"
 msgstr "Ao amin'ny fomba Mpitarika Fiderana ihany"
+
+#: src/component/app-feedback.tsx
+msgid "Help improve Worship Leader"
+msgstr "Manampy amin'ny fanatsarana ny Worship Leader"
 
 #: src/page/about.tsx
 msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
@@ -2108,7 +2146,11 @@ msgstr "Fa"
 msgid "Album"
 msgstr "Rakitsary"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/app-feedback.tsx
+msgid "Remind me later"
+msgstr "Ampahatsiarovy aho avy eo"
+
+#: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Kintana"
 
@@ -2140,6 +2182,10 @@ msgstr "Lisitry ny tonon'ny hira"
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Lokon'ny akora"
+
+#: src/component/app-feedback.tsx
+msgid "We'll also include your app version, languages and device details to help us diagnose issues."
+msgstr "Hampiditra ny kinova ny rindranasa, ny fiteny ary ny antsipirian'ny fitaovana ihany koa izahay mba hanampiana amin'ny fitiliana olana."
 
 #: src/page/about.tsx
 msgid "Tuner app"
@@ -2187,6 +2233,7 @@ msgid "Player mode shares the database, sets/playlists and settings with Worship
 msgstr "Ny fomba Mpilalao dia mizara ny angona, ny andiany/lisitra hira ary ny fandrindrana amin'ny fomba Mpitarika Fiderana, saingy manala ny fitaovana hitarihana toy ny akora, fanontana, fanitsiana ary fizarana andiany mivantana."
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Rating"
 msgstr "Naoty"
 
@@ -2208,13 +2255,13 @@ msgstr "Zarao"
 msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
 msgstr "Ampio aloka ao ambadiky ny tononkira amin'ny fampisehoana mba ho vakivaky tsara eo ambonin'ny sary ambadika."
 
-#: src/page/about.tsx
-msgid "Email the app contact address about corrections, recordings or anything else: {link}."
-msgstr "Alefaso mailaka any amin'ny adiresin'ny fifandraisana amin'ny app momba ny fanitsiana, fandraketana na zavatra hafa: {link}."
-
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
 msgstr "Nolavina ny fahazoan-dalana hampiasa mikrô. Avelao ny mikrô ao amin'ny navigateur na fandrindran'ny fitaovanao ary andramo indray."
+
+#: src/page/about.tsx
+msgid "Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email."
+msgstr "Ampiasao ny \"Alefa ny hevitra\" ao amin'ny bara lohatenin'ny Fandrindrana hanombanana ny rindranasa sy handefasana fanehoan-kevitra. Raha te hahazo valiny ianao dia ampidiro ny mailaka ifandraisanao."
 
 #: src/page/tuner.tsx
 msgid "Guitar"
@@ -2265,3 +2312,7 @@ msgstr "Fandikana mifanindran-dàlana"
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Ampidiro ao ny mpanoratra"
+
+#: src/component/app-feedback.tsx
+msgid "How would you rate Worship Leader?"
+msgstr "Ahoana no fanombananao ny Worship Leader?"

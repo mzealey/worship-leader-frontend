@@ -115,7 +115,7 @@ msgstr "Tildi ózgerte almasańyz, siz Ǵalamtorǵa qosylmaǵan boluyńyz múmki
 msgid "Database updated"
 msgstr "Derekqor jańartyldy"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Star"
 msgstr "Juldyz"
 
@@ -169,6 +169,10 @@ msgstr "Izdeý súzgileri"
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Import aıaqtaldy"
+
+#: src/component/app-feedback.tsx
+msgid "Only if you'd like a reply"
+msgstr "Tek jaýap alǵyńyz kelse"
 
 #: src/page/about.tsx
 msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
@@ -340,6 +344,10 @@ msgstr "format túımeleri"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Qosymshany qoldanǵanda ekrannyń óshpeýine jol bermeý"
 
+#: src/component/app-feedback.tsx
+msgid "Could not send feedback. Please check your internet connection and try again."
+msgstr "Kerı baılanysty jiberý múmkin bolmady. Internet baılanysyńyzdy tekserip, qaıta synap kórińiz."
+
 #: src/component/presentation-options.tsx
 #: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
@@ -367,6 +375,10 @@ msgstr "Jyljytu"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Ándi aýystyrý"
+
+#: src/component/app-feedback.tsx
+msgid "Don't ask me again"
+msgstr "Basqa surumaý"
 
 #: src/component/player-bar.tsx
 msgid "No song playing"
@@ -494,6 +506,10 @@ msgstr "Qosymshanyń tili"
 msgid "Delete"
 msgstr "Óshirý"
 
+#: src/component/app-feedback.tsx
+msgid "Your feedback"
+msgstr "Sizdiń pikirıńiz"
+
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
 msgstr "Qosymsha ishindegi YouTube mini oınatqyshy"
@@ -520,6 +536,7 @@ msgstr "Barlyq tilder"
 msgid "Single screen and dual screen"
 msgstr "Bir ekran jáne eki ekran"
 
+#: src/component/app-feedback.tsx
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -914,6 +931,10 @@ msgstr "Ánniń qateligin túzeý"
 msgid "Update Song Languages"
 msgstr "Ánderdiń tilin jańartý"
 
+#: src/component/app-feedback.tsx
+msgid "Contact email (optional)"
+msgstr "Baılanys el. poshtasy (mındetti emes)"
+
 #: src/page/about.tsx
 msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
 msgstr "Ándi \"Akkordtar\" nemese \"Opensong\" retinde \"Copy\" túımesi arqyly kóshirińiz, qosymshanyń qabyǵynsyz taza aq-tústi án basyp shyǵaryńyz nemese WhatsApp, elektrondyq poşta, Facebook, VK, SMS, siltemeni kóshirý arqyly nemese qurylǵynyń bólisý terezesi arqyly silteme bólisińiz. Búkil án jınaǵyn basyp shyǵarý úshin {link} qarańyz."
@@ -1056,11 +1077,6 @@ msgid "Columns"
 msgstr "Baǵandar"
 
 #: src/page/about.tsx
-#: src/page/settings.tsx
-msgid "Contact"
-msgstr "Baılanys"
-
-#: src/page/about.tsx
 msgid "Mobile bottom bar"
 msgstr "Mobil tómengi panel"
 
@@ -1126,6 +1142,10 @@ msgstr "Ekrandy jasyru"
 #: src/page/about.tsx
 msgid "Chord diagrams and chord sheet"
 msgstr "Akkord sxemalary jáne akkord paraǵy"
+
+#: src/component/app-feedback.tsx
+msgid "You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better."
+msgstr "Siz jańa Worship Leader qoldanbasyn biraz ýaqyt paıdalanyp júrsiz. Qaıda jerdiń jaqsy jumys isteıtinin jáne neni jaqsartýǵa bolatynyn bilgimiz keledi."
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -1223,6 +1243,12 @@ msgstr "Akkord attary"
 msgid "Max lines per slide"
 msgstr "Slaıdtagy eń kóp joldar"
 
+#: src/component/app-feedback.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Send Feedback"
+msgstr "Pikir jiberý"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -1235,6 +1261,10 @@ msgstr "Etalondyq dybys biiktigin tómendetý"
 #: src/page/set-view.tsx
 msgid "Playlist"
 msgstr "Jınaq"
+
+#: src/component/app-feedback.tsx
+msgid "We'd love to hear what's working and what could be better."
+msgstr "Qaıda jerdiń jaqsy jumys isteıtinin jáne neni jaqsartýǵa bolatynyn bilgimiz keledi."
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -1347,6 +1377,10 @@ msgstr "Shýmaq"
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Jınaq"
+
+#: src/component/app-feedback.tsx
+msgid "Thank you for your feedback!"
+msgstr "Pikirińiz úshin raqmet!"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -1638,6 +1672,10 @@ msgstr "Shektewsiz"
 #: src/page/about.tsx
 msgid "Worship Leader mode only"
 msgstr "Tek Worship Leader rejiminde"
+
+#: src/component/app-feedback.tsx
+msgid "Help improve Worship Leader"
+msgstr "Worship Leader jaqsartýǵa kómektesińiz"
 
 #: src/page/about.tsx
 msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
@@ -2108,7 +2146,11 @@ msgstr "fa"
 msgid "Album"
 msgstr "Albom"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/app-feedback.tsx
+msgid "Remind me later"
+msgstr "Keıinirek eske salý"
+
+#: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Juldyzdar"
 
@@ -2140,6 +2182,10 @@ msgstr "Ánderdiń tonaldyqtarynyń indeksi"
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Akkordtardyń túsi"
+
+#: src/component/app-feedback.tsx
+msgid "We'll also include your app version, languages and device details to help us diagnose issues."
+msgstr "Máselelerdi anyqtaýǵa kómektesý úshin qoldanba nusqasyn, tilderdi jáne qurylǵy derekterin de qosamyz."
 
 #: src/page/about.tsx
 msgid "Tuner app"
@@ -2187,6 +2233,7 @@ msgid "Player mode shares the database, sets/playlists and settings with Worship
 msgstr "Player rejimi derekqordy, jınaqtar/playlistterdi jáne baptaýlardy Worship Leader rejimimen bólisedi, biraq akkordtar, basyp shyǵarý, óńdeý jáne tiri jınaqty bólisý sııaqty jetekshilik quraldaryn alyp tastaıdy."
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Rating"
 msgstr "Reıtıng"
 
@@ -2208,13 +2255,13 @@ msgstr "Bólisý"
 msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
 msgstr "Kórsetilimdegi sózderdiń artýna kóleńke qosyńyz, olar fon swretiniń ústinde oqylymdy bolýy úshin."
 
-#: src/page/about.tsx
-msgid "Email the app contact address about corrections, recordings or anything else: {link}."
-msgstr "Túzetýler, jazbalar nemese basqa da nárseler tuwraly qosymshanyń baılanys mekenjaıyna elektrondyq xat jiberińiz: {link}."
-
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
 msgstr "Mikrofonǵa ruqsat berilmedi. Braýzer nemese qurylǵy baptaýlarynda mikrofonǵa ruqsat berip, qaıtalap kórińiz."
+
+#: src/page/about.tsx
+msgid "Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email."
+msgstr "Qoldanbany baǵalaý jáne pikir jiberý úshin Baptaýlar taqyryp jolaǵyndaǵy «Pikir jiberý» túimesin paıdalanyńyz. Jaýap alǵyńyz kelse, baılanys el. poshtańyzdy kórsetińiz."
 
 #: src/page/tuner.tsx
 msgid "Guitar"
@@ -2265,3 +2312,7 @@ msgstr "Qatar ornalasqan aýdarmalar"
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Avtorlardy qosý"
+
+#: src/component/app-feedback.tsx
+msgid "How would you rate Worship Leader?"
+msgstr "Worship Leader qoldanbasyn qalaı baǵalaısyz?"

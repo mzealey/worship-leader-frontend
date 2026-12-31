@@ -23,6 +23,7 @@ async function loadMain({ wait_for_render = true }: { wait_for_render?: boolean 
         init_db: vi.fn(),
         load_song_languages: vi.fn(),
         setup_feedback_sender: vi.fn(),
+        setup_feedback_prompt: vi.fn(),
         setup_fake_audio: vi.fn(),
     };
     if (setupError)
@@ -45,6 +46,9 @@ async function loadMain({ wait_for_render = true }: { wait_for_render?: boolean 
     vi.doMock('../src/component/notification', () => ({
         NotificationWidget: () => <div data-testid="notifications" />,
     }));
+    vi.doMock('../src/component/app-feedback', () => ({
+        AppFeedbackDialogHost: () => <div data-testid="feedback-dialog-host" />,
+    }));
     vi.doMock('../src/component/youtube-player', () => ({
         YouTubeMiniPlayer: () => <div data-testid="youtube-mini-player" />,
     }));
@@ -55,6 +59,7 @@ async function loadMain({ wait_for_render = true }: { wait_for_render?: boolean 
     vi.doMock('../src/db-init', () => ({ init_db: setupCalls.init_db }));
     vi.doMock('../src/dual-present', () => ({ get_presentation: presentation }));
     vi.doMock('../src/feedback-sender', () => ({ setup_feedback_sender: setupCalls.setup_feedback_sender }));
+    vi.doMock('../src/app-feedback', () => ({ setup_feedback_prompt: setupCalls.setup_feedback_prompt }));
     vi.doMock('../src/i18n', () => ({
         useAppLang: (selector: (state: { appLang: string }) => unknown) => selector({ appLang: 'en' }),
     }));
@@ -117,6 +122,7 @@ describe('main entry point', () => {
         expect(setupCalls.init_db).toHaveBeenCalledTimes(1);
         expect(setupCalls.load_song_languages).toHaveBeenCalledTimes(1);
         expect(setupCalls.setup_feedback_sender).toHaveBeenCalledTimes(1);
+        expect(setupCalls.setup_feedback_prompt).toHaveBeenCalledTimes(1);
         expect(setupCalls.setup_fake_audio).toHaveBeenCalledTimes(1);
         expect(presentation).toHaveBeenCalledTimes(1);
 
@@ -139,6 +145,7 @@ describe('main entry point', () => {
         expect(screen.getByTestId('app')).toBeInTheDocument();
         expect(screen.getByTestId('youtube-mini-player')).toBeInTheDocument();
         expect(screen.getByTestId('notifications')).toBeInTheDocument();
+        expect(screen.getByTestId('feedback-dialog-host')).toBeInTheDocument();
     });
 
     it('defers the initial render out of module evaluation', async () => {

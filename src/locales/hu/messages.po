@@ -115,7 +115,7 @@ msgstr "Nem sikerült megváltoztatni a nyelvet – lehetséges, hogy nincs inte
 msgid "Database updated"
 msgstr "Adatbázis sikeresen frissítve"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Star"
 msgstr "Csillag"
 
@@ -169,6 +169,10 @@ msgstr "Keresési szűrők"
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "Az importálás befejeződött"
+
+#: src/component/app-feedback.tsx
+msgid "Only if you'd like a reply"
+msgstr "Csak ha választ szeretnél kapni"
 
 #: src/page/about.tsx
 msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
@@ -340,6 +344,10 @@ msgstr "formátum gombok"
 msgid "Don't allow screen to turn off while using program"
 msgstr "Képernyő kikapcsolásának megakadályozása, amíg a program fut"
 
+#: src/component/app-feedback.tsx
+msgid "Could not send feedback. Please check your internet connection and try again."
+msgstr "Nem sikerült elküldeni a visszajelzést. Kérlek ellenőrizd az internetkapcsolatodat, és próbáld újra."
+
 #: src/component/presentation-options.tsx
 #: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
@@ -367,6 +375,10 @@ msgstr "Pozíció"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "Dalok váltása"
+
+#: src/component/app-feedback.tsx
+msgid "Don't ask me again"
+msgstr "Ne kérdezz többé"
 
 #: src/component/player-bar.tsx
 msgid "No song playing"
@@ -494,6 +506,10 @@ msgstr "App nyelve"
 msgid "Delete"
 msgstr "Törlés"
 
+#: src/component/app-feedback.tsx
+msgid "Your feedback"
+msgstr "Visszajelzésed"
+
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
 msgstr "Beépített YouTube mini lejátszó"
@@ -520,6 +536,7 @@ msgstr "Összes nyelv"
 msgid "Single screen and dual screen"
 msgstr "Egy képernyő és két képernyő"
 
+#: src/component/app-feedback.tsx
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -914,6 +931,10 @@ msgstr "Dal szerkesztése"
 msgid "Update Song Languages"
 msgstr "Dalok nyelveinek frissítése"
 
+#: src/component/app-feedback.tsx
+msgid "Contact email (optional)"
+msgstr "Kapcsolattartó e-mail (opcionális)"
+
 #: src/page/about.tsx
 msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
 msgstr "Másold a dalt \"Akkordok\" vagy \"Opensong\" formátumban a \"Másolás\" gombjával, nyomtasd fehér alapon fekete, letisztult dalt az app felülete nélkül, vagy oszd meg egy linket WhatsAppon, e-mailben, Facebookon, VK-n, SMS-ben, hivatkozás másolásával vagy az eszköz megosztási lapján. Egy egész Set dalainak nyomtatásához lásd: {link}."
@@ -1056,11 +1077,6 @@ msgid "Columns"
 msgstr "Oszlopok"
 
 #: src/page/about.tsx
-#: src/page/settings.tsx
-msgid "Contact"
-msgstr "Kapcsolat"
-
-#: src/page/about.tsx
 msgid "Mobile bottom bar"
 msgstr "Mobil alsó sáv"
 
@@ -1126,6 +1142,10 @@ msgstr "Képernyő elrejtése"
 #: src/page/about.tsx
 msgid "Chord diagrams and chord sheet"
 msgstr "Akkorddiagramok és akkordjegyzék"
+
+#: src/component/app-feedback.tsx
+msgid "You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better."
+msgstr "Már egy ideje az új Worship Leadert használod. Szívesen hallanánk, mi működik jól, és mi lehetne jobb."
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -1223,6 +1243,12 @@ msgstr "Akkordnevek"
 msgid "Max lines per slide"
 msgstr "Max. sorok diánként"
 
+#: src/component/app-feedback.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Send Feedback"
+msgstr "Visszajelzés küldése"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -1235,6 +1261,10 @@ msgstr "Referencia hangmagasság csökkentése"
 #: src/page/set-view.tsx
 msgid "Playlist"
 msgstr "Lejátszási lista"
+
+#: src/component/app-feedback.tsx
+msgid "We'd love to hear what's working and what could be better."
+msgstr "Szívesen hallanánk, mi működik jól, és mi lehetne jobb."
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -1347,6 +1377,10 @@ msgstr "Versszak"
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "Set"
+
+#: src/component/app-feedback.tsx
+msgid "Thank you for your feedback!"
+msgstr "Köszönjük a visszajelzést!"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -1638,6 +1672,10 @@ msgstr "Korlátlan"
 #: src/page/about.tsx
 msgid "Worship Leader mode only"
 msgstr "Csak Worship Leader módban"
+
+#: src/component/app-feedback.tsx
+msgid "Help improve Worship Leader"
+msgstr "Segíts javítani a Worship Leaderen"
 
 #: src/page/about.tsx
 msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
@@ -2108,7 +2146,11 @@ msgstr "Fá"
 msgid "Album"
 msgstr "Album"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/app-feedback.tsx
+msgid "Remind me later"
+msgstr "Emlékeztess később"
+
+#: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Csillagok"
 
@@ -2140,6 +2182,10 @@ msgstr "Hangnemek jegyzéke"
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "Akkord színe"
+
+#: src/component/app-feedback.tsx
+msgid "We'll also include your app version, languages and device details to help us diagnose issues."
+msgstr "Az alkalmazás verzióját, a nyelveket és az eszköz adatait is elküldjük, hogy segítsenek a hibák diagnosztizálásában."
 
 #: src/page/about.tsx
 msgid "Tuner app"
@@ -2187,6 +2233,7 @@ msgid "Player mode shares the database, sets/playlists and settings with Worship
 msgstr "A Lejátszó mód ugyanazt az adatbázist, Set-eket/lejátszási listákat és beállításokat használja, mint a Worship Leader mód, de kihagyja a vezetéshez szükséges eszközöket, mint az akkordok, nyomtatás, szerkesztés és élő Set megosztás."
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Rating"
 msgstr "Értékelés"
 
@@ -2208,13 +2255,13 @@ msgstr "Megosztás"
 msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
 msgstr "Árnyék hozzáadása a vetített dalszöveg mögé, hogy háttérképen is olvasható maradjon."
 
-#: src/page/about.tsx
-msgid "Email the app contact address about corrections, recordings or anything else: {link}."
-msgstr "Küldj e-mailt az app kapcsolattartási címére javításokról, felvételekről vagy bármi másról: {link}."
-
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
 msgstr "A mikrofonhoz való hozzáférés megtagadva. Engedélyezd a mikrofonhasználatot a böngésző vagy az eszköz beállításaiban, majd próbáld újra."
+
+#: src/page/about.tsx
+msgid "Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email."
+msgstr "A Beállítások címsorában a „Visszajelzés küldése” gombbal értékelheted az alkalmazást és küldhetsz megjegyzéseket. Ha választ szeretnél, add meg a kapcsolattartó e-mailedet."
 
 #: src/page/tuner.tsx
 msgid "Guitar"
@@ -2265,3 +2312,7 @@ msgstr "Egymás melletti fordítások"
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "Szerzők megjelenítése"
+
+#: src/component/app-feedback.tsx
+msgid "How would you rate Worship Leader?"
+msgstr "Hogyan értékelnéd a Worship Leadert?"

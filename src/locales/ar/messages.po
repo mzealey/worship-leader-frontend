@@ -115,7 +115,7 @@ msgstr "تعذر تغيير اللغة - ربما أنت غير متصل بال�
 msgid "Database updated"
 msgstr "تم تحديث قاعدة البيانات"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Star"
 msgstr "نجمة"
 
@@ -169,6 +169,10 @@ msgstr "عوامل تصفية البحث"
 #: src/page/dialog-set-import-export.tsx
 msgid "Import Complete"
 msgstr "اكتمل الاستيراد"
+
+#: src/component/app-feedback.tsx
+msgid "Only if you'd like a reply"
+msgstr "فقط إذا كنت ترغب في الرد"
 
 #: src/page/about.tsx
 msgid "Share a live set that updates for everyone when you change it, or share a copy that stays fixed. Player playlists share as copies. Sharing uses the same share sheet as songs."
@@ -340,6 +344,10 @@ msgstr "أزرار التنسيق"
 msgid "Don't allow screen to turn off while using program"
 msgstr "لا تسمح بإطفاء الشاشة أثناء استخدام البرنامج"
 
+#: src/component/app-feedback.tsx
+msgid "Could not send feedback. Please check your internet connection and try again."
+msgstr "تعذر إرسال الملاحظات. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى."
+
 #: src/component/presentation-options.tsx
 #: src/component/presenter-view.tsx
 #: src/component/song-view-options.tsx
@@ -367,6 +375,10 @@ msgstr "الانتقال"
 #: src/component/songinfo-other.tsx
 msgid "Switch Songs"
 msgstr "تبديل الترانيم"
+
+#: src/component/app-feedback.tsx
+msgid "Don't ask me again"
+msgstr "لا تسألني مرة أخرى"
 
 #: src/component/player-bar.tsx
 msgid "No song playing"
@@ -494,6 +506,10 @@ msgstr "لغة التطبيق"
 msgid "Delete"
 msgstr "حذف"
 
+#: src/component/app-feedback.tsx
+msgid "Your feedback"
+msgstr "ملاحظاتك"
+
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
 msgstr "مشغل YouTube المصغر داخل التطبيق"
@@ -520,6 +536,7 @@ msgstr "كل اللغات"
 msgid "Single screen and dual screen"
 msgstr "شاشة واحدة وشاشتان"
 
+#: src/component/app-feedback.tsx
 #: src/component/scripture-references.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/album_select.tsx
@@ -914,6 +931,10 @@ msgstr "صحح الترنيمة"
 msgid "Update Song Languages"
 msgstr "تحديث لغات الترانيم"
 
+#: src/component/app-feedback.tsx
+msgid "Contact email (optional)"
+msgstr "بريد التواصل الإلكتروني (اختياري)"
+
 #: src/page/about.tsx
 msgid "Copy the song as \"Chords\" or \"Opensong\" with its \"Copy\" button, print a clean black-on-white song without the app chrome, or share a link by WhatsApp, email, Facebook, VK, SMS, copy link or the device share sheet. To print a whole set of songs, see {link}."
 msgstr "انسخ الترنيمة بتنسيق \"كوردات\" أو \"Opensong\" باستخدام زر \"نسخ\"، أو اطبع ترنيمة نظيفة بالأسود على الأبيض دون واجهة التطبيق، أو شارك رابطاً عبر WhatsApp أو البريد الإلكتروني أو Facebook أو VK أو SMS أو نسخ الرابط أو ورقة مشاركة الجهاز. لطباعة مجموعة ترانيم كاملة راجع {link}."
@@ -1056,11 +1077,6 @@ msgid "Columns"
 msgstr "الأعمدة"
 
 #: src/page/about.tsx
-#: src/page/settings.tsx
-msgid "Contact"
-msgstr "اتصال بنا"
-
-#: src/page/about.tsx
 msgid "Mobile bottom bar"
 msgstr "الشريط السفلي على الهاتف"
 
@@ -1126,6 +1142,10 @@ msgstr "تفريغ الشاشة"
 #: src/page/about.tsx
 msgid "Chord diagrams and chord sheet"
 msgstr "مخططات الكوردات وصفحة الكوردات"
+
+#: src/component/app-feedback.tsx
+msgid "You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better."
+msgstr "لقد كنت تستخدم تطبيق Worship Leader الجديد لبعض الوقت. يسعدنا أن نعرف ما الذي يعمل بشكل جيد وما الذي يمكن تحسينه."
 
 #: src/page/tuner.tsx
 msgid "Violin"
@@ -1223,6 +1243,12 @@ msgstr "أسماء الكوردات"
 msgid "Max lines per slide"
 msgstr "الحد الأقصى للأسطر في الشريحة"
 
+#: src/component/app-feedback.tsx
+#: src/page/about.tsx
+#: src/page/settings.tsx
+msgid "Send Feedback"
+msgstr "إرسال ملاحظات"
+
 #: src/component/search-filters.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Year written"
@@ -1235,6 +1261,10 @@ msgstr "خفض درجة الصوت المرجعية"
 #: src/page/set-view.tsx
 msgid "Playlist"
 msgstr "قائمة التشغيل"
+
+#: src/component/app-feedback.tsx
+msgid "We'd love to hear what's working and what could be better."
+msgstr "يسعدنا أن نعرف ما الذي يعمل بشكل جيد وما الذي يمكن تحسينه."
 
 #: src/component/song-view-options.tsx
 #: src/page/page-print-songbook.tsx
@@ -1347,6 +1377,10 @@ msgstr "المقطع"
 #: src/page/set-view.tsx
 msgid "Set"
 msgstr "مجموعة"
+
+#: src/component/app-feedback.tsx
+msgid "Thank you for your feedback!"
+msgstr "شكراً على ملاحظاتك!"
 
 #: src/page/page-print-songbook.tsx
 msgid "Include Chords?"
@@ -1638,6 +1672,10 @@ msgstr "بلا حد"
 #: src/page/about.tsx
 msgid "Worship Leader mode only"
 msgstr "وضع Worship Leader فقط"
+
+#: src/component/app-feedback.tsx
+msgid "Help improve Worship Leader"
+msgstr "ساعدنا في تحسين Worship Leader"
 
 #: src/page/about.tsx
 msgid "Switch between lyrics and chords and the {link} when a song has a score. The key and capo controls update both views live, the screen stays awake while a song is open, and the capo setting can be saved with the song in a set."
@@ -2108,7 +2146,11 @@ msgstr "فا"
 msgid "Album"
 msgstr "الألبوم"
 
-#: src/component/songinfo-sidebar.tsx
+#: src/component/app-feedback.tsx
+msgid "Remind me later"
+msgstr "ذكّرني لاحقاً"
+
+#: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "نجوم"
 
@@ -2140,6 +2182,10 @@ msgstr "فهرس مقامات الترانيم"
 #: src/component/chord-color-picker.tsx
 msgid "Chord colour"
 msgstr "لون الكوردات"
+
+#: src/component/app-feedback.tsx
+msgid "We'll also include your app version, languages and device details to help us diagnose issues."
+msgstr "سنضيف أيضاً إصدار التطبيق واللغات وتفاصيل الجهاز للمساعدة في تشخيص المشكلات."
 
 #: src/page/about.tsx
 msgid "Tuner app"
@@ -2187,6 +2233,7 @@ msgid "Player mode shares the database, sets/playlists and settings with Worship
 msgstr "يتشارك وضع المشغل قاعدة البيانات والمجموعات/قوائم التشغيل والإعدادات مع وضع Worship Leader، لكنه يزيل أدوات القيادة مثل الكوردات والطباعة والتحرير ومشاركة المجموعات المباشرة."
 
 #: src/component/songinfo-sidebar.tsx
+#: src/component/star-rating.tsx
 msgid "Rating"
 msgstr "تقييم"
 
@@ -2208,13 +2255,13 @@ msgstr "مشاركة"
 msgid "Add a shadow behind presentation lyrics to keep them readable over a background image."
 msgstr "إضافة ظل خلف كلمات العرض لإبقائها مقروءة فوق صورة الخلفية."
 
-#: src/page/about.tsx
-msgid "Email the app contact address about corrections, recordings or anything else: {link}."
-msgstr "راسل عنوان اتصال التطبيق عبر البريد الإلكتروني بشأن التصحيحات أو التسجيلات أو أي شيء آخر: {link}."
-
 #: src/page/tuner.tsx
 msgid "Microphone access was denied. Allow microphone access in your browser or device settings and try again."
 msgstr "تم رفض الوصول إلى الميكروفون. اسمح بالوصول إلى الميكروفون في إعدادات المتصفح أو الجهاز وحاول مرة أخرى."
+
+#: src/page/about.tsx
+msgid "Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email."
+msgstr "استخدم \"إرسال ملاحظات\" في شريط عنوان الإعدادات لتقييم التطبيق وإرسال التعليقات. إذا كنت ترغب في الرد، فأضف بريدك الإلكتروني للتواصل."
 
 #: src/page/tuner.tsx
 msgid "Guitar"
@@ -2265,3 +2312,7 @@ msgstr "ترجمات جنباً إلى جنب"
 #: src/page/page-print-songbook.tsx
 msgid "Include Authors"
 msgstr "تضمين المؤلفين"
+
+#: src/component/app-feedback.tsx
+msgid "How would you rate Worship Leader?"
+msgstr "كيف تقيّم Worship Leader؟"

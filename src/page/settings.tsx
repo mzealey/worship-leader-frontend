@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { Alert, Button, FormControlLabel, LinearProgress, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { open_feedback_dialog } from '../app-feedback';
 import { useAppMode } from '../app-mode';
 import { AppModeChooser } from '../component/app-mode-chooser';
 import { ImageButton, ThinPage } from '../component/basic';
@@ -238,8 +239,8 @@ export const PageSettings = () => {
         <ThinPage>
             <div className="settings-page">
                 <TopBar title={t`Settings`}>
-                    <ImageButton component="a" href="mailto:contact@worshipleaderapp.com" icon={Icon.Mail} data-help-target="settings-contact">
-                        {t`Contact`}
+                    <ImageButton onClick={open_feedback_dialog} icon={Icon.Feedback} data-help-target="settings-feedback">
+                        {t`Send Feedback`}
                     </ImageButton>
                 </TopBar>
                 <div className="settings-content">

@@ -353,8 +353,10 @@ describe('shared UI styles', () => {
         expect(sidebar_css).not.toMatch(/\.rating-inner\s*\{[^}]*background-color:/);
         expect(sidebar_css).toMatch(/\.rating-inner\s*\{[^}]*flex-wrap:\s*wrap/);
         expect(sidebar_css).toMatch(/\.rating-stars-wrap\s*\{[^}]*display:\s*inline-flex/);
-        expect(sidebar_css).toMatch(/\.rating-star\s*\{[^}]*width:\s*30px[^}]*height:\s*30px/);
-        expect(sidebar_css).toMatch(/\.rating-star\.filled\s*\{[^}]*color:\s*var\(--mui-palette-secondary-main\)/);
+        const star_css = compile_scss('src/sass/components/_star-rating.scss');
+        expect(star_css).toMatch(/\.rating-star\s*\{[^}]*width:\s*30px[^}]*height:\s*30px/);
+        expect(star_css).toMatch(/\.rating-star\.filled\s*\{[^}]*color:\s*var\(--mui-palette-secondary-main\)/);
+        expect(star_css).toMatch(/\.rating-stars\.rating-stars-large \.rating-star\s*\{[^}]*width:\s*42px[^}]*height:\s*42px/);
         const audio_css = compile_scss('src/sass/components/_audio-player.scss');
         expect(audio_css).toMatch(/\.audio-player\s*\{[^}]*padding:\s*6px 10px/);
         expect(audio_css).toMatch(/\.audio-player \+ \.audio-player\s*\{[^}]*margin-top:\s*6px/);

@@ -664,15 +664,10 @@ function get_about_content(appLang: string | undefined) {
                     target: settings('[data-help-target="settings-database"]'),
                 },
                 {
-                    title: t`Contact`,
-                    description: join_inline_link(
-                        t`Email the app contact address about corrections, recordings or anything else: ${link}.`,
-                        <a className="about-inline-link" href="mailto:contact@worshipleaderapp.com">
-                            contact@worshipleaderapp.com
-                        </a>,
-                    ),
-                    access: path(t`Settings`, t`title bar`, t`Contact`),
-                    target: settings('[data-help-target="settings-contact"]'),
+                    title: t`Send Feedback`,
+                    description: t`Use Send Feedback in the Settings title bar to rate the app and send comments. If you'd like a reply, include your contact email.`,
+                    access: path(t`Settings`, t`title bar`, t`Send Feedback`),
+                    target: settings('[data-help-target="settings-feedback"]'),
                 },
             ],
         },
