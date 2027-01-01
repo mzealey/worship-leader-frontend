@@ -217,6 +217,9 @@ export default defineConfig(({ command, mode }) => {
             VitePWA({
                 registerType: 'autoUpdate',
                 workbox: {
+                    // Don't let this app's navigation fallback serve its cached
+                    // index.html for the new app mounted at /new/.
+                    navigateFallbackDenylist: [/^\/new(?:\/|$)/],
                     globIgnores: [
                         // Ignore legacy polyfills
                         '**/*legacy*.js',
