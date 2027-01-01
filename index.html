@@ -89,14 +89,6 @@
         <script id="json-langpack-[% langpack_code %]" type="application/json">
             [% langpack_raw %]
         </script>
-        [% END %] [% IF metadb_raw %]
-        <script id="json-metadb" type="application/json">
-            [% metadb_raw %]
-        </script>
-        [% END %] [% IF song_lang_db_raw %]
-        <script id="json-song_lang_db" type="application/json">
-            [% song_lang_db_raw %]
-        </script>
         [% END %] [% FILTER parse_localize(langpack) %] <% } %>
         <div data-role="page" id="page-list" data-localize-title="songsearch">
             <div data-role="header" data-position="fixed" data-tap-toggle="false" data-theme="b">
