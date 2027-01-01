@@ -38,11 +38,10 @@
     ".": {
       "entry": [
         "src/presentor/presentor.tsx",
-        "src/songbook-viewer.ts",
-        "src/common-functions.ts"
+        "src/songbook-viewer.ts"
       ],
       "project": [
-        "src/**/*.{ts,tsx,scss}",
+        "src/**/*.{ts,tsx,scss,sass}",
         "*.{ts,js,mjs}",
         "spec/**/*.{ts,tsx}",
         "tests/**/*.ts"
@@ -68,12 +67,7 @@
         "@web/test-runner-core",
         "comlink",
         "jasmine-core",
-        "monaco-editor",
-        "web-test-runner-jasmine",
-        "typedoc"
-      ],
-      "ignoreBinaries": [
-        "typedoc"
+        "monaco-editor"
       ]
     }
   }

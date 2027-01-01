@@ -139,15 +139,6 @@ export default defineConfig(({ command, mode }) => {
         optimizeDeps: {
             rolldownOptions: {},
         },
-        css: {
-            preprocessorOptions: {
-                scss: {
-                    // Noisy warnings go away
-                    silenceDeprecations: ['import', 'global-builtin'],
-                },
-            },
-        },
-
         build: {
             cssMinify: 'esbuild',
             reportCompressedSize: false,

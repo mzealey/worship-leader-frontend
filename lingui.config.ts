@@ -1,6 +1,6 @@
 import { defineConfig } from '@lingui/cli';
 import { formatter } from '@lingui/format-po';
-import { DEFAULT_LOCALE, LOCALES } from './src/i18n/locales';
+import { DEFAULT_LOCALE, LOCALES } from './src/i18n/locales.ts';
 
 /**
  * Keep the English source text in compiled descriptors so a missing or stale

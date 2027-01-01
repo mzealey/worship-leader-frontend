@@ -12,7 +12,7 @@ import {
     Typography,
 } from '@mui/material';
 import clsx from 'clsx';
-import React, { Fragment, lazy, memo, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Fragment, memo, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import unknown_album_icon from '../../img/unknown_album_icon.png';
 import { useIsPlayerMode } from '../app-mode';
@@ -22,7 +22,7 @@ import { DBSearch, useSearchStore, useSongListStore } from '../db-search';
 import { FAVOURITE_DB, useFavouriteVersion } from '../favourite-db';
 import { set_filter_source } from '../filter-sources';
 import { useAppLang } from '../i18n';
-
+import { DialogAddToSet } from '../page/add-to-set';
 import { usePlayerStore } from '../player-store';
 import { react_get_text } from '../react-get-text';
 import { on_resize } from '../resize-watcher';
@@ -33,8 +33,6 @@ import { get_text_title } from '../song-utils';
 import type { UnknownArgs } from '../util';
 import { debounce, ensure_visible, is_rtl, is_vertical_lang, scroll_to } from '../util';
 import * as Icon from './icons';
-
-const LazyDialogAddToSet = lazy(() => import('../page/add-to-set').then((m) => ({ default: m.DialogAddToSet })));
 
 interface TextDirectionProps extends React.HTMLAttributes<HTMLSpanElement> {
     text?: string;
@@ -278,11 +276,7 @@ export const SongListLink = memo(
         if (isPlayer) {
             return (
                 <Fragment>
-                    {addToSet ? (
-                        <Suspense fallback={null}>
-                            <LazyDialogAddToSet song_id={song.id} onClose={() => setAddToSet(false)} />
-                        </Suspense>
-                    ) : null}
+                    {addToSet ? <DialogAddToSet song_id={song.id} onClose={() => setAddToSet(false)} /> : null}
                     <ListItem
                         disablePadding
                         ref={realRef}
@@ -310,11 +304,7 @@ export const SongListLink = memo(
 
         return (
             <Fragment>
-                {addToSet ? (
-                    <Suspense fallback={null}>
-                        <LazyDialogAddToSet song_id={song.id} onClose={() => setAddToSet(false)} />
-                    </Suspense>
-                ) : null}
+                {addToSet ? <DialogAddToSet song_id={song.id} onClose={() => setAddToSet(false)} /> : null}
                 <ListItem
                     disablePadding
                     ref={realRef}

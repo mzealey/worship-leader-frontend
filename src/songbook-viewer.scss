@@ -1,7 +1,7 @@
-@import './sass/language-fonts';
-@import './sass/app-fonts';
-@import './sass/chorddisplay';
-@import './sass/vertical-langs';
+@use './sass/language-fonts';
+@use './sass/app-fonts';
+@use './sass/chorddisplay';
+@use './sass/vertical-langs';
 
 * {
     box-sizing: border-box;
