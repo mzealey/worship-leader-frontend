@@ -1277,6 +1277,10 @@ msgstr "Бу досяларъ олуштурдугунузу вея йюклем
 msgid "Sort Order: Default"
 msgstr "Съра: Нормал"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Эски сүрүмә дөн"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} сент"

@@ -1277,6 +1277,10 @@ msgstr "Та эдгээр файлыг өөрөө үүсгэсэн эсвэл б
 msgid "Sort Order: Default"
 msgstr "Эрэмбэлэх: Өгөгдмөл"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Хуучин хувилбар руу буцах"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} цент"

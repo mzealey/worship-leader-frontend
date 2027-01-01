@@ -21,6 +21,7 @@ describe('TopBar', () => {
 
     afterEach(() => {
         vi.restoreAllMocks();
+        window.history.replaceState({}, '', '/');
     });
 
     const mock_widths = (widths: { appbar: number; before: number; title?: number; item_widths?: number[] }) => {
@@ -82,6 +83,24 @@ describe('TopBar', () => {
         );
 
         expect(screen.getByTestId('child-btn')).toBeInTheDocument();
+    });
+
+    it('shows the Return to old version link after toolbar actions on the /new deployment', () => {
+        vi.stubGlobal('location', { origin: 'https://songs.worshipleaderapp.com', pathname: '/new/' });
+        try {
+            renderWithProviders(
+                <TopBar title="Test">
+                    <button data-testid="child-btn">Click</button>
+                </TopBar>,
+            );
+
+            const link = screen.getByRole('link', { name: 'Return to old version' });
+            expect(link).toHaveAttribute('href', '/');
+            expect(link).toHaveClass('return-to-old-version-link', 'topbar-return-old-version');
+            expect(screen.getByTestId('child-btn').compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        } finally {
+            vi.unstubAllGlobals();
+        }
     });
 
     it('renders before element', () => {

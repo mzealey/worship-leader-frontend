@@ -1277,6 +1277,10 @@ msgstr "بۇ ھۆججەتلەرنى ئۆزىڭىز قۇرغانلىقىڭىزن�
 msgid "Sort Order: Default"
 msgstr "تەرتىپلەش تەرتىپى: كۆڭۈلدىكى"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "كونا نەشرىگە قايتىش"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} سېنت"

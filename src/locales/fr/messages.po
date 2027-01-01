@@ -1277,6 +1277,10 @@ msgstr "Confirmez que vous avez créé ces fichiers ou que vous avez l'autorisat
 msgid "Sort Order: Default"
 msgstr "Ordre d'affichage : Par défaut"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Revenir à l'ancienne version"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} cents"

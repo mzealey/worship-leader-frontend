@@ -1277,6 +1277,10 @@ msgstr "Confirm you created these files or have permission to upload them."
 msgid "Sort Order: Default"
 msgstr "Sort Order: Default"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Return to old version"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} cents"

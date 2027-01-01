@@ -1277,6 +1277,10 @@ msgstr "ạ̉kd ạ̉nk ạ̉nsẖạ̉t hdẖh ạlmlfạt ạ̉w ldyk ạ̹d�
 msgid "Sort Order: Default"
 msgstr "trtyb ạlfrz: ạftrạḍy"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "ạlʿawdẗ ạlạ̹ly̱ ạlạ̹ṣdạr ạlqdym"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} snt"

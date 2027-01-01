@@ -1277,6 +1277,10 @@ msgstr "Потвърдете, че сте създали тези файлове
 msgid "Sort Order: Default"
 msgstr "Подредба: по подразбиране"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Връщане към старата версия"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} цента"

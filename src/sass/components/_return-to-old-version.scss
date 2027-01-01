@@ -1,0 +1,80 @@
+// return-to-old-version-link.tsx
+
+.return-to-old-version-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background-color: var(--mui-palette-primary-main);
+    color: var(--mui-palette-primary-contrastText);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px -2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.55);
+    transition:
+        background-color var(--app-transition-fast),
+        box-shadow var(--app-transition-fast),
+        transform var(--app-transition-fast);
+
+    &:hover {
+        background-color: var(--mui-palette-primary-dark);
+        box-shadow: 0 4px 14px -2px rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.6);
+        color: var(--mui-palette-primary-contrastText);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--mui-palette-primary-main);
+        outline-offset: 2px;
+    }
+
+    &:active {
+        transform: scale(0.975);
+    }
+}
+
+.pages-container .desktop-header .desktop-nav .return-to-old-version-link {
+    margin-inline-start: 6px;
+}
+
+.topbar .app-topbar .topbar-return-old-version {
+    margin-inline-start: 6px;
+}
+
+.list-page .list-header-return {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+
+    &:empty {
+        display: none;
+    }
+}
+
+// On desktop the app header already shows the link (except in player mode,
+// which has no desktop header).
+@media (min-width: 900px) {
+    .pages-container:not(.player-mode) .topbar .return-to-old-version-link,
+    .pages-container:not(.player-mode) .list-page .list-header-return {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .return-to-old-version-link {
+        transition: none;
+    }
+}
+
+@media print {
+    .return-to-old-version-link,
+    .list-page .list-header-return {
+        display: none !important;
+    }
+}

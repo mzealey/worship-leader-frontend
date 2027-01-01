@@ -1277,6 +1277,10 @@ msgstr "Potvrďte, že ste tieto súbory vytvorili alebo máte oprávnenie ich n
 msgid "Sort Order: Default"
 msgstr "Poradie zoradenia: predvolené"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Návrat na starú verziu"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text, plural, one {{cents_text} cent} few {{cents_text} centy} many {{cents_text} centa} other {{cents_text} centov}}"

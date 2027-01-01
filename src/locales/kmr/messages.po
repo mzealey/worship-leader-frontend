@@ -1277,6 +1277,10 @@ msgstr "Piştrast bike ku te ev dosye çêkirine an jî destûra bar kirina wan 
 msgid "Sort Order: Default"
 msgstr "Rêzşêwe: Standard"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Vegere guhertoya kevn"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} sent"

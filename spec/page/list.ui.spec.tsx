@@ -58,4 +58,16 @@ describe('PageList', () => {
         expect(screen.getByTestId('search-area')).toBeInTheDocument();
         expect(screen.getByTestId('song-list')).toBeInTheDocument();
     });
+
+    it('shows the Return to old version link in the list header on the /new deployment', () => {
+        vi.stubGlobal('location', { origin: 'https://songs.worshipleaderapp.com', pathname: '/new/' });
+        try {
+            renderWithProviders(<PageList />);
+            const link = screen.getByRole('link', { name: 'Return to old version' });
+            expect(link).toHaveAttribute('href', '/');
+            expect(link.closest('.list-header-return')).not.toBeNull();
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
 });

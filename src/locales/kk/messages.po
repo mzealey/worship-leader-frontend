@@ -1277,6 +1277,10 @@ msgstr "Бұл файлдарды өзіңіз жасағаныңызды нем
 msgid "Sort Order: Default"
 msgstr "Әдепкі қалпы бойынша сұрыптау"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Ескі нұсқаға оралу"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} цент"

@@ -1277,6 +1277,10 @@ msgstr "پشتراست بکە کو تە ئەڤ دوسیە چێکری نە یان
 msgid "Sort Order: Default"
 msgstr "رِزشِوَه: ستاندارد"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "ڤەگەرە گوهەرتۆیا کەڤن"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} سِنت"

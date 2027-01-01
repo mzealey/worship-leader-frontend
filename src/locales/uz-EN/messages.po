@@ -1277,6 +1277,10 @@ msgstr "Bu fayllarni o'zingiz yaratganingizni yoki ularni yuklashga ruxsatingiz 
 msgid "Sort Order: Default"
 msgstr "Saralash tartibi: Standart"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Eski versiyaga qaytish"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} sent"

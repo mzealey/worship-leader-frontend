@@ -1277,6 +1277,10 @@ msgstr "Подтвердите, что вы создали эти файлы и�
 msgid "Sort Order: Default"
 msgstr "Порядок сортировки: по умолчанию"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Вернуться к старой версии"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text, plural, one {{cents_text} цент} few {{cents_text} цента} many {{cents_text} центов} other {{cents_text} цента}}"

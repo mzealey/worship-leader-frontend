@@ -445,6 +445,15 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.MuiDialog-paper:has\(\.edit-dialog-content\)\s*\{[^}]*overflow:\s*hidden/);
     });
 
+    it('highlights the return to old version link in the top right', () => {
+        const css = compile_scss('src/sass/index.scss');
+        expect(css).toMatch(/\.return-to-old-version-link\s*\{[^}]*background-color:\s*var\(--mui-palette-primary-main\)/);
+        expect(css).toMatch(/\.return-to-old-version-link\s*\{[^}]*color:\s*var\(--mui-palette-primary-contrastText\)/);
+        expect(css).toMatch(/\.pages-container \.desktop-header \.desktop-nav \.return-to-old-version-link\s*\{[^}]*margin-inline-start:\s*6px/);
+        expect(css).toMatch(/\.list-page \.list-header-return\s*\{[^}]*justify-content:\s*flex-end/);
+        expect(css).toMatch(/@media \(min-width:\s*900px\)[\s\S]*\.pages-container:not\(\.player-mode\) \.topbar \.return-to-old-version-link/);
+    });
+
     it('keeps song title bar actions on the title row instead of wrapping below long titles', () => {
         const css = compile_scss('src/sass/components/_top-bar.scss');
         expect(css).toMatch(/\.topbar-toolbar\s*\{[^}]*flex-wrap:\s*nowrap/);

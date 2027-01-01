@@ -1277,6 +1277,10 @@ msgstr "Hamarinio fa ianao no namorona ireo rakitra ireo na manana fahazoan-dala
 msgid "Sort Order: Default"
 msgstr "Fandaharam-pahazoana: mahazatra"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Miverina amin'ny version taloha"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} cents"

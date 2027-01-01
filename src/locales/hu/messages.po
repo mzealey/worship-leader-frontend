@@ -1277,6 +1277,10 @@ msgstr "Erősítsd meg, hogy te készítetted ezeket a fájlokat, vagy engedély
 msgid "Sort Order: Default"
 msgstr "Rendezés sorrendje: Alapértelmezett"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Visszatérés a régi verzióhoz"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} cent"

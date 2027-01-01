@@ -1277,6 +1277,10 @@ msgstr "이 파일들을 직접 만들었거나 업로드할 권한이 있음을
 msgid "Sort Order: Default"
 msgstr "정렬 순서: 기본"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "이전 버전으로 돌아가기"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} 센트"

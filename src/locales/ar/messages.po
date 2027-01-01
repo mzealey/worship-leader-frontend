@@ -1277,6 +1277,10 @@ msgstr "أكّد أنك أنشأت هذه الملفات أو لديك إذن ل
 msgid "Sort Order: Default"
 msgstr "ترتيب الفرز: افتراضي"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "العودة إلى الإصدار القديم"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} سنت"

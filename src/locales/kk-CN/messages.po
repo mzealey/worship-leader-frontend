@@ -1277,6 +1277,10 @@ msgstr "بۇل فايلداردى وزىڭىز جاساعانىڭىزدى نەم
 msgid "Sort Order: Default"
 msgstr "سۇرىپتاۋ تارتىبى: ادەپكى"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "ەسكى نۇسقاعا ورالۋ"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "{cents_text} سەنت"

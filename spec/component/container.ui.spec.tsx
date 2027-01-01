@@ -147,6 +147,21 @@ describe('PagesContainer', () => {
             expect(screen.getByTestId('theme-Top')).toBeInTheDocument();
         });
 
+        it('shows Return to old version in the top right of the desktop header on the /new deployment', () => {
+            vi.stubGlobal('location', { origin: 'https://songs.worshipleaderapp.com', pathname: '/new/' });
+            try {
+                renderWithRouter(<PagesContainer />);
+                const link = screen.getByRole('link', { name: 'Return to old version' });
+                expect(link).toHaveAttribute('href', '/');
+                expect(link).toHaveClass('return-to-old-version-link');
+                const nav = link.closest('.desktop-nav');
+                expect(nav).not.toBeNull();
+                expect(nav!.lastElementChild).toBe(link);
+            } finally {
+                vi.unstubAllGlobals();
+            }
+        });
+
         it('does not render bottom nav in desktop mode', () => {
             renderWithRouter(<PagesContainer />);
             expect(screen.queryByTestId('theme-Bottom')).not.toBeInTheDocument();

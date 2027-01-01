@@ -1277,6 +1277,10 @@ msgstr "Potvrďte, že jste tyto soubory vytvořili nebo máte oprávnění je n
 msgid "Sort Order: Default"
 msgstr "Řazení: výchozí"
 
+#: src/component/return-to-old-version-link.tsx
+msgid "Return to old version"
+msgstr "Návrat ke staré verzi"
+
 #: src/page/tuner.tsx
 msgid "{cents_text} cents"
 msgstr "Odchylka v centech: {cents_text}"
