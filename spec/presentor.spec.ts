@@ -276,6 +276,9 @@ describe('presentor screen', () => {
     });
 
     it('handles iframe checks throwing', async () => {
+        // IFrameWindow polls document size with setInterval, so use fake timers
+        // here to stop it firing after the jsdom environment is torn down.
+        vi.useFakeTimers();
         const getter = vi.fn(() => {
             throw new Error('cross origin');
         });

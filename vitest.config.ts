@@ -14,7 +14,7 @@ export default defineConfig(
             setupFiles: ['spec/setup.ts'],
             coverage: {
                 include: ['src/**'],
-                exclude: ['src/**/*.d.ts', 'src/**/*.scss'],
+                exclude: ['src/**/*.d.ts', 'src/**/*.scss', 'src/locales/**'],
                 provider: 'v8',
                 reporter: ['text', 'lcov'],
                 thresholds: {
