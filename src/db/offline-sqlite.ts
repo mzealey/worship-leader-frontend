@@ -1,5 +1,6 @@
 import type { DBRequestedItems, DBSearchRunResult } from '../db-search';
 import { persistentStorage } from '../persistent-storage.es5';
+import { is_quality_mp3 } from '../quality-mp3';
 import { Album, Song, SongShortData, SongSource } from '../song';
 import { _SearchMetaResult, type DBFilters, type SearchMetaFilters } from './common';
 import { get_array_field, get_decompressed_key, get_number_field, maybe_recursive_decompress } from './compressed-key-map';
@@ -41,7 +42,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
 
     // monotonically increasing number needs to be bumped every time we want to
     // change the schema in this database.
-    DB_VERSION = 49;
+    DB_VERSION = 50;
 
     // Batch size used for adding songs to the database
     _import_batch_size = 300;
@@ -96,6 +97,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
             const favourite = this.FAVOURITE_DB.get_favourite(id) ? 1 : 0;
 
             let has_mp3 = 0;
+            let has_quality_mp3s = 0;
             let has_sheet = 0;
             const filesRaw = get_decompressed_key(compressed, song, 'files');
             const files = maybe_recursive_decompress(compressed, Array.isArray(filesRaw) ? filesRaw : []);
@@ -107,6 +109,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                         if (/mp3$/.test(type)) has_mp3 = 1;
                         if (type === 'abccache' || /^sheet/.test(type)) has_sheet = 1;
                     }
+                    if (is_quality_mp3(fileObj)) has_quality_mp3s = 1;
                 }
             }
 
@@ -144,6 +147,7 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                 has_sheet,
                 songxml && /<chord>/.test(String(songxml)) ? 1 : 0,
                 get_decompressed_key(compressed, song, 'year') ?? null,
+                has_quality_mp3s,
             ]);
 
             if (this.fts_table) {
@@ -262,7 +266,8 @@ export abstract class OfflineSQLiteDB extends OfflineDBCommon<DBQuery> {
                             has_chord INTEGER NOT NULL,
                             has_sheet INTEGER NOT NULL,
                             has_mp3 INTEGER NOT NULL,
-                            sort_title TEXT NOT NULL
+                            sort_title TEXT NOT NULL,
+                            has_quality_mp3s INTEGER NOT NULL
                         )
                     `,
                     ],

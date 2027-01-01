@@ -2,6 +2,7 @@ import Database from 'better-sqlite3';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import compressedMap from '../compressed-key-map.json';
 import { OfflineSQLiteDB, type BindParams, type ExecFunction } from '../src/db/offline-sqlite';
 import { persistentStorage } from '../src/persistent-storage.es5';
 import type { Song } from '../src/song';
@@ -93,7 +94,7 @@ class TestSQLiteDB extends OfflineSQLiteDB {
         this.db = new Database(':memory:');
         this._offline_type = 'test';
         this._last_update_key = 'test_update';
-        this.DB_VERSION = 49;
+        this.DB_VERSION = 50;
     }
 
     _should_try_fts(): boolean {
@@ -165,6 +166,18 @@ describe('OfflineSQLiteDB', () => {
             expect(tableNames).toContain('usage_stat');
         });
 
+        it('creates the shared version 50 songs schema with has_quality_mp3s', async () => {
+            const testDB = new TestSQLiteDB();
+            await testDB._recreate_db();
+
+            const columns = await testDB.single_query<{ name: string; type: string; notnull: number }>('PRAGMA table_info(songs)');
+            expect(columns.find((column) => column.name === 'has_quality_mp3s')).toMatchObject({
+                name: 'has_quality_mp3s',
+                type: 'INTEGER',
+                notnull: 1,
+            });
+        });
+
         it('get_version_string returns correct format', async () => {
             const testDB = new TestSQLiteDB();
             await testDB._recreate_db();
@@ -172,7 +185,7 @@ describe('OfflineSQLiteDB', () => {
             const versionString = testDB.get_version_string();
             expect(versionString).toContain('offline');
             expect(versionString).toContain('test');
-            expect(versionString).toContain('49');
+            expect(versionString).toContain('50');
             expect(versionString).toContain('Without FTS');
         });
 
@@ -207,7 +220,7 @@ describe('OfflineSQLiteDB', () => {
             await testDB._initialize_db();
 
             const version = await testDB.single_query<{ version: number }>('SELECT version FROM version');
-            expect(version[0].version).toBe(49);
+            expect(version[0].version).toBe(50);
         });
     });
 
@@ -617,6 +630,96 @@ describe('OfflineSQLiteDB', () => {
             expect(song!.id).toBe(689);
             expect(song!.lang).toBe('tr');
             expect(song!.title).toBe('Sakin Gece! Kutsal Gece!');
+        });
+    });
+
+    describe('quality mp3 schema compatibility', () => {
+        const compressedKeys = Object.fromEntries((compressedMap as [string, string][]).map(([compressed, decompressed]) => [decompressed, compressed]));
+
+        function compress(obj: Record<string, unknown>): Record<string, unknown> {
+            const result: Record<string, unknown> = {};
+            for (const [key, value] of Object.entries(obj)) result[compressedKeys[key] || key] = value;
+            return result;
+        }
+
+        function makeSong(id: number, files: unknown[]) {
+            return {
+                id,
+                lang: 'en',
+                title: `Song ${id}`,
+                source_title: '',
+                songxml: '<verse>Test</verse>',
+                songkey: 'C',
+                capo: 0,
+                alternative_titles: [],
+                related_songs: [],
+                info: [],
+                files,
+                song_usage: 1,
+                rating: 0,
+                real_song_usage: 1,
+                song_ts: 1,
+                search_title: `song ${id}`,
+                search_text: 'test',
+                search_meta: '',
+                sort_title: `song ${id}`,
+                is_original: 0,
+                copyright_restricted: 0,
+                year: 2024,
+                sources: [],
+                tags: [],
+                albums: [],
+            };
+        }
+
+        let testDB: TestSQLiteDB;
+
+        beforeEach(async () => {
+            testDB = new TestSQLiteDB();
+            await testDB._recreate_db();
+        });
+
+        it('stores has_quality_mp3s only for good/professional regular mp3 files', async () => {
+            const songs = [
+                makeSong(1, [{ id: 101, type: 'mp3', path: '/good.mp3', quality: 'good' }]),
+                makeSong(2, [{ id: 102, type: 'mp3', path: '/pro.mp3', quality: 'professional' }]),
+                makeSong(3, [{ id: 103, type: 'mp3', path: '/medium.mp3', quality: 'medium' }]),
+                makeSong(4, [{ id: 104, type: 'instmp3', path: '/inst.mp3', quality: 'professional' }]),
+                makeSong(5, [{ id: 105, type: 'promomp3', path: '/promo.mp3', quality: 'good' }]),
+                makeSong(6, [{ id: 106, type: 'mp3', path: '/poor.mp3', quality: 'poor' }]),
+                makeSong(7, []),
+                makeSong(8, [{ id: 108, type: 'video', path: '/vid.mp4', quality: 'good' }]),
+                makeSong(9, [{ id: 109, type: 'audio/mp3', path: '/audio.mp3', quality: 'good' }]),
+            ];
+
+            for (const song of songs) await testDB.add_song(song as any);
+
+            const rows = await testDB.single_query<{ id: number; has_mp3: number; has_quality_mp3s: number }>(
+                'SELECT id, has_mp3, has_quality_mp3s FROM songs ORDER BY id',
+            );
+            expect(rows.map((row) => [row.id, row.has_mp3, row.has_quality_mp3s])).toEqual([
+                [1, 1, 1],
+                [2, 1, 1],
+                [3, 1, 0],
+                [4, 1, 0],
+                [5, 1, 0],
+                [6, 1, 0],
+                [7, 0, 0],
+                [8, 0, 0],
+                [9, 1, 0],
+            ]);
+        });
+
+        it('computes compressed imports and updates has_quality_mp3s on language refresh', async () => {
+            const good = makeSong(9001, [{ id: 1, type: 'mp3', path: '/a.mp3', quality: 'good' }]);
+            await testDB._populate_lang({ data: [compress(good)] as any[] }, 'en', true);
+            let rows = await testDB.single_query<{ has_quality_mp3s: number }>('SELECT has_quality_mp3s FROM songs WHERE id = 9001');
+            expect(rows).toEqual([{ has_quality_mp3s: 1 }]);
+
+            const medium = makeSong(9001, [{ id: 1, type: 'mp3', path: '/a.mp3', quality: 'medium' }]);
+            await testDB._populate_lang({ data: [medium] as any[] }, 'en', false);
+            rows = await testDB.single_query<{ has_quality_mp3s: number }>('SELECT has_quality_mp3s FROM songs WHERE id = 9001');
+            expect(rows).toEqual([{ has_quality_mp3s: 0 }]);
         });
     });
 
