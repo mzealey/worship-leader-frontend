@@ -1,6 +1,6 @@
 {
     "name": "__MSG_extName__",
-    "version": "10.2.1",
+    "version": "0.0.0",
     "default_locale": "en",
     "permissions": [
         "unlimitedStorage",

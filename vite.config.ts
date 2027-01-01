@@ -5,9 +5,8 @@
 import { lingui } from '@lingui/vite-plugin';
 import { viteCommonjs } from '@originjs/vite-plugin-commonjs';
 import legacy from '@vitejs/plugin-legacy';
-import { execSync } from 'child_process';
-import { copyFileSync, existsSync, renameSync } from 'fs';
-import { posix } from 'path';
+import { copyFileSync, existsSync, readFileSync, renameSync, writeFileSync } from 'fs';
+import { posix, resolve as resolve_path } from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig, type Plugin, type PluginOption, type UserConfig } from 'vite';
 import { DynamicPublicDirectory } from 'vite-multiple-assets';
@@ -17,6 +16,7 @@ import { createHtmlPlugin } from 'vite-plugin-html';
 import { VitePWA, type ManifestOptions } from 'vite-plugin-pwa';
 import { MACRO_TRANSFORM_OPTIONS } from './lingui.config.ts';
 import package_conf from './package.json' with { type: 'json' };
+import { get_version_info } from './version.ts';
 import web_manifest from './web-manifest.json' with { type: 'json' };
 
 const browserslist: Record<string, string | string[]> = {
@@ -115,15 +115,13 @@ export default defineConfig(({ command, mode }) => {
     const is_production = command === 'build';
     const is_watch = mode != 'test' && mode != 'serve'; // Bit of a nasty hack as --watch detail is not passed in
 
+    const version_info = get_version_info();
+
     process.env.VITE_BUILD_TYPE = build_type;
     process.env.VITE_DEBUG = String(!is_production);
-    process.env.VITE_APP_VERSION = is_production ? package_conf.version : 'debug';
+    process.env.VITE_APP_VERSION = is_production ? version_info.app_version : 'debug';
     process.env.VITE_BUILD_DATE = new Date().toISOString();
-    try {
-        process.env.VITE_GIT_SHA = execSync('git rev-parse --short HEAD', { encoding: 'utf-8' }).trim();
-    } catch {
-        process.env.VITE_GIT_SHA = 'unknown';
-    }
+    process.env.VITE_GIT_SHA = version_info.git_sha;
     //process.env.VITE_API_HOST = is_production ? 'https://songs.worshipleaderapp.com' : process.env.VITE_API_HOST;
 
     const config: AppConfig = {
@@ -282,6 +280,29 @@ export default defineConfig(({ command, mode }) => {
 
             createHtmlPlugin({ pages: html_pages }),
         );
+
+        if (is_production && (build_type === 'chrome' || build_type === 'edge')) {
+            // Extension manifests require a numeric version, so inject the git-derived version
+            // into the copied manifest rather than maintaining a version in the source JSON.
+            let out_dir = config.build.outDir ?? 'dist';
+            config.plugins.push({
+                name: 'set-extension-manifest-version',
+                apply: 'build',
+                enforce: 'post',
+                writeBundle(options) {
+                    if (options.dir) out_dir = options.dir;
+                },
+                closeBundle() {
+                    const manifest_path = resolve_path(out_dir, 'manifest.json');
+                    if (!existsSync(manifest_path)) {
+                        throw new Error(`Extension manifest not found at ${manifest_path}`);
+                    }
+                    const manifest = JSON.parse(readFileSync(manifest_path, 'utf8'));
+                    manifest.version = version_info.manifest_version;
+                    writeFileSync(manifest_path, `${JSON.stringify(manifest, null, 4)}\n`);
+                },
+            });
+        }
 
         // TODO: The legacy shim seems to break phonegap build for some reason on my phone - causes the js to load twice
         if (build_type == 'www' && mode != 'test') {

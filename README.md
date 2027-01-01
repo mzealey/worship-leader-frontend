@@ -81,6 +81,14 @@ The CI workflow runs the same Lighthouse runner and updates a single comment on 
 
     yarn upgrade-interactive --latest
 
+# Versioning and releases
+
+Versions come from git tags, not from files in the repository. Tag a release commit with a plain semantic
+version (for example `11.0.2`) before building. Production builds report the tag as the app version, while
+commits after a tag report `11.0.2-3-gabcdef0` (with `-dirty` for uncommitted changes). Chrome and Edge
+extension manifests are given a numeric version at build time (`11.0.2` on the tag, or `11.0.2.3` for three
+commits after it) because extension manifests only accept numeric versions.
+
 # History
 
 See https://worshipleaderapp.com/en/story-worship-leader for some details of the general project. The history of the

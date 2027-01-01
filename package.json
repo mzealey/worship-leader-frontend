@@ -1,7 +1,6 @@
 {
   "name": "worship-leader",
   "private": true,
-  "version": "10.2.1",
   "type": "module",
   "description": "Worship Leader app",
   "workspaces": [

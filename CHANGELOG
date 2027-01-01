@@ -1,3 +1,4 @@
+- Derive the app version and Chrome/Edge extension manifest version from git tags at build time instead of maintaining duplicate versions in package.json, .current-version and the extension manifests
 - Show a highlighted "Return to old version" link in the top right when deployed under https://songs.worshipleaderapp.com/new, linking back to /
 - Temporarily disable the native app download prompt (and its PWA install prompt) until a native build of this version is available
 - Embed minimal per-locale language/tag langpack dictionaries and load localized db2 metadata, refreshing as song languages/tags are added
