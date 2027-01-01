@@ -249,9 +249,11 @@
                 <span class="pager-total"></span>
             </div>
 
-            <div class="helptext">
-                <p data-localize="help_page_list" data-title-localize="help_page_list"></p>
+<% if( htmlWebpackPlugin.options.build == 'www' || htmlWebpackPlugin.options.build == 'live' ) { %>
+            <div class="new-version-bar" data-role="footer" data-position="fixed" data-tap-toggle="false">
+                <a href="/new" data-ajax="false" data-role="none" data-localize="new_version_available"></a>
             </div>
+            <% } %>
         </div>
 
         <div data-role="page" id="page-initializing" data-localize-title="initializing">
@@ -528,9 +530,11 @@
                 </div>
             </div>
 
-            <div class="helptext">
-                <p data-localize="help_page_set_list" data-title-localize="help_page_set_list"></p>
+<% if( htmlWebpackPlugin.options.build == 'www' || htmlWebpackPlugin.options.build == 'live' ) { %>
+            <div class="new-version-bar" data-role="footer" data-position="fixed" data-tap-toggle="false">
+                <a href="/new" data-ajax="false" data-role="none" data-localize="new_version_available"></a>
             </div>
+            <% } %>
         </div>
 
         <div data-role="page" id="page-set-view">
@@ -550,9 +554,11 @@
                 </div>
             </div>
 
-            <div class="helptext">
-                <p data-localize="help_page_set_view" data-title-localize="help_page_set_view"></p>
+<% if( htmlWebpackPlugin.options.build == 'www' || htmlWebpackPlugin.options.build == 'live' ) { %>
+            <div class="new-version-bar" data-role="footer" data-position="fixed" data-tap-toggle="false">
+                <a href="/new" data-ajax="false" data-role="none" data-localize="new_version_available"></a>
             </div>
+            <% } %>
         </div>
 
         <div data-role="page" id="page-tag-select" data-localize-title="tag_str">
@@ -990,9 +996,11 @@
                 <p data-localize="edit_submit_success"></p>
             </div>
 
-            <div class="helptext">
-                <p data-localize="help_page_songinfo" data-title-localize="help_page_songinfo"></p>
+<% if( htmlWebpackPlugin.options.build == 'www' || htmlWebpackPlugin.options.build == 'live' ) { %>
+            <div class="new-version-bar" data-role="footer" data-position="fixed" data-tap-toggle="false">
+                <a href="/new" data-ajax="false" data-role="none" data-localize="new_version_available"></a>
             </div>
+            <% } %>
         </div>
 
         <div data-role="page" id="page-copy-textarea" data-localize-title="copybtn">
@@ -1140,9 +1148,6 @@
                     <label for="setting-transitions" data-localize="setting-transitions"></label>
                     <input type="checkbox" id="setting-transitions" />
 
-                    <label for="setting-show-help" data-localize="setting-show-help"></label>
-                    <input type="checkbox" id="setting-show-help" />
-
                     <div class="ui-field-contain if-supports-offline">
                         <label for="setting-db" data-localize="setting-db"></label>
                         <select id="setting-db">
@@ -1179,9 +1184,11 @@
                 <p data-localize="langpack-not-loaded"></p>
             </div>
 
-            <div class="helptext">
-                <p data-localize="help_page_settings" data-title-localize="help_page_settings"></p>
+<% if( htmlWebpackPlugin.options.build == 'www' || htmlWebpackPlugin.options.build == 'live' ) { %>
+            <div class="new-version-bar" data-role="footer" data-position="fixed" data-tap-toggle="false">
+                <a href="/new" data-ajax="false" data-role="none" data-localize="new_version_available"></a>
             </div>
+            <% } %>
         </div>
 
         <div data-role="page" id="page-db-langs" data-localize-title="db_langs_title">
@@ -1206,10 +1213,6 @@
                     data-localize="button-update-db-langs"
                 ></a>
             </div>
-
-            <!--div class="helptext">
-        <p data-localize="help_page_db_langs" data-title-localize="help_page_db_langs"></p>
-    </div-->
 
             <div data-role="popup" id="db-langs-select-one">
                 <p data-localize="db-langs-select-one"></p>

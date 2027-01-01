@@ -20,7 +20,6 @@ import { setup_abc2svg } from './abc2svg';
 import { maybe_setup_ga } from './analytics';
 import { setup_audio_player } from './component/audio-player';
 import { init_casting } from './component/dual-present';
-import { init_help } from './component/help';
 import { init_page_localization } from './component/page-localization';
 import { init_pagers } from './component/pager';
 import { init_sheet_music } from './component/score';
@@ -80,7 +79,6 @@ function main_setup() {
 
         // set up the pages
         init_page_localization,
-        init_help,
         init_pagers,
         init_songinfo,
         init_dialog_set_rename,

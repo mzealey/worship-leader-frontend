@@ -1,4 +1,3 @@
-import { update_help_toolbars } from '../component/help';
 import { lock_screen_percentage } from '../component/lock-screen';
 import { spinner } from '../component/spinner';
 import { DB, DB_AVAILABLE } from '../db';
@@ -119,7 +118,6 @@ export function init_settings() {
 
         // hook these to bubble event so they gets triggered after checkbox_storage_update above
         page.on('change', '#setting-hide-toolbar-btn', update_toolbar_text_visibility);
-        page.on('change', '#setting-show-help', () => update_help_toolbars());
         page.on('change', '#setting-show-key-in-list', () => do_new_search(get_song_list_page(), true));
     });
 }
