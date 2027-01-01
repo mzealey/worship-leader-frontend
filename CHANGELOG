@@ -1,5 +1,7 @@
-10.2.1 - 22/12/2026
+10.2.2 - 01/01/2027
 - Keep the offline song database schema compatible with the new React version so switching between versions reuses the downloaded database
+
+10.2.1 - 22/12/2026
 - Export and import sets and favourites as JSON
 
 10.2.0 - 19/12/2026
