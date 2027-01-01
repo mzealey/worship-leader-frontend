@@ -72,7 +72,7 @@ export default defineConfig({
 
     /* Run your local dev server before starting the tests */
     webServer: {
-        command: 'yarn dev --port 9123',
+        command: 'yarn dev --port 9123 --bypass-lock',
         url: 'http://localhost:9123',
         reuseExistingServer: !process.env.CI,
         timeout: 120000,
