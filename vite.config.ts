@@ -347,6 +347,10 @@ export default defineConfig(({ command, mode }) => {
             VitePWA({
                 registerType: 'autoUpdate',
                 injectRegister: false,
+                // Temporarily disable the service worker: keep generating sw.js
+                // as a self-destroying worker so existing installs unregister
+                // and clear their caches, then remove this to re-enable it later.
+                selfDestroying: true,
                 workbox: {
                     // Ignore legacy browser bundles (including legacy CSS/other assets)
                     globIgnores: ['**/*legacy*', '**/song_templ*'],
