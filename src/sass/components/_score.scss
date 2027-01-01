@@ -38,14 +38,6 @@
     @media only print {
         display: none;
     }
-
-    @media (max-width: 599.95px) {
-        width: 100%;
-        box-sizing: border-box;
-        justify-content: space-between;
-        gap: 6px;
-        border-radius: 16px;
-    }
 }
 
 .score-transport {

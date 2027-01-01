@@ -402,6 +402,7 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.print-songbook-stepper \.MuiIconButton-root\s*\{[^}]*background-color:\s*var\(--mui-palette-background-paper\)/);
         expect(css).toMatch(/\.score-play\s*\{[^}]*display:\s*flex/);
         expect(css).toMatch(/\.score-play\s*\{[^}]*gap:/);
+        expect(css).not.toMatch(/\.score-play\s*\{[^}]*width:\s*100%/);
         expect(css).toMatch(/\.score-divider\s*\{[^}]*width:\s*1px/);
         expect(css).toMatch(/\.score-divider\s*\{[^}]*background-color:\s*var\(--mui-palette-text-secondary\)/);
         expect(css).toMatch(/\.score-tempo\s*\{[^}]*display:\s*inline-flex/);
