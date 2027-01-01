@@ -36,7 +36,7 @@
     "build": "concurrently yarn:build:test:*",
     "build:prod": "concurrently yarn:build:prod:*",
     "build:test:www": "yarn i18n:check && vite build --mode www --outDir build/www",
-    "build:prod:www": "yarn i18n:check && vite build --mode www --outDir ../../root/static/offline --emptyOutDir",
+    "build:prod:www": "yarn i18n:check && vite build --mode www --outDir ../new-react-version-build/dist/ --emptyOutDir",
     "build:test:chrome": "yarn i18n:check && vite build --mode chrome --outDir build/chrome",
     "build:prod:chrome": "yarn i18n:check && vite build --mode chrome --outDir build/chrome",
     "build:test:edge": "yarn i18n:check && vite build --mode edge --outDir build/edge",
