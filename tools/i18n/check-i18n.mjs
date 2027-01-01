@@ -9,6 +9,8 @@
  *
  * Run with `--create` to run `lingui extract --clean` first.
  */
+import { getConfig } from '@lingui/conf';
+import { getCatalogs } from '@lingui/cli/api';
 import { formatter } from '@lingui/format-po';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -62,6 +64,29 @@ if (!source) {
 }
 
 const sourceIds = new Set(Object.keys(source));
+
+// Make sure the source catalog matches the strings currently in the source
+// tree. Otherwise a build could ship stale catalogs and fall back to message
+// ids or English text for newly added/changed strings.
+const linguiConfig = getConfig({ cwd: ROOT });
+const [catalog] = await getCatalogs(linguiConfig);
+const extracted = (await catalog?.collect()) ?? {};
+const extractedIds = new Set(Object.keys(extracted));
+const missingFromCatalog = [...extractedIds].filter((id) => !sourceIds.has(id));
+const staleInCatalog = [...sourceIds].filter((id) => !extractedIds.has(id) && !source[id].obsolete);
+if (missingFromCatalog.length > 0 || staleInCatalog.length > 0) {
+    failed = true;
+    if (missingFromCatalog.length > 0) {
+        console.error(`${SOURCE_LOCALE}: ${missingFromCatalog.length} new message(s) not in catalog (run yarn i18n:extract)`);
+        for (const id of missingFromCatalog.slice(0, 20)) console.error(`  - ${JSON.stringify((extracted[id]?.message ?? '').slice(0, 120))}`);
+        if (missingFromCatalog.length > 20) console.error(`  ... and ${missingFromCatalog.length - 20} more`);
+    }
+    if (staleInCatalog.length > 0) {
+        console.error(`${SOURCE_LOCALE}: ${staleInCatalog.length} obsolete message(s) still in catalog (run yarn i18n:extract)`);
+        for (const id of staleInCatalog.slice(0, 20)) console.error(`  - ${JSON.stringify((source[id]?.message ?? '').slice(0, 120))}`);
+        if (staleInCatalog.length > 20) console.error(`  ... and ${staleInCatalog.length - 20} more`);
+    }
+}
 
 /** Extract ICU variables (not plural/select keywords) for a rough parity check. */
 function placeholders(message) {

@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: pt\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Cole ou digite a letra e os acordes aqui"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Isto parece o formato Elvanto com acordes entre colchetes. Verifique o seletor de formato acima."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "Crie listas de reprodução na página Listas de reprodução, adicione músicas a partir de qualquer página de música do Reprodutor ou da barra e reproduza ou embaralhe a lista inteira. As listas de reprodução podem ser renomeadas, deletadas, reordenadas e compartilhadas como cópias."
@@ -18,6 +26,10 @@ msgstr "Hinário"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Fechar opções de exibição"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "Há um colchete sem par na música."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Letra, acordes e partitura"
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Formato:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Um painel lateral na página da música com pré-visualização ao vivo atrás dele e sem desfoque. Ajuste os tamanhos de fonte da música e dos acordes, a cor dos acordes, simplificar acordes, caixas de acordes, traduções lado a lado, montagens de acordes, a folha de todos os acordes, notação H, solfejo e velocidade da rolagem automática, ou redefina tudo para os padrões."
@@ -119,9 +127,17 @@ msgstr "Base de dados atualizada"
 msgid "Star"
 msgstr "Estrela"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "Você precisa estar online para enviar comentários."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Renomear"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Solte arquivos para adicioná-los"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Deslize para a esquerda ou direita em uma página de música no celular 
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Deslizar entre músicas"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Novo idioma..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Adicionadas recentemente"
 msgid "So"
 msgstr "Sol"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Trocar músicas"
 msgid "Don't ask me again"
 msgstr "Não perguntar novamente"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Adicionar arquivos"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Nenhuma música tocando"
@@ -398,6 +423,10 @@ msgstr "Usar H em vez de B para notação de acordes alemã e russa, ou usar nom
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Nenhum resultado encontrado"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Envie apenas arquivos que você mesmo criou ou que tem permissão de direitos autorais para compartilhar."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Formato de entrada de música"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Algo deu errado. Por favor, tente novamente, ou recarregue o aplicativo se o problema persistir."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Mostrar guia de ajuda de formato"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "Idioma do aplicativo"
 msgid "Delete"
 msgstr "Deletar"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "Você pode enviar até 20 arquivos."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "Use títulos alternativos em vez de colchetes ou barras no título."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Isto parece o formato OpenSong com marcadores de seção ou linhas de acordes com ponto. Verifique o seletor de formato acima."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Seu comentário"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Adicionar atribuição"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Mostrar todas as {0} traduções"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Número da música"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Adicionar link de vídeo"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Tela única e tela dupla"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "menu lateral"
 msgid "Display lyrics"
 msgstr "Exibir letra"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Digite o nome do idioma"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Exportar listas de reprodução e favoritas"
@@ -648,6 +704,10 @@ msgstr "Índice"
 msgid "Simplify chords"
 msgstr "Simplificar acordes"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "Digite um link de vídeo válido começando com http:// ou https://"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "Faz a música descer pela tela na velocidade que você escolher e para quando você rola manualmente. Inicie ou pare com o botão \"Rolagem automática\" ao lado dos controles de tom e capotraste."
@@ -672,11 +732,15 @@ msgstr "procurar novamente em"
 msgid "H notation"
 msgstr "Notação H"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Letra e Acordes"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Título alternativo"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Baixo"
 msgid "Sort"
 msgstr "Ordenar"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Tipo de atribuição"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "O painel direito mostra o título, títulos alternativos, traduções originais e relacionadas, livro de músicas de origem e número, autores, notas de música e referências bíblicas, ano, idioma, etiquetas, álbuns, avaliações e gravações. As referências bíblicas abrem em {link}; tocar em uma fonte, autor, etiqueta ou álbum filtra a lista de busca."
@@ -714,6 +782,10 @@ msgstr "Mostrar o tom, a fórmula de compasso e o andamento em cada linha da lis
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Enviar nova música"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Digite a letra da música"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Curingas"
 msgid "Show all chord fingerings at the top?"
 msgstr "Mostrar todas as montagens dos acordes no topo?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Selecione um idioma"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Idioma a usar para o texto no livro de músicas"
@@ -746,6 +822,10 @@ msgstr "Listas de reprodução"
 msgid "Desktop header"
 msgstr "Cabeçalho do computador"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "Você precisa estar online para enviar uma música."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "Mostrar o diagrama do acorde de violão ao lado de cada acorde na letra,
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Listas de reprodução: {added} adicionadas, {updated} atualizadas, {skipped} ignoradas"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Outras informações (opcional)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Digite parte de um título, uma frase da letra, um autor ou outros metad
 msgid "Printing"
 msgstr "Impressão"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "No formato OpenSong, as linhas de letra devem começar com um espaço e as linhas de acordes com um ponto (.)."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Aplicativo nativo disponível"
@@ -841,10 +929,6 @@ msgstr "Offline funciona sem conexão com a internet e é mais rápido. Online s
 msgid "Most Viewed By Me"
 msgstr "Mais visualizadas por mim"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Título da Música"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Cor personalizada"
@@ -852,6 +936,10 @@ msgstr "Cor personalizada"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Voltar ao início"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Remover link de vídeo"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Apresentando"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Inicie uma música a partir de uma linha de busca, de uma lista de reprodução, de uma página de música ou da barra do reprodutor. A barra persistente fica na parte inferior e inclui capa do álbum, título, favoritar, adicionar à lista de reprodução, compartilhar, aleatório, anterior, reproduzir/pausar, próxima, avanço na barra de progresso e buffer. Ela fica oculta até algo estar tocando."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Remover título alternativo"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Copiar"
@@ -916,6 +1008,10 @@ msgstr "Copiar"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Incluir índice de tons das músicas"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Se tiver algum problema, pode enviar-nos um email diretamente para"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "e"
 msgid "Words and Music"
 msgstr "Letra e música"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Por favor, corrija a música abaixo, ou adicione uma que você mesmo escreveu e clique no botão \"Enviar\". Se você possui MP3s, por favor, envie-os para <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Abas da página da música e os controles {key_label} {and_label} {capo_label}"
@@ -1002,6 +1094,10 @@ msgstr "Adicionar música à lista"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Compartilhar cópia"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Nome do novo idioma"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Faixa"
 msgid "Rename Playlist"
 msgstr "Renomear lista de reprodução"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Tipo de arquivo não suportado: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "batidas/min"
@@ -1084,9 +1185,17 @@ msgstr "Barra inferior do celular"
 msgid "sheet music"
 msgstr "partitura"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Seu endereço de email"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Padrão do dispositivo"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Coloque os acordes na linha acima da letra, espaçados sobre a palavra onde mudam. Linhas em branco separam seções; recue um bloco em dois espaços para transformá-lo em refrão. Traços (-) e sublinhados (_) preenchem espaço para alinhamento e são ignorados. Envolva uma linha em // para repeti-la duas vezes; /// repete três vezes, e mais barras repetem mais."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Descer o tom"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Ordene por popularidade, título, avaliação, data de adição, data de atualização, número da música ou ano. Filtre por idioma, etiquetas, livros de músicas, tom, gravações, acordes, partitura, originais ou favoritas offline; o modo Reprodutor adiciona álbum. As caixas de seleção das etiquetas têm três estados: marcar para incluir, X para excluir, em branco para qualquer um, com contagens de músicas exibidas. Os seletores de idioma e etiquetas são pesquisáveis. O botão de seta ao lado da caixa de busca fica colorido quando algum filtro avançado está selecionado."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Remova os números de música dos títulos alternativos e coloque-os em outras informações."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Violino"
 msgid "Translations"
 msgstr "Traduções"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Confirme que você criou estes arquivos ou tem permissão para enviá-los."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Ordem de ordenação: Padrão"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} cents"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Reduzir acordes à sua forma básica, por exemplo E7/G se torna E."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Formato"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Escolha quais idiomas de músicas baixar para uso offline. Mude {link} p
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Favoritas: {fav_added} adicionadas, {fav_skipped} ignoradas"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Configurações e dados"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Exibir letra?"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Remova os números de música do título e coloque-os em outras informações."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Abra uma lista para ver suas músicas e o total, arraste as linhas para 
 msgid "Initializing..."
 msgstr "Inicializando..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Ocultar guia de ajuda de formato"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Cor dos acordes na apresentação"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Título"
 
@@ -1323,10 +1453,6 @@ msgstr "Bem-vindo ao Worship Leader"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Abra o painel Opções de exibição sobre a música para alterar a visibilidade da letra, o modo lado a lado, os tamanhos de fonte da música e dos acordes, acordes ativados/desativados, cor dos acordes, simplificar acordes, caixas de acordes, montagens de violão, folha de acordes, notação H, solfejo e velocidade da rolagem automática. As alterações são pré-visualizadas imediatamente sem desfoque atrás do painel, e Redefinir para os padrões as restaura."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "Enviar nova música abre o editor como uma caixa de diálogo sobre a página atual, para você não perder a busca nem sua posição em uma lista. Corrigir música abre o mesmo editor para uma música existente. Ambos aceitam os formatos \"Acordes\", \"Opensong\" e \"Elvanto\"."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Retomar afinador"
 msgid "Delete Playlist?"
 msgstr "Deletar lista de reprodução?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Não foi possível carregar a lista de idiomas existente. Escolha \"Novo idioma...\" e digite o nome do idioma."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Importe ou arraste e solte um arquivo de dados do Worship Leader. As lis
 msgid "Updating the database..."
 msgstr "Atualizando o banco de dados..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Adicionar título alternativo"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Comece seções com [V1] para verso, [C1] para refrão, [B1] para ponte e [P1] para pré-refrão. Coloque os acordes em uma linha começando com . acima da linha da letra, que começa com um espaço. Sublinhados (_) e espaços extras são ignorados. Envolva uma linha em // para repeti-la duas vezes; /// repete três vezes, e mais barras repetem mais."
@@ -1613,9 +1748,14 @@ msgstr "Tamanho da fonte"
 msgid "External window"
 msgstr "Janela externa"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Comece seções com [Verse 1], [Chorus], [Bridge] ou [Prechorus]; outros títulos são tratados como versos. Os acordes ficam inline entre colchetes logo antes da sílaba, por exemplo [G]Amazing grace. Sublinhados (_) e espaços extras são ignorados. Envolva uma linha em // para repeti-la duas vezes; /// repete três vezes, e mais barras repetem mais."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Digite um email válido"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Acordes em solfejo (dó ré mi)?"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Copiar, imprimir e compartilhar"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Atribuições"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Meio"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Escolha um idioma"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Você realmente quer deletar esta lista?"
@@ -1766,6 +1914,15 @@ msgstr "Escolher álbum"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Deletar lista?"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Arquivos"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} é muito grande (máximo 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Importar listas de reprodução e favoritas"
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "A letra da música parece muito curta. Verifique se você colou a música inteira."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Vesper"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Modo Reprodutor"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Remover"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "Seu email"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Lista de músicas"
 msgid "chosen Bible version"
 msgstr "versão da Bíblia escolhida"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
@@ -1897,6 +2055,10 @@ msgstr "Incluir"
 msgid "Settings"
 msgstr "Configurações"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Remover atribuição"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Sem letra"
@@ -1925,6 +2087,10 @@ msgstr "O microfone já está sendo usado por outro aplicativo."
 msgid "Switch app mode"
 msgstr "Alternar modo do aplicativo"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "Adicione títulos de seção como [V1], [C1], [B1] ou [P1]."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Painel direito de detalhes da página da música"
@@ -1949,6 +2115,10 @@ msgstr "Nenhuma música selecionada"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Escuta o microfone e mostra a nota, os cents e um medidor de afinação em movimento. Escolha cromático, guitarra, baixo, ukulele ou violino, ajuste o tom de referência A4 e pause o microfone quando quiser."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Arquivos de áudio, MuseScore e MusicXML. Até 20 arquivos, 50 MB cada."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Detalhes"
 msgid "Transpose by Semitones"
 msgstr "Transpor por semitons"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Digite o título"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Seções de ajuda"
@@ -1982,6 +2156,10 @@ msgstr "Tamanho da fonte das músicas"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "velocidade em"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "A música precisa de letra, não apenas símbolos de acordes."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "Atualmente você está utilizando este aplicativo em um navegador. É mu
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Mostrar tudo: pesquisa avançada, acordes e partitura"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Links de vídeo"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Corrija o seguinte antes de enviar"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Cromático"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Link de vídeo"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Reprodutor"
 msgid "Downloaded"
 msgstr "Baixado"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Idioma"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Use uma atribuição por pessoa quando possível."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Fonte"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Acordes"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Compartilhar listas e listas de reprodução"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "Algumas linhas no formato OpenSong não começam com um espaço, ponto de acorde, título de seção ou marcador de nota."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Algo deu errado"
 msgid "Show chords in presentation"
 msgstr "Mostrar acordes na apresentação"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Digite seu email"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "Fá"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "Adicione títulos de seção como [Verse 1] ou [Chorus]."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Lembrar mais tarde"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Estrelas"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Eu criei estes arquivos ou tenho permissão de direitos autorais para enviá-los"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "Incluir fontes e números das músicas"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Incluir página de capa"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "Enviar nova música abre um formulário curto sobre a página em que você está, para que não perca sua busca nem sua posição em uma lista. Digite seu email, títulos, idioma (ou um novo idioma), letra e acordes, atribuições e gravações MP3 opcionais. Corrigir música abre o mesmo formulário para uma música existente. Ambos aceitam os formatos \"Chords\", \"Opensong\" e \"Elvanto\", com exemplos no formulário e em Ajuda. Envie apenas MP3s que você criou ou tem permissão para compartilhar."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

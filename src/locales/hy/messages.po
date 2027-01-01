@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hy\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Տեղադրեք կամ մուտքագրեք բառերն ու ակորդներն այստեղ"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Սա կարծես Elvanto ձևաչափ է՝ քառակուսի փակագծերում ակորդներով։ Ստուգեք վերևի ձևաչափի ընտրիչը։"
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "Ստեղծեք նվագարկման ցանկեր «Նվագարկման ցանկեր» էջից, ավելացրեք երգեր Նվագարկիչի ցանկացած երգի էջից կամ գոտուց և նվագարկեք կամ խառնեք ամբողջ ցանկը։ Նվագարկման ցանկերը կարելի է վերանվանել, ջնջել, վերադասավորել և կիսվել որպես պատճեններ։"
@@ -18,6 +26,10 @@ msgstr "Օրհներգարան"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Փակել դիտման ընտրանքները"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "Երգում կա չզույգված քառակուսի փակագիծ։"
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Բառեր, ակորդներ և նոտագրություն"
 msgid "Ukulele"
 msgstr "Ուկուլելե"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Ձևաչափ:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Կողային դարակ երգի էջում՝ կենդանի նախադիտմամբ և առանց մշուշման։ Կարգավորեք երգի և ակորդների տառաչափերը, ակորդների գույնը, ակորդների պարզեցումը, ակորդների շրջանակները, կողք-կողքի թարգմանությունները, ակորդների մատների դիրքերը, բոլոր ակորդների թերթիկը, H նշագրությունը, սոլֆեջոն և ինքնաշարժ ոլորման արագությունը, կամ վերականգնեք ամեն ինչ լռելյայն արժեքներին։"
@@ -119,9 +127,17 @@ msgstr "Տվյալների բազան թարմացվել է"
 msgid "Star"
 msgstr "Աստղ"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "Կարծիք ուղարկելու համար պետք է առցանց լինեք։"
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Վերանվանել"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Գցեք ֆայլերը՝ դրանք ավելացնելու համար"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Հեռախոսում երգի էջում սահեցրեք ձախ կամ 
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Սահել երգերի միջև"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Նոր լեզու..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Վերջերս ավելացվածները"
 msgid "So"
 msgstr "Սոլ"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Փոխել երգերը"
 msgid "Don't ask me again"
 msgstr "Այլևս չհարցնել"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Ավելացնել ֆայլեր"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Երգ չի նվագարկվում"
@@ -398,6 +423,10 @@ msgstr "Օգտագործել H՝ B-ի փոխարեն գերմանական և ռ�
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Արդյունքներ չեն գտնվել"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Վերբեռնեք միայն այն ֆայլերը, որոնք ինքներդ եք ստեղծել կամ որոնց կիսելու հեղինակային իրավունքի թույլտվություն ունեք։"
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Երգի ներմուծման ձևաչափ"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Ինչ-որ բան սխալ գնաց։ Խնդրում ենք փորձել կրկին կամ վերաբեռնել հավելվածը, եթե խնդիրը չի վերանում։"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Ցույց տալ ձևաչափի օգնության ուղեցույցը"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "Հավելվածի լեզուն"
 msgid "Delete"
 msgstr "Ջնջել"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "Կարող եք վերբեռնել մինչև 20 ֆայլ։"
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "Վերնագրում փակագծերի կամ թեք գծերի փոխարեն օգտագործեք այլընտրանքային վերնագրեր։"
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Սա կարծես OpenSong ձևաչափ է՝ հատվածների նշիչներով կամ կետով ակորդների տողերով։ Ստուգեք վերևի ձևաչափի ընտրիչը։"
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Ձեր կարծիքը"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Ավելացնել վերագրում"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Ցույց տալ բոլոր {0} թարգմանությունները"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Երգի համար"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Ավելացնել տեսանյութի հղում"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Մեկ էկրան և երկու էկրան"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "կողային վահանակ"
 msgid "Display lyrics"
 msgstr "Ցուցադրել բառերը"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Մուտքագրեք լեզվի անունը"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Արտահանել նվագարկման ցանկերն ու ընտրյալները"
@@ -648,6 +704,10 @@ msgstr "Ցանկ"
 msgid "Simplify chords"
 msgstr "Պարզեցնել ակորդները"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "Մուտքագրեք վավեր տեսանյութի հղում՝ http:// կամ https:// նախածանցով"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "Երգը շարժում է էկրանով ներքև ձեր ընտրած արագությամբ և կանգ է առնում, երբ ինքներդ ոլորեք։ Միացրեք կամ անջատեք այն «Ինքնաշարժ ոլորում» կոճակով՝ տոնայնության և կապոդաստրի կառավարման տարրերի կողքին։"
@@ -672,11 +732,15 @@ msgstr "Կրկին որոնել՝"
 msgid "H notation"
 msgstr "H նշագրություն"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Բառեր և ակորդներ"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Այլընտրանքային վերնագիր"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Բաս"
 msgid "Sort"
 msgstr "Դասավորել"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Վերագրման տեսակ"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "Աջ վահանակը ցույց է տալիս վերնագիրը, այլընտրանքային վերնագրերը, բնօրինակ և հարակից թարգմանությունները, աղբյուր երգարանը և համարը, հեղինակներին, երաժշտության և Սուրբ Գրքի նշումները, տարին, լեզուն, պիտակները, ալբոմները, գնահատականները և ձայնագրությունները։ Սուրբ Գրքի հղումները բացվում են {link}-ում, իսկ աղբյուրի, հեղինակի, պիտակի կամ ալբոմի վրա սեղմելը զտում է որոնման ցանկը։"
@@ -714,6 +782,10 @@ msgstr "Ցույց տալ տոնայնությունը, չափի նշանը և �
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Ուղարկել նոր երգ"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Մուտքագրեք երգի բառերը"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Նիշերի փոխարինիչներ"
 msgid "Show all chord fingerings at the top?"
 msgstr "Ցույց տա՞լ բոլոր ակորդների մատների դիրքերը վերևում։"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Ընտրեք լեզու"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Երգարանի տեքստի լեզուն"
@@ -746,6 +822,10 @@ msgstr "Նվագարկման ցանկեր"
 msgid "Desktop header"
 msgstr "Աշխատասեղանի վերնագիր"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "Երգ ուղարկելու համար պետք է առցանց լինեք։"
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "Ցուցադրել կիթառի ակորդի դիագրամը բառեր
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Նվագարկման ցանկեր՝ {added} ավելացված, {updated} թարմացված, {skipped} բաց թողնված"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Այլ տեղեկություններ (ըստ ցանկության)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Մուտքագրեք վերնագրի մի մասը, բառերի արտ
 msgid "Printing"
 msgstr "Տպում"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "OpenSong ձևաչափում բառերի տողերը պետք է սկսվեն բացատով, իսկ ակորդների տողերը՝ կետով (.)։"
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Հասանելի է բնիկ հավելված"
@@ -841,10 +929,6 @@ msgstr "Անցանց ռեժիմը աշխատում է առանց ինտերնե�
 msgid "Most Viewed By Me"
 msgstr "Իմ ամենաշատ դիտածները"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Երգի վերնագիր"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Հատուկ գույն"
@@ -852,6 +936,10 @@ msgstr "Հատուկ գույն"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Վերադառնալ սկիզբ"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Հեռացնել տեսանյութի հղումը"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Ներկայացում"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Սկսեք երգը որոնման տողից, նվագարկման ցանկից, երգի էջից կամ նվագարկիչի գոտուց։ Մշտական գոտին գտնվում է ներքևում և ներառում է ալբոմի կազմը, վերնագիրը, ընտրյալը, նվագարկման ցանկին ավելացնելը, կիսվելը, պատահականությունը, նախորդը, նվագարկել/դադար, հաջորդը, առաջընթացի տեղափոխումը և բուֆերացումը։ Այն թաքնված է մնում, քանի դեռ ինչ-որ բան չի նվագարկվում։"
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Հեռացնել այլընտրանքային վերնագիրը"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Պատճենել"
@@ -916,6 +1008,10 @@ msgstr "Պատճենել"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ներառել երգերի տոնայնությունների ցանկը"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Եթե որևէ խնդիր ունեք, կարող եք ուղղակիորեն գրել մեզ՝"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "և"
 msgid "Words and Music"
 msgstr "Բառեր և երաժշտություն"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Խնդրում ենք ուղղել ստորև նշված երգը կամ ավելացնել ձեր հեղինակած երգը, ապա սեղմել «Վերբեռնել» կոճակը։ Եթե ունեք MP3 ֆայլեր, խնդրում ենք ուղարկել դրանք էլեկտրոնային փոստով՝ <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>։"
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Երգի էջի ներդիրները և {key_label} {and_label} {capo_label} կառավարման տարրերը"
@@ -1002,6 +1094,10 @@ msgstr "Ավելացնել երգը ցանկում"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Կիսվել պատճենով"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Նոր լեզվի անուն"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Համար"
 msgid "Rename Playlist"
 msgstr "Վերանվանել նվագարկման ցանկը"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Չաջակցվող ֆայլի տեսակ՝ {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "հարված/րոպե"
@@ -1084,9 +1185,17 @@ msgstr "Բջջային ներքևի գոտի"
 msgid "sheet music"
 msgstr "նոտագրություն"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Ձեր էլ. փոստի հասցեն"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Լռելյայն՝ ըստ սարքի ռեժիմի"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Տեղադրեք ակորդները բառերի վերևի տողում՝ տարածելով այն բառի վրա, որտեղ դրանք փոխվում են։ Դատարկ տողերը բաժանում են հատվածները, բլոկը երկու բացատով ներքև գցելով այն դարձվում է կրկներգ։ Գծիկները (-) և ընդգծումները (_) լրացնում են տարածքը հավասարեցման համար և անտեսվում են։ Շրջապատեք տողը //-ով՝ այն երկու անգամ կրկնելու համար, ///-ը կրկնում է երեք անգամ, իսկ ավելի շատ թեք գծերը՝ ավելի շատ։"
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Իջեցնել տոնը"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Դասավորեք ըստ հայտնիության, վերնագրի, գնահատականի, ավելացման ամսաթվի, թարմացման ամսաթվի, երգի համարի կամ տարվա։ Նեղացրեք ըստ լեզվի, պիտակների, երգարանների, տոնայնության, ձայնագրությունների, ակորդների, նոտագրության, բնօրինակների կամ անցանց ընտրյալների, իսկ Նվագարկիչի ռեժիմում ավելանում է ալբոմը։ Պիտակների վանդակները եռարժեք են՝ նշումը՝ ներառելու համար, խաչը՝ բացառելու համար, դատարկը՝ երկուսի համար էլ, ցուցադրված երգերի հաշվարկներով։ Լեզվի և պիտակների ընտրիչները որոնելի են։ Որոնման դաշտի կողքի սլաքի կոճակը գունավորվում է, երբ ընտրված է որևէ ընդլայնված զտիչ։"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Հեռացրեք երգի համարները այլընտրանքային վերնագրերից և տեղադրեք դրանք այլ տեղեկությունների մեջ։"
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Ջութակ"
 msgid "Translations"
 msgstr "Թարգմանություններ"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Հաստատեք, որ ստեղծել եք այս ֆայլերը կամ ունեք դրանք վերբեռնելու թույլտվություն։"
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Դասավորություն՝ լռելյայն"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} ցենտ"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Պարզեցնել ակորդները մինչև հիմնական ձևը, օրինակ՝ E7/G-ն դառնում է E։"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Ձևաչափ"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Ընտրեք, թե երգերի որ լեզուները ներբեռնե
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ընտրյալներ՝ {fav_added} ավելացված, {fav_skipped} բաց թողնված"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Կարգավորումներ և տվյալներ"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Ցուցադրե՞լ բառերը։"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Հեռացրեք երգի համարները վերնագրից և տեղադրեք դրանք այլ տեղեկությունների մեջ։"
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Բացեք ցանկը՝ տեսնելու դրա երգերն ու ընդ
 msgid "Initializing..."
 msgstr "Նախնականացում..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Թաքցնել ձևաչափի օգնության ուղեցույցը"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Ակորդների գույնը ներկայացման մեջ"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Վերնագիր"
 
@@ -1323,10 +1453,6 @@ msgstr "Բարի գալուստ Worship Leader"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Բացեք «Դիտման ընտրանքներ» դարակը երգի վրա՝ բառերի տեսանելիությունը, կողք-կողքի ռեժիմը, երգի և ակորդների տառաչափերը, ակորդները միացնել/անջատելը, ակորդների գույնը, ակորդների պարզեցումը, ակորդների շրջանակները, կիթառի մատների դիրքերը, ակորդների թերթիկը, H նշագրությունը, սոլֆեջոն և ինքնաշարժ ոլորման արագությունը փոխելու համար։ Փոփոխությունները անմիջապես նախադիտվում են՝ առանց դարակի հետևում մշուշման, իսկ «Վերականգնել լռելյայն արժեքները» վերադարձնում է դրանք։"
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "«Ուղարկել նոր երգ»-ը բացում է խմբագրիչը որպես երկխոսության պատուհան ընթացիկ էջի վրա, որպեսզի չկորցնեք ձեր որոնումը կամ ցանկում ունեցած տեղը։ «Ուղղել երգը» բացում է նույն խմբագրիչը առկա երգի համար։ Երկուսն էլ ընդունում են «Ակորդներ», «Opensong» և «Elvanto» ձևաչափերը։"
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Վերսկսել լարիչը"
 msgid "Delete Playlist?"
 msgstr "Ջնջե՞լ նվագարկման ցանկը։"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Չհաջողվեց բեռնել գոյություն ունեցող լեզուների ցանկը։ Ընտրեք «Նոր լեզու...» և մուտքագրեք լեզվի անունը։"
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Ներմուծեք Worship Leader տվյալների ֆայլ կամ ք�
 msgid "Updating the database..."
 msgstr "Տվյալների բազան թարմացվում է..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Ավելացնել այլընտրանքային վերնագիր"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Սկսեք հատվածները [V1]-ով՝ տան համար, [C1]-ով՝ կրկներգի, [B1]-ով՝ կամրջի և [P1]-ով՝ նախակրկներգի։ Տեղադրեք ակորդները .-ով սկսվող տողում՝ բառերի տողից վերև, որն սկսվում է բացատով։ Ընդգծումները (_) և ավելորդ բացատները անտեսվում են։ Շրջապատեք տողը //-ով՝ այն երկու անգամ կրկնելու համար, ///-ը կրկնում է երեք անգամ, իսկ ավելի շատ թեք գծերը՝ ավելի շատ։"
@@ -1613,9 +1748,14 @@ msgstr "Տառաչափ"
 msgid "External window"
 msgstr "Արտաքին պատուհան"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Սկսեք հատվածները [Verse 1]-ով, [Chorus]-ով, [Bridge]-ով կամ [Prechorus]-ով. այլ վերնագրերը համարվում են տներ։ Ակորդները գրվում են տողի մեջ՝ քառակուսի փակագծերում անմիջապես վանկից առաջ, օրինակ՝ [G]Amazing grace։ Ընդգծումները (_) և ավելորդ բացատները անտեսվում են։ Շրջապատեք տողը //-ով՝ այն երկու անգամ կրկնելու համար, ///-ը կրկնում է երեք անգամ, իսկ ավելի շատ թեք գծերը՝ ավելի շատ։"
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Մուտքագրեք վավեր էլ. փոստի հասցե"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Ակորդները սոլֆեջոյո՞վ (դո ռե մի)։"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Պատճենել, տպել և կիսվել"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Վերագրումներ"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Մեջտեղ"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Ընտրեք լեզու"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Իրո՞ք ցանկանում եք ջնջել այս ցանկը։"
@@ -1766,6 +1914,15 @@ msgstr "Ընտրել ալբոմը"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Ջնջե՞լ ցանկը։"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Ֆայլեր"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0}-ը չափազանց մեծ է (առավելագույնը 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Ներմուծել նվագարկման ցանկերն ու ընտրյա
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "Երգի բառերը չափազանց կարճ են երևում։ Ստուգեք, որ տեղադրել եք ամբողջ երգը։"
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Վեսպեր"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Նվագարկիչի ռեժիմ"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Հեռացնել"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "Ձեր էլեկտրոնային փոստի հասցեն"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Երգերի ցանկ"
 msgid "chosen Bible version"
 msgstr "ընտրված Աստվածաշնչի տարբերակը"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
 
@@ -1897,6 +2055,10 @@ msgstr "Ներառել"
 msgid "Settings"
 msgstr "Կարգավորումներ"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Հեռացնել վերագրումը"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Բառեր չկան"
@@ -1925,6 +2087,10 @@ msgstr "Միկրոֆոնն արդեն օգտագործվում է այլ հավ�
 msgid "Switch app mode"
 msgstr "Փոխել հավելվածի ռեժիմը"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "Ավելացրեք հատվածների վերնագրեր, ինչպիսիք են [V1], [C1], [B1] կամ [P1]։"
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Երգի էջի աջ կողմի մանրամասների վահանակ"
@@ -1949,6 +2115,10 @@ msgstr "Երգ ընտրված չէ"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Լսում է միկրոֆոնին և ցույց է տալիս նոտան, ցենտերը և շարժվող լարման ցուցիչը։ Ընտրեք քրոմատիկ, կիթառ, բաս, ուկուլելե կամ ջութակ, կարգավորեք A4 ելակետային տոնը և ցանկացած պահի դադարեցրեք միկրոֆոնը։"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Աուդիո, MuseScore և MusicXML ֆայլեր։ Մինչև 20 ֆայլ՝ յուրաքանչյուրը 50 MB։"
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Մանրամասներ"
 msgid "Transpose by Semitones"
 msgstr "Տեղափոխել կիսատոններով"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Մուտքագրեք վերնագիրը"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Օգնության բաժիններ"
@@ -1982,6 +2156,10 @@ msgstr "Երգի տառաչափ"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "արագությունը՝"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "Երգը պետք է ունենա բառեր, ոչ միայն ակորդների նշաններ։"
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "Այս պահին օգտագործում եք այս հավելվածը 
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Ցույց տալ ամեն ինչ՝ ընդլայնված որոնում, ակորդներ և նոտագրություն"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Տեսանյութերի հղումներ"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Վերբեռնելուց առաջ խնդրում ենք շտկել հետևյալը"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Քրոմատիկ"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Տեսանյութի հղում"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Նվագարկիչ"
 msgid "Downloaded"
 msgstr "Ներբեռնվել է"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Լեզու"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Հնարավորության դեպքում օգտագործեք մեկ վերագրում մեկ անձի համար։"
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Աղբյուր"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Ակորդներ"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Կիսվել ցանկերով և նվագարկման ցանկերով"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "OpenSong ձևաչափում որոշ տողեր չեն սկսվում բացատով, ակորդի կետով, հատվածի վերնագրով կամ նշումների նշիչով։"
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Ինչ-որ բան սխալ գնաց"
 msgid "Show chords in presentation"
 msgstr "Ցուցադրել ակորդները ներկայացման մեջ"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Մուտքագրեք ձեր էլ. փոստի հասցեն"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "Ֆա"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "Ավելացրեք հատվածների վերնագրեր, ինչպիսիք են [Verse 1] կամ [Chorus]։"
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Հիշեցնել ավելի ուշ"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Աստղեր"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Ես ստեղծել եմ այս ֆայլերը կամ ունեմ դրանք վերբեռնելու հեղինակային իրավունքի թույլտվություն"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "Ներառել երգերի աղբյուրները և համարները
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Ներառել տիտղոսաթերթը"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "«Ուղարկել նոր երգ» գործողությունը բացում է կարճ ձև ձեր ընթացիկ էջի վրա, որպեսզի չկորցնեք ձեր որոնումը կամ դիրքը ցանկում։ Մուտքագրեք ձեր էլ. փոստը, վերնագրերը, լեզուն (կամ նոր լեզու), բառերն ու ակորդները, վերագրումները և ըստ ցանկության MP3 ձայնագրությունները։ «Ուղղել երգը» գործողությունը բացում է նույն ձևը գոյություն ունեցող երգի համար։ Երկուսն էլ ընդունում են «Ակորդներ», «Opensong» և «Elvanto» ձևաչափերը՝ օրինակներով ձևի և Օգնության մեջ։ Վերբեռնեք միայն ձեր ստեղծած կամ կիսելու թույլտվություն ունեցող MP3-ները։"
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

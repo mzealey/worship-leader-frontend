@@ -15,6 +15,7 @@ import circleDependency from 'vite-plugin-circular-dependency';
 import eslint from 'vite-plugin-eslint';
 import { createHtmlPlugin } from 'vite-plugin-html';
 import { VitePWA, type ManifestOptions } from 'vite-plugin-pwa';
+import { MACRO_TRANSFORM_OPTIONS } from './lingui.config.ts';
 import package_conf from './package.json' with { type: 'json' };
 import web_manifest from './web-manifest.json' with { type: 'json' };
 
@@ -155,7 +156,7 @@ export default defineConfig(({ command, mode }) => {
             },
         },
 
-        plugins: [lingui({ macroTransform: true }), viteCommonjs(mode === 'test' ? { include: ['abc2svg'] } : {})],
+        plugins: [lingui({ macroTransform: MACRO_TRANSFORM_OPTIONS }), viteCommonjs(mode === 'test' ? { include: ['abc2svg'] } : {})],
 
         resolve: {
             tsconfigPaths: true,

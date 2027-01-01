@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ky\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Сөздөр менен аккорддорду бул жерге чаптап же жазыңыз"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Бул төрт бурчтуу кашаанын ичиндеги аккорддору менен Elvanto форматына окшош. Жогорудагы формат тандагычын текшериңиз."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "Жыйнактар баракчасынан жыйнак жаратып, Ойноткуч режиминдеги каалаган ыр барагынан же тилкеден ыр кошуп, бүт тизмени ойнотуп же аралаштырыңыз. Жыйнактардын атын өзгөртүп, өчүрүп, ирээтин алмаштырып жана көчүрмө катары бөлүшө аласыз."
@@ -18,6 +26,10 @@ msgstr "Hymnal"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Көрүү параметрлерин жабуу"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "Ырда жупташпаган төрт бурчтуу кашаа бар."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Сөздөр, аккорддор жана ноталар"
 msgid "Ukulele"
 msgstr "Укулеле"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Формат:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Ыр барагында артында жандуу көрүнүш менен жана бүдөмүктөөсүз ачылуучу каптал панели. Ыр менен аккорддордун шрифт өлчөмүн, аккорд түсүн, аккорддорду жөнөкөйлөтүүнү, аккорд рамкаларын, котормолорду катар көрсөтүүнү, аккорд басууларын, бардык аккорддордун баракчасын, H нотациясын, сольфеджиону жана автоматтык жылдыруу ылдамдыгын жөндөңүз, же баарын демейки маанилерге кайтарыңыз."
@@ -119,9 +127,17 @@ msgstr "База жаңыланды"
 msgid "Star"
 msgstr "Жылдыз"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "Пикир жөнөтүү үчүн онлайн болушуңуз керек."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Атын өзгөртүү"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Файлдарды кошуу үчүн бул жерге таштаңыз"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Телефондо ыр барагында солго же оңго сы
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Ырлар арасында сыдыруу"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Жаңы тил..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Эң жакында кошулгандар"
 msgid "So"
 msgstr "Со"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Ырларды алмаштыруу"
 msgid "Don't ask me again"
 msgstr "Мындан ары сураба"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Файлдарды кошуу"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Ойнотулуп жаткан ыр жок"
@@ -398,6 +423,10 @@ msgstr "Немис жана орус аккорд нотациясы үчүн B 
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Натыйжа болгон жок"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Өзүңүз жараткан же бөлүшүүгө автордук укук уруксатыңыз бар файлдарды гана жүктөп жөнөтүңүз."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Ыр киргизүү форматы"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Бир нерсе туура эмес кетти. Кайра аракет кылыңыз же көйгөй уланса, колдонмону кайра жүктөңүз."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Формат боюнча жардам колдонмосун көрсөтүү"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "Тиркеменин тили"
 msgid "Delete"
 msgstr "Өчүрүү"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "20 файлга чейин жүктөп жөнөтө аласыз."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "Аталыштагы кашаалардын же кыйгач сызыктардын ордуна альтернативдик аталыштарды колдонуңуз."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Бул бөлүм белгилери же чекит менен башталган аккорд саптары бар OpenSong форматына окшош. Жогорудагы формат тандагычын текшериңиз."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Сиздин пикириңиз"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Автордук белгилөө кошуу"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Бардык {0} котормону көрсөтүү"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Ырдын номери"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Видео шилтеме кошуу"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Бир экран жана эки экран"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "каптал панели"
 msgid "Display lyrics"
 msgstr "Сөздөрдү көрсөтүү"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Тилдин атын жазыңыз"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Жыйнактарды жана тандалмаларды экспорттоо"
@@ -648,6 +704,10 @@ msgstr "Индекс"
 msgid "Simplify chords"
 msgstr "Аккорддорду жөнөкөйлөтүү"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "http:// же https:// менен башталган туура видео шилтемесин жазыңыз"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "Ырды сиз тандаган ылдамдыкта экран боюнча жылдырат жана өзүңүз сыдырсаңыз токтойт. Аны тоналдуулук жана каподастр башкарууларынын жанындагы \"Автоматтык жылдыруу\" баскычы менен баштап же токтотуңуз."
@@ -672,11 +732,15 @@ msgstr "кайра скандоо"
 msgid "H notation"
 msgstr "H нотациясы"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Сөздөрү жана аккорддору"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Альтернативдик аталыш"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Бас"
 msgid "Sort"
 msgstr "Ирээттөө"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Автордук белгилөө түрү"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "Оң панел аталышты, альтернативдик аталыштарды, түпнуска жана байланыштуу котормолорду, булак ыр китебин жана номерин, авторлорду, музыка жана Ыйык Жазма эскертүүлөрүн, жылды, тилди, белгилерди, альбомдорду, рейтингдерди жана жазмаларды көрсөтөт. Ыйык Жазма шилтемелери {link} ичинде ачылат; булакты, авторду, белгини же альбомду басуу издөө тизмесин чыпкалайт."
@@ -714,6 +782,10 @@ msgstr "Ар бир ыр тизмесинин сабында тоналдуул�
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Жаңы ыр тапшыруу"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Ырдын сөздөрүн жазыңыз"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Атайын белгилер"
 msgid "Show all chord fingerings at the top?"
 msgstr "Бардык аккорддордун басуусун жогоруда көрсөтсүнбү?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Тилди тандаңыз"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Ыр китебинде колдонула турган тил"
@@ -746,6 +822,10 @@ msgstr "Жыйнактар"
 msgid "Desktop header"
 msgstr "Иш тактанын башкы бөлүгү"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "Ыр тапшыруу үчүн онлайн болушуңуз керек."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "Сөздөрдөгү ар бир аккорддун жанында ги�
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Жыйнактар: {added} кошулду, {updated} жаңыланды, {skipped} өткөрүп жиберилди"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Башка маалымат (милдеттүү эмес)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Аталыштын бир бөлүгүн, сөздөрдөн фраза�
 msgid "Printing"
 msgstr "Басып чыгаруу"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "OpenSong форматында сөз саптары боштук менен, ал эми аккорд саптары чекит (.) менен башталышы керек."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Системага тиешелүү колдонмо жеткиликтүү"
@@ -841,10 +929,6 @@ msgstr "Оффлайн интернет байланышынсыз иштейт 
 msgid "Most Viewed By Me"
 msgstr "Мен эң көп карагандар"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Ырдын аталышы"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Ыңгайлаштырылган түс"
@@ -852,6 +936,10 @@ msgstr "Ыңгайлаштырылган түс"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Башына кайтуу"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Видео шилтемени өчүрүү"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Көрсөтүү"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Ырды издөө сабынан, жыйнактан, ыр барагынан же ойноткуч тилкесинен баштаңыз. Туруктуу тилке төмөндө жайгашып, альбом сүрөтүн, аталышты, тандалманы, жыйнакка кошууну, бөлүшүүнү, аралаштырууну, мурункуну, ойнотуу/тындырууну, кийинкини, алдыга жылдырууну жана буферлөөнү камтыйт. Ал бир нерсе ойноп башталганга чейин жашырынып турат."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Альтернативдик аталышты өчүрүү"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Көчүрүү"
@@ -916,6 +1008,10 @@ msgstr "Көчүрүү"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ыр тоналдуулуктарынын индексин кошуу"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Эгер кандайдыр бир көйгөйлөр болсо, бизге түздөн-түз төмөнкү дарекке жаза аласыз:"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "жана"
 msgid "Words and Music"
 msgstr "Сөздөр менен музыка"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Төмөнкү ырды тууралаңыз же өзүңүз жазган ырды кошуңуз. Андан кийин \"Жүктөп жөнөтүү\" түймөгүнө басыңыз. MP3лериңиз бар болсо, аларды <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> жибериңиз."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Ыр барагынын өтмөктөрү жана {key_label} {and_label} {capo_label} башкаруулары"
@@ -1002,6 +1094,10 @@ msgstr "Ырды жыйнакка кошуу"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Көчүрмөнү бөлүшүү"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Жаңы тилдин аты"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Трек"
 msgid "Rename Playlist"
 msgstr "Жыйнактын атын өзгөртүү"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Колдоого алынбаган файл түрү: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "сокку/мүн"
@@ -1084,9 +1185,17 @@ msgstr "Мобилдик төмөнкү тилке"
 msgid "sheet music"
 msgstr "ноталар"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Сиздин электрондук почта дарегиңиз"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Түзмөктүн демейки режими"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Аккорддорду сөздөрдүн үстүндөгү сапка, алар өзгөргөн сөздүн үстүнө тууралап коюңуз. Бош саптар бөлүмдөрдү ажыратат; блокту эки боштук менен чегиңиз, ошондо ал кайырма болот. Дефис (-) жана астыңкы сызык (_) тууралоо үчүн боштук толтурат жана эсепке алынбайт. Сапты // ичине алып эки жолу кайталаңыз; /// үч жолу кайталайт, ал эми көбүрөөк кыйгач сызыктар көбүрөөк кайталайт."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Төмөн күүлөө"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Популярдуулук, аталыш, рейтинг, кошулган датасы, жаңыланган датасы, ыр номери же жыл боюнча ирээттеңиз. Тил, белгилер, ыр китептери, тоналдуулук, жазмалар, аккорддор, ноталар, түпнускалар же оффлайн тандалмалар боюнча чыпкалаңыз; Ойноткуч режими альбомду кошот. Белги кутучалары үч абалдуу: кошуу үчүн белгилеңиз, алып салуу үчүн крест коюңуз, экөө тең үчүн бош калтырыңыз, ырлардын саны көрсөтүлөт. Тил жана белги тандоочуларында издөөгө болот. Издөө талаасынын жанындагы жебе баскычы кандайдыр бир кеңейтилген чыпка тандалганда түсүн өзгөртөт."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Альтернативдик аталыштардан ыр номерлерин өчүрүп, аларды башка маалыматка жазыңыз."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Скрипка"
 msgid "Translations"
 msgstr "Котормолор"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Бул файлдарды өзүңүз жаратканыңызды же аларды жүктөөгө уруксатыңыз бар экенин ырастаңыз."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Ирээттөө тартиби: демейки"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} цент"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Аккорддорду негизги түрүнө жөнөкөйлөтүңүз, мис. E7/G -> E."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Формат"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Оффлайн колдонуу үчүн кайсы ыр тилдери�
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Тандалмалар: {fav_added} кошулду, {fav_skipped} өткөрүп жиберилди"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Орнотуулар жана дайындар"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Сөздөр көрсөтүлсүнбү?"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Аталыштан ыр номерлерин өчүрүп, аларды башка маалыматка жазыңыз."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Жыйнакты ачып, анын ырларын жана жалпы �
 msgid "Initializing..."
 msgstr "Алгачкы даярдоо..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Формат боюнча жардам колдонмосун жашыруу"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Көрсөтүүдөгү аккорддордун түсү"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Аты"
 
@@ -1323,10 +1453,6 @@ msgstr "\"Табынуу лидери\" колдонмосуна кош кели
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Ырдын үстүндө Көрүү параметрлери панелин ачып, сөздөрдүн көрүнүүсүн, катар көрсөтүү режимин, ыр менен аккорддордун шрифт өлчөмүн, аккорддорду күйгүзүү/өчүрүүнү, аккорд түсүн, аккорддорду жөнөкөйлөтүүнү, аккорд рамкаларын, гитара басууларын, аккорд баракчасын, H нотациясын, сольфеджиону жана автоматтык жылдыруу ылдамдыгын өзгөртүңүз. Өзгөртүүлөр панелдин артындагы бүдөмүктөөсүз дароо көрүнөт, ал эми Демейкилерге кайтаруу аларды калыбына келтирет."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "Жаңы ыр сунуштоо редакторду учурдагы баракчанын үстүндө диалог катары ачат, ошондуктан издөөңүздү же жыйнактагы ордуңузду жоготпойсуз. Ырды тууралоо ошол эле редакторду бар болгон ыр үчүн ачат. Экөө тең \"Аккорддор\", \"Opensong\" жана \"Elvanto\" форматтарын кабыл алат."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Күү жөндөгүчтү улантуу"
 msgid "Delete Playlist?"
 msgstr "Жыйнакты өчүрүү?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Учурдагы тилдер тизмесин жүктөө мүмкүн болбоду. \"Жаңы тил...\" дегенди тандап, тилдин атын жазыңыз."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Worship Leader дайындар файлын импорттоңуз же
 msgid "Updating the database..."
 msgstr "Маалымат базасы жаңыртылууда..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Альтернативдик аталыш кошуу"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Бөлүмдөрдү күплет үчүн [V1], кайырма үчүн [C1], көпүрө үчүн [B1] жана кайырмадан мурун үчүн [P1] менен баштаңыз. Аккорддорду сөздөрдүн сабынын үстүндөгү . менен башталган сапка коюңуз, ал эми сөздөрдүн сабы боштук менен башталат. Астыңкы сызыктар (_) жана кошумча боштуктар эсепке алынбайт. Сапты // ичине алып эки жолу кайталаңыз; /// үч жолу кайталайт, ал эми көбүрөөк кыйгач сызыктар көбүрөөк кайталайт."
@@ -1613,9 +1748,14 @@ msgstr "Шрифттин өлчөмү"
 msgid "External window"
 msgstr "Тышкы терезе"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Бөлүмдөрдү [Verse 1], [Chorus], [Bridge] же [Prechorus] менен баштаңыз; башка аталыштар күплет катары каралат. Аккорддор муундун алдында төрт бурчтуу кашаанын ичинде жазылат, мис. [G]Amazing grace. Астыңкы сызыктар (_) жана кошумча боштуктар эсепке алынбайт. Сапты // ичине алып эки жолу кайталаңыз; /// үч жолу кайталайт, ал эми көбүрөөк кыйгач сызыктар көбүрөөк кайталайт."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Туура электрондук почта дарегин жазыңыз"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Аккорддор сольфеджио түрүндө (до, ре, ми
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Көчүрүү, басып чыгаруу жана бөлүшүү"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Автордук белгилөөлөр"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Орто"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Тилди тандаңыз"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Бул жыйнакты чын эле өчүрөсүзбү?"
@@ -1766,6 +1914,15 @@ msgstr "Альбомду тандаңыз"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Жыйнакты өчүрүү?"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Файлдар"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} өтө чоң (максимум 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Жыйнактарды жана тандалмаларды импорт�
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "Ырдын сөздөрү өтө кыска көрүнөт. Бүт ырды чаптаганыңызды текшериңиз."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Vesper"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Ойноткуч режими"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Өчүрүү"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "Сиздин электрондук дарегиңиз"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Ырлардын тизмеси"
 msgid "chosen Bible version"
 msgstr "тандалган Ыйык Китеп котормосу"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
@@ -1897,6 +2055,10 @@ msgstr "Кошуу"
 msgid "Settings"
 msgstr "Орнотуулар"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Автордук белгилөөнү өчүрүү"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Ырдын сөздөрү жок"
@@ -1925,6 +2087,10 @@ msgstr "Микрофонду башка колдонмо колдонуп жат
 msgid "Switch app mode"
 msgstr "Колдонмо режимин алмаштыруу"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "[V1], [C1], [B1] же [P1] сыяктуу бөлүм аталыштарын кошуңуз."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Ыр барагынын оң жагындагы чоо-жай панели"
@@ -1949,6 +2115,10 @@ msgstr "Ыр тандалган жок"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Микрофонду угуп, нотаны, центтерди жана кыймылдуу күү жөндөө шкаласын көрсөтөт. Хроматикалык, гитара, бас, укулеле же скрипканы тандап, A4 шилтемелик бийиктигин жөндөңүз жана каалаган убакта микрофонду тындырып туруңуз."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Аудио, MuseScore жана MusicXML файлдары. 20 файлга чейин, ар бири 50 MB."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Чоо-жайы"
 msgid "Transpose by Semitones"
 msgstr "Жарым тон менен транспондоо"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Аталышты жазыңыз"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Жардам бөлүмдөрү"
@@ -1982,6 +2156,10 @@ msgstr "Ыр шрифтинин өлчөмү"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "ылдамдыгы"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "Ырга жөн гана аккорд белгилери эмес, сөздөр керек."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "Азыркы учурда бул колдонмону браузериң
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Баарын көрсөтүү: кеңейтилген издөө, аккорддор жана ноталар"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Видео шилтемелер"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Жүктөп жөнөтүүдөн мурун төмөнкүлөрдү тууралаңыз"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматикалык"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Видео шилтеме"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Ойноткуч"
 msgid "Downloaded"
 msgstr "Жүктөлүп алынды"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Тил"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Мүмкүн болсо, ар бир адамга бир автордук белгилөө колдонуңуз."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Булак"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Аккорддор"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Жыйнактарды бөлүшүү"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "OpenSong форматындагы айрым саптар боштук, аккорд чекити, бөлүм аталышы же эскертме белгиси менен башталбайт."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Бир нерсе туура эмес кетти"
 msgid "Show chords in presentation"
 msgstr "Көрсөтүүдө аккорддорду көрсөтүү"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Электрондук почта дарегиңизди жазыңыз"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "Фа"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "[Verse 1] же [Chorus] сыяктуу бөлүм аталыштарын кошуңуз."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Кийинчерээк эскерт"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Жылдыздар"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Мен бул файлдарды өзүм жараттым же аларды жүктөөгө автордук укук уруксатым бар"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "Ыр булактарын жана номерлерин кошуу"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Башкы бетти кошуу"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "Жаңы ыр тапшыруу сиз жаткан баракчанын үстүнө кыска форма ачат, ошентип издөөңүздү же жыйнактагы ордуңузду жоготпойсуз. Электрондук почтаңызды, аталыштарды, тилди (же жаңы тилди), сөздөр менен аккорддорду, автордук белгилөөлөрдү жана милдеттүү эмес MP3 жазмаларын киргизиңиз. Ырды тууралоо бар болгон ыр үчүн ошол эле форманы ачат. Экөө тең \"Аккорддор\", \"Opensong\" жана \"Elvanto\" форматтарын кабыл алат, формада жана Жардамда мисалдар бар. Өзүңүз жараткан же бөлүшүүгө уруксатыңыз бар MP3 жазмаларын гана жүктөп жөнөтүңүз."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

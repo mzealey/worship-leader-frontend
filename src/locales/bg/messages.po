@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: bg\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Поставете или въведете текста и акордите тук"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Това изглежда като формат Elvanto с акорди в квадратни скоби. Проверете селектора за формат по-горе."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "Създавай плейлисти от страницата „Плейлисти“, добавяй песни от всяка страница на песен в Плейър или от лентата и възпроизвеждай или разбърквай целия списък. Плейлистите могат да се преименуват, изтриват, пренареждат и споделят като копия."
@@ -18,6 +26,10 @@ msgstr "Химнник"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Затваряне на опциите за преглед"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "В песента има несъответстваща квадратна скоба."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Текст, акорди и ноти"
 msgid "Ukulele"
 msgstr "Укулеле"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Формат:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Страничен панел на страницата с песен с жив преглед зад него и без замъгляване. Настройвайте размера на шрифта за текст и акорди, цвета на акордите, опростяването на акордите, рамките за акорди, преводите една до друга, пръстовките на акордите, листа с всички акорди, нотацията с H, солфежа и скоростта на автоматичното превъртане или върнете всичко по подразбиране."
@@ -119,9 +127,17 @@ msgstr "Базата данни е обновена"
 msgid "Star"
 msgstr "Звезда"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "Трябва да сте онлайн, за да изпратите обратна връзка."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Преименувай"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Пуснете файлове, за да ги добавите"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Плъзнете наляво или надясно на страниц�
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Плъзгане между песни"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Нов език..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Наскоро добавени"
 msgid "So"
 msgstr "Сол"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Размени песните"
 msgid "Don't ask me again"
 msgstr "Не ме питай повече"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Добави файлове"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Няма възпроизвеждана песен"
@@ -398,6 +423,10 @@ msgstr "Използвай H вместо B за немска и руска но
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Няма намерени резултати"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Качвайте само файлове, които сте създали сами или имате разрешение от носителя на авторските права да ги споделяте."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Формат за въвеждане на песен"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Нещо се обърка. Моля, опитайте отново или презаредете приложението, ако проблемът продължава."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Покажи ръководството за формати"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "Език на приложението"
 msgid "Delete"
 msgstr "Изтрий"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "Можете да качите до 20 файла."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "Използвайте алтернативни заглавия вместо скоби или наклонени черти в заглавието."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Това изглежда като формат OpenSong с маркери за раздели или редове с точка пред акордите. Проверете селектора за формат по-горе."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Вашата обратна връзка"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Добави приписване"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Покажи всички {0} превода"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Номер на песен"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Добави видео връзка"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Един екран и два екрана"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "странична лента"
 msgid "Display lyrics"
 msgstr "Покажи текста"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Въведете името на езика"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Експортиране на плейлисти и любими"
@@ -648,6 +704,10 @@ msgstr "Индекс"
 msgid "Simplify chords"
 msgstr "Опростяване на акордите"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "Въведете валидна видео връзка, започваща с http:// или https://"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "Движи песента по екрана със скорост по ваш избор и спира, когато превъртите сами. Стартирайте или спрете с бутона „Автоматично превъртане“ до контролите за тоналност и капо."
@@ -672,11 +732,15 @@ msgstr "сканирай отново под"
 msgid "H notation"
 msgstr "H нотация"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Текст и акорди"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Алтернативно заглавие"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Бас китара"
 msgid "Sort"
 msgstr "Подреди"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Вид приписване"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "Десният панел показва заглавие, алтернативни заглавия, оригинални и свързани преводи, изходен сборник с песни и номер, автори, бележки за музиката и библейски текстове, година, език, етикети, албуми, оценки и записи. Библейските препратки се отварят в {link}; докосването на източник, автор, етикет или албум филтрира списъка с резултати."
@@ -714,6 +782,10 @@ msgstr "Показвай тоналността, музикалния разме
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Изпрати нова песен"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Въведете текста на песента"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Заместващи знаци"
 msgid "Show all chord fingerings at the top?"
 msgstr "Да се показват ли всички пръстовки на акордите отгоре?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Изберете език"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Език за текста в сборника с песни"
@@ -746,6 +822,10 @@ msgstr "Плейлисти"
 msgid "Desktop header"
 msgstr "Заглавна лента за компютър"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "Трябва да сте онлайн, за да изпратите песен."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "Показвай китарната диаграма на акорда �
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Плейлисти: {added} добавени, {updated} обновени, {skipped} пропуснати"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Друга информация (по избор)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Въведете част от заглавие, фраза от тек�
 msgid "Printing"
 msgstr "Разпечатване"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "Във формат OpenSong редовете с текст трябва да започват с интервал, а редовете с акорди - с точка (.)."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Налично е приложение за тази операционна система"
@@ -841,10 +929,6 @@ msgstr "Офлайн работи без интернет връзка и е п�
 msgid "Most Viewed By Me"
 msgstr "Най-гледани от мен"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Заглавие на песента"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Избран цвят"
@@ -852,6 +936,10 @@ msgstr "Избран цвят"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Назад в началото"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Премахни видео връзка"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Представяне"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Стартирайте песен от ред в резултатите, плейлист, страница с песен или лентата на плейъра. Постоянната лента се намира в долната част и включва корица на албума, заглавие, любими, добавяне в плейлист, споделяне, разбъркване, предишна, пускане/пауза, следваща, търсене на позиция и буфериране. Остава скрита, докато нищо не се възпроизвежда."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Премахни алтернативно заглавие"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Копиране"
@@ -916,6 +1008,10 @@ msgstr "Копиране"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Включи индекс на тоналностите на песните"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Ако имате някакви проблеми, можете да ни пишете директно на"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "и"
 msgid "Words and Music"
 msgstr "Текст и музика"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Моля, коригирайте песента по-долу или добавете песен, която сте написали сами, и след това натиснете бутона „Качи“. Ако имате MP3 файлове, моля, изпратете ги на <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Раздели на страницата с песен и контролите {key_label} {and_label} {capo_label}"
@@ -1002,6 +1094,10 @@ msgstr "Добави песен в списък"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Сподели копие"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Име на новия език"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Трак"
 msgid "Rename Playlist"
 msgstr "Преименувай плейлист"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Неподдържан тип файл: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "удара/мин"
@@ -1084,9 +1185,17 @@ msgstr "Долна лента за мобилни"
 msgid "sheet music"
 msgstr "ноти"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Вашият имейл адрес"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Режим по подразбиране на устройството"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Поставете акордите на реда над текста, позиционирани над думата, където се сменят. Празните редове разделят разделите; отстъпете блок с два интервала, за да го направите припев. Тирета (-) и долни черти (_) запълват пространство за подравняване и се пренебрегват. Оградете ред с //, за да го повторите два пъти; /// го повтаря три пъти, а повече наклонени черти повтарят повече."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Понижи тона"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Сортирайте по популярност, заглавие, оценка, дата на добавяне, дата на обновяване, номер на песен или година. Стеснете по език, етикети, сборници с песни, тоналност, записи, акорди, ноти, оригинали или офлайн любими; режим Плейър добавя албум. Отметките за етикети са в три състояния: отметка за включване, кръстче за изключване, празно за всяко, с показани бройки песни. Изборът на език и етикети е търсим. Бутонът със стрелка до полето за търсене става цветен, когато е избран някой разширен филтър."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Премахнете номерата на песните от алтернативните заглавия и ги въведете в друга информация."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Цигулка"
 msgid "Translations"
 msgstr "Преводи"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Потвърдете, че сте създали тези файлове или имате разрешение да ги качвате."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Подредба: по подразбиране"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} цента"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Опростява акордите до основната им форма, напр. E7/G става E."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Формат"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Изберете кои езици на песни да се изтег�
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Любими: {fav_added} добавени, {fav_skipped} пропуснати"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Настройки и данни"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Показване на текста?"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Премахнете номера на песента от заглавието и го въведете в друга информация."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Отворете списък, за да видите песните и 
 msgid "Initializing..."
 msgstr "Инициализиране..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Скрий ръководството за формати"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Цвят на акордите в презентацията"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Заглавие"
 
@@ -1323,10 +1453,6 @@ msgstr "Добре дошли в програмата „Водач на пок�
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Отворете панела „Опции за преглед“ върху песента, за да промените видимостта на текста, режима една до друга, размера на шрифта за песен и акорди, акордите вкл./изкл., цвета на акордите, опростяването на акордите, рамките за акорди, китарните пръстовки, листа с акорди, H нотацията, солфежа и скоростта на автоматичното превъртане. Промените се показват веднага без замъгляване зад панела, а „Възстанови по подразбиране“ ги връща."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "„Изпращане на нова песен“ отваря редактора като диалогов прозорец върху текущата страница, така че да не губите търсенето или мястото си в списък. „Коригиране на песен“ отваря същия редактор за съществуваща песен. И двата приемат форматите „Акорди“, „OpenSong“ и „Elvanto“."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Възобнови тунера"
 msgid "Delete Playlist?"
 msgstr "Изтриване на плейлист?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Списъкът с наличните езици не можа да се зареди. Изберете „Нов език...“ и въведете името на езика."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Импортирайте или плъзнете и пуснете фа�
 msgid "Updating the database..."
 msgstr "Обновяване на базата данни..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Добави алтернативно заглавие"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Започнете разделите с [V1] за куплет, [C1] за припев, [B1] за бридж и [P1] за предприпев. Поставете акордите на ред, започващ с ., над реда с текста, който започва с интервал. Долните черти (_) и допълнителните интервали се пренебрегват. Оградете ред с //, за да го повторите два пъти; /// го повтаря три пъти, а повече наклонени черти повтарят повече."
@@ -1613,9 +1748,14 @@ msgstr "Размер на шрифта"
 msgid "External window"
 msgstr "Външен прозорец"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Започнете разделите с [Verse 1], [Chorus], [Bridge] или [Prechorus]; другите заглавия се третират като куплети. Акордите се поставят вътре в текстовите редове в квадратни скоби точно преди сричката, напр. [G]Amazing grace. Долните черти (_) и допълнителните интервали се пренебрегват. Оградете ред с //, за да го повторите два пъти; /// го повтаря три пъти, а повече наклонени черти повтарят повече."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Въведете валиден имейл адрес"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Акорди в солфеж (до ре ми)?"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Копиране, разпечатване и споделяне"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Приписвания"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Среда"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Изберете език"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Наистина ли искате да изтриете този списък?"
@@ -1766,6 +1914,15 @@ msgstr "Избери албум"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Изтриване на списък?"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Файлове"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} е твърде голям (максимум 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Импортиране на плейлисти и любими"
 msgid "VK"
 msgstr "ВК"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "Текстът на песента изглежда твърде кратък. Проверете дали сте поставили цялата песен."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Вечерня"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Режим Плейър"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Премахване"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "Вашият имейл адрес"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Списък с песни"
 msgid "chosen Bible version"
 msgstr "избраната версия на Библията"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
 
@@ -1897,6 +2055,10 @@ msgstr "Включи"
 msgid "Settings"
 msgstr "Настройки"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Премахни приписване"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Няма текст"
@@ -1925,6 +2087,10 @@ msgstr "Микрофонът вече се използва от друго пр
 msgid "Switch app mode"
 msgstr "Превключи режима на приложението"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "Добавете заглавия на раздели като [V1], [C1], [B1] или [P1]."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Панел с детайли вдясно на страницата с песен"
@@ -1949,6 +2115,10 @@ msgstr "Няма избрана песен"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Слуша микрофона и показва нотата, центовете и движещ се индикатор за настройка. Изберете хроматичен, китара, бас, укулеле или цигулка, настройте референтната честота на A4 и поставете микрофона на пауза когато пожелаете."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Аудио, MuseScore и MusicXML файлове. До 20 файла, по 50 MB всеки."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Детайли"
 msgid "Transpose by Semitones"
 msgstr "Транспонирай с полутонове"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Въведете заглавието"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Раздели на помощта"
@@ -1982,6 +2156,10 @@ msgstr "Размер на шрифта на песента"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "скорост в"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "Песента се нуждае от текст, а не само от символи за акорди."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "В момента използвате тази програма в уе
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Покажи всичко: разширено търсене, акорди и ноти"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Видео връзки"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Моля, поправете следното преди качване"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Хроматичен"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Видео връзка"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Плейър"
 msgid "Downloaded"
 msgstr "Свалено"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Език"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Използвайте по едно приписване на човек, където е възможно."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Източник"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Акорди"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Споделяне на списъци и плейлисти"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "Някои редове във формат OpenSong не започват с интервал, точка за акорд, заглавие на раздел или маркер за бележка."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Нещо се обърка"
 msgid "Show chords in presentation"
 msgstr "Покажи акордите в представянето"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Въведете вашия имейл адрес"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "Фа"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "Добавете заглавия на раздели като [Verse 1] или [Chorus]."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Напомни ми по-късно"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Звезди"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Създадох тези файлове или имам разрешение от носителя на авторските права да ги качвам"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "Включи източниците и номерата на песни�
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Включи заглавната страница"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "„Изпрати нова песен“ отваря кратка форма върху страницата, на която се намирате, така че да не загубите търсенето си или мястото си в списък. Въведете имейла си, заглавията, езика (или нов език), текста и акордите, приписванията и незадължителни MP3 записи. „Коригирай песен“ отваря същата форма за съществуваща песен. И двете приемат форматите „Акорди“, „OpenSong“ и „Elvanto“, с примери във формата и в Помощ. Качвайте само MP3 файлове, които сте създали или имате разрешение да споделяте."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

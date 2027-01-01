@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: cs\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Sem vložte nebo napište text a akordy"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Toto vypadá jako formát Elvanto s akordy v hranatých závorkách. Zkontrolujte výše uvedený výběr formátu."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "Vytvářejte seznamy skladeb na stránce Seznamy skladeb, přidávejte písně z libovolné stránky písně nebo lišty v režimu Přehrávač a přehrávejte či přehrávejte celý seznam náhodně. Seznamy skladeb lze přejmenovat, smazat, změnit jejich pořadí a sdílet jako kopie."
@@ -18,6 +26,10 @@ msgstr "Kancionál"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Zavřít možnosti zobrazení"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "V písni je nespárovaná hranatá závorka."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Texty, akordy a notový zápis"
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Formát:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Boční panel na stránce písně s živým náhledem za ním a bez rozmazání. Upravte velikosti písma textu a akordů, barvu akordů, zjednodušení akordů, rámečky akordů, překlady vedle sebe, prstoklady akordů, tabulku všech akordů, označení H, solmizaci a rychlost automatického rolování, nebo vše obnovte na výchozí hodnoty."
@@ -119,9 +127,17 @@ msgstr "Databáze aktualizována"
 msgid "Star"
 msgstr "Hvězda"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "Pro odeslání zpětné vazby musíte být online."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Přejmenovat"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Přetáhněte sem soubory pro přidání"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Přejetím doleva nebo doprava na stránce písně na telefonu přejdete
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Přejetí mezi písněmi"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Nový jazyk..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Nedávno přidané"
 msgid "So"
 msgstr "Sol"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Vyměnit písně"
 msgid "Don't ask me again"
 msgstr "Už se neptej"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Přidat soubory"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Žádná píseň se nepřehrává"
@@ -398,6 +423,10 @@ msgstr "Použijte H místo B pro německé a ruské označení akordů, nebo pou
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Nebyly nalezeny žádné výsledky"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Nahrávejte pouze soubory, které jste sami vytvořili, nebo soubory, které máte právo sdílet z hlediska autorských práv."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Formát vstupu písně"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Něco se pokazilo. Zkuste to prosím znovu, nebo pokud problém přetrvává, znovu načtěte aplikaci."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Zobrazit nápovědu k formátu"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "Jazyk aplikace"
 msgid "Delete"
 msgstr "Smazat"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "Můžete nahrát až 20 souborů."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "Místo hranatých závorek nebo lomítek v názvu použijte alternativní názvy."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Toto vypadá jako formát OpenSong se značkami částí nebo řádky akordů s tečkou. Zkontrolujte výše uvedený výběr formátu."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Vaše zpětná vazba"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Přidat uvedení"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Zobrazit všechny překlady ({0})"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Číslo písně"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Přidat odkaz na video"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Jedna obrazovka a dvě obrazovky"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "boční panel"
 msgid "Display lyrics"
 msgstr "Zobrazit texty"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Zadejte název jazyka"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Exportovat seznamy skladeb a oblíbené"
@@ -648,6 +704,10 @@ msgstr "Rejstřík"
 msgid "Simplify chords"
 msgstr "Zjednodušit akordy"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "Zadejte platný odkaz na video začínající http:// nebo https://"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "Posouvá píseň po obrazovce rychlostí, kterou zvolíte, a zastaví se, když sami posunete. Spusťte nebo zastavte jej tlačítkem \"Automatické rolování\" vedle ovládání tóniny a kapodastru."
@@ -672,11 +732,15 @@ msgstr "znovu vyhledejte v"
 msgid "H notation"
 msgstr "Označení H"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Texty a akordy"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Alternativní název"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Baskytara"
 msgid "Sort"
 msgstr "Seřadit"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Typ uvedení"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "Pravý panel zobrazuje název, alternativní názvy, původní a související překlady, zdrojový zpěvník a číslo, autory, hudbu a poznámky k Písmu, rok, jazyk, štítky, alba, hodnocení a nahrávky. Odkazy na Písmo se otevřou v {link}; klepnutím na zdroj, autora, štítek nebo album vyfiltrujete seznam písní."
@@ -714,6 +782,10 @@ msgstr "Zobrazit tóninu, takt a tempo v každém řádku seznamu písní."
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Odeslat novou píseň"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Zadejte text písně"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Zástupné znaky"
 msgid "Show all chord fingerings at the top?"
 msgstr "Zobrazit všechny prstoklady akordů nahoře?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Vyberte jazyk"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Jazyk textu ve zpěvníku"
@@ -746,6 +822,10 @@ msgstr "Seznamy skladeb"
 msgid "Desktop header"
 msgstr "Záhlaví na počítači"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "Pro odeslání písně musíte být online."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "Zobrazit kytarový diagram akordu vedle každého akordu v textu, s alte
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Seznamy skladeb: {added} přidáno, {updated} aktualizováno, {skipped} přeskočeno"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Další informace (volitelné)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Zadejte část názvu, úryvek textu, autora nebo jiná metadata písně
 msgid "Printing"
 msgstr "Tisk"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "Ve formátu OpenSong musí řádky textu začínat mezerou a řádky akordů tečkou (.)."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "K dispozici je nativní aplikace"
@@ -841,10 +929,6 @@ msgstr "Offline funguje bez připojení k internetu a je rychlejší. Online má
 msgid "Most Viewed By Me"
 msgstr "Nejvíce zobrazené mnou"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Název písně"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Vlastní barva"
@@ -852,6 +936,10 @@ msgstr "Vlastní barva"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Zpět na začátek"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Odebrat odkaz na video"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Prezentování"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Spusťte píseň z řádku hledání, seznamu skladeb, stránky písně nebo lišty přehrávače. Stálá lišta je dole a obsahuje obal alba, název, oblíbené, přidat do seznamu skladeb, sdílet, náhodné přehrávání, předchozí, přehrát/pozastavit, další, posouvání průběhu a ukládání do mezipaměti. Zůstává skrytá, dokud se něco nepřehrává."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Odebrat alternativní název"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Kopírovat"
@@ -916,6 +1008,10 @@ msgstr "Kopírovat"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Zahrnout rejstřík tónin písní"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Pokud máte nějaké problémy, můžete nám napsat přímo na"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "a"
 msgid "Words and Music"
 msgstr "Slova a hudba"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Prosím, opravte píseň níže, nebo přidejte píseň, kterou jste sami napsali, a poté klikněte na tlačítko „Odeslat píseň“. Pokud máte MP3, pošlete je prosím e-mailem na <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Karty stránky písně a ovládání {key_label} {and_label} {capo_label}"
@@ -1002,6 +1094,10 @@ msgstr "Přidat píseň do sestavy"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Sdílet kopii"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Název nového jazyka"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Skladba"
 msgid "Rename Playlist"
 msgstr "Přejmenovat seznam skladeb"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Nepodporovaný typ souboru: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "údery/min"
@@ -1084,9 +1185,17 @@ msgstr "Mobilní spodní lišta"
 msgid "sheet music"
 msgstr "notový zápis"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Vaše e-mailová adresa"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Výchozí podle režimu zařízení"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Umístěte akordy na řádek nad text, rozmístěné nad slovem, kde se mění. Prázdné řádky oddělují části; odsazením bloku o dvě mezery z něj uděláte refrén. Pomlčky (-) a podtržítka (_) vyplňují místo pro zarovnání a ignorují se. Obalte řádek // pro dvojité opakování; /// ho zopakuje třikrát a více lomítek opakuje vícekrát."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Snížit tón"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Řaďte podle popularity, názvu, hodnocení, data přidání, data aktualizace, čísla písně nebo roku. Zúžte podle jazyka, štítků, zpěvníků, tóniny, nahrávek, akordů, notového zápisu, originálů nebo offline oblíbených; režim Přehrávač přidává album. Zaškrtávací pole štítků mají tři stavy: zaškrtnutí zahrne, křížek vyloučí, prázdné povolí obojí, s uvedenými počty písní. Výběry jazyka a štítků jsou prohledávatelné. Tlačítko se šipkou vedle pole hledání se obarví, když je vybrán nějaký pokročilý filtr."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Odstraňte čísla písní z alternativních názvů a uveďte je v dalších informacích."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Housle"
 msgid "Translations"
 msgstr "Překlady"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Potvrďte, že jste tyto soubory vytvořili nebo máte oprávnění je nahrát."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Řazení: výchozí"
@@ -1167,6 +1284,10 @@ msgstr "Odchylka v centech: {cents_text}"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Zjednodušit akordy na jejich základní tvar, např. E7/G se stane E."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Formát"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Vyberte, které jazyky písní stáhnout pro offline použití. Přepně
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Oblíbené: {fav_added} přidáno, {fav_skipped} přeskočeno"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Nastavení a data"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Zobrazit texty?"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Odstraňte čísla písní z názvu a uveďte je v dalších informacích."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Otevřete sestavu a uvidíte její písně a celkový počet, přetáhn�
 msgid "Initializing..."
 msgstr "Inicializace..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Skrýt nápovědu k formátu"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Barva akordů v prezentaci"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Název"
 
@@ -1323,10 +1453,6 @@ msgstr "Vítejte v aplikaci Vedoucí chval (Worship Leader)"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Otevřete panel Možnosti zobrazení nad písní a změňte viditelnost textu, režim vedle sebe, velikosti písma textu a akordů, zapnutí/vypnutí akordů, barvu akordů, zjednodušení akordů, rámečky akordů, kytarové prstoklady, tabulku akordů, označení H, solmizaci a rychlost automatického rolování. Změny se zobrazují okamžitě bez rozmazání za panelem a Obnovit výchozí nastavení je vrátí."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "Odeslat novou píseň otevře editor jako dialog nad stránkou, na které se právě nacházíte, takže nepřijdete o hledání ani pozici v sestavě. Opravit píseň otevře stejný editor pro existující píseň. Oba podporují formáty \"Akordy\", \"Opensong\" a \"Elvanto\"."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Obnovit ladičku"
 msgid "Delete Playlist?"
 msgstr "Smazat seznam skladeb?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Nepodařilo se načíst seznam existujících jazyků. Zvolte \"Nový jazyk...\" a zadejte název jazyka."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Importujte datový soubor Worship Leader nebo ho přetáhněte. Stávaj�
 msgid "Updating the database..."
 msgstr "Aktualizace databáze..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Přidat alternativní název"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Začínejte části pomocí [V1] pro sloku, [C1] pro refrén, [B1] pro bridge a [P1] pro předrefrén. Umístěte akordy na řádek začínající . nad řádkem textu, který začíná mezerou. Podtržítka (_) a nadbytečné mezery se ignorují. Obalte řádek // pro dvojité opakování; /// ho zopakuje třikrát a více lomítek opakuje vícekrát."
@@ -1613,9 +1748,14 @@ msgstr "Velikost písma"
 msgid "External window"
 msgstr "Externí okno"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Začínejte části pomocí [Verse 1], [Chorus], [Bridge] nebo [Prechorus]; ostatní nadpisy se považují za sloky. Akordy jdou vložené v hranatých závorkách těsně před slabiku, např. [G]Amazing grace. Podtržítka (_) a nadbytečné mezery se ignorují. Obalte řádek // pro dvojité opakování; /// ho zopakuje třikrát a více lomítek opakuje vícekrát."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Zadejte platnou e-mailovou adresu"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Akordy v solmizačních slabikách (do re mi)?"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Kopírování, tisk a sdílení"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Uvedení autorů"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Střed"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Vyberte jazyk"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Opravdu chcete tuto sestavu smazat?"
@@ -1766,6 +1914,15 @@ msgstr "Vybrat album"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Smazat sestavu?"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Soubory"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} je příliš velký (maximálně 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Importovat seznamy skladeb a oblíbené"
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "Text písně vypadá příliš krátce. Zkontrolujte, že jste vložili celou píseň."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Vesper"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Režim Přehrávač"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Odebrat"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "Vaše e-mailová adresa"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Seznam písní"
 msgid "chosen Bible version"
 msgstr "zvolené verzi Bible"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
@@ -1897,6 +2055,10 @@ msgstr "Zahrnout"
 msgid "Settings"
 msgstr "Nastavení"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Odebrat uvedení"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Žádný text"
@@ -1925,6 +2087,10 @@ msgstr "Mikrofon již používá jiná aplikace."
 msgid "Switch app mode"
 msgstr "Přepnutí režimu aplikace"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "Přidejte nadpisy částí, jako jsou [V1], [C1], [B1] nebo [P1]."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Pravý panel podrobností na stránce písně"
@@ -1949,6 +2115,10 @@ msgstr "Není vybrána žádná píseň"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Poslouchá mikrofon a zobrazuje tón, centy a pohyblivý měřák ladění. Zvolte chromatickou, kytarovou, basovou, ukulele nebo houslovou ladičku, upravte referenční tón A4 a kdykoli pozastavte mikrofon."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Zvukové soubory a soubory MuseScore a MusicXML. Maximálně 20 souborů, každý do 50 MB."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Podrobnosti"
 msgid "Transpose by Semitones"
 msgstr "Transponovat o půltóny"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Zadejte název"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Sekce nápovědy"
@@ -1982,6 +2156,10 @@ msgstr "Velikost písma písní"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "rychlost v"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "Píseň potřebuje text, nejen akordové značky."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "Aktuálně používáte tuto aplikaci ve webovém prohlížeči. Použí
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Zobrazit vše: pokročilé hledání, akordy a notový zápis"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Odkazy na videa"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Před nahráním prosím opravte následující"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Chromatická"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Odkaz na video"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Přehrávač"
 msgid "Downloaded"
 msgstr "Staženo"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Jazyk"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Pokud možno použijte jedno uvedení na osobu."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Zdroj"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Akordy"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Sdílení sestav a seznamů skladeb"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "Některé řádky ve formátu OpenSong nezačínají mezerou, tečkou akordu, nadpisem části nebo značkou poznámky."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Něco se pokazilo"
 msgid "Show chords in presentation"
 msgstr "Zobrazit akordy při prezentaci"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Zadejte svou e-mailovou adresu"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "Fa"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "Přidejte nadpisy částí, jako jsou [Verse 1] nebo [Chorus]."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Připomenout později"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Hvězdy"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Tyto soubory jsem vytvořil/a nebo mám oprávnění je nahrát z hlediska autorských práv."
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "Zahrnout zdroje a čísla písní"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Zahrnout titulní stránku"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "Odeslat novou píseň otevře krátký formulář přes stránku, na které se právě nacházíte, takže nepřijdete o hledání ani o místo v sestavě. Zadejte svůj e-mail, názvy, jazyk (nebo nový jazyk), texty a akordy, uvedení autorů a volitelné MP3 nahrávky. Opravit píseň otevře stejný formulář pro existující píseň. Oba přijímají formáty \"Akordy\", \"Opensong\" a \"Elvanto\", s příklady ve formuláři a v Nápovědě. Nahrávejte pouze MP3, které jste vytvořili nebo máte oprávnění sdílet."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

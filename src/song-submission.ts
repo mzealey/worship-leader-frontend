@@ -11,10 +11,10 @@ import type { SongSubmissionAttribution, SongSubmissionFormat } from './song-sub
  * multipart/form-data with the song details, optional file uploads and video
  * links. The backend will create a submission for review and notify the admins.
  */
-export const SONG_SUBMISSION_ENDPOINT = '/api/app/v2/song_submission';
-export const SONG_FILE_FIELD = 'files';
-export const MAX_UPLOAD_FILES = 20;
-export const MAX_UPLOAD_FILE_SIZE = 50 * 1024 * 1024;
+const SONG_SUBMISSION_ENDPOINT = '/api/app/v2/song_submission';
+const SONG_FILE_FIELD = 'files';
+const MAX_UPLOAD_FILES = 20;
+const MAX_UPLOAD_FILE_SIZE = 50 * 1024 * 1024;
 
 // File extensions accepted by the editor's file upload endpoint
 // (Songs::Controller::API::Edit::file_upload), plus .jpeg for phone photos.

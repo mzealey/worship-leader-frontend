@@ -1,7 +1,7 @@
 import { persistentStorage } from './persistent-storage.es5';
 
 export const CONTACT_EMAIL_STORAGE_KEY = 'contact-email';
-export const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export function is_valid_email(email: string): boolean {
     return EMAIL_RE.test(email.trim());

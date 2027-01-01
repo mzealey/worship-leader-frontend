@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kmr-AR\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "پَیڤ أوو كوردان لِ ڤێرێ پێڤە بکە یان ژی بنڤیسە"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "ئەڤ ب کوردان دْه ناڤ چوارگۆشەیان دا وەک شێوەیێ Elvanto دیارە. هلبژێرا شێوەیی یا لِ ژور کۆنترۆل بکە."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "ژْه رووپَلا لیستَیێن لێدانێ لیستَیێن لێدانێ بْافْرینَه، لاڤْژان ژْه هَر رووپَلا لاڤْژا لێدەری یان بارا لێدەری زِدَه بْكَه، أوو هَمی لیستَیێ بْلْیزَه یان تَڤلْحَڤ بْكَه. لیستَیێن لێدانێ دْكارِه ژْه نوو ڤَه بْناڤكْرْن، ژِبْبِن، بْ رێزكْرْن أوو وەك كوپی پارڤَه بْن."
@@ -18,6 +26,10 @@ msgstr "پەرستنامە"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "ڤَه‌بیژارکێن دیمَه‌ندێ بْگِرَه"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "دْه لاڤژێ دا چوارگۆشەیەکا بێهەڤبەر هەیە."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "پَیڤ، كوردان أوو پَلا مووزیكِه"
 msgid "Ukulele"
 msgstr "ئوكولێلێ"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "شْكْل:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "دَرِه‌كی لایەنی لِ رووپَلا لاڤژێ ب پێش‌بینینا زیندی لِ پاش ئێوە أوو بێ مژ. قەبارەیا تیپێن لاڤژان أوو كوردان، ڕەنگێ كوردان، هێسانكرنا كوردان، چوارچێوەیێن كوردان، وەرگێڕانێن لِ رَخ هَڤ، تْلْیینێن كوردان، پەلا هەمی كوردان، نۆتاسیۆنا H، سۆلفێژ أوو لەزا سكرۆللینگا ب خودبەر سەرێ خوە راست بکە، یان هەمی شت ڤەگەرینە بو ستاندارد."
@@ -119,9 +127,17 @@ msgstr "آگاهیدانك سَروَخت هَ"
 msgid "Star"
 msgstr "ستێر"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "ژْه بو كۇ تو شیرۆڤەیێ بْشینی دْڤێ تو سەرهێل بی."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "ژْه نوو ڤَه بْناڤكْرْن"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "دوسیە بەردە دا کۇ وان زِدَه بْکەی"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "لِ رووپَلا لاڤژێ دْه تەلەفونەكی دا بۆ چ�
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "بْكیشینَه دْه ناڤبەرا لاڤژان دَه"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "زمانەکێ نوو..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "یِن ڤِه داوْیِه هاتْنَه لِزِدَكْرْن"
 msgid "So"
 msgstr "سول"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "لاڤْژان بْگۇهَرینَه"
 msgid "Don't ask me again"
 msgstr "ئێدی ژ من نەپرسە"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "دوسیە زِدَه بْکَه"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "تۇ لاڤْژ نایِه لێدان"
@@ -398,6 +423,10 @@ msgstr "بۆ نۆتاسیۆنا كوردان یا ئەلمانی أوو ڕووس
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "تۇ أنجام نَهاتَه دیتْن"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "تەنێ وان دوسیەیێن كو تە ب خۆ چێكری نە، یان دەستوورا مافی آفرینەری یا پارڤەکرنا وان هەیە، بار بکە."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "شێوەی داخلکرنا لاڤژێ"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "خَلَتَك روی دا. ژْه كَرَما خوَه دیسا هَول بْدَه، یان گَر كێشِه بَرَدَوام بوو، آپپ ژْه نوو ڤَه بار بْكَه."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "ڕێبەرنامەیا ئالیکاریا شێوەیی نیشان بدە"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "زْمانِه آپپ"
 msgid "Delete"
 msgstr "ژِبْبَه"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "تو دْکاری هەتا 20 دوسیە بار بکەی."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "دْه سەرناڤێ دا لِ جهێ چوارگۆشەیان یان خەتێن لار، سەرناڤێن دی بکار بینە."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "ئەڤ ب نیشانەیێن بەشان یان رێزێن کوردان یێن ب خالێ دْه شێوەیێ OpenSong دا دیارە. هلبژێرا شێوەیی یا لِ ژور کۆنترۆل بکە."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "شیرۆڤەیا تە"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "دانكرنێ زِدَه بْكَه"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "هَموو {0} وَرگَرانان نیشان بْدَه"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "هَژمارا لاڤْژِه"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "گرێدانا ڤیدیۆیێ زِدَه بْکَه"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "ئێک شاشە أوو دوو شاشە"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "رەخستوون"
 msgid "Display lyrics"
 msgstr "پَیڤان نیشان بْدَه"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "ناڤێ زمان بنڤیسە"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "لیستَیێن لێدانێ أوو بْژارَه ئێكسپۆرت بْكَه"
@@ -648,6 +704,10 @@ msgstr "نْمینوك"
 msgid "Simplify chords"
 msgstr "كوردان هيسان بكه"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "گرێدانەکا ڤیدیۆیێ یا دروست کو ب http:// یان https:// دەست پێ دکەت بنڤیسە"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "لاڤژێ ب لەزایا كو تۆ هْلبژِری دْه شاشەیێ دَه بۆ ژێر دْبَرِه أوو دَما تۆ ب خۆ سكرۆل بْكەی راوەستِه. ب دوگمایا \"سكرۆللینگ ب خودبەر\" لِ پالا کۆنترۆلێن كَي أوو كاپو دَست پێ بکە یان راوەستینە."
@@ -672,11 +732,15 @@ msgstr "ژْه نوو لِ ژێر ... بگەڕە"
 msgid "H notation"
 msgstr "نۆتاسیۆنا H"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "پَیڤ أوو كورد"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "سەرناڤێ دی"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "باس"
 msgid "Sort"
 msgstr "رێزكْرْن"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "جۆرێ دانكرنێ"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "پەنا راستێ سەرناڤ، سەرناڤێن دی، وەرگێڕانێن ڕەسەن أوو پەیوەندیدار، پێرتووکا سەرچاوەیێ أوو هژمارا وێ، نڤیسکاران، تێبینیێن مۆزیکێ أوو كتێبا پیرۆز، سال، زمان، نیشانان، ئالبومان، نرخاندنان أوو ریکوردان نیشان دەن. ڕەفەرەنسێن كتێبا پیرۆز دْه {link} دا ڤەدبن؛ دەستدان ب سەرچاوەکێ، نڤیسکارەکێ، نیشانەکێ یان ئالبومەکێ لیستا لِگەرینێ پارزوون دْکِه."
@@ -714,6 +782,10 @@ msgstr "كَي، ئیمزەیا دەمێ أوو تەمپو دْه هەر رێز�
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "لاڤْژَكِه نوو بْشینَه"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "پَیڤێن لاڤژێ بنڤیسە"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "هێمایێن جیاکەر"
 msgid "Show all chord fingerings at the top?"
 msgstr "هَمِه جْهِن تْلْیِن كوردان لِ سەرِ دْیار بْكَه؟"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "زمانەکێ هلبژێرە"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "زْمانِه كۇ ژْه بو نْڤیسِه دْه پْرتووكا لاڤْژان دَه وَرَه بْكارانین"
@@ -746,6 +822,10 @@ msgstr "لیستَیێن لێدانێ"
 msgid "Desktop header"
 msgstr "سەرناڤا دێسکتۆپێ"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "ژْه بو كو تو لاڤژەیەکێ بشینی دْڤێ تو سەرهێل بی."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "شێمایا كوردا گیتارێ لِ پالا هَر كوردەكێ
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "لیستَیێن لێدانێ: {added} زِدَه كْر، {updated} سَروَخت كْر، {skipped} دَرْباس كْر"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "ئاگەهیێن دی (بژارە)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "پارچەیەکا سەرناڤێ، هڤکەکا پەیڤان، نڤیس
 msgid "Printing"
 msgstr "چاپکرن"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "دْه شێوەیێ OpenSong دا، دْڤێ رێزێن پَیڤان ب بۆشاییەکێ دەست پێ بکەن أوو رێزێن کوردان ب خالەکێ (.)."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "آپپا خوَه‌جيهي بَردَست هَ"
@@ -841,10 +929,6 @@ msgstr "ئۆفلاین بێ هەر پەیوەندییەکا ئینتەرنێتێ
 msgid "Most Viewed By Me"
 msgstr "یِن گَلَك جاران ژْه آلْیِه مْن ڤَه هاتْنَه دیتْن"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "سَرناڤا لاڤْژِه"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "رەنگێ تایبەت"
@@ -852,6 +936,10 @@ msgstr "رەنگێ تایبەت"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "پاشڤَه بۆ دَستپێكێ"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "گرێدانا ڤیدیۆیێ ڕاکە"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "پِشكِشكْرْن"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "لاڤژەیەک ژْ رێزەکا لِگەرینێ، لیستەیا لێدانێ، رووپەلا لاڤژێ یان بارا لێدەری دەست پێ بکە. بارا دایمی لِ ژێر دمینیت أوو وێنەیا ئالبومێ، سەرناڤ، بژارە، زِدەکرن لِ لیستەیا لێدانێ، پارڤەکرن، تڤلحڤکرن، پاشڤە، لیزە/راوەستینە، پێشڤە، بەرەڤچوونا پێشکەفتنێ أوو بافرکرنێ هەدیت. ڤەشری دمینیت هەتا تشتەک ڤەلێزیت."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "سەرناڤێ دی ڕاکە"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "کۆپیا بکە"
@@ -916,6 +1008,10 @@ msgstr "کۆپیا بکە"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "نْمینوكا كَیِن لاڤْژان زِدَه بْكَه"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "هەکە پرسیارێن تە هەبن، تو دْکاری راستەوخۆ ژ مە رە ئی-مەیل بشینی:"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "أوو"
 msgid "Words and Music"
 msgstr "پَیڤ أوو مووزیك"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "ژْه كَرَما خوَه لاڤْژا لْه ژِر راست بْكَه، یان ژی یا كۇ تَه بْه خوَه نْڤیساندْیَه لِه زِدَه بْكَه أوو پْشترَه بْشكوكا 'بار بْكَه' بْتَپْسینَه. هَكَه MP3 لْه با تَه هَبِن، ژْه كَرَما خوَه وان بْه أماْلِه بْشینَه <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "تابێن رووپەلا لاڤژێ أوو کۆنترۆلێن {key_label} {and_label} {capo_label}"
@@ -1002,6 +1094,10 @@ msgstr "لاڤْژَكِه لْه كومِه زِدَه بْكَه"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "كوپْیَكِه پارڤَه بْكَه"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "ناڤێ زمانێ نوو"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "پارچَیا مۇزیكِه"
 msgid "Rename Playlist"
 msgstr "لیستَیا لێدانێ ژْه نوو ڤَه بْناڤ بْكَه"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "جۆرێ دوسیەیێ نایێ پشتگیری کرن: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "لێدان/خولەك"
@@ -1084,9 +1185,17 @@ msgstr "بارا ژێرێ یا مۆبایلێ"
 msgid "sheet music"
 msgstr "پەلا مۆزیکێ"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "ناڤنیشانا ئی-مەیلا تە"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "ستاندارد بْپێی دۆخا ئامێر"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "كوردان لِ سەر رێزا بەری پَیڤان دَانِن، بۆ سەر پَیڤی كو لێ دْگوهێرِن ب دووراهی دیار بْكَه. رێزێن ڤالا بەشان جودا دْكِن؛ بلوکەكی ب دوو بۆشاییان دَخِله‌ڤە دا كو ببِتە نیقار. خەتێن كێشکرْی (-) أوو خەتێن ژێر (_) بۆ بۆشاییا ڕێزکرْنێ بْكار دْئێنِن أوو تێن بەرچاڤكرْن. رێزەكی دْه // دَه دَخِله‌ڤە دا كو دوو جاران دووبارە بْبِت؛ /// سێ جاران دووبارە دْكِه، أوو زێدەتر خەتێن لار زێدەتر دووبارە دْكِن."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "دَنگ نْزْم بْكَه"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "ب هەرەباو، سەرناڤ، نرخاندن، دەمێ زِدەکرنێ، دەمێ سەروختکرنێ، هژمارا لاڤژێ یان سال ریز بکە. ب زمان، نیشانان، پێرتووکێن لاڤژان، کەی، ریکوردان، کوردان، پەلا مۆزیکێ، ڕەسەن یان بژارەیێن ئۆفلاینێ تنگ بکە؛ دۆخا لێدەری ئالبومان زِدە دکە. سندوقێن نیشانان سێ-دۆخی نە: نیشان بکە بۆ داخستنێ، خاچ بکە بۆ دەرکرنێ، ڤالا بۆ هەردووان، ب هژمارێن لاڤژان ڤە نیشان دبن. هلبژێرێن زمان أوو نیشانان دْکارِن بێن لِگەرین. دوگمایا تیرێ لِ پالا سندوقا لِگەرینێ ڕەنگ دگریت دَما چ پارزویەکێ پێشکەفتی هاتبیت هلبژارتن."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "هژمارێن لاڤژێ ژْ سەرناڤێن دی ڕاکە أوو وان دْه ئاگەهیێن دی دا دانە."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "كَمان"
 msgid "Translations"
 msgstr "وَرگَر"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "پشتراست بکە کو تە ئەڤ دوسیە چێکری نە یان دەستوورا بارکرنا وان هەیە."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "رِزشِوَه: ستاندارد"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} سِنت"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "کوردان بۆ شێوەیێ خوە یێ بنەڕەتی کێم بکە، نموونە E7/G دبیتە E."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "شێوە"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "هلبژێرە کو کِجان زمانێن لاڤژان بۆ بکارا
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "بْژارَه: {fav_added} زِدَه كْر، {fav_skipped} دَرْباس كْر"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "ئێلڤانتۆ"
 
@@ -1234,6 +1355,10 @@ msgstr "أیارکرن أوو داتا"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "پَیڤان نیشان بْدَه؟"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "هژمارێن لاڤژێ ژْ سەرناڤێ ڕاکە أوو وان دْه ئاگەهیێن دی دا دانە."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "کومەک ڤەکە دا کو لاڤژێن وێ أوو کۆما وێ ب�
 msgid "Initializing..."
 msgstr "دَست پِه كْرْن..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "ڕێبەرنامەیا ئالیکاریا شێوەیی ڤەشێرە"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "رَنگا كوردان ل پِشكِشكْرْنێ"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "سَرناڤ"
 
@@ -1323,10 +1453,6 @@ msgstr "تۇ بْه خِر هاتي رِڤَبَرا پَرَستْنِه"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "دَرا ڤەبیژارکێن دیمەندێ لِ سەر لاڤژێ ڤەکە دا کۆ دیتنباربوونا پەیڤان، دۆخا لِ رَخ هڤ، قەبارەیا تیپێن لاڤژان أوو کوردان، کوردان ڤەکرن/گرتن، ڕەنگێ کوردان، هێسانکرنا کوردان، چوارچێوەیێن کوردان، تلیینێن گیتارێ، پەلا کوردان، نۆتاسیۆنا H، سۆلفێژ أوو لەزا سکرۆللینگا ب خودبەر بگوهێری. گوهارتن دەستخۆ پێش‌بینین دبن بێ مژ لِ پاش دَرێ، أوو ڤەگەراندن بو ستاندارد وان ڤەدگەرینِت."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "پێشکەشکرنا لاڤژا نوو ئێدیتۆری وەک گفتوگۆیەک لِ سەر رووپەلا کو تۆ لێ یی ڤەدکە، دا کو لِگەرینا خوە یان شوینا خوە دْه کومەکێ دا نەوینەی. راستکرنا لاڤژێ هەمان ئێدیتۆری بۆ لاڤژەیەکا هەیی ڤەدکە. هەردوو شێوەیێن \"کوردان\"، \"ئۆپێنسۆنگ\" أوو \"ئێلڤانتۆ\" قەبول دکەن."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "توونَرێ بْدومینَه"
 msgid "Delete Playlist?"
 msgstr "لیستَیا لێدانێ ژِبْبَه؟"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "لیستا زمانێن هەیی نەهات بارکرن. \"زمانەکێ نوو...\" هلبژێرە أوو ناڤێ زمان بنڤیسە."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "دوسیەیەكِه دانەیێن Worship Leader ئیمپۆرت بْك
 msgid "Updating the database..."
 msgstr "داتابەیس نوێ دەکرێتەوە..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "سەرناڤێ دی زِدَه بْكَه"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "بەشان ب [V1] بۆ بەند، [C1] بۆ نیقار، [B1] بۆ پرە أوو [P1] بۆ بەری نیقارێ دەست پێ بکە. کوردان لِ ریزەیەکا کو ب . دەست پێ دکەت لِ سەر ریزا پەیڤان دَانە، یا کو ب بۆشاییەکێ دەست پێ دکەت. خەتێن ژێر (_) أوو بۆشاییێن زێدە تێن بەرچاڤکرن. ریزەیەک دْه // دا دَخە دا کو دوو جاران دووبارە ببیت؛ /// سێ جاران دووبارە دکەت، أوو زێدەتر لار زێدەتر دووبارە دکەن."
@@ -1613,9 +1748,14 @@ msgstr "قَبارَیا تیپان"
 msgid "External window"
 msgstr "پەنجەرەيا دەرڤە"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "بەشان ب [Verse 1]، [Chorus]، [Bridge] یان [Prechorus] دەست پێ بکە؛ سەرناڤێن دی وەک بەند تێن دیتن. کوردان لِ ناڤ چوارگۆشەیان راست لِ بەری کیتکێ دێن، نموونە [G]Amazing grace. خەتێن ژێر (_) أوو بۆشاییێن زێدە تێن بەرچاڤکرن. ریزەیەک دْه // دا دَخە دا کو دوو جاران دووبارە ببیت؛ /// سێ جاران دووبارە دکەت، أوو زێدەتر لار زێدەتر دووبارە دکەن."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "ناڤنیشانەکا ئی-مەیلا یا دروست بنڤیسە"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "كوردان بْه آوایا سولفِژ (دو رَه ميه)؟"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "کۆپی بکە، چاپ بکە أوو پارڤە بکە"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "دانکرن"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ئایدی"
 msgid "Middle"
 msgstr "ناڤبهر"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "زمانەکێ هلبژێرە"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "تۇ بْه راستي دْخوازي أڤ كوم ژِبْبي؟"
@@ -1766,6 +1914,15 @@ msgstr "آلبومێ هْلبْژِرَه"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "كومِه ژِبْبَه؟"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "دوسیە"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} زۆر مەزنە (مەکس 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "لیستَیێن لێدانێ أوو بْژارَه ئیمپۆرت بْ�
 msgid "VK"
 msgstr "ڤك"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "پَیڤێن لاڤژێ زۆر کورت دیار دبن. کۆنترۆل بکە کو تە هەمی لاڤژێ پێڤە کریە."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "ڤێسپەر"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "دۆخا لێدەری"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "ڕاکە"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "أماْلا تَه"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "لیستَیا لاڤْژان"
 msgid "chosen Bible version"
 msgstr "وەرسیۆنا ئینجیلێ یا هلبژارتی"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "ٲوپَنسونگ"
 
@@ -1897,6 +2055,10 @@ msgstr "زِدَه بْكَه"
 msgid "Settings"
 msgstr "أیاركْرْن"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "دانکرنێ ڕاکە"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "پَیڤ تۇنَه نَه"
@@ -1925,6 +2087,10 @@ msgstr "میكروفون جْخوَه ژْه آلْیِه آپپَكِه دْن 
 msgid "Switch app mode"
 msgstr "دۆخا آپپ بگوهێرە"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "سەرناڤێن بەشان یێن وەک [V1]، [C1]، [B1] یان [P1] زِدَه بْكَه."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "پەنا هوورگيليێن راستێ یا رووپەلا لاڤژێ"
@@ -1949,6 +2115,10 @@ msgstr "تۇ لاڤْژ نَهاتِیَه هْلبْژارتْن"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "گوہ ددە میکرۆفۆنێ أوو نۆت، سێنت أوو پێڤانەکا دەنگڕێزکرنێ یا بەرەڤچوونێ نیشان ددە. کرۆماتیک، گیتار، باس، ئۆکۆلێلێ یان کەمان هلبژێرە، دەنگێ ڕەفەرەنسێ A4 راست بکە، أوو هەر کەت تۆ بڤێی میکرۆفۆن راوەستینە."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "دوسیەیێن دەنگی، MuseScore أوو MusicXML. هەتا 20 دوسیە، هەر یەک 50 MB."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "هوورگيلي"
 msgid "Transpose by Semitones"
 msgstr "ڤَگۇهاستْنا بْه سَمیتونان"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "سەرناڤ بنڤیسە"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "بەشێن ئالیكاری"
@@ -1982,6 +2156,10 @@ msgstr "قَبارَیا تیپِن لاڤْژان"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "لەزا دْه"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "لاڤژ پَیڤان هەوجە دکەت، نە تەنێ هێمایێن کوردان."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "تۇ نْها ڤِه آپپِه دْه گَروكَكِه مالپَرِ
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "هَمِ تشتان دیار بْكَه: لْگِرینا پێشکەفتی، كوردان أوو پَلا مووزیكِه"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "گرێدانێن ڤیدیۆیان"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "ژْه كَرَما خوَه بەری بارکرنێ ئەڤان تشتان راست بکە"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتیك"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "گرێدانا ڤیدیۆیێ"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "لێدَر"
 msgid "Downloaded"
 msgstr "هاتَه داخْستْن"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "زْمان"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "لِ کو گەنگاز بیت، ژْه بو هەر کەسێ ئێک دانکرن بکار بینە."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "چاڤكاني"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "كوردان"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "کومان أوو لیستەیێن لێدانێ پارڤە بکە"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "هین رێز دْه شێوەیێ OpenSong دا ب بۆشاییەکێ، خالا کوردان، سەرناڤا بەشێ یان نیشانا نوتێ دەست پێ ناکەن."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "خَلَتَك روی دا"
 msgid "Show chords in presentation"
 msgstr "دِ پِشكِشكْرْنِه دِ كوردان خۇیا بكَه"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "ناڤنیشانا ئی-مەیلا خوە بنڤیسە"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "فا"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "سەرناڤێن بەشان یێن وەک [Verse 1] یان [Chorus] زِدَه بْكَه."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "پاشی من بینە بیرا من"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "ستێر"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "من ئەڤ دوسیە چێکری نە ئاوو دەستوورا مافێ آفرینەری هەیە کو وان بار بکم."
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "چاڤكاني أوو هَژمارِن لاڤْژان زِدَه بْك�
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "رووپَلا پِشیِه زِدَه بْكَه"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "\"لاڤْژَكِه نوو بْشینَه\" فۆرمەكێ كورت لِ سەر رووپەلا كو تۆ لێ یی ڤەدْكِه، دا كو تۆ لِگەرینا خوَه یان جهێ خوَه دْه كومەكێ دَه ژْ دەست نەدەی. ئیمەیل، سەرناڤ، زمان (یان زمانەکێ نوو)، پَیڤ أوو كوردان، دانكرن أوو ریكوردێن MP3 یێن بژارە بنڤیسە. \"لاڤْژِه راست بْكَه\" هەمان فۆرمێ ژْه بو لاڤژەیەکا هەیی ڤەدْكِه. هەردوو شێوەیێن \"کوردان\"، \"Opensong\" أوو \"Elvanto\" قەبۆل دْكِن، ب نموونەیان دْه فۆرم أوو ئالیکاری دا. تەنێ MP3 یێن كو تە ب خۆ چێكری نە یان دەستوورا پارڤەکرنا وان هەیە بار بکە."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

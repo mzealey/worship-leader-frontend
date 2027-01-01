@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: hu\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Ide illeszd vagy írd be a dalszöveget és az akkordokat"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Ez Elvanto formátumnak tűnik, szögletes zárójelben lévő akkordokkal. Ellenőrizd a fenti formátumválasztót."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "A Lejátszási listák oldalon hozhatsz létre lejátszási listákat, a Lejátszó mód bármely dal oldaláról vagy lejátszósávjából adhatsz hozzá dalokat, és az egész listát lejátszhatod vagy keverheted. A lejátszási listák átnevezhetők, törölhetők, átrendezhetők és másolatként megoszthatók."
@@ -18,6 +26,10 @@ msgstr "Énekeskönyv"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Megjelenítési beállítások bezárása"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "A dalban van egy páratlan szögletes zárójel."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Dalszöveg, akkordok és kotta"
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Formátum:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Oldalsó fiók a dal oldalán élő előnézettel mögötte, elmosás nélkül. Állítsd a dal- és akkord betűméreteket, akkord színt, akkordok egyszerűsítését, akkordkereteket, egymás melletti fordításokat, akkord ujjrendeket, az összes akkord jegyzékét, H jelölést, szolmizációt és az automatikus görgetés sebességét, vagy állíts vissza mindent az alapértelmezett értékekre."
@@ -119,9 +127,17 @@ msgstr "Adatbázis sikeresen frissítve"
 msgid "Star"
 msgstr "Csillag"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "A visszajelzés küldéséhez online kell lenned."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Átnevezés"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Húzd ide a fájlokat, hogy hozzáadd őket"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Telefonon dal oldalán balra vagy jobbra húzva léphetsz a következő 
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Húzással váltás dalok között"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Új nyelv..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Legutóbb hozzáadott"
 msgid "So"
 msgstr "Szó"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Dalok váltása"
 msgid "Don't ask me again"
 msgstr "Ne kérdezz többé"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Fájlok hozzáadása"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Nincs lejátszott dal"
@@ -398,6 +423,10 @@ msgstr "H használata B helyett a német és orosz akkordjelöléshez, vagy akko
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Nincs találat"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Csak olyan fájlokat tölts fel, amelyeket te készítettél, vagy amelyek megosztásához rendelkezel szerzői jogi engedéllyel."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Dal bemeneti formátuma"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Valami hiba történt. Kérlek, próbáld újra, vagy töltsd újra az alkalmazást, ha a probléma továbbra is fennáll."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Formátumsúgó megjelenítése"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "App nyelve"
 msgid "Delete"
 msgstr "Törlés"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "Legfeljebb 20 fájlt tölthetsz fel."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "A címben használj alternatív címeket a zárójelek vagy perjelek helyett."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Ez OpenSong formátumnak tűnik, szakaszjelölőkkel vagy ponttal kezdődő akkordsorokkal. Ellenőrizd a fenti formátumválasztót."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Visszajelzésed"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Szerzői adat hozzáadása"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Összes {0} fordítás megjelenítése"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Dal száma szerint"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Videó link hozzáadása"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Egy képernyő és két képernyő"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "oldalsáv"
 msgid "Display lyrics"
 msgstr "Dalszöveg megjelenítése"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Add meg a nyelv nevét"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Lejátszási listák és kedvencek exportálása"
@@ -648,6 +704,10 @@ msgstr "Tartalomjegyzék"
 msgid "Simplify chords"
 msgstr "Akkordok egyszerűsítése"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "Adj meg egy érvényes videó linket, amely http:// vagy https:// előtaggal kezdődik"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "A dalt általad választott sebességgel görgeti lefelé a képernyőn, és megáll, amikor te magad görgetsz. Az \"Automatikus görgetés\" gombbal indíthatod vagy állíthatod meg a hangnem és Capo vezérlők mellett."
@@ -672,11 +732,15 @@ msgstr "újrakeresés:"
 msgid "H notation"
 msgstr "H jelölés"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Dalszöveg és akkordok"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Alternatív cím"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Basszusgitár"
 msgid "Sort"
 msgstr "Rendezés"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Szerzői adat típusa"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "A jobb panel a címet, alternatív címeket, eredeti és kapcsolódó fordításokat, forrás daloskönyvet és számot, szerzőket, zenei és szentírási jegyzeteket, évet, nyelvet, címkéket, albumokat, értékeléseket és felvételeket mutatja. A szentírási hivatkozások a {link} oldalon nyílnak meg; egy forrásra, szerzőre, címkére vagy albumra koppintva szűröd a keresési listát."
@@ -714,6 +782,10 @@ msgstr "A hangnem, ütemjelzés és tempó megjelenítése minden dalsorban."
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Új dal beküldése"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Add meg a dalszöveget"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Helyettesítő karakterek"
 msgid "Show all chord fingerings at the top?"
 msgstr "Az összes akkord ujjrendjének mutatása felül?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Válassz nyelvet"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "A dalos könyv szövegének nyelve"
@@ -746,6 +822,10 @@ msgstr "Lejátszási listák"
 msgid "Desktop header"
 msgstr "Asztali fejléc"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "A dal beküldéséhez online kell lenned."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "A gitár akkorddiagramjának megjelenítése a dalszöveg minden akkordj
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Lejátszási listák: {added} hozzáadva, {updated} frissítve, {skipped} kihagyva"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Egyéb adatok (opcionális)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Írd be egy cím egy részét, egy dalszövegrészletet, szerzőt vagy m
 msgid "Printing"
 msgstr "Nyomtatás"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "Az OpenSong formátumban a dalszövegsoroknak szóközzel, az akkordsoroknak pedig ponttal (.) kell kezdődniük."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "App elérhető a készülékedre"
@@ -841,10 +929,6 @@ msgstr "Az offline mód internetkapcsolat nélkül is működik, és gyorsabb. A
 msgid "Most Viewed By Me"
 msgstr "Általam legtöbbször megtekintett"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Dal címe"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Egyéni szín"
@@ -852,6 +936,10 @@ msgstr "Egyéni szín"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Vissza az elejére"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Videó link eltávolítása"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Vetítés közben"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Indíts el egy dalt egy keresési sorból, lejátszási listából, dal oldalról vagy a lejátszósávból. Az állandó sáv alul helyezkedik el, és tartalmazza az albumképet, címet, kedvencet, hozzáadást lejátszási listához, megosztást, véletlenszerű lejátszást, előzőt, lejátszás/szüneteltetést, következőt, a haladás tekerését és a pufferelést. Rejtve marad, amíg valami nem játszik."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Alternatív cím eltávolítása"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Másolás"
@@ -916,6 +1008,10 @@ msgstr "Másolás"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "A hangnemek jegyzékének megjelenítése"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Ha bármilyen problémád van, közvetlenül e-mailben is elérhetsz minket a következő címen:"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "és"
 msgid "Words and Music"
 msgstr "Szöveg és zene"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Kérlek, javítsd az alábbi dalt, vagy adj hozzá egy olyat, amit te magad írtál, és nyomd meg a \"Dal feltöltése\" gombot. Ha van MP3 hanganyagod hozzá, kérlek, küldd el emailben a <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> címre."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Dal oldali fülek és a {key_label} {and_label} {capo_label} vezérlők"
@@ -1002,6 +1094,10 @@ msgstr "Dal hozzáadása Set-hez"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Másolat megosztása"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Új nyelv neve"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Szám"
 msgid "Rename Playlist"
 msgstr "Lejátszási lista átnevezése"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Nem támogatott fájltípus: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "ütés/perc"
@@ -1084,9 +1185,17 @@ msgstr "Mobil alsó sáv"
 msgid "sheet music"
 msgstr "kotta"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "E-mail-címed"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Az eszköz alapértelmezett módja"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Tedd az akkordokat a dalszöveg fölötti sorba, a szó fölé igazítva, ahol váltanak. Üres sorok választják el a szakaszokat; egy blokk két szóközzel behúzva refrén lesz. A kötőjelek (-) és aláhúzások (_) igazításra töltenek helyet, és figyelmen kívül maradnak. Egy sort // közé téve kétszer ismétlődik; a /// háromszor ismétli, és több perjel többször."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Lefelé hangolás"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Rendezés népszerűség, cím, értékelés, hozzáadás dátuma, frissítés dátuma, dalszám vagy év szerint. Szűkíts nyelv, címkék, daloskönyvek, hangnem, felvételek, akkordok, kotta, eredetiek vagy offline kedvencek szerint; a Lejátszó módban az album is bekerül. A címke jelölőnégyzetek háromállapotúak: pipa a belefoglaláshoz, kereszt a kizáráshoz, üres bármelyikhez, dalszámokkal együtt. A nyelv- és címkeválasztók kereshetők. A keresőmező melletti nyíl gomb színes lesz, ha bármelyik haladó szűrő ki van választva."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Távolítsd el a dalszámokat az alternatív címekből, és írd be őket az egyéb adatok közé."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Hegedű"
 msgid "Translations"
 msgstr "Fordítások"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Erősítsd meg, hogy te készítetted ezeket a fájlokat, vagy engedélyed van feltölteni őket."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Rendezés sorrendje: Alapértelmezett"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} cent"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Az akkordok egyszerűsítése alapformájukra, pl. az E7/G-ből E lesz."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Formátum"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Válaszd ki, mely dalnyelveket töltsd le offline használathoz. Váltsd
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Kedvencek: {fav_added} hozzáadva, {fav_skipped} kihagyva"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Beállítások és adatok"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Dalszöveg megjelenítése?"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Távolítsd el a dalszámokat a címből, és írd be őket az egyéb adatok közé."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Nyiss meg egy Set-et a dalai és összesítése megtekintéséhez, húzd
 msgid "Initializing..."
 msgstr "Inicializálás..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Formátumsúgó elrejtése"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Akkord színe a vetítésben"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Dal címe szerint A-Z"
 
@@ -1323,10 +1453,6 @@ msgstr "Üdvözöl a Worship Leader"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Nyisd meg a Megjelenítési beállítások fiókot a dal fölött a dalszöveg láthatóságának, egymás melletti módnak, dal- és akkord betűméreteknek, akkordok ki/be, akkord színének, akkordok egyszerűsítésének, akkordkereteknek, gitár ujjrendeknek, akkordjegyzéknek, H jelölésnek, szolmizációnak és az automatikus görgetés sebességének módosításához. A változások azonnal megjelennek a fiók mögötti elmosás nélkül, és az Alapértelmezett értékekre állítás visszaállítja őket."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "Az Új dal beküldése ugyanabban az ablakban nyitja meg a szerkesztőt a jelenlegi oldal felett, így nem veszíted el a keresést vagy a helyedet egy Set-ben. A Dal szerkesztése ugyanezt a szerkesztőt nyitja meg egy meglévő dalhoz. Mindkettő elfogadja az \"Akkordok\", \"Opensong\" és \"Elvanto\" formátumokat."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Hangoló folytatása"
 msgid "Delete Playlist?"
 msgstr "Törlöd a lejátszási listát?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Nem sikerült betölteni a meglévő nyelvek listáját. Válaszd az „Új nyelv...” lehetőséget, és írd be a nyelv nevét."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Importálj egy Worship Leader adatfájlt, vagy húzz ide egyet. A meglé
 msgid "Updating the database..."
 msgstr "Adatbázis frissítése..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Alternatív cím hozzáadása"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Kezdd a szakaszokat [V1] jelöléssel a versszakhoz, [C1] a refrénhez, [B1] az áthidaló részhez és [P1] az előrefrénhez. Tedd az akkordokat egy .-tal kezdődő sorba a dalszövegsor fölé, amely szóközzel kezdődik. Az aláhúzások (_) és a felesleges szóközök figyelmen kívül maradnak. Egy sort // közé téve kétszer ismétlődik; a /// háromszor ismétli, és több perjel többször."
@@ -1613,9 +1748,14 @@ msgstr "Betűméret"
 msgid "External window"
 msgstr "Külső ablak"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Kezdd a szakaszokat [Verse 1], [Chorus], [Bridge] vagy [Prechorus] jelöléssel; más címsorok versszakként kezelhetők. Az akkordok szögletes zárójelben, közvetlenül a szótag előtt mennek, pl. [G]Amazing grace. Az aláhúzások (_) és a felesleges szóközök figyelmen kívül maradnak. Egy sort // közé téve kétszer ismétlődik; a /// háromszor ismétli, és több perjel többször."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Adj meg egy érvényes e-mail-címet"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Akkordok szolmizációs nevekkel (dó ré mi)?"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Másolás, nyomtatás és megosztás"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Szerzői adatok"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Középen"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Válassz nyelvet"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Biztos törölni akarod ezt a Set-et?"
@@ -1766,6 +1914,15 @@ msgstr "Album kiválasztása"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Törlöd a Set-et?"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Fájlok"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} túl nagy (maximum 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Lejátszási listák és kedvencek importálása"
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "A dalszöveg túl rövidnek tűnik. Ellenőrizd, hogy a teljes dalt beillesztetted-e."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Vesper"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Lejátszó mód"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Eltávolítás"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "E-mail-címed"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Dalok listája"
 msgid "chosen Bible version"
 msgstr "választott Bibliafordítás"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
@@ -1897,6 +2055,10 @@ msgstr "Tartalmaz"
 msgid "Settings"
 msgstr "Beállítások"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Szerzői adat eltávolítása"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Nincs dalszöveg"
@@ -1925,6 +2087,10 @@ msgstr "A mikrofont már egy másik alkalmazás használja."
 msgid "Switch app mode"
 msgstr "App mód váltása"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "Adj hozzá szakaszcímeket, például [V1], [C1], [B1] vagy [P1]."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Dal oldal jobb oldali részletek panel"
@@ -1949,6 +2115,10 @@ msgstr "Nincs kijelölt dal"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Figyeli a mikrofont, és megjeleníti a hangot, a centeket és egy mozgó hangolási mérőműszert. Válassz kromatikus, gitár, basszusgitár, ukulele vagy hegedű hangolást, állítsd az A4 referencia hangmagasságot, és bármikor szüneteltetheted a mikrofont."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Hang-, MuseScore- és MusicXML-fájlok. Legfeljebb 20 fájl, egyenként 50 MB."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Részletek"
 msgid "Transpose by Semitones"
 msgstr "Transzponálás (félhangonként)"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Add meg a címet"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Súgó szakaszok"
@@ -1982,6 +2156,10 @@ msgstr "Dalszöveg betűmérete"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "sebesség:"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "A dal dalszöveget igényel, nem csak akkordszimbólumokat."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "Jelenleg a webes böngésző alapú alkalmazást használod. A jobb felh
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Minden megjelenítése: fejlett keresés, akkordok és kotta"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Videó linkek"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Feltöltés előtt kérlek javítsd ki a következőket"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatikus"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Videó link"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Lejátszó"
 msgid "Downloaded"
 msgstr "Letöltve"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Nyelv"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Lehetőség szerint személyenként egy szerzői adatot használj."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Forrás"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Akkordok"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Set-ek és lejátszási listák megosztása"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "Az OpenSong formátumban néhány sor nem szóközzel, akkordponttal, szakaszcímmel vagy jegyzetjelölővel kezdődik."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Valami hiba történt"
 msgid "Show chords in presentation"
 msgstr "Akkordok megjelenítése vetítéskor"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Add meg az e-mail-címedet"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "Fá"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "Adj hozzá szakaszcímeket, például [Verse 1] vagy [Chorus]."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Emlékeztess később"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Csillagok"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Én készítettem ezeket a fájlokat, vagy rendelkezem a feltöltésükhöz szükséges szerzői jogi engedéllyel"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "A dalok forrásainak és számainak megjelenítése"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Címlap megjelenítése"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "Az „Új dal beküldése” egy rövid űrlapot nyit az aktuális oldal fölött, így nem veszíted el a keresést vagy a helyedet a Set-ben. Add meg az e-mail-címedet, a címeket, a nyelvet (vagy egy új nyelvet), a dalszöveget és az akkordokat, a szerzői adatokat és az opcionális MP3-felvételeket. A „Dal szerkesztése” ugyanezt az űrlapot nyitja meg egy meglévő dalhoz. Mindkettő támogatja az „Akkordok”, „Opensong” és „Elvanto” formátumokat, példákkal az űrlapon és a Súgóban. Csak olyan MP3-fájlokat tölts fel, amelyeket te készítettél, vagy amelyek megosztásához engedélyed van."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kk-EN\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Sózder men akkordtardy osynda qoıyńyz nemese jazyńyz"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Bul tort buryshty jaqshalardaǵy akkordtary bar Elvanto formatyna uqsaıdy. Joǵarydaǵy format tańdaǵyshyn tekserińiz."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "Jınaqtar betinde jınaqtar quryńyz, ánderdi kez-kelgen Player án betinen nemese panelinen qosyńyz jáne barlyq tizimdi oınatyńyz nemese aralastyrýǵa jiberińiz. Jınaqtardyń atyn ózgertuge, óshiruge, retin ózgertuge jáne kóshirme retinde bólisuge bolady."
@@ -18,6 +26,10 @@ msgstr "Gımnal"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Kóru parametrlerin jabý"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "Ánda juptaspaǵan tort buryshty jaqsha bar."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Sózder, akkordtar jáne notalar"
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Format"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Án betindegi búıir tartmasy, artýnda tiri aldyn ala kórinisi bar jáne buldyratýsyz. Án jáne akkord áriptiń ólshemderin, akkord túsin, akkordtardy jeńildetýdi, akkord jaqtaýlaryn, qatar qatar aýdarmalardy, akkordtardyń barmaqpen basylýyn, barlyq akkordtar paraǵyn, H jazýyn, solfedjıony jáne avtomattı jıljıtw jıldamdyǵyn retteńiz nemese barlyǵyn ádepki mánlerge qaıtaryńyz."
@@ -119,9 +127,17 @@ msgstr "Derekqor jańartyldy"
 msgid "Star"
 msgstr "Juldyz"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "Pikir jiberý úshin internetke qosylǵan boluyńyz kerek."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Atyn ózgertý"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Faıldardy qosý úshin olardy osynda sürlep tastańyz"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Telefonda án betinde ońǵa nemese solǵa syrǵytyp, izdeý nátijeleri
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Ánder arasynda syrǵytý"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Jańa til..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Eń sońǵy qosylǵandar"
 msgid "So"
 msgstr "sol"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Ándi aýystyrý"
 msgid "Don't ask me again"
 msgstr "Basqa surumaý"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Faıldar qosý"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Oınatylıp jatqan án joq"
@@ -398,6 +423,10 @@ msgstr "Nemis jáne orys akkord belgileýi úshin B ornyna H qoldanyńyz nemese 
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Eshteńe tabylmady"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Tek ózińiz jasaǵan nemese bólisuge avtorlyq quqyq ruqsatyńyz bar faıldardy ǵana júktep salyńyz."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Án kirgizý formaty"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Birdeńe durys bolmady. Ótinish, qaıta synap kórińiz nemese másele joǵalmasa, qosymshany qaıta júkteńiz."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Format boıynsha kómek nusqaulyǵyn kórsetý"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "Qosymshanyń tili"
 msgid "Delete"
 msgstr "Óshirý"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "Siz 20 faılǵa deıin júktep sala alasyz."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "Ataýdaǵy jaqshalar nemese qıǵash syzyqtar ornyna basqa ataulardy qoldanyńyz."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Bul bólim belgileri nemese núkteli akkord joldary bar OpenSong formatyna uqsaıdy. Joǵarydaǵy format tańdaǵyshyn tekserińiz."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Sizdiń pikirıńiz"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Avtorlyq belgi qosý"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Barlyq {0} aýdarmany kórsetý"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Ánniń nómiri"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Beıne siltemesin qosý"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Bir ekran jáne eki ekran"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "búıir paneli"
 msgid "Display lyrics"
 msgstr "Sózderdi kórsetý"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Tildiń ataýyn kirgizińiz"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Jınaqtar men tańdaýlylardy eksporttaý"
@@ -648,6 +704,10 @@ msgstr "Indeks"
 msgid "Simplify chords"
 msgstr "Akkordtardy jeńildetý"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "http:// nemese https:// dep bastalatyn jaramdy beıne siltemesin kirgizińiz"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "Ándi ózińiz tańdaǵan jıldamdyqpen ekrandy tómendetip jıljıtady jáne ózińiz syrǵytsańyz toqtaydy. Ony tonaldyq pen kapo basqarýlarynyń janindaǵy «Avtomattı jıljıtw» túımesimen bastańyz nemese toqtatyńyz."
@@ -672,11 +732,15 @@ msgstr "qaıta skanerleý"
 msgid "H notation"
 msgstr "H belgileýi"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Sózder men akkordtar"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Basqa ataw"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Bas"
 msgid "Sort"
 msgstr "Suryptaý"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Avtorlyq belgi túri"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "Oń panelde ataýy, basqa ataulary, túpnusqa jáne qatysty aýdarmalar, derekkózdi án jınaǵy men nómiri, avtorlar, mýzyka jáne kıeli jazba eskertpeleri, jyly, tili, tegter, albomdar, baǵalar jáne jazbalar kórsetiledi. Kıeli jazba siltemeleri {link} ishinde ashylady; derekke, avtorǵa, tegge nemese albomǵa basqanda izdeý tizimi súziledi."
@@ -714,6 +782,10 @@ msgstr "Ár án tizimi jolynda tonaldyqty, taktilik ólshemdi jáne tempti kórs
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Jańa ándi jiberý"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Án sózderin kirgizińiz"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Aınǵysh belgiler"
 msgid "Show all chord fingerings at the top?"
 msgstr "Barlyq akkordtardyń barmaqpen basylýyn joǵaryda kórsetý me?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Tildi tańdańyz"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Án jınaǵyndaǵy mátin úshin qoldanylatyn til"
@@ -746,6 +822,10 @@ msgstr "Jınaqtar"
 msgid "Desktop header"
 msgstr "Ústel kompıýter taqshasy"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "Án jiberý úshin internetke qosylǵan boluyńyz kerek."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "Sózderdegi ár akkordtyń janyna gitara akkordynyń sxemasyn kórsetiń
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Jınaqtar: {added} qosyldy, {updated} jańartyldy, {skipped} ótkizilip jiberildi"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Basqa málimet (mındetti emes)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Ataýdyń bóligin, sóz frazasyn, avtordy nemese basqa án málimetteri
 msgid "Printing"
 msgstr "Basyp shyǵarý"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "OpenSong formatynda sóz joldary bos orynnan, al akkord joldary núkteden (.) bastalýy kerek."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Jergilikli qosymsha qoljetimdi"
@@ -841,10 +929,6 @@ msgstr "Oflaın rejimi internet baılanysynsyz jumys isteıdi jáne júktelgen t
 msgid "Most Viewed By Me"
 msgstr "Meniń jıi qaraıtyndarym"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Ánniń ataýy"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Jeke tús"
@@ -852,6 +936,10 @@ msgstr "Jeke tús"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Basyna qaıtarý"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Beıne siltemesin joyw"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Kórsetip jatyr"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Ándi izdeý jolynan, jınaqtan, án betinen nemese oınatqysh panelinen bastańyz. Turaqty panel tómende ornalasady jáne onda albom mýzykasy, ataýy, tańdaýly, jınaqqa qosý, bólisý, aralastyrý, aldyńǵy, oınatý/kidirtý, kelesi, ikilgen jerge ótý jáne bógeý bar. Onysha birdeńe oınap jatpasa, ol jasyrylyp turady."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Basqa atawdy joyw"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Köşirw"
@@ -916,6 +1008,10 @@ msgstr "Köşirw"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ánderdiń tonaldyqtarynyń indeksin qosý"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Qandai da bir másele bolsa, bizge tikeleı osy mekenjaıǵa elektrondyq xat jibere alasyz:"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "jáne"
 msgid "Words and Music"
 msgstr "Sózi men áni"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Ótinish, tómendegi ándi túzetińiz nemese ózińiz jazǵan ándi qosyp, «Júkteý» tetigin basyńyz. Eger sizde MP3 faıldar bolsa, olardy <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> poshtasyna jiberińiz."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Án betiniń taqshalary jáne {key_label} {and_label} {capo_label} basqarýlary"
@@ -1002,6 +1094,10 @@ msgstr "Ándi jınaqqa qosý"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Kóshirmeni bólisý"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Jańa tildiń ataýy"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Trek"
 msgid "Rename Playlist"
 msgstr "Jınaqtyń atyn ózgertý"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Qoldaý kórsetilmeıtin faıl túri: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "soqqı/min"
@@ -1084,9 +1185,17 @@ msgstr "Mobil tómengi panel"
 msgid "sheet music"
 msgstr "notalar"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Elektrondyq poşta mekenjaıyńyz"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Qurylǵyda ádepki rejim"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Akkordtardy sózder jolynyń ústindegi jolǵa, akkord ózgeretin sózdiń ústine turalap ornalastyryńyz. Bos joldar bólimderdi bóledi; qaıyrma jasaw úshin blokty eki bos orynǵa shegindirińiz. Syzyqsha (-) jáne astyńǵy syzyq (_) turalaw úshin bos oryndy toltyrady jáne esepke alynbaıdy. Joldyń eki jaǵyna // qoısańyz, ol eki ret qaıtalanady; /// úsh ret qaıtalaıdy, al qosymsha qıǵash syzyqtar qaıtalawdy kóbeytedi."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Dybysyn tómendetý"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Tanymaldyq, ataý, baǵa, qosýlǵan kúni, jańartylǵan kúni, án nómiri nemese jyly boıynsha suryptańyz. Til, tegter, án jınaqtary, tonaldyq, jazbalar, akkordtar, notalar, túpnusqalar nemese oflaın tańdaýlylary boıynsha aıryńyz; Player rejimine albom qosylady. Teg qaltashalary úsh kúıli bolady: qosý úshin belgileńiz, shyǵaryp tastaw úshin krest qoıyńyz, ekinsisin de qosý úshin bos qaldyryńyz, án sanarymen birge kórsetiledi. Til jáne teg tańdaǵyshtary izdeuge bolady. Izdeý órisiniń janindaǵy kórsetkish túımesi kez-kelgen keńeıtilgen súzgi tańdalǵanda túsinedi."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Basqa ataulardan án nómilerin alyp tastap, olardy basqa málimet bólimine jazyńyz."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Skripka"
 msgid "Translations"
 msgstr "Aýdarmalar"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Bul faıldardy ózińiz jasaǵanyńyzdy nemese olardy júktep salýǵa ruqsatyńyz bar ekenin rastańyz."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Suryptaý reti: Ádepki"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} sent"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Akkordtardy negizgi pishimine jeńildetińiz, mysaly E7/G E bolyp ózgeredi."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Format"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Oflaın rejimde qoldaný úshin qandai án tilderin júktep alýdy tańd
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Tańdaýlylar: {fav_added} qosyldy, {fav_skipped} ótkizilip jiberildi"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Baptaýlar jáne derekter"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Sózderdi kórsetý me?"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Ataýdan án nómilerin alyp tastap, olardy basqa málimet bólimine jazyńyz."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Jınaqty ashyp, onyń ánderi men jalpy sanyn kórińiz, retin ózgertý
 msgid "Initializing..."
 msgstr "Inıtsıalızatsııa"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Format boıynsha kómek nusqaulyǵyn jasyru"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Kórsetilimdegi akkordtardyń túsi"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Ataýy"
 
@@ -1323,10 +1453,6 @@ msgstr "Madaqtaý jetekshisi qosymshasyna qosh keldińiz!"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Sózder kóriniwin, qatar qatar rejimin, án jáne akkord áriptiń ólshemin, akkordtar qosý/óshirýin, akkord túsin, akkordtardy jeńildetýdi, akkord jaqtaýlaryn, gitara barmaqpen basylýyn, akkord paraǵyn, H belgileýin, solfedjıony jáne avtomattı jıljıtw jıldamdyǵyn ózgertý úshin án ústinde Kóru parametrleri tartmasyn ashyńyz. Ózgertister tartmanyń artýnda buldyratýssyz tikeleı aldyn ala kórsetiledi, al Ádepki mánlerge qaıtarý olardy qalpyna keltiredi."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "«Jańa ándi jiberý» redaktordy aǵymdaǵy bettiń ústinde dıalog penen ashady, sondyqtan izdeýińizdi nemese jınaqtaǵy ornyńyzdy joǵaltpaısyz. «Ánniń qateligin túzeý» bar án úshin sol redaktordy ashady. Ekewi de \"Akkordtar\", \"Opensong\" jáne \"Elvanto\" formatttaryn qabyldaıdy."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Kúıge keltirgishti jalǵastyrý"
 msgid "Delete Playlist?"
 msgstr "Jınaqty óshirip tastaý ma?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Bar tilder tizimin júkteý múmkin bolmady. «Jańa til...» tańdap, tildiń ataýyn jazyńyz."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Worship Leader derek faılyn importtańyz nemese sürlep tastańyz. Bar 
 msgid "Updating the database..."
 msgstr "Derekqor jańartyluda..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Basqa ataw qosý"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Bólimderdi [V1] shýmaq, [C1] qaıyrma, [B1] kópir jáne [P1] qaıyrma aldy úshin qoldanyńyz. Akkordtardy sóz jolynyń ústinde noqatpen (.) bastalatyn jolǵa qoıyńyz, al sóz joly bos orynmen bastalady. Asty sızyqtar (_) jáne artyqsha bos oryndar eskerilmeydi. Joldy // ishinde qamtyńyz — ol eki ret qaıtalanady; /// úsh ret qaıtalaıdy, al qosymsha qııq tilder kóbirek qaıtalaıdy."
@@ -1613,9 +1748,14 @@ msgstr "Shrıft ólshemi"
 msgid "External window"
 msgstr "Syrtqy tereze"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Bólimderdi [Verse 1], [Chorus], [Bridge] nemese [Prechorus] úshin bastanyz; basqa taqyryptar shýmaqtar retinde eseptiledi. Akkordtar buynnan aldyn tikeleı sharshy ishinde jazyldy, mysaly [G]Amazing grace. Asty sızyqtar (_) jáne artyqsha bos oryndar eskerilmeydi. Joldy // ishinde qamtyńyz — ol eki ret qaıtalanady; /// úsh ret qaıtalaıdy, al qosymsha qııq tilder kóbirek qaıtalaıdy."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Jaramdy elektrondyq poşta mekenjaıyn kirgizińiz"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Akkordtar solfedjıoda (do re mi) kórsetilsin be?"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Kóshirý, basyp shyǵarý jáne bólisý"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Avtorlyq belgiler"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Orta"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Tildi tańdańyz"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Siz jınaqty óshirip tastaǵyńyz keledi me?"
@@ -1766,6 +1914,15 @@ msgstr "Albomdy tańdaý"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Jınaqty óshirip tastaý ma?"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Faıldar"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} tym úlken (eń kópi 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Jınaqtar men tańdaýlylardy importtaý"
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "Án sózderi tym qysqa kórinedi. Búkil ándi qoıyp shyqqanyńyzdy tekserińiz."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Vesper"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Player rejimi"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Joyw"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "Sizdiń elektrondyq poştańyz"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Ánderdiń tizimi"
 msgid "chosen Bible version"
 msgstr "tańdaǵan Injil nusqasy"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
 
@@ -1897,6 +2055,10 @@ msgstr "Qosý"
 msgid "Settings"
 msgstr "Baptaýlar"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Avtorlyq belgini joyw"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Sózderi joq"
@@ -1925,6 +2087,10 @@ msgstr "Mikrofondy basqa qosymsha paıdalanyp tur."
 msgid "Switch app mode"
 msgstr "Qosymsha rejimin auystyryńyz"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "[V1], [C1], [B1] nemese [P1] sıaqty bólim taqyryptaryn qosyńyz."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Án betiniń oń jaq málimet paneli"
@@ -1949,6 +2115,10 @@ msgstr "Án tańdalmaǵan"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Mikrofondy tyńdaıdy jáne notany, sentterdi jáne qozǵalatyn kúıge keltirý ólshegin kórsetedi. Hromattıq, gitara, bas, ukulele nemese skripkany tańdańyz, A4 etalondyq dybys biiktigin retteńiz jáne mikrofondy kez-kelgen ýaqytta kidire alasyz."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Aýdıo, MuseScore jáne MusicXML faıldary. 20 faılǵa deıin, árqaisysy 50 MB."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Tolyq aqparat"
 msgid "Transpose by Semitones"
 msgstr "Jarty tonǵa ózgertý"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Ataýyn kirgizińiz"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Kómek bólimderi"
@@ -1982,6 +2156,10 @@ msgstr "Áriptiń ólshemi"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "jıldamdyq"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "Ánda tek akkord belgileri emes, sózder de boluy kerek."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "Siz qazir bul qosymshany braýzerde qoldanyp otyrsyz. Dúkennen qoljetim
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Barlyǵyn kórsetý: keńeıtilgen izdeý, akkordtar jáne notalar"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Beıne siltemeleri"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Júktep salý aldynan tómendegilerdi túzetińiz"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Hromatikalyq"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Beıne siltemesi"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Oınatqysh"
 msgid "Downloaded"
 msgstr "Júkteldi"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Til"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Múmkin bolǵan jerde bir adamǵa bir avtorlyq belgi qoldanyńyz."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Derekkóz"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Akkordtar"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Jınaqtardy bólisý"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "OpenSong formatyndaǵy keıbir joldar bos orynnan, akkord núktesinen, bólim taqyrybynan nemese nota belgisinen bastalmaıdy."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Birdeńe durys bolmady"
 msgid "Show chords in presentation"
 msgstr "Kórsetilimde akkordtardy kórsetý"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Elektrondyq poşta mekenjaıyńyzdy kirgizińiz"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "fa"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "[Verse 1] nemese [Chorus] sıaqty bólim taqyryptaryn qosyńyz."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Keıinirek eske salý"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Juldyzdar"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Men bul faıldardy ózim jasadym nemese olardy júktep salýǵa avtorlyq quqyq ruqsatym bar"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "Án derekkózderin jáne nómirlerin qosý"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Basty betti qosý"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "«Jańa ándi jiberý» aǵymdaǵy bettiń ústinde qysqa nysan ashady, sondyqtan izdeýińiz ben jınaqtaǵy ornyńyz saqtalady. Elektrondyq poştańyzdy, ataulardy, tildi (nemese jańa tildi), sózder men akkordtardy, avtorlyq belgilerdi jáne qalaýyńyzsha MP3 jazbalaryn kirgizińiz. «Ánniń qateligin túzeý» bar án úshin dál osy nysandy ashady. Ekeýi de «Akkordtar», «Opensong» jáne «Elvanto» formataryn qabyldaıdy; mysaldar nysanda jáne «Kómek» bóliminde keltirilgen. Tek ózińiz jasaǵan nemese bólisuge ruqsatyńyz bar MP3 faıldaryn júktep salyńyz."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

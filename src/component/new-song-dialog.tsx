@@ -34,5 +34,3 @@ export function SongEditDialog() {
         </Suspense>
     );
 }
-
-export const NewSongDialog = SongEditDialog;

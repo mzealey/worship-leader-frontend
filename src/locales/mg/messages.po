@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: mg\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "Dingano na soraty eto ny tononkira sy ny akora"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "Toa endrika Elvanto misy akora ao anatin'ny fononteny efajoro ity. Jereo ny mpifidy endrika etsy ambony."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "Mamorona lisitra hira avy amin'ny pejy Lisitra hira, ampio hira avy amin'ny pejin'ny hira rehetra na ny bara ao amin'ny Mpilalao, ary alefaso na afangaro amin'ny kisendrasendra ny lisitra manontolo. Azo ovana anarana, fafana, alahatra indray ary zaraina ho kopia ny lisitra hira."
@@ -18,6 +26,10 @@ msgstr "Hymnal"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "Akatona ny safidin'ny jerena"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "Misy fononteny efajoro tsy mifanandrify ao amin'ny hira."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "Tononkira, akora ary partitura"
 msgid "Ukulele"
 msgstr "Ukulele"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "Endrika:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "Vatasarihana eo anilany ao amin'ny pejin'ny hira miaraka amin'ny fitsirihana mivantana ao aoriany ary tsy misy fanjavona. Amboary ny haben'ny soratry ny hira sy ny akora, ny lokon'ny akora, ny fanatsorana ny akora, ny boatin'ny akora, ny fandikana mifanindran-dàlana, ny fomba filalaovana akora, ny takelaka akora rehetra, ny fanoratana H, ny solfège ary ny hafainganan'ny fihodinana ho azy, na avereno amin'ny mahazatra ny zava-drehetra."
@@ -119,9 +127,17 @@ msgstr "Nohavaozina ny angona"
 msgid "Star"
 msgstr "Kintana"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "Mila mifandray amin'ny internet ianao vao afaka mandefa ny hevitrao."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "Ovay anarana"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "Ario ny rakitra hanampiana azy"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "Tsindrio amin'ny rantsan-tànana miankavia na miankavanana ny pejin'ny h
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "Fisintonana eo anelanelan'ny hira"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "Fiteny vaovao..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "Vao nampiana"
 msgid "So"
 msgstr "So"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "Ovay ny hira"
 msgid "Don't ask me again"
 msgstr "Aza manontany ahy intsony"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "Ampio rakitra"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "Tsy misy hira milalao"
@@ -398,6 +423,10 @@ msgstr "Ampiasao ny H fa tsy B ho an'ny fanoratana akora alemana sy rosiana, na 
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "Tsy misy valiny hita"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "Ampidiro ihany ny rakitra izay noforoninao manokana na manana fahazoan-dalana amin'ny zon'ny mpamorona hozaraina."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "Endriky ny fampidirana hira"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "Nisy tsy nety. Andramo indray azafady, na avereno ny app raha mbola misy ny olana."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "Asehoy ny torolalana momba ny endrika"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "Fitenin'ny app"
 msgid "Delete"
 msgstr "Fafao"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "Afaka mandefa rakitra hatramin'ny 20 ianao."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "Ampiasao ny lohateny hafa fa tsy ny fononteny na ny slahes ao amin'ny lohateny."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "Toa endrika OpenSong misy marika fizarana na andalana akora misy teboka ity. Jereo ny mpifidy endrika etsy ambony."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "Ny hevitrao"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "Ampio fanondroana"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "Aseho ny fandikana {0} rehetra"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "Laharan'ny hira"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "Ampio rohy horonantsary"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "Efijery iray sy efijery roa"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "sisiny"
 msgid "Display lyrics"
 msgstr "Asehoy ny tononkira"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "Soraty ny anaran'ny fiteny"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "Avadika ho rakitra ny lisitra hira sy ny ankafizina"
@@ -648,6 +704,10 @@ msgstr "Lisitra"
 msgid "Simplify chords"
 msgstr "Hanatsotra ny akora"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "Soraty rohy horonantsary ara-dalàna manomboka amin'ny http:// na https://"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "Mitondra ny hira hidina eo amin'ny efijery amin'ny hafainganam-pandeha safidinao izy ary mijanona rehefa ianao no mikisoka. Atombohy na ajanony amin'ny bokotra \"Fihodinana ho azy\" eo anilan'ny fanaraha-maso tonony sy Capo izy."
@@ -672,11 +732,15 @@ msgstr "tadiavo indray ao ambanin'ny"
 msgid "H notation"
 msgstr "Fanoratana H"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "Tononkira sy akora"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "Lohateny hafa"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "Bass"
 msgid "Sort"
 msgstr "Mandahatra"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "Karazana fanondroana"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "Ny tontonana havanana dia mampiseho ny lohateny, lohateny hafa, ny fandikana voalohany sy mifandraika, ny boky fihirana loharano sy ny laharana, ny mpanoratra, ny tsokapototra mozika sy ny andininy ao amin'ny Baiboly, ny taona, ny fiteny, ny marika, ny rakitsary, ny naoty ary ny fandraketana. Ny rohin'ny andininy ao amin'ny Baiboly dia misokatra ao amin'ny {link}; ny tsindriana loharano, mpanoratra, marika na rakitsary dia manivana ny lisitr'ity fikarohana ity."
@@ -714,6 +782,10 @@ msgstr "Asehoy ny tonony, ny famaritana metatra ary ny tempo ao amin'ny andalam-
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "Alefaso ny hira vaovao"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "Soraty ny tononkira"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "Wildcards"
 msgid "Show all chord fingerings at the top?"
 msgstr "Aseho eo ambony ve ny akora rehetra?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "Safidio ny fiteny"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "Fiteny ampiasaina amin'ny soratra ao amin'ny boky fihirana"
@@ -746,6 +822,10 @@ msgstr "Lisitra hira"
 msgid "Desktop header"
 msgstr "Lohapejin'ny ordinatera"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "Mila mifandray amin'ny internet ianao vao afaka mandefa hira."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "Asehoy ny kisarisary akora amin'ny gitara eo anilan'ny akora tsirairay a
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "Lisitra hira: {added} nampiana, {updated} nohavaozina, {skipped} nodinganina"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "Fampahalalana hafa (tsy voatery)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "Soraty ny ampahany amin'ny lohateny, andian-teny amin'ny tononkira, mpan
 msgid "Printing"
 msgstr "Fanontana"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "Amin'ny endrika OpenSong, ny andalan-tononkira dia tsy maintsy manomboka amin'ny elanelana ary ny andalana akora amin'ny teboka (.)."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "Misy app native"
@@ -841,10 +929,6 @@ msgstr "Ny tsy amin'ny internet dia miasa tsy misy fifandraisana internet ary ha
 msgid "Most Viewed By Me"
 msgstr "Izay nojerako indrindra"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "Lohatenin'ny hira"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "Loko manokana"
@@ -852,6 +936,10 @@ msgstr "Loko manokana"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "Miverina amin'ny fiandohana"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "Esory ny rohy horonantsary"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "Fampisehoana"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "Atombohy ny hira avy amin'ny andalam-pikarohana, lisitra hira, pejin'ny hira na bara mpilalao. Ny bara maharitra dia mipetraka eo ambany ary misy sary rakitsary, lohateny, ankafizina, fampidirana amin'ny lisitra hira, fizarana, fifangaroana kisendrasendra, teo aloha, alefa/ajanony, manaraka, fikarohana ny fandrosoana ary fiandrasana. Mijanona miafina izy mandra-pisy milalao."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "Esory ny lohateny hafa"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "Adikao"
@@ -916,6 +1008,10 @@ msgstr "Adikao"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "Ampidiro ao ny lisitry ny tonon'ny hira"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "Raha manana olana ianao dia azonao atao ny mandefa mailaka mivantana aminay ao amin'ny"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "sy"
 msgid "Words and Music"
 msgstr "Teny sy mozika"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "Azafady ahitsio etsy ambany ny hira, na ampidiro ny hira nosoratanao ary tsindrio ny bokotra 'Alefa'. Raha manana MP3 ianao dia alefaso amin'ny mailaka <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "Ny takelaka ao amin'ny pejin'ny hira sy ny fanaraha-maso {key_label} {and_label} {capo_label}"
@@ -1002,6 +1094,10 @@ msgstr "Ampiana amin'ny andiany ny hira"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "Zarao kopia"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "Anaran'ny fiteny vaovao"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "Lalam-peo"
 msgid "Rename Playlist"
 msgstr "Ovay anarana ny lisitra hira"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "Karazana rakitra tsy tohana: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "tsip/seg"
@@ -1084,9 +1185,17 @@ msgstr "Bara ambany amin'ny finday"
 msgid "sheet music"
 msgstr "partitura"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Ny adiresy mailakao"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "Mahazatra araka ny fitaovana"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "Ataovy eo amin'ny andalana eo ambonin'ny tononkira ny akora, miparitaka eo ambonin'ny teny izay iovany. Ny andalana banga no mampisaraka ny fizarana; anoherana elanelana roa ny vondrona iray mba ho fihirana izy. Ny tsipika (-) sy ny tsipika ambany (_) dia mameno toerana ho fampifanaraka ary tsy raharahiana. Fonony amin'ny // ny andalana iray hahavaly azy indroa; ny /// dia mamerina azy intelo, ary ny bebe kokoa ny slahes dia mamerina bebe kokoa."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "Ampidino"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "Alahatra araka ny lazaina, lohateny, naoty, daty nampiana, daty nohavaozina, laharan'ny hira na taona. Ahena amin'ny fiteny, marika, boky fihirana, tonony, fandraketana, akora, partitura, voalohany na ankafizina tsy amin'ny internet; ny fomba Mpilalao dia manampy rakitsary. Ny boaty fanamarinana marika dia misy toetra telo: tsindrio hanampiana, hazo hamoahana, banga ho an'ny anie na tsia, ary aseho ny isan'ny hira. Azo karohina ny mpifidy fiteny sy marika. Ny bokotra zana-tsipìka eo anilan'ny boaty fikarohana dia lasa miloko rehefa misy sivan'ny mandroso voafidy."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "Esory ny laharan'ny hira amin'ny lohateny hafa ary apetraho ao amin'ny fampahalalana hafa."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "Violon"
 msgid "Translations"
 msgstr "Fandikana"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "Hamarinio fa ianao no namorona ireo rakitra ireo na manana fahazoan-dalana handefa azy ireo."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "Fandaharam-pahazoana: mahazatra"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} cents"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "Ahena amin'ny endriny fototra ny akora, ohatra ny E7/G lasa E."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "Endrika"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "Safidio ireo fitenin'ny hira ampidirina ho an'ny fampiasana tsy amin'ny 
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "Ankafizina: {fav_added} nampiana, {fav_skipped} nodinganina"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "Fandrindrana sy angona"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "Aseho ve ny tononkira?"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "Esory ny laharan'ny hira amin'ny lohateny ary apetraho ao amin'ny fampahalalana hafa."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "Sokafy ny andiany hahitana ny hirany sy ny fitambaran'izy ireo, tarito n
 msgid "Initializing..."
 msgstr "Manomboka..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "Afeno ny torolalana momba ny endrika"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "Lokon'ny akora amin'ny fampisehoana"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "Lohateny"
 
@@ -1323,10 +1453,6 @@ msgstr "Tongasoa eto amin'ny Mpitarika Fiderana"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "Sokafy ny vatasarihana Safidin'ny jerena eo ambonin'ny hira hanovana ny fisehon'ny tononkira, ny fomba mifanindran-dàlana, ny haben'ny soratry ny hira sy ny akora, ny akora mandeha na mitafa, ny lokon'ny akora, ny fanatsorana ny akora, ny boatin'ny akora, ny fomba filalaovana gitara, ny takelaka akora, ny fanoratana H, ny solfège ary ny hafainganan'ny fihodinana ho azy. Ny fiovana dia tsirihina avy hatrany tsy misy fanjavona ao ambadiky ny vatasarihana, ary ny Avereno amin'ny mahazatra dia mamerina azy ireo."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "Ny Alefaso ny hira vaovao dia manokatra ny mpamoaka ho fifampiresahana eo ambonin'ny pejy misy anao, ka tsy ho very ny fikarohana na ny toeranao ao amin'ny andiany. Ny Hanitsy ny hira dia manokatra io mpamoaka io ho an'ny hira efa misy. Samy manaiky ny endrika \"Akora\", \"OpenSong\" ary \"Elvanto\" izy ireo."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "Tohizo ny mpandrefy feo"
 msgid "Delete Playlist?"
 msgstr "Hamafana ny lisitra hira?"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "Tsy afaka nampiditra ny lisitry ny fiteny efa misy. Safidio ny \"Fiteny vaovao...\" ary soraty ny anaran'ny fiteny."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Ampidiro na tarito ary ario ny rakitra angona Worship Leader. Tehirizina
 msgid "Updating the database..."
 msgstr "Manavao ny angona..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "Ampio lohateny hafa"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Manomboha fizarana amin'ny [V1] ho andininy, [C1] ho fihirana, [B1] ho tetezana ary [P1] ho alohan'ny fihirana. Ataovy eo amin'ny andalana manomboka amin'ny . eo ambonin'ny andalan-tononkira, izay manomboka amin'ny elanelana, ny akora. Ny tsipika ambany (_) sy ny elanelana fanampiny dia tsy raharahiana. Fonony amin'ny // ny andalana iray hahavaly azy indroa; ny /// dia mamerina azy intelo, ary ny bebe kokoa ny slahes dia mamerina bebe kokoa."
@@ -1613,9 +1748,14 @@ msgstr "Haben'ny soratra"
 msgid "External window"
 msgstr "Varavarankely ivelany"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "Manomboha fizarana amin'ny [Verse 1], [Chorus], [Bridge] na [Prechorus]; ny lohateny hafa dia raharahaina ho andininy. Ny akora dia apetraka mivantana ao anatin'ny fononteny efajoro eo indrindra alohan'ny vaninteny, ohatra [G]Amazing grace. Ny tsipika ambany (_) sy ny elanelana fanampiny dia tsy raharahiana. Fonony amin'ny // ny andalana iray hahavaly azy indroa; ny /// dia mamerina azy intelo, ary ny bebe kokoa ny slahes dia mamerina bebe kokoa."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "Soraty adiresy mailaka ara-dalàna"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "Akora amin'ny Solfège (do re mi)?"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "Adikao, pirintio ary zarao"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "Fanondroana"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "Afovoany"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "Safidio ny fiteny"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "Tena te-hamafa ity andiany ity ve ianao?"
@@ -1766,6 +1914,15 @@ msgstr "Safidio ny rakitsary"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "Hamafana ny andiany?"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "Rakitra"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "Lehibe loatra ny {0} (50 MB ambony indrindra)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "Ampidiro ny lisitra hira sy ny ankafizina"
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "Toa fohy loatra ny tononkira. Jereo raha nampidirinao ny hira manontolo."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "Vesper"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "Fomba Mpilalao"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "Esorina"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "Adiresy mailakao"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "Lisitry ny hira"
 msgid "chosen Bible version"
 msgstr "dikan-tenin'ny Baiboly voafidy"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "OpenSong"
 
@@ -1897,6 +2055,10 @@ msgstr "Ampidiro ao"
 msgid "Settings"
 msgstr "Fandrindrana"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "Esory ny fanondroana"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "Tsy misy tononkira"
@@ -1925,6 +2087,10 @@ msgstr "Efa ampiasain'ny app hafa ny mikrô."
 msgid "Switch app mode"
 msgstr "Ovay ny fomba app"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "Ampio lohatenin'ny fizarana toy ny [V1], [C1], [B1] na [P1]."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "Tontonana antsipiriany havanana ao amin'ny pejin'ny hira"
@@ -1949,6 +2115,10 @@ msgstr "Tsy misy hira voafidy"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "Mihaino ny mikrô ary mampiseho ny naoty, ny cents ary ny refim-pifanarahana feo mihetsika. Safidio kromatika, gitara, bass, ukulele na violon, amboary ny feo fanondro A4, ary ajanony ny mikrô amin'ny fotoana rehetra tianao."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "Rakitra audio, MuseScore ary MusicXML. Hatramin'ny 20 rakitra, 50 MB ny tsirairay."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "Antsipiriany"
 msgid "Transpose by Semitones"
 msgstr "Ovay amin'ny semitone"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "Soraty ny lohateny"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "Fizarana fanampiana"
@@ -1982,6 +2156,10 @@ msgstr "Haben'ny soratry ny hira"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "hafainganam-pandeha ao amin'ny"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "Mila tononkira ny hira, fa tsy mariky ny akora fotsiny."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "Mampiasa ity app ity amin'ny navigateur web ianao amin'izao fotoana izao
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "Asehoy ny zava-drehetra: fikarohana mandroso, akora ary partitura"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "Rohin'ny horonantsary"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "Azafady ahitsio ireto zavatra manaraka ireto alohan'ny handefasana"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "Kromatika"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "Rohy horonantsary"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "Mpilalao"
 msgid "Downloaded"
 msgstr "Voampidina"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "Fiteny"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "Ampiasao fanondroana iray isaky ny olona raha azo atao."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "Loharano"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "Akora"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "Zarao ny andiany sy lisitra hira"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "Misy andalana amin'ny endrika OpenSong tsy manomboka amin'ny elanelana, teboka akora, lohatenin'ny fizarana na marikan'ny naoty."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "Nisy tsy nety"
 msgid "Show chords in presentation"
 msgstr "Aseho ny akora ao amin'ny fampisehoana"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Soraty ny adiresy mailakao"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "Fa"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "Ampio lohatenin'ny fizarana toy ny [Verse 1] na [Chorus]."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "Ampahatsiarovy aho avy eo"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "Kintana"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "Izaho no namorona ireo rakitra ireo na manana fahazoan-dalana amin'ny zon'ny mpamorona handefa azy ireo"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "Ampidiro ao ny loharanon'ny hira sy ny laharan'izy ireo"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "Ampidiro ao ny pejy voalohany"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "Ny \"Alefaso ny hira vaovao\" dia manokatra fisy fohy eo ambonin'ny pejy misy anao, mba tsy ho very ny fikarohanao na ny toeranao ao amin'ny andiany. Ampidiro ny mailakao, ny lohateny, ny fiteny (na fiteny vaovao), ny tononkira sy ny akora, ny fanondroana ary ny fandraketana MP3 tsy voatery. Ny \"Hanitsy ny hira\" dia manokatra io fisy io ihany ho an'ny hira efa misy. Samy manaiky ny endrika \"Akora\", \"OpenSong\" ary \"Elvanto\" izy roa, miaraka amin'ny ohatra ao amin'ny fisy sy ny Fanampiana. Ny MP3 noforoninao manokana na manana fahazoan-dalana hozaraina ihany no azo alefa."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

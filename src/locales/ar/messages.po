@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ar\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "الصق أو اكتب الكلمات والكوردات هنا"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "يبدو أن هذه صيغة Elvanto مع كوردات بين أقواس مربعة. تحقق من محدد الصيغة أعلاه."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "إنشاء قوائم تشغيل من صفحة قوائم التشغيل، وإضافة ترانيم من أي صفحة ترنيمة أو شريط في المشغل، وتشغيل القائمة كاملة أو خلطها عشوائياً. يمكن إعادة تسمية قوائم التشغيل وحذفها وإعادة ترتيبها ومشاركتها كنسخ."
@@ -18,6 +26,10 @@ msgstr "التراتيل"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "إغلاق خيارات العرض"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "يوجد قوس مربع غير متطابق في الترنيمة."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "الكلمات والكوردات والنوتات الموسيقية"
 msgid "Ukulele"
 msgstr "أوكوليلا"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "التنسيق:"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "درج جانبي في صفحة الترنيمة مع معاينة مباشرة خلفه وبدون ضبابية. اضبط أحجام خط الكلمات والكوردات، ولون الكوردات، وتبسيط الكوردات، ومربعات الكوردات، والترجمات جنباً إلى جنب، وأوضاع أصابع الكوردات، وصفحة جميع الكوردات، وتدوين H، والصولفيج، وسرعة التمرير التلقائي، أو أعد كل شيء إلى الإعدادات الافتراضية."
@@ -119,9 +127,17 @@ msgstr "تم تحديث قاعدة البيانات"
 msgid "Star"
 msgstr "نجمة"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "يجب أن تكون متصلاً بالإنترنت لإرسال الملاحظات."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "إعادة تسمية"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "أفلت الملفات لإضافتها"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "اسحب لليسار أو لليمين على صفحة ترنيمة ف�
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "التنقل بالسحب بين الترانيم"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "لغة جديدة..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "المضافة حديثاً"
 msgid "So"
 msgstr "صول"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "تبديل الترانيم"
 msgid "Don't ask me again"
 msgstr "لا تسألني مرة أخرى"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "إضافة ملفات"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "لا توجد ترنيمة قيد التشغيل"
@@ -398,6 +423,10 @@ msgstr "استخدم H بدلاً من B لتدوين الكوردات الأل�
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "لا توجد نتائج"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "ارفع فقط الملفات التي أنشأتها بنفسك أو لديك إذن حقوق النشر لمشاركتها."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "صيغة إدخال الترانيم"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى، أو إعادة تحميل التطبيق إذا استمرت المشكلة."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "إظهار دليل مساعدة الصيغة"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "لغة التطبيق"
 msgid "Delete"
 msgstr "حذف"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "يمكنك رفع حتى 20 ملفاً."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "استخدم عناوين بديلة بدلاً من الأقواس أو الشرطات المائلة في العنوان."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "يبدو أن هذه صيغة OpenSong مع علامات مقاطع أو أسطر كوردات بنقاط. تحقق من محدد الصيغة أعلاه."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "ملاحظاتك"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "إضافة إسناد"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "عرض جميع الترجمات ({0})"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "رقم الترنيمة"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "إضافة رابط الفيديو"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "شاشة واحدة وشاشتان"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "الشريط الجانبي"
 msgid "Display lyrics"
 msgstr "إظهار الكلمات"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "أدخل اسم اللغة"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "تصدير قوائم التشغيل والمفضلات"
@@ -648,6 +704,10 @@ msgstr "الفهرس"
 msgid "Simplify chords"
 msgstr "تبسيط الكوردات"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "أدخل رابط فيديو صالحاً يبدأ بـ http:// أو https://"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "يمرر الترنيمة نزولاً على الشاشة بالسرعة التي تختارها ويتوقف عند التمرير بنفسك. ابدأه أو أوقفه بزر \"التمرير التلقائي\" بجانب عناصر تحكم المقام والكابو."
@@ -672,11 +732,15 @@ msgstr "إعادة البحث ضمن"
 msgid "H notation"
 msgstr "تدوين H"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "الكلمات والكوردات"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "عنوان بديل"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "غيتار الباص"
 msgid "Sort"
 msgstr "فرز"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "نوع الإسناد"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "تعرض اللوحة اليمنى العنوان والعناوين البديلة والترجمات الأصلية والمرتبطة وكتاب الترانيم المصدر ورقمه والمؤلفين وملاحظات الموسيقى والكتاب المقدس والسنة واللغة والوسوم والألبومات والتقييمات والتسجيلات. تفتح مراجع الكتاب المقدس في {link}؛ ويؤدي النقر على مصدر أو مؤلف أو وسم أو ألبوم إلى تصفية قائمة البحث."
@@ -714,6 +782,10 @@ msgstr "إظهار المقام والميزان الزمني والإيقاع �
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "إرسال ترنيمة جديدة"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "أدخل كلمات الترنيمة"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "رموز البدل"
 msgid "Show all chord fingerings at the top?"
 msgstr "إظهار جميع مواضع أصابع الكوردات في الأعلى؟"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "اختر لغة"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "اللغة المستخدمة لنص كتاب الترانيم"
@@ -746,6 +822,10 @@ msgstr "قوائم التشغيل"
 msgid "Desktop header"
 msgstr "رأس سطح المكتب"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "يجب أن تكون متصلاً بالإنترنت لإرسال ترنيمة."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "إظهار مخطط كوردات الجيتار بجانب كل كورد
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "قوائم التشغيل: {added} مضافة، {updated} محدثة، {skipped} متجاوزة"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "معلومات أخرى (اختياري)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "اكتب جزءاً من العنوان أو عبارة من الكلم�
 msgid "Printing"
 msgstr "الطباعة"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "في صيغة OpenSong، يجب أن تبدأ أسطر الكلمات بمسافة وأسطر الكوردات بنقطة (.)."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "التطبيق الأصلي متاح"
@@ -841,10 +929,6 @@ msgstr "يعمل دون اتصال بدون أي اتصال بالإنترنت �
 msgid "Most Viewed By Me"
 msgstr "الأكثر مشاهدة من قبلي"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "عنوان الترنيمة"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "لون مخصص"
@@ -852,6 +936,10 @@ msgstr "لون مخصص"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "العودة إلى البداية"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "إزالة رابط الفيديو"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "العرض التقديمي"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "ابدأ ترنيمة من صف بحث أو قائمة تشغيل أو صفحة ترنيمة أو شريط المشغل. يجلس الشريط الدائم في الأسفل ويتضمن غلاف الألبوم والعنوان والمفضلة والإضافة إلى قائمة تشغيل والمشاركة والخلط العشوائي والسابق واللعب/الإيقاف والتالي والانتقال في التقدم والتخزين المؤقت. يبقى مخفياً حتى يتم تشغيل شيء."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "إزالة العنوان البديل"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "نسخ"
@@ -916,6 +1008,10 @@ msgstr "نسخ"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "تضمين فهرس مقامات الترانيم"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "إذا واجهت أي مشكلات، يمكنك مراسلتنا مباشرة على"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "و"
 msgid "Words and Music"
 msgstr "الكلمات والموسيقى"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "يرجى تصحيح الترنيمة أدناه، أو إضافة واحدة كتبتها بنفسك ثم انقر على زر 'رفع'. إذا كانت لديك ملفات MP3، يرجى إرسالها بالبريد الإلكتروني إلى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "علامات تبويب صفحة الترنيمة وعناصر تحكم {key_label} {and_label} {capo_label}"
@@ -1002,6 +1094,10 @@ msgstr "إضافة ترنيمة إلى المجموعة"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "مشاركة نسخة"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "اسم اللغة الجديدة"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "المسار"
 msgid "Rename Playlist"
 msgstr "إعادة تسمية قائمة التشغيل"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "نوع الملف غير مدعوم: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "نبضة/د"
@@ -1084,9 +1185,17 @@ msgstr "الشريط السفلي على الهاتف"
 msgid "sheet music"
 msgstr "النوتات الموسيقية"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "بريدك الإلكتروني"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "الوضع الافتراضي على الجهاز"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "ضع الكوردات على السطر فوق الكلمات، موزعة فوق الكلمة التي تتغير عندها. تفصل الأسطر الفارغة بين الأقسام؛ أزح كتلة بمسافتين لتصبح لازمة. تُستخدم الشرطات (-) والشرطات السفلية (_) لملء المساحة للمحاذاة ويتم تجاهلها. غلّف سطراً بـ // لتكراره مرتين؛ /// يكرره ثلاث مرات، والمزيد من الشرطات المائلة يكرر أكثر."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "اخفض النغمة"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "رتب حسب الشعبية أو العنوان أو التقييم أو تاريخ الإضافة أو تاريخ التحديث أو رقم الترنيمة أو السنة. ضيّق النطاق حسب اللغة أو الوسوم أو كتب الترانيم أو المقام أو التسجيلات أو الكوردات أو النوتات الموسيقية أو الأصلية أو المفضلات دون اتصال؛ يضيف وضع المشغل الألبوم. خانات وسوم الاختيار ثلاثية: علّم للتضمين، واشطب للاستبعاد، واترك فارغاً لأي منهما، مع عرض أعداد الترانيم. قوائم اختيار اللغة والوسوم قابلة للبحث. يتحول زر السهم بجانب مربع البحث إلى ملون عند اختيار أي عامل تصفية متقدم."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "أزل أرقام الترانيم من العناوين البديلة وضعها في معلومات أخرى."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "كمان"
 msgid "Translations"
 msgstr "الترجمات"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "أكّد أنك أنشأت هذه الملفات أو لديك إذن لرفعها."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "ترتيب الفرز: افتراضي"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} سنت"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "بسّط الكوردات إلى شكلها الأساسي، مثلاً E7/G يصبح E."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "الصيغة"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "اختر لغات الترانيم التي تريد تنزيلها لل
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "المفضلات: {fav_added} مضافة، {fav_skipped} متجاوزة"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "الإعدادات والبيانات"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "إظهار الكلمات؟"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "أزل أرقام الترانيم من العنوان وضعها في معلومات أخرى."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "افتح مجموعة لعرض ترانيمها وإجماليها، و�
 msgid "Initializing..."
 msgstr "جارٍ التهيئة..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "إخفاء دليل مساعدة الصيغة"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "لون كوردات العرض"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "العنوان"
 
@@ -1323,10 +1453,6 @@ msgstr "مرحباً بك في Worship Leader"
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "افتح درج خيارات العرض فوق الترنيمة لتغيير ظهور الكلمات ووضع جنباً إلى جنب وأحجام خط الترنيمة والكوردات وتشغيل/إيقاف الكوردات ولون الكوردات وتبسيط الكوردات ومربعات الكوردات وأوضاع أصابع الجيتار وصفحة الكوردات وتدوين H والصولفيج وسرعة التمرير التلقائي. تُعاين التغييرات فوراً بدون ضبابية خلف الدرج، وتعيد إعادة التعيين إلى الإعدادات الافتراضية استعادتها."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "يفتح إرسال ترنيمة جديدة المحرر كنافذة حوارية فوق الصفحة التي أنت فيها، حتى لا تفقد بحثك أو موضعك في المجموعة. يفتح صحح الترنيمة المحرر نفسه لترنيمة موجودة. يقبل كلاهما تنسيقات \"كوردات\" و\"Opensong\" و\"Elvanto\"."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "استئناف الموالف"
 msgid "Delete Playlist?"
 msgstr "حذف قائمة التشغيل؟"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "تعذر تحميل قائمة اللغات الموجودة. اختر \"لغة جديدة...\" واكتب اسم اللغة."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "استيراد ملف بيانات Worship Leader أو سحبه وإفل
 msgid "Updating the database..."
 msgstr "جارٍ تحديث قاعدة البيانات..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "إضافة عنوان بديل"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "ابدأ الأقسام بـ [V1] للمقطع و[C1] للازمة و[B1] للجسر و[P1] لما قبل اللازمة. ضع الكوردات على سطر يبدأ بـ . فوق سطر الكلمات الذي يبدأ بمسافة. يتم تجاهل الشرطات السفلية (_) والمسافات الإضافية. غلّف سطراً بـ // لتكراره مرتين؛ /// يكرره ثلاث مرات، والمزيد من الشرطات المائلة يكرر أكثر."
@@ -1613,9 +1748,14 @@ msgstr "حجم الخط"
 msgid "External window"
 msgstr "نافذة خارجية"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "ابدأ الأقسام بـ [Verse 1] أو [Chorus] أو [Bridge] أو [Prechorus]؛ تُعامل العناوين الأخرى كمقاطع. توضع الكوردات داخل الكلمات بين قوسين مربعين مباشرة قبل المقطع، مثل [G]Amazing grace. يتم تجاهل الشرطات السفلية (_) والمسافات الإضافية. غلّف سطراً بـ // لتكراره مرتين؛ /// يكرره ثلاث مرات، والمزيد من الشرطات المائلة يكرر أكثر."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "أدخل عنوان بريد إلكتروني صالح"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "كوردات صولفيج (دو ري مي)؟"
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "نسخ وطباعة ومشاركة"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "الإسنادات"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "الوسط"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "اختر لغة"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "هل تريد حقاً حذف هذه المجموعة؟"
@@ -1766,6 +1914,15 @@ msgstr "اختر الألبوم"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "حذف المجموعة؟"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "الملفات"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} كبير جداً (بحد أقصى 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "استيراد قوائم التشغيل والمفضلات"
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "تبدو كلمات الترنيمة قصيرة جداً. تحقق من أنك لصقت الترنيمة كاملة."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "صلاة المساء"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "وضع المشغل"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "إزالة"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "بريدك الإلكتروني"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "قائمة الترانيم"
 msgid "chosen Bible version"
 msgstr "نسخة الكتاب المقدس المختارة"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
@@ -1897,6 +2055,10 @@ msgstr "تضمين"
 msgid "Settings"
 msgstr "الإعدادات"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "إزالة الإسناد"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "لا كلمات"
@@ -1925,6 +2087,10 @@ msgstr "الميكروفون قيد الاستخدام من قبل تطبيق آ
 msgid "Switch app mode"
 msgstr "تبديل وضع التطبيق"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "أضف عناوين مقاطع مثل [V1] أو [C1] أو [B1] أو [P1]."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "لوحة التفاصيل اليمنى لصفحة الترنيمة"
@@ -1949,6 +2115,10 @@ msgstr "لم يتم اختيار ترنيمة"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "يستمع إلى الميكروفون ويعرض النغمة والسنتات ومقياس ضبط متحرك. اختر كروماتي أو جيتار أو باص أو أوكوليلا أو كمان، واضبط نغمة مرجع A4، وأوقف الميكروفون مؤقتاً متى شئت."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "ملفات الصوت وMuseScore وMusicXML. حتى 20 ملفاً، 50 MB لكل ملف."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "التفاصيل"
 msgid "Transpose by Semitones"
 msgstr "نقل النغمة بأنصاف الدرجات"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "أدخل العنوان"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "أقسام المساعدة"
@@ -1982,6 +2156,10 @@ msgstr "حجم خط الترنيمة"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "السرعة في"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "تحتاج الترنيمة إلى كلمات، وليس فقط رموز كوردات."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "أنت تستخدم هذا التطبيق حالياً في متصفح �
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "اعرض كل شيء: بحث متقدم، الكوردات والنوتات الموسيقية"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "روابط الفيديو"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "يرجى إصلاح ما يلي قبل الرفع"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "كروماتيكي"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "رابط الفيديو"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "المشغل"
 msgid "Downloaded"
 msgstr "تم التنزيل"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "لغة"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "استخدم إسناداً واحداً لكل شخص حيثما أمكن."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "مصدر"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "كوردات"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "مشاركة المجموعات وقوائم التشغيل"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "بعض الأسطر في صيغة OpenSong لا تبدأ بمسافة أو نقطة كورد أو عنوان مقطع أو علامة ملاحظة."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "حدث خطأ ما"
 msgid "Show chords in presentation"
 msgstr "إظهار الكوردات في العرض"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "أدخل بريدك الإلكتروني"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "فا"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "أضف عناوين مقاطع مثل [Verse 1] أو [Chorus]."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "ذكّرني لاحقاً"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "نجوم"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "أنشأت هذه الملفات أو لدي إذن حقوق النشر لرفعها"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "تضمين مصادر الترانيم وأرقامها"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "تضمين الصفحة الأمامية"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "يفتح \"إرسال ترنيمة جديدة\" نموذجاً قصيراً فوق الصفحة التي أنت فيها، حتى لا تفقد بحثك أو موضعك في مجموعة. أدخل بريدك الإلكتروني والعناوين واللغة (أو لغة جديدة) والكلمات والكوردات والإسنادات وتسجيلات MP3 الاختيارية. يفتح \"صحح الترنيمة\" النموذج نفسه لترنيمة موجودة. يقبل كلاهما صيغ \"كوردات\" و\"OpenSong\" و\"Elvanto\"، مع أمثلة في النموذج والمساعدة. ارفع فقط ملفات MP3 التي أنشأتها أو لديك إذن لمشاركتها."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"

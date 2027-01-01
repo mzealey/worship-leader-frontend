@@ -7,6 +7,14 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: kk-CN\n"
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Paste or type the lyrics and chords here"
+msgstr "سوزدەر مەن اككوردتاردى وسىندا قويىڭىز نەمەسە جازىڭىز"
+
+#: src/song-submission-validation.ts
+msgid "This looks like Elvanto format with chords in square brackets. Check the format selector above."
+msgstr "بۇل تورت بۇرىشتى جاқشالارداعى اككوردتارى بار Elvanto پىشىمىنە ۇقسايدى. جوعارىداعى پىشىم تاڭداۋىشىن تەكسەرىڭىز."
+
 #: src/page/about.tsx
 msgid "Create playlists from the Playlists page, add songs from any Player song page or bar, and play or shuffle the whole list. Playlists can be renamed, deleted, reordered and shared as copies."
 msgstr "جيناقتار بەتىنەن جيناق قۇرىپ، ويناتقىش رەجىمىندەگى كەز كەلگەن ٴان بەتىنەن نەمەسە ويناتۋ جولاعىنان اندەر قوسىپ، بۇكىل تىزىمدى ويناتىڭىز نەمەسە ارالاستىرىڭىز. جيناقتاردىڭ اتاۋىن وزگەرتۋگە، ٴوشىرۋگە، رەتىن اۋىستىرۋعا جانە كوشىرمە رەتىندە ٴبولىسۋگە بولادى."
@@ -18,6 +26,10 @@ msgstr "ٴان كىتابى"
 #: src/component/song-view-options.tsx
 msgid "Close view options"
 msgstr "كورۋ پارامەترلەرىن جابۋ"
+
+#: src/song-submission-validation.ts
+msgid "There is an unmatched square bracket in the song."
+msgstr "ٴاندا جۇپتاسباعان تورت بۇرىشتى جاқشا بار."
 
 #: src/component/presenter-view.tsx
 msgid "Next section"
@@ -75,10 +87,6 @@ msgstr "سوزدەر، اككوردتار جانە نوتالار"
 msgid "Ukulele"
 msgstr "ۋكۋلەلە"
 
-#: src/page/edit.tsx
-msgid "Format: "
-msgstr "ٴپىشىم"
-
 #: src/page/about.tsx
 msgid "A side drawer on the song page with a live preview behind it and no blur. Adjust song and chord font sizes, chord colour, simplify chords, chord boxes, side-by-side translations, chord fingerings, the all-chord sheet, H notation, solfège and auto-scroll speed, or reset everything to defaults."
 msgstr "ٴان بەتىندەگى بۇيىر تاقشا؛ ونىڭ ارتىندا بۇلدىرلەۋسىز تىكەلەي الدىن الا كورۋ بار. ٴان مەن اككورد ٴارپىنىڭ ولشەمىن، اككورد تۇسىن، اككوردتاردى جەڭىلدەتۋدى، اككورد جاقتاۋلارىن، قاتار ورنالاسقان اۋدارمالاردى، اككوردتاردى بارماقپەن باسۋدى، بارلىق اككوردتار كەستەسىن، H جازۋىن، سولفەجونى جانە اۆتوماتتى جىلجىتۋ جىلدىعىن رەتتەپ، نەمەسە بارلىعىن ادەپكى ماندەرگە قايتارىڭىز."
@@ -119,9 +127,17 @@ msgstr "دەرەكقور جاڭارتىلدى"
 msgid "Star"
 msgstr "جۇلدىز"
 
+#: src/component/app-feedback.tsx
+msgid "You need to be online to send feedback."
+msgstr "پىكىر جىبەرۋ ٴۇشىن ينترنەتكە قوسىلعان بولۋىڭىز كەرەك."
+
 #: src/page/dialog-set-rename.tsx
 msgid "Rename"
 msgstr "اتاۋىن وزگەرتۋ"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Drop files to add them"
+msgstr "فايلداردى قوسۋ ٴۇشىن ولاردى وسىندا سۇيرەپ تاستاڭىز"
 
 #: src/page/player-songinfo.tsx
 msgid "Favourite recording"
@@ -134,6 +150,10 @@ msgstr "تەلەفوندا ٴان بەتىندە سولعا نەمەسە وڭع�
 #: src/page/about.tsx
 msgid "Swipe between songs"
 msgstr "اندەر اراسىندا سىرعىتۋ"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language..."
+msgstr "جاڭا ٴتىل..."
 
 #: src/page/about.tsx
 msgid "A second app mode for playing songs rather than leading with chords. It only lists songs with good or professional quality MP3 recordings, adds a persistent player bar with queue, shuffle, seeking and buffering, and lets you mark a favourite recording for each song."
@@ -269,6 +289,7 @@ msgstr "قوسىلعان كۇنىنە بايلانىستى سۇرىپتاۋ"
 msgid "So"
 msgstr "سول"
 
+#: src/component/song-submission/attributions-section.tsx
 #: src/page/add-to-set.tsx
 #: src/page/dialog-set-create.tsx
 #: src/page/dialog-set-rename.tsx
@@ -380,6 +401,10 @@ msgstr "اندەردى اۋىستىرۋ"
 msgid "Don't ask me again"
 msgstr "باسقا سۇراماۋ"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Add files"
+msgstr "فايلدار قوسۋ"
+
 #: src/component/player-bar.tsx
 msgid "No song playing"
 msgstr "ٴان ويناتىلىپ جاتقان جوق"
@@ -398,6 +423,10 @@ msgstr "نەمىس جانە ورىس اككورد جازۋى ٴۇشىن B ورن
 #: src/page/tag_select.tsx
 msgid "No results found"
 msgstr "ەشتەنە تابىلمادى"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Only upload files that you created yourself or have copyright permission to share."
+msgstr "تەك وزىڭىز جاساعان نەمەسە ٴبولىسۋگە اۆتورلىق قۇقىق رۇقساتىڭىز بار فايلداردى عانا جۇكتەپ سالىڭىز."
 
 #: src/page/dialog-set-import-export.tsx
 msgid "Sets: {added} added, {updated} updated, {skipped} skipped"
@@ -427,6 +456,10 @@ msgstr "ٴان ەنگىزۋ ٴپىشىمى"
 #: src/component/score.tsx
 msgid "Something went wrong. Please try again, or reload the app if the problem persists."
 msgstr "ٴبىر نەرسە قاتە بولدى. ٴوتىنىش، قايتا سىناپ كورىڭىز، نەمەسە ماسەلە ساقتالسا قوسىمشانى جاڭادان جۇكتەڭىز."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Show format help guide"
+msgstr "ٴپىشىم بويىنشا كومەك نۇسقاۋلىعىن كورسەتۋ"
 
 #: src/i18n/messages.ts
 msgid "Ti"
@@ -506,9 +539,25 @@ msgstr "قوسىمشانىڭ ٴتىلى"
 msgid "Delete"
 msgstr "ٴوشىرۋ"
 
+#: src/song-submission.ts
+msgid "You can upload up to 20 files."
+msgstr "سىز 20 فايلعا دەيىن جۇكتەپ سالا الاسىز."
+
+#: src/song-submission-validation.ts
+msgid "Use alternative titles instead of brackets or slashes in the title."
+msgstr "اتاۋداعى جاқشالار نەمەسە قيعاش سىزىقتار ورنىنا باسقا اتاۋلاردى قولدانىڭىز."
+
+#: src/song-submission-validation.ts
+msgid "This looks like OpenSong format with section markers or dot chord lines. Check the format selector above."
+msgstr "بۇل بولىم بەلگىلەرى نەمەسە نۇكتەلى اككورد جولدارى بار OpenSong پىشىمىنە ۇقسايدى. جوعارىداعى پىشىم تاڭداۋىشىن تەكسەرىڭىز."
+
 #: src/component/app-feedback.tsx
 msgid "Your feedback"
 msgstr "سىزدىڭ پىكىرىڭىز"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Add attribution"
+msgstr "اۆتورلىق بەلگى قوسۋ"
 
 #: src/page/about.tsx
 msgid "In-app YouTube mini player"
@@ -522,6 +571,10 @@ msgstr "بارلىق {0} اۋدارمانى كورسەتۋ"
 #: src/component/search-filters.tsx
 msgid "Song Number"
 msgstr "ٴان نومىرى"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Add video link"
+msgstr "بەينە سىلتەمەسىن قوسۋ"
 
 #: src/component/songinfo-other.tsx
 msgid "Printed from https://worshipleaderapp.com"
@@ -545,7 +598,6 @@ msgstr "بىر ەكران جانە ەكى ەكران"
 #: src/page/dialog-set-delete.tsx
 #: src/page/dialog-set-rename.tsx
 #: src/page/dialog-set-share.tsx
-#: src/page/edit.tsx
 #: src/page/language_select.tsx
 #: src/page/sharer.tsx
 msgid "Cancel"
@@ -613,6 +665,10 @@ msgstr "بۇيىر تاقشا"
 msgid "Display lyrics"
 msgstr "سوزدەردى كورسەتۋ"
 
+#: src/song-submission-validation.ts
+msgid "Enter the language name"
+msgstr "ٴتىلدىڭ اتاۋىن جازىڭىز"
+
 #: src/page/dialog-set-import-export.tsx
 msgid "Export Playlists and Favourites"
 msgstr "جيناقتار مەن تاڭداۋلىلاردى شىعارۋ"
@@ -648,6 +704,10 @@ msgstr "كورسەتكىش"
 msgid "Simplify chords"
 msgstr "اككورتتاردى جەڭىلدەتۋ"
 
+#: src/song-submission-validation.ts
+msgid "Enter a valid video link starting with http:// or https://"
+msgstr "http:// نەمەسە https:// دەپ باستالاتىن جارامدى بەينە سىلتەمەسىن جازىڭىز"
+
 #: src/page/about.tsx
 msgid "Runs the song down the screen at a speed you choose and stops when you scroll yourself. Start or stop it with the \"Auto-scroll\" button beside the key and capo controls."
 msgstr "ٴاننى وزىڭىز تاڭداعان جىلدىقپەن ەكرانمەن تومەن جىلجىتادى جانە وزىڭىز سىرعىتساڭىز توقتايدى. ونى ۇندەستىلىك پەن كاپو باسقارۋلارىنىڭ جانيندا ورنالاسقان «اۆتوماتتى جىلجىتۋ» باتىرماسىمەن باستاڭىز نەمەسە توقتاتىڭىز."
@@ -672,11 +732,15 @@ msgstr "قايتا ىزدەۋ"
 msgid "H notation"
 msgstr "H جازۋى"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/component/songinfo-other.tsx
 #: src/page/copy.tsx
-#: src/page/edit.tsx
 msgid "Lyrics and Chords"
 msgstr "سوزدەر مەن اككوردتار"
+
+#: src/component/song-submission/title-section.tsx
+msgid "Alternative title"
+msgstr "باسقا اتاۋ"
 
 #: src/page/about.tsx
 msgid "permission message"
@@ -700,6 +764,10 @@ msgstr "باس"
 msgid "Sort"
 msgstr "سۇرىپتاۋ"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attribution type"
+msgstr "اۆتورلىق بەلگى ٴتۇرى"
+
 #: src/page/about.tsx
 msgid "The right panel shows title, alternative titles, original and related translations, source songbook and number, authors, music and scripture notes, year, language, tags, albums, ratings and recordings. Scripture references open in the {link}; tapping a source, author, tag or album filters the search list."
 msgstr "وڭ پانەل اتاۋىن، باسقا اتاۋلارىن، تۇپنۇسقا جانە قاتىستى اۋدارمالاردى، دەرەككوز ٴان كىتابى مەن نومىرىن، اۆتورلاردى، مۋزىكا جانە قاسيەتتى جازبا ەسكەرتپەلەرىن، جىلىن، تىلىن، تەگتەردى، البومداردى، دەرەجەلەردى جانە جازبالاردى كورسەتەدى. قاسيەتتى جازبا سىلتەمەلەرى {link} ىشىندە اشىلادى؛ دەرەككوزگە، اۆتورعا، تەگكە نەمەسە البومعا باسساڭىز ىزدەۋ تىزىمى سۇزگىلەنەدى."
@@ -714,6 +782,10 @@ msgstr "ٴان تىزىمىنىڭ ٴاربىر جولىندا ۇندەستىلى
 #: src/page/songinfo.tsx
 msgid "Submit New Song"
 msgstr "جاڭا ٴاندى ۇسىنۋ"
+
+#: src/song-submission-validation.ts
+msgid "Enter the song lyrics"
+msgstr "ٴان سوزدەرىن جازىڭىز"
 
 #: src/page/settings.tsx
 msgid "Theme"
@@ -732,6 +804,10 @@ msgstr "ارنايى بەلگىلەر"
 msgid "Show all chord fingerings at the top?"
 msgstr "بارلىق اككوردتاردىڭ بارماقپەن باسۋىن جوعارىدا كورسەتۋ بە؟"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Select a language"
+msgstr "ٴتىلدى تاڭداڭىز"
+
 #: src/page/page-print-songbook.tsx
 msgid "Language to use for text in the songbook"
 msgstr "ٴان كىتابىنداعى ٴماتىن ٴۇشىن قولدانىلاتىن تىل"
@@ -746,6 +822,10 @@ msgstr "جيناقتار"
 msgid "Desktop header"
 msgstr "دەسكتوپ باس جاعى"
 
+#: src/page/edit.tsx
+msgid "You need to be online to submit a song."
+msgstr "ٴان جىبەرۋ ٴۇشىن ينترنەتكە قوسىلعان بولۋىڭىز كەرەك."
+
 #: src/page/about.tsx
 #: src/page/songinfo.tsx
 msgid "View Options"
@@ -758,6 +838,10 @@ msgstr "سوزدەردەگى ٴاربىر اككوردتىڭ جانيندا گي
 #: src/page/dialog-set-import-export.tsx
 msgid "Playlists: {added} added, {updated} updated, {skipped} skipped"
 msgstr "جيناقتار: {added} قوسىلدى، {updated} جاڭارتىلدى، {skipped} اتتالىپ كەتتى"
+
+#: src/component/song-submission/other-info-section.tsx
+msgid "Other information (optional)"
+msgstr "باسقا مالىمەت (مىندەتتى ەمەس)"
 
 #: src/page/about.tsx
 msgid "Manage sets and playlists"
@@ -809,6 +893,10 @@ msgstr "اتاۋدىڭ ٴبىر بولىگىن، سوز تىركەسىن، اۆ�
 msgid "Printing"
 msgstr "باسۋ"
 
+#: src/song-submission-validation.ts
+msgid "In OpenSong format, lyric lines must start with a space and chord lines with a dot (.)."
+msgstr "OpenSong پىشىمىندە سوز جولدارى بوس ورىنان، ال اككورد جولدارى نۇكتەدەن (.) باستالۋى كەرەك."
+
 #: src/page/native-prompter.tsx
 msgid "Native App Available"
 msgstr "جەرگىلىكتى قوسىمشا بار"
@@ -841,10 +929,6 @@ msgstr "عوفلاين ينترنەت قوسىلىسىسىز دا جۇمىس ى�
 msgid "Most Viewed By Me"
 msgstr "وزىم كوپ قاراعاندار"
 
-#: src/page/edit.tsx
-msgid "Song Title"
-msgstr "ٴاننىڭ اتاۋى"
-
 #: src/component/chord-color-picker.tsx
 msgid "Custom colour"
 msgstr "جەكە تۇس"
@@ -852,6 +936,10 @@ msgstr "جەكە تۇس"
 #: src/component/score.tsx
 msgid "Back to beginning"
 msgstr "باسىنا قايتۋ"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Remove video link"
+msgstr "بەينە سىلتەمەسىن جويۋ"
 
 #: src/component/songinfo-other.tsx
 #: src/i18n/messages.ts
@@ -909,6 +997,10 @@ msgstr "كورسەتۋ"
 msgid "Start a song from a search row, a playlist, a song page or the player bar. The persistent bar sits at the bottom and includes album art, title, favourite, add to playlist, share, shuffle, previous, play/pause, next, progress seeking and buffering. It stays hidden until something is playing."
 msgstr "ٴاندى ىزدەۋ جولىنان، جيناقتان، ٴان بەتىنەن نەمەسە ويناتۋ جولاعىنان باستاڭىز. تۇراقتى جولاق تومەندە ورنالاسىپ، البوم مۇقاباسىن، اتاۋدى، تاڭداۋلىنى، جيناققا قوسۋدى، ٴبولىسۋدى، ارالاستىرۋدى، الدىڭعىنى، ويناتۋ/كىدىرتۋدى، كەلەسىنى، ىلگەرى جىلجىتۋدى جانە بۋفەرلەۋدى قامتيدى. ول بىرەۋ ويناتىلعانشا جاسىرىنىپ تۇرادى."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Remove alternative title"
+msgstr "باسقا اتاۋدى جويۋ"
+
 #: src/component/copy-button.tsx
 msgid "Copy"
 msgstr "كوشىرۋ"
@@ -916,6 +1008,10 @@ msgstr "كوشىرۋ"
 #: src/page/page-print-songbook.tsx
 msgid "Include Index of Song Keys"
 msgstr "ٴان ۇندەستىلىكتەرىنىڭ كورسەتكىشىن قوسۋ"
+
+#: src/component/song-submission/error-contact.tsx
+msgid "If you have any problems, you can email us directly at"
+msgstr "قانداي دا ٴبىر ماسەلە بولسا، بىزگە تىكەلەي وسى مەكەنجايعا ەلەكتروندىق حات جىبەرە الاسىز:"
 
 #: src/component/presentation-options.tsx
 msgid "Image"
@@ -975,10 +1071,6 @@ msgstr "جانە"
 msgid "Words and Music"
 msgstr "ٴسوزى مەن ٴانى"
 
-#: src/page/edit.tsx
-msgid "Please correct the song below, or add one you have written yourself and then click the 'Upload' button. If you have MP3s, please email them to <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a>."
-msgstr "ٴوتىنىش، تومەندەگى ٴاندى تۇزەتىڭىز نەمەسە ٴوزىڭىز جازعان اندى قوسىپ، «ٴاندى كىرگىزۋ» باتىرماسىن باسىڭىز. ەگەر سىزدە MP3 فايلدار بولسا، ولاردى <a href='mailto:contact@worshipleaderapp.com'>contact@worshipleaderapp.com</a> مەكەنجايىنا جىبەرىڭىز."
-
 #: src/page/about.tsx
 msgid "Song page tabs and the {key_label} {and_label} {capo_label} controls"
 msgstr "ٴان بەتىنىڭ بەتكىشتەرى جانە {key_label} {and_label} {capo_label} باسقارۋلارى"
@@ -1002,6 +1094,10 @@ msgstr "ٴاندى جيناققا قوسۋ"
 #: src/page/dialog-set-share.tsx
 msgid "Share Copy"
 msgstr "كوشىرمەسىن ٴبولىسۋ"
+
+#: src/component/song-submission/language-section.tsx
+msgid "New language name"
+msgstr "جاڭا ٴتىلدىڭ اتاۋى"
 
 #: src/page/set-view.tsx
 msgid "Live Set"
@@ -1064,6 +1160,11 @@ msgstr "ترەك"
 msgid "Rename Playlist"
 msgstr "جيناق اتاۋىن وزگەرتۋ"
 
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "Unsupported file type: {0}"
+msgstr "قولداۋ كورسەتىلمەيتىن فايل ٴتۇرى: {0}"
+
 #: src/component/score.tsx
 msgid "BPM"
 msgstr "سوققى/مين"
@@ -1084,9 +1185,17 @@ msgstr "تەلەفوننىڭ تومەنگى جولاعى"
 msgid "sheet music"
 msgstr "نوتالار"
 
+#: src/component/song-submission/contact-section.tsx
+msgid "Your email address"
+msgstr "Email مەكەنجايىڭىز"
+
 #: src/page/settings.tsx
 msgid "Default on device mode"
 msgstr "قۇرعىداعى ادەپكى رەجىم"
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Put chords on the line above the lyrics, spaced over the word where they change. Blank lines separate sections; indent a block by two spaces to make a chorus. Dashes (-) and underscores (_) fill space for alignment and are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
+msgstr "اككوردتاردى سوزدەر جولىنىڭ ۇستىندەگى جولعا، اككورد وزگەرەتىن سوزدىڭ ۇستىنە تۋرالاپ ورنالاستىرىڭىز. بوس جولدار بولىمدەردى بولەدى؛ قايرما جاساۋ ٴۇشىن بلوكتى ەكى بوس ورىنعا شەگىندىرىڭىز. سىزىقشا (-) جانە استىرما سىزىق (_) تۋرالاۋ ٴۇشىن بوس ورىندى تولتىرادى جانە ەسەپكە الىنبايدى. جولدىڭ ەكى جاعىنا // قويساڭىز، ول ەكى رەت قايتالانادى؛ /// ٴۇش رەت قايتالايدى، ال قوسىمشا قيعاش سىزىقتار قايتالاۋدى كوبەيتەدى."
 
 #: src/page/set-list.tsx
 msgid "You don't have any playlists yet. Add songs from a song page to create one."
@@ -1120,6 +1229,10 @@ msgstr "دىبىسىن تومەندەتۋ"
 #: src/page/about.tsx
 msgid "Sort by popularity, title, rating, date added, date updated, song number or year. Narrow by language, tags, songbooks, key, recordings, chords, sheet music, originals or offline favourites; Player mode adds album. Tag checkboxes are tri-state: tick to include, cross to exclude, blank for either, with song counts shown. Language and tag pickers are searchable. The arrow button beside the search box turns coloured when any advanced filter is selected."
 msgstr "ايگىلىگى، اتاۋى، دەرەجەسى، قوسىلعان كۇنى، جاڭارتىلعان كۇنى، ٴان نومىرى نەمەسە جىلى بويىنشا سۇرىپتاڭىز. تىل، تەگتەر، ٴان كىتاپتارى، ۇندەستىلىك، جازبالار، اككوردتار، نوتالار، تۇپنۇسقالار نەمەسە عوفلاين تاڭداۋلىلارى بويىنشا تارايتىڭىز؛ ويناتقىش رەجىمى البومدى قوسادى. تەگ بەلگىلەۋ توركوزدەرى ٴۇش كۇيلى: قوسۋ ٴۇشىن بەلگىلەڭىز، الىپ تاستاۋ ٴۇشىن ايقاشتاڭىز، ەكەۋى ٴۇشىن بوس قالدىرىڭىز، اندەر سانى كورسەتىلەدى. تىل مەن تەگ تاڭداۋ تىزىمدەرىن ىزدەۋگە بولادى. ىزدەۋ تەرەزەسىنىڭ جانينداعى جەبە باتىرماسى كەز كەلگەن كەڭەيتىلگەن سۇزگى تاڭدالعاندا تۇستى بولادى."
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from alternative titles and put them in other information."
+msgstr "باسقا اتاۋلاردان ٴان نومىرلەرىن الىپ تاستاپ، ولاردى باسقا مالىمەت بولىمىنە جازىڭىز."
 
 #: src/page/about.tsx
 msgid "in"
@@ -1156,6 +1269,10 @@ msgstr "سكريپكا"
 msgid "Translations"
 msgstr "اۋدارمالار"
 
+#: src/song-submission-validation.ts
+msgid "Confirm you created these files or have permission to upload them."
+msgstr "بۇل فايلداردى وزىڭىز جاساعانىڭىزدى نەمەسە ولاردى جۇكتەپ سالۋعا رۇقساتىڭىز بار ەكەنىن راستاڭىز."
+
 #: src/component/search-filters.tsx
 msgid "Sort Order: Default"
 msgstr "سۇرىپتاۋ تارتىبى: ادەپكى"
@@ -1167,6 +1284,10 @@ msgstr "{cents_text} سەنت"
 #: src/page/about.tsx
 msgid "Reduce chords to their basic shape, e.g. E7/G becomes E."
 msgstr "اككوردتاردى نەگىزگى پىشىمىنە جەڭىلدەتىڭىز، مىسالى E7/G E-گە اينالادى."
+
+#: src/component/song-submission/song-content-section.tsx
+msgid "Format"
+msgstr "ٴپىشىم"
 
 #: src/page/about.tsx
 #: src/page/dialog-set-create.tsx
@@ -1218,8 +1339,8 @@ msgstr "عوفلاين قولدانۋ ٴۇشىن جۇكتەيتىن ٴان تى�
 msgid "Favourites: {fav_added} added, {fav_skipped} skipped"
 msgstr "تاڭداۋلىلار: {fav_added} قوسىلدى، {fav_skipped} اتتالىپ كەتتى"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Elvanto"
 msgstr "Elvanto"
 
@@ -1234,6 +1355,10 @@ msgstr "باپتاۋلار جانە دەرەكتەر"
 #: src/page/about.tsx
 msgid "Display Lyrics?"
 msgstr "سوزدەردى كورسەتۋ كەرەك پە؟"
+
+#: src/song-submission-validation.ts
+msgid "Remove song numbers from the title and put them in other information."
+msgstr "اتاۋدان ٴان نومىرلەرىن الىپ تاستاپ، ولاردى باسقا مالىمەت بولىمىنە جازىڭىز."
 
 #: src/page/about.tsx
 msgid "Chord names"
@@ -1300,11 +1425,16 @@ msgstr "جيناقتى اشىپ اندەرىن جانە جالپى سانىن ك
 msgid "Initializing..."
 msgstr "باپتاندىرىپ جاتىر..."
 
+#: src/component/song-submission/song-content-section.tsx
+msgid "Hide format help guide"
+msgstr "ٴپىشىم بويىنشا كومەك نۇسقاۋلىعىن جاسىرۋ"
+
 #: src/component/presentation-options.tsx
 msgid "Presentation chord colour"
 msgstr "كورسەتىلىمدەگى اككورتتاردىڭ ٴتۇسى"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/title-section.tsx
 msgid "Title"
 msgstr "اتاۋى"
 
@@ -1323,10 +1453,6 @@ msgstr "ماداقتاۋ جەتەكشىسى قوسىمشاسىنا قوش كەل
 #: src/page/about.tsx
 msgid "Open the View Options drawer over the song to change lyric visibility, side-by-side mode, song and chord font sizes, chords on/off, chord colour, simplify chords, chord boxes, guitar fingerings, chord sheet, H notation, solfège and auto-scroll speed. Changes preview immediately with no blur behind the drawer, and Reset to defaults restores them."
 msgstr "سوزدەردىڭ كورىنىسىن، قاتار ورنالاسۋ رەجىمىن، ٴان مەن اككورد ٴارپىنىڭ ولشەمىن، اككوردتاردى قوسۋ/وشىرۋدى، اككورد تۇسىن، اككوردتاردى جەڭىلدەتۋدى، اككورد جاقتاۋلارىن، گيتارا بارماقپەن باسۋدى، اككورد كەستەسىن، H جازۋىن، سولفەجونى جانە اۆتوماتتى جىلجىتۋ جىلدىعىن وزگەرتۋ ٴۇشىن ٴاننىڭ ۇستىنەن «كورۋ پارامەترلەرى» تارتمەسىن اشىڭىز. وزگەرىستەر تارتمەنىڭ ارتىندا بۇلدىرلەۋسىز بىرден تىكەلەي الدىن الا كورسەتىلەدى، ال «ادەپكى ماندەرگە قايتارۋ» ولاردى قايتارادى."
-
-#: src/page/about.tsx
-msgid "Submit New Song opens the editor as a dialog over the page you are on, so you do not lose your search or place in a set. Correct Song opens the same editor for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats."
-msgstr "«جاڭا ٴاندى ۇسىنۋ» وڭدەۋشىنى اعىمداعى بەتىڭىزدىڭ ۇستىندەگى ديالوگ رەتىندە اشادى، سوندىكتەن ىزدەۋىڭىز نەمەسە جيناقتاعى ورنىڭىز جوعالمايدى. «ٴاننىڭ قاتەلىگىن تۇزەۋ» بار ٴان ٴۇشىن سول وڭدەۋشىنى اشادى. ەكەۋى دە «اككوردتار»، «Opensong» جانە «Elvanto» پىشىمدەرىن قابىلدايدى."
 
 #: src/page/tuner.tsx
 msgid "The tuner needs a browser with microphone and audio support."
@@ -1478,6 +1604,10 @@ msgstr "كۇيگە كەلتىرگىشتى جالعاستىرۋ"
 msgid "Delete Playlist?"
 msgstr "جيناقتى ٴوشىرىپ تاستاۋ ما؟"
 
+#: src/component/song-submission/language-section.tsx
+msgid "Could not load the existing language list. Choose \"New language...\" and type the language name."
+msgstr "بار تىلدەر تىزىمىن جۇكتەۋ مۇمكىن بولمادى. «جاڭا ٴتىل...» تالداماسىن تاڭداپ، ٴتىلدىڭ اتاۋىن جازىڭىز."
+
 #: src/page/page-print-songbook.tsx
 #: src/page/set-view.tsx
 #: src/page/settings.tsx
@@ -1498,6 +1628,11 @@ msgstr "Worship Leader دەرەك فايلىن ەكىرىڭىز نەمەسە س�
 msgid "Updating the database..."
 msgstr "دەرەكقور جاڭارتىلۋدا..."
 
+#: src/component/song-submission/title-section.tsx
+msgid "Add alternative title"
+msgstr "باسقا اتاۋ قوسۋ"
+
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [V1] for verse, [C1] for chorus, [B1] for bridge and [P1] for pre-chorus. Put chords on a line starting with . above the lyric line, which starts with a space. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "بولىمدەردى شۋماق ٴۇشىن [V1]، قايرما ٴۇشىن [C1]، كوپىر ٴۇشىن [B1] جانە قايرما الدى ٴۇشىن [P1] ارقىلى باستاڭىز. اككوردتاردى بوس ورىننان باستالاتىن سوز جولىنىڭ ۇستىندە، نۇكتەمەن (.) باستالاتىن جولعا ورنالاستىرىڭىز. استىرما سىزىقتار (_) مەن ارتىق بوس ورىندار ەسەپكە الىنبادى. جولدى // ارقىلى قورشاپ ەكى رەت قايتالاڭىز؛ /// ٴۇش رەت قايتالايدى، ال كوپىرەك قيغاش بەلگىلەرى كوپىرەك قايتالايدى."
@@ -1613,9 +1748,14 @@ msgstr "ٴارىپ ولشەمى"
 msgid "External window"
 msgstr "سىرتقى تەرەزە"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
 msgid "Start sections with [Verse 1], [Chorus], [Bridge] or [Prechorus]; other headings are treated as verses. Chords go inline in square brackets just before the syllable, e.g. [G]Amazing grace. Underscores (_) and extra spaces are ignored. Wrap a line in // to repeat it twice; /// repeats it three times, and more slashes repeat more."
 msgstr "بولىمدەردى [Verse 1]، [Chorus]، [Bridge] نەمەسە [Prechorus] ارقىلى باستاڭىز؛ باسقا تاقىرىپتار شۋماق رەتىندە قارالادى. اككوردتار بۋىننان بۇرىن تىكەلەي ٴتورت بۇرىشتى جاқشالار ىشىندە جازىلادى، مىسالى [G]Amazing grace. استىرما سىزىقتار (_) مەن ارتىق بوس ورىندار ەسەپكە الىنبادى. جولدى // ارقىلى قورشاپ ەكى رەت قايتالاڭىز؛ /// ٴۇش رەت قايتالايدى، ال كوپىرەك قيغاش بەلگىلەرى كوپىرەك قايتالايدى."
+
+#: src/song-submission-validation.ts
+msgid "Enter a valid email address"
+msgstr "جارامدى Email مەكەنجايىن جازىڭىز"
 
 #: src/page/edit.tsx
 msgid "Upload Song"
@@ -1658,6 +1798,10 @@ msgstr "اككوردتار سولفەجو تۇرىندە (دو رە مي) بە؟
 #: src/page/about.tsx
 msgid "Copy, print and share"
 msgstr "كوشىرۋ، باسۋ جانە ٴبولىسۋ"
+
+#: src/component/song-submission/attributions-section.tsx
+msgid "Attributions"
+msgstr "اۆتورلىق بەلگىلەر"
 
 #: src/component/audio-player.tsx
 #: src/component/song-actions.tsx
@@ -1749,6 +1893,10 @@ msgstr "ID"
 msgid "Middle"
 msgstr "ورتا"
 
+#: src/song-submission-validation.ts
+msgid "Choose a language"
+msgstr "ٴتىلدى تاڭداڭىز"
+
 #: src/page/dialog-set-delete.tsx
 msgid "Do you really want to delete this set?"
 msgstr "ٴسىز جيناقتى ٴوشىرىپ تاستاعىڭىز كەلەدى مە؟"
@@ -1766,6 +1914,15 @@ msgstr "البومدى تاڭداۋ"
 #: src/page/dialog-set-delete.tsx
 msgid "Delete Set?"
 msgstr "جيناقتى ٴوشىرىپ تاستاۋ ما؟"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Files"
+msgstr "فايلدار"
+
+#. placeholder {0}: file.name
+#: src/song-submission.ts
+msgid "{0} is too large (maximum 50 MB)"
+msgstr "{0} تىم ۇلكەن (ەڭ كوپ 50 MB)"
 
 #: src/page/about.tsx
 msgid "Play MP3 and instrumental recordings, open videos in the mini player, and download sheet music PDFs. Each audio player has play/pause, a seek bar and times. At the end it has a share button and, when the recording is available to download, a download button (or a link button to the download page); songs without downloads hide them."
@@ -1795,6 +1952,10 @@ msgstr "جيناقتار مەن تاڭداۋلىلاردى ەكىرۋ"
 msgid "VK"
 msgstr "VK"
 
+#: src/song-submission-validation.ts
+msgid "The song lyrics look too short. Check that you have pasted the whole song."
+msgstr "ٴان سوزدەرى تىم قىسقا كورىنەدى. بۇكىل ٴاندى قويىپ شىققانىڭىزدى تەكسەرىڭىز."
+
 #: src/page/settings.tsx
 msgid "Vesper"
 msgstr "كەشكى"
@@ -1804,12 +1965,9 @@ msgid "Player mode"
 msgstr "ويناتقىش رەجىمى"
 
 #: src/component/presentation-options.tsx
+#: src/component/song-submission/files-section.tsx
 msgid "Remove"
 msgstr "جويۋ"
-
-#: src/page/edit.tsx
-msgid "Your Email Address"
-msgstr "ٴسىزدىڭ ەلەكتروندى پوشتاڭىز"
 
 #: src/component/audio-player.tsx
 #: src/component/player-bar.tsx
@@ -1852,8 +2010,8 @@ msgstr "اندەردىڭ ٴتىزىمى"
 msgid "chosen Bible version"
 msgstr "تاڭدالعان كيەلى كىتاب نۇسقاسى"
 
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Opensong"
 msgstr "Opensong"
 
@@ -1897,6 +2055,10 @@ msgstr "قوسۋ"
 msgid "Settings"
 msgstr "باپتاۋلار"
 
+#: src/component/song-submission/attributions-section.tsx
+msgid "Remove attribution"
+msgstr "اۆتورلىق بەلگىنى جويۋ"
+
 #: src/component/songxml.tsx
 msgid "No Lyrics"
 msgstr "ٴماتىنى جوق"
@@ -1925,6 +2087,10 @@ msgstr "ميكروفوندى باسقا قوسىمشا پايدالانىپ تۇ
 msgid "Switch app mode"
 msgstr "قوسىمشا رەجىمىن اۋىستىرۋ"
 
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [V1], [C1], [B1] or [P1]."
+msgstr "[V1]، [C1]، [B1] نەمەسە [P1] سياقتى بولىم تاقىرىپتارىن قوسىڭىز."
+
 #: src/page/about.tsx
 msgid "Song page right-hand details panel"
 msgstr "ٴان بەتىنىڭ وڭ جاقتاعى تولىق مالىمەت پانەلى"
@@ -1949,6 +2115,10 @@ msgstr "ٴان تاڭدالماعان"
 msgid "Listens to the microphone and shows the note, cents and a moving tuning gauge. Pick chromatic, guitar, bass, ukulele or violin, adjust the A4 reference pitch, and pause the microphone whenever you want."
 msgstr "ميكروفوندى تىڭداپ، نوتانى، سەنتتەردى جانە قوزعالاتىن كۇيگە كەلتىرۋ ولشەۋىن كورسەتەدى. حروماتيكالىق، گيتارا، باس، ۋكۋلەلە نەمەسە سكريپكانى تاڭداپ، A4 ەتالوندىق دىبىس بيىكتىگىن رەتتەڭىز جانە قالاعان كەزدە ميكروفوندى كىدىرتە الاسىز."
 
+#: src/component/song-submission/files-section.tsx
+msgid "Audio, MuseScore and MusicXML files. Up to 20 files, 50 MB each."
+msgstr "اۋديو، MuseScore جانە MusicXML فايلدارى. 20 فايلعا دەيىن، ٴاربىرى 50 MB."
+
 #: src/component/search-filters.tsx
 #: src/component/song-languages-control.tsx
 #: src/page/about.tsx
@@ -1966,6 +2136,10 @@ msgstr "تولىق مالىمەت"
 msgid "Transpose by Semitones"
 msgstr "جارتى تونعا وزگەرتۋ"
 
+#: src/song-submission-validation.ts
+msgid "Enter the title"
+msgstr "اتاۋىن جازىڭىز"
+
 #: src/page/about.tsx
 msgid "Help sections"
 msgstr "كومەك بولىمدەرى"
@@ -1982,6 +2156,10 @@ msgstr "ٴارىپتىڭ ولشەمى"
 #: src/page/about.tsx
 msgid "speed in"
 msgstr "جىلدىعى"
+
+#: src/song-submission-validation.ts
+msgid "The song needs lyrics, not just chord symbols."
+msgstr "ٴاندا تەك اككورد بەلگىلەرى ەمەس، سوزدەر دە بولۋى كەرەك."
 
 #: src/page/native-prompter.tsx
 msgid "Download App"
@@ -2012,9 +2190,21 @@ msgstr "ٴسىز قازىر بۇل قوسىمشانى عالامتور شولع�
 msgid "Show everything: advanced search, chords and sheet music"
 msgstr "بارلىعىن كورسەتۋ: كەڭەيتىلگەن ىزدەۋ، اككوردتار جانە نوتالار"
 
+#: src/component/song-submission/files-section.tsx
+msgid "Video links"
+msgstr "بەينە سىلتەمەلەرى"
+
+#: src/page/edit.tsx
+msgid "Please fix the following before uploading"
+msgstr "جۇكتەپ سالۋ الدىندا تومەندەگىلەردى تۇزەتىڭىز"
+
 #: src/page/tuner.tsx
 msgid "Chromatic"
 msgstr "حروماتيكالىق"
+
+#: src/component/song-submission/files-section.tsx
+msgid "Video link"
+msgstr "بەينە سىلتەمەسى"
 
 #: src/page/about.tsx
 msgid "Playback and queue"
@@ -2029,9 +2219,14 @@ msgstr "ويناتقىش"
 msgid "Downloaded"
 msgstr "جۇكتەلدى"
 
+#: src/component/song-submission/language-section.tsx
 #: src/component/songinfo-sidebar.tsx
 msgid "Language"
 msgstr "ٴتىل"
+
+#: src/song-submission-validation.ts
+msgid "Use one attribution per person where possible."
+msgstr "مۇمكىن بولعان جەردە بىر ادامعا بىر اۆتورلىق بەلگى قولدانىڭىز."
 
 #: src/page/add-to-set.tsx
 msgid "Create and add song to set"
@@ -2059,14 +2254,18 @@ msgid "Source"
 msgstr "دەرەككوز"
 
 #: src/component/search-filters.tsx
+#: src/component/song-submission/song-content-section.tsx
 #: src/page/about.tsx
-#: src/page/edit.tsx
 msgid "Chords"
 msgstr "اككوردتار"
 
 #: src/page/about.tsx
 msgid "Share sets and playlists"
 msgstr "جيناقتاردى ٴبولىسۋ"
+
+#: src/song-submission-validation.ts
+msgid "Some lines in OpenSong format do not start with a space, chord dot, section heading or note marker."
+msgstr "OpenSong پىشىمىندەگى كەيبىر جولدار بوس ورىنان، اككورد نۇكتەسىنەن، بولىم تاقىرىبىنان نەمەسە نوتا بەلگىسىنەن باستالمايدى."
 
 #: src/component/songinfo-other.tsx
 msgid "This monitor"
@@ -2137,9 +2336,17 @@ msgstr "ٴبىر نەرسە قاتە بولدى"
 msgid "Show chords in presentation"
 msgstr "كورسەتىلىمدە اككوردتاردى كورسەتۋ"
 
+#: src/song-submission-validation.ts
+msgid "Enter your email address"
+msgstr "Email مەكەنجايىڭىزدى جازىڭىز"
+
 #: src/i18n/messages.ts
 msgid "Fa"
 msgstr "فا"
+
+#: src/song-submission-validation.ts
+msgid "Add section headings such as [Verse 1] or [Chorus]."
+msgstr "[Verse 1] نەمەسە [Chorus] سياقتى بولىم تاقىرىپتارىن قوسىڭىز."
 
 #: src/component/search-filters.tsx
 #: src/songbook-viewer.ts
@@ -2153,6 +2360,10 @@ msgstr "كەيىنىرەك ەسكە سالۋ"
 #: src/component/star-rating.tsx
 msgid "Stars"
 msgstr "جۇلدىزدار"
+
+#: src/component/song-submission/files-section.tsx
+msgid "I created these files or have copyright permission to upload them"
+msgstr "مەن بۇل فايلداردى وزىم جاسادىم نەمەسە ولاردى جۇكتەپ سالۋعا اۆتورلىق قۇقىق رۇقساتىم بار"
 
 #: src/component/search-area.tsx
 #: src/page/about.tsx
@@ -2278,6 +2489,10 @@ msgstr "ٴان دەرەككوزدەرى مەن نومىرلەرىن قوسۋ"
 #: src/page/page-print-songbook.tsx
 msgid "Include Front Page"
 msgstr "مۇقابا بەتىن قوسۋ"
+
+#: src/page/about.tsx
+msgid "Submit New Song opens a short form over the page you are on, so you do not lose your search or place in a set. Enter your email, titles, language (or a new language), lyrics and chords, attributions and optional MP3 recordings. Correct Song opens the same form for an existing song. Both accept \"Chords\", \"Opensong\" and \"Elvanto\" formats, with examples in the form and Help. Only upload MP3s you created or have permission to share."
+msgstr "«جاڭا ٴاندى ۇسىنۋ» اعىمداعى بەتتىڭ ۇستىندە قىسقا نىسان اشادى، سوندىقتان ىزدەۋىڭىز بەن جيناقتاعى ورنىڭىز ساقتالادى. ەلەكتروندىق پوشتاڭىزدى، اتاۋلاردى، ٴتىلدى (نەمەسە جاڭا ٴتىلدى)، سوزدەر مەن اككوردتاردى، اۆتورلىق بەلگىلەردى جانە قالاۋىڭىزشا MP3 جازبالارىن ەنگىزىڭىز. «ٴاننىڭ قاتەلىگىن تۇزەۋ» بار ٴان ٴۇشىن دەل وسى نىساننى اشادى. ەكەۋى دە «اككوردتار»، «Opensong» جانە «Elvanto» پىشىمدەرىن قابىلدايدى؛ مىسالدار نىساندا جانە «كومەك» بولىمىندە كەلتىرىلگەن. تەك وزىڭىز جاساعان نەمەسە ٴبولىسۋگە رۇقساتىڭىز بار MP3 فايلدارىن جۇكتەپ سالىڭىز."
 
 #: src/component/search-area.tsx
 msgid "Search by title, phrase or song number"
