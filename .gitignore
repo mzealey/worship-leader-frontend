@@ -8,5 +8,4 @@ node_modules/
 
 /.playwright-mcp/
 
-/sync-live.sh
 /prompts/
