@@ -1,9 +1,11 @@
 import LANGPACK_INDEX from '../langpack/index.json';
 import { BUILD_TYPE, DEBUG } from './globals';
 import { refresh_selectmenu } from './jqm-util';
+import { reset_meta_db_cache } from './meta-db';
 import { JQueryPage } from './song';
-import { song_language_translations } from './song-languages';
+import { reset_song_languages_cache, song_language_translations } from './song-languages';
 import { LOCALE_SORT } from './sort-helpers';
+import { get_ui_lang, set_ui_lang } from './ui-lang';
 import { deferred_promise, fetch_json, is_rtl } from './util';
 
 // Currently active language translation pack
@@ -19,7 +21,16 @@ _langpack_loaded_promise.then(() => (_langpack_loaded_resolved = 1));
 
 // Load a language pack
 export async function _lang_setup(lang = 'en') {
+    const previous_lang = get_ui_lang();
     _app_lang = lang || 'en';
+    set_ui_lang(_app_lang);
+
+    if (previous_lang !== _app_lang) {
+        // Any injected localized metadata belonged to the previous locale.
+        // Reset and reload the full metadata for the new language.
+        reset_meta_db_cache();
+        reset_song_languages_cache();
+    }
 
     // If we are in a live build then see if we previously had the correct langpack injected
     let new_translation: Record<string, unknown> | undefined;

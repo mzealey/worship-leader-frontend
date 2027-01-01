@@ -1,6 +1,7 @@
 import { spinner } from './component/spinner';
 import { BUILD_TYPE, DB_PATH } from './globals';
 import { persistentStorage } from './persistent-storage.es5';
+import { get_ui_lang } from './ui-lang';
 import { fetch_json } from './util';
 
 // TODO: Merge common code with song-languages
@@ -38,7 +39,10 @@ export async function refresh_meta_db(with_spinner = false): Promise<MetaDb> {
     // If we are in a live build then see if we had metadb injected
     if (BUILD_TYPE == 'www') {
         const elem = document.getElementById(`json-metadb`);
-        if (elem) loading_meta_promise = Promise.resolve(JSON.parse(elem.innerHTML) as MetaDb);
+        const embedded_locale = elem?.getAttribute('data-locale');
+        if (elem && (!embedded_locale || embedded_locale === get_ui_lang())) {
+            loading_meta_promise = Promise.resolve(JSON.parse(elem.innerHTML) as MetaDb);
+        }
     }
 
     if (!loading_meta_promise) loading_meta_promise = fetch_json<MetaDb>(`${DB_PATH}.smeta.json`, { cache: 'no-store' });
@@ -63,6 +67,10 @@ export async function refresh_meta_db(with_spinner = false): Promise<MetaDb> {
  * otherwise it will never get updated.
  *
  */
+export function reset_meta_db_cache(): void {
+    _meta_last_load = undefined;
+    _meta_last_promise = undefined;
+}
 export const get_meta_db_update_ts = () => persistentStorage.getObj('meta-db-update', 0);
 export function get_meta_db(): Promise<MetaDb> {
     if (_meta_last_promise)

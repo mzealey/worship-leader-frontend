@@ -2,6 +2,7 @@ import { spinner } from './component/spinner';
 import { BUILD_TYPE, DB_PATH } from './globals';
 import { get_app_languages } from './langdetect.es5';
 import { persistentStorage } from './persistent-storage.es5';
+import { get_ui_lang } from './ui-lang';
 import { fetch_json } from './util';
 
 // Start by trying to load the song language language pack from persistent storage, otherwise the remote server
@@ -34,7 +35,10 @@ export function refresh_song_languages(with_spinner = false): Promise<Record<str
     // If we are in a live build then see if we had song language db injected
     if (BUILD_TYPE == 'www') {
         const elem = document.getElementById(`json-song_lang_db`);
-        if (elem) _song_languages_last_promise = Promise.resolve(JSON.parse(elem.innerHTML));
+        const embedded_locale = elem?.getAttribute('data-locale');
+        if (elem && (!embedded_locale || embedded_locale === get_ui_lang())) {
+            _song_languages_last_promise = Promise.resolve(JSON.parse(elem.innerHTML));
+        }
     }
 
     if (!_song_languages_last_promise) {
@@ -49,6 +53,12 @@ export function refresh_song_languages(with_spinner = false): Promise<Record<str
         return song_languages;
     });
     return _song_languages_last_promise!;
+}
+
+export function reset_song_languages_cache(): void {
+    _song_language_translations = undefined;
+    _song_languages_last_load = undefined;
+    _song_languages_last_promise = undefined;
 }
 
 // Just try to load the song language translations from the current cache on

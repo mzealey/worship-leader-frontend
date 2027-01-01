@@ -1,5 +1,6 @@
 10.2.2 - 01/01/2027
 - Keep the offline song database schema compatible with the new React version so switching between versions reuses the downloaded database
+- Complete legacy frontend translations in every UI language (including import/export strings) and embed localized metadata in server-rendered song pages
 
 10.2.1 - 22/12/2026
 - Export and import sets and favourites as JSON
