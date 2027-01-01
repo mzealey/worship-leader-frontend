@@ -11,7 +11,7 @@ export function navigate_to(to: string): void {
 
 export function is_song_list_visible(): boolean {
     const path = window.location.hash.replace(/^#/, '').split('?')[0] || '/';
-    if (path === '/' || path === '/page-list') return true;
+    if (path === '/') return true;
     if (path.startsWith('/song/')) return !!document.getElementById('sidebar');
     return false;
 }

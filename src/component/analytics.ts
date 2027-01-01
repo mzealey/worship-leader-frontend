@@ -10,7 +10,7 @@ const GA_MEASUREMENT_ID = 'G-GV9FDRPHKZ';
 // Map React routes to the page paths used by the old JQM app so existing
 // analytics reports keep the same page dimensions.
 export function get_analytics_path(pathname: string): string {
-    if (pathname === '/' || pathname === '' || pathname === '/page-list') return '/page-list';
+    if (pathname === '/' || pathname === '') return '/page-list';
 
     const song_match = pathname.match(/^\/song\/(\d+)(?:\/\d+)?$/);
     if (song_match) return `/songinfo/${song_match[1]}`;
@@ -20,7 +20,6 @@ export function get_analytics_path(pathname: string): string {
     if (pathname === '/tuner') return '/page-tuner';
     if (/^\/set-view\/\d+$/.test(pathname)) return '/page-set-view';
     if (/^\/print-songbook\/\d+$/.test(pathname)) return '/page-print-songbook';
-    if (pathname === '/add-song' || /^\/edit-song\/\d+$/.test(pathname)) return '/page-edit-textarea';
 
     return pathname;
 }

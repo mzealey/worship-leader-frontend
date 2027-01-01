@@ -10,7 +10,7 @@ import { AppDialog } from '../component/app-dialog';
 import { ImageButton } from '../component/basic';
 import { useLastButtonHandler, type LastButtonHandler } from '../component/container';
 import * as Icon from '../component/icons';
-import { open_new_song_dialog } from '../component/new-song-dialog';
+import { open_edit_song_dialog, open_new_song_dialog } from '../component/new-song-dialog';
 import { PresentationOptions } from '../component/presentation-options';
 import { Link } from '../component/router-link';
 import { TextDirection } from '../component/song-list';
@@ -110,7 +110,9 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
         () => ({
             icon: Icon.EditSong,
             title: () => t`Correct Song`,
-            to: `/edit-song/${song?.id ?? 0}`,
+            onClick: () => {
+                if (song) open_edit_song_dialog(song);
+            },
         }),
         [song],
     );
@@ -406,7 +408,7 @@ const WorshipSongInfo: ComponentType<PageSongInfoProps> = ({ requested_song_id, 
     const show_add_to_set = () => setAddToSet(true);
     const do_show_copy = () => setShowCopy(true);
     const do_show_edit = () => {
-        if (song) navigate(`/edit-song/${song.id}`);
+        if (song) open_edit_song_dialog(song);
     };
     const show_new = () => open_new_song_dialog();
     const do_show_present = () => setShowPresent(true);

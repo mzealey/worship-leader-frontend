@@ -9,11 +9,16 @@ let castStore: UseBoundStore<StoreApi<{ active: boolean }>>;
 let fetchMock: ReturnType<typeof vi.fn>;
 let notifyMock: ReturnType<typeof vi.fn>;
 
+function set_online(online: boolean) {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: online });
+}
+
 describe('AppFeedbackDialogHost', () => {
     beforeEach(async () => {
         vi.resetModules();
         vi.clearAllMocks();
         persistentStorage.clear();
+        set_online(true);
         const { create } = await import('zustand');
         castStore = create<{ active: boolean }>(() => ({ active: false }));
         fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: vi.fn().mockResolvedValue({ success: true }) });
@@ -42,6 +47,7 @@ describe('AppFeedbackDialogHost', () => {
 
     afterEach(() => {
         persistentStorage.clear();
+        set_online(true);
         document.documentElement.classList.remove('presentation-active');
         vi.unstubAllGlobals();
         vi.restoreAllMocks();
@@ -70,6 +76,25 @@ describe('AppFeedbackDialogHost', () => {
         expect(persistentStorage.getObj('feedback-given')).toBe(true);
     });
 
+    it('reuses the stored contact email and saves a changed email after submitting', async () => {
+        persistentStorage.setObj('contact-email', 'saved@example.com');
+        render(<AppFeedbackDialogHost />);
+        act(() => promptMod.open_feedback_dialog());
+
+        const email_field = screen.getByLabelText('Contact email (optional)');
+        expect(email_field).toHaveValue('saved@example.com');
+
+        fireEvent.click(screen.getByRole('radio', { name: '5 Stars' }));
+        fireEvent.input(email_field, { target: { value: 'new@example.com' } });
+        fireEvent.click(screen.getByRole('button', { name: /Send Feedback/ }));
+
+        await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+        const [url, init] = fetchMock.mock.calls[0];
+        expect(url).toContain('/api/app/v2/app_rating');
+        expect(JSON.parse(init.body)).toMatchObject({ rating: 5, contact_email: 'new@example.com' });
+        expect(persistentStorage.getObj('contact-email')).toBe('new@example.com');
+    });
+
     it('submits feedback and keeps the dialog open with an error when sending fails', async () => {
         fetchMock.mockResolvedValueOnce({ ok: false, status: 500 });
         const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -87,6 +112,35 @@ describe('AppFeedbackDialogHost', () => {
         expect(await screen.findByText('Could not send feedback. Please check your internet connection and try again.')).toBeInTheDocument();
         expect(screen.getByRole('dialog')).toBeInTheDocument();
         expect(errorSpy).toHaveBeenCalled();
+    });
+
+    it('warns at the top and does not send feedback while offline', () => {
+        set_online(false);
+        render(<AppFeedbackDialogHost />);
+        act(() => promptMod.open_feedback_dialog());
+
+        fireEvent.click(screen.getByRole('radio', { name: '4 Stars' }));
+        fireEvent.click(screen.getByRole('button', { name: /Send Feedback/ }));
+
+        expect(fetchMock).not.toHaveBeenCalled();
+        const warning = screen.getByText('You need to be online to send feedback.');
+        const intro = screen.getByText("We'd love to hear what's working and what could be better.");
+        expect(warning.compareDocumentPosition(intro) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.queryByText('Could not send feedback. Please check your internet connection and try again.')).toBeNull();
+    });
+
+    it('does not auto-show the feedback prompt while offline and opens it when online returns', async () => {
+        set_online(false);
+        persistentStorage.setObj('feedback-usage-time', 600);
+        promptMod.check_feedback_prompt();
+        render(<AppFeedbackDialogHost />);
+        expect(screen.queryByRole('dialog')).toBeNull();
+
+        act(() => {
+            set_online(true);
+            window.dispatchEvent(new Event('online'));
+        });
+        expect(await screen.findByRole('dialog')).toBeInTheDocument();
     });
 
     it('disables sending for an invalid contact email', () => {

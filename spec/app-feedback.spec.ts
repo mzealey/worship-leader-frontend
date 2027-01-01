@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { persistentStorage } from '../src/persistent-storage.es5';
 
+function set_online(online: boolean) {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: online });
+}
+
 describe('app feedback prompt', () => {
     let mod: typeof import('../src/app-feedback');
     let fetchMock: ReturnType<typeof vi.fn>;
@@ -9,6 +13,7 @@ describe('app feedback prompt', () => {
         vi.resetModules();
         vi.clearAllMocks();
         persistentStorage.clear();
+        set_online(true);
         fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, json: vi.fn().mockResolvedValue({ success: true }) });
         vi.stubGlobal('fetch', fetchMock);
         Object.defineProperty(navigator, 'languages', { configurable: true, value: ['tr-TR', 'tr', 'en-GB'] });
@@ -27,6 +32,7 @@ describe('app feedback prompt', () => {
 
     afterEach(() => {
         persistentStorage.clear();
+        set_online(true);
         vi.unstubAllGlobals();
         vi.restoreAllMocks();
     });
@@ -91,6 +97,17 @@ describe('app feedback prompt', () => {
         fetchMock.mockResolvedValueOnce({ ok: false, status: 500 });
         await expect(mod.submit_app_feedback({ rating: 3 })).rejects.toThrow('HTTP 500');
         await expect(mod.submit_app_feedback({})).rejects.toThrow('No feedback or rating supplied');
+    });
+
+    it('does not mark the automatic prompt pending while offline', () => {
+        set_online(false);
+        persistentStorage.setObj('feedback-usage-time', 600);
+        mod.check_feedback_prompt();
+        expect(mod.useAppFeedbackPrompt.getState()).toMatchObject({ pending: false, usageSeconds: 600 });
+
+        set_online(true);
+        mod.check_feedback_prompt();
+        expect(mod.useAppFeedbackPrompt.getState()).toMatchObject({ pending: true, usageSeconds: 600 });
     });
 
     it('marks the prompt pending once cumulative usage reaches the threshold', async () => {

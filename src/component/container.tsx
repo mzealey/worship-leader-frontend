@@ -12,7 +12,7 @@ import { usePagePadding } from '../page-padding';
 import { usePlayerStore } from '../player-store';
 import { HelpTargetHighlighter } from './help-target-highlighter';
 import * as Icon from './icons';
-import { NewSongDialog, open_new_song_dialog } from './new-song-dialog';
+import { open_new_song_dialog, SongEditDialog } from './new-song-dialog';
 import { Link } from './router-link';
 import { Theme } from './theme';
 
@@ -21,7 +21,8 @@ import type { SvgIconProps } from '@mui/material/SvgIcon';
 export interface LastButtonHandler {
     icon: ComponentType<SvgIconProps>;
     title: () => string;
-    to: string;
+    to?: string;
+    onClick?: () => void;
 }
 
 interface LastButtonHandlerStore {
@@ -160,7 +161,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
             {/* preact bug requires div wrap here otherwise padding can go before it */}
             <div>{children}</div>
             <HelpTargetHighlighter />
-            <NewSongDialog />
+            <SongEditDialog />
             {show_about ? (
                 <Suspense fallback={null}>
                     <LazyAboutDialog onClose={() => setShowAbout(false)} />

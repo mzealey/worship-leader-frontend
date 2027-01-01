@@ -2,13 +2,13 @@ import { t } from '@lingui/core/macro';
 import { Alert, Button, TextField, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { check_feedback_prompt, close_feedback_dialog, submit_app_feedback, useAppFeedbackPrompt, type FeedbackPromptMode } from '../app-feedback';
+import { get_contact_email, is_valid_email, set_contact_email } from '../contact-email';
 import { useCast } from '../dual-present';
+import { useOnlineStatus } from '../online-status';
 import { AppDialog } from './app-dialog';
 import * as Icon from './icons';
 import { send_ui_notification } from './notify';
 import { StarRating } from './star-rating';
-
-const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function usePresentationActive(): boolean {
     const cast_active = useCast((state) => state.active);
@@ -33,16 +33,17 @@ export function AppFeedbackDialogHost() {
     const mode = useAppFeedbackPrompt((state) => state.mode);
     const pending = useAppFeedbackPrompt((state) => state.pending);
     const presentation_active = usePresentationActive();
+    const online = useOnlineStatus();
 
     useEffect(() => {
-        if (!presentation_active) check_feedback_prompt();
-    }, [presentation_active]);
+        if (!presentation_active && online) check_feedback_prompt();
+    }, [presentation_active, online]);
 
     useEffect(() => {
-        if (pending && !open && !presentation_active) {
+        if (pending && !open && !presentation_active && online) {
             useAppFeedbackPrompt.setState({ open: true, mode: 'auto', pending: false });
         }
-    }, [pending, open, presentation_active]);
+    }, [pending, open, presentation_active, online]);
 
     if (!open) return null;
     return <AppFeedbackDialog mode={mode} />;
@@ -51,11 +52,13 @@ export function AppFeedbackDialogHost() {
 function AppFeedbackDialog({ mode }: { mode: FeedbackPromptMode }) {
     const [rating, set_rating] = useState(0);
     const [feedback, set_feedback] = useState('');
-    const [email, set_email] = useState('');
+    const [email, set_email] = useState(() => get_contact_email());
     const [submitting, set_submitting] = useState(false);
     const [error, set_error] = useState<string | undefined>(undefined);
+    const [offline_attempt, set_offline_attempt] = useState(false);
+    const online = useOnlineStatus();
 
-    const email_valid = !email.trim() || EMAIL_RE.test(email.trim());
+    const email_valid = !email.trim() || is_valid_email(email);
     const can_submit = !submitting && email_valid && (rating > 0 || feedback.trim().length > 0);
 
     const close = () => {
@@ -64,6 +67,12 @@ function AppFeedbackDialog({ mode }: { mode: FeedbackPromptMode }) {
 
     const submit = async () => {
         if (!can_submit) return;
+        if (!online) {
+            set_offline_attempt(true);
+            set_error(undefined);
+            return;
+        }
+        set_offline_attempt(false);
         set_submitting(true);
         set_error(undefined);
         try {
@@ -72,6 +81,7 @@ function AppFeedbackDialog({ mode }: { mode: FeedbackPromptMode }) {
                 feedback: feedback.trim() || undefined,
                 contact_email: email.trim() || undefined,
             });
+            if (email_valid) set_contact_email(email);
             close_feedback_dialog('submitted');
             send_ui_notification({ message: t`Thank you for your feedback!` });
         } catch (e) {
@@ -120,6 +130,12 @@ function AppFeedbackDialog({ mode }: { mode: FeedbackPromptMode }) {
             contentClassName="app-feedback-content"
             actions={actions}
         >
+            {offline_attempt && !online ? (
+                <Alert severity="warning" className="app-feedback-offline">
+                    {t`You need to be online to send feedback.`}
+                </Alert>
+            ) : null}
+
             <Typography component="p" variant="body2" className="app-feedback-intro">
                 {mode === 'auto'
                     ? t`You've been using the new Worship Leader for a little while. We'd love to hear what's working and what could be better.`

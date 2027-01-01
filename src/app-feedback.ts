@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { get_db_chosen_langs } from './db/common';
 import { API_HOST, APP_VERSION, get_client_type, get_uuid } from './globals';
 import { useAppLang } from './i18n';
+import { is_online } from './online-status';
 import { persistentStorage } from './persistent-storage.es5';
 
 export const FEEDBACK_PROMPT_INTERVAL_SECONDS = 10 * 60;
@@ -54,7 +55,7 @@ export const useAppFeedbackPrompt = create<AppFeedbackPromptState>(() => ({
 export function check_feedback_prompt(usage_seconds = current_usage_seconds()): void {
     const state = useAppFeedbackPrompt.getState();
     if (state.disabled) return;
-    const pending = state.pending || (!state.open && usage_seconds >= state.nextPromptSeconds);
+    const pending = state.pending || (is_online() && !state.open && usage_seconds >= state.nextPromptSeconds);
     if (state.usageSeconds !== usage_seconds || state.pending !== pending) {
         useAppFeedbackPrompt.setState({ usageSeconds: usage_seconds, pending });
     }

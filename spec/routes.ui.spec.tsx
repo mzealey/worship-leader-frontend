@@ -51,7 +51,6 @@ async function importRoutes() {
     }));
     vi.doMock('../src/page/edit', () => ({
         PageEditTextarea: ({ type }: { type: string }) => <div data-testid="edit-textarea" data-type={type} />,
-        PageEditSong: () => <div data-testid="edit-song" />,
     }));
     vi.doMock('../src/page/native-prompter', () => ({
         PageNativePrompter: () => <div data-testid="native-prompter" />,
@@ -97,17 +96,12 @@ describe('routes', () => {
         await importRoutes();
     });
 
-    it('renders the index and page-list routes', async () => {
+    it('renders the index route', async () => {
         renderRoute('/');
         expect(await screen.findByTestId('page-list')).toBeInTheDocument();
         expect(screen.getByTestId('ga-tracker')).toBeInTheDocument();
         expect(screen.getByTestId('pages-container')).toBeInTheDocument();
         expect(await screen.findByTestId('native-prompter')).toBeInTheDocument();
-    });
-
-    it('renders the explicit page-list route', async () => {
-        renderRoute('/page-list');
-        expect(await screen.findByTestId('page-list')).toBeInTheDocument();
     });
 
     it('renders song info with parsed song id and optional set id', async () => {
@@ -153,15 +147,9 @@ describe('routes', () => {
         expect(await screen.findByTestId('tuner')).toBeInTheDocument();
     });
 
-    it('renders print songbook, add song and edit song routes', async () => {
+    it('renders the print songbook route', async () => {
         renderRoute('/print-songbook/7');
         expect(await screen.findByTestId('print-songbook')).toHaveAttribute('data-set', '7');
-
-        renderRoute('/add-song');
-        expect(await screen.findByTestId('edit-textarea')).toHaveAttribute('data-type', 'new');
-
-        renderRoute('/edit-song/55');
-        expect(await screen.findByTestId('edit-song')).toBeInTheDocument();
     });
 
     it('redirects unknown paths to the index', async () => {
@@ -224,9 +212,11 @@ describe('routes', () => {
             renderRoute('/add-song');
             expect(await screen.findByTestId('page-list')).toBeInTheDocument();
 
+            renderRoute('/page-list');
+            expect(await screen.findByTestId('page-list')).toBeInTheDocument();
+
             renderRoute('/edit-song/55');
             expect(await screen.findByTestId('page-list')).toBeInTheDocument();
-            expect(screen.queryByTestId('edit-song')).toBeNull();
         });
 
         it('redirects print songbook to the playlist', async () => {

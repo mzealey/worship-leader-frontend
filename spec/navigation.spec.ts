@@ -13,7 +13,7 @@ describe('navigation', () => {
         expect(is_song_list_visible()).toBe(true);
 
         window.location.hash = '#/page-list';
-        expect(is_song_list_visible()).toBe(true);
+        expect(is_song_list_visible()).toBe(false);
     });
 
     it('keeps the song page open when the sidebar is visible', () => {

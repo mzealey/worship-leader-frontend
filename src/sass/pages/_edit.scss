@@ -1,8 +1,19 @@
 // page/edit.tsx
 
-.edit-dialog-content,
 .copy-dialog-content {
     padding-top: 8px;
+}
+
+// MUI's dialog content variant zeroes the top padding when it follows a title
+// (`.MuiDialogTitle-root + .MuiDialogContent-root`), which clips the floating
+// label on the first field. Keep enough room while leaving the content scrollable.
+.MuiDialogTitle-root + .MuiDialogContent-root.edit-dialog-content {
+    padding-top: 24px;
+}
+
+// The title/actions stay fixed and the form content owns the single scrollbar.
+.MuiDialog-paper:has(.edit-dialog-content) {
+    overflow: hidden;
 }
 
 .edit-form,
@@ -11,22 +22,6 @@
     flex-direction: column;
     gap: 16px;
     min-width: 0;
-}
-
-.edit-help {
-    margin: 0;
-    padding: 12px 14px;
-    border: 1px solid var(--mui-palette-divider);
-    border-radius: 12px;
-    background-color: var(--mui-palette-background-grey);
-    color: var(--mui-palette-text-secondary);
-    font-size: 0.8125rem;
-    line-height: 1.55;
-
-    a {
-        color: var(--mui-palette-text-link);
-        font-weight: 600;
-    }
 }
 
 .edit-type-chooser {
@@ -145,11 +140,305 @@
     padding-bottom: 64px;
 }
 
+.edit-content .edit-textarea {
+    display: block;
+    width: 100%;
+    min-height: clamp(220px, 40vh, 400px);
+    margin: 0;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 0;
+    outline: none;
+    resize: none;
+    background-color: transparent;
+    color: var(--mui-palette-text-primary);
+    font-family: $font-family-mono;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    caret-color: var(--mui-palette-primary-main);
+}
+
+.edit-content.edit-content-error {
+    border-color: var(--mui-palette-error-main);
+}
+
+.submission-form {
+    gap: 12px;
+}
+
+.submission-divider {
+    width: 100%;
+    height: 0;
+    margin: 4px 0;
+    border: 0;
+    border-top: 1px solid var(--mui-palette-divider);
+}
+
+.submission-error-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    outline: none;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.submission-error-title {
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.submission-error-list {
+    margin: 0;
+    padding-inline-start: 20px;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+}
+
+.submission-error-contact {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+
+    a {
+        color: var(--mui-palette-primary-main);
+    }
+}
+
+.submission-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.submission-media-warning-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.submission-media-warning {
+    display: block;
+    margin: 0;
+    color: var(--mui-palette-warning-main);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.submission-section-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.submission-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.submission-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.submission-alt-title-row > .MuiTextField-root,
+.submission-attribution-row > .MuiTextField-root {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.submission-attribution-type {
+    flex: 0 0 auto;
+    min-width: 130px;
+}
+
+.submission-language-empty-hint {
+    margin: 0;
+    color: var(--mui-palette-warning-main);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.submission-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.submission-message {
+    display: block;
+    line-height: 1.4;
+}
+
+.submission-message-warning {
+    color: var(--mui-palette-warning-main) !important;
+}
+
+.submission-format-help {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: var(--mui-palette-background-grey);
+    color: var(--mui-palette-text-secondary);
+    line-height: 1.45;
+}
+
+.submission-content-heading {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--mui-palette-text-primary);
+}
+
+.submission-format-help-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+}
+
+.submission-format-example {
+    margin: 0;
+    padding: 12px 14px;
+    max-height: 240px;
+    overflow: auto;
+    border: 1px solid var(--mui-palette-divider);
+    border-radius: 12px;
+    background-color: var(--mui-palette-background-grey);
+    color: var(--mui-palette-text-primary);
+    font-family: $font-family-mono;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    text-align: left;
+    white-space: pre;
+}
+
+.submission-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.submission-mp3-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.submission-mp3-hint,
+.submission-mp3-empty {
+    color: var(--mui-palette-text-secondary);
+}
+
+.submission-mp3-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.submission-mp3-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 8px 6px 12px;
+    padding-inline: 12px 8px;
+    border: 1px solid var(--mui-palette-divider);
+    border-radius: 10px;
+    background-color: var(--mui-palette-background-grey);
+}
+
+.submission-mp3-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+}
+
+.submission-mp3-size {
+    flex: 0 0 auto;
+    color: var(--mui-palette-text-secondary);
+    font-size: 0.75rem;
+}
+
+.submission-copyright-confirm {
+    align-items: flex-start;
+    margin: 0;
+
+    .MuiFormControlLabel-label {
+        font-size: 0.8125rem;
+        line-height: 1.4;
+    }
+}
+
+.submission-drop-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    pointer-events: none;
+    background-color: rgba(var(--mui-palette-primary-mainChannel, 59 87 225) / 0.14);
+    border: 2px dashed var(--mui-palette-primary-main);
+    color: var(--mui-palette-primary-main);
+    font-size: 1rem;
+    font-weight: 700;
+
+    svg {
+        font-size: 40px;
+    }
+}
+
 @media (max-width: 599.95px) {
     .edit-content .content-editable {
         min-height: 220px;
         max-height: 38dvh;
         font-size: 0.8125rem;
+    }
+
+    .edit-content .edit-textarea {
+        min-height: 220px;
+        font-size: 0.8125rem;
+    }
+
+    .submission-attribution-row {
+        flex-wrap: wrap;
+    }
+
+    .submission-attribution-type {
+        flex: 1 1 100%;
+    }
+
+    .submission-mp3-item {
+        flex-wrap: wrap;
     }
 }
 

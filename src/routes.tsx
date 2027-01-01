@@ -80,7 +80,6 @@ export const routes: RouteObject[] = [
         errorElement: <RouteErrorBoundary />,
         children: [
             { index: true, Component: withLocale(PageList) },
-            { path: 'page-list', Component: withLocale(PageList) },
             {
                 path: 'song/:song_id',
                 lazy: async () => {
@@ -155,33 +154,6 @@ export const routes: RouteObject[] = [
                             const isPlayer = useIsPlayerMode();
                             if (isPlayer) return <Navigate to={`/set-view/${sid ? parseInt(sid) : 0}`} replace />;
                             return <P set_id={sid ? parseInt(sid) : 0} />;
-                        }),
-                    };
-                },
-            },
-            {
-                path: 'add-song',
-                lazy: async () => {
-                    const m = await import('./page/edit');
-                    return {
-                        Component: withLocale(function PageNewSongRoute() {
-                            const isPlayer = useIsPlayerMode();
-                            if (isPlayer) return <Navigate to="/" replace />;
-                            return <m.PageEditTextarea type="new" />;
-                        }),
-                    };
-                },
-            },
-            {
-                path: 'edit-song/:song_id',
-                lazy: async () => {
-                    const m = await import('./page/edit');
-                    const PageEditSong = m.PageEditSong;
-                    return {
-                        Component: withLocale(function PageEditSongRoute() {
-                            const isPlayer = useIsPlayerMode();
-                            if (isPlayer) return <Navigate to="/" replace />;
-                            return <PageEditSong />;
                         }),
                     };
                 },

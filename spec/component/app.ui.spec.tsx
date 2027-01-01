@@ -109,7 +109,6 @@ describe('App', () => {
         }));
         vi.doMock('../../src/page/edit', () => ({
             PageEditTextarea: () => <div data-testid="edit" />,
-            PageEditSong: () => <div data-testid="edit-song" />,
         }));
         vi.doMock('../../src/page/native-prompter', () => ({
             PageNativePrompter: () => <div data-testid="native-prompter" />,

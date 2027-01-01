@@ -441,6 +441,8 @@ describe('shared UI styles', () => {
         expect(css).toMatch(/\.edit-content\s*\{[^}]*border:\s*1px solid/);
         expect(css).toMatch(/\.edit-content:focus-within\s*\{[^}]*border-color:/);
         expect(css).toMatch(/\.edit-content \.content-editable\s*\{[^}]*min-height:/);
+        expect(css).toMatch(/\.MuiDialogTitle-root \+ \.MuiDialogContent-root\.edit-dialog-content\s*\{[^}]*padding-top:\s*24px/);
+        expect(css).toMatch(/\.MuiDialog-paper:has\(\.edit-dialog-content\)\s*\{[^}]*overflow:\s*hidden/);
     });
 
     it('keeps song title bar actions on the title row instead of wrapping below long titles', () => {

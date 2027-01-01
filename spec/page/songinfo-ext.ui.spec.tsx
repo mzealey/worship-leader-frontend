@@ -17,6 +17,7 @@ let transposeKeyName: string | undefined = 'G';
 let transposeCapo: number | undefined = 2;
 
 let openNewSongMock: MockFn;
+let openEditSongMock: MockFn;
 let dbInstance: any;
 let getSongMock: MockFn;
 let getSongsMock: MockFn;
@@ -98,6 +99,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
     transposeCapo = 2;
     mediaWatchers = [];
     openNewSongMock = vi.fn();
+    openEditSongMock = vi.fn();
     setDbUpdateCallback = undefined;
     setDbUpdateUnsubscribe = vi.fn();
     registeredUpdateRef = vi.fn();
@@ -362,6 +364,7 @@ async function loadPage(options: { db?: 'offline' | 'plain' } = {}) {
     }));
     vi.doMock('../../src/component/new-song-dialog', () => ({
         open_new_song_dialog: (...args: any[]) => openNewSongMock(...args),
+        open_edit_song_dialog: (...args: any[]) => openEditSongMock(...args),
     }));
     vi.doMock('../../src/page/sharer', () => ({
         PageSharer: ({ url, title, subject, onClose }: any) => (
@@ -395,8 +398,6 @@ function renderPage(options: { requested_song_id?: number; set_id?: number; init
                     <Route path="/song" element={<PageSongInfo requested_song_id={requested_song_id} set_id={set_id} />} />
                     <Route path="/song/:id" element={<SongRoute />} />
                     <Route path="/song/:id/:setId" element={<SongRoute />} />
-                    <Route path="/edit-song/:id" element={<div data-testid="edit-page" />} />
-                    <Route path="/add-song" element={<div data-testid="add-song-page" />} />
                     <Route path="/" element={<div data-testid="list-page" />} />
                 </Routes>
             </MemoryRouter>
@@ -1068,25 +1069,25 @@ describe('PageSongInfo extended', () => {
         fireEvent.click(screen.getByText('Copy Song'));
         expect(screen.queryByTestId('copy-textarea')).toBeNull();
         fireEvent.click(screen.getByText('Correct Song'));
-        await waitFor(() => expect(screen.queryByTestId('edit-page')).toBeNull());
+        expect(openEditSongMock).not.toHaveBeenCalled();
 
         fireEvent.click(screen.getByText('Submit New Song'));
         expect(openNewSongMock).toHaveBeenCalledTimes(1);
-        expect(screen.queryByTestId('add-song-page')).toBeNull();
     });
 
-    it('navigates to edit song and opens the new song dialog when a song is loaded', async () => {
-        renderPage();
+    it('opens the edit song dialog over the current page and the new song dialog when a song is loaded', async () => {
+        const first = renderPage();
         await waitForSongLoaded();
         fireEvent.click(screen.getByText('Correct Song'));
-        expect(await screen.findByTestId('edit-page')).toBeInTheDocument();
+        expect(openEditSongMock).toHaveBeenCalledTimes(1);
+        expect(openEditSongMock.mock.calls[0][0]).toMatchObject({ id: 1, title: 'Song One' });
+        first.unmount();
 
         await loadPage();
         renderPage();
         await waitForSongLoaded();
         fireEvent.click(screen.getByText('Submit New Song'));
         expect(openNewSongMock).toHaveBeenCalledTimes(1);
-        expect(screen.queryByTestId('add-song-page')).toBeNull();
     });
 
     it('hides menu actions when display-lyrics is disabled', async () => {

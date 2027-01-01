@@ -24,7 +24,6 @@ describe('analytics', () => {
         const { get_analytics_path } = await import('../../src/component/analytics');
 
         expect(get_analytics_path('/')).toBe('/page-list');
-        expect(get_analytics_path('/page-list')).toBe('/page-list');
         expect(get_analytics_path('/song/123')).toBe('/songinfo/123');
         expect(get_analytics_path('/song/123/45')).toBe('/songinfo/123');
         expect(get_analytics_path('/settings')).toBe('/page-settings');
@@ -32,8 +31,6 @@ describe('analytics', () => {
         expect(get_analytics_path('/tuner')).toBe('/page-tuner');
         expect(get_analytics_path('/set-view/7')).toBe('/page-set-view');
         expect(get_analytics_path('/print-songbook/7')).toBe('/page-print-songbook');
-        expect(get_analytics_path('/add-song')).toBe('/page-edit-textarea');
-        expect(get_analytics_path('/edit-song/123')).toBe('/page-edit-textarea');
     });
 
     it('sends the mapped page path to Google Analytics', async () => {
