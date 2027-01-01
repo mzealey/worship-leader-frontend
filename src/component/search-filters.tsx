@@ -141,7 +141,7 @@ export function SearchFilters(props: SearchFiltersProps) {
         refresh_langs();
         const listener = DBFns.on_db_languages_update.subscribe(() => refresh_langs());
         DBFns.DB.then((db) => db.get_song_sources()).then((list) => setSourceList(list as SourceInfo[]));
-        get_meta_db().then((meta: MetaDb) => setMetaDb(meta));
+        if (appLang) get_meta_db().then((meta: MetaDb) => setMetaDb(meta));
         if (isPlayer) {
             DBFns.DB.then((db) => (typeof db.get_albums === 'function' ? db.get_albums() : Promise.resolve([])))
                 .then((list) => setAlbums(list || []))
@@ -149,7 +149,7 @@ export function SearchFilters(props: SearchFiltersProps) {
         }
 
         return () => listener.unsubscribe();
-    }, [isPlayer]);
+    }, [isPlayer, appLang]);
 
     const resetSources = () => useSearchStore.getState().resetSourceFilter();
     const resetTags = () => useSearchStore.getState().resetTagFilter();

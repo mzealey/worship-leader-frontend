@@ -101,7 +101,15 @@ describe('routes', () => {
         expect(await screen.findByTestId('page-list')).toBeInTheDocument();
         expect(screen.getByTestId('ga-tracker')).toBeInTheDocument();
         expect(screen.getByTestId('pages-container')).toBeInTheDocument();
-        expect(await screen.findByTestId('native-prompter')).toBeInTheDocument();
+    });
+
+    it('does not render the native app prompter while it is temporarily disabled', async () => {
+        renderRoute('/');
+        expect(await screen.findByTestId('page-list')).toBeInTheDocument();
+        await act(async () => {
+            await Promise.resolve();
+        });
+        expect(screen.queryByTestId('native-prompter')).not.toBeInTheDocument();
     });
 
     it('renders song info with parsed song id and optional set id', async () => {

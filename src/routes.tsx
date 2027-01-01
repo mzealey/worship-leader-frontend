@@ -14,10 +14,15 @@ import { is_bot, parse_search } from './splash-util.es5';
 
 const LazyPageNativePrompter = lazy(() => import('./page/native-prompter').then((m) => ({ default: m.PageNativePrompter })));
 
+// TODO: Re-enable the native app download/PWA install prompt once a native
+// build of this version is released. Set this back to true (and update
+// spec/routes.ui.spec.tsx) to restore it.
+const NATIVE_PROMPTER_ENABLED = false;
+
 function NativePrompterGate() {
     // The prompter is a no-op outside the web app and for bots, so avoid
     // fetching its chunk at all in those cases.
-    if (BUILD_TYPE !== 'www' || get_client_type() !== 'www' || is_bot()) return null;
+    if (!NATIVE_PROMPTER_ENABLED || BUILD_TYPE !== 'www' || get_client_type() !== 'www' || is_bot()) return null;
     return (
         <Suspense fallback={null}>
             <LazyPageNativePrompter />

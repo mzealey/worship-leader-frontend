@@ -42,8 +42,9 @@ export function TagsSection(props: TagsSectionProps) {
     const [meta_db, setMetaDb] = useState<MetaDb | undefined>(undefined);
 
     useEffect(() => {
+        if (!appLang) return;
         get_meta_db().then((meta_db: MetaDb) => setMetaDb(meta_db));
-    }, []);
+    }, [appLang]);
 
     if (!meta_db || !appLang || !tags || tags.length === 0) return null;
 

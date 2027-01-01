@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { useEffect } from 'react';
 import { useIsPlayerMode } from '../app-mode';
+import { ReturnToOldVersionLink } from '../component/return-to-old-version-link';
 import { SearchArea } from '../component/search-area';
 import { SongList } from '../component/song-list';
 import type { DBSearch } from '../db-search';
@@ -41,6 +42,9 @@ export const PageList = () => {
         <div className={clsx('list-page', isPlayer && 'player-list-page')}>
             <div className="list-main">
                 <div className="list-header" style={{ top: pagePaddingTop }}>
+                    <div className="list-header-return">
+                        <ReturnToOldVersionLink className="list-return-old-version" />
+                    </div>
                     <SearchArea />
                 </div>
 

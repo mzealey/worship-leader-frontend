@@ -63,7 +63,11 @@ function createFetchMock() {
             throw new Error(`Invalid URL: ${url}`);
         }
         const filename = match[1];
-        const data = await loadFixture(filename);
+        const data = url.includes('/index/base.json')
+            ? await loadFixture('db.index.json')
+            : /\/index\/[^/]+\.json$/.test(url)
+              ? {}
+              : await loadFixture(filename);
         return {
             json: () => Promise.resolve(data),
             ok: true,

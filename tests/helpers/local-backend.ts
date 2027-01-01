@@ -96,6 +96,27 @@ export async function setup_local_backend(page: Page): Promise<void> {
                     await fulfill_json(data.dbmeta);
                 } else if (url.pathname === '/db2/db.smeta.json') {
                     await fulfill_json(data.smeta);
+                } else if (url.pathname === '/db2/smeta/tag_mappings.json') {
+                    await fulfill_json(data.smeta.tag_mappings ?? {});
+                } else if (/^\/db2\/smeta\/[^/]+\.json$/.test(url.pathname)) {
+                    await fulfill_json({ tag_groups: data.smeta.tag_groups ?? {}, tags: data.smeta.tags ?? {} });
+                } else if (url.pathname === '/db2/index/base.json') {
+                    const base = Object.fromEntries(
+                        Object.entries(data.index as Record<string, Record<string, unknown>>).map(([lang, info]) => [
+                            lang,
+                            {
+                                count: info.count,
+                                ...(info.quality_mp3_count !== undefined ? { quality_mp3_count: info.quality_mp3_count } : {}),
+                                ...(info.size !== undefined ? { size: info.size } : {}),
+                            },
+                        ]),
+                    );
+                    await fulfill_json(base);
+                } else if (/^\/db2\/index\/[^/]+\.json$/.test(url.pathname)) {
+                    const localized = Object.fromEntries(
+                        Object.entries(data.index as Record<string, Record<string, unknown>>).map(([lang, info]) => [lang, { name: info.name ?? {} }]),
+                    );
+                    await fulfill_json(localized);
                 } else if (url.pathname === '/db2/db.sources.json') {
                     await fulfill_json({ song_source_info: data.dbmeta.song_source_info });
                 } else if (/^\/db2\/db\.[a-z-]+\.json$/.test(url.pathname)) {

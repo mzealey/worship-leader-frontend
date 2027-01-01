@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { Children, Fragment, isValidElement, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import * as Icon from './icons';
+import { ReturnToOldVersionLink } from './return-to-old-version-link';
 
 const load_top_bar_popover = () => import('./top-bar-popover');
 const LazyTopBarPopover = lazy(() => load_top_bar_popover().then((m) => ({ default: m.TopBarPopover })));
@@ -121,8 +122,10 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, menuSecti
         const padding_left = parseFloat(getComputedStyle(toolbar).paddingLeft) || 0;
         const is_desktop = window.matchMedia?.('(min-width: 600px)').matches ?? true;
         const right_padding = is_desktop ? 24 : 16;
+        const old_version_width = toolbar.querySelector<HTMLElement>('.return-to-old-version-link')?.getBoundingClientRect().width ?? 0;
+        const old_version_extra = old_version_width > 0 ? old_version_width + 6 : 0;
         const available_width = appbar_width - padding_left - right_padding;
-        const usable_width = Math.max(0, available_width - before_width - 16);
+        const usable_width = Math.max(0, available_width - before_width - 16 - old_version_extra);
 
         const fit_count = (budget: number) => {
             let count = 0;
@@ -253,6 +256,7 @@ export function TopBar({ style, noMenu, noSpacer, className, menuOnly, menuSecti
                                 })}
                             </div>
                         ) : null}
+                        <ReturnToOldVersionLink className="topbar-return-old-version" />
                     </Toolbar>
                     {show_menu ? (
                         <div className="topbar-menu">

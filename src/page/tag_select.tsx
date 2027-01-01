@@ -66,8 +66,9 @@ const TagFilterSection = ({ tag_group, tag_counts, filter_tags, onTagToggle, tit
     const [showing, setShowing] = useState(false);
 
     useEffect(() => {
+        if (!appLang) return;
         get_meta_db().then((meta_db: MetaDb) => setMetaDb(meta_db));
-    }, []);
+    }, [appLang]);
 
     const getTagName = (tag_code: string) => {
         if (!metaDb) return tag_code;
@@ -168,6 +169,7 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
     }, []);
 
     useEffect(() => {
+        if (!appLang) return;
         get_meta_db().then((meta_db: MetaDb) => {
             const tag_groups: Record<string, TagGroupData> = {};
 
@@ -186,7 +188,7 @@ export const PageTagSelect = ({ onClose }: PageTagSelectProps) => {
             setTagGroups(Object.values(tag_groups));
             setMetaDb(meta_db);
         });
-    }, []);
+    }, [appLang]);
 
     // Sort groups alphabetically
     const sortedGroups = (tagGroups || [])

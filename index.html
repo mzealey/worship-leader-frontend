@@ -376,12 +376,12 @@
         </script>
         {% endif %}
         {% if metadb_raw %}
-        <script id="json-metadb" type="application/json">
+        <script id="json-metadb" data-locale="{{ langpack_code }}" type="application/json">
             {{ metadb_raw | safe }}
         </script>
         {% endif %}
         {% if song_lang_db_raw %}
-        <script id="json-song_lang_db" type="application/json">
+        <script id="json-song_lang_db" data-locale="{{ langpack_code }}" type="application/json">
             {{ song_lang_db_raw | safe }}
         </script>
         {% endif %}

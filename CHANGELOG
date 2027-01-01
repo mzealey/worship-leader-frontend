@@ -1,3 +1,5 @@
+- Temporarily disable the native app download prompt (and its PWA install prompt) until a native build of this version is available
+- Embed minimal per-locale language/tag langpack dictionaries and load localized db2 metadata, refreshing as song languages/tags are added
 10.2.1 - 22/12/2026
 - Fix production showing generated Lingui message ids such as JJ-Bhk when a catalog is stale by keeping the English source text in production descriptors, extracting catalogs before sync-live builds, making the i18n gate reject stale catalogs, and translating the new song submission and feedback strings into all UI languages
 - Warn at the top of the song submission and feedback dialogs when trying to submit while offline instead of attempting the request, and skip the automatic feedback prompt until the app is online

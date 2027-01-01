@@ -13,6 +13,7 @@ import { usePlayerStore } from '../player-store';
 import { HelpTargetHighlighter } from './help-target-highlighter';
 import * as Icon from './icons';
 import { open_new_song_dialog, SongEditDialog } from './new-song-dialog';
+import { ReturnToOldVersionLink } from './return-to-old-version-link';
 import { Link } from './router-link';
 import { Theme } from './theme';
 
@@ -152,6 +153,7 @@ export function PagesContainer({ children }: PagesContainerProps) {
                                     {t`Submit New Song`}
                                 </Button>
                             </Theme>
+                            <ReturnToOldVersionLink className="desktop-return-old-version" />
                         </nav>
                     </header>
                     <div className="desktop-header-spacer" />

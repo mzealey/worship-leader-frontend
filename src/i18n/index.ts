@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
 import { create } from 'zustand';
+import { bundled_langpack, load_bundled_langpack } from '../bundled-langpack';
 import { send_ui_notification } from '../component/notify';
 import type { DBLangCode } from '../lang-types';
 import { updateSetting } from '../settings-store';
@@ -28,13 +29,13 @@ export async function lang_setup(lang: string = DEFAULT_LOCALE): Promise<Locale>
         send_ui_notification({ message: t`Could not change the language - perhaps you are not connected to the internet?` });
     }
     try {
-        await activate_locale(resolved);
+        await Promise.all([activate_locale(resolved), load_bundled_langpack(resolved)]);
     } catch (e) {
         // The locale catalog is loaded lazily, so it may not be available if the
         // chunk could not be fetched. Fall back to the eagerly bundled English
         // catalog rather than failing startup.
         resolved = DEFAULT_LOCALE;
-        await activate_locale(resolved);
+        await Promise.all([activate_locale(resolved), load_bundled_langpack(resolved)]);
         if (!notified) {
             send_ui_notification({ message: t`Could not change the language - perhaps you are not connected to the internet?` });
         }
@@ -66,9 +67,10 @@ export function lang_name(lang_id: string) {
 
     if (app_lang && langs?.[lang_id as DBLangCode]?.name?.[app_lang]) return langs[lang_id as DBLangCode]!.name![app_lang]!;
 
-    // Fall back to the local UI locale names; otherwise show the code until
-    // the server language data has loaded.
-    return (LOCALE_NAMES as Record<string, string>)[lang_id] ?? lang_id;
+    // Fall back to UI locale endonyms, then the embedded minimal langpack
+    // dictionary so new song languages are named even before (or without)
+    // server metadata.
+    return (LOCALE_NAMES as Record<string, string>)[lang_id] ?? bundled_langpack(app_lang ?? DEFAULT_LOCALE).language_names[lang_id] ?? lang_id;
 }
 
 export function sorted_language_codes(languages: string[]) {
